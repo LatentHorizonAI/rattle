@@ -1,0 +1,8 @@
+error: use a typed `let`, or give the enclosing definition a signature — a λ needs a type here
+    --> Butterfly.antt:2290:13
+     |
+2290 |     let f = λ t. grad256 X mem t *q P256 X mem ex rc t in
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      it can state its own only if each binder is a name with a type, `λ (x : A). …`, and neither a binder nor the body is a dimension, a cofibration or a proof of one
+
+found 1 error
