@@ -1,0 +1,86 @@
+{
+  "scope": "fixed 256 participants, 8 warps, ideal exact rational reductions, conditional synchronization/visibility; not full binary ISA, real memory model, SFU/FP32 or physical GPU execution",
+  "compiler_seed": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "core_typing": "d6afaec8105f119929ec4d72fa8a321235dc17314cfe454a49a630788871c5a1",
+  "positive_rc": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "main": 42
+  },
+  "native_constant_42": true,
+  "foreign_axioms": [],
+  "artifacts": {
+    "Butterfly.antt": "1eef83d3d2bcf27dcbef6fa89d6f09afb604185cc29082c51b24619f6ac53974",
+    "main.rt": "788745c98c2edeb9bc111580b25bf97d78fa0cf6f998de4e0a54c70ee0f4dbbe",
+    "main.theorem": "6d2b74b25e9e04fc312a6850dd95eef0f1ae05de7c63d9579c89ed8cdec2a588",
+    "main.typing": "3ff46b380fb65cc81e258945cb79bee26bb6d9f9aa0fddda0b23e1dbfa0a148e",
+    "main.elf": "782a4e43bb7f791f31adf84d71abc1801948f7cb85dd45c11caaf6e07b181862",
+    "proof5.log": "2a5a6d4c7e6e9475dd75e6b2cec8c65a18860583e823e98fb2f42337bde6e27a"
+  },
+  "mutants": {
+    "writer": {
+      "rc": 1,
+      "source_sha256": "786df773245b190bd285f8c803a590f394069e0ece57006fd76226f25e2514a1",
+      "original_diagnostic_sha256": "0e5d5163d2e725c08137acaccca4f42dc198ce5b8d215271696ac930c97d50a2"
+    },
+    "reader": {
+      "rc": 1,
+      "source_sha256": "f4ed8925584c4a36e817034d157b61bf7947eaf9abd5d79927b795b5f4244757",
+      "original_diagnostic_sha256": "bb2ef1e4c9683e9005db98807a33a6e6768a188e352be28ad26b30b3ce92a887"
+    },
+    "reuse": {
+      "rc": 1,
+      "source_sha256": "c346ca8f80eeaf2e34c301e586cc7d4914f82620191cdd029d3f3b06234b8603",
+      "original_diagnostic_sha256": "9acd89d4f001e7a843fa1a8920920ccf2765cb82445b8ad468b8a9d8219856a0"
+    },
+    "missing-thread": {
+      "rc": 1,
+      "source_sha256": "24146b30c736f52903285ff1aed77eee47fd16b82a6eef9c1bed08025de625b8",
+      "original_diagnostic_sha256": "50fc21302e3806a09453c469d4fddb405cda3f2925c688bd70dd1a537f1bbab9"
+    },
+    "omitted-delta": {
+      "rc": 1,
+      "source_sha256": "490e7c6ef64e44120bfd839720f9d16e7c7f0e122f96d8315ded59ad6811cebd",
+      "original_diagnostic_sha256": "af4e0ec30fe88a676b857a5586679438dee0f66da69d47a5c2afb188c14f2097"
+    }
+  },
+  "oracle": {
+    "vendor_disasm_sha256": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+    "vendor_ptx_sha256": "01e1a469c64dd78d0f808c8038986fe51e242932f54708fc99429f370db9d698",
+    "text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+    "words": 88,
+    "shuffles": 24,
+    "barriers": [
+      336,
+      576,
+      704,
+      736,
+      1072,
+      1248
+    ],
+    "stores": [
+      320,
+      688,
+      1056
+    ],
+    "loads": [
+      352,
+      720,
+      1088
+    ],
+    "exact_address_checks": 256,
+    "exact_membership_checks": 65536,
+    "disjoint_stage_checks": 2048,
+    "rational_rows": 128,
+    "scalar_reduction_checks": 98304,
+    "abstract_phase_order_pairs": 12288,
+    "wrong_controls": 5,
+    "physical_gpu": false,
+    "native_fp32": false
+  },
+  "vendor_peer_public_commit": "b7a1b0e0c7dde9c2a76988498dfca4b942c0e174",
+  "vendor_complete_cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36"
+}
