@@ -1,0 +1,10 @@
+error: expected type `finite_tail x t k 0 ≤ t`, but this has type `𝟘 ≤ t + t`
+    --> omit-tail/Attention.antt:1508:44
+     |
+1508 | finite_tail_bound x t k zero hx xu ht hk = add_nonnegative t t ht ht
+     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `0 // 1 ≤ t` (expected) and `0 // 1 ≤ t + t` (found)
+      `◌≤◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
