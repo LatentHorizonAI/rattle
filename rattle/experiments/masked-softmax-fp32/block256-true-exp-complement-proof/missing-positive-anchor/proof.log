@@ -1,0 +1,10 @@
+error: expected type `𝟘 < l + L`, but this has type `𝟘 ≤ l + L`
+    --> missing-positive-anchor/Attention.antt:2140:45
+     |
+2140 |     let hlo = <_of_<_of_≤ 𝟘 (l + L) (l + U) anchor p in
+     |                                             ^^^^^^
+      computed as far as they go, the two types are `l + L ≤ 0 // 1 → ⊥` (expected) and `0 // 1 ≤ l + L` (found)
+      `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
