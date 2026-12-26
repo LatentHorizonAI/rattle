@@ -1,0 +1,84 @@
+{
+  "scope": "degree bounded counted arbitrary natural F257 mathematical driver",
+  "source": "1711d3cd4603fdb28769e9926c681f5b08b6ddd754e15bf2bfd08e584d1cfeed",
+  "theorem": "d9c5dee035d56f4fa857b396003876b2e41bc482094993f99718da0a2b21c7d7",
+  "typing": "6a5e9af5531bdb3488f1d7f25ea3a3f1ae31f402c9b7f5651f54d07cedce8066",
+  "elf": "2c739ee1062cc3192eef92e991197d829f6f289f1f812de098c2af4aef06b020",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "short-denominator",
+      "rc": 1
+    },
+    {
+      "name": "underestimate-cost",
+      "rc": 1
+    },
+    {
+      "name": "wrong-degree-parity",
+      "rc": 1
+    },
+    {
+      "name": "wrong-half",
+      "rc": 1
+    },
+    {
+      "name": "wrong-terminal-value",
+      "rc": 1
+    },
+    {
+      "name": "zero-positive-count",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "prior_public": "1d2af02fe38bdc996eaafcb85ab575cdd42bd8dd",
+  "prior_private": "478aab2342b0c6f1dc86d3d5a834e6cffb847886",
+  "oracle": {
+    "empty_numerators": 51,
+    "frobenius": 8,
+    "huge_matrix_or_geometric": 57,
+    "independent_prefix_values": 38600,
+    "logical_multiplication_terms": 846237,
+    "logical_steps": 36786,
+    "negative_controls": 6,
+    "periods": [
+      {
+        "period": 2,
+        "q": [
+          1,
+          0,
+          256
+        ],
+        "reduced_index": 1,
+        "value": 0
+      },
+      {
+        "period": 516,
+        "q": [
+          1,
+          256,
+          256
+        ],
+        "reduced_index": 509,
+        "value": 249
+      },
+      {
+        "period": 66048,
+        "q": [
+          1,
+          37,
+          14
+        ],
+        "reduced_index": 8249,
+        "value": 150
+      }
+    ],
+    "small": 480
+  }
+}
