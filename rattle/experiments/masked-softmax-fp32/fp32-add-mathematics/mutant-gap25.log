@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-gap25.antt:854:47
+    |
+854 |     let b = pow2_mono (24 + (B - 1)) (A - 3) (grind_qf (hB,gap)) in
+    |                                               ^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `24 + (B - 1) ≤ A - 3`, at `A - 3` = `23`, `B - 1` = `0`, `A` = `26`, `B` = `1`, `d` = `1`, `pow2 (24 + (B - 1))` = `16777216`, `q` = `0`, `q * d` = `0`, `d * q` = `0`, `pow2 (23 + (B - 1))` = `8388608`, `pow2 (22 + (B - 1))` = `4194304`, `pow2 (21 + (B - 1))` = `2097152`, and 20 more terms
+
+found 1 error
