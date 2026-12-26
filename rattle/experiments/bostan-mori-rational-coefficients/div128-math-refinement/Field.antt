@@ -1,0 +1,332 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Mathematical finite long division (MSB-first) and Euclidean GCD.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌, ◌∣◌
+from native.Nat use mul-add, add-mul, mul_assoc, mul_comm, mul-suc, suc-mul, mul-le-mul_left, mul-le-mul_right, le_of_mul-le-mul_left, le_of_mul-le-mul_right, le_refl, le_of_suc-le-suc, not-suc-le-zero, div-add-mod', mod-lt, div-eq_of_lt-le, div-eq_of_lt, div-eq_of_eq-mul_left, div-lt_iff_lt-mul, le-div_iff_mul-le, dvd-mod_iff, dvd-zero, dvd_refl, mod-eq-zero_of_dvd, mul-dvd-mul, dvd_trans, dvd_antisymm, le_of_dvd, pos_of_dvd_of_pos, one-dvd
+from std.Path use ◌≡◌, ◌∙◌, refl, sym, ap, subst
+from std.List use List, [], ◌∷◌
+from native.List use length
+
+abbrev pub Division : ℕ → ℕ → ℕ → ℕ → Type 0
+Division n d q r = (n ≡ q * d + r) × (r < d)
+
+pub div_exists : (n d : ℕ) → 0 < d → Division n d (n / d) (n % d)
+div_exists n d hd = (sym (div-add-mod' n d), mod-lt n hd)
+
+pub quotient_unique : (n d q r : ℕ) → Division n d q r → n / d ≡ q
+quotient_unique n d q r h =
+    div-eq_of_lt-le {k = q} d {m = n}
+      (grind_qf h.0)
+      (grind_qf (h.0,h.1,add-mul q 1 d))
+
+pub remainder_unique : (n d q r : ℕ) → Division n d q r → n % d ≡ r
+remainder_unique n d q r h =
+    let eq = ap (λ t. t * d + n % d) (quotient_unique n d q r h) in
+    grind_qf (h.0,div-add-mod' n d,eq)
+
+pub division_unique : (n d q r q2 r2 : ℕ) →
+    Division n d q r → Division n d q2 r2 → (q ≡ q2) × (r ≡ r2)
+division_unique n d q r q2 r2 h k =
+    (sym (quotient_unique n d q r h) ∙ quotient_unique n d q2 r2 k,
+     sym (remainder_unique n d q r h) ∙ remainder_unique n d q2 r2 k)
+
+-- Generic radix digit step, actual quotient/remainder are mathematical Nat operations.
+abbrev pub step_q : ℕ → ℕ → ℕ → ℕ → ℕ
+step_q b d r x = (b * r + x) / d
+abbrev pub step_r : ℕ → ℕ → ℕ → ℕ → ℕ
+step_r b d r x = (b * r + x) % d
+
+pub next_digit_bound : (b d r x : ℕ) → 0 < d → r < d → x < b → step_q b d r x < b
+next_digit_bound b d r x hd hr hx =
+    let m = mul-le-mul_left {m = suc r} {n = d} b (grind_qf hr) in
+    (div-lt_iff_lt-mul {k = d} {x = b * r + x} {y = b} hd).1
+      (grind_qf (m,hx,mul-suc b r))
+
+pub division_step : (b p d q r x qdigit next : ℕ) →
+    Division p d q r → Division (b * r + x) d qdigit next →
+    Division (b * p + x) d (b * q + qdigit) next
+division_step b p d q r x qdigit next h k =
+    let scaled = ap (λ t. b * t) h.0 in
+    (grind_qf (scaled,k.0,mul-add b (q * d) r,mul_assoc b q d,add-mul (b * q) qdigit d),k.1)
+
+pub constructive_step : (b p d q r x : ℕ) → 0 < d → Division p d q r → x < b →
+    (step_q b d r x < b) × Division (b * p + x) d (b * q + step_q b d r x) (step_r b d r x)
+constructive_step b p d q r x hd h hx =
+    (next_digit_bound b d r x hd h.1 hx,division_step b p d q r x (step_q b d r x) (step_r b d r x) h (div_exists (b * r + x) d hd))
+
+-- Special binary branch forms exactly used by long division. No
+-- unbounded integer machine arithmetic is assumed for the shifted remainder.
+pub bit_low : (d r x : ℕ) → r < d → x ≤ 1 → 2 * r + x < d →
+    Division (2 * r + x) d zero (2 * r + x)
+bit_low d r x hr hx small = (grind_qf,small)
+
+pub bit_high : (d r x : ℕ) → r < d → x ≤ 1 → d ≤ 2 * r + x →
+    Division (2 * r + x) d 1 (2 * r + x - d)
+bit_high d r x hr hx large = (grind_qf large,grind_qf (hr,hx,large))
+
+abbrev pub cap128 : ℕ
+cap128 = 340282366920938463463374607431768211456
+
+pub wide_shift_range : (r x : ℕ) → r < cap128 → x ≤ 1 → 2 * r + x < 2 * cap128
+wide_shift_range r x h k = grind_qf (h,k)
+
+pub wide_extra_requires_subtract : (r x d lo hi : ℕ) →
+    r < d → d < cap128 → x ≤ 1 → lo < cap128 →
+    2 * r + x ≡ lo + cap128 * hi → hi ≡ 1 →
+    (d ≤ 2 * r + x) × Division (2 * r + x) d 1 (2 * r + x - d)
+wide_extra_requires_subtract r x d lo hi hr hd hx hlo eq one =
+    let bound : d ≤ 2 * r + x = grind_qf (eq,one,hd) in
+    (bound,bit_high d r x hr hx bound)
+
+-- Iteration over most-significant-first digit stream.
+abbrev pub Canonical : ℕ → List ℕ → Type 0
+Canonical b [] = Unit {0}
+Canonical b (x ∷ xs) = (x < b) × Canonical b xs
+
+abbrev pub prefix_value : ℕ → ℕ → List ℕ → ℕ
+prefix_value b p [] = p
+prefix_value b p (x ∷ xs) = prefix_value b (b * p + x) xs
+
+abbrev pub scan : ℕ → ℕ → ℕ → ℕ → List ℕ → ℕ × ℕ
+scan b d q r [] = (q,r)
+scan b d q r (x ∷ xs) =
+    scan b d (b * q + step_q b d r x) (step_r b d r x) xs
+
+pub scan_invariant : (b p d q r : ℕ) (xs : List ℕ) → 0 < d →
+    Canonical b xs → Division p d q r →
+    Division (prefix_value b p xs) d (scan b d q r xs).0 (scan b d q r xs).1
+scan_invariant b p d q r [] hd hc h = h
+scan_invariant b p d q r (x ∷ xs) hd hc h =
+    scan_invariant b (b * p + x) d (b * q + step_q b d r x) (step_r b d r x) xs hd hc.1
+      (constructive_step b p d q r x hd h hc.0).1
+
+pub scan_correct : (b d : ℕ) (xs : List ℕ) → 0 < d → Canonical b xs →
+    ((scan b d zero zero xs).0 ≡ prefix_value b zero xs / d) ×
+    ((scan b d zero zero xs).1 ≡ prefix_value b zero xs % d)
+scan_correct b d xs hd hc =
+    let h = scan_invariant b zero d zero zero xs hd hc (grind_qf,hd) in
+    (sym (quotient_unique (prefix_value b zero xs) d (scan b d zero zero xs).0 (scan b d zero zero xs).1 h),
+     sym (remainder_unique (prefix_value b zero xs) d (scan b d zero zero xs).0 (scan b d zero zero xs).1 h))
+
+-- Euclidean common-divisor preservation law.
+abbrev pub IsGcd : ℕ → ℕ → ℕ → Type 0
+IsGcd g a b = (g ∣ a) × (g ∣ b) × ((c : ℕ) → c ∣ a → c ∣ b → c ∣ g)
+
+pub gcd_zero : (a : ℕ) → IsGcd a a zero
+gcd_zero a = (dvd_refl a,dvd-zero a,λ c ha hb. ha)
+
+pub gcd_step : (g a b : ℕ) → IsGcd g b (a % b) → IsGcd g a b
+gcd_step g a b h =
+    ((dvd-mod_iff g {m = a} {n = b} h.0).0 h.1,h.0,
+      λ c ca cb. h.2 c cb ((dvd-mod_iff c {m = a} {n = b} cb).1 ca))
+
+pub gcd_step_reverse : (g a b : ℕ) → IsGcd g a b → IsGcd g b (a % b)
+gcd_step_reverse g a b h =
+    (h.1,(dvd-mod_iff g {m = a} {n = b} h.1).1 h.0,
+     λ c cb cr. h.2 c ((dvd-mod_iff c {m = a} {n = b} cb).0 cr) cb)
+
+abbrev pub gcd_fuel : ℕ → ℕ → ℕ → ℕ
+gcd_fuel zero a b = a
+gcd_fuel (suc f) a zero = a
+gcd_fuel (suc f) a (suc b) = gcd_fuel f (suc b) (a % suc b)
+
+pub gcd_correct : (f a b : ℕ) → b ≤ f → IsGcd (gcd_fuel f a b) a b
+gcd_correct zero a zero h = gcd_zero a
+gcd_correct zero a (suc b) h = absurd (not-suc-le-zero h)
+gcd_correct (suc f) a zero h = gcd_zero a
+gcd_correct (suc f) a (suc b) h =
+    gcd_step (gcd_fuel f (suc b) (a % suc b)) a (suc b)
+      (gcd_correct f (suc b) (a % suc b) (grind_qf (h,mod-lt a {m = suc b} grind_qf)))
+
+abbrev pub gcd : ℕ → ℕ → ℕ
+gcd a b = gcd_fuel b a b
+
+pub gcd_spec : (a b : ℕ) → IsGcd (gcd a b) a b
+gcd_spec a b = gcd_correct b a b (le_refl b)
+
+pub gcd_unique : (g h a b : ℕ) → IsGcd g a b → IsGcd h a b → g ≡ h
+gcd_unique g h a b hg hh =
+    dvd_antisymm (hh.2 g hg.0 hg.1) (hg.2 h hh.0 hh.1)
+
+abbrev pub gcd_terminal : ℕ → ℕ → ℕ → ℕ
+gcd_terminal zero a b = b
+gcd_terminal (suc f) a zero = zero
+gcd_terminal (suc f) a (suc b) = gcd_terminal f (suc b) (a % suc b)
+
+pub gcd_terminates : (f a b : ℕ) → b ≤ f → gcd_terminal f a b ≡ zero
+gcd_terminates zero a zero h = refl
+gcd_terminates zero a (suc b) h = absurd (not-suc-le-zero h)
+gcd_terminates (suc f) a zero h = refl
+gcd_terminates (suc f) a (suc b) h =
+    gcd_terminates f (suc b) (a % suc b) (grind_qf (h,mod-lt a {m = suc b} grind_qf))
+
+-- At most two Euclidean steps shrink the nonzero second operand by
+-- more than half. This lemma needs no machine step-cost assumption.
+pub two_step_half : (b r : ℕ) → 0 < r → r < b → 2 * (b % r) < b
+two_step_half b r hr h =
+    let q = b / r in
+    let qpos : 1 ≤ q = (le-div_iff_mul-le {k = r} {x = 1} {y = b} hr).1 (grind_qf h) in
+    let m = mul-le-mul_right {m = 1} {n = q} r qpos in
+    grind_qf (m,div-add-mod' b r,mod-lt b hr)
+
+-- Rational reduction: common positive divisor exactly divides both
+-- magnitudes, retains positive denominator and cross-product equality.
+pub exact_division : (g n : ℕ) → g ∣ n → n ≡ (n / g) * g
+exact_division g n h = grind_qf (mod-eq-zero_of_dvd g h,div-add-mod' n g)
+
+pub reduced_den_positive : (g d : ℕ) → 0 < d → g ∣ d → 0 < d / g
+reduced_den_positive g d hd dvd =
+    let gpos = pos_of_dvd_of_pos dvd hd in
+    let gd = le_of_dvd hd dvd in
+    grind_qf ((le-div_iff_mul-le {k = g} {x = 1} {y = d} gpos).1 (grind_qf gd))
+
+pub reduced_ratio : (g n d : ℕ) → 0 < d → g ∣ n → g ∣ d →
+    (0 < d / g) × (n * (d / g) ≡ (n / g) * d)
+reduced_ratio g n d hd hn hdd =
+    (reduced_den_positive g d hd hdd,
+     ap (λ t. t * (d / g)) (exact_division g n hn)
+     ∙ mul_assoc (n / g) g (d / g)
+     ∙ ap (λ t. (n / g) * t) (mul_comm g (d / g))
+     ∙ ap (λ t. (n / g) * t) (sym (exact_division g d hdd)))
+
+pub gcd_reduced_coprime : (n d c : ℕ) → 0 < d →
+    c ∣ (n / gcd n d) → c ∣ (d / gcd n d) → c ≡ 1
+gcd_reduced_coprime n d c hd cn cd =
+    let g = gcd n d in
+    let spec = gcd_spec n d in
+    let gn = exact_division g n spec.0 in
+    let gd = exact_division g d spec.1 in
+    let nc = subst (λ t. c * g ∣ t) (sym gn) (mul-dvd-mul c g cn (dvd_refl g)) in
+    let dc = subst (λ t. c * g ∣ t) (sym gd) (mul-dvd-mul c g cd (dvd_refl g)) in
+    let gc = spec.2 (c * g) nc dc in
+    let gp = pos_of_dvd_of_pos spec.1 hd in
+    let cg = le_of_dvd gp gc in
+    let cle = le_of_mul-le-mul_right {m = c} {n = 1} {k = g} (grind_qf cg) gp in
+    let cp = pos_of_dvd_of_pos cd (reduced_den_positive g d hd spec.1) in
+    grind_qf (cle,cp)
+
+-- Bounded bit-width termination: after at most two Euclidean remainder
+-- operations, the second operand shrinks below half. Pair fuel is a
+-- structural witness, not a runtime-width or wall-clock guarantee.
+abbrev pub pow2 : ℕ → ℕ
+pow2 zero = 1
+pow2 (suc f) = 2 * pow2 f
+
+abbrev pub EuclidState : Type 0
+EuclidState = ℕ × ℕ
+
+abbrev pub advance_second : ℕ → ℕ → EuclidState
+advance_second a zero = (a,zero)
+advance_second a (suc r) = (suc r,a % suc r)
+
+abbrev pub advance_one : EuclidState → EuclidState
+advance_one (a,zero) = (a,zero)
+advance_one (a,suc b) = (suc b,a % suc b)
+
+abbrev pub advance_pair : EuclidState → EuclidState
+advance_pair s = advance_one (advance_one s)
+
+pub state_zero_fixed : (a : ℕ) → advance_pair (a,zero) ≡ (a,zero)
+state_zero_fixed a = refl
+
+pub gcd_state_step : (g a b : ℕ) →
+    IsGcd g (advance_one (a,b)).0 (advance_one (a,b)).1 → IsGcd g a b
+gcd_state_step g a zero h = h
+gcd_state_step g a (suc b) h = gcd_step g a (suc b) h
+
+pub gcd_state_pair : (g a b : ℕ) →
+    IsGcd g (advance_pair (a,b)).0 (advance_pair (a,b)).1 → IsGcd g a b
+gcd_state_pair g a b h =
+    gcd_state_step g a b
+      (gcd_state_step g (advance_one (a,b)).0 (advance_one (a,b)).1 h)
+
+pub pow2_positive : (f : ℕ) → 0 < pow2 f
+pow2_positive zero = grind_qf
+pow2_positive (suc f) = grind_qf (pow2_positive f)
+
+pub pair_bound_aux : (a b r f : ℕ) → b < 2 * pow2 f → r < b →
+    (advance_second b r).1 < pow2 f
+pair_bound_aux a b zero f hb hr = pow2_positive f
+pair_bound_aux a b (suc r) f hb hr =
+    grind_qf (two_step_half b (suc r) grind_qf hr,hb)
+
+pub pair_bound : (a b f : ℕ) → b < pow2 (suc f) →
+    (advance_pair (a,b)).1 < pow2 f
+pair_bound a zero f hb = pow2_positive f
+pair_bound a (suc b) f hb =
+    pair_bound_aux a (suc b) (a % suc b) f hb (mod-lt a {m = suc b} grind_qf)
+
+abbrev pub pairs_run : ℕ → EuclidState → EuclidState
+pairs_run zero state = state
+pairs_run (suc f) state = pairs_run f (advance_pair state)
+
+pub pairs_terminate : (f a b : ℕ) → b < pow2 f →
+    (pairs_run f (a,b)).1 ≡ zero
+pairs_terminate zero a b hb = grind_qf hb
+pairs_terminate (suc f) a b hb =
+    pairs_terminate f (advance_pair (a,b)).0 (advance_pair (a,b)).1 (pair_bound a b f hb)
+
+pub pairs_gcd : (f a b : ℕ) → b < pow2 f →
+    IsGcd (pairs_run f (a,b)).0 a b
+pairs_gcd zero a zero hb = gcd_zero a
+pairs_gcd zero a (suc b) hb = absurd (grind_qf hb)
+pairs_gcd (suc f) a b hb =
+    gcd_state_pair (pairs_run (suc f) (a,b)).0 a b
+      (pairs_gcd f (advance_pair (a,b)).0 (advance_pair (a,b)).1 (pair_bound a b f hb))
+
+pub native128_step_bound : (a b : ℕ) → b < cap128 →
+    ((pairs_run 128 (a,b)).1 ≡ zero) × IsGcd (pairs_run 128 (a,b)).0 a b
+native128_step_bound a b hb =
+    let bound : b < pow2 128 = grind_qf hb in
+    (pairs_terminate 128 a b bound,pairs_gcd 128 a b bound)
+
+pub zero_divisor_reject : (n q r : ℕ) → ¬ (Division n zero q r)
+zero_divisor_reject n q r h = absurd (grind_qf h.1)
+
+pub gcd_zero_numerator : (d : ℕ) → gcd zero d ≡ d
+gcd_zero_numerator d = gcd_unique (gcd zero d) d zero d (gcd_spec zero d)
+    (dvd-zero d,dvd_refl d,λ c ca cb. cb)
+
+pub canonical_zero_ratio : (d : ℕ) → 0 < d →
+    (zero / gcd zero d ≡ zero) × (d / gcd zero d ≡ 1)
+canonical_zero_ratio d hd =
+    (ap (λ t. zero / t) (gcd_zero_numerator d) ∙ div-eq_of_lt {n = zero} {m = d} hd,
+     ap (λ t. d / t) (gcd_zero_numerator d) ∙ div-eq_of_eq-mul_left {n = d} {m = d} {k = 1} hd grind_qf)
+
+-- Native low/high shift subtraction: the final borrow must equal the
+-- 129th-bit carry if a full shifted remainder is reduced once.
+pub wide_borrow_matches : (r bit d lo hi w borrow : ℕ) →
+    r < d → d < cap128 → bit ≤ 1 → lo < cap128 → w < cap128 →
+    hi ≤ 1 → borrow ≤ 1 → d ≤ 2 * r + bit →
+    2 * r + bit ≡ lo + cap128 * hi →
+    lo + cap128 * borrow ≡ d + w →
+    (borrow ≡ hi) × Division (2 * r + bit) d 1 w
+wide_borrow_matches r bit d lo hi w borrow hr hd hb hlo hw hh hbo ge sh sub =
+    let e : borrow ≡ hi = grind_qf (hr,hd,hb,hlo,hw,hh,hbo,ge,sh,sub) in
+    (e,(grind_qf (sh,sub,e),grind_qf (hr,hb,sh,sub,e)))
+
+-- Explicitly connect 128 pairs to the native 256 individual updates;
+-- zero second operand is an absorbing state, equivalent to early return.
+abbrev pub ones_run : ℕ → EuclidState → EuclidState
+ones_run zero state = state
+ones_run (suc f) state = ones_run f (advance_one state)
+
+pub pair_count_equiv : (f : ℕ) (state : EuclidState) →
+    ones_run (2 * f) state ≡ pairs_run f state
+pair_count_equiv zero state = refl
+pair_count_equiv (suc f) state =
+    ap (λ t. ones_run t state) (let eq : 2 * suc f ≡ suc (suc (2 * f)) = grind_qf (mul-suc 2 f) in eq)
+    ∙ pair_count_equiv f (advance_pair state)
+
+abbrev pub terminal_gcd : EuclidState → ℕ
+terminal_gcd (a,b) = a
+
+pub native128_gcd_correct : (a b : ℕ) → b < cap128 →
+    ((ones_run 256 (a,b)).1 ≡ zero) × IsGcd (terminal_gcd (ones_run 256 (a,b))) a b
+native128_gcd_correct a b hb =
+    let eq = pair_count_equiv 128 (a,b) in
+    let h = native128_step_bound a b hb in
+    (ap (λ state. state.1) eq ∙ h.0,
+      subst (λ t. IsGcd t a b) (sym (ap terminal_gcd eq)) h.1)
+
+pub gcd_terminal_counterexample : terminal_gcd (ones_run 256 (48,18)) ≡ 6
+gcd_terminal_counterexample = grind_qf
