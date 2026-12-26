@@ -1,0 +1,122 @@
+{
+  "scope": "bounded positive u16 and signed i16 biased direction, exact rational quotient per selected entry; arbitrary-list rational theorem separate; no FP32 exp or device semantics",
+  "upstream_theorem_commit": "967235ce4e20e3933fee230d928d684d82546b27",
+  "upstream_theorem_source_sha256": "29cdfbc90ff29712d6c04b56c8d9f0e2ea7b52360d1a115c5fb8d35df735eb71",
+  "source_sha256": "5f06c338be501b1952a512345d184252b4422ec36def5716a4fe73fe2e552d9a",
+  "invariant_sha256": "950d1d1e3fad27997d958b81751b5dcb20f8950340950fe3b9553a60901b5f26",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "theorem": {
+    "rc": 0,
+    "sha256": "4e666668669a02930be472dac4237885e6c0ba2958f5ec87676461055ad31af0"
+  },
+  "typing": {
+    "rc": 0,
+    "sha256": "edea65207b80204032c0d455278a97cfeb7aa46acab708e0dbe6296c783fe875"
+  },
+  "verdict": {
+    "rc": 0,
+    "elf_sha256": "9e77232c7226edd2467fd81c0a2f4cb7bbe39b50ec7f71ce5a45bd90fe92bf14",
+    "sidecar_sha256": "7c0a6be0bf93caf6179afbae47afe4b82b2c970e0247279495bbda3bdfab7c0c",
+    "conditional": [
+      "getchar",
+      "putchar"
+    ]
+  },
+  "initial_reset": {
+    "source_hash_equal": true,
+    "invariant_hash_equal": true,
+    "first_elf_hash_unavailable": true,
+    "only_recovered_run_counted": true
+  },
+  "oracle": {
+    "valid_entries": 5503,
+    "invalid_frames": 1311,
+    "full_rows": 7,
+    "gauge_pairs": 15,
+    "gauge_components": 997,
+    "zero_sum_rows": 80,
+    "positive": 2265,
+    "negative": 2235,
+    "zero": 1003,
+    "cross_sign_rows": 60,
+    "normalization_rows": 80,
+    "total_frames": 6814,
+    "exact_mismatches": 0,
+    "frames_sha256": "9a700ba04a02c37031da3b42ec5614b6979e26476078f12b51143ede5c605f23",
+    "elf_sha256": "9e77232c7226edd2467fd81c0a2f4cb7bbe39b50ec7f71ce5a45bd90fe92bf14"
+  },
+  "oracle_source_sha256": "7d327b9e33debd5ba23c0dce58314c6b588d3c3dff25553264919d83ecde9db2",
+  "raw_trace_gzip_sha256": "7c9c79ecae32ccc183d5c6c41f7b9699f822b7d01fd390f78d2619383012f6ee",
+  "parts": [
+    {
+      "file": "frames.json.gz.part-000",
+      "bytes": 48000,
+      "sha256": "b9e403c3ff9844d9da8cb2c3b0c3bde0dbb9307272de5fe093194c3c31dd0273"
+    },
+    {
+      "file": "frames.json.gz.part-001",
+      "bytes": 48000,
+      "sha256": "536fda33af91c908e62edc80df36deb319b29ace525cdce625e99065cd3a8fe3"
+    },
+    {
+      "file": "frames.json.gz.part-002",
+      "bytes": 47190,
+      "sha256": "f1f6a5d2f7af7e9df3d0444136e040559f6d4e4a5d46230b867724f72a7f10e7"
+    }
+  ],
+  "dynamic_vjp_symbol_bytes": 580,
+  "mutants": {
+    "mutant-denominator": {
+      "source_sha256": "220d3850dab9c8c9ce8172ec296a7e6ec30e868ae1d769f26564fdb4509ffbff",
+      "rc": 1,
+      "log_sha256": "75ff7c923a17dcc48946a4dfc0e2a88dc42663353af2c8e21ad2f076e7ba15ea",
+      "named_goals": [
+        "goal returns, line 19 : \u27e6result \u2261 s * s \u00d7 1 \u2264 result \u00d7 result \u2264 281466386841600\u27e7 where s = args.s, result = args.s"
+      ]
+    },
+    "mutant-magnitude": {
+      "source_sha256": "bb9c278680b47a1c67bf744399d665b24603260ee5782a0d7cf1d57a0e3de62e",
+      "rc": 1,
+      "log_sha256": "a1d8e7f954d35458b45deed1297c7f5af91aeacb8f326b94210c22f0eac9b006",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 44 : \u27e6a < b \u2192 result \u2261 b - a\u27e7 where a = args.a, b = args.b, result = if-a-b.value",
+        "goal returns-clause-unnamed-4, line 44 : \u27e6result \u2261 0 \u2192 a \u2261 b\u27e7 where a = args.a, b = args.b, result = if-a-b.value"
+      ]
+    },
+    "mutant-quotient": {
+      "source_sha256": "8a1a76ad74cc2149541eaf3d9c4adfb5a027f4807781f235d89464214eb6058c",
+      "rc": 1,
+      "log_sha256": "a2d7edae1bf14874ed1ad87ba550cb70dd3c3fe7ca6414d5f6757f63312b0023",
+      "named_goals": [
+        "goal returns, line 24 : \u27e6result \u2261 w * x * s \u00d7 result \u2264 72054295553376000\u27e7 where w = args.w, x = args.x, s = args.s, result = args.w * args.x"
+      ]
+    },
+    "mutant-sign": {
+      "source_sha256": "fc21534b93c9e93f41dfc400b003688e386ed9f85bbb0ec3c07e2f10b4c12d66",
+      "rc": 1,
+      "log_sha256": "3662d234b50d32d48ca02332d707194b4f3e7577f9ee50f55bad48c9d2cd2d2e",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 35 : \u27e6a < b \u2192 result \u2261 1\u27e7 where a = args.a, b = args.b, result = if-a-b.value",
+        "goal returns-clause-unnamed-3, line 35 : \u27e6b \u2264 a \u2192 result \u2261 0\u27e7 where a = args.a, b = args.b, result = if-a-b.value"
+      ]
+    },
+    "mutant-weight": {
+      "source_sha256": "62b922fd5a6284adb6d554d36957e4a0bf933892c3a4cfb19c32525d48815bc2",
+      "rc": 1,
+      "log_sha256": "25f8d375b616b770705fd4bb1c9b8d7f148bc6c59dea4472b458d5f2ac0e55c3",
+      "named_goals": [
+        "goal returns, line 9 : \u27e6result \u2261 s + w \u00d7 i + 1 \u2264 result \u00d7 result \u2264 65535 * (i + 1)\u27e7 where i = args.i, s = args.s, w = args.w, result = args.s"
+      ]
+    },
+    "mutant-weighted": {
+      "source_sha256": "930e5cd5c76d9ffe220523efb871e5e0862be929bc979696e5642755d9e37396",
+      "rc": 1,
+      "log_sha256": "a45979a3eb20c24a3f9576815bbf71eadce9bbff924e556b4749bbbef7247780",
+      "named_goals": [
+        "goal returns, line 14 : \u27e6result \u2261 p + w * x \u00d7 result \u2264 4294836225 * (i + 1)\u27e7 where i = args.i, p = args.p, w = args.w, x = args.x, result = args.p + args.w"
+      ]
+    }
+  },
+  "cap": "one CPU nice19,4GiB VAS,60s/command and MemAvailable>=6291456KiB"
+}

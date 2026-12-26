@@ -1,0 +1,85 @@
+#![dialect(Rattle)]
+// Bounded exact rational normalized-positive VJP. Positive u16 weights,
+// signed i16 log-weight direction / upstream gradient biased by 32768.
+// No floating point or exp evaluation.
+#[total]
+pub fn weight_step(i:u64,s:u64,w:u64)->u64
+ requires {i < 256 × i ≤ s × s ≤ 65535 * i × 1 ≤ w × w ≤ 65535}
+ ensures {result ≡ s + w × i + 1 ≤ result × result ≤ 65535 * (i + 1)}
+{ s+w }
+#[total]
+pub fn weighted_step(i:u64,p:u64,w:u64,x:u64)->u64
+ requires {i < 256 × p ≤ 4294836225 * i × w ≤ 65535 × x ≤ 65535}
+ ensures {result ≡ p + w * x × result ≤ 4294836225 * (i + 1)}
+{p+w*x}
+#[total]
+pub fn denominator(s:u64)->u64
+ requires {1 ≤ s × s ≤ 16776960}
+ ensures {result ≡ s * s × 1 ≤ result × result ≤ 281466386841600}
+{s*s}
+#[total]
+pub fn term_a(w:u64,x:u64,s:u64)->u64
+ requires {w ≤ 65535 × x ≤ 65535 × 1 ≤ s × s ≤ 16776960}
+ ensures {result ≡ w * x * s × result ≤ 72054295553376000}
+{w*x*s}
+#[total]
+pub fn term_b(w:u64,p:u64)->u64
+ requires {w ≤ 65535 × p ≤ 1099478073600}
+ ensures {result ≡ w * p × result ≤ 72054295553376000}
+{w*p}
+#[total]
+pub fn sign(a:u64,b:u64)->u64
+ ensures {result ≤ 1}
+ ensures {a < b → result ≡ 1}
+ ensures {b ≤ a → result ≡ 0}
+{if a<b{0}else{1}}
+#[total]
+pub fn magnitude(a:u64,b:u64)->u64
+ requires {a ≤ 72054295553376000 × b ≤ 72054295553376000}
+ ensures {result ≤ 72054295553376000}
+ ensures {a < b → result ≡ b - a}
+ ensures {b ≤ a → result ≡ a - b}
+ ensures {result ≡ 0 → a ≡ b}
+ ensures {a ≡ b → result ≡ 0}
+{if a<b{b-a}else{a-b}}
+#[total]
+pub fn signed_relation(a:u64,b:u64)->bool
+ requires {a ≤ 72054295553376000 × b ≤ 72054295553376000}
+ ensures {result ≡ true}
+{let m=magnitude(a,b);if sign(a,b)==1{m+a==b}else{m+b==a}}
+unsafe extern "C" { #[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32; }
+#[total]
+fn read16()->u64
+ ensures {result ≤ 65536}
+{let a=getchar() as u64;let b=getchar() as u64;if a<256&&b<256{256*a+b}else{65536}}
+#[total]
+fn put64(n:u64)->u8{
+ let _x0=putchar(((n/72057594037927936)%256) as u32);
+ let _x1=putchar(((n/281474976710656)%256) as u32);
+ let _x2=putchar(((n/1099511627776)%256) as u32);
+ let _x3=putchar(((n/4294967296)%256) as u32);
+ let _x4=putchar(((n/16777216)%256) as u32);
+ let _x5=putchar(((n/65536)%256) as u32);
+ let _x6=putchar(((n/256)%256) as u32);
+ let _x7=putchar((n%256) as u32);0}
+#[total]
+fn invalid()->u8{let _q=putchar(0);0}
+#[total]
+pub fn vjp(n:u64,j:u64)->u8
+ requires {1 ≤ n × n ≤ 256 × j < n}
+{let mut i:u64=0;let mut s:u64=0;let mut p:u64=0;
+ let mut wj:u64=0;let mut xj:u64=0;
+ while i<n {
+ let w=read16();let x=read16();
+ if w==0||w>65535||x>65535{return invalid();}
+ s=weight_step(i,s,w);p=weighted_step(i,p,w,x);
+ if i==j{wj=w;xj=x;}
+ i+=1;
+ }
+ if getchar()<256{return invalid();}
+ if s==0||s>16776960||p>1099478073600||wj==0||wj>65535||xj>65535{return invalid();}
+ let a=term_a(wj,xj,s);let b=term_b(wj,p);let den=denominator(s);
+ let neg=sign(a,b);let mag=magnitude(a,b);
+ let _v=putchar(1);let _w=put64(wj);let _s=put64(s);let _p=put64(p);let _d=put64(den);let _n=putchar(neg as u32);let _m=put64(mag);0
+}
+fn main()->u8 {let n=read16();let j=read16();if n==0||n>256||j>=n{return invalid();}vjp(n,j)}

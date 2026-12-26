@@ -1,0 +1,17 @@
+{
+  "valid_entries": 5503,
+  "invalid_frames": 1311,
+  "full_rows": 7,
+  "gauge_pairs": 15,
+  "gauge_components": 997,
+  "zero_sum_rows": 80,
+  "positive": 2265,
+  "negative": 2235,
+  "zero": 1003,
+  "cross_sign_rows": 60,
+  "normalization_rows": 80,
+  "total_frames": 6814,
+  "exact_mismatches": 0,
+  "frames_sha256": "9a700ba04a02c37031da3b42ec5614b6979e26476078f12b51143ede5c605f23",
+  "elf_sha256": "9e77232c7226edd2467fd81c0a2f4cb7bbe39b50ec7f71ce5a45bd90fe92bf14"
+}

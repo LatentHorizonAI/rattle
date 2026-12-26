@@ -1,0 +1,178 @@
+
+positive_vjp_native.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+00000000000090c0 <positive_vjp_native::vjp>:
+    90c0:	53                   	push   %rbx
+    90c1:	55                   	push   %rbp
+    90c2:	41 54                	push   %r12
+    90c4:	41 55                	push   %r13
+    90c6:	48 83 ec 38          	sub    $0x38,%rsp
+    90ca:	4c 39 fc             	cmp    %r15,%rsp
+    90cd:	0f 8c 6d 0b 00 00    	jl     9c40 <_overflow>
+    90d3:	48 89 3c 24          	mov    %rdi,(%rsp)
+    90d7:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    90dc:	45 33 e4             	xor    %r12d,%r12d
+    90df:	48 c7 44 24 10 00 00 	movq   $0x0,0x10(%rsp)
+    90e6:	00 00 
+    90e8:	48 c7 44 24 18 00 00 	movq   $0x0,0x18(%rsp)
+    90ef:	00 00 
+    90f1:	48 c7 44 24 20 00 00 	movq   $0x0,0x20(%rsp)
+    90f8:	00 00 
+    90fa:	48 c7 44 24 28 00 00 	movq   $0x0,0x28(%rsp)
+    9101:	00 00 
+    9103:	4c 3b 24 24          	cmp    (%rsp),%r12
+    9107:	0f 83 d9 00 00 00    	jae    91e6 <positive_vjp_native::vjp+0x126>
+    910d:	e8 ae 02 00 00       	call   93c0 <positive_vjp_native::getchar::adapter>
+    9112:	48 8b d8             	mov    %rax,%rbx
+    9115:	8b eb                	mov    %ebx,%ebp
+    9117:	e8 a4 02 00 00       	call   93c0 <positive_vjp_native::getchar::adapter>
+    911c:	4c 8b d0             	mov    %rax,%r10
+    911f:	41 8b ca             	mov    %r10d,%ecx
+    9122:	81 fb 00 01 00 00    	cmp    $0x100,%ebx
+    9128:	73 14                	jae    913e <positive_vjp_native::vjp+0x7e>
+    912a:	41 81 fa 00 01 00 00 	cmp    $0x100,%r10d
+    9131:	73 0b                	jae    913e <positive_vjp_native::vjp+0x7e>
+    9133:	48 c1 e5 08          	shl    $0x8,%rbp
+    9137:	48 8d 5c 0d 00       	lea    0x0(%rbp,%rcx,1),%rbx
+    913c:	eb 05                	jmp    9143 <positive_vjp_native::vjp+0x83>
+    913e:	bb 00 00 01 00       	mov    $0x10000,%ebx
+    9143:	e8 78 02 00 00       	call   93c0 <positive_vjp_native::getchar::adapter>
+    9148:	48 8b e8             	mov    %rax,%rbp
+    914b:	44 8b ed             	mov    %ebp,%r13d
+    914e:	e8 6d 02 00 00       	call   93c0 <positive_vjp_native::getchar::adapter>
+    9153:	4c 8b d0             	mov    %rax,%r10
+    9156:	41 8b ca             	mov    %r10d,%ecx
+    9159:	81 fd 00 01 00 00    	cmp    $0x100,%ebp
+    915f:	73 14                	jae    9175 <positive_vjp_native::vjp+0xb5>
+    9161:	41 81 fa 00 01 00 00 	cmp    $0x100,%r10d
+    9168:	73 0b                	jae    9175 <positive_vjp_native::vjp+0xb5>
+    916a:	49 c1 e5 08          	shl    $0x8,%r13
+    916e:	49 8d 6c 0d 00       	lea    0x0(%r13,%rcx,1),%rbp
+    9173:	eb 05                	jmp    917a <positive_vjp_native::vjp+0xba>
+    9175:	bd 00 00 01 00       	mov    $0x10000,%ebp
+    917a:	48 85 db             	test   %rbx,%rbx
+    917d:	74 12                	je     9191 <positive_vjp_native::vjp+0xd1>
+    917f:	48 81 fb ff ff 00 00 	cmp    $0xffff,%rbx
+    9186:	77 09                	ja     9191 <positive_vjp_native::vjp+0xd1>
+    9188:	48 81 fd ff ff 00 00 	cmp    $0xffff,%rbp
+    918f:	76 14                	jbe    91a5 <positive_vjp_native::vjp+0xe5>
+    9191:	33 ff                	xor    %edi,%edi
+    9193:	e8 78 02 00 00       	call   9410 <positive_vjp_native::putchar::adapter>
+    9198:	33 c0                	xor    %eax,%eax
+    919a:	48 83 c4 38          	add    $0x38,%rsp
+    919e:	41 5d                	pop    %r13
+    91a0:	41 5c                	pop    %r12
+    91a2:	5d                   	pop    %rbp
+    91a3:	5b                   	pop    %rbx
+    91a4:	c3                   	ret
+    91a5:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    91aa:	48 03 c3             	add    %rbx,%rax
+    91ad:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    91b2:	48 8b cb             	mov    %rbx,%rcx
+    91b5:	48 0f af cd          	imul   %rbp,%rcx
+    91b9:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    91be:	48 03 c1             	add    %rcx,%rax
+    91c1:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    91c6:	4c 3b 64 24 08       	cmp    0x8(%rsp),%r12
+    91cb:	75 0a                	jne    91d7 <positive_vjp_native::vjp+0x117>
+    91cd:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    91d2:	48 89 6c 24 28       	mov    %rbp,0x28(%rsp)
+    91d7:	4d 8d 64 24 01       	lea    0x1(%r12),%r12
+    91dc:	4c 3b 24 24          	cmp    (%rsp),%r12
+    91e0:	0f 82 27 ff ff ff    	jb     910d <positive_vjp_native::vjp+0x4d>
+    91e6:	e8 d5 01 00 00       	call   93c0 <positive_vjp_native::getchar::adapter>
+    91eb:	4c 8b d0             	mov    %rax,%r10
+    91ee:	41 81 fa 00 01 00 00 	cmp    $0x100,%r10d
+    91f5:	73 14                	jae    920b <positive_vjp_native::vjp+0x14b>
+    91f7:	33 ff                	xor    %edi,%edi
+    91f9:	e8 12 02 00 00       	call   9410 <positive_vjp_native::putchar::adapter>
+    91fe:	33 c0                	xor    %eax,%eax
+    9200:	48 83 c4 38          	add    $0x38,%rsp
+    9204:	41 5d                	pop    %r13
+    9206:	41 5c                	pop    %r12
+    9208:	5d                   	pop    %rbp
+    9209:	5b                   	pop    %rbx
+    920a:	c3                   	ret
+    920b:	48 83 7c 24 10 00    	cmpq   $0x0,0x10(%rsp)
+    9211:	74 3d                	je     9250 <positive_vjp_native::vjp+0x190>
+    9213:	48 81 7c 24 10 00 ff 	cmpq   $0xffff00,0x10(%rsp)
+    921a:	ff 00 
+    921c:	77 32                	ja     9250 <positive_vjp_native::vjp+0x190>
+    921e:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    9223:	49 bb 00 01 00 fe ff 	movabs $0xfffe000100,%r11
+    922a:	00 00 00 
+    922d:	49 3b c3             	cmp    %r11,%rax
+    9230:	77 1e                	ja     9250 <positive_vjp_native::vjp+0x190>
+    9232:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    9238:	74 16                	je     9250 <positive_vjp_native::vjp+0x190>
+    923a:	48 81 7c 24 20 ff ff 	cmpq   $0xffff,0x20(%rsp)
+    9241:	00 00 
+    9243:	77 0b                	ja     9250 <positive_vjp_native::vjp+0x190>
+    9245:	48 81 7c 24 28 ff ff 	cmpq   $0xffff,0x28(%rsp)
+    924c:	00 00 
+    924e:	76 14                	jbe    9264 <positive_vjp_native::vjp+0x1a4>
+    9250:	33 ff                	xor    %edi,%edi
+    9252:	e8 b9 01 00 00       	call   9410 <positive_vjp_native::putchar::adapter>
+    9257:	33 c0                	xor    %eax,%eax
+    9259:	48 83 c4 38          	add    $0x38,%rsp
+    925d:	41 5d                	pop    %r13
+    925f:	41 5c                	pop    %r12
+    9261:	5d                   	pop    %rbp
+    9262:	5b                   	pop    %rbx
+    9263:	c3                   	ret
+    9264:	48 8b 4c 24 20       	mov    0x20(%rsp),%rcx
+    9269:	48 0f af 4c 24 28    	imul   0x28(%rsp),%rcx
+    926f:	48 0f af 4c 24 10    	imul   0x10(%rsp),%rcx
+    9275:	48 8b 54 24 20       	mov    0x20(%rsp),%rdx
+    927a:	48 0f af 54 24 18    	imul   0x18(%rsp),%rdx
+    9280:	4c 8b 64 24 10       	mov    0x10(%rsp),%r12
+    9285:	4c 0f af 64 24 10    	imul   0x10(%rsp),%r12
+    928b:	48 3b ca             	cmp    %rdx,%rcx
+    928e:	bd 00 00 00 00       	mov    $0x0,%ebp
+    9293:	40 0f 92 c5          	setb   %bpl
+    9297:	48 8b f2             	mov    %rdx,%rsi
+    929a:	48 2b f1             	sub    %rcx,%rsi
+    929d:	48 8b f9             	mov    %rcx,%rdi
+    92a0:	48 2b fa             	sub    %rdx,%rdi
+    92a3:	48 3b ca             	cmp    %rdx,%rcx
+    92a6:	b9 00 00 00 00       	mov    $0x0,%ecx
+    92ab:	0f 92 c1             	setb   %cl
+    92ae:	84 c9                	test   %cl,%cl
+    92b0:	48 8b df             	mov    %rdi,%rbx
+    92b3:	48 0f 45 de          	cmovne %rsi,%rbx
+    92b7:	bf 01 00 00 00       	mov    $0x1,%edi
+    92bc:	e8 4f 01 00 00       	call   9410 <positive_vjp_native::putchar::adapter>
+    92c1:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+    92c6:	e8 45 00 00 00       	call   9310 <positive_vjp_native::put64>
+    92cb:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    92d0:	e8 3b 00 00 00       	call   9310 <positive_vjp_native::put64>
+    92d5:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+    92da:	e8 31 00 00 00       	call   9310 <positive_vjp_native::put64>
+    92df:	49 8b fc             	mov    %r12,%rdi
+    92e2:	e8 29 00 00 00       	call   9310 <positive_vjp_native::put64>
+    92e7:	48 8b fd             	mov    %rbp,%rdi
+    92ea:	e8 21 01 00 00       	call   9410 <positive_vjp_native::putchar::adapter>
+    92ef:	48 8b fb             	mov    %rbx,%rdi
+    92f2:	e8 19 00 00 00       	call   9310 <positive_vjp_native::put64>
+    92f7:	33 c0                	xor    %eax,%eax
+    92f9:	48 83 c4 38          	add    $0x38,%rsp
+    92fd:	41 5d                	pop    %r13
+    92ff:	41 5c                	pop    %r12
+    9301:	5d                   	pop    %rbp
+    9302:	5b                   	pop    %rbx
+    9303:	c3                   	ret

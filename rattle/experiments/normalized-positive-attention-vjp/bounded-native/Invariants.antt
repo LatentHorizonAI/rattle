@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ◌≤◌, ◌<◌, ◌-◌, ◌*◌
+from std.Path use ◌≡◌
+from Rattle.positive_vjp_native.crate.given use vjp-given
+abbrev pub vjp {𝓁} : vjp-given {𝓁, _}
+vjp = record {
+ loop-i = λ now. (1 ≤ now.n) × (now.n ≤ 256) × (now.j < now.n) × (now.i ≤ now.n) × (now.i ≤ now.s) × (now.s ≤ 65535 * now.i) × (now.p ≤ 4294836225 * now.i) × (now.wj ≤ 65535) × (now.xj ≤ 65535) × ((now.j < now.i) → 1 ≤ now.wj);
+ loop-i-measure = λ now. now.n - now.i
+}
