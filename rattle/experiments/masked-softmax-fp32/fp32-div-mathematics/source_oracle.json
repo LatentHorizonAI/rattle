@@ -1,0 +1,10 @@
+{
+  "source_sha256": "30c72f36d46e9e5e3f92d6b21eb448496e43aa7a5d1627fcf5cc92111163a5bf",
+  "lead_thresholds": 23,
+  "power_values": 25,
+  "branch_checks": 19,
+  "independent_Fraction_pairs": 2048,
+  "reciprocal_supplied_error_cases": 256,
+  "t128_control": true,
+  "physical_gpu": false
+}
