@@ -1,0 +1,9 @@
+error: write the implicit argument {n} of `mul-le-mul_left` at 1109:7, which no tactic chooses; give that argument as `mul-le-mul_left {n = …}` ({m} beside it is not determined yet either, and may need the same)
+    --> OddCancellation.antt:1109:26
+     |
+1109 |       mul-le-mul_left m (grind_qf (parity_bound side)),
+     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?2 (the implicit argument {n} of `mul-le-mul_left`)
+
+found 1 error
