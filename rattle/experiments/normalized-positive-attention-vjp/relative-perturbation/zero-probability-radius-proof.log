@@ -1,0 +1,15 @@
+error: as printed, the two types differ only where one has `probability_radius a b w S × Bound (inv T * v + neg (inv S * w)) (probability_radius a b w S)` (expected), right after `𝟘 ≤`
+   --> mutants/zero-probability-radius/Attention.antt:523:5
+    |
+523 |     envelope_diff (inv S * w) (inv T * v) (inv (b * S) * (a * w)) (inv (a * S) * (b * w))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)) × Bound (inv T * v + neg (inv S * w)) (inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)))` (found)
+      computed as far as they go, the two types differ only where one has `0 // 1 × (neg (0 // 1) ≤ inv T * v + neg (inv S * w) × inv T * v + neg (inv S * w) ≤ 0 // 1)`
+      (expected) and the other has `inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)) × (neg (inv (a * S) * (b * w) + neg (inv (b * S…[73 bytes]… w) ≤ inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)))`
+      (found)
+      `inv`, `neg`, `◌*◌`, `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `𝟘 ≤ probability_radius a b w S × Bound (inv T * v + neg (inv S * w)) (probability_radius a b w S)`
+      but this has type `𝟘 ≤ inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)) × Bound (inv T * v + neg (inv S * w)) (inv (a * S) * (b * w) + neg (inv (b * S) * (a * w)))`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
