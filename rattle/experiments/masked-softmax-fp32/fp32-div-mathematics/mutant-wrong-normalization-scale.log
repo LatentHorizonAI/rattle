@@ -1,0 +1,60 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> mutant-wrong-normalization-scale.antt:1021:121
+     |
+1021 |     (grind_qf dp,grind_qf Db,below,lead_same_bin_upper A D l fa Df,grind_qf hA,grind_qf (hr,hl),ap (λ t. A * B * t) e ∙ grind_qf)
+     |                                                                                                                         ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `A * B * (pow2 k * pow2 24) ≡ A * D * pow2 23`, at `A * B * (pow2 k * 16777216)` = `1180591620717411303424`, `A * D` = `70368744177664`, `D` = `8388608`, `pow2 k` = `1`, `A` = `8388608`, `B` = `8388608`, `l` = `23`, `r` = `23`, `k` = `0`, `pow2 (k + 24)` = `16777216`, `pow2 k * B` = `8388608`, `pow2 k * B * A` = `70368744177664`, and
+        25 more terms
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutant-wrong-normalization-scale.antt:1025:78
+     |
+1025 |     (hb,grind_qf hB,grind_qf (fa.0,fb.1),grind_qf below,grind_qf hA,grind_qf,grind_qf)
+     |                                                                              ^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `2 * A * B * pow2 23 ≡ A * B * pow2 23`, at `2 * A * B` = `2`, `A * B` = `1`, `A` = `2`, `B` = `3`, `pow2 l` = `2`, `l` = `0`. It knows nothing more about `A * B`, `2 * A * B`, `pow2 l`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> mutant-wrong-normalization-scale.antt:1041:127
+     |
+1041 |     (grind_qf dp,grind_qf Db,grind_qf (dd,fa.0),grind_qf (above,twice),grind_qf hA,grind_qf (hr,hl),ap (λ t. A * B * t) rel ∙ grind_qf)
+     |                                                                                                                               ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `A * B * (pow2 (k - 1) * pow2 24) ≡ A * D * pow2 23`, at `A * B * (pow2 (k - 1) * 16777216)` = `590296091833682362368`, `A * D` = `35184388866048`, `D` = `4194306`, `pow2 (k - 1)` = `2`, `A * B` = `17592194433024`, `A` = `8388608`, `B` = `2097153`, `l` = `23`, `r` = `21`, `k` = `2`, `k - 1` = `1`, `pow2 (k + 23)` = `33554432`, and 30
+        more terms
+
+error: as printed, the two types differ only where one has `23` (expected), right after `A * pow2 (r - l) * B * pow2 (24 - (r - l)) ≡ A * B * pow2`, and the other has `24` (found)
+    --> mutant-wrong-normalization-scale.antt:1052:80
+     |
+1052 |     (hb,grind_qf hB,below,lead_same_bin_upper N B r nf fb,grind_qf nb,grind_qf,rr ∙ ap (λ t. A * B * t) rel)
+     |                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `8388608` (expected) and the other has `16777216` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `A * pow2 (r - l) * B * pow2 (24 - (r - l)) ≡ A * B * pow2 23`, but this has type `A * pow2 (r - l) * B * pow2 (24 - (r - l)) ≡ A * B * pow2 24`
+      `pow2 (r - l)` computes no further: `pow2` matches on `r - l`; `pow2 (24 - (r - l))` computes no further: `pow2` matches on `24 - (r - l)`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> mutant-wrong-normalization-scale.antt:1063:113
+     |
+1063 |     (hb,grind_qf hB,grind_qf (fb.1,nf.0),grind_qf above,grind_qf nb,grind_qf,rr ∙ ap (λ t. 2 * A * B * t) rel ∙ grind_qf)
+     |                                                                                                                 ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `2 * A * B * pow2 23 ≡ A * B * pow2 23`, at `2 * A * B` = `1040`, `A * B` = `520`, `A` = `8`, `B` = `65`, `l` = `3`, `r` = `6`, `k` = `3`, `N` = `64`, `2 * N * B` = `8320`, `23 - k` = `20`, `2 * N * B * pow2 (23 - k)` = `8724152320`, `pow2 k * pow2 (23 - k)` = `8388608`, and 5 more terms
+
+error: as printed, the two types differ only where one has `pow2 24 * pow2 (ea + 124) ≡ ?2 A B n d rb ea eb nr hae hea hbe heb ht` (expected), right after `A * d *`
+    --> mutant-wrong-normalization-scale.antt:1083:34
+     |
+1083 |     ap (λ t. A * t * d) L ∙ a1 ∙ sym rr ∙ b1 ∙ ap (λ t. B * n * t) (sym R) ∙ b2
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `pow2 23 * pow2 (ea + 124) ≡ B * pow2 (eb - 1) * n * pow2 (native_t rb ea eb - 129)` (found)
+      expected type `A * d * pow2 24 * pow2 (ea + 124) ≡ ?2 A B n d rb ea eb nr hae hea hbe heb ht`
+      but this has type `A * d * pow2 23 * pow2 (ea + 124) ≡ B * pow2 (eb - 1) * n * pow2 (native_t rb ea eb - 129)`
+      here `?2` is the implicit argument {c} of `◌∙◌` (introduced at 1083:29)
+
+error: as printed, the two types differ only where one has `pow2 24 * pow2 (eb - 1 - rb) ≡ ?3 A B n d rb ea eb nr hae hea hbe heb ht` (expected), right after `A * d *`
+    --> mutant-wrong-normalization-scale.antt:1099:39
+     |
+1099 |     a1 ∙ ap (λ t. A * d * t) L ∙ a2 ∙ sym rr ∙ b1 ∙ ap (λ t. B * t * n) (sym R)
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `pow2 23 * pow2 (eb - 1 - rb) ≡ B * pow2 (eb - 1) * n` (found)
+      expected type `A * d * pow2 24 * pow2 (eb - 1 - rb) ≡ ?3 A B n d rb ea eb nr hae hea hbe heb ht`, but this has type `A * d * pow2 23 * pow2 (eb - 1 - rb) ≡ B * pow2 (eb - 1) * n`
+      here `?3` is the implicit argument {c} of `◌∙◌` (introduced at 1099:34)
+
+found 7 errors
