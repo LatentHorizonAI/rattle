@@ -1,0 +1,34 @@
+error: `exp_point` has goals that its tactic doesn't prove
+  --> <stage>/mutant-cutoff-out-of-bound.rt:96:1
+   |
+96 | pub fn exp_point(u:u64,up:bool)->u64
+   | ^
+      this-call : ThisCall
+      args : { u : ℕ; up : Bool; }
+      ranges : { u : args.u < (2 ^ 64); }
+      if-u-eq0 : { is : args.u ≡ 0; }
+      -- no longer known: if-u-eq0
+      if-u-eq0 : { is : ¬ (args.u ≡ 0); }
+      if-u-ge13510798882111488 : { is : 13510798882111488 ≤ args.u; }
+      if-up : { value : ℕ; branch :
+      | inl way
+        if-up : { is : args.up ≡ true; }
+        value-is : if-up.value ≡ 2
+      | inr way
+        if-up : { is : args.up ≡ false; }
+        value-is : if-up.value ≡ 0
+      }
+      ranges-if-up : { value : if-up.value < (2 ^ 64); }
+    goal returns-then-u-ge13510798882111488-clause-unnamed-4, line 103 : ⟦13510798882111488 ≤ u → result ≤ 1⟧ where u = args.u, result = if-up.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.if-up.value 1`, at `known.if-up.value` = `2`, `known.args.u` = `13510798882111488`, `known.args.up` = `std.Bool.true`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use exp_point-returns-then-u-ge13510798882111488-clause-unnamed-4-goal
+      pub exp_point-returns-then-u-ge13510798882111488-clause-unnamed-4 {𝓁} : exp_point-returns-then-u-ge13510798882111488-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      exp_point-returns-then-u-ge13510798882111488-clause-unnamed-4 known = grind_qf
+
+found 1 error

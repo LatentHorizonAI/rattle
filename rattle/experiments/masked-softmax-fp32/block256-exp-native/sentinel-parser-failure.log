@@ -1,0 +1,31 @@
+error: `∨` is not in scope; `∨` joins cofibrations: a sum of types is a data type, as a library's `A ⊎ B`
+  --> <stage>/row_cert.rt:14:36
+   |
+14 |  ensures {result ≤ 281474976710656 ∨ result ≡ 9223372036854775808}
+   |                                    ^
+
+error: `∨` is not in scope; `∨` joins cofibrations: a sum of types is a data type, as a library's `A ⊎ B`
+  --> <stage>/row_cert.rt:27:36
+   |
+27 |  ensures {result ≤ 281474976710656 ∨ result ≡ 9223372036854775808}
+   |                                    ^
+
+error: `∨` is not in scope; `∨` joins cofibrations: a sum of types is a data type, as a library's `A ⊎ B`
+  --> <stage>/row_cert.rt:35:66
+   |
+35 |  ensures {(281474976710656 ≤ result × result ≤ 5629499534213120) ∨ result ≡ 9223372036854775808}
+   |                                                                  ^
+
+error: `∨` is not in scope; `∨` joins cofibrations: a sum of types is a data type, as a library's `A ⊎ B`
+  --> <stage>/row_cert.rt:60:36
+   |
+60 |  ensures {result ≤ 281474976710656 ∨ result ≡ 9223372036854775808}
+   |                                    ^
+
+error: `∨` is not in scope; `∨` joins cofibrations: a sum of types is a data type, as a library's `A ⊎ B`
+  --> <stage>/row_cert.rt:93:36
+   |
+93 |  ensures {result ≤ 281474976710656 ∨ result ≡ 9223372036854775808}
+   |                                    ^
+
+found 5 errors

@@ -1,0 +1,10 @@
+{
+  "frame_hex": "0000300000000000000030000000000000",
+  "correct": "00000000000000000100000000000000",
+  "mutant": "00000000000000000000000000000000",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "f6dc75dc7d668fc3cadf77ea81fb1067a99a85f6a701b2bcaf2bbd118235223f",
+  "reason": "strict positivity of real exp(-48) rules out the zero upper endpoint; local range/anchor contracts insufficient"
+}

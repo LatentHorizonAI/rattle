@@ -1,0 +1,35 @@
+{
+  "hashes": {
+    "row_cert.rt": "690069319f02d56be02b7dec111c3dee5a5d72ec104f610db72c8c0fb2be8025",
+    "row_cert.elf": "a878bdcc3eaf2a0cb0e5d0e1bc489f2ec73aa1dd685c2f8090cc0e15fcf6da69",
+    "row_cert.theorem": "0e5d4b3b55f8750b8122079306eb054529a9fdf2973559427f9cd957c2cc60a0",
+    "row_cert.typing": "64b2528893039ca3d9657a42fcb413dbe5b8224ce6ca4c0df27029bd736733be",
+    "oracle.py": "7c9603e1b4e9eca84c14848fe59a080c95603094c8ca3152a9af3e65c33db37f",
+    "exp_frames.json": "13b0346c1248f37c8cafcbb9a2f4d58c3d3f23e11bcbf63913a40f0a68fd3c7d",
+    "oracle.json": "7cf761914a3ec5d7f75a3e2311902827e881236eb1f567efa7cab59aaa50eaf3",
+    "ExpProof.antt": "d04784b506bfcda3a8121d159a924e75fc2c15d2431d200754da87cb07601644",
+    "first.rt": "86dae8ec5a5e29c40f420bd394791ff94a32a42a5de59c723d7ba55f4422b88d",
+    "first.elf": "e2500a06ef57446b84ffcad2e65e330d8b896796db5814bceef248b466deca61",
+    "first-oracle.json": "7cf761914a3ec5d7f75a3e2311902827e881236eb1f567efa7cab59aaa50eaf3",
+    "semantic-cutoff/row_cert.elf": "f6dc75dc7d668fc3cadf77ea81fb1067a99a85f6a701b2bcaf2bbd118235223f"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "floor-ceil": 1,
+    "zero-anchor": 1,
+    "cutoff-out-of-bound": 1
+  },
+  "semantic_cutoff_local": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "independent_oracle": "rejected"
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}

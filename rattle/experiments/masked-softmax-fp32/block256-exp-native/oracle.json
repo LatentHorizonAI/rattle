@@ -1,0 +1,105 @@
+{
+  "primary_captured": 3072,
+  "total_frames": 3627,
+  "accepted": 3622,
+  "rejected": 5,
+  "malformed": [
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "f0d278eacbee4eeac1f3cc75d5efda8dc5dff129bed3da9ad3b0e11fc64ae910",
+    "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+    "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4"
+  ],
+  "max_interval_width_units": 2533,
+  "captured_max_interval_width_units": 19,
+  "rows": [
+    {
+      "row": 0,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 1,
+      "max_width_units": 1
+    },
+    {
+      "row": 1,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 1,
+      "max_width_units": 1
+    },
+    {
+      "row": 2,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 256,
+      "max_width_units": 0
+    },
+    {
+      "row": 3,
+      "lanes": 256,
+      "cutoff_class": 128,
+      "unit_exact": 128,
+      "max_width_units": 1
+    },
+    {
+      "row": 4,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 64,
+      "max_width_units": 19
+    },
+    {
+      "row": 5,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 256,
+      "max_width_units": 0
+    },
+    {
+      "row": 6,
+      "lanes": 256,
+      "cutoff_class": 0,
+      "unit_exact": 256,
+      "max_width_units": 0
+    },
+    {
+      "row": 7,
+      "lanes": 256,
+      "cutoff_class": 69,
+      "unit_exact": 1,
+      "max_width_units": 7
+    },
+    {
+      "row": 8,
+      "lanes": 256,
+      "cutoff_class": 68,
+      "unit_exact": 1,
+      "max_width_units": 13
+    },
+    {
+      "row": 9,
+      "lanes": 256,
+      "cutoff_class": 57,
+      "unit_exact": 1,
+      "max_width_units": 17
+    },
+    {
+      "row": 10,
+      "lanes": 256,
+      "cutoff_class": 63,
+      "unit_exact": 1,
+      "max_width_units": 18
+    },
+    {
+      "row": 11,
+      "lanes": 256,
+      "cutoff_class": 54,
+      "unit_exact": 1,
+      "max_width_units": 18
+    }
+  ],
+  "frames_sha256": "13b0346c1248f37c8cafcbb9a2f4d58c3d3f23e11bcbf63913a40f0a68fd3c7d",
+  "cutoff": "u>=48 gives [0,2^-48] conditional on exp monotonicity/addition/exp1>=2",
+  "analytic_assumptions": "real exp is supremum of positive Taylor partial sums; addition law; monotonicity; standard reciprocal law",
+  "independent_rational_reference": "37-term positive Taylor, upper next-term*2, directed 192-bit reciprocal and squaring"
+}
