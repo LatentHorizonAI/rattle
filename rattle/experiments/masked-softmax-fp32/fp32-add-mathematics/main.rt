@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.finite32_add_gap.specs.Rne use format_gap, small_quarter, small_far, far_strict_nearest_add, far_strict_nearest_sub, far_small_lt_big, align_value, align_bound, aligned_magnitude_bound, aligned_sign_bound, exact_aligned_signed_sum, exact_cancel_positive_zero, aligned_normal_right_grid, aligned_normal_left_exact, aligned_subnormal_exact, aligned_early_overflow, lead56_correct, d24_odd_tie, d25_sub_counterexample, d25_sub_predecessor_distance, far_native_add, far_native_sub, far_opposite_sign };
+#[total]
+pub fn main() -> u8 { 42 }
