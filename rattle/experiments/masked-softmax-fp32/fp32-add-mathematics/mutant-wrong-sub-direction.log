@@ -1,0 +1,15 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-wrong-sub-direction.antt:949:30
+    |
+949 |     ∙ ap (λ t. neg (nat t)) (grind_qf less)
+    |                              ^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `diff x y ≡ add_magnitude_case x y (inl less)`, at `y - x` = `1`, `x - y` = `0`, `y` = `1`, `x` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-wrong-sub-direction.antt:957:88
+    |
+957 |     add_comm (neg (nat x)) (nat y) ∙ exact_gap_direction x y (grind_qf less) ∙ ap nat (grind_qf less)
+    |                                                                                        ^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `diff x y ≡ add_magnitude_case x y (inl less)`, at `y - x` = `1`, `x - y` = `0`, `y` = `1`, `x` = `0`
+
+found 2 errors
