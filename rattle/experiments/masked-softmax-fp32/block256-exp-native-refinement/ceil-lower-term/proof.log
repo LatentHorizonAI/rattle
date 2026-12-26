@@ -1,0 +1,17 @@
+error: expected type `Floors (tl *n xl /n Q48) (suc k) (grid_term_lo tl xl k)`, but this has type `Floors (tl *n xl /n Q48) (suc k) (tl *n xl /n Q48 /n suc k)`
+    --> ceil-lower-term/Attention.antt:1920:8
+     |
+1920 |       (floor_cover ((tl *n xl) /n Q48) (suc k) grind_qf) (ceil_cover (ceilN (th *n xh) Q48) (suc k) grind_qf)
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `(tl *n xl /n 281474976710656 +n (suc k -n 1)) /n suc k *n suc k ≤n tl *n xl /n 281474976710656`
+      (expected) and the other has `tl *n xl /n 281474976710656 /n suc k *n suc k ≤n tl *n xl /n 281474976710656` (found)
+
+error: expected type `Floors (t *n a /n Q48) (suc k) (grid_term_lo t a k)`, but this has type `Floors (t *n a /n Q48) (suc k) (t *n a /n Q48 /n suc k)`
+    --> ceil-lower-term/Attention.antt:2025:82
+     |
+2025 |     range_floor_upper p (suc k) (grid_term_lo t a k) grind_qf (grind_qf (h,h1)) (floor_cover p (suc k) grind_qf)
+     |                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `(t *n a /n 281474976710656 +n (suc k -n 1)) /n suc k *n suc k ≤n t *n a /n 281474976710656`
+      (expected) and the other has `t *n a /n 281474976710656 /n suc k *n suc k ≤n t *n a /n 281474976710656` (found)
+
+found 2 errors
