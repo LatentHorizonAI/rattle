@@ -1,0 +1,7 @@
+error: `zero_of_le` is not in scope; did you mean `zero-le`? If so, add `from Prim.Native.Nat use zero-le`
+  --> Butterfly.antt:31:48
+   |
+31 | select_pair zero l c h = subst PairFacts (sym (zero_of_le l h)) c
+   |                                                ^^^^^^^^^^
+
+found 1 error
