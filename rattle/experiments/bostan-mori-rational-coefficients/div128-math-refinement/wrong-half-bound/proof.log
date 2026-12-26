@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/div128-math-v2.0O6ViY/wrong-half-bound/Field.antt:169:5
+    |
+169 |     grind_qf (m,div-add-mod' b r,mod-lt b hr)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `3 * (b % r) < b`, at `b % r` = `1`, `b` = `3`, `r` = `2`, `q` = `1`, `q * r` = `2`, `r * q` = `2`
+
+found 1 error
