@@ -1,0 +1,8 @@
+error: use a typed `let`, or give the enclosing definition a signature — a λ needs a type here
+    --> Butterfly.antt:1289:13
+     |
+1289 |     let t = λ j. g j *q p j +q neg (p j *q d) in
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      it can state its own only if each binder is a name with a type, `λ (x : A). …`, and neither a binder nor the body is a dimension, a cofibration or a proof of one
+
+found 1 error
