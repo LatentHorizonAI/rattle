@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/div128-math-v2.0O6ViY/wrong-coprime-value/Field.antt:205:5
+    |
+205 |     grind_qf (cle,cp)
+    |     ^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `c ≡ 2`, at `c` = `1`, `d` = `2`, `g` = `2`, `c * g` = `2`, `d / g` = `1`, `d / g * g` = `2`, `g * (d / g)` = `2`, `d / 1` = `2`, `n` = `0`, `n / g` = `0`, `n / g * g` = `0`, `d % g` = `0`, and 5 more terms
+
+found 1 error
