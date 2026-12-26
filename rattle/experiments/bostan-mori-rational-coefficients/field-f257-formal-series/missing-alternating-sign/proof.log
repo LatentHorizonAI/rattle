@@ -1,0 +1,17 @@
+error: as printed, the two types differ only where one has `paired_sum xs ys 0 j` (expected), right after `alternating_sum xs ys 1 j true ≡`, and the other has `alternating_sum xs ys 1 j true` (found)
+   --> <workspace>/f257-formal-series.gq02a2/missing-alternating-sign/Field.antt:873:37
+    |
+873 | alternating_to_pairs xs ys zero j = refl
+    |                                     ^^^^
+      computed as far as they go, the two types differ only where one has `257 - (at xs 0).0 * (at ys (suc j)).0 % 257` (expected) and the other has `(at xs 0).0 * (at ys (suc j)).0` (found), in 2 places
+      expected type `alternating_sum xs ys 1 j true ≡ paired_sum xs ys 0 j`, but this has type `alternating_sum xs ys 1 j true ≡ alternating_sum xs ys 1 j true`
+      compared part by part, the two types first differ where one has `0 + 257 - (at xs 0 *f at ys (suc j)).0` (expected) and the other has `(at xs 0).0 * (at ys (suc j)).0` (found)
+
+error: expected type `a *f signed_term b false ≡ signed_term (a *f b) false`, but this has type `a *f negC b ≡ negC (a *f b)`
+    --> <workspace>/f257-formal-series.gq02a2/missing-alternating-sign/Field.antt:1117:22
+     |
+1117 | sign_mul a b false = c_mul_neg a b
+     |                      ^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `b.0` (expected) and the other has `((257 - b.0) % 257)` (found)
+
+found 2 errors
