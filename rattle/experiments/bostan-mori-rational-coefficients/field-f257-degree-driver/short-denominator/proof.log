@@ -1,0 +1,18 @@
+error: as printed, the two types differ only where one has `degree_step_q q` (expected), right after `at (`, and the other has `take_series (project (denominator q) 0) (length q)` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/short-denominator/Field.antt:1651:5
+     |
+1651 |     take_global (project (denominator q) zero) (length q) (degree_q_support q) k
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `length q - 1` (expected) and the other has `length q` (found)
+      expected type `at (degree_step_q q) k ≡ project (denominator q) 0 k`, but this has type `at (take_series (project (denominator q) 0) (length q)) k ≡ project (denominator q) 0 k`
+      `length q` computes no further: `length` matches on `q`
+
+error: computed as far as they go, the two types differ only where one has `length q - 1` (expected) and the other has `length q` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/short-denominator/Field.antt:1661:6
+     |
+1661 |      take_length (project (denominator q) zero) (length q))
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `length (degree_step_q q) ≡ length q`, but this has type `length (take_series (project (denominator q) 0) (length q)) ≡ length q`
+      `length q` computes no further: `length` matches on `q`
+
+found 2 errors
