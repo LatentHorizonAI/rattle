@@ -1,0 +1,43 @@
+{
+  "scope": "Exact complement normalization and signed VJP interval semantics for all admissible rational values; pinned native source/trace, not compiled body or physical SFU",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "source_sha256": "81ae4db91f7c0f2da54fcdf178ea09cdf2f9b36b7bd0a700e9f9f4438c6c776f",
+  "theorem_sha256": "8e906c0fb7a61a320986bd3eec36e1537b3daed56147ac886adba3299c847729",
+  "typing_sha256": "d530ce73ac859f4ae6385cfa3640ae1615a63010b8545c0bd9449b1d94625ed9",
+  "elf_sha256": "828b19a5b63326cc30b50920d28b5a39696569250c7b11aafe9a7e22a9576c69",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "native_smoke": 42,
+  "mutants": {
+    "semantic-upper-denominator": 1,
+    "missing-positive-anchor": 1,
+    "floor-upper-ratio": 1,
+    "negative-signed-upper": 1,
+    "wrong-center-endpoint": 1
+  },
+  "oracle": {
+    "actual_semantic_mutant_local_rc0": true,
+    "additional_feasible_gradient_checks": 34008,
+    "additional_rows": 256,
+    "captured_extremizer_checks": 6144,
+    "captured_feasible_gradient_checks": 12288,
+    "captured_lanes": 3072,
+    "captured_rows": 12,
+    "captured_zero_lower": 733,
+    "feasible_witness": "1/3",
+    "feasible_wrong_upper": "14073748835533/70368744177664",
+    "max_captured_probability_width_ticks": 256,
+    "negative_controls": 5,
+    "normalizer_accepted": 3328,
+    "normalizer_frames": 3334,
+    "normalizer_rejected": 6,
+    "radix16_digit_steps": 371880,
+    "stored_chain_frames": 15629
+  },
+  "peer_public": "9535a34fa43b3dbf21e5c81b2a5808c35f1e3a10",
+  "peer_private": "c979d9beca17c86e7bd27ef97afc5ebda6688dad",
+  "peer_source": "89bc1a8d1dcc63517bcbdfe44c500ba66426f8e94e1e2b0d72f407cdbb5b2528"
+}
