@@ -1,0 +1,332 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact natural positional arithmetic, conditional digit-domain contracts.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌<◌, ◌≤◌
+from native.Nat use le_refl, le_of_suc-le-suc, not-suc-le-zero, mul-suc, suc-mul, mul-le-mul_left, mul-le-mul, mul-add, add-mul, mul_assoc, mul_comm, suc-add
+from std.List use List, [], ◌∷◌
+from native.List use length
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌, ◌∙◌, refl, ap, sym
+
+abbrev pub radix_pow : ℕ → ℕ → ℕ
+radix_pow b zero = 1
+radix_pow b (suc n) = b * radix_pow b n
+
+abbrev pub value : ℕ → List ℕ → ℕ
+value b [] = zero
+value b (d ∷ ds) = d + b * value b ds
+
+abbrev pub Digits : ℕ → List ℕ → Type 0
+Digits b [] = Unit {0}
+Digits b (d ∷ ds) = (d < b) × Digits b ds
+
+pub radix_positive : (b n : ℕ) → 2 ≤ b → 0 < radix_pow b n
+radix_positive b zero h = grind_qf
+radix_positive b (suc n) h =
+    let p = radix_positive b n h in
+    let m = mul-le-mul {n₁ = 1} {m₁ = 1} {n₂ = b} {m₂ = radix_pow b n} (grind_qf h) (grind_qf p) in
+    grind_qf m
+
+pub digit_range : (b : ℕ) (ds : List ℕ) → 2 ≤ b → Digits b ds →
+    value b ds < radix_pow b (length ds)
+digit_range b [] hb hd = grind_qf
+digit_range b (d ∷ ds) hb hd =
+    let ih = digit_range b ds hb hd.1 in
+    let m = mul-le-mul_left {m = suc (value b ds)} {n = radix_pow b (length ds)} b (grind_qf ih) in
+    grind_qf (hd.0,m)
+
+-- Explicit arithmetic witnesses, not arbitrary assumed foreign carry behavior.
+abbrev pub AddCell : ℕ → ℕ → ℕ → ℕ → Type 0
+AddCell b a d cin = (r cout : ℕ) × (r < b) × (cout ≤ 1) × (a + d + cin ≡ r + b * cout)
+
+abbrev pub BorrowCell : ℕ → ℕ → ℕ → ℕ → Type 0
+BorrowCell b a d bin = (r bout : ℕ) × (r < b) × (bout ≤ 1) × (a + b * bout ≡ d + bin + r)
+
+pub add_low : (b a d cin : ℕ) → 2 ≤ b → a < b → d < b → cin ≤ 1 → a + d + cin < b →
+    AddCell b a d cin
+add_low b a d cin hb ha hd hc small = (a + d + cin,zero,small,grind_qf,grind_qf)
+
+pub add_high : (b a d cin : ℕ) → 2 ≤ b → a < b → d < b → cin ≤ 1 → b ≤ a + d + cin →
+    AddCell b a d cin
+add_high b a d cin hb ha hd hc large =
+    (a + d + cin - b,1,grind_qf (ha,hd,hc,large),grind_qf,grind_qf large)
+
+pub sub_low : (b a d bin : ℕ) → 2 ≤ b → a < b → d < b → bin ≤ 1 → d + bin ≤ a →
+    BorrowCell b a d bin
+sub_low b a d bin hb ha hd hc normal =
+    (a - (d + bin),zero,grind_qf (ha,normal),grind_qf,grind_qf normal)
+
+pub sub_high : (b a d bin : ℕ) → 2 ≤ b → a < b → d < b → bin ≤ 1 → a < d + bin →
+    BorrowCell b a d bin
+sub_high b a d bin hb ha hd hc underflow =
+    (a + b - (d + bin),1,grind_qf (ha,hd,hc,underflow),grind_qf,grind_qf (ha,hd,hc,underflow))
+
+-- Independent recursive row certificates. Each constructors' carry joins
+-- exactly the next limb, so no cross-limb term may be forgotten.
+abbrev pub AddTrace : ℕ → List ℕ → List ℕ → List ℕ → ℕ → ℕ → Type 0
+AddTrace b [] [] [] cin cout = cin ≡ cout
+AddTrace b [] [] (r ∷ rs) cin cout = suc zero ≡ zero
+AddTrace b [] (d ∷ ds) rs cin cout = suc zero ≡ zero
+AddTrace b (a ∷ aa) [] rs cin cout = suc zero ≡ zero
+AddTrace b (a ∷ aa) (d ∷ ds) [] cin cout = suc zero ≡ zero
+AddTrace b (a ∷ aa) (d ∷ ds) (r ∷ rs) cin cout =
+    (c : ℕ) × (a + d + cin ≡ r + b * c) × AddTrace b aa ds rs c cout
+
+pub add_trace_value : (b : ℕ) (a d r : List ℕ) (cin cout : ℕ) →
+    AddTrace b a d r cin cout →
+    value b a + value b d + cin ≡ value b r + radix_pow b (length r) * cout
+add_trace_value b [] [] [] cin cout h = grind_qf h
+add_trace_value b [] [] (r ∷ rs) cin cout h = absurd (grind_qf h)
+add_trace_value b [] (d ∷ ds) rs cin cout h = absurd (grind_qf h)
+add_trace_value b (a ∷ aa) [] rs cin cout h = absurd (grind_qf h)
+add_trace_value b (a ∷ aa) (d ∷ ds) [] cin cout h = absurd (grind_qf h)
+add_trace_value b (a ∷ aa) (d ∷ ds) (r ∷ rs) cin cout (c,e,rest) =
+    let ih = add_trace_value b aa ds rs c cout rest in
+    let scaled = ap (λ t. b * t) ih in
+    grind_qf (e,scaled,mul-add b (value b aa + value b ds) c,mul-add b (value b aa) (value b ds),mul-add b (value b rs) (radix_pow b (length rs) * cout),mul_assoc b (radix_pow b (length rs)) cout)
+
+abbrev pub BorrowTrace : ℕ → List ℕ → List ℕ → List ℕ → ℕ → ℕ → Type 0
+BorrowTrace b [] [] [] bin bout = bin ≡ bout
+BorrowTrace b [] [] (r ∷ rs) bin bout = suc zero ≡ zero
+BorrowTrace b [] (d ∷ ds) rs bin bout = suc zero ≡ zero
+BorrowTrace b (a ∷ aa) [] rs bin bout = suc zero ≡ zero
+BorrowTrace b (a ∷ aa) (d ∷ ds) [] bin bout = suc zero ≡ zero
+BorrowTrace b (a ∷ aa) (d ∷ ds) (r ∷ rs) bin bout =
+    (c : ℕ) × (a + b * c ≡ d + bin + r) × BorrowTrace b aa ds rs c bout
+
+pub borrow_trace_value : (b : ℕ) (a d r : List ℕ) (bin bout : ℕ) →
+    BorrowTrace b a d r bin bout →
+    value b a + radix_pow b (length r) * bout ≡ value b d + bin + value b r
+borrow_trace_value b [] [] [] bin bout h = grind_qf h
+borrow_trace_value b [] [] (r ∷ rs) bin bout h = absurd (grind_qf h)
+borrow_trace_value b [] (d ∷ ds) rs bin bout h = absurd (grind_qf h)
+borrow_trace_value b (a ∷ aa) [] rs bin bout h = absurd (grind_qf h)
+borrow_trace_value b (a ∷ aa) (d ∷ ds) [] bin bout h = absurd (grind_qf h)
+borrow_trace_value b (a ∷ aa) (d ∷ ds) (r ∷ rs) bin bout (c,e,rest) =
+    let ih = borrow_trace_value b aa ds rs c bout rest in
+    let scaled = ap (λ t. b * t) ih in
+    grind_qf (e,scaled,mul-add b (value b aa) (radix_pow b (length rs) * bout),mul_assoc b (radix_pow b (length rs)) bout,mul-add b (value b ds + c) (value b rs),mul-add b (value b ds) c)
+
+pub add_no_overflow : (b : ℕ) (a d r : List ℕ) (c : ℕ) →
+    2 ≤ b → Digits b r → c ≤ 1 → AddTrace b a d r zero c →
+    (c ≡ zero → value b a + value b d < radix_pow b (length r)) ×
+    (c ≡ 1 → radix_pow b (length r) ≤ value b a + value b d)
+add_no_overflow b a d r c hb hr hc h =
+    let e = add_trace_value b a d r zero c in
+    (λ z. grind_qf (e,z,digit_range b r hb hr), λ o. grind_qf (e,o))
+
+pub sub_no_underflow : (b : ℕ) (a d r : List ℕ) (c : ℕ) →
+    2 ≤ b → Digits b r → c ≤ 1 → BorrowTrace b a d r zero c →
+    (c ≡ zero → value b d ≤ value b a) × (c ≡ 1 → value b a < value b d)
+sub_no_underflow b a d r c hb hr hc h =
+    let e = borrow_trace_value b a d r zero c in
+    (λ z. grind_qf (e,z), λ o. grind_qf (e,o,digit_range b r hb hr))
+
+-- Quotient/remainder normalization of a coefficient-and-carry stream.
+-- This is a relation over exact witnesses, so a missing carry is rejected.
+abbrev pub Normalize : ℕ → List ℕ → List ℕ → ℕ → ℕ → Type 0
+Normalize b [] [] c f = c ≡ f
+Normalize b [] (r ∷ rs) c f = suc zero ≡ zero
+Normalize b (x ∷ xs) [] c f = suc zero ≡ zero
+Normalize b (x ∷ xs) (r ∷ rs) c f =
+    (next : ℕ) × (x + c ≡ r + b * next) × Normalize b xs rs next f
+
+pub normalize_value : (b : ℕ) (coeff out : List ℕ) (cin cout : ℕ) →
+    Normalize b coeff out cin cout →
+    value b coeff + cin ≡ value b out + radix_pow b (length out) * cout
+normalize_value b [] [] cin cout h = grind_qf h
+normalize_value b [] (r ∷ rs) cin cout h = absurd (grind_qf h)
+normalize_value b (x ∷ xs) [] cin cout h = absurd (grind_qf h)
+normalize_value b (x ∷ xs) (r ∷ rs) cin cout (next,e,rest) =
+    let ih = normalize_value b xs rs next cout rest in
+    let scaled = ap (λ t. b * t) ih in
+    grind_qf (e,scaled,mul-add b (value b xs) next,mul-add b (value b rs) (radix_pow b (length rs) * cout),mul_assoc b (radix_pow b (length rs)) cout)
+
+-- Polynomial convolution by shift and coefficientwise addition.
+abbrev pub row_scale : ℕ → List ℕ → List ℕ
+row_scale a [] = []
+row_scale a (d ∷ ds) = a * d ∷ row_scale a ds
+
+pub scale_value : (b a : ℕ) (ds : List ℕ) →
+    value b (row_scale a ds) ≡ a * value b ds
+scale_value b a [] = grind_qf
+scale_value b a (d ∷ ds) =
+    ap (λ t. a * d + b * t) (scale_value b a ds)
+    ∙ grind_qf (mul-add a d (b * value b ds),mul_assoc a b (value b ds),mul_assoc b a (value b ds),mul_comm a b)
+
+abbrev pub row_add : List ℕ → List ℕ → List ℕ
+row_add [] ys = ys
+row_add (x ∷ xs) [] = x ∷ xs
+row_add (x ∷ xs) (y ∷ ys) = (x + y) ∷ row_add xs ys
+
+pub row_add_value : (b : ℕ) (xs ys : List ℕ) →
+    value b (row_add xs ys) ≡ value b xs + value b ys
+row_add_value b [] ys = grind_qf
+row_add_value b (x ∷ xs) [] = grind_qf
+row_add_value b (x ∷ xs) (y ∷ ys) =
+    ap (λ t. x + y + b * t) (row_add_value b xs ys)
+    ∙ grind_qf (mul-add b (value b xs) (value b ys))
+
+abbrev pub schoolbook : List ℕ → List ℕ → List ℕ
+schoolbook [] ys = []
+schoolbook (x ∷ xs) ys = row_add (row_scale x ys) (zero ∷ schoolbook xs ys)
+
+pub shift_value : (b x : ℕ) (xs ys : List ℕ) →
+    x * value b ys + value b (zero ∷ schoolbook xs ys) ≡ x * value b ys + b * value b (schoolbook xs ys)
+shift_value b x xs ys = grind_qf
+
+pub schoolbook_value : (b : ℕ) (xs ys : List ℕ) →
+    value b (schoolbook xs ys) ≡ value b xs * value b ys
+schoolbook_value b [] ys = grind_qf
+schoolbook_value b (x ∷ xs) ys =
+    row_add_value b (row_scale x ys) (zero ∷ schoolbook xs ys)
+    ∙ ap (λ t. t + value b (zero ∷ schoolbook xs ys)) (scale_value b x ys)
+    ∙ shift_value b x xs ys
+    ∙ ap (λ t. x * value b ys + b * t) (schoolbook_value b xs ys)
+    ∙ grind_qf (add-mul x (b * value b xs) (value b ys),mul_assoc b (value b xs) (value b ys))
+
+pub product_normalized : (b : ℕ) (xs ys out : List ℕ) (carry : ℕ) →
+    Normalize b (schoolbook xs ys) out zero carry →
+    value b xs * value b ys ≡ value b out + radix_pow b (length out) * carry
+product_normalized b xs ys out carry h =
+    grind_qf (normalize_value b (schoolbook xs ys) out zero carry h,schoolbook_value b xs ys)
+
+-- Canonical sign: false positive, true negative; zero cannot be negative.
+abbrev pub SignedCanonical : Bool → ℕ → Type 0
+SignedCanonical false n = Unit {0}
+SignedCanonical true n = 0 < n
+
+pub cancel_positive : (a d : ℕ) → d ≤ a → a ≡ d + (a - d)
+cancel_positive a d h = grind_qf h
+pub cancel_negative : (a d : ℕ) → a < d →
+    (d ≡ a + (d - a)) × SignedCanonical true (d - a)
+cancel_negative a d h = (grind_qf h,grind_qf h)
+
+
+pub radix_pow_add : (b m n : ℕ) →
+    radix_pow b (m + n) ≡ radix_pow b m * radix_pow b n
+radix_pow_add b zero n = grind_qf
+radix_pow_add b (suc m) n =
+    ap (radix_pow b) (suc-add m n)
+    ∙ ap (λ t. b * t) (radix_pow_add b m n)
+    ∙ sym (mul_assoc b (radix_pow b m) (radix_pow b n))
+
+pub product_fits : (b : ℕ) (xs ys : List ℕ) → 2 ≤ b → Digits b xs → Digits b ys →
+    value b xs * value b ys < radix_pow b (length xs + length ys)
+product_fits b xs ys hb hx hy =
+    let vx = value b xs in
+    let vy = value b ys in
+    let x = radix_pow b (length xs) in
+    let y = radix_pow b (length ys) in
+    let a = digit_range b xs hb hx in
+    let d = digit_range b ys hb hy in
+    let ax : suc vx ≤ x = grind_qf a in
+    let dy : suc vy ≤ y = grind_qf d in
+    let m = mul-le-mul ax dy in
+    grind_qf (m,radix_pow_add b (length xs) (length ys))
+
+-- Exact native capacity B^8, with magnitude max B^8-1.
+abbrev pub cap128 : ℕ
+cap128 = 340282366920938463463374607431768211456
+
+pub cap_matches : radix_pow 65536 8 ≡ cap128
+cap_matches = grind_qf
+
+pub add_admit128 : (a d low carry : ℕ) → low < cap128 →
+    a + d ≡ low + cap128 * carry →
+    (carry ≡ zero → a + d < cap128) × (a + d < cap128 → carry ≡ zero)
+add_admit128 a d low carry h e = (λ z. grind_qf (e,z,h),λ fit. grind_qf (e,fit))
+
+-- After fifteen convolution columns, high denotes the unsigned
+-- radix-65536 digits z8..z14,c15. These are all nonnegative.
+abbrev pub packed_high : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+packed_high z8 z9 z10 z11 z12 z13 z14 c15 =
+    z8 + 65536 * z9 + 4294967296 * z10 + 281474976710656 * z11 + 
+    18446744073709551616 * z12 + 1208925819614629174706176 * z13 + 
+    79228162514264337593543950336 * z14 + 5192296858534827628530496329220096 * c15
+
+pub high_zero_iff : (z8 z9 z10 z11 z12 z13 z14 c15 : ℕ) →
+    (packed_high z8 z9 z10 z11 z12 z13 z14 c15 ≡ zero →
+      (z8 ≡ zero) × (z9 ≡ zero) × (z10 ≡ zero) × (z11 ≡ zero) ×
+      (z12 ≡ zero) × (z13 ≡ zero) × (z14 ≡ zero) × (c15 ≡ zero)) ×
+    ((z8 ≡ zero) × (z9 ≡ zero) × (z10 ≡ zero) × (z11 ≡ zero) ×
+      (z12 ≡ zero) × (z13 ≡ zero) × (z14 ≡ zero) × (c15 ≡ zero) →
+      packed_high z8 z9 z10 z11 z12 z13 z14 c15 ≡ zero)
+high_zero_iff z8 z9 z10 z11 z12 z13 z14 c15 =
+    (λ e. (grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e),
+     λ (a,b,c,d,e,f,g,h). grind_qf (a,b,c,d,e,f,g,h))
+
+pub mul_admit128 : (a d low high : ℕ) → low < cap128 →
+    a * d ≡ low + cap128 * high →
+    (high ≡ zero → a * d < cap128) × (a * d < cap128 → high ≡ zero)
+mul_admit128 a d low high h e = (λ z. grind_qf (e,z,h),λ fit. grind_qf (e,fit))
+
+pub max_plus_one_reject : ¬ (cap128 - 1 + 1 < cap128)
+max_plus_one_reject h = absurd (grind_qf h)
+pub max_times_two_reject : ¬ ((cap128 - 1) * 2 < cap128)
+max_times_two_reject h = absurd (grind_qf h)
+
+pub max_plus_one_carry : (cap128 - 1 + 1 ≡ zero + cap128 * 1) × (zero < cap128)
+max_plus_one_carry = (grind_qf,grind_qf)
+pub max_times_two_high : ((cap128 - 1) * 2 ≡ (cap128 - 2) + cap128 * 1) × (cap128 - 2 < cap128)
+max_times_two_high = (grind_qf,grind_qf)
+
+-- Exact fifteen native schoolbook columns; their term ordering is the
+-- actual descending a-index order, and their polynomial value is exact.
+abbrev pub native_columns : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ
+native_columns a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 = (a0 * b0) ∷ (a1 * b0 + a0 * b1) ∷ (a2 * b0 + a1 * b1 + a0 * b2) ∷ (a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3) ∷ (a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4) ∷ (a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5) ∷ (a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6) ∷ (a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7) ∷ (a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7) ∷ (a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7) ∷ (a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7) ∷ (a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7) ∷ (a7 * b5 + a6 * b6 + a5 * b7) ∷ (a7 * b6 + a6 * b7) ∷ (a7 * b7) ∷ []
+
+pub native_columns_value : (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 : ℕ) →
+    value 65536 (native_columns a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7) ≡ value 65536 ((a0) ∷ (a1) ∷ (a2) ∷ (a3) ∷ (a4) ∷ (a5) ∷ (a6) ∷ (a7) ∷ []) * value 65536 ((b0) ∷ (b1) ∷ (b2) ∷ (b3) ∷ (b4) ∷ (b5) ∷ (b6) ∷ (b7) ∷ [])
+native_columns_value a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 =
+    grind_qf (schoolbook_value 65536 ((a0) ∷ (a1) ∷ (a2) ∷ (a3) ∷ (a4) ∷ (a5) ∷ (a6) ∷ (a7) ∷ []) ((b0) ∷ (b1) ∷ (b2) ∷ (b3) ∷ (b4) ∷ (b5) ∷ (b6) ∷ (b7) ∷ []))
+
+pub native_output_split : (z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15 : ℕ) →
+    value 65536 ((z0) ∷ (z1) ∷ (z2) ∷ (z3) ∷ (z4) ∷ (z5) ∷ (z6) ∷ (z7) ∷ (z8) ∷ (z9) ∷ (z10) ∷ (z11) ∷ (z12) ∷ (z13) ∷ (z14) ∷ []) + radix_pow 65536 15 * c15 ≡
+    value 65536 ((z0) ∷ (z1) ∷ (z2) ∷ (z3) ∷ (z4) ∷ (z5) ∷ (z6) ∷ (z7) ∷ []) + cap128 * (packed_high z8 z9 z10 z11 z12 z13 z14 c15)
+native_output_split z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15 = grind_qf
+
+pub native_mul_value : (a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15 : ℕ) →
+    Normalize 65536 (native_columns a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7) ((z0) ∷ (z1) ∷ (z2) ∷ (z3) ∷ (z4) ∷ (z5) ∷ (z6) ∷ (z7) ∷ (z8) ∷ (z9) ∷ (z10) ∷ (z11) ∷ (z12) ∷ (z13) ∷ (z14) ∷ []) zero c15 →
+    value 65536 ((a0) ∷ (a1) ∷ (a2) ∷ (a3) ∷ (a4) ∷ (a5) ∷ (a6) ∷ (a7) ∷ []) * value 65536 ((b0) ∷ (b1) ∷ (b2) ∷ (b3) ∷ (b4) ∷ (b5) ∷ (b6) ∷ (b7) ∷ []) ≡ value 65536 ((z0) ∷ (z1) ∷ (z2) ∷ (z3) ∷ (z4) ∷ (z5) ∷ (z6) ∷ (z7) ∷ []) + cap128 * (packed_high z8 z9 z10 z11 z12 z13 z14 c15)
+native_mul_value a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15 h =
+    sym (native_columns_value a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7)
+    ∙ (grind_qf (normalize_value 65536 (native_columns a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7) ((z0) ∷ (z1) ∷ (z2) ∷ (z3) ∷ (z4) ∷ (z5) ∷ (z6) ∷ (z7) ∷ (z8) ∷ (z9) ∷ (z10) ∷ (z11) ∷ (z12) ∷ (z13) ∷ (z14) ∷ []) zero c15 h))
+    ∙ native_output_split z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15
+
+abbrev pub normalize_sign : Bool → ℕ → Bool
+normalize_sign sign zero = false
+normalize_sign sign (suc n) = sign
+
+pub normalized_sign_canonical : (sign : Bool) (m : ℕ) →
+    SignedCanonical (normalize_sign sign m) m
+normalized_sign_canonical sign zero = tt
+normalized_sign_canonical false (suc m) = tt
+normalized_sign_canonical true (suc m) = grind_qf
+
+abbrev pub accept_zero : ℕ → Bool
+accept_zero zero = true
+accept_zero (suc n) = false
+
+pub accept_zero_exact : (n : ℕ) →
+    (accept_zero n ≡ true → n ≡ zero) × (n ≡ zero → accept_zero n ≡ true)
+accept_zero_exact zero = (λ h. refl,λ h. refl)
+accept_zero_exact (suc n) = (λ h. absurd (grind_qf h),λ h. absurd (grind_qf h))
+
+pub add_guard_exact : (a d low carry : ℕ) → low < cap128 →
+    a + d ≡ low + cap128 * carry →
+    (accept_zero carry ≡ true → a + d < cap128) × (a + d < cap128 → accept_zero carry ≡ true)
+add_guard_exact a d low carry h e =
+    (λ yes. (add_admit128 a d low carry h e).0 ((accept_zero_exact carry).0 yes),
+     λ fit. (accept_zero_exact carry).1 ((add_admit128 a d low carry h e).1 fit))
+
+pub mul_guard_exact : (a d low high : ℕ) → low < cap128 →
+    a * d ≡ low + cap128 * high →
+    (accept_zero high ≡ true → a * d < cap128) × (a * d < cap128 → accept_zero high ≡ true)
+mul_guard_exact a d low high h e =
+    (λ yes. (mul_admit128 a d low high h e).0 ((accept_zero_exact high).0 yes),
+     λ fit. (accept_zero_exact high).1 ((mul_admit128 a d low high h e).1 fit))
+
+pub max_plus_one_guard : accept_zero 1 ≡ false
+max_plus_one_guard = refl
+pub max_times_two_guard : accept_zero (packed_high 1 zero zero zero zero zero zero zero) ≡ false
+max_times_two_guard = refl
