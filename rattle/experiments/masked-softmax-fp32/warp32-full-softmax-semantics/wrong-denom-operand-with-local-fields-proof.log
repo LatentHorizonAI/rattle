@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `s1 qadd (s.values 9) l` (expected), right after `(sum_block X Y mem ex rc s).values 4 l ≡`
+   --> mutants/wrong-denom-operand-with-local-fields/Butterfly.antt:938:31
+    |
+938 | block_sum X Y mem ex rc s l = refl
+    |                               ^^^^
+      and the other has `(sum_block X Y mem ex rc s).values 4 l` (found)
+      computed as far as they go, the first 4096 bytes of the two types are identical
+      `ℚ` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(sum_block X Y mem ex rc s).values 4 l ≡ s1 qadd (s.values 9) l`, but this has type `(sum_block X Y mem ex rc s).values 4 l ≡ (sum_block X Y mem ex rc s).values 4 l`
+      compared part by part, the two types first differ where one has `s.values 9 l +q s.values 9 (partner 16 l)` (expected) and the other has `s.values (decode w19).src1 l` (found): the comparison waits for `◌+q◌`, which does not unfold here
+
+found 1 error
