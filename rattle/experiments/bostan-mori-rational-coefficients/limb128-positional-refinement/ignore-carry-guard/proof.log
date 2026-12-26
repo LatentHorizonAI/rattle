@@ -1,0 +1,23 @@
+error: `grind_qf`: the goal does not follow. The hypotheses hold, and the goal fails, where it asks for `⊥`; change the statement, or bring in a hypothesis that makes it hold
+   --> <workspace>/limb128-positional-final.8RJnr4/ignore-carry-guard/Field.antt:313:43
+    |
+313 | accept_zero_exact (suc n) = (λ h. absurd (grind_qf h),λ h. absurd (grind_qf h))
+    |                                           ^^^^^^^^^^
+
+error: expected type `accept_zero 1 ≡ false`, but this has type `accept_zero 1 ≡ accept_zero 1`
+   --> <workspace>/limb128-positional-final.8RJnr4/ignore-carry-guard/Field.antt:330:22
+    |
+330 | max_plus_one_guard = refl
+    |                      ^^^^
+      computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+
+error: as printed, the two types differ only where one has `false` (expected), right after `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡`, and the other has `accept_zero (packed_high 1 0 0 0 0 0 0 0)`
+   --> <workspace>/limb128-positional-final.8RJnr4/ignore-carry-guard/Field.antt:332:23
+    |
+332 | max_times_two_guard = refl
+    |                       ^^^^
+      (found)
+      computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+      expected type `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡ false`, but this has type `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡ accept_zero (packed_high 1 0 0 0 0 0 0 0)`
+
+found 3 errors
