@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.block256_decoded.specs.Butterfly use fields17, fields36, fields87, writer_geometry, actual_writer_unique, actual_geometry, actual_leader, actual_reader_geometry, phase_complete, exit_at_80, address_register_fields, shared_register_fields, decoded_max, decoded_weight, decoded_sum, decoded_prob, decoded_dot_input, decoded_dot, decoded_tail_v, decoded_store, whole_data_chain, actual_global_output, actual_global_max, actual_global_sum, actual_global_dot, global_address_bounds, global_address_separated, exact_tag_binding, guarded_abstract_output };
+#[total]
+pub fn main() -> u8 { 42 }
