@@ -1,0 +1,7 @@
+error: expected `×` after the Σ binder (a binder `(x : A)` in the middle of an expression needs `×`; a Π binder starts the expression and needs `→`), found name `∙` (note: there is no type ascription: write `let x : A = e in t`)
+  --> Field.antt:31:5
+   |
+31 |     ∙ sym (mul-mod-mod a (b*c) 257)
+   |     ^
+
+found 1 error
