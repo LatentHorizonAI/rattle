@@ -1,0 +1,15 @@
+error: expected type `phases body_words 0 ≡ 12`, but this has type `phases body_words 0 ≡ phases body_words 0`
+    --> mutant-missing-reuse.antt:2014:18
+     |
+2014 | phase_complete = refl
+     |                  ^^^^
+      computed as far as they go, the two types are `Path ℕ 255 12` (expected) and `Path ℕ 255 255` (found)
+
+error: expected type `exits_at actual_words 0 ≡ 80`, but this has type `exits_at actual_words 0 ≡ exits_at actual_words 0`
+    --> mutant-missing-reuse.antt:2023:14
+     |
+2023 | exit_at_80 = refl
+     |              ^^^^
+      computed as far as they go, the two types are `Path ℕ 79 80` (expected) and `Path ℕ 79 79` (found)
+
+found 2 errors
