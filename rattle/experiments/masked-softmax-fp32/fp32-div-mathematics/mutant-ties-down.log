@@ -1,0 +1,30 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-ties-down.antt:34:14
+   |
+34 | tie_even q = grind_qf
+   |              ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q % 2 ≡ 0`, at `q % 2` = `1`, `q` = `1`, `q / 2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-ties-down.antt:40:20
+   |
+40 |     | inr h ↦ inr (grind_qf h)
+   |                    ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q ≡ suc q`, at `q` = `1`, `q % 2` = `1`, `q / 2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-ties-down.antt:46:18
+   |
+46 | tie_odd_up q h = grind_qf h
+   |                  ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q ≡ suc q`, at `q` = `1`, `q % 2` = `1`, `q / 2` = `0`
+
+error: as printed, the two types differ only where one has `16777216` (expected), right after `round_case 16777215 r d (inr (inl eq)) ≡`, and the other has `round_case 16777215 r d (inr (inl eq))` (found)
+   --> mutant-ties-down.antt:550:47
+    |
+550 | round_critical_up_case r d h (inr (inl eq)) = refl
+    |                                               ^^^^
+      computed as far as they go, the two types are `Path ℕ 16777215 16777216` (expected) and `Path ℕ 16777215 16777215` (found)
+      expected type `round_case 16777215 r d (inr (inl eq)) ≡ 16777216`, but this has type `round_case 16777215 r d (inr (inl eq)) ≡ round_case 16777215 r d (inr (inl eq))`
+
+found 4 errors
