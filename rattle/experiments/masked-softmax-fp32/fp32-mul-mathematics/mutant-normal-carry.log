@@ -1,0 +1,10 @@
+error: computed as far as they go, the two types differ only where one has `2139095040` (expected) and the other has `2130706432` (found)
+   --> mutant-normal-carry.antt:675:35
+    |
+675 | top_carry_case s (inr (inl eq)) = refl
+    |                                   ^^^^
+      as printed, the two types differ only where one has `Header s 255 0` (expected), right after `finishN_case 16777216 254 s (inr (inl eq)) ≡`
+      and the other has `finishN_case 16777216 254 s (inr (inl eq))` (found)
+      expected type `finishN_case 16777216 254 s (inr (inl eq)) ≡ Header s 255 0`, but this has type `finishN_case 16777216 254 s (inr (inl eq)) ≡ finishN_case 16777216 254 s (inr (inl eq))`
+
+found 1 error
