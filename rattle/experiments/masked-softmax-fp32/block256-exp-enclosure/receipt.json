@@ -1,0 +1,138 @@
+{
+  "scope": "Finite rational Taylor enclosure with explicit standard analytic real-exp premises; independent exact rational interval replay, no native exp or GPU SFU",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "source_sha256": "d04784b506bfcda3a8121d159a924e75fc2c15d2431d200754da87cb07601644",
+  "theorem_sha256": "b259b6c8ff18c70187e1f11f0701898c5cd6a457af63d40131155150509e7818",
+  "typing_sha256": "384f53cc182e6fc8ab6b34b2d5d932436d5a907577c1d59d906c1495adbb63ed",
+  "elf_sha256": "38b7c8df0a3194fee3fceee7c107215f2c0a3ce2162579cc6cbddffc31df522d",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "native_smoke": 42,
+  "mutants": {
+    "omit-tail": 1,
+    "wrong-cutoff": 1,
+    "wrong-range-guard": 1,
+    "wrong-reciprocal-order": 1
+  },
+  "oracle": {
+    "analytic_assumptions": [
+      "real_exp_nonnegative_Taylor_supremum",
+      "exp_addition_law",
+      "exp_monotonicity",
+      "ordered_field_embedding"
+    ],
+    "finite_tail_cases": 512,
+    "independent_interval_cases": 401,
+    "false_controls": 4,
+    "replay_rows": 12,
+    "components": 3072,
+    "exact_unit_anchors": 967,
+    "tiny_cutoffs": 0,
+    "max_real_exp_bound": 0.044413982311984485,
+    "max_direct_interval_residual": 0.014699446078727094,
+    "max_gradient_interval_width": 2.9920161807227705e-44,
+    "results": [
+      {
+        "id": 0,
+        "max_conditional_real_exp_bound": 0,
+        "max_direct_interval_residual": 0,
+        "max_gradient_interval_width": 0,
+        "mass_interval_width": 1.8018396178501821e-62,
+        "max_raw_weight_interval_width": 7.066037717059538e-65
+      },
+      {
+        "id": 1,
+        "max_conditional_real_exp_bound": 0,
+        "max_direct_interval_residual": 0,
+        "max_gradient_interval_width": 0,
+        "mass_interval_width": 1.8018396178501821e-62,
+        "max_raw_weight_interval_width": 7.066037717059538e-65
+      },
+      {
+        "id": 2,
+        "max_conditional_real_exp_bound": 0.00012111663818359375,
+        "max_direct_interval_residual": 0.00012111663818359375,
+        "max_gradient_interval_width": 0,
+        "mass_interval_width": 0,
+        "max_raw_weight_interval_width": 0
+      },
+      {
+        "id": 3,
+        "max_conditional_real_exp_bound": 2.6276882604153144e-24,
+        "max_direct_interval_residual": 2.6276837630748884e-24,
+        "max_gradient_interval_width": 6.077163357286271e-64,
+        "mass_interval_width": 4.7477838728798994e-66,
+        "max_raw_weight_interval_width": 3.7092061506874214e-68
+      },
+      {
+        "id": 4,
+        "max_conditional_real_exp_bound": 8.210733189403225e-48,
+        "max_direct_interval_residual": 5.473822126268817e-48,
+        "max_gradient_interval_width": 9.60452364059141e-115,
+        "mass_interval_width": 1.4243351618639698e-65,
+        "max_raw_weight_interval_width": 7.418412301374843e-68
+      },
+      {
+        "id": 5,
+        "max_conditional_real_exp_bound": 0,
+        "max_direct_interval_residual": 0,
+        "max_gradient_interval_width": 0,
+        "mass_interval_width": 0,
+        "max_raw_weight_interval_width": 0
+      },
+      {
+        "id": 6,
+        "max_conditional_real_exp_bound": 0,
+        "max_direct_interval_residual": 0,
+        "max_gradient_interval_width": 0,
+        "mass_interval_width": 0,
+        "max_raw_weight_interval_width": 0
+      },
+      {
+        "id": 7,
+        "max_conditional_real_exp_bound": 0.044413982311984485,
+        "max_direct_interval_residual": 0.009614879506818547,
+        "max_gradient_interval_width": 1.0273512408081992e-44,
+        "mass_interval_width": 1.1031810264835146e-49,
+        "max_raw_weight_interval_width": 1.0596432538335269e-49
+      },
+      {
+        "id": 8,
+        "max_conditional_real_exp_bound": 0.03458109573090462,
+        "max_direct_interval_residual": 0.014699446078727094,
+        "max_gradient_interval_width": 2.9920161807227705e-44,
+        "mass_interval_width": 2.241420678028631e-49,
+        "max_raw_weight_interval_width": 1.9180744264169898e-49
+      },
+      {
+        "id": 9,
+        "max_conditional_real_exp_bound": 0.012559229190606395,
+        "max_direct_interval_residual": 0.005133484768320754,
+        "max_gradient_interval_width": 9.614980651978485e-45,
+        "mass_interval_width": 1.594225154590136e-49,
+        "max_raw_weight_interval_width": 6.258661339000964e-50
+      },
+      {
+        "id": 10,
+        "max_conditional_real_exp_bound": 0.03172833534880657,
+        "max_direct_interval_residual": 0.008781021869901864,
+        "max_gradient_interval_width": 1.8741713998734383e-45,
+        "mass_interval_width": 6.1048614062069235e-50,
+        "max_raw_weight_interval_width": 3.348780634990038e-50
+      },
+      {
+        "id": 11,
+        "max_conditional_real_exp_bound": 0.02585568544258891,
+        "max_direct_interval_residual": 0.0045886581401332815,
+        "max_gradient_interval_width": 2.5375063165484142e-45,
+        "mass_interval_width": 5.3139433196226e-50,
+        "max_raw_weight_interval_width": 4.39833916873883e-50
+      }
+    ]
+  },
+  "peer_public": "c11a710478e1f9c90d790ec43cd573474a170c6b",
+  "peer_private": "417f3f58fa749696aea247a4b8c435cea53f11f0"
+}
