@@ -1,0 +1,15 @@
+error: computed as far as they go, the two types differ only where one has `s * 2147483648 + 2139095040 + 0` (expected) and the other has `finishN_case 16777216 254 s (compareN 16777216 16777216)` (found)
+   --> Rne.antt:674:22
+    |
+674 | top_carry_fields s = refl
+    |                      ^^^^
+      expected type `finishN 16777216 254 s ≡ Header s 255 0`, but this has type `finishN 16777216 254 s ≡ finishN 16777216 254 s`
+
+error: computed as far as they go, the two types differ only where one has `s * 2147483648 + 8388608 + 0` (expected) and the other has `finishS_case 8388608 s (compareN 8388608 8388608)` (found)
+   --> Rne.antt:676:28
+    |
+676 | subnormal_carry_fields s = refl
+    |                            ^^^^
+      expected type `finishS 8388608 s ≡ Header s 1 0`, but this has type `finishS 8388608 s ≡ finishS 8388608 s`
+
+found 2 errors
