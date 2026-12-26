@@ -1,0 +1,2374 @@
+-- SPDX-License-Identifier: Apache-2.0
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌≤◌, ◌<◌
+from native.Nat use mod-lt, mod-eq_of_lt, add_comm, le-suc_iff, not-suc-le-zero
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from std.Logic use inl, inr, ◌⊎◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌
+from native.Rat use ℚ, 𝟘, 𝟙, neg, inv, max, ◌//◌, ◌*◌ as ◌*q◌, ◌≤◌ as ◌≤q◌, ◌<◌ as ◌<q◌, max-eq_left, max-eq_right, ≤_dec, ≤_antisymm, ≤_refl, ≤_trans, total, add_mono, <_of_<_of_≤, ind₂, ind₃, ℚ_set, sound, computes, mul_comm, mul_assoc, mul-add, mul-one, mul-zero, mul-inv_of_pos, add-neg, ◌+◌ as ◌+q◌, add_comm as add_comm_q, add_assoc as add_assoc_q, add-zero
+
+-- Natural arithmetic equivalent to toggling the selected one-bit position;
+-- actual fixed supported offsets are checked below, not a general XOR ISA proof.
+abbrev pub partner : ℕ → ℕ → ℕ
+partner d l = (l / (2 * d)) * (2 * d) + l % d + d * (1 - ((l / d) % 2))
+
+abbrev pub Orient : ℕ → ℕ → Type 0
+Orient d l =
+    ((l % (2 * d) ≡ l % d) × (partner d l % (2 * d) ≡ l % d + d))
+    ⊎ ((l % (2 * d) ≡ l % d + d) × (partner d l % (2 * d) ≡ l % d))
+
+abbrev pub PairFact : ℕ → ℕ → Type 0
+PairFact d l = (partner d l < 32) × (partner d (partner d l) ≡ l) × (¬ (partner d l ≡ l)) × Orient d l
+
+abbrev pub PairFacts : ℕ → Type 0
+PairFacts l = PairFact 16 l × PairFact 8 l × PairFact 4 l × PairFact 2 l × PairFact 1 l
+
+abbrev pub PairCert : ℕ → Type 0
+PairCert zero = PairFacts zero
+PairCert (suc k) = PairFacts (suc k) × PairCert k
+
+pub select_pair : (k l : ℕ) → PairCert k → l ≤ k → PairFacts l
+select_pair zero zero c h = c
+select_pair zero (suc l) c h = absurd (not-suc-le-zero h)
+select_pair (suc k) l c h =
+    elim ((le-suc_iff {m = l} {n = k}).0 h) [
+      inl p ↦ select_pair k l c.1 p
+    | inr e ↦ subst PairFacts (sym e) c.0
+    ]
+pf0 : PairFacts 0
+pf0 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf1 : PairFacts 1
+pf1 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf2 : PairFacts 2
+pf2 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf3 : PairFacts 3
+pf3 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf4 : PairFacts 4
+pf4 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf5 : PairFacts 5
+pf5 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf6 : PairFacts 6
+pf6 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf7 : PairFacts 7
+pf7 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf8 : PairFacts 8
+pf8 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf9 : PairFacts 9
+pf9 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf10 : PairFacts 10
+pf10 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf11 : PairFacts 11
+pf11 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf12 : PairFacts 12
+pf12 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf13 : PairFacts 13
+pf13 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf14 : PairFacts 14
+pf14 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf15 : PairFacts 15
+pf15 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf16 : PairFacts 16
+pf16 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf17 : PairFacts 17
+pf17 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf18 : PairFacts 18
+pf18 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf19 : PairFacts 19
+pf19 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf20 : PairFacts 20
+pf20 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf21 : PairFacts 21
+pf21 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf22 : PairFacts 22
+pf22 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf23 : PairFacts 23
+pf23 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf24 : PairFacts 24
+pf24 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf25 : PairFacts 25
+pf25 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf26 : PairFacts 26
+pf26 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf27 : PairFacts 27
+pf27 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf28 : PairFacts 28
+pf28 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf29 : PairFacts 29
+pf29 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf30 : PairFacts 30
+pf30 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf31 : PairFacts 31
+pf31 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+cert0 : PairCert 0
+cert0 = pf0
+cert1 : PairCert 1
+cert1 = (pf1,cert0)
+cert2 : PairCert 2
+cert2 = (pf2,cert1)
+cert3 : PairCert 3
+cert3 = (pf3,cert2)
+cert4 : PairCert 4
+cert4 = (pf4,cert3)
+cert5 : PairCert 5
+cert5 = (pf5,cert4)
+cert6 : PairCert 6
+cert6 = (pf6,cert5)
+cert7 : PairCert 7
+cert7 = (pf7,cert6)
+cert8 : PairCert 8
+cert8 = (pf8,cert7)
+cert9 : PairCert 9
+cert9 = (pf9,cert8)
+cert10 : PairCert 10
+cert10 = (pf10,cert9)
+cert11 : PairCert 11
+cert11 = (pf11,cert10)
+cert12 : PairCert 12
+cert12 = (pf12,cert11)
+cert13 : PairCert 13
+cert13 = (pf13,cert12)
+cert14 : PairCert 14
+cert14 = (pf14,cert13)
+cert15 : PairCert 15
+cert15 = (pf15,cert14)
+cert16 : PairCert 16
+cert16 = (pf16,cert15)
+cert17 : PairCert 17
+cert17 = (pf17,cert16)
+cert18 : PairCert 18
+cert18 = (pf18,cert17)
+cert19 : PairCert 19
+cert19 = (pf19,cert18)
+cert20 : PairCert 20
+cert20 = (pf20,cert19)
+cert21 : PairCert 21
+cert21 = (pf21,cert20)
+cert22 : PairCert 22
+cert22 = (pf22,cert21)
+cert23 : PairCert 23
+cert23 = (pf23,cert22)
+cert24 : PairCert 24
+cert24 = (pf24,cert23)
+cert25 : PairCert 25
+cert25 = (pf25,cert24)
+cert26 : PairCert 26
+cert26 = (pf26,cert25)
+cert27 : PairCert 27
+cert27 = (pf27,cert26)
+cert28 : PairCert 28
+cert28 = (pf28,cert27)
+cert29 : PairCert 29
+cert29 = (pf29,cert28)
+cert30 : PairCert 30
+cert30 = (pf30,cert29)
+cert31 : PairCert 31
+cert31 = (pf31,cert30)
+
+pub all_partners : (l : ℕ) → l < 32 → PairFacts l
+all_partners l h = select_pair 31 l cert31 (grind_qf h)
+
+-- Generic commutative binary operator: associativity is NOT needed for
+-- same-tree lane agreement. Separate exact addition proof below.
+mod _ {A : Type 0} where
+    abbrev pub Comm : (A → A → A) → Type 0
+    Comm op = (a b : A) → op a b ≡ op b a
+    abbrev pub step : ℕ → (A → A → A) → (ℕ → A) → ℕ → A
+    step d op f l = op (f l) (f (partner d l))
+    abbrev pub expand : ℕ → (A → A → A) → (ℕ → A) → ℕ → A
+    expand d op f i = op (f i) (f (i + d))
+
+    pub step_canonical : (d l : ℕ) (op : A → A → A) (f g : ℕ → A) → l < 32 →
+        PairFact d l → Comm op → ((j : ℕ) → j < 32 → f j ≡ g (j % (2 * d))) →
+        step d op f l ≡ expand d op g (l % d)
+    step_canonical d l op f g h facts comm prev =
+        let (pr,back,neq,ori) = facts in
+        let p = partner d l in
+        let e = ap (λ t. op t (f p)) (prev l h) ∙ ap (λ t. op (g (l % (2 * d))) t) (prev p pr) in
+        e ∙ elim ori [
+          inl a ↦ ap (λ t. op (g t) (g (p % (2 * d)))) a.0
+               ∙ ap (λ t. op (g (l % d)) (g t)) a.1
+        | inr a ↦ ap (λ t. op (g t) (g (p % (2 * d)))) a.0
+               ∙ ap (λ t. op (g (l % d + d)) (g t)) a.1
+               ∙ comm (g (l % d + d)) (g (l % d))
+        ]
+
+    abbrev pub g16 : (A → A → A) → (ℕ → A) → ℕ → A
+    g16 op f = expand 16 op f
+    abbrev pub g8 : (A → A → A) → (ℕ → A) → ℕ → A
+    g8 op f = expand 8 op (g16 op f)
+    abbrev pub g4 : (A → A → A) → (ℕ → A) → ℕ → A
+    g4 op f = expand 4 op (g8 op f)
+    abbrev pub g2 : (A → A → A) → (ℕ → A) → ℕ → A
+    g2 op f = expand 2 op (g4 op f)
+    abbrev pub g1 : (A → A → A) → (ℕ → A) → ℕ → A
+    g1 op f = expand 1 op (g2 op f)
+
+    abbrev pub s16 : (A → A → A) → (ℕ → A) → ℕ → A
+    s16 op f = step 16 op f
+    abbrev pub s8 : (A → A → A) → (ℕ → A) → ℕ → A
+    s8 op f = step 8 op (s16 op f)
+    abbrev pub s4 : (A → A → A) → (ℕ → A) → ℕ → A
+    s4 op f = step 4 op (s8 op f)
+    abbrev pub s2 : (A → A → A) → (ℕ → A) → ℕ → A
+    s2 op f = step 2 op (s4 op f)
+    abbrev pub s1 : (A → A → A) → (ℕ → A) → ℕ → A
+    s1 op f = step 1 op (s2 op f)
+
+    pub canonical16 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s16 op f l ≡ g16 op f (l % 16)
+    canonical16 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 16 l op f f h a c (λ j hj. ap f (sym (mod-eq_of_lt hj)))
+    pub canonical8 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s8 op f l ≡ g8 op f (l % 8)
+    canonical8 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 8 l op (s16 op f) (g16 op f) h b c (canonical16 op f c)
+    pub canonical4 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s4 op f l ≡ g4 op f (l % 4)
+    canonical4 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 4 l op (s8 op f) (g8 op f) h d c (canonical8 op f c)
+    pub canonical2 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s2 op f l ≡ g2 op f (l % 2)
+    canonical2 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 2 l op (s4 op f) (g4 op f) h e c (canonical4 op f c)
+    pub canonical1 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s1 op f l ≡ g1 op f zero
+    canonical1 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 1 l op (s2 op f) (g2 op f) h g c (canonical2 op f c)
+        ∙ ap (g1 op f) (mod_one l)
+      where
+        mod_one : (n : ℕ) → n % 1 ≡ zero
+        mod_one n = grind_qf
+
+    pub lane_agreement : (op : A → A → A) (f : ℕ → A) → Comm op → (l r : ℕ) → l < 32 → r < 32 →
+        s1 op f l ≡ s1 op f r
+    lane_agreement op f c l r hl hr = canonical1 op f c l hl ∙ sym (canonical1 op f c r hr)
+
+-- Actual host eligibility predicate (full participant mask and exactly 32 lanes).
+abbrev pub eqN : ℕ → ℕ → Bool
+eqN zero zero = true
+eqN zero (suc n) = false
+eqN (suc n) zero = false
+eqN (suc n) (suc m) = eqN n m
+abbrev pub andB : Bool → Bool → Bool
+andB true b = b
+andB false b = false
+abbrev pub FullGuard : ℕ → ℕ → Type 0
+FullGuard mask lanes = (mask ≡ 4294967295) × (lanes ≡ 32)
+
+abbrev pub one_if : Bool → ℕ
+one_if true = 1
+one_if false = zero
+abbrev pub indicator : ℕ → ℕ → ℕ
+indicator j i = one_if (eqN i j)
+
+pub one_if_bound : (b : Bool) → one_if b ≤ 1
+one_if_bound true = grind_qf
+one_if_bound false = grind_qf
+pub indicator_bound : (j i : ℕ) → indicator j i ≤ 1
+indicator_bound j i = one_if_bound (eqN i j)
+
+abbrev pub nadd : ℕ → ℕ → ℕ
+nadd a b = a + b
+
+abbrev pub tab : ℕ → ℕ → (ℕ → ℕ) → List ℕ
+tab zero start f = []
+tab (suc n) start f = f start ∷ tab n (suc start) f
+
+abbrev pub at : List ℕ → ℕ → ℕ
+at [] i = zero
+at (x ∷ xs) zero = x
+at (x ∷ xs) (suc i) = at xs i
+
+pub at_tab : (n start i : ℕ) (f : ℕ → ℕ) → i < n → at (tab n start f) i ≡ f (start + i)
+at_tab zero start i f h = absurd (grind_qf h)
+at_tab (suc n) start zero f h = ap f (grind_qf)
+at_tab (suc n) start (suc i) f h = at_tab n (suc start) i f (grind_qf h) ∙ ap f (grind_qf)
+
+pub lookup_table : (n i : ℕ) (f g : ℕ → ℕ) → i < n → tab n zero f ≡ tab n zero g → f i ≡ g i
+lookup_table n i f g h e =
+    sym (at_tab n zero i f h ∙ ap f (grind_qf))
+    ∙ ap (λ t. at t i) e
+    ∙ at_tab n zero i g h ∙ ap g (grind_qf)
+
+-- Exact multiplicity table for every target leaf j. All canonical
+-- groups at each depth are checked, not just the final total.
+abbrev pub CountFacts : ℕ → Type 0
+CountFacts j =
+    (tab 16 zero (g16 nadd (indicator j)) ≡ tab 16 zero (indicator (j % 16))) ×
+    (tab 8 zero (g8 nadd (indicator j)) ≡ tab 8 zero (indicator (j % 8))) ×
+    (tab 4 zero (g4 nadd (indicator j)) ≡ tab 4 zero (indicator (j % 4))) ×
+    (tab 2 zero (g2 nadd (indicator j)) ≡ tab 2 zero (indicator (j % 2))) ×
+    (tab 1 zero (g1 nadd (indicator j)) ≡ tab 1 zero (indicator (j % 1)))
+
+abbrev pub CountCert : ℕ → Type 0
+CountCert zero = CountFacts zero
+CountCert (suc k) = CountFacts (suc k) × CountCert k
+
+pub select_count : (k j : ℕ) → CountCert k → j ≤ k → CountFacts j
+select_count zero zero c h = c
+select_count zero (suc j) c h = absurd (not-suc-le-zero h)
+select_count (suc k) j c h =
+    elim ((le-suc_iff {m = j} {n = k}).0 h) [
+      inl p ↦ select_count k j c.1 p
+    | inr e ↦ subst CountFacts (sym e) c.0
+    ]
+cf0 : CountFacts 0
+cf0 = (refl,refl,refl,refl,refl)
+cf1 : CountFacts 1
+cf1 = (refl,refl,refl,refl,refl)
+cf2 : CountFacts 2
+cf2 = (refl,refl,refl,refl,refl)
+cf3 : CountFacts 3
+cf3 = (refl,refl,refl,refl,refl)
+cf4 : CountFacts 4
+cf4 = (refl,refl,refl,refl,refl)
+cf5 : CountFacts 5
+cf5 = (refl,refl,refl,refl,refl)
+cf6 : CountFacts 6
+cf6 = (refl,refl,refl,refl,refl)
+cf7 : CountFacts 7
+cf7 = (refl,refl,refl,refl,refl)
+cf8 : CountFacts 8
+cf8 = (refl,refl,refl,refl,refl)
+cf9 : CountFacts 9
+cf9 = (refl,refl,refl,refl,refl)
+cf10 : CountFacts 10
+cf10 = (refl,refl,refl,refl,refl)
+cf11 : CountFacts 11
+cf11 = (refl,refl,refl,refl,refl)
+cf12 : CountFacts 12
+cf12 = (refl,refl,refl,refl,refl)
+cf13 : CountFacts 13
+cf13 = (refl,refl,refl,refl,refl)
+cf14 : CountFacts 14
+cf14 = (refl,refl,refl,refl,refl)
+cf15 : CountFacts 15
+cf15 = (refl,refl,refl,refl,refl)
+cf16 : CountFacts 16
+cf16 = (refl,refl,refl,refl,refl)
+cf17 : CountFacts 17
+cf17 = (refl,refl,refl,refl,refl)
+cf18 : CountFacts 18
+cf18 = (refl,refl,refl,refl,refl)
+cf19 : CountFacts 19
+cf19 = (refl,refl,refl,refl,refl)
+cf20 : CountFacts 20
+cf20 = (refl,refl,refl,refl,refl)
+cf21 : CountFacts 21
+cf21 = (refl,refl,refl,refl,refl)
+cf22 : CountFacts 22
+cf22 = (refl,refl,refl,refl,refl)
+cf23 : CountFacts 23
+cf23 = (refl,refl,refl,refl,refl)
+cf24 : CountFacts 24
+cf24 = (refl,refl,refl,refl,refl)
+cf25 : CountFacts 25
+cf25 = (refl,refl,refl,refl,refl)
+cf26 : CountFacts 26
+cf26 = (refl,refl,refl,refl,refl)
+cf27 : CountFacts 27
+cf27 = (refl,refl,refl,refl,refl)
+cf28 : CountFacts 28
+cf28 = (refl,refl,refl,refl,refl)
+cf29 : CountFacts 29
+cf29 = (refl,refl,refl,refl,refl)
+cf30 : CountFacts 30
+cf30 = (refl,refl,refl,refl,refl)
+cf31 : CountFacts 31
+cf31 = (refl,refl,refl,refl,refl)
+ccert0 : CountCert 0
+ccert0 = cf0
+ccert1 : CountCert 1
+ccert1 = (cf1,ccert0)
+ccert2 : CountCert 2
+ccert2 = (cf2,ccert1)
+ccert3 : CountCert 3
+ccert3 = (cf3,ccert2)
+ccert4 : CountCert 4
+ccert4 = (cf4,ccert3)
+ccert5 : CountCert 5
+ccert5 = (cf5,ccert4)
+ccert6 : CountCert 6
+ccert6 = (cf6,ccert5)
+ccert7 : CountCert 7
+ccert7 = (cf7,ccert6)
+ccert8 : CountCert 8
+ccert8 = (cf8,ccert7)
+ccert9 : CountCert 9
+ccert9 = (cf9,ccert8)
+ccert10 : CountCert 10
+ccert10 = (cf10,ccert9)
+ccert11 : CountCert 11
+ccert11 = (cf11,ccert10)
+ccert12 : CountCert 12
+ccert12 = (cf12,ccert11)
+ccert13 : CountCert 13
+ccert13 = (cf13,ccert12)
+ccert14 : CountCert 14
+ccert14 = (cf14,ccert13)
+ccert15 : CountCert 15
+ccert15 = (cf15,ccert14)
+ccert16 : CountCert 16
+ccert16 = (cf16,ccert15)
+ccert17 : CountCert 17
+ccert17 = (cf17,ccert16)
+ccert18 : CountCert 18
+ccert18 = (cf18,ccert17)
+ccert19 : CountCert 19
+ccert19 = (cf19,ccert18)
+ccert20 : CountCert 20
+ccert20 = (cf20,ccert19)
+ccert21 : CountCert 21
+ccert21 = (cf21,ccert20)
+ccert22 : CountCert 22
+ccert22 = (cf22,ccert21)
+ccert23 : CountCert 23
+ccert23 = (cf23,ccert22)
+ccert24 : CountCert 24
+ccert24 = (cf24,ccert23)
+ccert25 : CountCert 25
+ccert25 = (cf25,ccert24)
+ccert26 : CountCert 26
+ccert26 = (cf26,ccert25)
+ccert27 : CountCert 27
+ccert27 = (cf27,ccert26)
+ccert28 : CountCert 28
+ccert28 = (cf28,ccert27)
+ccert29 : CountCert 29
+ccert29 = (cf29,ccert28)
+ccert30 : CountCert 30
+ccert30 = (cf30,ccert29)
+ccert31 : CountCert 31
+ccert31 = (cf31,ccert30)
+
+pub all_counts : (j : ℕ) → j < 32 → CountFacts j
+all_counts j h = select_count 31 j ccert31 (grind_qf h)
+
+pub stage_counts : (j l : ℕ) → j < 32 → l < 32 →
+    (s16 nadd (indicator j) l ≡ indicator (j % 16) (l % 16)) ×
+    (s8 nadd (indicator j) l ≡ indicator (j % 8) (l % 8)) ×
+    (s4 nadd (indicator j) l ≡ indicator (j % 4) (l % 4)) ×
+    (s2 nadd (indicator j) l ≡ indicator (j % 2) (l % 2)) ×
+    (s1 nadd (indicator j) l ≡ indicator (j % 1) zero)
+stage_counts j l hj hl =
+    let (a,b,c,d,e) = all_counts j hj in
+    (canonical16 nadd (indicator j) add_comm l hl ∙ lookup_table 16 (l % 16) (g16 nadd (indicator j)) (indicator (j % 16)) (mod-lt l grind_qf) a,
+     canonical8 nadd (indicator j) add_comm l hl ∙ lookup_table 8 (l % 8) (g8 nadd (indicator j)) (indicator (j % 8)) (mod-lt l grind_qf) b,
+     canonical4 nadd (indicator j) add_comm l hl ∙ lookup_table 4 (l % 4) (g4 nadd (indicator j)) (indicator (j % 4)) (mod-lt l grind_qf) c,
+     canonical2 nadd (indicator j) add_comm l hl ∙ lookup_table 2 (l % 2) (g2 nadd (indicator j)) (indicator (j % 2)) (mod-lt l grind_qf) d,
+     canonical1 nadd (indicator j) add_comm l hl ∙ lookup_table 1 zero (g1 nadd (indicator j)) (indicator (j % 1)) grind_qf e)
+
+pub each_leaf_once : (j l : ℕ) → j < 32 → l < 32 → s1 nadd (indicator j) l ≡ 1
+each_leaf_once j l hj hl =
+    let (a,b,c,d,e) = stage_counts j l hj hl in
+    let z : j % 1 ≡ zero = grind_qf in
+    e ∙ ap (λ t. indicator t zero) z
+
+pub not_both_contribute : (a b : ℕ) → a + b ≤ 1 → ¬ ((1 ≤ a) × (1 ≤ b))
+not_both_contribute a b h both = grind_qf (h,both.0,both.1)
+
+-- Child contribution multiplicities are disjoint at every actual stage,
+-- since the output multiplicity is already proved <=1 for each target.
+pub disjoint_stages : (j l : ℕ) → j < 32 → l < 32 →
+    (¬ ((1 ≤ indicator j l) × (1 ≤ indicator j (partner 16 l)))) ×
+    (¬ ((1 ≤ s16 nadd (indicator j) l) × (1 ≤ s16 nadd (indicator j) (partner 8 l)))) ×
+    (¬ ((1 ≤ s8 nadd (indicator j) l) × (1 ≤ s8 nadd (indicator j) (partner 4 l)))) ×
+    (¬ ((1 ≤ s4 nadd (indicator j) l) × (1 ≤ s4 nadd (indicator j) (partner 2 l)))) ×
+    (¬ ((1 ≤ s2 nadd (indicator j) l) × (1 ≤ s2 nadd (indicator j) (partner 1 l))))
+disjoint_stages j l hj hl =
+    let (a,b,c,d,e) = stage_counts j l hj hl in
+    (not_both_contribute (indicator j l) (indicator j (partner 16 l))
+      (subst (λ t. t ≤ 1) (sym a) (indicator_bound (j % 16) (l % 16))),
+     not_both_contribute (s16 nadd (indicator j) l) (s16 nadd (indicator j) (partner 8 l))
+      (subst (λ t. t ≤ 1) (sym b) (indicator_bound (j % 8) (l % 8))),
+     not_both_contribute (s8 nadd (indicator j) l) (s8 nadd (indicator j) (partner 4 l))
+      (subst (λ t. t ≤ 1) (sym c) (indicator_bound (j % 4) (l % 4))),
+     not_both_contribute (s4 nadd (indicator j) l) (s4 nadd (indicator j) (partner 2 l))
+      (subst (λ t. t ≤ 1) (sym d) (indicator_bound (j % 2) (l % 2))),
+     not_both_contribute (s2 nadd (indicator j) l) (s2 nadd (indicator j) (partner 1 l))
+      (subst (λ t. t ≤ 1) (sym e) (indicator_bound (j % 1) zero)))
+
+abbrev pub qadd : ℚ → ℚ → ℚ
+qadd a b = a +q b
+
+-- Conventional exact sequential coefficient sum over the interval [start,start+n).
+abbrev pub range_sum : (ℕ → ℚ) → ℕ → ℕ → ℚ
+range_sum f start zero = 𝟘
+range_sum f start (suc n) = f (start + n) +q range_sum f start n
+
+pub qshuffle : (a b c d : ℚ) → (a +q b) +q (c +q d) ≡ (a +q c) +q (b +q d)
+qshuffle a b c d =
+    add_assoc_q a b (c +q d)
+    ∙ ap (λ t. a +q t) (sym (add_assoc_q b c d) ∙ ap (λ t. t +q d) (add_comm_q b c) ∙ add_assoc_q c b d)
+    ∙ sym (add_assoc_q a c (b +q d))
+
+pub range_split : (f : ℕ → ℚ) (start m n : ℕ) →
+    range_sum f start (m + n) ≡ range_sum f start m +q range_sum f (start + m) n
+range_split f start m zero = ap (range_sum f start) (grind_qf) ∙ sym (add-zero (range_sum f start m))
+range_split f start m (suc n) =
+    let index : start + (m + n) ≡ start + m + n = grind_qf in
+    let succidx : m + suc n ≡ suc (m + n) = grind_qf in
+    ap (range_sum f start) succidx ∙ ap (λ t. f t +q range_sum f start (m + n)) index
+    ∙ ap (λ t. f (start + m + n) +q t) (range_split f start m n)
+    ∙ sym (add_assoc_q (f (start + m + n)) (range_sum f start m) (range_sum f (start + m) n))
+    ∙ ap (λ t. t +q range_sum f (start + m) n) (add_comm_q (f (start + m + n)) (range_sum f start m))
+    ∙ add_assoc_q (range_sum f start m) (f (start + m + n)) (range_sum f (start + m) n)
+
+pub range_expand : (f : ℕ → ℚ) (d start n : ℕ) →
+    range_sum (expand d qadd f) start n ≡ range_sum f start n +q range_sum f (start + d) n
+range_expand f d start zero = sym (add-zero 𝟘)
+range_expand f d start (suc n) =
+    let index : start + n + d ≡ start + d + n = grind_qf in
+    ap (λ t. (f (start + n) +q f t) +q range_sum (expand d qadd f) start n) index
+    ∙ ap (λ t. (f (start + n) +q f (start + d + n)) +q t) (range_expand f d start n)
+    ∙ qshuffle (f (start + n)) (f (start + d + n)) (range_sum f start n) (range_sum f (start + d) n)
+
+pub expand_preserves_sum : (f : ℕ → ℚ) (d : ℕ) →
+    range_sum (expand d qadd f) zero d ≡ range_sum f zero (2 * d)
+expand_preserves_sum f d =
+    range_expand f d zero d ∙ sym (range_split f zero d d)
+    ∙ ap (range_sum f zero) (grind_qf)
+
+pub exact_rational_sum : (f : ℕ → ℚ) (l : ℕ) → l < 32 →
+    s1 qadd f l ≡ range_sum f zero 32
+exact_rational_sum f l h =
+    canonical1 qadd f add_comm_q l h
+    ∙ sym (add-zero (g1 qadd f zero))
+    ∙ expand_preserves_sum (g2 qadd f) 1
+    ∙ expand_preserves_sum (g4 qadd f) 2
+    ∙ expand_preserves_sum (g8 qadd f) 4
+    ∙ expand_preserves_sum (g16 qadd f) 8
+    ∙ expand_preserves_sum f 16
+
+pub guard_requires_full : (mask lanes : ℕ) → FullGuard mask lanes →
+    (mask ≡ 4294967295) × (lanes ≡ 32)
+guard_requires_full mask lanes h = h
+
+pub guarded_full_sum : (mask lanes : ℕ) → FullGuard mask lanes → (f : ℕ → ℚ) (l : ℕ) →
+    l < lanes → s1 qadd f l ≡ range_sum f zero 32
+guarded_full_sum mask lanes guard f l h =
+    exact_rational_sum f l (subst (λ t. l < t) guard.1 h)
+
+pub max_upper : (a b : ℚ) → (a ≤q max a b) × (b ≤q max a b)
+max_upper a b =
+    elim (≤_dec a b) [
+      inl h ↦ let e = sym (max-eq_right a b h) in
+        (subst (λ t. a ≤q t) e h,subst (λ t. b ≤q t) e (≤_refl b))
+    | inr n ↦ let h = total a b n in let e = sym (max-eq_left a b h) in
+        (subst (λ t. a ≤q t) e (≤_refl a),subst (λ t. b ≤q t) e h)
+    ]
+pub max_least : (a b c : ℚ) → a ≤q c → b ≤q c → max a b ≤q c
+max_least a b c ha hb =
+    elim (≤_dec a b) [
+      inl h ↦ subst (λ t. t ≤q c) (sym (max-eq_right a b h)) hb
+    | inr n ↦ subst (λ t. t ≤q c) (sym (max-eq_left a b (total a b n))) ha
+    ]
+
+pub max_comm_q : (a b : ℚ) → max a b ≡ max b a
+max_comm_q a b =
+    ≤_antisymm (max a b) (max b a)
+      (max_least a b (max b a) (max_upper b a).1 (max_upper b a).0)
+      (max_least b a (max a b) (max_upper a b).1 (max_upper a b).0)
+
+pub max_assoc_q : (a b c : ℚ) → max (max a b) c ≡ max a (max b c)
+max_assoc_q a b c =
+    let m = max (max a b) c in let n = max a (max b c) in
+    let an = (max_upper a (max b c)).0 in let bn = ≤_trans b (max b c) n (max_upper b c).0 (max_upper a (max b c)).1 in
+    let cn = ≤_trans c (max b c) n (max_upper b c).1 (max_upper a (max b c)).1 in
+    let am = ≤_trans a (max a b) m (max_upper a b).0 (max_upper (max a b) c).0 in
+    let bm = ≤_trans b (max a b) m (max_upper a b).1 (max_upper (max a b) c).0 in
+    let cm = (max_upper (max a b) c).1 in
+    ≤_antisymm m n (max_least (max a b) c n (max_least a b n an bn) cn)
+      (max_least a (max b c) m am (max_least b c m bm cm))
+
+pub max_shuffle : (a b c d : ℚ) → max (max a b) (max c d) ≡ max (max a c) (max b d)
+max_shuffle a b c d =
+    max_assoc_q a b (max c d)
+    ∙ ap (λ t. max a t) (sym (max_assoc_q b c d) ∙ ap (λ t. max t d) (max_comm_q b c) ∙ max_assoc_q c b d)
+    ∙ sym (max_assoc_q a c (max b d))
+
+-- Conventional exact maximum of a finite contiguous range with seed.
+abbrev pub range_max : (ℕ → ℚ) → ℕ → ℕ → ℚ → ℚ
+range_max f start zero seed = seed
+range_max f start (suc n) seed = max (f (start + n)) (range_max f start n seed)
+
+pub seed_lower : (f : ℕ → ℚ) (start n : ℕ) (seed : ℚ) → seed ≤q range_max f start n seed
+seed_lower f start zero seed = ≤_refl seed
+seed_lower f start (suc n) seed =
+    ≤_trans seed (range_max f start n seed) (max (f (start + n)) (range_max f start n seed))
+      (seed_lower f start n seed) (max_upper (f (start + n)) (range_max f start n seed)).1
+
+pub range_max_split : (f : ℕ → ℚ) (start m n : ℕ) (seed : ℚ) →
+    range_max f start (m + n) seed ≡ max (range_max f start m seed) (range_max f (start + m) n seed)
+range_max_split f start m zero seed =
+    ap (λ t. range_max f start t seed) (grind_qf)
+    ∙ sym (max-eq_left (range_max f start m seed) seed (seed_lower f start m seed))
+range_max_split f start m (suc n) seed =
+    let index : start + (m + n) ≡ start + m + n = grind_qf in
+    let succidx : m + suc n ≡ suc (m + n) = grind_qf in
+    ap (λ t. range_max f start t seed) succidx
+    ∙ ap (λ t. max (f t) (range_max f start (m + n) seed)) index
+    ∙ ap (λ t. max (f (start + m + n)) t) (range_max_split f start m n seed)
+    ∙ sym (max_assoc_q (f (start + m + n)) (range_max f start m seed) (range_max f (start + m) n seed))
+    ∙ ap (λ t. max t (range_max f (start + m) n seed)) (max_comm_q (f (start + m + n)) (range_max f start m seed))
+    ∙ max_assoc_q (range_max f start m seed) (f (start + m + n)) (range_max f (start + m) n seed)
+
+pub range_max_expand : (f : ℕ → ℚ) (d start n : ℕ) (seed : ℚ) →
+    range_max (expand d max f) start n seed ≡ max (range_max f start n seed) (range_max f (start + d) n seed)
+range_max_expand f d start zero seed = sym (max-eq_left seed seed (≤_refl seed))
+range_max_expand f d start (suc n) seed =
+    let index : start + n + d ≡ start + d + n = grind_qf in
+    ap (λ t. max (max (f (start + n)) (f t)) (range_max (expand d max f) start n seed)) index
+    ∙ ap (λ t. max (max (f (start + n)) (f (start + d + n))) t) (range_max_expand f d start n seed)
+    ∙ max_shuffle (f (start + n)) (f (start + d + n)) (range_max f start n seed) (range_max f (start + d) n seed)
+
+pub expand_preserves_max : (f : ℕ → ℚ) (d : ℕ) (seed : ℚ) →
+    range_max (expand d max f) zero d seed ≡ range_max f zero (2 * d) seed
+expand_preserves_max f d seed =
+    range_max_expand f d zero d seed ∙ sym (range_max_split f zero d d seed)
+    ∙ ap (λ t. range_max f zero t seed) (grind_qf)
+
+pub seed_in_final_max : (f : ℕ → ℚ) → f zero ≤q g1 max f zero
+seed_in_final_max f =
+    ≤_trans (f zero) (g16 max f zero) (g1 max f zero) (max_upper (f zero) (f 16)).0
+      (≤_trans (g16 max f zero) (g8 max f zero) (g1 max f zero) (max_upper (g16 max f zero) (g16 max f 8)).0
+        (≤_trans (g8 max f zero) (g4 max f zero) (g1 max f zero) (max_upper (g8 max f zero) (g8 max f 4)).0
+          (≤_trans (g4 max f zero) (g2 max f zero) (g1 max f zero) (max_upper (g4 max f zero) (g4 max f 2)).0
+            (max_upper (g2 max f zero) (g2 max f 1)).0)))
+
+pub exact_rational_max : (f : ℕ → ℚ) (l : ℕ) → l < 32 →
+    s1 max f l ≡ range_max f zero 32 (f zero)
+exact_rational_max f l h =
+    canonical1 max f max_comm_q l h
+    ∙ sym (max-eq_left (g1 max f zero) (f zero) (seed_in_final_max f))
+    ∙ expand_preserves_max (g2 max f) 1 (f zero)
+    ∙ expand_preserves_max (g4 max f) 2 (f zero)
+    ∙ expand_preserves_max (g8 max f) 4 (f zero)
+    ∙ expand_preserves_max (g16 max f) 8 (f zero)
+    ∙ expand_preserves_max f 16 (f zero)
+
+
+-- Actual cross-warp phase begins from eight replicated leader values.
+mod _ {A : Type 0} where
+    abbrev pub replicate8 : (ℕ → A) → ℕ → A
+    replicate8 f l = f (l % 8)
+    abbrev pub c4 : (A → A → A) → (ℕ → A) → ℕ → A
+    c4 op f = step 4 op (replicate8 f)
+    abbrev pub c2 : (A → A → A) → (ℕ → A) → ℕ → A
+    c2 op f = step 2 op (c4 op f)
+    abbrev pub c1 : (A → A → A) → (ℕ → A) → ℕ → A
+    c1 op f = step 1 op (c2 op f)
+    abbrev pub e4 : (A → A → A) → (ℕ → A) → ℕ → A
+    e4 op f = expand 4 op f
+    abbrev pub e2 : (A → A → A) → (ℕ → A) → ℕ → A
+    e2 op f = expand 2 op (e4 op f)
+    abbrev pub e1 : (A → A → A) → (ℕ → A) → ℕ → A
+    e1 op f = expand 1 op (e2 op f)
+    pub cross4 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        c4 op f l ≡ e4 op f (l % 4)
+    cross4 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 4 l op (replicate8 f) f h d c (λ j hj. refl)
+    pub cross2 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        c2 op f l ≡ e2 op f (l % 2)
+    cross2 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 2 l op (c4 op f) (e4 op f) h e c (cross4 op f c)
+    pub cross1 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        c1 op f l ≡ e1 op f zero
+    cross1 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 1 l op (c2 op f) (e2 op f) h g c (cross2 op f c)
+        ∙ ap (e1 op f) (grind_qf)
+
+-- Conditional shared-memory epoch mapping: disassembly uses these fixed slots.
+abbrev pub writer : ℕ → ℕ
+writer w = 32 * w
+abbrev pub write_offset : ℕ → ℕ
+write_offset t = 4 * (t / 32)
+abbrev pub read_offset : ℕ → ℕ
+read_offset t = 4 * (t % 8)
+pub writer_unique : (w t : ℕ) → w < 8 → t < 256 →
+    t % 32 ≡ zero → write_offset t ≡ 4 * w → t ≡ writer w
+writer_unique w t hw ht lead addr = grind_qf (hw,ht,lead,addr)
+pub writer_correct : (w : ℕ) → w < 8 →
+    (writer w < 256) × (writer w % 32 ≡ zero) × (write_offset (writer w) ≡ 4 * w)
+writer_correct w h = (grind_qf h,grind_qf,grind_qf)
+pub reader_correct : (t : ℕ) → t < 256 →
+    (read_offset t < 32) × (read_offset t ≡ write_offset (writer (t % 8))) × (t % 32 % 8 ≡ t % 8)
+reader_correct t h = (grind_qf,grind_qf,grind_qf)
+pub disjoint_slots : (a b : ℕ) → a < b → b < 8 → write_offset (writer a) + 4 ≤ write_offset (writer b)
+disjoint_slots a b h k = grind_qf (h,k)
+
+-- Instruction slot numbers (byte PC divided by 16), checked against vendor trace.
+-- Publication and retirement barriers bracket each shared read epoch, not the
+-- cross-warp arithmetic. The max retirement was moved to 0x240, and dot to 0x4e0.
+abbrev pub stores : ℕ → ℕ
+stores zero = 20
+stores (suc zero) = 43
+stores _ = 66
+abbrev pub publish_bar : ℕ → ℕ
+publish_bar zero = 21
+publish_bar (suc zero) = 44
+publish_bar _ = 67
+abbrev pub loads : ℕ → ℕ
+loads zero = 22
+loads (suc zero) = 45
+loads _ = 68
+abbrev pub retire_bar : ℕ → ℕ
+retire_bar zero = 36
+retire_bar (suc zero) = 46
+retire_bar _ = 78
+pub epochs_order : (e : ℕ) → e < 3 →
+    (stores e < publish_bar e) × (publish_bar e < loads e) × (loads e < retire_bar e)
+epochs_order zero h = (grind_qf,grind_qf,grind_qf)
+epochs_order (suc zero) h = (grind_qf,grind_qf,grind_qf)
+epochs_order (suc (suc zero)) h = (grind_qf,grind_qf,grind_qf)
+epochs_order (suc (suc (suc e))) h = absurd (grind_qf h)
+pub reuse_order : (e : ℕ) → e < 2 → retire_bar e < stores (suc e)
+reuse_order zero h = grind_qf
+reuse_order (suc zero) h = grind_qf
+reuse_order (suc (suc e)) h = absurd (grind_qf h)
+
+-- A barrier hypothesis is explicit: every writer/read event in one epoch
+-- precedes every participant's corresponding next phase, by synchronization.
+-- Abstract global event order and visibility, not actual GPU happens-before.
+abbrev pub FullParticipation : (ℕ → ℕ → ℕ) → Type 0
+FullParticipation arrived = (e t : ℕ) → e < 6 → t < 256 → arrived e t ≡ 1
+pub all_arrive : (arrived : ℕ → ℕ → ℕ) → FullParticipation arrived →
+    (e t : ℕ) → e < 6 → t < 256 → arrived e t ≡ 1
+all_arrive arrived full e t he ht = full e t he ht
+pub conditional_visibility : (write_done read_start read_done next_write : ℕ) →
+    write_done < read_start → read_start ≤ read_done → read_done < next_write →
+    (write_done < read_done) × (read_start < next_write) × (write_done < next_write)
+conditional_visibility w r d n a b c = (grind_qf (a,b),grind_qf (b,c),grind_qf (a,b,c))
+
+mod _ {A : Type 0} where
+    pub step_ext : (d : ℕ) (op : A → A → A) (f g : ℕ → A) →
+        ((j : ℕ) → j < 32 → f j ≡ g j) → (l : ℕ) → l < 32 → PairFact d l →
+        step d op f l ≡ step d op g l
+    step_ext d op f g e l h pf =
+        ap (λ t. op t (f (partner d l))) (e l h)
+        ∙ ap (λ t. op (g l) t) (e (partner d l) pf.0)
+    pub cross_ext : (op : A → A → A) (f g : ℕ → A) →
+        ((j : ℕ) → j < 8 → f j ≡ g j) → (l : ℕ) → l < 32 → c1 op f l ≡ c1 op g l
+    cross_ext op f g e l h =
+        let (a,b,d,k,m) = all_partners l h in
+        step_ext 1 op (c2 op f) (c2 op g)
+          (λ j hj. let (a2,b2,d2,k2,m2) = all_partners j hj in
+            step_ext 2 op (c4 op f) (c4 op g)
+              (λ r hr. let (a3,b3,d3,k3,m3) = all_partners r hr in
+                step_ext 4 op (replicate8 f) (replicate8 g)
+                  (λ s hs. e (s % 8) (mod-lt s grind_qf)) r hr d3)
+              j hj k2)
+          l h m
+    pub local_ext : (op : A → A → A) (f g : ℕ → A) →
+        ((j : ℕ) → j < 32 → f j ≡ g j) → (l : ℕ) → l < 32 → s1 op f l ≡ s1 op g l
+    local_ext op f g e l h =
+        let (a,b,d,k,m) = all_partners l h in
+        step_ext 1 op (s2 op f) (s2 op g)
+          (λ j hj. let (a2,b2,d2,k2,m2) = all_partners j hj in
+            step_ext 2 op (s4 op f) (s4 op g)
+              (λ r hr. let (a3,b3,d3,k3,m3) = all_partners r hr in
+                step_ext 4 op (s8 op f) (s8 op g)
+                  (λ s hs. let (a4,b4,d4,k4,m4) = all_partners s hs in
+                    step_ext 8 op (s16 op f) (s16 op g)
+                      (λ t ht. let (a5,b5,d5,k5,m5) = all_partners t ht in
+                        step_ext 16 op f g e t ht a5) s hs b4)
+                  r hr d3) j hj k2) l h m
+
+    abbrev pub warp_input : (ℕ → A) → ℕ → ℕ → A
+    warp_input f w l = f (w * 32 + l)
+    abbrev pub partials : (A → A → A) → (ℕ → A) → ℕ → A
+    partials op f w = s1 op (warp_input f w) zero
+    abbrev pub block_reduce : (A → A → A) → (ℕ → A) → ℕ → A
+    block_reduce op f t = c1 op (partials op f) (t % 32)
+
+-- Eight canonical groups, actual cross-warp d4,d2,d1, one contributor once.
+pub cross_count8 : (j : ℕ) → j < 8 → e1 nadd (indicator j) zero ≡ 1
+cross_count8 zero h = refl
+cross_count8 (suc zero) h = refl
+cross_count8 (suc (suc zero)) h = refl
+cross_count8 (suc (suc (suc zero))) h = refl
+cross_count8 (suc (suc (suc (suc zero)))) h = refl
+cross_count8 (suc (suc (suc (suc (suc zero))))) h = refl
+cross_count8 (suc (suc (suc (suc (suc (suc zero)))))) h = refl
+cross_count8 (suc (suc (suc (suc (suc (suc (suc zero))))))) h = refl
+cross_count8 (suc (suc (suc (suc (suc (suc (suc (suc j)))))))) h = absurd (grind_qf h)
+pub cross_leaf_once : (j l : ℕ) → j < 8 → l < 32 → c1 nadd (indicator j) l ≡ 1
+cross_leaf_once j l hj hl = cross1 nadd (indicator j) add_comm l hl ∙ cross_count8 j hj
+
+pub step_zero : (op : ℕ → ℕ → ℕ) → op zero zero ≡ zero → (f : ℕ → ℕ) →
+    ((l : ℕ) → f l ≡ zero) → (d l : ℕ) → step d op f l ≡ zero
+step_zero op h f e d l = ap (λ t. op t (f (partner d l))) (e l) ∙ ap (op zero) (e (partner d l)) ∙ h
+pub local_zero : (f : ℕ → ℕ) → ((l : ℕ) → f l ≡ zero) → (l : ℕ) → s1 nadd f l ≡ zero
+local_zero f e l = step_zero nadd refl (s2 nadd f) 
+  (step_zero nadd refl (s4 nadd f)
+    (step_zero nadd refl (s8 nadd f)
+      (step_zero nadd refl (s16 nadd f) (step_zero nadd refl f e 16) 8) 4) 2) 1 l
+abbrev pub pair_indicator : ℕ → ℕ → ℕ → ℕ → ℕ
+pair_indicator w j v l = indicator w v * indicator j l
+pub scaled_partial_once : (b : Bool) (j : ℕ) → j < 32 →
+    s1 nadd (λ l. one_if b * indicator j l) zero ≡ one_if b
+scaled_partial_once true j hj =
+    local_ext nadd (λ l. 1 * indicator j l) (indicator j) (λ l h. grind_qf) zero grind_qf ∙ each_leaf_once j zero hj grind_qf
+scaled_partial_once false j hj = local_zero (λ l. zero * indicator j l) (λ l. grind_qf) zero
+pub pair_partial_once : (w j v : ℕ) → j < 32 →
+    s1 nadd (pair_indicator w j v) zero ≡ indicator w v
+pair_partial_once w j v hj = scaled_partial_once (eqN v w) j hj
+pub all256_once : (w j t : ℕ) → w < 8 → j < 32 → t < 256 →
+    c1 nadd (λ v. s1 nadd (pair_indicator w j v) zero) (t % 32) ≡ 1
+all256_once w j t hw hj ht =
+    cross_ext nadd (λ v. s1 nadd (pair_indicator w j v) zero) (indicator w)
+      (λ v hv. pair_partial_once w j v hj) (t % 32) (mod-lt t grind_qf)
+    ∙ cross_leaf_once w (t % 32) hw (mod-lt t grind_qf)
+
+pub cross_sum : (f : ℕ → ℚ) (l : ℕ) → l < 32 → c1 qadd f l ≡ range_sum f zero 8
+cross_sum f l h = cross1 qadd f add_comm_q l h ∙ sym (add-zero (e1 qadd f zero))
+    ∙ expand_preserves_sum (e2 qadd f) 1 ∙ expand_preserves_sum (e4 qadd f) 2
+    ∙ expand_preserves_sum f 4
+pub rebase_sum : (f : ℕ → ℚ) (start n : ℕ) →
+    range_sum (λ l. f (start + l)) zero n ≡ range_sum f start n
+rebase_sum f start zero = refl
+rebase_sum f start (suc n) =
+    ap (λ t. t +q range_sum (λ l. f (start + l)) zero n) (ap f (grind_qf))
+    ∙ ap (λ t. f (start + n) +q t) (rebase_sum f start n)
+pub chunk_sum : (f : ℕ → ℚ) (n : ℕ) →
+    range_sum (λ w. range_sum f (w * 32) 32) zero n ≡ range_sum f zero (n * 32)
+chunk_sum f zero = refl
+chunk_sum f (suc n) =
+    ap (λ t. range_sum f t 32 +q range_sum (λ w. range_sum f (w * 32) 32) zero n) (grind_qf)
+    ∙ ap (λ t. range_sum f (n * 32) 32 +q t) (chunk_sum f n)
+    ∙ add_comm_q (range_sum f (n * 32) 32) (range_sum f zero (n * 32))
+    ∙ ap (λ t. range_sum f zero (n * 32) +q range_sum f t 32) (grind_qf)
+    ∙ sym (range_split f zero (n * 32) 32) ∙ ap (range_sum f zero) (grind_qf)
+pub range_sum_ext8 : (f g : ℕ → ℚ) (n : ℕ) → n ≤ 8 →
+    ((j : ℕ) → j < 8 → f j ≡ g j) → range_sum f zero n ≡ range_sum g zero n
+range_sum_ext8 f g zero h e = refl
+range_sum_ext8 f g (suc n) h e =
+    ap (λ t. t +q range_sum f zero n) (e (zero + n) (grind_qf h))
+    ∙ ap (λ t. g (zero + n) +q t) (range_sum_ext8 f g n (grind_qf h) e)
+pub block_sum256 : (f : ℕ → ℚ) (t : ℕ) → t < 256 →
+    block_reduce qadd f t ≡ range_sum f zero 256
+block_sum256 f t h =
+    cross_sum (partials qadd f) (t % 32) (mod-lt t grind_qf)
+    ∙ range_sum_ext8 (partials qadd f) (λ w. range_sum f (w * 32) 32) 8 grind_qf
+      (λ w hw. exact_rational_sum (warp_input f w) zero grind_qf ∙ rebase_sum f (w * 32) 32)
+    ∙ chunk_sum f 8
+
+pub cross_seed_lower : (f : ℕ → ℚ) → f zero ≤q e1 max f zero
+cross_seed_lower f =
+    ≤_trans (f zero) (e4 max f zero) (e1 max f zero) (max_upper (f zero) (f 4)).0
+      (≤_trans (e4 max f zero) (e2 max f zero) (e1 max f zero) (max_upper (e4 max f zero) (e4 max f 2)).0
+        (max_upper (e2 max f zero) (e2 max f 1)).0)
+pub cross_max : (f : ℕ → ℚ) (l : ℕ) → l < 32 → c1 max f l ≡ range_max f zero 8 (f zero)
+cross_max f l h = cross1 max f max_comm_q l h
+    ∙ sym (max-eq_left (e1 max f zero) (f zero) (cross_seed_lower f))
+    ∙ expand_preserves_max (e2 max f) 1 (f zero)
+    ∙ expand_preserves_max (e4 max f) 2 (f zero) ∙ expand_preserves_max f 4 (f zero)
+
+-- Exact maximum as the least upper bound of all 256 original scores.
+-- No floating-point or NaN ordering imported into the rational model.
+pub range_max_item : (f : ℕ → ℚ) (start n j : ℕ) (seed : ℚ) → j < n →
+    f (start + j) ≤q range_max f start n seed
+range_max_item f start zero j seed h = absurd (grind_qf h)
+range_max_item f start (suc n) j seed h =
+    elim ((le-suc_iff {m = suc j} {n = n}).0 (grind_qf h)) [
+      inl p ↦ ≤_trans (f (start + j)) (range_max f start n seed) (range_max f start (suc n) seed)
+        (range_max_item f start n j seed (grind_qf p)) (max_upper (f (start + n)) (range_max f start n seed)).1
+    | inr e ↦ subst (λ t. f (start + t) ≤q range_max f start (suc n) seed)
+        (sym (grind_qf e)) (max_upper (f (start + n)) (range_max f start n seed)).0
+    ]
+pub range_max_least : (f : ℕ → ℚ) (start n : ℕ) (seed upper : ℚ) →
+    seed ≤q upper → ((j : ℕ) → j < n → f (start + j) ≤q upper) → range_max f start n seed ≤q upper
+range_max_least f start zero seed upper h e = h
+range_max_least f start (suc n) seed upper h e =
+    max_least (f (start + n)) (range_max f start n seed) upper
+      (e n (grind_qf)) (range_max_least f start n seed upper h (λ j hj. e j (grind_qf hj)))
+
+pub local_max_upper : (f : ℕ → ℚ) (w j : ℕ) → j < 32 → f (w * 32 + j) ≤q partials max f w
+local_max_upper f w j h =
+    subst (λ t. f (w * 32 + j) ≤q t) (sym (exact_rational_max (warp_input f w) zero grind_qf))
+      (subst (λ t. f (w * 32 + t) ≤q range_max (warp_input f w) zero 32 (warp_input f w zero))
+        (grind_qf) (range_max_item (warp_input f w) zero 32 j (warp_input f w zero) h))
+pub local_max_least : (f : ℕ → ℚ) (w : ℕ) (u : ℚ) →
+    ((j : ℕ) → j < 32 → f (w * 32 + j) ≤q u) → partials max f w ≤q u
+local_max_least f w u e =
+    subst (λ t. t ≤q u) (sym (exact_rational_max (warp_input f w) zero grind_qf))
+      (range_max_least (warp_input f w) zero 32 (warp_input f w zero) u (e zero grind_qf)
+        (λ j hj. subst (λ t. f (w * 32 + t) ≤q u) (grind_qf) (e j hj)))
+pub block_max_upper : (f : ℕ → ℚ) (t j : ℕ) → t < 256 → j < 256 →
+    f j ≤q block_reduce max f t
+block_max_upper f t j ht hj =
+    let w = j / 32 in let l = j % 32 in
+    ≤_trans (f j) (partials max f w) (block_reduce max f t)
+      (subst (λ z. f z ≤q partials max f w) (grind_qf) (local_max_upper f w l (mod-lt j grind_qf)))
+      (subst (λ z. partials max f w ≤q z) (sym (cross_max (partials max f) (t % 32) (mod-lt t grind_qf)))
+        (subst (λ z. partials max f z ≤q range_max (partials max f) zero 8 (partials max f zero)) (grind_qf)
+          (range_max_item (partials max f) zero 8 w (partials max f zero) (grind_qf hj))))
+pub block_max_least : (f : ℕ → ℚ) (t : ℕ) (u : ℚ) → t < 256 →
+    ((j : ℕ) → j < 256 → f j ≤q u) → block_reduce max f t ≤q u
+block_max_least f t u ht e =
+    subst (λ z. z ≤q u) (sym (cross_max (partials max f) (t % 32) (mod-lt t grind_qf)))
+      (range_max_least (partials max f) zero 8 (partials max f zero) u
+        (local_max_least f zero u (λ j hj. e (zero * 32 + j) (grind_qf hj)))
+        (λ w hw. local_max_least f (zero + w) u (λ j hj. e ((zero + w) * 32 + j) (grind_qf (hw,hj)))))
+pub block_max256 : (f : ℕ → ℚ) (t : ℕ) → t < 256 →
+    block_reduce max f t ≡ range_max f zero 256 (f zero)
+block_max256 f t ht =
+    ≤_antisymm (block_reduce max f t) (range_max f zero 256 (f zero))
+      (block_max_least f t (range_max f zero 256 (f zero)) ht
+        (λ j hj. subst (λ z. f z ≤q range_max f zero 256 (f zero)) (grind_qf)
+          (range_max_item f zero 256 j (f zero) hj)))
+      (range_max_least f zero 256 (f zero) (block_reduce max f t)
+        (block_max_upper f t zero ht grind_qf)
+        (λ j hj. block_max_upper f t (zero + j) ht (grind_qf hj)))
+
+-- Trace-domain assumptions are explicit, not inferred from BAR opcode.
+-- arrival/leave are logical event timestamps per epoch and participant.
+abbrev pub BarrierOrder : (ℕ → ℕ) → (ℕ → ℕ) → Type 0
+BarrierOrder arrive leave = (a b : ℕ) → a < 256 → b < 256 → arrive a < leave b
+pub publication_order : (store arrive leave read : ℕ → ℕ) →
+    BarrierOrder arrive leave →
+    ((w : ℕ) → w < 8 → store (writer w) < arrive (writer w)) →
+    ((t : ℕ) → t < 256 → leave t < read t) →
+    (w t : ℕ) → w < 8 → t < 256 → store (writer w) < read t
+publication_order store arrive leave read order pre post w t hw ht =
+    grind_qf (pre w hw,order (writer w) t (writer_correct w hw).0 ht,post t ht)
+
+pub retirement_order : (read arrive leave new_store : ℕ → ℕ) →
+    BarrierOrder arrive leave →
+    ((t : ℕ) → t < 256 → read t < arrive t) →
+    ((w : ℕ) → w < 8 → leave (writer w) < new_store (writer w)) →
+    (t w : ℕ) → t < 256 → w < 8 → read t < new_store (writer w)
+retirement_order read arrive leave new_store order pre post t w ht hw =
+    grind_qf (pre t ht,order t (writer w) ht (writer_correct w hw).0,post w hw)
+
+-- Positive visibility premise: reading the last completed unique writer
+-- at a non-overwritten address returns its value. This premise deliberately
+-- leaves actual memory-model correctness and scheduling outside this theorem.
+mod _ {A : Type 0} where
+    abbrev pub SharedVisibility : (ℕ → A) → (ℕ → A) → Type 0
+    SharedVisibility written loaded = (t : ℕ) → t < 256 → loaded t ≡ written (t % 8)
+    pub shared_loaded_periodic : (written loaded : ℕ → A) → SharedVisibility written loaded →
+        (w l : ℕ) → w < 8 → l < 32 → loaded (w * 32 + l) ≡ replicate8 written l
+    shared_loaded_periodic written loaded visible w l hw hl =
+        visible (w * 32 + l) (grind_qf (hw,hl)) ∙ ap written (grind_qf)
+    pub exchange_reduction : (op : A → A → A) (f loaded : ℕ → A) →
+        SharedVisibility (partials op f) loaded →
+        (w l : ℕ) → w < 8 → l < 32 →
+        step 1 op (step 2 op (step 4 op (warp_input loaded w))) l
+          ≡ block_reduce op f (w * 32 + l)
+    exchange_reduction op f loaded visible w l hw hl =
+        let (a,b,d,k,m) = all_partners l hl in
+        step_ext 1 op (step 2 op (step 4 op (warp_input loaded w))) (c2 op (partials op f))
+          (λ j hj. let (a2,b2,d2,k2,m2) = all_partners j hj in
+            step_ext 2 op (step 4 op (warp_input loaded w)) (c4 op (partials op f))
+              (λ r hr. let (a3,b3,d3,k3,m3) = all_partners r hr in
+                step_ext 4 op (warp_input loaded w) (replicate8 (partials op f))
+                  (λ s hs. shared_loaded_periodic (partials op f) loaded visible w s hw hs) r hr d3)
+              j hj k2) l hl m
+        ∙ ap (c1 op (partials op f)) (sym (grind_qf))
+
+pub conditional_sum_epoch : (f loaded : ℕ → ℚ) → SharedVisibility (partials qadd f) loaded →
+    (w l : ℕ) → w < 8 → l < 32 →
+    step 1 qadd (step 2 qadd (step 4 qadd (warp_input loaded w))) l ≡ range_sum f zero 256
+conditional_sum_epoch f loaded vis w l hw hl =
+    exchange_reduction qadd f loaded vis w l hw hl ∙ block_sum256 f (w * 32 + l) (grind_qf (hw,hl))
+pub conditional_max_epoch : (f loaded : ℕ → ℚ) → SharedVisibility (partials max f) loaded →
+    (w l : ℕ) → w < 8 → l < 32 →
+    step 1 max (step 2 max (step 4 max (warp_input loaded w))) l ≡ range_max f zero 256 (f zero)
+conditional_max_epoch f loaded vis w l hw hl =
+    exchange_reduction max f loaded vis w l hw hl ∙ block_max256 f (w * 32 + l) (grind_qf (hw,hl))
+pub conditional_dot_epoch : (p g loaded : ℕ → ℚ) → SharedVisibility (partials qadd (λ j. p j *q g j)) loaded →
+    (w l : ℕ) → w < 8 → l < 32 →
+    step 1 qadd (step 2 qadd (step 4 qadd (warp_input loaded w))) l ≡ range_sum (λ j. p j *q g j) zero 256
+conditional_dot_epoch p g loaded vis w l hw hl = conditional_sum_epoch (λ j. p j *q g j) loaded vis w l hw hl
+
+-- Exact participation guard: no count-only surrogate for missing distinct lanes.
+abbrev pub FullBlock : ℕ → ℕ → (ℕ → ℕ → ℕ) → Type 0
+FullBlock threads mask arrived = (threads ≡ 256) × (mask ≡ 4294967295) × FullParticipation arrived
+pub required_participant : (threads mask : ℕ) (arrived : ℕ → ℕ → ℕ) →
+    FullBlock threads mask arrived → (e t : ℕ) → e < 6 → t < 256 → arrived e t ≡ 1
+required_participant threads mask arrived guard e t he ht = let (a,b,c) = guard in c e t he ht
+pub no_missing_lane : (threads mask : ℕ) (arrived : ℕ → ℕ → ℕ) →
+    FullBlock threads mask arrived → (e t : ℕ) → e < 6 → t < 256 → ¬ (arrived e t ≡ zero)
+no_missing_lane threads mask arrived guard e t he ht missing =
+    grind_qf (required_participant threads mask arrived guard e t he ht,missing)
+
+abbrev pub Word : Type 0
+Word = ℕ × ℕ
+
+pub record Fields : Type 0 where
+    op : ℕ
+    dst : ℕ
+    src1 : ℕ
+    src2 : ℕ
+    delta : ℕ
+    clamp : ℕ
+    sign : ℕ
+    imm : ℕ
+    offset : ℕ
+    multiplier : ℕ
+    control : ℕ
+    body : ℕ
+
+abbrev pub decode : Word → Fields
+decode (lo,hi) = record {
+    op = lo % 65536;
+    dst = (lo / 65536) % 256;
+    src1 = (lo / 16777216) % 256;
+    src2 = (lo / 4294967296) % 256;
+    delta = (lo / 9007199254740992) % 32;
+    clamp = (lo / 1099511627776) % 32;
+    sign = lo / 9223372036854775808;
+    imm = lo / 4294967296;
+    offset = (lo / 1099511627776) * 4;
+    multiplier = hi % 256;
+    control = hi / 1099511627776;
+    body = hi % 1099511627776
+}
+
+abbrev pub chooseN : Bool → ℕ → ℕ → ℕ
+chooseN true x y = x
+chooseN false x y = y
+abbrev pub chooseQ : Bool → ℚ → ℚ → ℚ
+chooseQ true x y = x
+chooseQ false x y = y
+abbrev pub signed_q : ℕ → ℚ → ℚ
+signed_q zero x = x
+signed_q (suc n) x = neg x
+
+abbrev pub do_arith : Fields → ℚ → ℚ → ℚ
+do_arith f x y =
+    chooseQ (eqN (f.op % 256) 9) (max x y)
+      (chooseQ (eqN (f.op % 256) 33) (x +q signed_q f.sign y) (x *q y))
+
+-- Exact value of the immediate in the admitted positive exponent-127 format.
+abbrev pub immediate_q : Fields → ℚ
+immediate_q f = (8388608 + f.imm % 8388608) // 8388608
+
+abbrev pub w0 : Word
+w0 = (10995116374530,4472813301796608)
+pub fields0 : decode w0 ≡ record {op = 31234; dst = 1; src1 = 0; src2 = 0; delta = 0; clamp = 10; sign = 0; imm = 2560; offset = 40; multiplier = 0; control = 4068; body = 3840}
+fields0 = refl
+abbrev pub w1 : Word
+w1 = (358681,3978033069302016)
+pub fields1 : decode w1 ≡ record {op = 31001; dst = 5; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3618; body = 8448}
+fields1 = refl
+abbrev pub w2 : Word
+w2 = (34359769090,4444225999474432)
+pub fields2 : decode w2 ≡ record {op = 30722; dst = 0; src1 = 0; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4042; body = 3840}
+fields2 = refl
+abbrev pub w3 : Word
+w3 = (96757107291685,8954422823354368)
+pub fields3 : decode w3 ≡ record {op = 30245; dst = 2; src1 = 5; src2 = 0; delta = 0; clamp = 24; sign = 0; imm = 22528; offset = 352; multiplier = 0; control = 8144; body = 126746624}
+fields3 = refl
+abbrev pub w4 : Word
+w4 = (33715073,4118770559675136)
+pub fields4 : decode w4 ≡ record {op = 29569; dst = 2; src1 = 2; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3746; body = 2026240}
+fields4 = refl
+abbrev pub w5 : Word
+w5 = (133244614674,292703189579383039)
+pub fields5 : decode w5 ≡ record {op = 30738; dst = 255; src1 = 5; src2 = 31; delta = 0; clamp = 0; sign = 0; imm = 31; offset = 0; multiplier = 255; control = 266212; body = 125878527}
+fields5 = refl
+abbrev pub w6 : Word
+w6 = (8674244633,4442026976216831)
+pub fields6 : decode w6 ≡ record {op = 30745; dst = 6; src1 = 5; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 255; control = 4040; body = 1791}
+fields6 = refl
+abbrev pub w7 : Word
+w7 = (120360171538,4470614405341951)
+pub fields7 : decode w7 ≡ record {op = 30738; dst = 6; src1 = 6; src2 = 28; delta = 0; clamp = 0; sign = 0; imm = 28; offset = 0; multiplier = 255; control = 4066; body = 126804735}
+fields7 = refl
+abbrev pub w8 : Word
+w8 = (1008840401425497993,21994630602948608)
+pub fields8 : decode w8 ≡ record {op = 32649; dst = 7; src1 = 2; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 20004; body = 917504}
+fields8 = refl
+abbrev pub w9 : Word
+w9 = (30098813449,8954422822436864)
+pub fields9 : decode w9 ≡ record {op = 29193; dst = 7; src1 = 2; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields9 = refl
+abbrev pub w10 : Word
+w10 = (936782807471259529,3980232093466624)
+pub fields10 : decode w10 ≡ record {op = 32649; dst = 4; src1 = 7; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields10 = refl
+abbrev pub w11 : Word
+w11 = (17297863177,8954422822436864)
+pub fields11 : decode w11 ≡ record {op = 29193; dst = 8; src1 = 7; src2 = 4; delta = 0; clamp = 0; sign = 0; imm = 4; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields11 = refl
+abbrev pub w12 : Word
+w12 = (900754010469400457,3980232093466624)
+pub fields12 : decode w12 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields12 = refl
+abbrev pub w13 : Word
+w13 = (38789542409,8954422822436864)
+pub fields13 : decode w13 ≡ record {op = 29193; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields13 = refl
+abbrev pub w14 : Word
+w14 = (882739611976368009,3980232093466624)
+pub fields14 : decode w14 ≡ record {op = 32649; dst = 4; src1 = 9; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields14 = refl
+abbrev pub w15 : Word
+w15 = (17331548681,8976413054992384)
+pub fields15 : decode w15 ≡ record {op = 29193; dst = 10; src1 = 9; src2 = 4; delta = 0; clamp = 0; sign = 0; imm = 4; offset = 0; multiplier = 0; control = 8164; body = 125829120}
+fields15 = refl
+abbrev pub w16 : Word
+w16 = (25753319449,4442026976286213)
+pub fields16 : decode w16 ≡ record {op = 30745; dst = 4; src1 = 255; src2 = 5; delta = 0; clamp = 0; sign = 0; imm = 5; offset = 0; multiplier = 5; control = 4040; body = 71173}
+fields16 = refl
+abbrev pub w17 : Word
+w17 = (8657336345,4472813301794559)
+pub fields17 : decode w17 ≡ record {op = 30745; dst = 4; src1 = 4; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 255; control = 4068; body = 1791}
+fields17 = refl
+abbrev pub w18 : Word
+w18 = (873732412738862985,3980232093466624)
+pub fields18 : decode w18 ≡ record {op = 32649; dst = 11; src1 = 10; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields18 = refl
+abbrev pub w19 : Word
+w19 = (47413162505,8954422822436864)
+pub fields19 : decode w19 ≡ record {op = 29193; dst = 11; src1 = 10; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields19 = refl
+abbrev pub w20 : Word
+w20 = (47311782792,4477211348305920)
+pub fields20 : decode w20 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields20 = refl
+abbrev pub w21 : Word
+w21 = (31517,4479410371559424)
+pub fields21 : decode w21 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields21 = refl
+abbrev pub w22 : Word
+w22 = (101153156,3984630139066368)
+pub fields22 : decode w22 ≡ record {op = 31108; dst = 7; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields22 = refl
+abbrev pub w23 : Word
+w23 = (900754010452557705,8483831720837120)
+pub fields23 : decode w23 ≡ record {op = 32649; dst = 8; src1 = 7; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields23 = refl
+abbrev pub w24 : Word
+w24 = (34477732361,8954422822436864)
+pub fields24 : decode w24 ≡ record {op = 29193; dst = 8; src1 = 7; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields24 = refl
+abbrev pub w25 : Word
+w25 = (882739611959918473,3980232093466624)
+pub fields25 : decode w25 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields25 = refl
+abbrev pub w26 : Word
+w26 = (38789542409,8954422822436864)
+pub fields26 : decode w26 ≡ record {op = 29193; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields26 = refl
+abbrev pub w27 : Word
+w27 = (873732412722020233,3980232093466624)
+pub fields27 : decode w27 ≡ record {op = 32649; dst = 10; src1 = 9; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields27 = refl
+abbrev pub w28 : Word
+w28 = (43101549065,8947825752670208)
+pub fields28 : decode w28 ≡ record {op = 29193; dst = 13; src1 = 9; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8138; body = 125829120}
+fields28 = refl
+abbrev pub w29 : Word
+w29 = (9223372092723786273,4442026976215040)
+pub fields29 : decode w29 ≡ record {op = 29217; dst = 13; src1 = 2; src2 = 13; delta = 0; clamp = 0; sign = 1; imm = 2147483661; offset = 33554432; multiplier = 0; control = 4040; body = 0}
+fields29 = refl
+abbrev pub w30 : Word
+w30 = (4591606990702999584,4446425026920448)
+pub fields30 : decode w30 ≡ record {op = 30752; dst = 13; src1 = 13; src2 = 59; delta = 29; clamp = 10; sign = 0; imm = 1069066811; offset = 16704168; multiplier = 0; control = 4044; body = 4194304}
+fields30 = refl
+abbrev pub w31 : Word
+w31 = (55835456264,3980232092551168)
+pub fields31 : decode w31 ≡ record {op = 29448; dst = 13; src1 = 0; src2 = 13; delta = 0; clamp = 0; sign = 0; imm = 13; offset = 0; multiplier = 0; control = 3620; body = 2048}
+fields31 = refl
+abbrev pub w32 : Word
+w32 = (1008840401609719689,8483831720837120)
+pub fields32 : decode w32 ≡ record {op = 32649; dst = 2; src1 = 13; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 7716; body = 917504}
+fields32 = refl
+abbrev pub w33 : Word
+w33 = (8808198689,8954422696607744)
+pub fields33 : decode w33 ≡ record {op = 29217; dst = 2; src1 = 13; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields33 = refl
+abbrev pub w34 : Word
+w34 = (936782807387570057,3980232093466624)
+pub fields34 : decode w34 ≡ record {op = 32649; dst = 7; src1 = 2; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields34 = refl
+abbrev pub w35 : Word
+w35 = (30098813473,8976412929163264)
+pub fields35 : decode w35 ≡ record {op = 29217; dst = 7; src1 = 2; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8164; body = 0}
+fields35 = refl
+abbrev pub w36 : Word
+w36 = (31517,4481609394814976)
+pub fields36 : decode w36 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4076; body = 0}
+fields36 = refl
+abbrev pub w37 : Word
+w37 = (900754010452557705,3980232093466624)
+pub fields37 : decode w37 ≡ record {op = 32649; dst = 8; src1 = 7; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields37 = refl
+abbrev pub w38 : Word
+w38 = (34477732385,8954422696607744)
+pub fields38 : decode w38 ≡ record {op = 29217; dst = 8; src1 = 7; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields38 = refl
+abbrev pub w39 : Word
+w39 = (882739611959918473,3980232093466624)
+pub fields39 : decode w39 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields39 = refl
+abbrev pub w40 : Word
+w40 = (38789542433,8954422696607744)
+pub fields40 : decode w40 ≡ record {op = 29217; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields40 = refl
+abbrev pub w41 : Word
+w41 = (873732412722020233,3980232093466624)
+pub fields41 : decode w41 ≡ record {op = 32649; dst = 10; src1 = 9; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields41 = refl
+abbrev pub w42 : Word
+w42 = (43101418017,8954422696607744)
+pub fields42 : decode w42 ≡ record {op = 29217; dst = 11; src1 = 9; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields42 = refl
+abbrev pub w43 : Word
+w43 = (47311782792,4477211348305920)
+pub fields43 : decode w43 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields43 = refl
+abbrev pub w44 : Word
+w44 = (31517,4479410371559424)
+pub fields44 : decode w44 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields44 = refl
+abbrev pub w45 : Word
+w45 = (100825476,3984630139066368)
+pub fields45 : decode w45 ≡ record {op = 31108; dst = 2; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields45 = refl
+abbrev pub w46 : Word
+w46 = (31517,4479410371559424)
+pub fields46 : decode w46 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields46 = refl
+abbrev pub w47 : Word
+w47 = (900754010369130377,8483831720837120)
+pub fields47 : decode w47 ≡ record {op = 32649; dst = 15; src1 = 2; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields47 = refl
+abbrev pub w48 : Word
+w48 = (64459076129,8954422696607744)
+pub fields48 : decode w48 ≡ record {op = 29217; dst = 15; src1 = 2; src2 = 15; delta = 0; clamp = 0; sign = 0; imm = 15; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields48 = refl
+abbrev pub w49 : Word
+w49 = (882739612077424521,3980232093466624)
+pub fields49 : decode w49 ≡ record {op = 32649; dst = 10; src1 = 15; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields49 = refl
+abbrev pub w50 : Word
+w50 = (43202015777,8954422696607744)
+pub fields50 : decode w50 ≡ record {op = 29217; dst = 10; src1 = 15; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields50 = refl
+abbrev pub w51 : Word
+w51 = (873732412738600841,3980232093466624)
+pub fields51 : decode w51 ≡ record {op = 32649; dst = 7; src1 = 10; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields51 = refl
+abbrev pub w52 : Word
+w52 = (30233031201,8950024650096640)
+pub fields52 : decode w52 ≡ record {op = 29217; dst = 7; src1 = 10; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8140; body = 0}
+fields52 = refl
+abbrev pub w53 : Word
+w53 = (30065324808,3980232092553216)
+pub fields53 : decode w53 ≡ record {op = 29448; dst = 8; src1 = 0; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 3620; body = 4096}
+fields53 = refl
+abbrev pub w54 : Word
+w54 = (34578395680,8945626607779840)
+pub fields54 : decode w54 ≡ record {op = 29216; dst = 8; src1 = 13; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8136; body = 4194304}
+fields54 = refl
+abbrev pub w55 : Word
+w55 = (34410689056,4450823073431552)
+pub fields55 : decode w55 ≡ record {op = 29216; dst = 9; src1 = 3; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4048; body = 4194304}
+fields55 = refl
+abbrev pub w56 : Word
+w56 = (1008840401543266185,3980232093466624)
+pub fields56 : decode w56 ≡ record {op = 32649; dst = 12; src1 = 9; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 3620; body = 917504}
+fields56 = refl
+abbrev pub w57 : Word
+w57 = (51691418145,8954422696607744)
+pub fields57 : decode w57 ≡ record {op = 29217; dst = 12; src1 = 9; src2 = 12; delta = 0; clamp = 0; sign = 0; imm = 12; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields57 = refl
+abbrev pub w58 : Word
+w58 = (936782807555604361,3980232093466624)
+pub fields58 : decode w58 ≡ record {op = 32649; dst = 11; src1 = 12; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields58 = refl
+abbrev pub w59 : Word
+w59 = (47446716961,8954422696607744)
+pub fields59 : decode w59 ≡ record {op = 29217; dst = 11; src1 = 12; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields59 = refl
+abbrev pub w60 : Word
+w60 = (900754010519273353,3980232093466624)
+pub fields60 : decode w60 ≡ record {op = 32649; dst = 2; src1 = 11; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields60 = refl
+abbrev pub w61 : Word
+w61 = (8774644257,8954422696607744)
+pub fields61 : decode w61 ≡ record {op = 29217; dst = 2; src1 = 11; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields61 = refl
+abbrev pub w62 : Word
+w62 = (882739611859517321,3980232093466624)
+pub fields62 : decode w62 ≡ record {op = 32649; dst = 13; src1 = 2; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields62 = refl
+abbrev pub w63 : Word
+w63 = (55869010465,8954422696607744)
+pub fields63 : decode w63 ≡ record {op = 29217; dst = 13; src1 = 2; src2 = 13; delta = 0; clamp = 0; sign = 0; imm = 13; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields63 = refl
+abbrev pub w64 : Word
+w64 = (873732412789129097,3980232093466624)
+pub fields64 : decode w64 ≡ record {op = 32649; dst = 10; src1 = 13; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields64 = refl
+abbrev pub w65 : Word
+w65 = (43168264737,8954422696607744)
+pub fields65 : decode w65 ≡ record {op = 29217; dst = 7; src1 = 13; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields65 = refl
+abbrev pub w66 : Word
+w66 = (30131913608,4477211348305920)
+pub fields66 : decode w66 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields66 = refl
+abbrev pub w67 : Word
+w67 = (31517,4479410371559424)
+pub fields67 : decode w67 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields67 = refl
+abbrev pub w68 : Word
+w68 = (101087620,3984630139066368)
+pub fields68 : decode w68 ≡ record {op = 31108; dst = 6; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields68 = refl
+abbrev pub w69 : Word
+w69 = (900754010435846025,8483831720837120)
+pub fields69 : decode w69 ≡ record {op = 32649; dst = 9; src1 = 6; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields69 = refl
+abbrev pub w70 : Word
+w70 = (38756053537,8954422696607744)
+pub fields70 : decode w70 ≡ record {op = 29217; dst = 10; src1 = 6; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields70 = refl
+abbrev pub w71 : Word
+w71 = (882739611993472905,3980232093466624)
+pub fields71 : decode w71 ≡ record {op = 32649; dst = 9; src1 = 10; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields71 = refl
+abbrev pub w72 : Word
+w72 = (38823227937,8954422696607744)
+pub fields72 : decode w72 ≡ record {op = 29217; dst = 11; src1 = 10; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields72 = refl
+abbrev pub w73 : Word
+w73 = (873732412755050377,3980232093466624)
+pub fields73 : decode w73 ≡ record {op = 32649; dst = 2; src1 = 11; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields73 = refl
+abbrev pub w74 : Word
+w74 = (8774644257,8945626603585536)
+pub fields74 : decode w74 ≡ record {op = 29217; dst = 2; src1 = 11; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8136; body = 0}
+fields74 = refl
+abbrev pub w75 : Word
+w75 = (9223372045495661089,4472813301792768)
+pub fields75 : decode w75 ≡ record {op = 29217; dst = 9; src1 = 3; src2 = 2; delta = 0; clamp = 0; sign = 1; imm = 2147483650; offset = 33554432; multiplier = 0; control = 4068; body = 0}
+fields75 = refl
+abbrev pub w76 : Word
+w76 = (98956130547237,4442027102961664)
+pub fields76 : decode w76 ≡ record {op = 30245; dst = 2; src1 = 5; src2 = 0; delta = 0; clamp = 26; sign = 0; imm = 23040; offset = 360; multiplier = 0; control = 4040; body = 126746624}
+fields76 = refl
+abbrev pub w77 : Word
+w77 = (38789542432,4470614282731520)
+pub fields77 : decode w77 ≡ record {op = 29216; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 4066; body = 4194304}
+fields77 = refl
+abbrev pub w78 : Word
+w78 = (31517,4483808418070528)
+pub fields78 : decode w78 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4078; body = 0}
+fields78 = refl
+abbrev pub w79 : Word
+w79 = (34393322374,4470614279645952)
+pub fields79 : decode w79 ≡ record {op = 29574; dst = 0; src1 = 2; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4066; body = 1108736}
+fields79 = refl
+abbrev pub w80 : Word
+w80 = (31053,4479410430279680)
+pub fields80 : decode w80 ≡ record {op = 31053; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 58720256}
+fields80 = refl
+abbrev pub w81 : Word
+w81 = (18446744004990105927,4433230942175231)
+pub fields81 : decode w81 ≡ record {op = 31047; dst = 0; src1 = 0; src2 = 240; delta = 31; clamp = 31; sign = 1; imm = 4294967280; offset = 67108860; multiplier = 255; control = 4032; body = 58982399}
+fields81 = refl
+abbrev pub w82 : Word
+w82 = (31000,4433230883192832)
+pub fields82 : decode w82 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields82 = refl
+abbrev pub w83 : Word
+w83 = (31000,4433230883192832)
+pub fields83 : decode w83 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields83 = refl
+abbrev pub w84 : Word
+w84 = (31000,4433230883192832)
+pub fields84 : decode w84 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields84 = refl
+abbrev pub w85 : Word
+w85 = (31000,4433230883192832)
+pub fields85 : decode w85 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields85 = refl
+abbrev pub w86 : Word
+w86 = (31000,4433230883192832)
+pub fields86 : decode w86 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields86 = refl
+abbrev pub w87 : Word
+w87 = (31000,4433230883192832)
+pub fields87 : decode w87 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields87 = refl
+abbrev pub actual_words : List Word
+actual_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ w53 ∷ w54 ∷ w55 ∷ w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ w81 ∷ w82 ∷ w83 ∷ w84 ∷ w85 ∷ w86 ∷ w87 ∷ []
+abbrev pub body_words : List Word
+body_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ w53 ∷ w54 ∷ w55 ∷ w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ []
+abbrev pub load_words : List Word
+load_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ []
+abbrev pub max_words : List Word
+max_words = w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ []
+abbrev pub weight_words : List Word
+weight_words = w29 ∷ w30 ∷ w31 ∷ []
+abbrev pub sum_words : List Word
+sum_words = w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ []
+abbrev pub prob_words : List Word
+prob_words = w53 ∷ w54 ∷ w55 ∷ []
+abbrev pub dot_words : List Word
+dot_words = w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ []
+abbrev pub tail_words : List Word
+tail_words = w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ []
+abbrev pub padding_words : List Word
+padding_words = w81 ∷ w82 ∷ w83 ∷ w84 ∷ w85 ∷ w86 ∷ w87 ∷ []
+
+-- Exact finite LUT model. Inputs a,b,c occupy positions 2,1,0 of the
+-- LUT index; 10 low bits suffice for the admitted t<256 and t<<2.
+abbrev pub pow2B : ℕ → ℕ
+pow2B zero = 1
+pow2B (suc k) = 2 * pow2B k
+abbrev pub bitB : ℕ → ℕ → ℕ
+bitB a i = a / pow2B i % 2
+abbrev pub lut_bit : ℕ → ℕ → ℕ → ℕ → ℕ
+lut_bit a b c lut = bitB lut (4 * a + 2 * b + c)
+abbrev pub lut_word : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+lut_word a b c lut zero = zero
+lut_word a b c lut (suc n) =
+    lut_word a b c lut n + pow2B n * lut_bit (bitB a n) (bitB b n) (bitB c n) lut
+abbrev pub lo_lut : Word → ℕ
+lo_lut word = (word.1 / 256) % 256
+abbrev pub leader_pred : ℕ → ℕ
+leader_pred t = one_if (eqN (lut_word t (decode w5).imm zero (lo_lut w5) 10) zero)
+abbrev pub leftshift : ℕ → ℕ → ℕ
+leftshift x d = x * pow2B d
+abbrev pub rightshift : ℕ → ℕ → ℕ
+rightshift x d = x / pow2B d
+abbrev pub actual_reader : ℕ → ℕ
+actual_reader t = lut_word (leftshift t (decode w6).imm) (decode w7).imm zero (lo_lut w7) 10
+abbrev pub actual_writer : ℕ → ℕ
+actual_writer t = leftshift (rightshift t (decode w16).imm) (decode w17).imm
+
+pub writer_geometry : (t : ℕ) → t < 256 → actual_writer t ≡ write_offset t
+writer_geometry t h = grind_qf
+pub actual_writer_unique : (w t : ℕ) → w < 8 → t < 256 →
+    t % 32 ≡ zero → actual_writer t ≡ 4 * w → t ≡ writer w
+actual_writer_unique w t hw ht lead addr =
+    writer_unique w t hw ht lead (sym (writer_geometry t ht) ∙ addr)
+
+abbrev pub target_leader : ℕ → ℕ
+target_leader t = one_if (eqN (t % 32) zero)
+abbrev pub Geometry : ℕ → Type 0
+Geometry t = (leader_pred t ≡ target_leader t) × (actual_reader t ≡ read_offset t)
+abbrev pub GeometryCert : ℕ → Type 0
+GeometryCert zero = Geometry zero
+GeometryCert (suc k) = Geometry (suc k) × GeometryCert k
+pub choose_geom : (k t : ℕ) → GeometryCert k → t ≤ k → Geometry t
+choose_geom zero zero c h = c
+choose_geom zero (suc t) c h = absurd (not-suc-le-zero h)
+choose_geom (suc k) t c h =
+    elim ((le-suc_iff {m = t} {n = k}).0 h) [
+      inl p ↦ choose_geom k t c.1 p
+    | inr e ↦ subst Geometry (sym e) c.0
+    ]
+gc0 : GeometryCert 0
+gc0 = (refl,refl)
+gc1 : GeometryCert 1
+gc1 = ((refl,refl),gc0)
+gc2 : GeometryCert 2
+gc2 = ((refl,refl),gc1)
+gc3 : GeometryCert 3
+gc3 = ((refl,refl),gc2)
+gc4 : GeometryCert 4
+gc4 = ((refl,refl),gc3)
+gc5 : GeometryCert 5
+gc5 = ((refl,refl),gc4)
+gc6 : GeometryCert 6
+gc6 = ((refl,refl),gc5)
+gc7 : GeometryCert 7
+gc7 = ((refl,refl),gc6)
+gc8 : GeometryCert 8
+gc8 = ((refl,refl),gc7)
+gc9 : GeometryCert 9
+gc9 = ((refl,refl),gc8)
+gc10 : GeometryCert 10
+gc10 = ((refl,refl),gc9)
+gc11 : GeometryCert 11
+gc11 = ((refl,refl),gc10)
+gc12 : GeometryCert 12
+gc12 = ((refl,refl),gc11)
+gc13 : GeometryCert 13
+gc13 = ((refl,refl),gc12)
+gc14 : GeometryCert 14
+gc14 = ((refl,refl),gc13)
+gc15 : GeometryCert 15
+gc15 = ((refl,refl),gc14)
+gc16 : GeometryCert 16
+gc16 = ((refl,refl),gc15)
+gc17 : GeometryCert 17
+gc17 = ((refl,refl),gc16)
+gc18 : GeometryCert 18
+gc18 = ((refl,refl),gc17)
+gc19 : GeometryCert 19
+gc19 = ((refl,refl),gc18)
+gc20 : GeometryCert 20
+gc20 = ((refl,refl),gc19)
+gc21 : GeometryCert 21
+gc21 = ((refl,refl),gc20)
+gc22 : GeometryCert 22
+gc22 = ((refl,refl),gc21)
+gc23 : GeometryCert 23
+gc23 = ((refl,refl),gc22)
+gc24 : GeometryCert 24
+gc24 = ((refl,refl),gc23)
+gc25 : GeometryCert 25
+gc25 = ((refl,refl),gc24)
+gc26 : GeometryCert 26
+gc26 = ((refl,refl),gc25)
+gc27 : GeometryCert 27
+gc27 = ((refl,refl),gc26)
+gc28 : GeometryCert 28
+gc28 = ((refl,refl),gc27)
+gc29 : GeometryCert 29
+gc29 = ((refl,refl),gc28)
+gc30 : GeometryCert 30
+gc30 = ((refl,refl),gc29)
+gc31 : GeometryCert 31
+gc31 = ((refl,refl),gc30)
+gc32 : GeometryCert 32
+gc32 = ((refl,refl),gc31)
+gc33 : GeometryCert 33
+gc33 = ((refl,refl),gc32)
+gc34 : GeometryCert 34
+gc34 = ((refl,refl),gc33)
+gc35 : GeometryCert 35
+gc35 = ((refl,refl),gc34)
+gc36 : GeometryCert 36
+gc36 = ((refl,refl),gc35)
+gc37 : GeometryCert 37
+gc37 = ((refl,refl),gc36)
+gc38 : GeometryCert 38
+gc38 = ((refl,refl),gc37)
+gc39 : GeometryCert 39
+gc39 = ((refl,refl),gc38)
+gc40 : GeometryCert 40
+gc40 = ((refl,refl),gc39)
+gc41 : GeometryCert 41
+gc41 = ((refl,refl),gc40)
+gc42 : GeometryCert 42
+gc42 = ((refl,refl),gc41)
+gc43 : GeometryCert 43
+gc43 = ((refl,refl),gc42)
+gc44 : GeometryCert 44
+gc44 = ((refl,refl),gc43)
+gc45 : GeometryCert 45
+gc45 = ((refl,refl),gc44)
+gc46 : GeometryCert 46
+gc46 = ((refl,refl),gc45)
+gc47 : GeometryCert 47
+gc47 = ((refl,refl),gc46)
+gc48 : GeometryCert 48
+gc48 = ((refl,refl),gc47)
+gc49 : GeometryCert 49
+gc49 = ((refl,refl),gc48)
+gc50 : GeometryCert 50
+gc50 = ((refl,refl),gc49)
+gc51 : GeometryCert 51
+gc51 = ((refl,refl),gc50)
+gc52 : GeometryCert 52
+gc52 = ((refl,refl),gc51)
+gc53 : GeometryCert 53
+gc53 = ((refl,refl),gc52)
+gc54 : GeometryCert 54
+gc54 = ((refl,refl),gc53)
+gc55 : GeometryCert 55
+gc55 = ((refl,refl),gc54)
+gc56 : GeometryCert 56
+gc56 = ((refl,refl),gc55)
+gc57 : GeometryCert 57
+gc57 = ((refl,refl),gc56)
+gc58 : GeometryCert 58
+gc58 = ((refl,refl),gc57)
+gc59 : GeometryCert 59
+gc59 = ((refl,refl),gc58)
+gc60 : GeometryCert 60
+gc60 = ((refl,refl),gc59)
+gc61 : GeometryCert 61
+gc61 = ((refl,refl),gc60)
+gc62 : GeometryCert 62
+gc62 = ((refl,refl),gc61)
+gc63 : GeometryCert 63
+gc63 = ((refl,refl),gc62)
+gc64 : GeometryCert 64
+gc64 = ((refl,refl),gc63)
+gc65 : GeometryCert 65
+gc65 = ((refl,refl),gc64)
+gc66 : GeometryCert 66
+gc66 = ((refl,refl),gc65)
+gc67 : GeometryCert 67
+gc67 = ((refl,refl),gc66)
+gc68 : GeometryCert 68
+gc68 = ((refl,refl),gc67)
+gc69 : GeometryCert 69
+gc69 = ((refl,refl),gc68)
+gc70 : GeometryCert 70
+gc70 = ((refl,refl),gc69)
+gc71 : GeometryCert 71
+gc71 = ((refl,refl),gc70)
+gc72 : GeometryCert 72
+gc72 = ((refl,refl),gc71)
+gc73 : GeometryCert 73
+gc73 = ((refl,refl),gc72)
+gc74 : GeometryCert 74
+gc74 = ((refl,refl),gc73)
+gc75 : GeometryCert 75
+gc75 = ((refl,refl),gc74)
+gc76 : GeometryCert 76
+gc76 = ((refl,refl),gc75)
+gc77 : GeometryCert 77
+gc77 = ((refl,refl),gc76)
+gc78 : GeometryCert 78
+gc78 = ((refl,refl),gc77)
+gc79 : GeometryCert 79
+gc79 = ((refl,refl),gc78)
+gc80 : GeometryCert 80
+gc80 = ((refl,refl),gc79)
+gc81 : GeometryCert 81
+gc81 = ((refl,refl),gc80)
+gc82 : GeometryCert 82
+gc82 = ((refl,refl),gc81)
+gc83 : GeometryCert 83
+gc83 = ((refl,refl),gc82)
+gc84 : GeometryCert 84
+gc84 = ((refl,refl),gc83)
+gc85 : GeometryCert 85
+gc85 = ((refl,refl),gc84)
+gc86 : GeometryCert 86
+gc86 = ((refl,refl),gc85)
+gc87 : GeometryCert 87
+gc87 = ((refl,refl),gc86)
+gc88 : GeometryCert 88
+gc88 = ((refl,refl),gc87)
+gc89 : GeometryCert 89
+gc89 = ((refl,refl),gc88)
+gc90 : GeometryCert 90
+gc90 = ((refl,refl),gc89)
+gc91 : GeometryCert 91
+gc91 = ((refl,refl),gc90)
+gc92 : GeometryCert 92
+gc92 = ((refl,refl),gc91)
+gc93 : GeometryCert 93
+gc93 = ((refl,refl),gc92)
+gc94 : GeometryCert 94
+gc94 = ((refl,refl),gc93)
+gc95 : GeometryCert 95
+gc95 = ((refl,refl),gc94)
+gc96 : GeometryCert 96
+gc96 = ((refl,refl),gc95)
+gc97 : GeometryCert 97
+gc97 = ((refl,refl),gc96)
+gc98 : GeometryCert 98
+gc98 = ((refl,refl),gc97)
+gc99 : GeometryCert 99
+gc99 = ((refl,refl),gc98)
+gc100 : GeometryCert 100
+gc100 = ((refl,refl),gc99)
+gc101 : GeometryCert 101
+gc101 = ((refl,refl),gc100)
+gc102 : GeometryCert 102
+gc102 = ((refl,refl),gc101)
+gc103 : GeometryCert 103
+gc103 = ((refl,refl),gc102)
+gc104 : GeometryCert 104
+gc104 = ((refl,refl),gc103)
+gc105 : GeometryCert 105
+gc105 = ((refl,refl),gc104)
+gc106 : GeometryCert 106
+gc106 = ((refl,refl),gc105)
+gc107 : GeometryCert 107
+gc107 = ((refl,refl),gc106)
+gc108 : GeometryCert 108
+gc108 = ((refl,refl),gc107)
+gc109 : GeometryCert 109
+gc109 = ((refl,refl),gc108)
+gc110 : GeometryCert 110
+gc110 = ((refl,refl),gc109)
+gc111 : GeometryCert 111
+gc111 = ((refl,refl),gc110)
+gc112 : GeometryCert 112
+gc112 = ((refl,refl),gc111)
+gc113 : GeometryCert 113
+gc113 = ((refl,refl),gc112)
+gc114 : GeometryCert 114
+gc114 = ((refl,refl),gc113)
+gc115 : GeometryCert 115
+gc115 = ((refl,refl),gc114)
+gc116 : GeometryCert 116
+gc116 = ((refl,refl),gc115)
+gc117 : GeometryCert 117
+gc117 = ((refl,refl),gc116)
+gc118 : GeometryCert 118
+gc118 = ((refl,refl),gc117)
+gc119 : GeometryCert 119
+gc119 = ((refl,refl),gc118)
+gc120 : GeometryCert 120
+gc120 = ((refl,refl),gc119)
+gc121 : GeometryCert 121
+gc121 = ((refl,refl),gc120)
+gc122 : GeometryCert 122
+gc122 = ((refl,refl),gc121)
+gc123 : GeometryCert 123
+gc123 = ((refl,refl),gc122)
+gc124 : GeometryCert 124
+gc124 = ((refl,refl),gc123)
+gc125 : GeometryCert 125
+gc125 = ((refl,refl),gc124)
+gc126 : GeometryCert 126
+gc126 = ((refl,refl),gc125)
+gc127 : GeometryCert 127
+gc127 = ((refl,refl),gc126)
+gc128 : GeometryCert 128
+gc128 = ((refl,refl),gc127)
+gc129 : GeometryCert 129
+gc129 = ((refl,refl),gc128)
+gc130 : GeometryCert 130
+gc130 = ((refl,refl),gc129)
+gc131 : GeometryCert 131
+gc131 = ((refl,refl),gc130)
+gc132 : GeometryCert 132
+gc132 = ((refl,refl),gc131)
+gc133 : GeometryCert 133
+gc133 = ((refl,refl),gc132)
+gc134 : GeometryCert 134
+gc134 = ((refl,refl),gc133)
+gc135 : GeometryCert 135
+gc135 = ((refl,refl),gc134)
+gc136 : GeometryCert 136
+gc136 = ((refl,refl),gc135)
+gc137 : GeometryCert 137
+gc137 = ((refl,refl),gc136)
+gc138 : GeometryCert 138
+gc138 = ((refl,refl),gc137)
+gc139 : GeometryCert 139
+gc139 = ((refl,refl),gc138)
+gc140 : GeometryCert 140
+gc140 = ((refl,refl),gc139)
+gc141 : GeometryCert 141
+gc141 = ((refl,refl),gc140)
+gc142 : GeometryCert 142
+gc142 = ((refl,refl),gc141)
+gc143 : GeometryCert 143
+gc143 = ((refl,refl),gc142)
+gc144 : GeometryCert 144
+gc144 = ((refl,refl),gc143)
+gc145 : GeometryCert 145
+gc145 = ((refl,refl),gc144)
+gc146 : GeometryCert 146
+gc146 = ((refl,refl),gc145)
+gc147 : GeometryCert 147
+gc147 = ((refl,refl),gc146)
+gc148 : GeometryCert 148
+gc148 = ((refl,refl),gc147)
+gc149 : GeometryCert 149
+gc149 = ((refl,refl),gc148)
+gc150 : GeometryCert 150
+gc150 = ((refl,refl),gc149)
+gc151 : GeometryCert 151
+gc151 = ((refl,refl),gc150)
+gc152 : GeometryCert 152
+gc152 = ((refl,refl),gc151)
+gc153 : GeometryCert 153
+gc153 = ((refl,refl),gc152)
+gc154 : GeometryCert 154
+gc154 = ((refl,refl),gc153)
+gc155 : GeometryCert 155
+gc155 = ((refl,refl),gc154)
+gc156 : GeometryCert 156
+gc156 = ((refl,refl),gc155)
+gc157 : GeometryCert 157
+gc157 = ((refl,refl),gc156)
+gc158 : GeometryCert 158
+gc158 = ((refl,refl),gc157)
+gc159 : GeometryCert 159
+gc159 = ((refl,refl),gc158)
+gc160 : GeometryCert 160
+gc160 = ((refl,refl),gc159)
+gc161 : GeometryCert 161
+gc161 = ((refl,refl),gc160)
+gc162 : GeometryCert 162
+gc162 = ((refl,refl),gc161)
+gc163 : GeometryCert 163
+gc163 = ((refl,refl),gc162)
+gc164 : GeometryCert 164
+gc164 = ((refl,refl),gc163)
+gc165 : GeometryCert 165
+gc165 = ((refl,refl),gc164)
+gc166 : GeometryCert 166
+gc166 = ((refl,refl),gc165)
+gc167 : GeometryCert 167
+gc167 = ((refl,refl),gc166)
+gc168 : GeometryCert 168
+gc168 = ((refl,refl),gc167)
+gc169 : GeometryCert 169
+gc169 = ((refl,refl),gc168)
+gc170 : GeometryCert 170
+gc170 = ((refl,refl),gc169)
+gc171 : GeometryCert 171
+gc171 = ((refl,refl),gc170)
+gc172 : GeometryCert 172
+gc172 = ((refl,refl),gc171)
+gc173 : GeometryCert 173
+gc173 = ((refl,refl),gc172)
+gc174 : GeometryCert 174
+gc174 = ((refl,refl),gc173)
+gc175 : GeometryCert 175
+gc175 = ((refl,refl),gc174)
+gc176 : GeometryCert 176
+gc176 = ((refl,refl),gc175)
+gc177 : GeometryCert 177
+gc177 = ((refl,refl),gc176)
+gc178 : GeometryCert 178
+gc178 = ((refl,refl),gc177)
+gc179 : GeometryCert 179
+gc179 = ((refl,refl),gc178)
+gc180 : GeometryCert 180
+gc180 = ((refl,refl),gc179)
+gc181 : GeometryCert 181
+gc181 = ((refl,refl),gc180)
+gc182 : GeometryCert 182
+gc182 = ((refl,refl),gc181)
+gc183 : GeometryCert 183
+gc183 = ((refl,refl),gc182)
+gc184 : GeometryCert 184
+gc184 = ((refl,refl),gc183)
+gc185 : GeometryCert 185
+gc185 = ((refl,refl),gc184)
+gc186 : GeometryCert 186
+gc186 = ((refl,refl),gc185)
+gc187 : GeometryCert 187
+gc187 = ((refl,refl),gc186)
+gc188 : GeometryCert 188
+gc188 = ((refl,refl),gc187)
+gc189 : GeometryCert 189
+gc189 = ((refl,refl),gc188)
+gc190 : GeometryCert 190
+gc190 = ((refl,refl),gc189)
+gc191 : GeometryCert 191
+gc191 = ((refl,refl),gc190)
+gc192 : GeometryCert 192
+gc192 = ((refl,refl),gc191)
+gc193 : GeometryCert 193
+gc193 = ((refl,refl),gc192)
+gc194 : GeometryCert 194
+gc194 = ((refl,refl),gc193)
+gc195 : GeometryCert 195
+gc195 = ((refl,refl),gc194)
+gc196 : GeometryCert 196
+gc196 = ((refl,refl),gc195)
+gc197 : GeometryCert 197
+gc197 = ((refl,refl),gc196)
+gc198 : GeometryCert 198
+gc198 = ((refl,refl),gc197)
+gc199 : GeometryCert 199
+gc199 = ((refl,refl),gc198)
+gc200 : GeometryCert 200
+gc200 = ((refl,refl),gc199)
+gc201 : GeometryCert 201
+gc201 = ((refl,refl),gc200)
+gc202 : GeometryCert 202
+gc202 = ((refl,refl),gc201)
+gc203 : GeometryCert 203
+gc203 = ((refl,refl),gc202)
+gc204 : GeometryCert 204
+gc204 = ((refl,refl),gc203)
+gc205 : GeometryCert 205
+gc205 = ((refl,refl),gc204)
+gc206 : GeometryCert 206
+gc206 = ((refl,refl),gc205)
+gc207 : GeometryCert 207
+gc207 = ((refl,refl),gc206)
+gc208 : GeometryCert 208
+gc208 = ((refl,refl),gc207)
+gc209 : GeometryCert 209
+gc209 = ((refl,refl),gc208)
+gc210 : GeometryCert 210
+gc210 = ((refl,refl),gc209)
+gc211 : GeometryCert 211
+gc211 = ((refl,refl),gc210)
+gc212 : GeometryCert 212
+gc212 = ((refl,refl),gc211)
+gc213 : GeometryCert 213
+gc213 = ((refl,refl),gc212)
+gc214 : GeometryCert 214
+gc214 = ((refl,refl),gc213)
+gc215 : GeometryCert 215
+gc215 = ((refl,refl),gc214)
+gc216 : GeometryCert 216
+gc216 = ((refl,refl),gc215)
+gc217 : GeometryCert 217
+gc217 = ((refl,refl),gc216)
+gc218 : GeometryCert 218
+gc218 = ((refl,refl),gc217)
+gc219 : GeometryCert 219
+gc219 = ((refl,refl),gc218)
+gc220 : GeometryCert 220
+gc220 = ((refl,refl),gc219)
+gc221 : GeometryCert 221
+gc221 = ((refl,refl),gc220)
+gc222 : GeometryCert 222
+gc222 = ((refl,refl),gc221)
+gc223 : GeometryCert 223
+gc223 = ((refl,refl),gc222)
+gc224 : GeometryCert 224
+gc224 = ((refl,refl),gc223)
+gc225 : GeometryCert 225
+gc225 = ((refl,refl),gc224)
+gc226 : GeometryCert 226
+gc226 = ((refl,refl),gc225)
+gc227 : GeometryCert 227
+gc227 = ((refl,refl),gc226)
+gc228 : GeometryCert 228
+gc228 = ((refl,refl),gc227)
+gc229 : GeometryCert 229
+gc229 = ((refl,refl),gc228)
+gc230 : GeometryCert 230
+gc230 = ((refl,refl),gc229)
+gc231 : GeometryCert 231
+gc231 = ((refl,refl),gc230)
+gc232 : GeometryCert 232
+gc232 = ((refl,refl),gc231)
+gc233 : GeometryCert 233
+gc233 = ((refl,refl),gc232)
+gc234 : GeometryCert 234
+gc234 = ((refl,refl),gc233)
+gc235 : GeometryCert 235
+gc235 = ((refl,refl),gc234)
+gc236 : GeometryCert 236
+gc236 = ((refl,refl),gc235)
+gc237 : GeometryCert 237
+gc237 = ((refl,refl),gc236)
+gc238 : GeometryCert 238
+gc238 = ((refl,refl),gc237)
+gc239 : GeometryCert 239
+gc239 = ((refl,refl),gc238)
+gc240 : GeometryCert 240
+gc240 = ((refl,refl),gc239)
+gc241 : GeometryCert 241
+gc241 = ((refl,refl),gc240)
+gc242 : GeometryCert 242
+gc242 = ((refl,refl),gc241)
+gc243 : GeometryCert 243
+gc243 = ((refl,refl),gc242)
+gc244 : GeometryCert 244
+gc244 = ((refl,refl),gc243)
+gc245 : GeometryCert 245
+gc245 = ((refl,refl),gc244)
+gc246 : GeometryCert 246
+gc246 = ((refl,refl),gc245)
+gc247 : GeometryCert 247
+gc247 = ((refl,refl),gc246)
+gc248 : GeometryCert 248
+gc248 = ((refl,refl),gc247)
+gc249 : GeometryCert 249
+gc249 = ((refl,refl),gc248)
+gc250 : GeometryCert 250
+gc250 = ((refl,refl),gc249)
+gc251 : GeometryCert 251
+gc251 = ((refl,refl),gc250)
+gc252 : GeometryCert 252
+gc252 = ((refl,refl),gc251)
+gc253 : GeometryCert 253
+gc253 = ((refl,refl),gc252)
+gc254 : GeometryCert 254
+gc254 = ((refl,refl),gc253)
+gc255 : GeometryCert 255
+gc255 = ((refl,refl),gc254)
+
+pub actual_geometry : (t : ℕ) → t < 256 → Geometry t
+actual_geometry t h = choose_geom 255 t gc255 (grind_qf h)
+pub actual_leader : (t : ℕ) → t < 256 → leader_pred t ≡ target_leader t
+actual_leader t h = (actual_geometry t h).0
+pub actual_reader_geometry : (t : ℕ) → t < 256 → actual_reader t ≡ read_offset t
+actual_reader_geometry t h = (actual_geometry t h).1
+
+-- Event checker reads actual low opcode for STS, LDS and unconditional BAR0.
+-- Any out-of-order event sets phase 255. No non-event increments the phase.
+-- 12 events are three complete sequences write,publish,read,retire.
+abbrev pub next_phase : ℕ → Fields → ℕ
+next_phase phase f =
+    chooseN (eqN phase 255) 255
+      (chooseN (eqN f.op 33672)
+        (chooseN (eqN (phase % 4) zero) (suc phase) 255)
+        (chooseN (eqN f.op 31517)
+          (chooseN (eqN (phase % 4) 1) (suc phase)
+            (chooseN (eqN (phase % 4) 3) (suc phase) 255))
+          (chooseN (eqN f.op 31108)
+            (chooseN (eqN (phase % 4) 2) (suc phase) 255) phase)))
+abbrev pub phases : List Word → ℕ → ℕ
+phases [] p = p
+phases (w ∷ ws) p = phases ws (next_phase p (decode w))
+pub phase_complete : phases body_words zero ≡ 12
+phase_complete = refl
+
+-- Exact reachable control flow for fixed admitted words: no branch before
+-- EXIT; padding after EXIT deliberately not executed.
+abbrev pub exits_at : List Word → ℕ → ℕ
+exits_at [] pc = 255
+exits_at (w ∷ ws) pc = chooseN (eqN (decode w).op 31053) pc
+    (chooseN (eqN (decode w).op 31047) 255 (exits_at ws (suc pc)))
+pub exit_at_80 : exits_at actual_words zero ≡ 80
+exit_at_80 = refl
+
+-- Symbolic exact rational dataflow, relative warp/lane register mapping.
+-- All shared effects refined only for the proved leader/store/read geometry
+-- and conditional full-CTA synchronization/visibility; numerical FP32 not modeled.
+abbrev pub RegFile : Type 0
+RegFile = ℕ → ℕ → ℕ → ℚ
+pub record BlockState : Type 0 where
+    values : RegFile
+    shared : ℕ → ℚ
+    stored : Bool
+    out_p : ℕ → ℕ → ℚ
+    out_v : ℕ → ℕ → ℚ
+abbrev pub set_block_reg : RegFile → ℕ → (ℕ → ℕ → ℚ) → RegFile
+set_block_reg r i f j w l = chooseQ (eqN i j) (f w l) (r j w l)
+abbrev pub with_reg : BlockState → RegFile → BlockState
+with_reg s r = record {values = r; shared = s.shared; stored = s.stored; out_p = s.out_p; out_v = s.out_v}
+abbrev pub with_shared : BlockState → (ℕ → ℚ) → BlockState
+with_shared s sh = record {values = s.values; shared = sh; stored = s.stored; out_p = s.out_p; out_v = s.out_v}
+abbrev pub init_block : BlockState
+init_block = record {values = λ j w l. 𝟘; shared = λ j. 𝟘; stored = false; out_p = λ w l. 𝟘; out_v = λ w l. 𝟘}
+
+-- Exact independently decoded input/output address register provenance:
+-- slot1 tid in R5, slot2 stride8 in R0; IMAD multiplier R0, src R5;
+-- pair load/store address register R2, constant buffer offsets 352/360.
+abbrev pub actual_input_address : ℕ → ℕ → ℕ → ℕ
+actual_input_address X Y t =
+    chooseN (eqN (decode w3).offset 352) X Y
+    + chooseN (eqN (decode w3).src1 (decode w1).dst) t zero
+    * chooseN (eqN (decode w3).multiplier (decode w2).dst) (decode w2).imm zero
+abbrev pub actual_output_address : ℕ → ℕ → ℕ → ℕ
+actual_output_address X Y t =
+    chooseN (eqN (decode w76).offset 352) X Y
+    + chooseN (eqN (decode w76).src1 (decode w1).dst) t zero
+    * chooseN (eqN (decode w76).multiplier (decode w2).dst) (decode w2).imm zero
+pub input_address256 : (X Y t : ℕ) → actual_input_address X Y t ≡ X + t * 8
+input_address256 X Y t = refl
+pub output_address256 : (X Y t : ℕ) → actual_output_address X Y t ≡ Y + t * 8
+output_address256 X Y t = refl
+pub address_register_fields : (decode w4).src1 ≡ (decode w3).dst × (decode w79).src1 ≡ (decode w76).dst
+address_register_fields = (refl,refl)
+pub shared_register_fields :
+    ((decode w20).src1 ≡ (decode w17).dst) × ((decode w43).src1 ≡ (decode w17).dst) × ((decode w66).src1 ≡ (decode w17).dst) ×
+    ((decode w22).src1 ≡ (decode w7).dst) × ((decode w45).src1 ≡ (decode w7).dst) × ((decode w68).src1 ≡ (decode w7).dst)
+shared_register_fields = (refl,refl,refl,refl,refl,refl)
+
+abbrev pub load_data : ℕ → ℕ → (ℕ → ℚ) → BlockState
+load_data X Y mem =
+    with_reg init_block
+      (set_block_reg
+        (set_block_reg init_block.values (decode w4).dst (λ w l. mem (actual_input_address X Y (w * 32 + l))))
+        ((decode w4).dst + 1) (λ w l. mem (actual_input_address X Y (w * 32 + l) + 4)))
+
+pub data BKind : Type 0 where
+    b_scaffold : BKind
+    b_shuffle : BKind
+    b_arith : BKind
+    b_scale : BKind
+    b_exp : BKind
+    b_inv : BKind
+    b_store_shared : BKind
+    b_load_shared : BKind
+    b_store_output : BKind
+    b_exit : BKind
+abbrev pub apply_block_word : BKind → Fields → (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+apply_block_word b_scaffold f ex rc s = s
+apply_block_word b_shuffle f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. s.values f.src1 w (partner f.delta l)))
+apply_block_word b_arith f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. do_arith f (s.values f.src1 w l) (s.values f.src2 w l)))
+apply_block_word b_scale f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. s.values f.src1 w l *q immediate_q f))
+apply_block_word b_exp f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. ex (s.values f.src2 w l)))
+apply_block_word b_inv f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. rc (s.values f.src2 w l)))
+apply_block_word b_store_shared f ex rc s =
+    with_shared s (λ w. s.values f.src2 w zero)
+apply_block_word b_load_shared f ex rc s =
+    with_reg s (set_block_reg s.values f.dst (λ w l. s.shared (l % 8)))
+apply_block_word b_store_output f ex rc s =
+    record {values = s.values; shared = s.shared; stored = true;
+      out_p = λ w l. s.values f.src2 w l; out_v = λ w l. s.values (f.src2 + 1) w l}
+apply_block_word b_exit f ex rc s = s
+
+abbrev pub run_block_words : List BKind → List Word → (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+run_block_words [] words ex rc s = s
+run_block_words (k ∷ ks) [] ex rc s = s
+run_block_words (b_exit ∷ ks) (w ∷ ws) ex rc s = s
+run_block_words (k ∷ ks) (w ∷ ws) ex rc s = run_block_words ks ws ex rc (apply_block_word k (decode w) ex rc s)
+
+abbrev pub max_kinds : List BKind
+max_kinds = b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_scaffold ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ []
+abbrev pub max_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+max_data ex rc s = run_block_words max_kinds max_words ex rc s
+abbrev pub weight_kinds : List BKind
+weight_kinds = b_arith ∷ b_scale ∷ b_exp ∷ []
+abbrev pub weight_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+weight_data ex rc s = run_block_words weight_kinds weight_words ex rc s
+abbrev pub sum_kinds : List BKind
+sum_kinds = b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ []
+abbrev pub sum_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+sum_data ex rc s = run_block_words sum_kinds sum_words ex rc s
+abbrev pub prob_kinds : List BKind
+prob_kinds = b_inv ∷ b_arith ∷ b_arith ∷ []
+abbrev pub prob_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+prob_data ex rc s = run_block_words prob_kinds prob_words ex rc s
+abbrev pub dot_kinds : List BKind
+dot_kinds = b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ []
+abbrev pub dot_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+dot_data ex rc s = run_block_words dot_kinds dot_words ex rc s
+abbrev pub tail_kinds : List BKind
+tail_kinds = b_arith ∷ b_scaffold ∷ b_arith ∷ b_scaffold ∷ b_store_output ∷ b_exit ∷ []
+abbrev pub tail_data : (ℚ → ℚ) → (ℚ → ℚ) → BlockState → BlockState
+tail_data ex rc s = run_block_words tail_kinds tail_words ex rc s
+abbrev pub all_data_kinds : List BKind
+all_data_kinds = b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_scaffold ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_arith ∷ b_scale ∷ b_exp ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_scaffold ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_inv ∷ b_arith ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_store_shared ∷ b_scaffold ∷ b_load_shared ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_shuffle ∷ b_arith ∷ b_arith ∷ b_scaffold ∷ b_arith ∷ b_scaffold ∷ b_store_output ∷ b_exit ∷ b_scaffold ∷ b_scaffold ∷ b_scaffold ∷ b_scaffold ∷ b_scaffold ∷ b_scaffold ∷ b_scaffold ∷ []
+abbrev pub all_data_words : List Word
+all_data_words = w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ w53 ∷ w54 ∷ w55 ∷ w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ w81 ∷ w82 ∷ w83 ∷ w84 ∷ w85 ∷ w86 ∷ w87 ∷ []
+
+-- Block-local reduction exact symbolic flow (not a floating-point equivalence).
+pub decoded_max : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (max_data ex rc s).values 13 w l ≡ c1 max (λ i. s1 max (s.values 2 i) zero) l
+decoded_max ex rc s w l = refl
+pub decoded_weight : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (weight_data ex rc s).values 13 w l ≡ ex ((s.values 2 w l +q neg (s.values 13 w l)) *q (12102203 // 8388608))
+decoded_weight ex rc s w l = refl
+pub decoded_sum : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (sum_data ex rc s).values 7 w l ≡ c1 qadd (λ i. s1 qadd (s.values 13 i) zero) l
+decoded_sum ex rc s w l = refl
+pub decoded_prob : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (prob_data ex rc s).values 8 w l ≡ s.values 13 w l *q rc (s.values 7 w l)
+decoded_prob ex rc s w l = refl
+pub decoded_dot_input : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (prob_data ex rc s).values 9 w l ≡ s.values 3 w l *q (s.values 13 w l *q rc (s.values 7 w l))
+decoded_dot_input ex rc s w l = refl
+pub decoded_dot : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (dot_data ex rc s).values 2 w l ≡ c1 qadd (λ i. s1 qadd (s.values 9 i) zero) l
+decoded_dot ex rc s w l = refl
+pub decoded_tail_p : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (tail_data ex rc s).out_p w l ≡ s.values 8 w l
+decoded_tail_p ex rc s w l = refl
+pub decoded_tail_v : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (tail_data ex rc s).out_v w l ≡ s.values 8 w l *q (s.values 3 w l +q neg (s.values 2 w l))
+decoded_tail_v ex rc s w l = refl
+pub decoded_store : (ex rc : ℚ → ℚ) (s : BlockState) → (tail_data ex rc s).stored ≡ true
+decoded_store ex rc s = refl
+
+-- The shared load reads the old reader address before R6 is overwritten
+-- by the dot LDS, as captured by geometry and exact source register field.
+pub max_preserve_inputs : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    ((max_data ex rc s).values 2 w l ≡ s.values 2 w l) × ((max_data ex rc s).values 3 w l ≡ s.values 3 w l)
+max_preserve_inputs ex rc s w l = (refl,refl)
+pub weight_preserve_grad : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (weight_data ex rc s).values 3 w l ≡ s.values 3 w l
+weight_preserve_grad ex rc s w l = refl
+pub sum_preserve_grad_weight : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    ((sum_data ex rc s).values 3 w l ≡ s.values 3 w l) × ((sum_data ex rc s).values 13 w l ≡ s.values 13 w l)
+sum_preserve_grad_weight ex rc s w l = (refl,refl)
+pub prob_preserve_grad : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    (prob_data ex rc s).values 3 w l ≡ s.values 3 w l
+prob_preserve_grad ex rc s w l = refl
+pub dot_preserve_prob_grad : (ex rc : ℚ → ℚ) (s : BlockState) (w l : ℕ) →
+    ((dot_data ex rc s).values 8 w l ≡ s.values 8 w l) × ((dot_data ex rc s).values 3 w l ≡ s.values 3 w l)
+dot_preserve_prob_grad ex rc s w l = (refl,refl)
+pub whole_data_chain : (ex rc : ℚ → ℚ) (s : BlockState) →
+    run_block_words all_data_kinds all_data_words ex rc s ≡
+      tail_data ex rc (dot_data ex rc (prob_data ex rc (sum_data ex rc (weight_data ex rc (max_data ex rc s)))))
+whole_data_chain ex rc s = refl
+
+-- Compose relative warp/lane dataflow with independent conventional global
+-- 256-coefficient reduction. This is not a second unrolled 256-lane expression.
+pub reduction_bridge : (op : ℚ → ℚ → ℚ) (F : ℕ → ℕ → ℚ) (f : ℕ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → ((i j : ℕ) → i < 8 → j < 32 → F i j ≡ f (i * 32 + j)) →
+    c1 op (λ i. s1 op (F i) zero) l ≡ block_reduce op f (w * 32 + l)
+reduction_bridge op F f w l hw hl e =
+    cross_ext op (λ i. s1 op (F i) zero) (partials op f)
+      (λ i hi. local_ext op (F i) (warp_input f i) (λ j hj. e i j hi hj) zero grind_qf) l hl
+    ∙ ap (c1 op (partials op f)) (sym (grind_qf hl))
+
+abbrev pub score256 : ℕ → (ℕ → ℚ) → ℕ → ℚ
+score256 X mem t = mem (X + t * 8)
+abbrev pub grad256 : ℕ → (ℕ → ℚ) → ℕ → ℚ
+grad256 X mem t = mem (X + t * 8 + 4)
+abbrev pub M256 : ℕ → (ℕ → ℚ) → ℚ
+M256 X mem = range_max (score256 X mem) zero 256 (score256 X mem zero)
+abbrev pub kappa256 : ℚ
+kappa256 = 12102203 // 8388608
+abbrev pub weight256 : ℕ → (ℕ → ℚ) → (ℚ → ℚ) → ℕ → ℚ
+weight256 X mem ex t = ex ((score256 X mem t +q neg (M256 X mem)) *q kappa256)
+abbrev pub S256 : ℕ → (ℕ → ℚ) → (ℚ → ℚ) → ℚ
+S256 X mem ex = range_sum (weight256 X mem ex) zero 256
+abbrev pub P256 : ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → ℕ → ℚ
+P256 X mem ex rc t = weight256 X mem ex t *q rc (S256 X mem ex)
+abbrev pub D256 : ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → ℚ
+D256 X mem ex rc = range_sum (λ t. grad256 X mem t *q P256 X mem ex rc t) zero 256
+abbrev pub V256 : ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → ℕ → ℚ
+V256 X mem ex rc t = P256 X mem ex rc t *q (grad256 X mem t +q neg (D256 X mem ex rc))
+abbrev pub afterL : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterL X Y mem ex rc = load_data X Y mem
+abbrev pub afterM : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterM X Y mem ex rc = max_data ex rc (afterL X Y mem ex rc)
+abbrev pub afterW : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterW X Y mem ex rc = weight_data ex rc (afterM X Y mem ex rc)
+abbrev pub afterS : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterS X Y mem ex rc = sum_data ex rc (afterW X Y mem ex rc)
+abbrev pub afterP : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterP X Y mem ex rc = prob_data ex rc (afterS X Y mem ex rc)
+abbrev pub afterD : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+afterD X Y mem ex rc = dot_data ex rc (afterP X Y mem ex rc)
+abbrev pub run256 : ℕ → ℕ → (ℕ → ℚ) → (ℚ → ℚ) → (ℚ → ℚ) → BlockState
+run256 X Y mem ex rc = run_block_words all_data_kinds all_data_words ex rc (load_data X Y mem)
+
+pub actual_loaded : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    ((afterL X Y mem ex rc).values 2 w l ≡ score256 X mem (w * 32 + l)) ×
+    ((afterL X Y mem ex rc).values 3 w l ≡ grad256 X mem (w * 32 + l))
+actual_loaded X Y mem ex rc w l = (refl,refl)
+pub actual_global_max : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → (afterM X Y mem ex rc).values 13 w l ≡ M256 X mem
+actual_global_max X Y mem ex rc w l hw hl =
+    decoded_max ex rc (afterL X Y mem ex rc) w l
+    ∙ reduction_bridge max ((afterL X Y mem ex rc).values 2) (score256 X mem) w l hw hl
+      (λ i j hi hj. (actual_loaded X Y mem ex rc i j).0)
+    ∙ block_max256 (score256 X mem) (w * 32 + l) (grind_qf (hw,hl))
+pub actual_global_weight : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → (afterW X Y mem ex rc).values 13 w l ≡ weight256 X mem ex (w * 32 + l)
+actual_global_weight X Y mem ex rc w l hw hl =
+    let m = afterM X Y mem ex rc in
+    decoded_weight ex rc m w l
+    ∙ ap (λ t. ex ((t +q neg (m.values 13 w l)) *q kappa256))
+      ((max_preserve_inputs ex rc (afterL X Y mem ex rc) w l).0 ∙ (actual_loaded X Y mem ex rc w l).0)
+    ∙ ap (λ t. ex ((score256 X mem (w * 32 + l) +q neg t) *q kappa256))
+      (actual_global_max X Y mem ex rc w l hw hl)
+pub actual_global_sum : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → (afterS X Y mem ex rc).values 7 w l ≡ S256 X mem ex
+actual_global_sum X Y mem ex rc w l hw hl =
+    decoded_sum ex rc (afterW X Y mem ex rc) w l
+    ∙ reduction_bridge qadd ((afterW X Y mem ex rc).values 13) (weight256 X mem ex) w l hw hl
+      (actual_global_weight X Y mem ex rc)
+    ∙ block_sum256 (weight256 X mem ex) (w * 32 + l) (grind_qf (hw,hl))
+pub actual_global_prob : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → (afterP X Y mem ex rc).values 8 w l ≡ P256 X mem ex rc (w * 32 + l)
+actual_global_prob X Y mem ex rc w l hw hl =
+    let s = afterS X Y mem ex rc in
+    decoded_prob ex rc s w l
+    ∙ ap (λ t. t *q rc (s.values 7 w l))
+      ((sum_preserve_grad_weight ex rc (afterW X Y mem ex rc) w l).1 ∙ actual_global_weight X Y mem ex rc w l hw hl)
+    ∙ ap (λ t. weight256 X mem ex (w * 32 + l) *q rc t) (actual_global_sum X Y mem ex rc w l hw hl)
+pub global_grad_at_sum : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    (afterS X Y mem ex rc).values 3 w l ≡ grad256 X mem (w * 32 + l)
+global_grad_at_sum X Y mem ex rc w l =
+    (sum_preserve_grad_weight ex rc (afterW X Y mem ex rc) w l).0
+    ∙ weight_preserve_grad ex rc (afterM X Y mem ex rc) w l
+    ∙ (max_preserve_inputs ex rc (afterL X Y mem ex rc) w l).1
+    ∙ (actual_loaded X Y mem ex rc w l).1
+pub actual_global_dot_input : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 →
+    (afterP X Y mem ex rc).values 9 w l ≡ grad256 X mem (w * 32 + l) *q P256 X mem ex rc (w * 32 + l)
+actual_global_dot_input X Y mem ex rc w l hw hl =
+    let s = afterS X Y mem ex rc in
+    decoded_dot_input ex rc s w l
+    ∙ ap (λ t. t *q (s.values 13 w l *q rc (s.values 7 w l))) (global_grad_at_sum X Y mem ex rc w l)
+    ∙ ap (λ t. grad256 X mem (w * 32 + l) *q t)
+      (sym (decoded_prob ex rc s w l) ∙ actual_global_prob X Y mem ex rc w l hw hl)
+pub actual_global_dot : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 → (afterD X Y mem ex rc).values 2 w l ≡ D256 X mem ex rc
+actual_global_dot X Y mem ex rc w l hw hl =
+    let f : ℕ → ℚ = λ t. grad256 X mem t *q P256 X mem ex rc t in
+    decoded_dot ex rc (afterP X Y mem ex rc) w l
+    ∙ reduction_bridge qadd ((afterP X Y mem ex rc).values 9) f w l hw hl
+      (actual_global_dot_input X Y mem ex rc)
+    ∙ block_sum256 f (w * 32 + l) (grind_qf (hw,hl))
+pub actual_global_output : (X Y : ℕ) (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) →
+    w < 8 → l < 32 →
+    ((run256 X Y mem ex rc).out_p w l ≡ P256 X mem ex rc (w * 32 + l)) ×
+    ((run256 X Y mem ex rc).out_v w l ≡ V256 X mem ex rc (w * 32 + l)) ×
+    ((run256 X Y mem ex rc).stored ≡ true)
+actual_global_output X Y mem ex rc w l hw hl =
+    let d = afterD X Y mem ex rc in
+    let p = (dot_preserve_prob_grad ex rc (afterP X Y mem ex rc) w l).0 ∙ actual_global_prob X Y mem ex rc w l hw hl in
+    let g = (dot_preserve_prob_grad ex rc (afterP X Y mem ex rc) w l).1
+      ∙ prob_preserve_grad ex rc (afterS X Y mem ex rc) w l ∙ global_grad_at_sum X Y mem ex rc w l in
+    let dot = actual_global_dot X Y mem ex rc w l hw hl in
+    let e = whole_data_chain ex rc (load_data X Y mem) in
+    (ap (λ t. t.out_p w l) e ∙ decoded_tail_p ex rc d w l ∙ p,
+     ap (λ t. t.out_v w l) e ∙ decoded_tail_v ex rc d w l
+     ∙ ap (λ t. t *q (d.values 3 w l +q neg (d.values 2 w l))) p
+     ∙ ap (λ t. P256 X mem ex rc (w * 32 + l) *q (t +q neg (d.values 2 w l))) g
+     ∙ ap (λ t. P256 X mem ex rc (w * 32 + l) *q (grad256 X mem (w * 32 + l) +q neg t)) dot,
+     ap (λ t. t.stored) e ∙ decoded_store ex rc d)
+
+-- Explicit host geometry and full participation. Actual allocation and memory
+-- visibility are premises external to arithmetic/rational dataflow.
+abbrev pub Launch256 : ℕ → ℕ → ℕ → ℕ → ℕ → (ℕ → ℕ → ℕ) → Type 0
+Launch256 X Y blocks threads mask arrived =
+    (blocks ≡ 1) × FullBlock threads mask arrived × (0 < X) × (0 < Y) ×
+    (X % 8 ≡ zero) × (Y % 8 ≡ zero) ×
+    (X ≤ 18446744073709549567) × (Y ≤ 18446744073709549567) ×
+    ((X + 2048 ≤ Y) ⊎ (Y + 2048 ≤ X))
+pub global_address_bounds : (X t : ℕ) → t < 256 → X % 8 ≡ zero → X ≤ 18446744073709549567 →
+    ((X + t * 8) % 8 ≡ zero) × ((X + t * 8 + 4) % 4 ≡ zero) ×
+    (X + t * 8 + 8 ≤ X + 2048) × (X + t * 8 + 8 ≤ 18446744073709551615)
+global_address_bounds X t ht ha hb = (grind_qf ha,grind_qf ha,grind_qf ht,grind_qf (ht,hb))
+pub global_address_separated : (X Y t r : ℕ) → t < 256 → r < 256 →
+    (X + 2048 ≤ Y) ⊎ (Y + 2048 ≤ X) →
+    ((X + 8 * t + 8 ≤ Y + 8 * r) ⊎ (Y + 8 * r + 8 ≤ X + 8 * t))
+global_address_separated X Y t r ht hr h =
+    elim h [ inl p ↦ inl (grind_qf (p,ht)) | inr p ↦ inr (grind_qf (p,hr)) ]
+
+-- A reviewed semantic tag is admitted only for its corresponding decoded
+-- opcode/body subset. This does not silently accept arbitrary instructions
+-- as scaffold; exact 88 field records above bind the rest of each word.
+abbrev pub andKind : Bool → Bool → Bool
+andKind true b = b
+andKind false b = false
+abbrev pub orKind : Bool → Bool → Bool
+orKind true b = true
+orKind false b = b
+abbrev pub valid_kind : BKind → Fields → Bool
+valid_kind b_scaffold f =
+    orKind (eqN f.op 30745) (orKind (eqN f.op 31517) (orKind (eqN f.op 30245) (orKind (eqN f.op 31047) (eqN f.op 31000))))
+valid_kind b_shuffle f = andKind (eqN f.op 32649) (eqN f.clamp 31)
+valid_kind b_arith f = orKind (eqN f.op 29193) (orKind (eqN f.op 29217) (eqN f.op 29216))
+valid_kind b_scale f = eqN f.op 30752
+valid_kind b_exp f = andKind (eqN f.op 29448) (eqN f.body 2048)
+valid_kind b_inv f = andKind (eqN f.op 29448) (eqN f.body 4096)
+valid_kind b_store_shared f = andKind (eqN f.op 33672) (eqN f.src1 4)
+valid_kind b_load_shared f = andKind (eqN f.op 31108) (eqN f.src1 6)
+valid_kind b_store_output f = eqN f.op 29574
+valid_kind b_exit f = eqN f.op 31053
+abbrev pub valid_tags : List BKind → List Word → Bool
+valid_tags [] [] = true
+valid_tags [] (w ∷ ws) = false
+valid_tags (k ∷ ks) [] = false
+valid_tags (k ∷ ks) (w ∷ ws) = andKind (valid_kind k (decode w)) (valid_tags ks ws)
+pub exact_tag_binding : valid_tags all_data_kinds all_data_words ≡ true
+exact_tag_binding = refl
+
+-- Guard used by the independent caller: exact shape/address geometry and
+-- every distinct thread participating at all six actual barriers. The
+-- actual event timestamp and visibility assumptions remain separate.
+pub guarded_abstract_output : (X Y blocks threads mask : ℕ) (arrived : ℕ → ℕ → ℕ)
+    (mem : ℕ → ℚ) (ex rc : ℚ → ℚ) (w l : ℕ) → Launch256 X Y blocks threads mask arrived →
+    w < 8 → l < 32 →
+    ((run256 X Y mem ex rc).out_p w l ≡ P256 X mem ex rc (w * 32 + l)) ×
+    ((run256 X Y mem ex rc).out_v w l ≡ V256 X mem ex rc (w * 32 + l)) ×
+    ((run256 X Y mem ex rc).stored ≡ true) ×
+    (actual_output_address X Y (w * 32 + l) ≡ Y + (w * 32 + l) * 8) ×
+    (phases body_words zero ≡ 12) × (exits_at actual_words zero ≡ 80)
+guarded_abstract_output X Y blocks threads mask arrived mem ex rc w l guard hw hl =
+    let (p,v,s) = actual_global_output X Y mem ex rc w l hw hl in
+    (p,v,s,output_address256 X Y (w * 32 + l),phase_complete,exit_at_80)
