@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.f257_formal_series.specs.Field use add_guard_exact, mul_guard_exact, normalized_sign_canonical, max_plus_one_guard, max_times_two_guard, native_columns_value, native_output_split, native_mul_value, digit_range, add_low, add_high, sub_low, sub_high, add_trace_value, borrow_trace_value, add_no_overflow, sub_no_underflow, product_normalized, product_fits, cancel_negative, cap_matches, add_admit128, mul_admit128, high_zero_iff, max_plus_one_reject, max_times_two_reject, max_plus_one_carry, max_times_two_high };
+#[total]
+pub fn main() -> u8 { 42 }
