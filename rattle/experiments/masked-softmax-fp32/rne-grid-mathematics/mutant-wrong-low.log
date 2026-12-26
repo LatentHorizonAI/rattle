@@ -1,0 +1,15 @@
+error: expected type `AdjacentNearest q r d (round_case q r d (inl h))`, but this has type `AdjacentNearest q r d q`
+  --> mutant-wrong-low.antt:93:39
+   |
+93 | round_nearest_case q r d hr (inl h) = lower_neighbor q r d (grind_qf h)
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `(suc q)` (expected) and the other has `q` (found)
+
+error: expected type `round_case q 0 d (inl low) ≡ q`, but this has type `round_case q 0 d (inl low) ≡ round_case q 0 d (inl low)`
+   --> mutant-wrong-low.antt:101:35
+    |
+101 | exact_grid_case q d h (inl low) = refl
+    |                                   ^^^^
+      computed as far as they go, the two types are `Path ℕ (suc q) q` (expected) and `Path ℕ (suc q) (suc q)` (found)
+
+found 2 errors
