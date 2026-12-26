@@ -1,0 +1,90 @@
+{
+  "scope": "generic long division, Euclidean state and 256-step mathematical terminal invariant; exact rational reduction",
+  "source": "a8bfcf52c403c2c26ac8d2d9cc2577258271818cd20a10ec7904cdfae580173b",
+  "theorem": "8ffb05cbff2f0bbee7446aa445f74f7e5ff954042367e4c37870469c99529d01",
+  "typing": "45841a8976733f46b5519dba206165341630c467c083c0e71135e3e76b8c6590",
+  "elf": "2c739ee1062cc3192eef92e991197d829f6f289f1f812de098c2af4aef06b020",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "gcd-stall",
+      "rc": 1
+    },
+    {
+      "name": "omit-wide-carry",
+      "rc": 1
+    },
+    {
+      "name": "wrong-coprime-value",
+      "rc": 1
+    },
+    {
+      "name": "wrong-gcd-terminal",
+      "rc": 1
+    },
+    {
+      "name": "wrong-half-bound",
+      "rc": 1
+    },
+    {
+      "name": "wrong-quotient-digit",
+      "rc": 1
+    },
+    {
+      "name": "wrong-remainder",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "native_source": "e47c37bb60b8e30d79149190bc096495363ba15716d25e583dd186bbb30f1ece",
+  "native_elf": "205928efd40bdd2038eb92cd0622e1975f54a58afc65de0960cf54359a69283b",
+  "native_frames": "11145bacc3ccb73597ca3476f76c1c26da575592b5b98ac0562c10e06fcf37cc",
+  "native_invariants": "c4cdc1336e26ec3a88d53c18898b0c097493782c39a97a4d17d03b9e86db99c0",
+  "native_public": "971c61dbd27e882d6a2fda976869754336a02889",
+  "native_private": "f0d193c7f51621486bdc7739eaa4ef4e455e938e",
+  "native_map": {
+    "actual_division_bit_replays": 440320,
+    "classification": {
+      "divmod": 3440,
+      "gcd": 1939,
+      "malformed": 42,
+      "zero_divisor": 39
+    },
+    "euclidean_steps": 56265,
+    "frames": 5460,
+    "max_euclid_steps": 185,
+    "semantic_mutants_rejected": 1,
+    "source_gcd_update_sites": 8,
+    "source_shift_and_borrow_sites": 32,
+    "source_verify_product_columns": 15
+  },
+  "oracle": {
+    "exhaustiveGcd": 2304,
+    "scans": 1260,
+    "digitSteps": 87605,
+    "radices": [
+      "2",
+      "3",
+      "10",
+      "257",
+      "65536",
+      "4294967296",
+      "18446744073709551616"
+    ],
+    "euclidCases": 592,
+    "euclidSteps": 45638,
+    "maxEuclid": 184,
+    "fibonacciCases": 185,
+    "wideExtra": 981,
+    "bitHigh": 10449,
+    "exactRational": 400,
+    "zeroNumerator": 40,
+    "divisorOne": 140,
+    "negativeControls": 6
+  }
+}
