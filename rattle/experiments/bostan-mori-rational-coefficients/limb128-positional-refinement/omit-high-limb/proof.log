@@ -1,0 +1,26 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/limb128-positional-final.8RJnr4/omit-high-limb/Field.antt:255:12
+    |
+255 |     (λ e. (grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e,grind_qf e),
+    |            ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `z8 ≡ 0`, at `z8` = `1`, `z9` = `0`, `z10` = `0`, `z11` = `0`, `z12` = `0`, `z13` = `0`, `z14` = `0`, `c15` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/limb128-positional-final.8RJnr4/omit-high-limb/Field.antt:286:77
+    |
+286 | native_output_split z0 z1 z2 z3 z4 z5 z6 z7 z8 z9 z10 z11 z12 z13 z14 c15 = grind_qf
+    |                                                                             ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `z0 + 65536 * (z1 + 65536 * (z2 + 65536 * (z3 + 65536 * (z4 + 65536 * (z5 + 65536 * (z6 + 65536 * (z7 + 65536 * (z8 + 65536 * (z9 + 65536 * (z10 + 65536 * (z11 + 65536 * (z12 + 65536 * (z13 + 65536 * (z14 + 0)))))))))))))) + 1766847064778384329583297500742918515827483896875618958121606201292619776 * c15 ≡ z0 + 65536 * (z1 + 65536 *
+        (z2 + 65536 * (z3 + 65536 * (z4 + 65536 * (z5 + 65536 * (z6 + 655…`
+      at `z8` = `1`, `z0` = `16`, `z1` = `15`, `z2` = `14`, `z3` = `13`, `z4` = `12`, `z5` = `11`, `z6` = `10`, `z7` = `9`, `z9` = `8`, `z10` = `7`, `z11` = `6`, and 4 more terms
+
+error: as printed, the two types differ only where one has `false` (expected), right after `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡`, and the other has `accept_zero (packed_high 1 0 0 0 0 0 0 0)`
+   --> <workspace>/limb128-positional-final.8RJnr4/omit-high-limb/Field.antt:332:23
+    |
+332 | max_times_two_guard = refl
+    |                       ^^^^
+      (found)
+      computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+      expected type `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡ false`, but this has type `accept_zero (packed_high 1 0 0 0 0 0 0 0) ≡ accept_zero (packed_high 1 0 0 0 0 0 0 0)`
+
+found 3 errors
