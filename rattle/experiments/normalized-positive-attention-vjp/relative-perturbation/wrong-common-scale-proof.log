@@ -1,0 +1,12 @@
+error: as printed, the two types first differ where one has `normalize (scale k (x ∷ xs))` (expected), at the start, and the other has `scale (inv (sum (scale k (x ∷ xs)))) (scale k (x ∷ xs))` (found)
+   --> mutants/wrong-common-scale/Attention.antt:263:5
+    |
+263 |     ap (λ t. scale (inv t) (scale k (x ∷ xs))) (sum_scale k (x ∷ xs))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `k * (inv (x + sum xs) * x) ∷ scale k (scale (inv (sum (x ∷ xs))) xs)`
+      (expected) and the other has `inv (x + sum xs) * x ∷ scale (inv (sum (x ∷ xs))) xs` (found)
+      `inv`, `ℚ` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `normalize (scale k (x ∷ xs)) ≡ scale k (normalize (x ∷ xs))`
+      but this has type `scale (inv (sum (scale k (x ∷ xs)))) (scale k (x ∷ xs)) ≡ scale (inv (sum (x ∷ xs))) (x ∷ xs)`
+
+found 1 error
