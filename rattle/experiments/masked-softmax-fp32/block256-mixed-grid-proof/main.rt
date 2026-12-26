@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_mixed_grid.specs.Attention use ceil_cover, ceil_unique, mul48_identity, mulg_identity, ratio_identity, upper_mul_grid, upper_ratio_grid, upper_complement_grid, upper_add_grid, mul48_limb_guards, mulg_limb_guards, ratio_limb_guards, checked_append, exceeds_cap, sharp_grid_upper, term_sum_upper, complement_grid_upper };
+#[total]
+pub fn main() -> u8 { 42 }
