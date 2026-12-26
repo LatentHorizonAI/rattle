@@ -1,0 +1,310 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact integer grid RNE; this is not an IEEE instruction implementation.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Nat use mod-lt, mod-eq_of_lt, le-suc_iff, div-add-mod', mul-le-mul_right
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from native.Rat use ℚ, 𝟘, 𝟙, neg, nat, ◌+◌ as ◌+q◌, ◌*◌ as ◌*q◌, ◌≤◌ as ◌≤q◌, add_comm, add-zero, add_assoc, add-neg, ◌//◌, //_nonneg, nat-add, nat-suc, nat_mono, ind₂, ind₃, ℚ_set, sound, computes, add_mono, ≤_refl, ≤_trans, mul-add, mul_comm, mul_nonneg
+
+abbrev pub Order : ℕ → ℕ → Type 0
+Order a b = (a < b) ⊎ ((a ≡ b) ⊎ (b < a))
+pub compareN : (a b : ℕ) → Order a b
+compareN zero zero = inr (inl refl)
+compareN zero (suc b) = inl grind_qf
+compareN (suc a) zero = inr (inr grind_qf)
+compareN (suc a) (suc b) =
+    elim (compareN a b) [
+      inl h ↦ inl (grind_qf h)
+    | inr e ↦ elim e [
+        inl h ↦ inr (inl (ap suc h))
+      | inr h ↦ inr (inr (grind_qf h))
+      ]
+    ]
+
+abbrev pub pow2 : ℕ → ℕ
+pow2 zero = 1
+pow2 (suc k) = 2 * pow2 k
+pub pow2_positive : (k : ℕ) → 0 < pow2 k
+pow2_positive zero = grind_qf
+pow2_positive (suc k) = grind_qf (pow2_positive k)
+
+abbrev pub tie : ℕ → ℕ
+tie q = q + q % 2
+pub tie_even : (q : ℕ) → tie q % 2 ≡ 0
+tie_even q = grind_qf
+pub tie_neighbor : (q : ℕ) → (tie q ≡ q) ⊎ (tie q ≡ suc q)
+tie_neighbor q = elim (compareN (q % 2) zero) [
+    inl h ↦ absurd (grind_qf h)
+  | inr e ↦ elim e [
+      inl h ↦ inl (grind_qf h)
+    | inr h ↦ inr (grind_qf h)
+    ]
+]
+pub tie_even_keeps : (q : ℕ) → q % 2 ≡ zero → tie q ≡ q
+tie_even_keeps q h = grind_qf h
+pub tie_odd_up : (q : ℕ) → q % 2 ≡ 1 → tie q ≡ suc q
+tie_odd_up q h = grind_qf h
+
+abbrev pub round_case : (q r d : ℕ) → Order (2 * r) d → ℕ
+round_case q r d c = elim c [
+    inl low ↦ q
+  | inr e ↦ elim e [ inl eq ↦ tie q | inr high ↦ suc q ]
+]
+abbrev pub round_grid : ℕ → ℕ → ℕ → ℕ
+round_grid q r d = round_case q r d (compareN (2 * r) d)
+abbrev pub diff : ℕ → ℕ → ℕ
+diff a b = (a - b) + (b - a)
+abbrev pub scaled : ℕ → ℕ → ℕ → ℕ
+scaled q r d = q * d + r
+
+pub lower_gap : (q r d : ℕ) → diff (scaled q r d) (q * d) ≡ r
+lower_gap q r d = grind_qf
+pub upper_gap : (q r d : ℕ) → r ≤ d → diff (scaled q r d) (suc q * d) ≡ d - r
+upper_gap q r d h = grind_qf h
+
+abbrev pub AdjacentNearest : ℕ → ℕ → ℕ → ℕ → Type 0
+AdjacentNearest q r d z =
+    ((z ≡ q) ⊎ (z ≡ suc q)) ×
+    (2 * diff (scaled q r d) (z * d) ≤ d) ×
+    (diff (scaled q r d) (z * d) ≤ r) ×
+    (diff (scaled q r d) (z * d) ≤ d - r)
+
+pub lower_neighbor : (q r d : ℕ) → 2 * r ≤ d → AdjacentNearest q r d q
+lower_neighbor q r d h =
+    let eq = lower_gap q r d in
+    (inl refl,
+     subst (λ t. 2 * t ≤ d) (sym eq) h,
+     subst (λ t. t ≤ r) (sym eq) (grind_qf),
+     subst (λ t. t ≤ d - r) (sym eq) (grind_qf h))
+pub upper_neighbor : (q r d : ℕ) → r < d → d ≤ 2 * r → AdjacentNearest q r d (suc q)
+upper_neighbor q r d hr hd =
+    let eq = upper_gap q r d (grind_qf hr) in
+    (inr refl,
+     subst (λ t. 2 * t ≤ d) (sym eq) (grind_qf (hr,hd)),
+     subst (λ t. t ≤ r) (sym eq) (grind_qf (hr,hd)),
+     subst (λ t. t ≤ d - r) (sym eq) (grind_qf))
+pub tie_nearest : (q r d : ℕ) → r < d → 2 * r ≡ d → AdjacentNearest q r d (tie q)
+tie_nearest q r d hr he = elim (tie_neighbor q) [
+    inl eq ↦ subst (AdjacentNearest q r d) (sym eq) (lower_neighbor q r d (grind_qf he))
+  | inr eq ↦ subst (AdjacentNearest q r d) (sym eq) (upper_neighbor q r d hr (grind_qf he))
+]
+pub round_nearest_case : (q r d : ℕ) → r < d → (c : Order (2 * r) d) →
+    AdjacentNearest q r d (round_case q r d c)
+round_nearest_case q r d hr (inl h) = lower_neighbor q r d (grind_qf h)
+round_nearest_case q r d hr (inr (inl e)) = tie_nearest q r d hr e
+round_nearest_case q r d hr (inr (inr h)) = upper_neighbor q r d hr (grind_qf h)
+pub round_nearest : (q r d : ℕ) → r < d → AdjacentNearest q r d (round_grid q r d)
+round_nearest q r d hr = round_nearest_case q r d hr (compareN (2 * r) d)
+
+pub exact_grid_case : (q d : ℕ) → zero < d → (c : Order (2 * zero) d) →
+    round_case q zero d c ≡ q
+exact_grid_case q d h (inl low) = refl
+exact_grid_case q d h (inr (inl eq)) = absurd (grind_qf (h,eq))
+exact_grid_case q d h (inr (inr high)) = absurd (grind_qf high)
+pub exact_grid : (q d : ℕ) → zero < d → round_grid q zero d ≡ q
+exact_grid q d h = exact_grid_case q d h (compareN (2 * zero) d)
+
+pub ties_even_case : (q r d : ℕ) → 2 * r ≡ d → (c : Order (2 * r) d) →
+    round_case q r d c % 2 ≡ zero
+ties_even_case q r d e (inl low) = absurd (grind_qf (e,low))
+ties_even_case q r d e (inr (inl eq)) = tie_even q
+ties_even_case q r d e (inr (inr high)) = absurd (grind_qf (e,high))
+pub ties_even : (q r d : ℕ) → 2 * r ≡ d → round_grid q r d % 2 ≡ zero
+ties_even q r d e = ties_even_case q r d e (compareN (2 * r) d)
+
+-- Explicit Euclidean quotient/remainder relation for supplied exact significand n.
+-- Caller must establish this via exact integer division, not arbitrary operands.
+abbrev pub Decomposition : ℕ → ℕ → ℕ → ℕ → Type 0
+Decomposition n q r d = (n ≡ scaled q r d) × (r < d)
+pub half_ulp_pow2 : (n q r k : ℕ) → Decomposition n q r (pow2 k) →
+    2 * diff n (round_grid q r (pow2 k) * pow2 k) ≤ pow2 k
+half_ulp_pow2 n q r k h =
+    let (neighbor,bound,lo,hi) = round_nearest q r (pow2 k) h.1 in
+    subst (λ t. 2 * diff t (round_grid q r (pow2 k) * pow2 k) ≤ pow2 k) (sym h.0) bound
+
+-- Common signed rounding of the magnitude: exact rational negation commute
+-- with multiplication by the (positive) chosen ULP; no IEEE signed-zero claim.
+pub signed_scale : (q u : ℚ) → neg (q *q u) ≡ neg q *q u
+unfolding computes
+signed_scale = ind₂ (λ q u. ℚ_set _ _) λ q u. sound omega
+
+-- Binary32 exponent/precision domain expressed independently of rounding:
+-- normal: 2^23 <= q <= 2^24-1, exponent E in [-126,127].
+-- carry at q=2^24 renormalizes to 2^23 at E+1 only when E<127.
+-- subnormal spacing 2^-149, q in 0..2^23-1; q=2^23 touches minimum normal.
+-- Encode only after exponent and sign/zero checks; overflow and bit-level
+-- signed-zero policy are deliberately separate from the exact grid proof.
+pub normal_carry : (q : ℕ) → q ≡ 16777216 → q ≡ 2 * 8388608
+normal_carry q eq = grind_qf eq
+pub subnormal_boundary : (q : ℕ) → q ≡ 8388608 → q * 1 ≡ 8388608
+subnormal_boundary q eq = grind_qf eq
+
+-- Canonical finite Binary32 payload arithmetic. Biased E in [1,254],
+-- E=1 may be used for subnormal effective scaling 2^-149.
+abbrev pub Header : ℕ → ℕ → ℕ → ℕ
+Header sign exp frac = sign * 2147483648 + exp * 8388608 + frac
+pub payload_fields : (sign exp frac : ℕ) → sign < 2 → exp < 255 → frac < 8388608 →
+    (Header sign exp frac < 4294967296) ×
+    (Header sign exp frac / 2147483648 ≡ sign) ×
+    (Header sign exp frac / 8388608 % 256 ≡ exp) ×
+    (Header sign exp frac % 8388608 ≡ frac)
+payload_fields sign exp frac hs he hf =
+    (grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf))
+pub subnormal_zero : (sign : ℕ) → sign < 2 → Header sign zero zero ≡ sign * 2147483648
+subnormal_zero sign h = grind_qf
+pub min_normal_transition : (sign : ℕ) → sign < 2 → Header sign 1 zero ≡ sign * 2147483648 + 8388608
+min_normal_transition sign h = grind_qf
+pub normal_fields : (sign exp q : ℕ) → sign < 2 → 0 < exp → exp < 255 →
+    8388608 ≤ q → q < 16777216 →
+    (Header sign exp (q - 8388608) / 8388608 % 256 ≡ exp) ×
+    (Header sign exp (q - 8388608) % 8388608 ≡ q - 8388608)
+normal_fields sign exp q hs low he hq hi =
+    let (bound,sg,ex,fr) = payload_fields sign exp (q - 8388608) hs he (grind_qf (hq,hi)) in (ex,fr)
+pub normal_carry_fields : (sign exp : ℕ) → sign < 2 → 0 < exp → exp < 254 →
+    (Header sign (suc exp) zero / 8388608 % 256 ≡ suc exp) ×
+    (Header sign (suc exp) zero % 8388608 ≡ zero)
+normal_carry_fields sign exp hs lo hi =
+    normal_fields sign (suc exp) 8388608 hs (grind_qf lo) (grind_qf hi) (grind_qf) (grind_qf)
+pub overflow_carry_fails : (exp : ℕ) → exp ≡ 254 → ¬ (suc exp < 255)
+overflow_carry_fails exp h bad = grind_qf (h,bad)
+
+-- Positive exact grid scaling; proved embedding order is kept separately
+-- from the RNE choice proof. It converts integer half-ULP inequality into
+-- a rational per-operation absolute radius under a supplied positive tick.
+pub nat_order : (a b : ℕ) → a ≤ b → nat a ≤q nat b
+nat_order a b h = nat_mono a b h
+
+pub nat_difference : (a b : ℕ) → a ≤ b → nat b ≡ nat a +q nat (b - a)
+nat_difference a b h =
+    ap nat (grind_qf h) ∙ nat-add a (b - a)
+pub difference_algebra : (a e : ℚ) → (a +q e) +q neg a ≡ e
+unfolding computes
+difference_algebra = ind₂ (λ a e. ℚ_set _ _) λ a e. sound omega
+pub diff_comm : (a b : ℕ) → diff a b ≡ diff b a
+diff_comm a b = grind_qf
+pub exact_gap_direction : (a b : ℕ) → a ≤ b → nat b +q neg (nat a) ≡ nat (diff a b)
+exact_gap_direction a b h =
+    ap (λ t. t +q neg (nat a)) (nat_difference a b h)
+    ∙ difference_algebra (nat a) (nat (b - a))
+    ∙ ap nat (grind_qf h)
+
+pub two_gap_embedding : (g d : ℕ) → 2 * g ≤ d → nat g +q nat g ≤q nat d
+two_gap_embedding g d h =
+    subst (λ t. t ≤q nat d) (nat-add g g)
+      (nat_order (g + g) d (grind_qf h))
+pub rational_error_numerator : (a b : ℕ) → a ≤ b → nat b +q neg (nat a) ≡ nat (diff a b)
+rational_error_numerator a b h = exact_gap_direction a b h
+
+-- To use the existing SumTree bound, a downstream adapter must use the
+-- exact tick scale and supply each node's actual rounded add/mul result.
+-- No full binary32 operation or SFU refinement is asserted here.
+
+pub div_decomposition : (n k : ℕ) → Decomposition n (n / pow2 k) (n % pow2 k) (pow2 k)
+div_decomposition n k = (sym (div-add-mod' n (pow2 k)),mod-lt n (pow2_positive k))
+abbrev pub round_pow2 : ℕ → ℕ → ℕ
+round_pow2 n k = round_grid (n / pow2 k) (n % pow2 k) (pow2 k)
+pub actual_half_ulp : (n k : ℕ) → 2 * diff n (round_pow2 n k * pow2 k) ≤ pow2 k
+actual_half_ulp n k = half_ulp_pow2 n (n / pow2 k) (n % pow2 k) k (div_decomposition n k)
+pub adjacent_global : (q r d z : ℕ) → r < d →
+    AdjacentNearest q r d (round_grid q r d) →
+    diff (scaled q r d) (round_grid q r d * d) ≤ diff (scaled q r d) (z * d)
+adjacent_global q r d z hr near = 
+    let (nbr,half,lo,hi) = near in
+    elim (compareN z (suc q)) [
+      inl h ↦ grind_qf (lo,mul-le-mul_right {m = z} {n = q} d (grind_qf h))
+    | inr rest ↦ elim rest [
+        inl h ↦ grind_qf (hi,hr,ap (λ t. t * d) h)
+      | inr h ↦ grind_qf (hi,hr,mul-le-mul_right {m = suc q} {n = z} d (grind_qf h))
+      ]
+    ]
+pub actual_global_nearest : (n k z : ℕ) → diff n (round_pow2 n k * pow2 k) ≤ diff n (z * pow2 k)
+actual_global_nearest n k z =
+    let (e,hr) = div_decomposition n k in
+    subst (λ t. diff t (round_pow2 n k * pow2 k) ≤ diff t (z * pow2 k)) (sym e)
+      (adjacent_global (n / pow2 k) (n % pow2 k) (pow2 k) z hr
+        (round_nearest (n / pow2 k) (n % pow2 k) (pow2 k) hr))
+pub actual_rational_half : (n k : ℕ) →
+    nat (diff n (round_pow2 n k * pow2 k)) +q nat (diff n (round_pow2 n k * pow2 k)) ≤q nat (pow2 k)
+actual_rational_half n k = two_gap_embedding (diff n (round_pow2 n k * pow2 k)) (pow2 k) (actual_half_ulp n k)
+
+pub order_from_diff : (x y : ℚ) → 𝟘 ≤q y +q neg x → x ≤q y
+order_from_diff x y h =
+    let hh = add_mono 𝟘 (y +q neg x) x h in
+    let left = add_comm 𝟘 x ∙ add-zero x in
+    let right = add_assoc y (neg x) x ∙
+      ap (λ t. y +q t) (add_comm (neg x) x ∙ add-neg x) ∙ add-zero y in
+    subst (λ t. x ≤q t) right (subst (λ t. t ≤q (y +q neg x) +q x) left hh)
+pub diff_from_order : (x y : ℚ) → x ≤q y → 𝟘 ≤q y +q neg x
+diff_from_order x y h = subst (λ t. t ≤q y +q neg x) (add-neg x) (add_mono x y (neg x) h)
+pub mul_neg_local : (z x : ℚ) → z *q neg x ≡ neg (z *q x)
+unfolding computes
+mul_neg_local = ind₂ (λ z x. ℚ_set _ _) λ z x. sound omega
+pub mul_order_nonneg : (x y z : ℚ) → x ≤q y → 𝟘 ≤q z → z *q x ≤q z *q y
+mul_order_nonneg x y z h hz =
+    order_from_diff (z *q x) (z *q y)
+      (subst (λ t. 𝟘 ≤q t) (mul-add z y (neg x) ∙ ap (λ t. z *q y +q t) (mul_neg_local z x))
+        (mul_nonneg z (y +q neg x) hz (diff_from_order x y h)))
+pub half_twice : (x : ℚ) → (1 // 2) *q (x +q x) ≡ x
+unfolding computes
+half_twice = native.Rat.ind (λ x. ℚ_set _ _) λ x. sound omega
+pub exact_half_radius : (n k : ℕ) →
+    nat (diff n (round_pow2 n k * pow2 k)) ≤q (1 // 2) *q nat (pow2 k)
+exact_half_radius n k =
+    subst (λ t. t ≤q (1 // 2) *q nat (pow2 k))
+      (half_twice (nat (diff n (round_pow2 n k * pow2 k))))
+      (mul_order_nonneg
+        (nat (diff n (round_pow2 n k * pow2 k)) +q nat (diff n (round_pow2 n k * pow2 k)))
+        (nat (pow2 k)) (1 // 2) (actual_rational_half n k) (//_nonneg 1 2))
+pub scaled_half_radius : (n k : ℕ) (tick : ℚ) → 𝟘 ≤q tick →
+    tick *q nat (diff n (round_pow2 n k * pow2 k)) ≤q tick *q ((1 // 2) *q nat (pow2 k))
+scaled_half_radius n k tick h =
+    mul_order_nonneg (nat (diff n (round_pow2 n k * pow2 k))) ((1 // 2) *q nat (pow2 k)) tick
+      (exact_half_radius n k) h
+
+abbrev pub Bound : ℚ → ℚ → Type 0
+Bound x radius = (neg radius ≤q x) × (x ≤q radius)
+pub neg_neg_local : (x : ℚ) → neg (neg x) ≡ x
+unfolding computes
+neg_neg_local = native.Rat.ind (λ x. ℚ_set _ _) λ x. sound omega
+pub neg_reverses : (x y : ℚ) → x ≤q y → neg y ≤q neg x
+neg_reverses x y h =
+    order_from_diff (neg y) (neg x)
+      (subst (λ t. 𝟘 ≤q t) (add_comm y (neg x) ∙ ap (λ t. neg x +q t) (sym (neg_neg_local y))) (diff_from_order x y h))
+pub bound_negate : (x r : ℚ) → Bound x r → Bound (neg x) r
+bound_negate x r h =
+    (neg_reverses x r h.1, subst (λ t. neg x ≤q t) (neg_neg_local r) (neg_reverses (neg r) x h.0))
+pub neg_zero : neg 𝟘 ≡ 𝟘
+unfolding computes
+neg_zero = sound omega
+pub nonnegative_bound : (x r : ℚ) → 𝟘 ≤q x → x ≤q r → Bound x r
+nonnegative_bound x r h k =
+    let rpos = ≤_trans 𝟘 x r h k in
+    (≤_trans (neg r) 𝟘 x (subst (λ t. neg r ≤q t) neg_zero (neg_reverses 𝟘 r rpos)) h,k)
+pub signed_diff_swap : (x y : ℚ) → neg (x +q neg y) ≡ y +q neg x
+unfolding computes
+signed_diff_swap = ind₂ (λ x y. ℚ_set _ _) λ x y. sound omega
+pub scaled_diff_identity : (x y u : ℚ) → u *q x +q neg (u *q y) ≡ u *q (x +q neg y)
+unfolding computes
+scaled_diff_identity = ind₃ (λ x y u. ℚ_set _ _) λ x y u. sound omega
+pub rounded_error_general : (n k : ℕ) (tick : ℚ) → 𝟘 ≤q tick →
+    Bound (tick *q nat (round_pow2 n k * pow2 k) +q neg (tick *q nat n))
+      (tick *q ((1 // 2) *q nat (pow2 k)))
+rounded_error_general n k tick ht =
+    let z = round_pow2 n k * pow2 k in
+    let r = tick *q ((1 // 2) *q nat (pow2 k)) in
+    let gap = tick *q nat (diff n z) in
+    let hb = nonnegative_bound gap r (mul_nonneg tick (nat (diff n z)) ht (nat_mono zero (diff n z) grind_qf))
+      (scaled_half_radius n k tick ht) in
+    elim (compareN n z) [
+      inl less ↦ subst (λ t. Bound t r)
+        (sym (scaled_diff_identity (nat z) (nat n) tick ∙ ap (λ t. tick *q t) (exact_gap_direction n z (grind_qf less)))) hb
+    | inr rest ↦ elim rest [
+        inl eq ↦ subst (λ t. Bound t r)
+          (sym (scaled_diff_identity (nat z) (nat n) tick ∙ ap (λ t. tick *q t) (exact_gap_direction n z (grind_qf eq)))) hb
+      | inr greater ↦
+          let e = scaled_diff_identity (nat n) (nat z) tick
+            ∙ ap (λ t. tick *q t) (exact_gap_direction z n (grind_qf greater) ∙ ap nat (diff_comm z n)) in
+          subst (λ t. Bound t r) (ap neg (sym e)
+            ∙ signed_diff_swap (tick *q nat n) (tick *q nat z)) (bound_negate gap r hb)
+      ]
+    ]
