@@ -1,0 +1,7 @@
+error: expected type `tie 8388609 ≡ 8388609`, but this has type `tie 8388609 ≡ 8388610`
+    --> mutant-wrong-d24-tie.antt:1024:7
+     |
+1024 |     ∙ tie_odd_up 8388609 grind_qf
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
