@@ -1,0 +1,7 @@
+error: expected type `a *n Q48 ≤n c *n d`, but this has type `c *n d ≤n a *n Q48` — `omega` may prove what is wanted; `omega h` also reads a term `h`
+    --> floor-upper-ratio/Attention.antt:2244:42
+     |
+2244 |     let h = nat_mono (a *n Q48) (c *n d) fl.0 in
+     |                                          ^^^^
+
+found 1 error
