@@ -1,0 +1,24 @@
+error: write the line `unfolding compareN ◌//◌` under the signature, as its one such line: a trial run with it got past this refusal
+   --> Rne.antt:965:48
+    |
+965 | exact_aligned_signed_sum x y zero zero ha hb = sym (nat-add x y)
+    |                                                ^^^^^^^^^^^^^^^^
+      as printed, the two types first differ where one has `signed_rat 0 (nat x) +q signed_rat 0 (nat y)` (expected), at the start, and the other has `nat x +q nat y` (found)
+      computed as far as they go, the two types differ only where one has `signed_rat (add_sign_case (add_sign_case 0 0 x y (compareN x y)) (add_sign_case 0 0 x y (compareN x …[33 bytes]…at 0 0 (x + y) (add_magnitude_case x y (compareN x y)) // 1)`
+      (expected) and the other has `(x + y) // 1` (found)
+      `◌+◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `signed_rat 0 (nat x) +q signed_rat 0 (nat y) ≡ signed_rat (add_sign x y 0 0) (nat (add_magnitude x y 0 0))`, but this has type `nat x +q nat y ≡ nat (x + y)`
+
+error: write the line `unfolding compareN` under the signature, as its one such line: a trial run with it got past this refusal
+   --> Rne.antt:979:32
+    |
+979 | exact_cancel_positive_zero x = opposite_zero_case x (compareN x x)
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types first differ where one has `add_magnitude x x 0 1` (expected), at the start, and the other has `add_magnitude_case x x (compareN x x)` (found)
+      computed as far as they go, the two types first differ where one has `0` (expected) and the other has `x` (found)
+      `compareN` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `add_magnitude x x 0 1 ≡ 0 × add_sign x x 0 1 ≡ 0 × add_sign x x 1 0 ≡ 0`
+      but this has type `add_magnitude_case x x (compareN x x) ≡ 0 × add_sign_case 0 1 x x (compareN x x) ≡ 0 × add_sign_case 1 0 x x (compareN x x) ≡ 0`
+      `add_magnitude_case x x (compareN x x)` computes no further: `add_magnitude_case` matches on `compareN x x`; `add_sign_case 0 1 x x (compareN x x)` computes no further: `add_sign_case` matches on `compareN x x`
+
+found 2 errors
