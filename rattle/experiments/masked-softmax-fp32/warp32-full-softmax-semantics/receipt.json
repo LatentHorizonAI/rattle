@@ -1,0 +1,63 @@
+{
+  "blocks_theorem": "b64426ba743870dd55836e29f9c8cd62c426b76187bd9871b7ecef8f928855e2",
+  "blocks_typing": "b177e9650bb11a7d33edcb8883450410f2709677f2d659d2deb7f03e31d866de",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "formula_theorem": "70cf95994d1c6a3c6a593fb2da061069017cffc80286d791f244ea9cf55dfc3e",
+  "formula_typing": "f0eea36443218014bcc981914202e268faff8b50e04884f9b852bcfba54e7334",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "peer-max-to-add-with-local-fields": {
+      "sanitized_log_sha256": "0dc4593d326f2849840fb0c054620acf3a40f7d68128c0c0812502c838f7eec3",
+      "source_sha256": "b00b6e146675028b1a13af7c09038e34faf55975e6d20fa44f23bd09f8ea2ce8",
+      "theorem_rc": 1
+    },
+    "peer-vjp-sign-with-local-fields": {
+      "sanitized_log_sha256": "aeef855f7f572e64b89dad3b104155f6e53acfee55661b6a08aa50e001a413dc",
+      "source_sha256": "213dfc23ffda69b5f2dbabb8d3a45a4baf1e448593cf25c755970d553fb4d370",
+      "theorem_rc": 1
+    },
+    "wrong-denom-operand-with-local-fields": {
+      "sanitized_log_sha256": "d3a722cc82bf4e67e0b482c4a07dd400f27cc075734de010a85c48a778513cd2",
+      "source_sha256": "974333084c28ca62c3b3e08c948025170325ef24be699d6787f97b0835f40c04",
+      "theorem_rc": 1
+    },
+    "wrong-dot-operand-with-local-fields": {
+      "sanitized_log_sha256": "a3068c19411527f38ac13472debfd920045051152021902294205cc17faedf25",
+      "source_sha256": "c9190d745b1f08864a903b2fb3bf5c5dffd38b535b16e2a260b8035acd0df077",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "actual_exp": false,
+    "address_checks": 8192,
+    "exact_text_sha256": "0bbe2112de6dfe7a23bcbac7a0bcb0511757ae5d0f8427299ac2f671fe2c1b1b",
+    "exact_vendor_words": 48,
+    "guard_invalid": 7,
+    "guard_valid": 3,
+    "intermediate_scalar_checks": 24576,
+    "native_gpu_execution": false,
+    "output_components": 16384,
+    "peer_mutant_hashes": 2,
+    "rational_fixtures": 256,
+    "stage_leaf_membership_checks": 3932160,
+    "wrong_semantics_controls": 4
+  },
+  "peer_cubin_sha256": "173a24ffa7c0a4be7fe283300da58b315b43bd48d370a77f1eaefbaa81d428d9",
+  "peer_public_commit": "4d5888f816e0aac0a9dd0b38316f6ce0655bcb65",
+  "peer_text_sha256": "0bbe2112de6dfe7a23bcbac7a0bcb0511757ae5d0f8427299ac2f671fe2c1b1b",
+  "peer_vendor_disasm": "e43ab8588591322b8fbddf55374742fce8e2b6a5e0626eb8e31062cb8a7edba1",
+  "peer_vendor_ptx": "dd632e8247884d3188f928ed5a1333fe92b9c7846b0a7af60e08bcaecd8d9b44",
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "prior_coverage_source": "4d26742362c61b4224f6af1e70de57fcbe4162c1e498bbac6f3e6195f20d7114",
+  "source": "6e492f4a9c8bdbd04f9b845d25160f9ca754fce8b9c4f2ad97ec0a21c896a710",
+  "theorem": "c420b0a0c9c63eb880a019f0215875060a4fc52d42dc6666f5bd0bc499739a18",
+  "typing": "9a5fd07cc2cb9953a3dfb22e719f129cc77a70c3d68169923559a48fdcf8df76",
+  "verdict_elf": "7ff4b9829d8f7ffab0468a0f1687fcc5c14b5e8147a4f757005c98bee7a1d19f"
+}
