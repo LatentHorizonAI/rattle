@@ -1,0 +1,186 @@
+error: `main` has goals that its tactic doesn't prove
+   --> <stage>/row_cert.rt:159:1
+    |
+159 | fn main()->u8{
+    | ^
+    given loop-i : main-loop-i → Type κ
+      -- main-loop-i is { this-call : ThisCall; args : { }; SL : ℕ; SU : ℕ; ML : ℕ; MU : ℕ; sl : ℕ; sl-initial : ℕ; su : ℕ; su-initial : ℕ; G : ℕ; G-initial : ℕ; pL : ℕ; pL-initial : ℕ; pU : ℕ; pU-initial : ℕ; nL : ℕ; nL-initial : ℕ; nU : ℕ; nU-initial : ℕ; i : ℕ; i-initial : ℕ; }
+      -- each loop's invariant is ⊤ until Invariants.antt gives these
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      getchar-mode : { result : ℕ; range : getchar-mode.result < (2 ^ 32); }
+      if-mode-ne1 : { is : getchar-mode.result ≡ 1; }
+      read_u64-SL : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-SL.result; }; range : read_u64-SL.result < (2 ^ 64); }
+      read_u64-SU : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-SU.result; }; range : read_u64-SU.result < (2 ^ 64); }
+      read_u64-ML : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-ML.result; }; range : read_u64-ML.result < (2 ^ 64); }
+      read_u64-MU : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-MU.result; }; range : read_u64-MU.result < (2 ^ 64); }
+      if-SL-lt281474976710656 : { is : 281474976710656 ≤ read_u64-SL.result; }
+      if-SL-SU : { is : read_u64-SL.result ≤ read_u64-SU.result; }
+      if-SU-gt72057594037927936 : { is : read_u64-SU.result ≤ 72057594037927936; }
+      if-ML-MU : { is : read_u64-ML.result ≤ read_u64-MU.result; }
+      if-MU-gt36028797018963968 : { is : read_u64-MU.result ≤ 36028797018963968; }
+      loop-i : { sl : ℕ; su : ℕ; G : ℕ; pL : ℕ; pU : ℕ; nL : ℕ; nU : ℕ; i : ℕ; invariant : ⊤; }
+      ranges-loop-i : { sl : loop-i.sl < (2 ^ 64); su : loop-i.su < (2 ^ 64); G : loop-i.G < (2 ^ 64); pL : loop-i.pL < (2 ^ 64); pU : loop-i.pU < (2 ^ 64); nL : loop-i.nL < (2 ^ 64); nU : loop-i.nU < (2 ^ 64); i : loop-i.i < (2 ^ 64); }
+      loop-i-test : { is : loop-i.i < 256; }
+      read_u64-l : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-l.result; }; range : read_u64-l.result < (2 ^ 64); }
+      read_u64-u : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-u.result; }; range : read_u64-u.result < (2 ^ 64); }
+      read_u64-s : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-s.result; }; range : read_u64-s.result < (2 ^ 64); }
+      read_u64-a : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-a.result; }; range : read_u64-a.result < (2 ^ 64); }
+      read_u64-b : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-b.result; }; range : read_u64-b.result < (2 ^ 64); }
+      if-l-u : { is : read_u64-l.result ≤ read_u64-u.result; }
+      if-u-gt281474976710656 : { is : read_u64-u.result ≤ 281474976710656; }
+      if-s-gt1 : { is : read_u64-s.result ≤ 1; }
+      if-a-b : { is : read_u64-a.result ≤ read_u64-b.result; }
+      if-b-gt17592186044416 : { is : read_u64-b.result ≤ 17592186044416; }
+      if-l-SL : { is : read_u64-l.result ≤ read_u64-SL.result; }
+      if-u-SU : { is : read_u64-u.result ≤ read_u64-SU.result; }
+      checked_sum-sl : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.sl, b = read_u64-l.result, cap = 72057594037927936, result = checked_sum-sl.result; range : checked_sum-sl.result < (2 ^ 64); }
+      checked_sum-su : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.su, b = read_u64-u.result, cap = 72057594037927936, result = checked_sum-su.result; range : checked_sum-su.result < (2 ^ 64); }
+      if-sl-gt72057594037927936 : { is : checked_sum-sl.result ≤ 72057594037927936; }
+      if-su-gt72057594037927936 : { is : checked_sum-su.result ≤ 72057594037927936; }
+      if-b-G : { G : ℕ; branch :
+      | inl way
+        if-b-G : { is : loop-i.G < read_u64-b.result; }
+        G-is : if-b-G.G ≡ read_u64-b.result
+      | inr way
+        if-b-G : { is : read_u64-b.result ≤ loop-i.G; }
+        G-is : if-b-G.G ≡ loop-i.G
+      }
+      ranges-if-b-G : { G : if-b-G.G < (2 ^ 64); }
+      ol : { result : ℕ; is : ol.result ≡ read_u64-SL.result - read_u64-l.result; range : ol.result < (2 ^ 64); }
+      ou : { result : ℕ; is : ou.result ≡ read_u64-SU.result - read_u64-u.result; range : ou.result < (2 ^ 64); }
+      probability-pl : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; u < l → result ≡ 9223372036854775808; U < L → result ≡ 9223372036854775808; u ≤ 281474976710656 × L ≤ 71776119061217280 × l ≤ u × l + L < 281474976710656 → result ≡ 9223372036854775808⟧ where l = read_u64-l.result, u = read_u64-u.result, L = ol.result, U = ou.result, result = probability-pl.result; range : probability-pl.result < (2 ^ 64); }
+      probability-pu : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; u < l → result ≡ 9223372036854775808; U < L → result ≡ 9223372036854775808; u ≤ 281474976710656 × L ≤ 71776119061217280 × l ≤ u × l + L < 281474976710656 → result ≡ 9223372036854775808⟧ where l = read_u64-l.result, u = read_u64-u.result, L = ol.result, U = ou.result, result = probability-pu.result; range : probability-pu.result < (2 ^ 64); }
+      if-pl-pu : { is : probability-pl.result ≤ probability-pu.result; }
+      if-pu-gt281474976710656 : { is : probability-pu.result ≤ 281474976710656; }
+      scaled_product-lo : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 35184372088832⟧ where result = scaled_product-lo.result; range : scaled_product-lo.result < (2 ^ 64); }
+      scaled_product-hi : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 35184372088832⟧ where result = scaled_product-hi.result; range : scaled_product-hi.result < (2 ^ 64); }
+      if-lo-hi : { is : scaled_product-lo.result ≤ scaled_product-hi.result; }
+      if-hi-gt35184372088832 : { is : scaled_product-hi.result ≤ 35184372088832; }
+      if-s-eq0 : { nL : ℕ; nU : ℕ; pL : ℕ; pU : ℕ; branch :
+      | inl way
+        if-s-eq0 : { is : read_u64-s.result ≡ 0; }
+        checked_sum-pL : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.pL, b = scaled_product-lo.result, cap = 4503599627370496, result = checked_sum-pL.result; range : checked_sum-pL.result < (2 ^ 64); }
+        checked_sum-pU : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.pU, b = scaled_product-hi.result, cap = 4503599627370496, result = checked_sum-pU.result; range : checked_sum-pU.result < (2 ^ 64); }
+        nL-is : if-s-eq0.nL ≡ loop-i.nL
+        nU-is : if-s-eq0.nU ≡ loop-i.nU
+        pL-is : if-s-eq0.pL ≡ checked_sum-pL.result
+        pU-is : if-s-eq0.pU ≡ checked_sum-pU.result
+      | inr way
+        if-s-eq0 : { is : ¬ (read_u64-s.result ≡ 0); }
+        checked_sum-nL : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.nL, b = scaled_product-lo.result, cap = 4503599627370496, result = checked_sum-nL.result; range : checked_sum-nL.result < (2 ^ 64); }
+        checked_sum-nU : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b; cap < a → result ≡ 9223372036854775808⟧ where a = loop-i.nU, b = scaled_product-hi.result, cap = 4503599627370496, result = checked_sum-nU.result; range : checked_sum-nU.result < (2 ^ 64); }
+        nL-is : if-s-eq0.nL ≡ checked_sum-nL.result
+        nU-is : if-s-eq0.nU ≡ checked_sum-nU.result
+        pL-is : if-s-eq0.pL ≡ loop-i.pL
+        pU-is : if-s-eq0.pU ≡ loop-i.pU
+      }
+      ranges-if-s-eq0 : { nL; nU; pL; pU; }
+      if-pL-gt4503599627370496 : { is : if-s-eq0.pL ≤ 4503599627370496; }
+      if-pU-gt4503599627370496 : { is : if-s-eq0.pU ≤ 4503599627370496; }
+      if-nL-gt4503599627370496 : { is : if-s-eq0.nL ≤ 4503599627370496; }
+      if-nU-gt4503599627370496 : { is : if-s-eq0.nU ≤ 4503599627370496; }
+      if-s-eq0-2 : { is : read_u64-s.result ≡ 0; }
+      -- no longer known: if-s-eq0-2
+      if-s-eq0-2 : { is : ¬ (read_u64-s.result ≡ 0); }
+      -- no longer known: if-s-eq0-2
+      if-s-eq0-2 : { ga : ℕ; branch :
+      | inl way
+        if-s-eq0-2 : { is : read_u64-s.result ≡ 0; }
+        ga : { result : ℕ; is : ga.result ≡ 18014398509481984 + read_u64-a.result; range : ga.result < (2 ^ 64); }
+        ga-is : if-s-eq0-2.ga ≡ ga.result
+      | inr way
+        if-s-eq0-2 : { is : ¬ (read_u64-s.result ≡ 0); }
+        ga : { result : ℕ; is : ga.result ≡ 18014398509481984 - read_u64-b.result; range : ga.result < (2 ^ 64); }
+        ga-is : if-s-eq0-2.ga ≡ ga.result
+      }
+      ranges-if-s-eq0-2 : { ga : if-s-eq0-2.ga < (2 ^ 64); }
+      if-s-eq0-3 : { is : read_u64-s.result ≡ 0; }
+      -- no longer known: if-s-eq0-3
+      if-s-eq0-3 : { is : ¬ (read_u64-s.result ≡ 0); }
+      -- no longer known: if-s-eq0-3
+      if-s-eq0-3 : { gb : ℕ; branch :
+      | inl way
+        if-s-eq0-3 : { is : read_u64-s.result ≡ 0; }
+        gb : { result : ℕ; is : gb.result ≡ 18014398509481984 + read_u64-b.result; range : gb.result < (2 ^ 64); }
+        gb-is : if-s-eq0-3.gb ≡ gb.result
+      | inr way
+        if-s-eq0-3 : { is : ¬ (read_u64-s.result ≡ 0); }
+        gb : { result : ℕ; is : gb.result ≡ 18014398509481984 - read_u64-a.result; range : gb.result < (2 ^ 64); }
+        gb-is : if-s-eq0-3.gb ≡ gb.result
+      }
+      ranges-if-s-eq0-3 : { gb : if-s-eq0-3.gb < (2 ^ 64); }
+      centered-c : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; ghi < glo → result ≡ 9223372036854775808; mhi < mlo → result ≡ 9223372036854775808⟧ where glo = if-s-eq0-2.ga, ghi = if-s-eq0-3.gb, mlo = read_u64-ML.result, mhi = read_u64-MU.result, result = centered-c.result; range : centered-c.result < (2 ^ 64); }
+      signed_vjp-vl : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; pu < pl → result ≡ 9223372036854775808⟧ where pl = probability-pl.result, pu = probability-pu.result, result = signed_vjp-vl.result; range : signed_vjp-vl.result < (2 ^ 64); }
+      signed_vjp-vu : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; pu < pl → result ≡ 9223372036854775808⟧ where pl = probability-pl.result, pu = probability-pu.result, result = signed_vjp-vu.result; range : signed_vjp-vu.result < (2 ^ 64); }
+      if-c-gt35184372088832 : { is : centered-c.result ≤ 35184372088832; }
+      if-vl-vu : { is : signed_vjp-vl.result ≤ signed_vjp-vu.result; }
+      if-vu-gt36028797018963968 : { is : signed_vjp-vu.result ≤ 36028797018963968; }
+      read_u64 : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64.result; }; range : read_u64.result < (2 ^ 64); }
+      if-read_u64-ol : { is : read_u64.result ≡ ol.result; }
+      read_u64-else-read_u64-ol : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-ol.result; }; range : read_u64-else-read_u64-ol.result < (2 ^ 64); }
+      if-read_u64-ou : { is : read_u64-else-read_u64-ol.result ≡ ou.result; }
+      read_u64-else-read_u64-ou : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-ou.result; }; range : read_u64-else-read_u64-ou.result < (2 ^ 64); }
+      if-read_u64-pl : { is : read_u64-else-read_u64-ou.result ≡ probability-pl.result; }
+      read_u64-else-read_u64-pl : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-pl.result; }; range : read_u64-else-read_u64-pl.result < (2 ^ 64); }
+      if-read_u64-pu : { is : read_u64-else-read_u64-pl.result ≡ probability-pu.result; }
+      read_u64-else-read_u64-pu : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-pu.result; }; range : read_u64-else-read_u64-pu.result < (2 ^ 64); }
+      if-read_u64-c : { is : read_u64-else-read_u64-pu.result ≡ centered-c.result; }
+      read_u64-else-read_u64-c : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-c.result; }; range : read_u64-else-read_u64-c.result < (2 ^ 64); }
+      if-read_u64-vl : { is : read_u64-else-read_u64-c.result ≡ signed_vjp-vl.result; }
+      read_u64-else-read_u64-vl : { result : ℕ; ensures : { value : ⟦result ≤ 9223372036854775808⟧ where result = read_u64-else-read_u64-vl.result; }; range : read_u64-else-read_u64-vl.result < (2 ^ 64); }
+      if-read_u64-vu : { is : read_u64-else-read_u64-vl.result ≡ signed_vjp-vu.result; }
+      -- no longer known: loop-i-test, read_u64-l, read_u64-u, read_u64-s, read_u64-a, read_u64-b, if-l-u, if-u-gt281474976710656, if-s-gt1, if-a-b, if-b-gt17592186044416, if-l-SL, if-u-SU, checked_sum-sl, checked_sum-su, if-sl-gt72057594037927936, if-su-gt72057594037927936, if-b-G, ranges-if-b-G, ol, ou, probability-pl, probability-pu, if-pl-pu, if-pu-gt281474976710656, scaled_product-lo, scaled_product-hi, if-lo-hi, if-hi-gt35184372088832, if-s-eq0, ranges-if-s-eq0, if-pL-gt4503599627370496, if-pU-gt4503599627370496, if-nL-gt4503599627370496, if-nU-gt4503599627370496, if-s-eq0-2, ranges-if-s-eq0-2, if-s-eq0-3, ranges-if-s-eq0-3, centered-c, signed_vjp-vl, signed_vjp-vu, if-c-gt35184372088832, if-vl-vu, if-vu-gt36028797018963968, read_u64, if-read_u64-ol, read_u64-else-read_u64-ol, if-read_u64-ou, read_u64-else-read_u64-ou, if-read_u64-pl, read_u64-else-read_u64-pl, if-read_u64-pu, read_u64-else-read_u64-pu, if-read_u64-c, read_u64-else-read_u64-c, if-read_u64-vl, read_u64-else-read_u64-vl, if-read_u64-vu
+      loop-i-test : { is : 256 ≤ loop-i.i; }
+      getchar : { result : ℕ; range : getchar.result < (2 ^ 32); }
+      if-getchar-lt256 : { is : 256 ≤ getchar.result; }
+      if-sl-SL : { is : loop-i.sl ≡ read_u64-SL.result; }
+      if-su-SU : { is : loop-i.su ≡ read_u64-SU.result; }
+    goal overflow_add-ml0, line 192 : (18014398509481984 + loop-i.pL) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pL) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.loop-i.pL`
+      -- = `18428729675200069632`, `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`, `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.getchar-mode.result` = `1`, `known.loop-i.G` = `0`, `known.loop-i.pU` = `0`,
+      -- `known.loop-i.nL` = `0`, and 3 more terms
+    goal overflow_sub-ml0, line 192 : loop-i.nU ≤ (18014398509481984 + loop-i.pL)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.loop-i.nU (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pL)`, at `known.loop-i.nU`
+      -- = `18014398509481985`, `known.loop-i.pL` = `0`, `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`, `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.getchar-mode.result` = `1`, `known.loop-i.G` = `0`,
+      -- `known.loop-i.pU` = `0`, and 3 more terms
+      ml0 : { result : ℕ; is : ml0.result ≡ (18014398509481984 + loop-i.pL) - loop-i.nU; range : ml0.result < (2 ^ 64); }
+    goal overflow_add-mu0, line 192 : (18014398509481984 + loop-i.pU) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pU) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.loop-i.pU`
+      -- = `18428729675200069632`, `known.ml0.result` = `18014398509481984`, `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pL) known.loop-i.nU` = `18014398509481984`
+      -- `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`, `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.getchar-mode.result` = `1`, `known.loop-i.pL` = `0`, and 5 more terms
+    goal overflow_sub-mu0, line 192 : loop-i.nL ≤ (18014398509481984 + loop-i.pU)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.loop-i.nL (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pU)`, at `known.loop-i.nL`
+      -- = `18014398509481985`, `known.loop-i.pU` = `0`, `known.ml0.result` = `18014398509481984`, `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.pL) known.loop-i.nU`
+      -- = `18014398509481984`, `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`, `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.getchar-mode.result` = `1`, and 5 more terms
+      mu0 : { result : ℕ; is : mu0.result ≡ (18014398509481984 + loop-i.pU) - loop-i.nL; range : mu0.result < (2 ^ 64); }
+    goal overflow_sub-lower, line 193 : loop-i.G ≤ 18014398509481984
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.loop-i.G 18014398509481984`, at `known.loop-i.G` = `18014398509481985`, `known.mu0.result` = `18014398509481984`, `known.ml0.result` = `18014398509481984`, `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`,
+      -- `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.getchar-mode.result` = `1`, `known.loop-i.pU` = `0`, and 7 more terms
+      lower : { result : ℕ; is : lower.result ≡ 18014398509481984 - loop-i.G; range : lower.result < (2 ^ 64); }
+    goal overflow_add-upper, line 193 : (18014398509481984 + loop-i.G) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ 18014398509481984 known.loop-i.G) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.loop-i.G`
+      -- = `18428729675200069632`, `known.mu0.result` = `18014398509481984`, `known.ml0.result` = `18014398509481984`, `known.loop-i.su` = `281474976710656`, `known.read_u64-SU.result` = `281474976710656`, `known.loop-i.sl` = `281474976710656`, `known.read_u64-SL.result` = `281474976710656`, `known.getchar.result` = `256`, `known.loop-i.i` = `256`, `known.this-call.lock_limit` = `4294967296`,
+      -- `known.getchar-mode.result` = `1`, `known.lower.result` = `0`, and 9 more terms
+    give those in proofs/Invariants.antt, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod invariants ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.given use main-given
+      abbrev pub main {𝓁} : main-given {𝓁, _}
+      main = record { loop-i = ..; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use main-overflow_add-ml0-goal
+      pub main-overflow_add-ml0 {𝓁} : main-overflow_add-ml0-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-overflow_add-ml0 known = grind_qf
+
+found 1 error

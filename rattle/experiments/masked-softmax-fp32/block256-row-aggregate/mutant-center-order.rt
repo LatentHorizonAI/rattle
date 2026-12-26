@@ -1,0 +1,197 @@
+#![dialect(Rattle)]
+// Q48 normalized categorical interval. Numerator correlation handled by
+// independent complement mass; all endpoints independently supplied/validated.
+#[total]
+pub fn ratio48(n:u64,d:u64,up:bool)->u64
+ requires {n ≤ 281474976710656 × n ≤ d × 0 < d × d ≤ 72057594037927936}
+ ensures {result ≤ 9223372036854775808}
+ ensures {result < 9223372036854775808 → result ≤ 281474976710656}
+ ensures {n ≡ 0 → result ≡ 0}
+ ensures {n ≡ d → result ≡ 281474976710656}
+{
+ if n==0{return 0;}
+ if n==d{return 281474976710656;}
+ let r0=n;let q0=0;
+ if r0>=d||q0>1{return 9223372036854775808;}
+ let t1=r0*16;let v1=t1/d;let r1=t1%d;
+ if v1>=16{return 9223372036854775808;}
+ let q1=q0*16+v1;
+ if r1>=d||q1>16{return 9223372036854775808;}
+ let t2=r1*16;let v2=t2/d;let r2=t2%d;
+ if v2>=16{return 9223372036854775808;}
+ let q2=q1*16+v2;
+ if r2>=d||q2>256{return 9223372036854775808;}
+ let t3=r2*16;let v3=t3/d;let r3=t3%d;
+ if v3>=16{return 9223372036854775808;}
+ let q3=q2*16+v3;
+ if r3>=d||q3>4096{return 9223372036854775808;}
+ let t4=r3*16;let v4=t4/d;let r4=t4%d;
+ if v4>=16{return 9223372036854775808;}
+ let q4=q3*16+v4;
+ if r4>=d||q4>65536{return 9223372036854775808;}
+ let t5=r4*16;let v5=t5/d;let r5=t5%d;
+ if v5>=16{return 9223372036854775808;}
+ let q5=q4*16+v5;
+ if r5>=d||q5>1048576{return 9223372036854775808;}
+ let t6=r5*16;let v6=t6/d;let r6=t6%d;
+ if v6>=16{return 9223372036854775808;}
+ let q6=q5*16+v6;
+ if r6>=d||q6>16777216{return 9223372036854775808;}
+ let t7=r6*16;let v7=t7/d;let r7=t7%d;
+ if v7>=16{return 9223372036854775808;}
+ let q7=q6*16+v7;
+ if r7>=d||q7>268435456{return 9223372036854775808;}
+ let t8=r7*16;let v8=t8/d;let r8=t8%d;
+ if v8>=16{return 9223372036854775808;}
+ let q8=q7*16+v8;
+ if r8>=d||q8>4294967296{return 9223372036854775808;}
+ let t9=r8*16;let v9=t9/d;let r9=t9%d;
+ if v9>=16{return 9223372036854775808;}
+ let q9=q8*16+v9;
+ if r9>=d||q9>68719476736{return 9223372036854775808;}
+ let t10=r9*16;let v10=t10/d;let r10=t10%d;
+ if v10>=16{return 9223372036854775808;}
+ let q10=q9*16+v10;
+ if r10>=d||q10>1099511627776{return 9223372036854775808;}
+ let t11=r10*16;let v11=t11/d;let r11=t11%d;
+ if v11>=16{return 9223372036854775808;}
+ let q11=q10*16+v11;
+ if r11>=d||q11>17592186044416{return 9223372036854775808;}
+ let t12=r11*16;let v12=t12/d;let r12=t12%d;
+ if v12>=16{return 9223372036854775808;}
+ let q12=q11*16+v12;
+ if q12>=281474976710656{return 9223372036854775808;}
+ if up&&r12!=0{q12+1}else{q12}
+}
+#[total]
+pub fn probability(l:u64,u:u64,L:u64,U:u64,up:bool)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {u < l → result ≡ 9223372036854775808}
+ ensures {U < L → result ≡ 9223372036854775808}
+ ensures {u ≤ 281474976710656 × L ≤ 71776119061217280 × l ≤ u × l + L < 281474976710656 → result ≡ 9223372036854775808}
+{
+ if l>u||u>281474976710656||L>U||U>71776119061217280{return 9223372036854775808;}
+ if l+L<281474976710656{return 9223372036854775808;}
+ let d=if up{u+L}else{l+U};
+ let n=if up{u}else{l};
+ ratio48(n,d,up)
+}
+
+// Signed interval grid: Q24 magnitudes; bias is 2^54, enough for sums of
+// 256 lane magnitudes bounded by 2^44 even before normalization.
+#[total]
+pub fn ceildiv_small(n:u64,d:u64)->u64
+ requires {n < 4611686018427387904 × 0 < d × d ≤ 16777216}
+ ensures {result ≤ n + 1}
+ ensures {n % d ≡ 0 → result ≡ n / d}
+ ensures {0 < n % d → result ≡ n / d + 1}
+{let q=n/d;if n%d==0{q}else{q+1}}
+#[total]
+pub fn scaled_product(p:u64,g:u64,up:bool)->u64
+ requires {p ≤ 281474976710656 × g ≤ 35184372088832}
+ ensures {result ≤ 9223372036854775808}
+ ensures {result < 9223372036854775808 → result ≤ 35184372088832}
+{
+ let ph=p/16777216;let pl=p%16777216;let gh=g/16777216;let gl=g%16777216;
+ if ph>16777216||pl>=16777216||gh>2097152||gl>=16777216{return 9223372036854775808;}
+ let cross=ph*gl+pl*gh;let low=pl*gl;
+ let v=if up{ph*gh+ceildiv_small(cross+ceildiv_small(low,16777216),16777216)}else{ph*gh+(cross+low/16777216)/16777216};
+ if v>35184372088832{return 9223372036854775808;}v
+}
+#[total]
+pub fn checked_sum(a:u64,b:u64,cap:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {a ≤ cap × b ≤ cap - a × cap ≤ 72057594037927936 → result ≡ a + b}
+ ensures {cap < a → result ≡ 9223372036854775808}
+{
+ if cap>72057594037927936||a>cap{return 9223372036854775808;}
+ if b>cap-a{return 9223372036854775808;}a+b
+}
+#[total]
+pub fn magnitude(x:u64,y:u64)->u64
+ requires {x ≤ 36028797018963968 × y ≤ 36028797018963968}
+ ensures {result ≤ 36028797018963968}
+ ensures {x ≤ y → result ≡ y - x}
+ ensures {y ≤ x → result ≡ x - y}
+{if x>y{x-y}else{y-x}}
+#[total]
+pub fn centered(glo:u64,ghi:u64,mlo:u64,mhi:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {ghi < glo → result ≡ 9223372036854775808}
+ ensures {mhi < mlo → result ≡ 9223372036854775808}
+{
+ if mlo>mhi||ghi>36028797018963968||mhi>36028797018963968{return 9223372036854775808;}
+ let a=magnitude(glo,mhi);let b=magnitude(ghi,mlo);let v=if a>b{a}else{b};
+ if v>35184372088832{return 9223372036854775808;}v
+}
+#[total]
+pub fn signed_vjp(pl:u64,pu:u64,g:u64,m:u64,upper:bool)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {pu < pl → result ≡ 9223372036854775808}
+{
+ if pl>pu||pu>281474976710656||g>36028797018963968||m>36028797018963968{return 9223372036854775808;}
+ let z=magnitude(g,m);
+ if z>35184372088832{return 9223372036854775808;}
+ let pos=g>=m;
+ let p=if upper==pos{pu}else{pl};
+ let v=scaled_product(p,z,upper==pos);
+ if v>35184372088832{return 9223372036854775808;}
+ if pos{18014398509481984+v}else{18014398509481984-v}
+}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn read_u64()->u64
+ ensures {result ≤ 9223372036854775808}
+{let hi=read_word();let lo=read_word();
+ if hi<2147483648&&lo<4294967296{hi*4294967296+lo}else{9223372036854775808}}
+#[total]
+fn out64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+
+fn main()->u8{
+ // Streaming certificate: proposed totals and mean are checked against
+ // all 256 input lanes *after* each coordinate witness is independently checked.
+ // No output until final consistency succeeds; no arrays or host callbacks.
+ let mode=getchar();if mode!=1{return 1;}
+ let SL=read_u64();let SU=read_u64();let ML=read_u64();let MU=read_u64();
+ if SL<281474976710656||SL>SU||SU>72057594037927936||ML>MU||MU>36028797018963968{return 1;}
+ let mut sl=0u64;let mut su=0u64;let mut G=0u64;
+ let mut pL=0u64;let mut pU=0u64;let mut nL=0u64;let mut nU=0u64;
+ let mut i=0u64;
+ while i<256{
+  let l=read_u64();let u=read_u64();let s=read_u64();let a=read_u64();let b=read_u64();
+  if l>u||u>281474976710656||s>1||a>b||b>17592186044416||l>SL||u>SU{return 1;}
+  sl=checked_sum(sl,l,72057594037927936);su=checked_sum(su,u,72057594037927936);
+  if sl>72057594037927936||su>72057594037927936{return 1;}
+  if b>G{G=b;}
+  let ol=SL-l;let ou=SU-u;
+  let pl=probability(l,u,ol,ou,false);let pu=probability(l,u,ol,ou,true);
+  if pl>pu||pu>281474976710656{return 1;}
+  let lo=scaled_product(pl,a,false);let hi=scaled_product(pu,b,true);
+  if lo>hi||hi>35184372088832{return 1;}
+  if s==0{pL=checked_sum(pL,lo,4503599627370496);pU=checked_sum(pU,hi,4503599627370496);}
+  else{nL=checked_sum(nL,lo,4503599627370496);nU=checked_sum(nU,hi,4503599627370496);}
+  if pL>4503599627370496||pU>4503599627370496||nL>4503599627370496||nU>4503599627370496{return 1;}
+  let ga=if s==0{18014398509481984+a}else{18014398509481984-b};
+  let gb=if s==0{18014398509481984+b}else{18014398509481984-a};
+  let c=centered(ga,gb,ML,MU);
+  let vl=signed_vjp(pl,pu,ga,MU,false);let vu=signed_vjp(pl,pu,gb,ML,true);
+  if c>35184372088832||vl>vu||vu>36028797018963968{return 1;}
+  if read_u64()!=ol||read_u64()!=ou||read_u64()!=pl||read_u64()!=pu||read_u64()!=c||read_u64()!=vl||read_u64()!=vu{return 1;}
+  i+=1;
+ }
+ if getchar()<256||sl!=SL||su!=SU||pL>4503599627370496||pU>4503599627370496||nL>4503599627370496||nU>4503599627370496||G>17592186044416{return 1;}
+ let ml0=18014398509481984+pL-nU;let mu0=18014398509481984+pU-nL;
+ let lower=18014398509481984-G;let upper=18014398509481984+G;
+ let ml=if ml0<lower{lower}else{ml0};let mu=if mu0>upper{upper}else{mu0};
+ if ml>mu||ML!=ml||MU!=mu{return 1;}
+ let _a=out64(sl);let _b=out64(su);let _c=out64(ml);out64(mu)
+}

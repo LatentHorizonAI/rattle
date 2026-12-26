@@ -1,0 +1,35 @@
+error: `checked_sum` has goals that its tactic doesn't prove
+   --> <stage>/mutant-sum-cap.rt:102:1
+    |
+102 | pub fn checked_sum(a:u64,b:u64,cap:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; cap : ℕ; }
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); cap : args.cap < (2 ^ 64); }
+      if-cap-gt72057594037927936 : { is : 72057594037927936 < args.cap; }
+      -- no longer known: if-cap-gt72057594037927936
+      if-cap-gt72057594037927936 : { is : args.cap ≤ 72057594037927936; }
+    goal overflow_sub-cap, line 108 : args.a ≤ args.cap
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.a known.args.cap`, at `known.args.a` = `1`, `known.args.cap` = `0`, `known.args.b` = `0`
+      if-b-cap : { is : (args.cap - args.a) < args.b; }
+      -- no longer known: if-b-cap
+      if-b-cap : { is : args.b ≤ (args.cap - args.a); }
+    goal returns, line 108 : ⟦result ≤ 9223372036854775808⟧ where result = args.a + args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.row_cert.contracts.checked_sum-ensures-value {𝓁} record {} known.this-call known.args.a known.args.b known.args.cap (Prim.Native.Nat.◌+◌ known.args.a known.args.b)`
+      -- at `known.args.a` = `9223372036854775809`, `known.args.b` = `0`, `known.args.cap` = `0`, `Prim.Native.Nat.◌-◌ known.args.cap known.args.a` = `0`
+    goal returns-clause-unnamed-3, line 108 : ⟦cap < a → result ≡ 9223372036854775808⟧ where a = args.a, cap = args.cap, result = args.a + args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.args.a known.args.b) 9223372036854775808`, at `known.args.a` = `9223372036854775809`
+      -- `known.args.b` = `0`, `known.args.cap` = `0`, `Prim.Native.Nat.◌-◌ known.args.cap known.args.a` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use checked_sum-overflow_sub-cap-goal
+      pub checked_sum-overflow_sub-cap {𝓁} : checked_sum-overflow_sub-cap-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      checked_sum-overflow_sub-cap known = grind_qf
+
+found 1 error

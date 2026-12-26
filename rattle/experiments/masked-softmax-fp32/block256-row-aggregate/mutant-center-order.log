@@ -1,0 +1,57 @@
+error: `centered` has goals that its tactic doesn't prove
+   --> <stage>/mutant-center-order.rt:118:1
+    |
+118 | pub fn centered(glo:u64,ghi:u64,mlo:u64,mhi:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { glo : ℕ; ghi : ℕ; mlo : ℕ; mhi : ℕ; }
+      ranges : { glo : args.glo < (2 ^ 64); ghi : args.ghi < (2 ^ 64); mlo : args.mlo < (2 ^ 64); mhi : args.mhi < (2 ^ 64); }
+      after-if-mlo-mhi-2 : { branch :
+      | inl way
+        after-if-mlo-mhi-3 : { branch :
+        | inl way
+          if-mlo-mhi : { is : args.mhi < args.mlo; }
+        | inr way
+          if-mlo-mhi : { is : args.mlo ≤ args.mhi; }
+          if-ghi-gt36028797018963968 : { is : 36028797018963968 < args.ghi; }
+        }
+      | inr way
+        if-mlo-mhi : { is : args.mlo ≤ args.mhi; }
+        if-ghi-gt36028797018963968 : { is : args.ghi ≤ 36028797018963968; }
+        if-mhi-gt36028797018963968 : { is : 36028797018963968 < args.mhi; }
+      }
+      -- no longer known: after-if-mlo-mhi-2
+      if-mlo-mhi : { is : args.mlo ≤ args.mhi; }
+      if-ghi-gt36028797018963968 : { is : args.ghi ≤ 36028797018963968; }
+      if-mhi-gt36028797018963968 : { is : args.mhi ≤ 36028797018963968; }
+    goal magnitude-a-requires, line 124 : ⟦x ≤ 36028797018963968 × y ≤ 36028797018963968⟧ where x = args.glo, y = args.mhi
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.glo 36028797018963968`, at `known.args.glo` = `36028797018963969`, `known.args.mhi` = `0`, `known.args.ghi` = `0`, `known.args.mlo` = `0`
+      magnitude-a : { result : ℕ; ensures : ⟦value : result ≤ 36028797018963968; x ≤ y → result ≡ y - x; y ≤ x → result ≡ x - y⟧ where x = args.glo, y = args.mhi, result = magnitude-a.result; range : magnitude-a.result < (2 ^ 64); }
+      magnitude-b : { result : ℕ; ensures : ⟦value : result ≤ 36028797018963968; x ≤ y → result ≡ y - x; y ≤ x → result ≡ x - y⟧ where x = args.ghi, y = args.mlo, result = magnitude-b.result; range : magnitude-b.result < (2 ^ 64); }
+      if-a-b : { v : ℕ; branch :
+      | inl way
+        if-a-b : { is : magnitude-b.result < magnitude-a.result; }
+        v-is : if-a-b.v ≡ magnitude-a.result
+      | inr way
+        if-a-b : { is : magnitude-a.result ≤ magnitude-b.result; }
+        v-is : if-a-b.v ≡ magnitude-b.result
+      }
+      ranges-if-a-b : { v : if-a-b.v < (2 ^ 64); }
+      if-v-gt35184372088832 : { is : 35184372088832 < if-a-b.v; }
+      -- no longer known: if-v-gt35184372088832
+      if-v-gt35184372088832 : { is : if-a-b.v ≤ 35184372088832; }
+    goal returns-clause-unnamed-2, line 125 : ⟦ghi < glo → result ≡ 9223372036854775808⟧ where glo = args.glo, ghi = args.ghi, result = if-a-b.v
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-a-b.v 9223372036854775808`, at `known.if-a-b.v` = `1`, `known.args.glo` = `1`, `known.magnitude-a.result` = `1`, `Prim.Native.Nat.◌-◌ known.args.glo known.args.mhi` = `1`, `known.args.ghi` = `0`, `known.magnitude-b.result` = `0`, `known.args.mhi` = `0`, `known.args.mlo` = `0`,
+      -- `Prim.Native.Nat.◌-◌ known.args.ghi known.args.mlo` = `0`, `Prim.Native.Nat.◌-◌ known.args.mlo known.args.ghi` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use centered-magnitude-a-requires-goal
+      pub centered-magnitude-a-requires {𝓁} : centered-magnitude-a-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      centered-magnitude-a-requires known = grind_qf
+
+found 1 error

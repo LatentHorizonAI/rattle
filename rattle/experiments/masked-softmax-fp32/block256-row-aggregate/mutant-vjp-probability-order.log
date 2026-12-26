@@ -1,0 +1,76 @@
+error: `signed_vjp` has goals that its tactic doesn't prove
+   --> <stage>/mutant-vjp-probability-order.rt:128:1
+    |
+128 | pub fn signed_vjp(pl:u64,pu:u64,g:u64,m:u64,upper:bool)->u64
+    | ^
+      this-call : ThisCall
+      args : { pl : ℕ; pu : ℕ; g : ℕ; m : ℕ; upper : Bool; }
+      ranges : { pl : args.pl < (2 ^ 64); pu : args.pu < (2 ^ 64); g : args.g < (2 ^ 64); m : args.m < (2 ^ 64); }
+      after-if-pu-gt281474976710656-2 : { branch :
+      | inl way
+        after-if-pu-gt281474976710656-3 : { branch :
+        | inl way
+          if-pu-gt281474976710656 : { is : 281474976710656 < args.pu; }
+        | inr way
+          if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+          if-g-gt36028797018963968 : { is : 36028797018963968 < args.g; }
+        }
+      | inr way
+        if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+        if-g-gt36028797018963968 : { is : args.g ≤ 36028797018963968; }
+        if-m-gt36028797018963968 : { is : 36028797018963968 < args.m; }
+      }
+      -- no longer known: after-if-pu-gt281474976710656-2
+      if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+      if-g-gt36028797018963968 : { is : args.g ≤ 36028797018963968; }
+      if-m-gt36028797018963968 : { is : args.m ≤ 36028797018963968; }
+      magnitude-z : { result : ℕ; ensures : ⟦value : result ≤ 36028797018963968; x ≤ y → result ≡ y - x; y ≤ x → result ≡ x - y⟧ where x = args.g, y = args.m, result = magnitude-z.result; range : magnitude-z.result < (2 ^ 64); }
+      if-z-gt35184372088832 : { is : 35184372088832 < magnitude-z.result; }
+      -- no longer known: if-z-gt35184372088832
+      if-z-gt35184372088832 : { is : magnitude-z.result ≤ 35184372088832; }
+      pos : { result : Bool; is : pos.result ≡ leb args.m args.g; }
+      if-upper-pos : { p : ℕ; branch :
+      | inl way
+        if-upper-pos : { is : beq args.upper pos.result ≡ true; }
+        p-is : if-upper-pos.p ≡ args.pu
+      | inr way
+        if-upper-pos : { is : beq args.upper pos.result ≡ false; }
+        p-is : if-upper-pos.p ≡ args.pl
+      }
+      ranges-if-upper-pos : { p : if-upper-pos.p < (2 ^ 64); }
+    goal scaled_product-v-requires, line 137 : ⟦p ≤ 281474976710656 × g ≤ 35184372088832⟧ where p = if-upper-pos.p, g = magnitude-z.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.if-upper-pos.p 281474976710656`, at `known.if-upper-pos.p` = `281474976710657`, `known.pos.result`
+      -- = `std.Bool.true`, `native.Bool.leb known.args.m known.args.g` = `std.Bool.true`, `known.args.pl` = `281474976710657`, `known.args.upper` = `std.Bool.false`, `std.Bool.beq known.args.upper known.pos.result` = `std.Bool.false`, `known.args.m` = `0`, `known.args.g` = `0`, `known.magnitude-z.result` = `0`, `known.args.pu` = `0`, `Prim.Native.Nat.◌-◌ known.args.g known.args.m` = `0`,
+      -- `Prim.Native.Nat.◌-◌ known.args.m known.args.g` = `0`, `std.Bool.beq std.Bool.false known.pos.result` = `std.Bool.false`
+      scaled_product-v : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 35184372088832⟧ where result = scaled_product-v.result; range : scaled_product-v.result < (2 ^ 64); }
+      if-v-gt35184372088832 : { is : 35184372088832 < scaled_product-v.result; }
+      -- no longer known: if-v-gt35184372088832
+      if-v-gt35184372088832 : { is : scaled_product-v.result ≤ 35184372088832; }
+      if-pos : { is : pos.result ≡ true; }
+      -- no longer known: if-pos
+      if-pos : { is : pos.result ≡ false; }
+      -- no longer known: if-pos
+      if-pos : { value : ℕ; branch :
+      | inl way
+        if-pos : { is : pos.result ≡ true; }
+        value-is : if-pos.value ≡ 18014398509481984 + scaled_product-v.result
+      | inr way
+        if-pos : { is : pos.result ≡ false; }
+        value-is : if-pos.value ≡ 18014398509481984 - scaled_product-v.result
+      }
+      ranges-if-pos : { value : if-pos.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 139 : ⟦pu < pl → result ≡ 9223372036854775808⟧ where pl = args.pl, pu = args.pu, result = if-pos.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-pos.value 9223372036854775808`, at `known.if-pos.value` = `18014398509481984`, `known.args.pl` = `1`, `known.pos.result` = `std.Bool.true`, `known.args.upper` = `std.Bool.true`, `known.args.pu` = `0`, `known.scaled_product-v.result` = `0`, `known.if-upper-pos.p` = `0`, `known.args.m` = `0`, `known.args.g` =
+      -- `0`, `known.magnitude-z.result` = `0`, `native.Bool.leb known.args.m known.args.g` = `std.Bool.true`, `std.Bool.beq known.args.upper known.pos.result` = `std.Bool.true`, and 3 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use signed_vjp-scaled_product-v-requires-goal
+      pub signed_vjp-scaled_product-v-requires {𝓁} : signed_vjp-scaled_product-v-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      signed_vjp-scaled_product-v-requires known = grind_qf
+
+found 1 error

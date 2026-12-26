@@ -1,0 +1,22 @@
+{
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "e668af62826ca60a80636f8c030d2aaf3c50cf47183dd2ed784e333c8ca73d18",
+  "cases": [
+    {
+      "label": "coherent-wrong-mass",
+      "frame_sha256": "4d498779d18b9c55f42ee2a2f6733b9940ff4a139acab2c353f49100f48124c4",
+      "correct_rc": 1,
+      "mutant_rc": 0,
+      "mutant_output": "4ab266364a8103007fb366364a81030011ebbf4a50ff3f0018ecbf4a50ff3f00"
+    },
+    {
+      "label": "coherent-wrong-mean",
+      "frame_sha256": "0b4a89606967b31941d0ca5cdb0a832606b2a829994fc954658e15e0cf40c505",
+      "correct_rc": 1,
+      "mutant_rc": 0,
+      "mutant_output": "4ab266364a8103007fb366364a81030011ebbf4a50ff3f0018ecbf4a50ff3f00"
+    }
+  ]
+}
