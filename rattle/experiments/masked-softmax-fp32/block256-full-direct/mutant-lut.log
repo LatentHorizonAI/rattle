@@ -1,0 +1,33 @@
+error: `lop3_body` has goals that its tactic doesn't prove
+  --> mutant-lut.rt:75:1
+   |
+75 | pub fn lop3_body(pred:u64,lut:u64,rhs:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { pred : ℕ; lut : ℕ; rhs : ℕ; }
+      requires : ⟦pred < 16 × lut < 256 × rhs < 256⟧ where pred = args.pred, lut = args.lut, rhs = args.rhs
+      ranges : { pred : args.pred < (2 ^ 64); lut : args.lut < (2 ^ 64); rhs : args.rhs < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 81 : ⟦(result / 256) % 256 ≡ lut⟧ where lut = args.lut, result = ((125829120 + (args.pred * 65536)) + (args.lut * 128)) + args.rhs
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.block_direct.contracts.lop3_body-ensures-unnamed-3 {𝓁} record {} known.this-call known.args.pred known.args.lut known.args.rhs (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs)`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256) 256`
+      -- = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256`
+      -- = `491520`, `known.args.lut` = `1`, `known.args.pred` = `0`, `known.args.rhs` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256) 256`
+      -- = `1920`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256`
+      -- = `128`
+    goal returns-clause-unnamed-4, line 81 : ⟦result % 256 ≡ rhs⟧ where rhs = args.rhs, result = ((125829120 + (args.pred * 65536)) + (args.lut * 128)) + args.rhs
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.block_direct.contracts.lop3_body-ensures-unnamed-4 {𝓁} record {} known.this-call known.args.pred known.args.lut known.args.rhs (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs)`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256`
+      -- = `128`, `known.args.lut` = `1`, `known.args.pred` = `0`, `known.args.rhs` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 125829120 (Prim.Native.Nat.◌*◌ known.args.pred 65536)) (Prim.Native.Nat.◌*◌ known.args.lut 128)) known.args.rhs) 256`
+      -- = `491520`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_direct.crate.needs use lop3_body-returns-clause-unnamed-3-goal
+      pub lop3_body-returns-clause-unnamed-3 {𝓁} : lop3_body-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      lop3_body-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

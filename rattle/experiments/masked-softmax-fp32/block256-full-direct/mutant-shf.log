@@ -1,0 +1,29 @@
+error: `shf_body` has goals that its tactic doesn't prove
+  --> mutant-shf.rt:90:1
+   |
+90 | pub fn shf_body(mode:u64,rhs:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { mode : ℕ; rhs : ℕ; }
+      requires : ⟦mode < 512 × rhs < 256⟧ where mode = args.mode, rhs = args.rhs
+      ranges : { mode : args.mode < (2 ^ 64); rhs : args.rhs < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 95 : ⟦result / 256 ≡ mode⟧ where mode = args.mode, result = (args.mode * 128) + args.rhs
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.block_direct.contracts.shf_body-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.mode known.args.rhs (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs)`
+      -- at `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs) 256` = `0`, `known.args.mode` = `1`, `known.args.rhs` = `0`
+      -- `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs) 256` = `128`
+    goal returns-clause-unnamed-3, line 95 : ⟦result % 256 ≡ rhs⟧ where rhs = args.rhs, result = (args.mode * 128) + args.rhs
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.block_direct.contracts.shf_body-ensures-unnamed-3 {𝓁} record {} known.this-call known.args.mode known.args.rhs (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs)`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs) 256` = `128`, `known.args.mode` = `1`, `known.args.rhs` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.mode 128) known.args.rhs) 256` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_direct.crate.needs use shf_body-returns-clause-unnamed-2-goal
+      pub shf_body-returns-clause-unnamed-2 {𝓁} : shf_body-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      shf_body-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

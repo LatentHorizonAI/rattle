@@ -1,0 +1,64 @@
+{
+  "scope": "complete direct 88-slot fixed256 multiwarp sm75 softmax/VJP exact byte equivalence to existing independently assembled vendor reference; metadata-only scaffold; no GPU execution",
+  "local_contracts": 14,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "lut": 1,
+    "shf": 1,
+    "stride": 1,
+    "mask": 1
+  },
+  "semantic_mutants": {
+    "wrong-writer-shift": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 1408,
+      "expected_length": 1408,
+      "first_differing_byte": 276,
+      "sha256": "36a03b3384cf80b301b64ed7b974399f44751c54e4355c7bc05682a8fc12aa0d",
+      "exact_full_text_oracle": "REJECT"
+    },
+    "missing-reuse-barrier": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 1392,
+      "expected_length": 1408,
+      "first_differing_byte": 576,
+      "sha256": "dc4c07b2ae6f5b97b9d9a49184e4a89a856c700746c44c62f9a82b91f42b2485",
+      "exact_full_text_oracle": "REJECT"
+    }
+  },
+  "files": {
+    "block_direct.rt": "0e7972a73e6c7c00728edbbcc40ede6a0fce6898d9424817b995837bc9719f50",
+    "block_direct.theorem": "fc1cd529aae499992133324cd6fed2b7a66faf7bc6fa0da0e3736303dd48e3a4",
+    "block_direct.typing": "46a82a8aadf421e68581eb457df73888d6287f7a21c42917805d4ecb855249b6",
+    "block_direct.elf": "2ca9542e4328e7d51368fb2053c926711b8535ef5dca9da150eaf5b5dea4a118",
+    "block_softmax.ptx": "01e1a469c64dd78d0f808c8038986fe51e242932f54708fc99429f370db9d698",
+    "block_softmax.cubin": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+    "block_softmax.disasm.txt": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+    "direct_text.bin": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+    "standalone/direct_candidate.cubin": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+    "native_frames.json": "f8ea3dddca11abfe7c9f2be6beb1036fd8fe07e25d4cc5d8917a7598cf4fef56",
+    "semantic_slots.json": "c2134e5f18b0f15aa795d4bff06a8348cc9a8c1109bf881be8cca2903b1e1270"
+  },
+  "reference_public_commit": "b7a1b0e0c7dde9c2a76988498dfca4b942c0e174",
+  "reference_prior_cpu_model_sha256": "0e3171f4f60bb0efe27e9b278745acf7e81e122af3830cf22341d69162f9c5c6",
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "nvdisasm_sha256": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078",
+  "cubin_bytes": 4256,
+  "text_bytes": 1408,
+  "register_count": 18,
+  "shared_bytes": 32,
+  "spill_bytes": 0,
+  "static_barriers_hex": [
+    "150",
+    "240",
+    "2c0",
+    "2e0",
+    "430",
+    "4e0"
+  ]
+}

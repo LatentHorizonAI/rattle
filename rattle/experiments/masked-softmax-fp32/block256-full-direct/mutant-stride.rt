@@ -1,0 +1,232 @@
+#![dialect(Rattle)]
+// sm75 direct full-CTA multiwarp normal-domain softmax/VJP text. Metadata scaffold separate.
+#[total]
+pub fn pack(op:u64,rd:u64,rs:u64,imm:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × imm < 4294967296}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+{op + rd * 65536 + rs * 16777216 + imm * 4294967296}
+#[total]
+pub fn cb(op:u64,rd:u64,rs:u64,offset:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × offset < 1024 × offset % 4 ≡ 0}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 1099511627776) * 4 ≡ offset}
+{pack(op,rd,rs,(offset/4)*256)}
+#[total]
+pub fn upper(control:u64,body:u64)->u64
+ requires {control < 16777216 × body < 1099511627776}
+ ensures {result / 1099511627776 ≡ control}
+ ensures {result % 1099511627776 ≡ body}
+{control * 1099511627776 + body}
+#[total]
+pub fn shuffle(rd:u64,rs:u64,d:u64)->u64
+ requires {rd < 18 × rs < 18 × d < 32}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 9007199254740992) % 32 ≡ d}
+ ensures {(result / 1099511627776) % 32 ≡ 31}
+{864725213315628937 + rd * 65536 + rs * 16777216 + d * 9007199254740992}
+#[total]
+pub fn stage_delta(k:u64)->u64
+ requires {k < 5}
+ ensures {0 < result × result ≤ 16}
+ ensures {k ≡ 0 → result ≡ 16}
+ ensures {k ≡ 1 → result ≡ 8}
+ ensures {k ≡ 2 → result ≡ 4}
+ ensures {k ≡ 3 → result ≡ 2}
+ ensures {k ≡ 4 → result ≡ 1}
+{if k==0{16}else if k==1{8}else if k==2{4}else if k==3{2}else{1}}
+#[total]
+pub fn offset(lane:u64)->u64
+ requires {lane < 256}
+ ensures {result ≡ lane * 8 × result ≤ 2040 × result % 8 ≡ 0}
+{lane * 4}
+#[total]
+pub fn grad_ok(w:u64)->bool
+ requires {w < 4294967296}
+ ensures {result ≡ true → w % 2147483648 ≤ 1233125376}
+ ensures {w % 2147483648 ≤ 1233125376 → result ≡ true}
+{w % 2147483648<=1233125376}
+#[total]
+pub fn score_ok(w:u64)->bool
+ requires {w < 4294967296}
+ ensures {result ≡ true → w % 2147483648 ≤ 1107296256}
+ ensures {w % 2147483648 ≤ 1107296256 → result ≡ true}
+{w % 2147483648<=1107296256}
+#[total]
+pub fn negadd(rd:u64,rs:u64,other:u64)->u64
+ requires {rd < 18 × rs < 18 × other < 18}
+ ensures {result / 9223372036854775808 ≡ 1}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 4294967296) % 256 ≡ other}
+{pack(0x7221,rd,rs,other+2147483648)}
+#[total]
+pub fn lop3(rd:u64,rs:u64,imm:u64)->u64
+ requires {rd < 256 × rs < 18 × imm < 32}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+ {pack(0x7812,rd,rs,imm)}
+#[total]
+pub fn lop3_body(pred:u64,lut:u64,rhs:u64)->u64
+ requires {pred < 16 × lut < 256 × rhs < 256}
+ ensures {result < 1099511627776}
+ ensures {(result / 65536) % 16 ≡ pred}
+ ensures {(result / 256) % 256 ≡ lut}
+ ensures {result % 256 ≡ rhs}
+ {0x7800000 + pred * 65536 + lut * 256 + rhs}
+#[total]
+pub fn shf(rd:u64,rs:u64,imm:u64)->u64
+ requires {rd < 18 × rs < 256 × imm < 32}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+ {pack(0x7819,rd,rs,imm)}
+#[total]
+pub fn shf_body(mode:u64,rhs:u64)->u64
+ requires {mode < 512 × rhs < 256}
+ ensures {result < 1099511627776}
+ ensures {result / 256 ≡ mode}
+ ensures {result % 256 ≡ rhs}
+ {mode * 256 + rhs}
+#[total]
+pub fn launch_ok(x:u64,y:u64,blocks:u64,threads:u64,mask:u64)->bool
+ ensures {result ≡ true → (blocks ≡ 1 × threads ≡ 256 × mask ≡ 4294967295 × 0 < x × 0 < y × x % 8 ≡ 0 × y % 8 ≡ 0 × x ≤ 18446744073709549567 × y ≤ 18446744073709549567 × (x + 2048 ≤ y ⊎ y + 2048 ≤ x))}
+{if blocks!=1||threads!=256||mask!=4294967295||x==0||y==0||x % 8!=0||y % 8!=0||x>18446744073709549567||y>18446744073709549567{return false;}x+2048<=y||y+2048<=x}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn put64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+#[total]
+fn emit(lo:u64,hi:u64)->u8{let _a=put64(lo);let _b=put64(hi);0}
+#[total]
+pub fn warp_text()->u8{
+ // Explicit semantic operands, observed vendor control schedule, full 88 slots.
+ let _i0=emit(cb(0x7a02,0x1,0x0,0x28),upper(0xfe4,0xf00));
+ let _i1=emit(pack(0x7919,0x5,0x0,0x0),upper(0xe22,0x2100));
+ let _i2=emit(pack(0x7802,0x0,0x0,0x8),upper(0xfca,0xf00));
+ let _i3=emit(cb(0x7625,0x2,0x5,0x160),upper(0x1fd0,0x78e0000));
+ let _i4=emit(pack(0x7381,0x2,0x2,0x0),upper(0xea2,0x1eeb00));
+ let _i5=emit(lop3(0xff,0x5,0x1f),upper(0x40fe4,lop3_body(0,192,255)));
+ let _i6=emit(shf(0x6,0x5,0x2),upper(0xfc8,shf_body(6,255)));
+ let _i7=emit(lop3(0x6,0x6,0x1c),upper(0xfe2,lop3_body(14,226,255)));
+ let _i8=emit(shuffle(0x7,0x2,stage_delta(0)),upper(0x4e24,0xe0000));
+ let _i9=emit(pack(0x7209,0x7,0x2,0x7),upper(0x1fd0,0x7800000));
+ let _i10=emit(shuffle(0x4,0x7,stage_delta(1)),upper(0xe24,0xe0000));
+ let _i11=emit(pack(0x7209,0x8,0x7,0x4),upper(0x1fd0,0x7800000));
+ let _i12=emit(shuffle(0x9,0x8,stage_delta(2)),upper(0xe24,0xe0000));
+ let _i13=emit(pack(0x7209,0x9,0x8,0x9),upper(0x1fd0,0x7800000));
+ let _i14=emit(shuffle(0x4,0x9,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i15=emit(pack(0x7209,0xa,0x9,0x4),upper(0x1fe4,0x7800000));
+ let _i16=emit(shf(0x4,0xff,0x5),upper(0xfc8,shf_body(278,5)));
+ let _i17=emit(shf(0x4,0x4,0x2),upper(0xfe4,shf_body(6,255)));
+ let _i18=emit(shuffle(0xb,0xa,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i19=emit(pack(0x7209,0xb,0xa,0xb),upper(0x1fd0,0x7800000));
+ let _i20=emit(pack(0x8388,0x0,0x4,0xb),upper(0xfe8,0x800));
+ let _i21=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));
+ let _i22=emit(pack(0x7984,0x7,0x6,0x0),upper(0xe28,0x1800));
+ let _i23=emit(shuffle(0x8,0x7,stage_delta(2)),upper(0x1e24,0xe0000));
+ let _i24=emit(pack(0x7209,0x8,0x7,0x8),upper(0x1fd0,0x7800000));
+ let _i25=emit(shuffle(0x9,0x8,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i26=emit(pack(0x7209,0x9,0x8,0x9),upper(0x1fd0,0x7800000));
+ let _i27=emit(shuffle(0xa,0x9,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i28=emit(pack(0x7209,0xd,0x9,0xa),upper(0x1fca,0x7800000));
+ let _i29=emit(negadd(0xd,0x2,0xd),upper(0xfc8,0x0));
+ let _i30=emit(pack(0x7820,0xd,0xd,0x3fb8aa3b),upper(0xfcc,0x400000));
+ let _i31=emit(pack(0x7308,0xd,0x0,0xd),upper(0xe24,0x800));
+ let _i32=emit(shuffle(0x2,0xd,stage_delta(0)),upper(0x1e24,0xe0000));
+ let _i33=emit(pack(0x7221,0x2,0xd,0x2),upper(0x1fd0,0x0));
+ let _i34=emit(shuffle(0x7,0x2,stage_delta(1)),upper(0xe24,0xe0000));
+ let _i35=emit(pack(0x7221,0x7,0x2,0x7),upper(0x1fe4,0x0));
+ let _i36=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfec,0x0));
+ let _i37=emit(shuffle(0x8,0x7,stage_delta(2)),upper(0xe24,0xe0000));
+ let _i38=emit(pack(0x7221,0x8,0x7,0x8),upper(0x1fd0,0x0));
+ let _i39=emit(shuffle(0x9,0x8,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i40=emit(pack(0x7221,0x9,0x8,0x9),upper(0x1fd0,0x0));
+ let _i41=emit(shuffle(0xa,0x9,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i42=emit(pack(0x7221,0xb,0x9,0xa),upper(0x1fd0,0x0));
+ let _i43=emit(pack(0x8388,0x0,0x4,0xb),upper(0xfe8,0x800));
+ let _i44=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));
+ let _i45=emit(pack(0x7984,0x2,0x6,0x0),upper(0xe28,0x1800));
+ let _i46=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));
+ let _i47=emit(shuffle(0xf,0x2,stage_delta(2)),upper(0x1e24,0xe0000));
+ let _i48=emit(pack(0x7221,0xf,0x2,0xf),upper(0x1fd0,0x0));
+ let _i49=emit(shuffle(0xa,0xf,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i50=emit(pack(0x7221,0xa,0xf,0xa),upper(0x1fd0,0x0));
+ let _i51=emit(shuffle(0x7,0xa,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i52=emit(pack(0x7221,0x7,0xa,0x7),upper(0x1fcc,0x0));
+ let _i53=emit(pack(0x7308,0x8,0x0,0x7),upper(0xe24,0x1000));
+ let _i54=emit(pack(0x7220,0x8,0xd,0x8),upper(0x1fc8,0x400000));
+ let _i55=emit(pack(0x7220,0x9,0x3,0x8),upper(0xfd0,0x400000));
+ let _i56=emit(shuffle(0xc,0x9,stage_delta(0)),upper(0xe24,0xe0000));
+ let _i57=emit(pack(0x7221,0xc,0x9,0xc),upper(0x1fd0,0x0));
+ let _i58=emit(shuffle(0xb,0xc,stage_delta(1)),upper(0xe24,0xe0000));
+ let _i59=emit(pack(0x7221,0xb,0xc,0xb),upper(0x1fd0,0x0));
+ let _i60=emit(shuffle(0x2,0xb,stage_delta(2)),upper(0xe24,0xe0000));
+ let _i61=emit(pack(0x7221,0x2,0xb,0x2),upper(0x1fd0,0x0));
+ let _i62=emit(shuffle(0xd,0x2,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i63=emit(pack(0x7221,0xd,0x2,0xd),upper(0x1fd0,0x0));
+ let _i64=emit(shuffle(0xa,0xd,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i65=emit(pack(0x7221,0x7,0xd,0xa),upper(0x1fd0,0x0));
+ let _i66=emit(pack(0x8388,0x0,0x4,0x7),upper(0xfe8,0x800));
+ let _i67=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));
+ let _i68=emit(pack(0x7984,0x6,0x6,0x0),upper(0xe28,0x1800));
+ let _i69=emit(shuffle(0x9,0x6,stage_delta(2)),upper(0x1e24,0xe0000));
+ let _i70=emit(pack(0x7221,0xa,0x6,0x9),upper(0x1fd0,0x0));
+ let _i71=emit(shuffle(0x9,0xa,stage_delta(3)),upper(0xe24,0xe0000));
+ let _i72=emit(pack(0x7221,0xb,0xa,0x9),upper(0x1fd0,0x0));
+ let _i73=emit(shuffle(0x2,0xb,stage_delta(4)),upper(0xe24,0xe0000));
+ let _i74=emit(pack(0x7221,0x2,0xb,0x2),upper(0x1fc8,0x0));
+ let _i75=emit(negadd(0x9,0x3,0x2),upper(0xfe4,0x0));
+ let _i76=emit(cb(0x7625,0x2,0x5,0x168),upper(0xfc8,0x78e0000));
+ let _i77=emit(pack(0x7220,0x9,0x8,0x9),upper(0xfe2,0x400000));
+ let _i78=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfee,0x0));
+ let _i79=emit(pack(0x7386,0x0,0x2,0x8),upper(0xfe2,0x10eb00));
+ let _i80=emit(pack(0x794d,0x0,0x0,0x0),upper(0xfea,0x3800000));
+ let _i81=emit(pack(0x7947,0x0,0x0,0xfffffff0),upper(0xfc0,0x383ffff));
+ let _i82=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ let _i83=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ let _i84=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ let _i85=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ let _i86=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ let _i87=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));
+ 0}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn combine(h:u64,l:u64)->u64
+ requires {h < 4294967296 × l < 4294967296}
+ ensures {result ≡ h * 4294967296 + l}
+{h*4294967296+l}
+fn main()->u8{
+ let mode=getchar();
+ if mode==0{if getchar()<256{return 1;}return warp_text();}
+ if mode==1{
+ let ah=read_word();let al=read_word();let bh=read_word();let bl=read_word();let b=read_word();let t=read_word();let m=read_word();
+ if ah>=4294967296||al>=4294967296||bh>=4294967296||bl>=4294967296||m>=4294967296||getchar()<256{return 1;}
+ if launch_ok(combine(ah,al),combine(bh,bl),b,t,m){return 0;}else{return 1;}}
+ if mode==2{
+ let k=read_word();let lane=read_word();let w=read_word();let g=read_word();
+ if k>=5||lane>=256||w>=4294967296||g>=4294967296||!score_ok(w)||!grad_ok(g)||getchar()<256{return 1;}
+ let _x=putchar(stage_delta(k) as u32);return put64(offset(lane));}
+ if mode==3{
+ let rd=read_word();let rs=read_word();let im=read_word();let pr=read_word();let lut=read_word();let rhs=read_word();let ctl=read_word();
+ if rd>=256||rs>=18||im>=32||pr>=16||lut>=256||rhs>=256||ctl>=16777216||getchar()<256{return 1;}
+ return emit(lop3(rd,rs,im),upper(ctl,lop3_body(pr,lut,rhs)));}
+ if mode==4{
+ let rd=read_word();let rs=read_word();let im=read_word();let m=read_word();let rhs=read_word();let ctl=read_word();
+ if rd>=18||rs>=256||im>=32||m>=512||rhs>=256||ctl>=16777216||getchar()<256{return 1;}
+ return emit(shf(rd,rs,im),upper(ctl,shf_body(m,rhs)));}
+ 1
+}
+

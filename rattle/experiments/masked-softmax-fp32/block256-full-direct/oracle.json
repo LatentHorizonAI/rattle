@@ -1,0 +1,16 @@
+{
+  "actual_external_frames": 2609,
+  "accepted": 2269,
+  "rejected": 340,
+  "mismatches": 0,
+  "new_lop3_shf_reference_slots": 5,
+  "new_parametric_fields": 800,
+  "all_lane_address_stage_frames": 1280,
+  "logical_lut_address_cases": 256,
+  "native_sha256": "f8ea3dddca11abfe7c9f2be6beb1036fd8fe07e25d4cc5d8917a7598cf4fef56",
+  "text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+  "scaffold_sha256": "9fb75f342133a74d1c4d1f18f73e089022926cd8fca4b00a9adfd9c8c8d76a13",
+  "prior_identical_text_cpu_model_sha256": "0e3171f4f60bb0efe27e9b278745acf7e81e122af3830cf22341d69162f9c5c6",
+  "prior_model_not_repeated": true
+}

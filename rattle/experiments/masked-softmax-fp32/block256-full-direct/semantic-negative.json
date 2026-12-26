@@ -1,0 +1,18 @@
+{
+  "wrong-writer-shift": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 1408,
+    "expected_length": 1408,
+    "first_differing_byte": 276,
+    "sha256": "36a03b3384cf80b301b64ed7b974399f44751c54e4355c7bc05682a8fc12aa0d",
+    "exact_full_text_oracle": "REJECT"
+  },
+  "missing-reuse-barrier": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 1392,
+    "expected_length": 1408,
+    "first_differing_byte": 576,
+    "sha256": "dc4c07b2ae6f5b97b9d9a49184e4a89a856c700746c44c62f9a82b91f42b2485",
+    "exact_full_text_oracle": "REJECT"
+  }
+}

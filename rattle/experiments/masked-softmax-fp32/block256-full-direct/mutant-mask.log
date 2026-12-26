@@ -1,0 +1,126 @@
+error: `launch_ok` has goals that its tactic doesn't prove
+  --> mutant-mask.rt:97:1
+   |
+97 | pub fn launch_ok(x:u64,y:u64,blocks:u64,threads:u64,mask:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; blocks : ℕ; threads : ℕ; mask : ℕ; }
+      ranges : { x : args.x < (2 ^ 64); y : args.y < (2 ^ 64); blocks : args.blocks < (2 ^ 64); threads : args.threads < (2 ^ 64); mask : args.mask < (2 ^ 64); }
+      after-if-blocks-ne1-2 : { branch :
+      | inl way
+        after-if-blocks-ne1-3 : { branch :
+        | inl way
+          after-if-blocks-ne1-4 : { branch :
+          | inl way
+            after-if-blocks-ne1-5 : { branch :
+            | inl way
+              after-if-blocks-ne1-6 : { branch :
+              | inl way
+                after-if-blocks-ne1-7 : { branch :
+                | inl way
+                  after-if-blocks-ne1-8 : { branch :
+                  | inl way
+                    after-if-blocks-ne1-9 : { branch :
+                    | inl way
+                      if-blocks-ne1 : { is : ¬ (args.blocks ≡ 1); }
+                    | inr way
+                      if-blocks-ne1 : { is : args.blocks ≡ 1; }
+                      if-threads-ne256 : { is : ¬ (args.threads ≡ 256); }
+                    }
+                  | inr way
+                    if-blocks-ne1 : { is : args.blocks ≡ 1; }
+                    if-threads-ne256 : { is : args.threads ≡ 256; }
+                    if-mask-ne4294967294 : { is : ¬ (args.mask ≡ 4294967294); }
+                  }
+                | inr way
+                  if-blocks-ne1 : { is : args.blocks ≡ 1; }
+                  if-threads-ne256 : { is : args.threads ≡ 256; }
+                  if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+                  if-x-eq0 : { is : args.x ≡ 0; }
+                }
+              | inr way
+                if-blocks-ne1 : { is : args.blocks ≡ 1; }
+                if-threads-ne256 : { is : args.threads ≡ 256; }
+                if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+                if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+                if-y-eq0 : { is : args.y ≡ 0; }
+              }
+            | inr way
+              if-blocks-ne1 : { is : args.blocks ≡ 1; }
+              if-threads-ne256 : { is : args.threads ≡ 256; }
+              if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+              if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+              if-y-eq0 : { is : ¬ (args.y ≡ 0); }
+              if-x-ne0 : { is : ¬ (args.x % 8 ≡ 0); }
+            }
+          | inr way
+            if-blocks-ne1 : { is : args.blocks ≡ 1; }
+            if-threads-ne256 : { is : args.threads ≡ 256; }
+            if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+            if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+            if-y-eq0 : { is : ¬ (args.y ≡ 0); }
+            if-x-ne0 : { is : args.x % 8 ≡ 0; }
+            if-y-ne0 : { is : ¬ (args.y % 8 ≡ 0); }
+          }
+        | inr way
+          if-blocks-ne1 : { is : args.blocks ≡ 1; }
+          if-threads-ne256 : { is : args.threads ≡ 256; }
+          if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+          if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+          if-y-eq0 : { is : ¬ (args.y ≡ 0); }
+          if-x-ne0 : { is : args.x % 8 ≡ 0; }
+          if-y-ne0 : { is : args.y % 8 ≡ 0; }
+          if-x-gt18446744073709549567 : { is : 18446744073709549567 < args.x; }
+        }
+      | inr way
+        if-blocks-ne1 : { is : args.blocks ≡ 1; }
+        if-threads-ne256 : { is : args.threads ≡ 256; }
+        if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+        if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+        if-y-eq0 : { is : ¬ (args.y ≡ 0); }
+        if-x-ne0 : { is : args.x % 8 ≡ 0; }
+        if-y-ne0 : { is : args.y % 8 ≡ 0; }
+        if-x-gt18446744073709549567 : { is : args.x ≤ 18446744073709549567; }
+        if-y-gt18446744073709549567 : { is : 18446744073709549567 < args.y; }
+      }
+      -- no longer known: after-if-blocks-ne1-2
+      if-blocks-ne1 : { is : args.blocks ≡ 1; }
+      if-threads-ne256 : { is : args.threads ≡ 256; }
+      if-mask-ne4294967294 : { is : args.mask ≡ 4294967294; }
+      if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+      if-y-eq0 : { is : ¬ (args.y ≡ 0); }
+      if-x-ne0 : { is : args.x % 8 ≡ 0; }
+      if-y-ne0 : { is : args.y % 8 ≡ 0; }
+      if-x-gt18446744073709549567 : { is : args.x ≤ 18446744073709549567; }
+      if-y-gt18446744073709549567 : { is : args.y ≤ 18446744073709549567; }
+      if-x-y : { is : args.y < (args.x + 2048); }
+      -- no longer known: if-x-y
+      after-if-x-y : { value : Bool; branch :
+      | inl way
+        after-if-x-y-2 : { branch :
+        | inl way
+          if-x-y : { is : (args.x + 2048) ≤ args.y; }
+        | inr way
+          if-x-y : { is : args.y < (args.x + 2048); }
+          if-y-x : { is : (args.y + 2048) ≤ args.x; }
+        }
+        value-is : after-if-x-y.value ≡ true
+      | inr way
+        if-x-y : { is : args.y < (args.x + 2048); }
+        if-y-x : { is : args.x < (args.y + 2048); }
+        value-is : after-if-x-y.value ≡ false
+      }
+    goal returns, line 99 : ⟦result ≡ true → (blocks ≡ 1 × threads ≡ 256 × mask ≡ 4294967295 × 0 < x × 0 < y × x % 8 ≡ 0 × y % 8 ≡ 0 × x ≤ 18446744073709549567 × y ≤ 18446744073709549567 × (x + 2048 ≤ y ⊎ y + 2048 ≤ x))⟧ where x = args.x, y = args.y, blocks = args.blocks, threads = args.threads, mask = args.mask, result = after-if-x-y.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.mask 4294967295`, at `known.args.mask` = `4294967294`, `known.after-if-x-y.value` = `std.Bool.true`, `known.args.blocks` = `1`, `known.args.y` = `2056`, `known.args.x` = `8`, `Prim.Native.Nat.◌/◌ known.args.y 8` = `257`, `Prim.Native.Nat.◌/◌ known.args.x 8` = `1`, `known.args.threads` = `256`,
+      -- `Prim.Native.Nat.◌%◌ known.args.y 8` = `0`, `Prim.Native.Nat.◌%◌ known.args.x 8` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_direct.crate.needs use launch_ok-returns-goal
+      pub launch_ok-returns {𝓁} : launch_ok-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      launch_ok-returns known = grind_qf
+
+found 1 error
