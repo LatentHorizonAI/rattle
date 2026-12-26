@@ -1,0 +1,1 @@
+{"exhaustiveGcd":2304,"scans":1260,"digitSteps":87605,"radices":["2","3","10","257","65536","4294967296","18446744073709551616"],"euclidCases":592,"euclidSteps":45638,"maxEuclid":184,"fibonacciCases":185,"wideExtra":981,"bitHigh":10449,"exactRational":400,"zeroNumerator":40,"divisorOne":140,"negativeControls":6}
