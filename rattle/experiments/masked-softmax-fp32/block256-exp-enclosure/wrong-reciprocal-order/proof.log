@@ -1,0 +1,9 @@
+error: expected type `inv (square_steps z k) ≤ inv (square_steps hi k)`, but this has type `inv (square_steps hi k) ≤ inv (square_steps z k)`
+    --> wrong-reciprocal-order/Attention.antt:1597:6
+     |
+1597 |     (inv_reverses (square_steps z k) (square_steps hi k) (square_positive z k hz) (square_positive hi k hh) (square_order z hi k (pos_nonneg z hz) zh),
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `inv`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `square_steps z k` computes no further: `square_steps` matches on `k`
+
+found 1 error
