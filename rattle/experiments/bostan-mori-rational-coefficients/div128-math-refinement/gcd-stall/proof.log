@@ -1,0 +1,24 @@
+error: expected type `IsGcd g (suc b) (a % suc b)`, but this has type `IsGcd g (advance_one (a, suc b)).0 (advance_one (a, suc b)).1`
+   --> <workspace>/div128-math-v2.0O6ViY/gcd-stall/Field.antt:234:53
+    |
+234 | gcd_state_step g a (suc b) h = gcd_step g a (suc b) h
+    |                                                     ^
+      computed as far as they go, the two types first differ where one has `a % suc b` (expected) and the other has `suc b` (found)
+
+error: expected type `(advance_pair (a, suc b)).1 < pow2 f`, but this has type `(advance_second (suc b) (a % suc b)).1 < pow2 f`
+   --> <workspace>/div128-math-v2.0O6ViY/gcd-stall/Field.antt:256:5
+    |
+256 |     pair_bound_aux a (suc b) (a % suc b) f hb (mod-lt a {m = suc b} grind_qf)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `suc (suc b) ≤ pow2 f` (expected) and `suc (advance_second (suc b) (a % suc b)).1 ≤ pow2 f` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `pow2 f` computes no further: `pow2` matches on `f`
+
+error: change the statement, or bring in a hypothesis that makes it hold — `grind_qf`: the goal does not follow.
+   --> <workspace>/div128-math-v2.0O6ViY/gcd-stall/Field.antt:332:31
+    |
+332 | gcd_terminal_counterexample = grind_qf
+    |                               ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `terminal_gcd (ones_run 256 (48, 18)) ≡ 6`
+
+found 3 errors
