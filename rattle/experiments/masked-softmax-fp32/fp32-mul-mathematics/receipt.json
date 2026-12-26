@@ -1,0 +1,82 @@
+{
+  "scope": "finite Binary32 signed rational operand/product, leading-bit/grid/rounding/carry/overflow and no-sentinel mathematical model; not complete native compiled-body equivalence or IEEE exception flags/SFU/GPU",
+  "compiler_seed": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "core_typing": "d6afaec8105f119929ec4d72fa8a321235dc17314cfe454a49a630788871c5a1",
+  "positive_rc": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "main": 42
+  },
+  "native_constant_42": true,
+  "foreign_axioms": [],
+  "artifacts": {
+    "Rne.antt": "f402dd0880abe76419cd59f38d49975da45fa152d008e873893c246022d556e8",
+    "main.rt": "534cd59af2fd1bdfd3eed339a1d3e0982b8672207d3f02992e5eeb9d471ac256",
+    "main.theorem": "679fe085301f88491119ebe4601b1de30fb4d7958dc430bfb4760eb0508e83a8",
+    "main.typing": "2152de367a74127b356342652cf2a3e5dd01a0cf20d358045a1313d5ceddaf7d",
+    "main.elf": "154b72cf2cdd724d380543322c6ab6638faa2081d586afd15484a75d530cc390",
+    "proof5.log": "2a5a6d4c7e6e9475dd75e6b2cec8c65a18860583e823e98fb2f42337bde6e27a"
+  },
+  "mutants": {
+    "ties-down": {
+      "rc": 1,
+      "source_sha256": "a5cf2308c35435d1f29060fc8fca92880094065628aa507f50ea1153de59f8e0",
+      "original_diagnostic_sha256": "41cbc54d87ff62fed8e56fe8aecc8bc41b126f9421ec705fbad16e1ed6977eb4"
+    },
+    "normal-grid": {
+      "rc": 1,
+      "source_sha256": "19930a827f6817e21f603ec407d0b89d2f8ef25ef746f3b8a519075d5b2e6f3d",
+      "original_diagnostic_sha256": "4cce666b3cc9d53d7a968e519777d037072d7d5fd211e78afbadbe9d4f6d78ee"
+    },
+    "subnormal-grid": {
+      "rc": 1,
+      "source_sha256": "de5e93588e93fdea17bf304a4bb8c3040bdbb48bc78233fbbe60a7310b5f5931",
+      "original_diagnostic_sha256": "3d7f2c30ecc634e0a9b58217ac25cf688ec357bb8df128f5b813b8b36aa5a697"
+    },
+    "early-zero": {
+      "rc": 1,
+      "source_sha256": "5fe5e6eec1222d16c3a90556707221fd8a80ed479cb3a1d26ddd2d86253e5b15",
+      "original_diagnostic_sha256": "89c3ef9b8aeb94c9ddb9975659f97e3f61894b08cc9580465b440622d878e404"
+    },
+    "normal-carry": {
+      "rc": 1,
+      "source_sha256": "bf5799b28299b534be677ee550dd262ce844fc4550eac3d5b314d4145c9d0325",
+      "original_diagnostic_sha256": "cb096f59918c267e0388af8c48018710270f6d086b9112e5c7bedfa3601082d5"
+    },
+    "signed-zero": {
+      "rc": 1,
+      "source_sha256": "435727730d15da606bb3c53330caa43df04dce234f78ce7720b7f7ae676adb3a",
+      "original_diagnostic_sha256": "eddfd9045f10134f428f6b7c948092e47740a1fd371801b131848cadf808f36f"
+    }
+  },
+  "oracle": {
+    "pairs": 95936,
+    "zeros": 8892,
+    "negative_zero": 4653,
+    "subnormals": 3855,
+    "normals": 68194,
+    "infinity": 11596,
+    "nonfinite_rejected": 3399,
+    "exponent_grid_pairs": 65536,
+    "boundaries": 20400,
+    "random_pairs": 10000,
+    "grid_halfway": 191,
+    "grid_carry": 24,
+    "grid_zero_shortcut": 101
+  },
+  "source_oracle": {
+    "peer_source_sha256": "ea4585399e87cc8a0ee3b1de2a3594fe35659f02d5657ab25fb77d255ae38d13",
+    "lead_literal_rows": 47,
+    "power_rows_including_default": 49,
+    "smallpower_rows_including_default": 24,
+    "branch_string_checks": 17,
+    "independent_Fraction_pairs": 2048,
+    "wrong_controls": 6,
+    "physical_gpu": false
+  },
+  "peer_native_public": "d36e1f6ca448deafac65a97c9b69e632e4811b8f",
+  "restored_after_cloud_reset": true
+}
