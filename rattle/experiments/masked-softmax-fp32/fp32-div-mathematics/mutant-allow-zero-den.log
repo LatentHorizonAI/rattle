@@ -1,0 +1,17 @@
+error: as printed, the two types differ only where one has `finite_div_model a b` (expected), at the start, and the other has `(elim (compareN (quotient_den b) 0) as (λ x. ℕ) [ inl lo ↦ 4294967296 | inr rest ↦ elim rest …[501 bytes]…a b) ] | inr overflow ↦ Header (mul_sign a b) 255 0 ] ] ])`
+    --> mutant-allow-zero-den.antt:1264:32
+     |
+1264 |     elim (compareN d zero) as (λ c. (elim c [
+     |                                ^^^^^^^^^^^^^^
+      (found)
+      the `as` motive at the scrutinee gives `(elim (compareN (quotient_den b) 0) as (λ x. ℕ) [ inl lo ↦ 4294967296 | inr rest ↦ elim rest as (λ x. ℕ) [ inl eq ↦ 4294967296 | inr hn ↦ elim (compareN (quotient_num a / quotient_den b) (pow2 277)) as (λ x. ℕ) [ inl below ↦ elim (compareN (quotient_num a / quotient_den b) 8388608) as (λ x. ℕ) [ inl tiny ↦ finishS (round_div
+        (quotient_num a) (quotient_den b)) (mul_sign a b) | inr normal ↦ finishN (round_div (quotient_num a) (quotient_den b * pow2 (quotient_order (quotient_num a) (quotient_den b) - 23))) (quotient_order (quotient_num a) (quotient_den b) - 22) (mul_sign a b) ] | inr overflow ↦ Header (mul_sign a b) 255 0 ] ] ]) < 4294967296`
+      but `finite_div_model a b < 4294967296` is expected
+
+error: `λ eq. 4294967296` ≟ `λ eq. 0`: does not hold (this comparison, made at this position, had to wait for a metavariable; it failed once that was solved, or when re-run at the end of the declaration; the two sides as the solver recorded them)
+    --> mutant-allow-zero-den.antt:1350:5
+     |
+1350 |     elim (compareN d zero) as (λ c. (elim c [
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 2 errors
