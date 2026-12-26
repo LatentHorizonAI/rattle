@@ -1,0 +1,11 @@
+error: computed as far as they go, the two types differ only where one has `weighted_err xs` (expected) and the other has `0 // 1` (found), in 2 places
+    --> omit-coordinate-tail/Attention.antt:1059:103
+     |
+1059 |     let c = bound_add ((q + neg p) * g) (mean_q rows + neg (mean_p rows)) (e * h) (weighted_err xs) a b in
+     |                                                                                                       ^
+      `neg`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Bound (mean_q (coord_rows xs) + neg (mean_p (coord_rows xs))) (weighted_err xs)`, but this has type `Diff (mean_q (coord_rows xs)) (mean_p (coord_rows xs)) 𝟘`
+      `weighted_err xs` is stuck on `xs`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
