@@ -1,0 +1,1203 @@
+[
+  {
+    "slot": 0,
+    "inst": "MOV R1, c[0x0][0x28]",
+    "kind": "cb",
+    "args": [
+      31234,
+      1,
+      0,
+      40
+    ],
+    "control": 4068,
+    "body": 3840,
+    "call": " let _i0=emit(cb(0x7a02,0x1,0x0,0x28),upper(0xfe4,0xf00));"
+  },
+  {
+    "slot": 1,
+    "inst": "S2R R5, SR_TID.X",
+    "kind": "pack",
+    "args": [
+      31001,
+      5,
+      0,
+      0
+    ],
+    "control": 3618,
+    "body": 8448,
+    "call": " let _i1=emit(pack(0x7919,0x5,0x0,0x0),upper(0xe22,0x2100));"
+  },
+  {
+    "slot": 2,
+    "inst": "MOV R0, 0x8",
+    "kind": "pack",
+    "args": [
+      30722,
+      0,
+      0,
+      8
+    ],
+    "control": 4042,
+    "body": 3840,
+    "call": " let _i2=emit(pack(0x7802,0x0,0x0,0x8),upper(0xfca,0xf00));"
+  },
+  {
+    "slot": 3,
+    "inst": "IMAD.WIDE.U32 R2, R5, R0, c[0x0][0x160]",
+    "kind": "cb",
+    "args": [
+      30245,
+      2,
+      5,
+      352
+    ],
+    "control": 8144,
+    "body": 126746624,
+    "call": " let _i3=emit(cb(0x7625,0x2,0x5,0x160),upper(0x1fd0,0x78e0000));"
+  },
+  {
+    "slot": 4,
+    "inst": "LDG.E.64.SYS R2, [R2]",
+    "kind": "pack",
+    "args": [
+      29569,
+      2,
+      2,
+      0
+    ],
+    "control": 3746,
+    "body": 2026240,
+    "call": " let _i4=emit(pack(0x7381,0x2,0x2,0x0),upper(0xea2,0x1eeb00));"
+  },
+  {
+    "slot": 5,
+    "inst": "LOP3.LUT P0, RZ, R5.reuse, 0x1f, RZ, 0xc0, !PT",
+    "kind": "lop3",
+    "args": [
+      255,
+      5,
+      31
+    ],
+    "control": 266212,
+    "body": "lop3_body(0,192,255)",
+    "call": " let _i5=emit(lop3(0xff,0x5,0x1f),upper(0x40fe4,lop3_body(0,192,255)));"
+  },
+  {
+    "slot": 6,
+    "inst": "SHF.L.U32 R6, R5, 0x2, RZ",
+    "kind": "shf",
+    "args": [
+      6,
+      5,
+      2
+    ],
+    "control": 4040,
+    "body": "shf_body(6,255)",
+    "call": " let _i6=emit(shf(0x6,0x5,0x2),upper(0xfc8,shf_body(6,255)));"
+  },
+  {
+    "slot": 7,
+    "inst": "LOP3.LUT R6, R6, 0x1c, RZ, 0xe2, !PT",
+    "kind": "lop3",
+    "args": [
+      6,
+      6,
+      28
+    ],
+    "control": 4066,
+    "body": "lop3_body(14,226,255)",
+    "call": " let _i7=emit(lop3(0x6,0x6,0x1c),upper(0xfe2,lop3_body(14,226,255)));"
+  },
+  {
+    "slot": 8,
+    "inst": "SHFL.BFLY PT, R7, R2, 0x10, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      7,
+      2,
+      0
+    ],
+    "control": 20004,
+    "body": 917504,
+    "call": " let _i8=emit(shuffle(0x7,0x2,stage_delta(0)),upper(0x4e24,0xe0000));"
+  },
+  {
+    "slot": 9,
+    "inst": "FMNMX R7, R2, R7, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      7,
+      2,
+      7
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i9=emit(pack(0x7209,0x7,0x2,0x7),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 10,
+    "inst": "SHFL.BFLY PT, R4, R7, 0x8, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      4,
+      7,
+      1
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i10=emit(shuffle(0x4,0x7,stage_delta(1)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 11,
+    "inst": "FMNMX R8, R7, R4, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      8,
+      7,
+      4
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i11=emit(pack(0x7209,0x8,0x7,0x4),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 12,
+    "inst": "SHFL.BFLY PT, R9, R8, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      9,
+      8,
+      2
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i12=emit(shuffle(0x9,0x8,stage_delta(2)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 13,
+    "inst": "FMNMX R9, R8, R9, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      9,
+      8,
+      9
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i13=emit(pack(0x7209,0x9,0x8,0x9),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 14,
+    "inst": "SHFL.BFLY PT, R4, R9, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      4,
+      9,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i14=emit(shuffle(0x4,0x9,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 15,
+    "inst": "FMNMX R10, R9, R4, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      10,
+      9,
+      4
+    ],
+    "control": 8164,
+    "body": 125829120,
+    "call": " let _i15=emit(pack(0x7209,0xa,0x9,0x4),upper(0x1fe4,0x7800000));"
+  },
+  {
+    "slot": 16,
+    "inst": "SHF.R.U32.HI R4, RZ, 0x5, R5",
+    "kind": "shf",
+    "args": [
+      4,
+      255,
+      5
+    ],
+    "control": 4040,
+    "body": "shf_body(278,5)",
+    "call": " let _i16=emit(shf(0x4,0xff,0x5),upper(0xfc8,shf_body(278,5)));"
+  },
+  {
+    "slot": 17,
+    "inst": "SHF.L.U32 R4, R4, 0x2, RZ",
+    "kind": "shf",
+    "args": [
+      4,
+      4,
+      2
+    ],
+    "control": 4068,
+    "body": "shf_body(6,255)",
+    "call": " let _i17=emit(shf(0x4,0x4,0x2),upper(0xfe4,shf_body(6,255)));"
+  },
+  {
+    "slot": 18,
+    "inst": "SHFL.BFLY PT, R11, R10, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      11,
+      10,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i18=emit(shuffle(0xb,0xa,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 19,
+    "inst": "FMNMX R11, R10, R11, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      11,
+      10,
+      11
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i19=emit(pack(0x7209,0xb,0xa,0xb),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 20,
+    "inst": "@!P0 STS [R4], R11",
+    "kind": "pack",
+    "args": [
+      33672,
+      0,
+      4,
+      11
+    ],
+    "control": 4072,
+    "body": 2048,
+    "call": " let _i20=emit(pack(0x8388,0x0,0x4,0xb),upper(0xfe8,0x800));"
+  },
+  {
+    "slot": 21,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4074,
+    "body": 0,
+    "call": " let _i21=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));"
+  },
+  {
+    "slot": 22,
+    "inst": "LDS.U R7, [R6]",
+    "kind": "pack",
+    "args": [
+      31108,
+      7,
+      6,
+      0
+    ],
+    "control": 3624,
+    "body": 6144,
+    "call": " let _i22=emit(pack(0x7984,0x7,0x6,0x0),upper(0xe28,0x1800));"
+  },
+  {
+    "slot": 23,
+    "inst": "SHFL.BFLY PT, R8, R7, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      8,
+      7,
+      2
+    ],
+    "control": 7716,
+    "body": 917504,
+    "call": " let _i23=emit(shuffle(0x8,0x7,stage_delta(2)),upper(0x1e24,0xe0000));"
+  },
+  {
+    "slot": 24,
+    "inst": "FMNMX R8, R7, R8, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      8,
+      7,
+      8
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i24=emit(pack(0x7209,0x8,0x7,0x8),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 25,
+    "inst": "SHFL.BFLY PT, R9, R8, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      9,
+      8,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i25=emit(shuffle(0x9,0x8,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 26,
+    "inst": "FMNMX R9, R8, R9, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      9,
+      8,
+      9
+    ],
+    "control": 8144,
+    "body": 125829120,
+    "call": " let _i26=emit(pack(0x7209,0x9,0x8,0x9),upper(0x1fd0,0x7800000));"
+  },
+  {
+    "slot": 27,
+    "inst": "SHFL.BFLY PT, R10, R9, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      10,
+      9,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i27=emit(shuffle(0xa,0x9,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 28,
+    "inst": "FMNMX R13, R9, R10, !PT",
+    "kind": "pack",
+    "args": [
+      29193,
+      13,
+      9,
+      10
+    ],
+    "control": 8138,
+    "body": 125829120,
+    "call": " let _i28=emit(pack(0x7209,0xd,0x9,0xa),upper(0x1fca,0x7800000));"
+  },
+  {
+    "slot": 29,
+    "inst": "FADD R13, R2, -R13",
+    "kind": "negadd",
+    "args": [
+      13,
+      2,
+      13
+    ],
+    "control": 4040,
+    "body": 0,
+    "call": " let _i29=emit(negadd(0xd,0x2,0xd),upper(0xfc8,0x0));"
+  },
+  {
+    "slot": 30,
+    "inst": "FMUL R13, R13, 1.4426950216293334961",
+    "kind": "pack",
+    "args": [
+      30752,
+      13,
+      13,
+      1069066811
+    ],
+    "control": 4044,
+    "body": 4194304,
+    "call": " let _i30=emit(pack(0x7820,0xd,0xd,0x3fb8aa3b),upper(0xfcc,0x400000));"
+  },
+  {
+    "slot": 31,
+    "inst": "MUFU.EX2 R13, R13",
+    "kind": "pack",
+    "args": [
+      29448,
+      13,
+      0,
+      13
+    ],
+    "control": 3620,
+    "body": 2048,
+    "call": " let _i31=emit(pack(0x7308,0xd,0x0,0xd),upper(0xe24,0x800));"
+  },
+  {
+    "slot": 32,
+    "inst": "SHFL.BFLY PT, R2, R13, 0x10, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      2,
+      13,
+      0
+    ],
+    "control": 7716,
+    "body": 917504,
+    "call": " let _i32=emit(shuffle(0x2,0xd,stage_delta(0)),upper(0x1e24,0xe0000));"
+  },
+  {
+    "slot": 33,
+    "inst": "FADD R2, R13, R2",
+    "kind": "pack",
+    "args": [
+      29217,
+      2,
+      13,
+      2
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i33=emit(pack(0x7221,0x2,0xd,0x2),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 34,
+    "inst": "SHFL.BFLY PT, R7, R2, 0x8, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      7,
+      2,
+      1
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i34=emit(shuffle(0x7,0x2,stage_delta(1)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 35,
+    "inst": "FADD R7, R2, R7",
+    "kind": "pack",
+    "args": [
+      29217,
+      7,
+      2,
+      7
+    ],
+    "control": 8164,
+    "body": 0,
+    "call": " let _i35=emit(pack(0x7221,0x7,0x2,0x7),upper(0x1fe4,0x0));"
+  },
+  {
+    "slot": 36,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4076,
+    "body": 0,
+    "call": " let _i36=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfec,0x0));"
+  },
+  {
+    "slot": 37,
+    "inst": "SHFL.BFLY PT, R8, R7, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      8,
+      7,
+      2
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i37=emit(shuffle(0x8,0x7,stage_delta(2)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 38,
+    "inst": "FADD R8, R7, R8",
+    "kind": "pack",
+    "args": [
+      29217,
+      8,
+      7,
+      8
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i38=emit(pack(0x7221,0x8,0x7,0x8),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 39,
+    "inst": "SHFL.BFLY PT, R9, R8, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      9,
+      8,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i39=emit(shuffle(0x9,0x8,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 40,
+    "inst": "FADD R9, R8, R9",
+    "kind": "pack",
+    "args": [
+      29217,
+      9,
+      8,
+      9
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i40=emit(pack(0x7221,0x9,0x8,0x9),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 41,
+    "inst": "SHFL.BFLY PT, R10, R9, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      10,
+      9,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i41=emit(shuffle(0xa,0x9,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 42,
+    "inst": "FADD R11, R9, R10",
+    "kind": "pack",
+    "args": [
+      29217,
+      11,
+      9,
+      10
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i42=emit(pack(0x7221,0xb,0x9,0xa),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 43,
+    "inst": "@!P0 STS [R4], R11",
+    "kind": "pack",
+    "args": [
+      33672,
+      0,
+      4,
+      11
+    ],
+    "control": 4072,
+    "body": 2048,
+    "call": " let _i43=emit(pack(0x8388,0x0,0x4,0xb),upper(0xfe8,0x800));"
+  },
+  {
+    "slot": 44,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4074,
+    "body": 0,
+    "call": " let _i44=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));"
+  },
+  {
+    "slot": 45,
+    "inst": "LDS.U R2, [R6]",
+    "kind": "pack",
+    "args": [
+      31108,
+      2,
+      6,
+      0
+    ],
+    "control": 3624,
+    "body": 6144,
+    "call": " let _i45=emit(pack(0x7984,0x2,0x6,0x0),upper(0xe28,0x1800));"
+  },
+  {
+    "slot": 46,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4074,
+    "body": 0,
+    "call": " let _i46=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));"
+  },
+  {
+    "slot": 47,
+    "inst": "SHFL.BFLY PT, R15, R2, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      15,
+      2,
+      2
+    ],
+    "control": 7716,
+    "body": 917504,
+    "call": " let _i47=emit(shuffle(0xf,0x2,stage_delta(2)),upper(0x1e24,0xe0000));"
+  },
+  {
+    "slot": 48,
+    "inst": "FADD R15, R2, R15",
+    "kind": "pack",
+    "args": [
+      29217,
+      15,
+      2,
+      15
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i48=emit(pack(0x7221,0xf,0x2,0xf),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 49,
+    "inst": "SHFL.BFLY PT, R10, R15, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      10,
+      15,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i49=emit(shuffle(0xa,0xf,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 50,
+    "inst": "FADD R10, R15, R10",
+    "kind": "pack",
+    "args": [
+      29217,
+      10,
+      15,
+      10
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i50=emit(pack(0x7221,0xa,0xf,0xa),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 51,
+    "inst": "SHFL.BFLY PT, R7, R10, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      7,
+      10,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i51=emit(shuffle(0x7,0xa,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 52,
+    "inst": "FADD R7, R10, R7",
+    "kind": "pack",
+    "args": [
+      29217,
+      7,
+      10,
+      7
+    ],
+    "control": 8140,
+    "body": 0,
+    "call": " let _i52=emit(pack(0x7221,0x7,0xa,0x7),upper(0x1fcc,0x0));"
+  },
+  {
+    "slot": 53,
+    "inst": "MUFU.RCP R8, R7",
+    "kind": "pack",
+    "args": [
+      29448,
+      8,
+      0,
+      7
+    ],
+    "control": 3620,
+    "body": 4096,
+    "call": " let _i53=emit(pack(0x7308,0x8,0x0,0x7),upper(0xe24,0x1000));"
+  },
+  {
+    "slot": 54,
+    "inst": "FMUL R8, R13, R8",
+    "kind": "pack",
+    "args": [
+      29216,
+      8,
+      13,
+      8
+    ],
+    "control": 8136,
+    "body": 4194304,
+    "call": " let _i54=emit(pack(0x7220,0x8,0xd,0x8),upper(0x1fc8,0x400000));"
+  },
+  {
+    "slot": 55,
+    "inst": "FMUL R9, R3, R8",
+    "kind": "pack",
+    "args": [
+      29216,
+      9,
+      3,
+      8
+    ],
+    "control": 4048,
+    "body": 4194304,
+    "call": " let _i55=emit(pack(0x7220,0x9,0x3,0x8),upper(0xfd0,0x400000));"
+  },
+  {
+    "slot": 56,
+    "inst": "SHFL.BFLY PT, R12, R9, 0x10, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      12,
+      9,
+      0
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i56=emit(shuffle(0xc,0x9,stage_delta(0)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 57,
+    "inst": "FADD R12, R9, R12",
+    "kind": "pack",
+    "args": [
+      29217,
+      12,
+      9,
+      12
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i57=emit(pack(0x7221,0xc,0x9,0xc),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 58,
+    "inst": "SHFL.BFLY PT, R11, R12, 0x8, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      11,
+      12,
+      1
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i58=emit(shuffle(0xb,0xc,stage_delta(1)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 59,
+    "inst": "FADD R11, R12, R11",
+    "kind": "pack",
+    "args": [
+      29217,
+      11,
+      12,
+      11
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i59=emit(pack(0x7221,0xb,0xc,0xb),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 60,
+    "inst": "SHFL.BFLY PT, R2, R11, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      2,
+      11,
+      2
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i60=emit(shuffle(0x2,0xb,stage_delta(2)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 61,
+    "inst": "FADD R2, R11, R2",
+    "kind": "pack",
+    "args": [
+      29217,
+      2,
+      11,
+      2
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i61=emit(pack(0x7221,0x2,0xb,0x2),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 62,
+    "inst": "SHFL.BFLY PT, R13, R2, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      13,
+      2,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i62=emit(shuffle(0xd,0x2,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 63,
+    "inst": "FADD R13, R2, R13",
+    "kind": "pack",
+    "args": [
+      29217,
+      13,
+      2,
+      13
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i63=emit(pack(0x7221,0xd,0x2,0xd),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 64,
+    "inst": "SHFL.BFLY PT, R10, R13, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      10,
+      13,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i64=emit(shuffle(0xa,0xd,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 65,
+    "inst": "FADD R7, R13, R10",
+    "kind": "pack",
+    "args": [
+      29217,
+      7,
+      13,
+      10
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i65=emit(pack(0x7221,0x7,0xd,0xa),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 66,
+    "inst": "@!P0 STS [R4], R7",
+    "kind": "pack",
+    "args": [
+      33672,
+      0,
+      4,
+      7
+    ],
+    "control": 4072,
+    "body": 2048,
+    "call": " let _i66=emit(pack(0x8388,0x0,0x4,0x7),upper(0xfe8,0x800));"
+  },
+  {
+    "slot": 67,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4074,
+    "body": 0,
+    "call": " let _i67=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfea,0x0));"
+  },
+  {
+    "slot": 68,
+    "inst": "LDS.U R6, [R6]",
+    "kind": "pack",
+    "args": [
+      31108,
+      6,
+      6,
+      0
+    ],
+    "control": 3624,
+    "body": 6144,
+    "call": " let _i68=emit(pack(0x7984,0x6,0x6,0x0),upper(0xe28,0x1800));"
+  },
+  {
+    "slot": 69,
+    "inst": "SHFL.BFLY PT, R9, R6, 0x4, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      9,
+      6,
+      2
+    ],
+    "control": 7716,
+    "body": 917504,
+    "call": " let _i69=emit(shuffle(0x9,0x6,stage_delta(2)),upper(0x1e24,0xe0000));"
+  },
+  {
+    "slot": 70,
+    "inst": "FADD R10, R6, R9",
+    "kind": "pack",
+    "args": [
+      29217,
+      10,
+      6,
+      9
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i70=emit(pack(0x7221,0xa,0x6,0x9),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 71,
+    "inst": "SHFL.BFLY PT, R9, R10, 0x2, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      9,
+      10,
+      3
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i71=emit(shuffle(0x9,0xa,stage_delta(3)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 72,
+    "inst": "FADD R11, R10, R9",
+    "kind": "pack",
+    "args": [
+      29217,
+      11,
+      10,
+      9
+    ],
+    "control": 8144,
+    "body": 0,
+    "call": " let _i72=emit(pack(0x7221,0xb,0xa,0x9),upper(0x1fd0,0x0));"
+  },
+  {
+    "slot": 73,
+    "inst": "SHFL.BFLY PT, R2, R11, 0x1, 0x1f",
+    "kind": "shuffle",
+    "args": [
+      2,
+      11,
+      4
+    ],
+    "control": 3620,
+    "body": 917504,
+    "call": " let _i73=emit(shuffle(0x2,0xb,stage_delta(4)),upper(0xe24,0xe0000));"
+  },
+  {
+    "slot": 74,
+    "inst": "FADD R2, R11, R2",
+    "kind": "pack",
+    "args": [
+      29217,
+      2,
+      11,
+      2
+    ],
+    "control": 8136,
+    "body": 0,
+    "call": " let _i74=emit(pack(0x7221,0x2,0xb,0x2),upper(0x1fc8,0x0));"
+  },
+  {
+    "slot": 75,
+    "inst": "FADD R9, R3, -R2",
+    "kind": "negadd",
+    "args": [
+      9,
+      3,
+      2
+    ],
+    "control": 4068,
+    "body": 0,
+    "call": " let _i75=emit(negadd(0x9,0x3,0x2),upper(0xfe4,0x0));"
+  },
+  {
+    "slot": 76,
+    "inst": "IMAD.WIDE.U32 R2, R5, R0, c[0x0][0x168]",
+    "kind": "cb",
+    "args": [
+      30245,
+      2,
+      5,
+      360
+    ],
+    "control": 4040,
+    "body": 126746624,
+    "call": " let _i76=emit(cb(0x7625,0x2,0x5,0x168),upper(0xfc8,0x78e0000));"
+  },
+  {
+    "slot": 77,
+    "inst": "FMUL R9, R8, R9",
+    "kind": "pack",
+    "args": [
+      29216,
+      9,
+      8,
+      9
+    ],
+    "control": 4066,
+    "body": 4194304,
+    "call": " let _i77=emit(pack(0x7220,0x9,0x8,0x9),upper(0xfe2,0x400000));"
+  },
+  {
+    "slot": 78,
+    "inst": "BAR.SYNC 0x0",
+    "kind": "pack",
+    "args": [
+      31517,
+      0,
+      0,
+      0
+    ],
+    "control": 4078,
+    "body": 0,
+    "call": " let _i78=emit(pack(0x7b1d,0x0,0x0,0x0),upper(0xfee,0x0));"
+  },
+  {
+    "slot": 79,
+    "inst": "STG.E.64.SYS [R2], R8",
+    "kind": "pack",
+    "args": [
+      29574,
+      0,
+      2,
+      8
+    ],
+    "control": 4066,
+    "body": 1108736,
+    "call": " let _i79=emit(pack(0x7386,0x0,0x2,0x8),upper(0xfe2,0x10eb00));"
+  },
+  {
+    "slot": 80,
+    "inst": "EXIT",
+    "kind": "pack",
+    "args": [
+      31053,
+      0,
+      0,
+      0
+    ],
+    "control": 4074,
+    "body": 58720256,
+    "call": " let _i80=emit(pack(0x794d,0x0,0x0,0x0),upper(0xfea,0x3800000));"
+  },
+  {
+    "slot": 81,
+    "inst": "BRA `(.L_x_0)",
+    "kind": "pack",
+    "args": [
+      31047,
+      0,
+      0,
+      4294967280
+    ],
+    "control": 4032,
+    "body": 58982399,
+    "call": " let _i81=emit(pack(0x7947,0x0,0x0,0xfffffff0),upper(0xfc0,0x383ffff));"
+  },
+  {
+    "slot": 82,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i82=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  },
+  {
+    "slot": 83,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i83=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  },
+  {
+    "slot": 84,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i84=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  },
+  {
+    "slot": 85,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i85=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  },
+  {
+    "slot": 86,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i86=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  },
+  {
+    "slot": 87,
+    "inst": "NOP",
+    "kind": "pack",
+    "args": [
+      31000,
+      0,
+      0,
+      0
+    ],
+    "control": 4032,
+    "body": 0,
+    "call": " let _i87=emit(pack(0x7918,0x0,0x0,0x0),upper(0xfc0,0x0));"
+  }
+]

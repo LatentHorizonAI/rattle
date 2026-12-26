@@ -1,0 +1,43 @@
+error: `max_bits` has goals that its tactic doesn't prove
+   --> mutant-max-sign.rt:312:1
+    |
+312 | pub fn max_bits(a:u64,b:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      requires : ⟦a < 4294967296 × b < 4294967296⟧ where a = args.a, b = args.b
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); }
+      exponent : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.a, result = exponent.result; }; range : exponent.result < (2 ^ 64); }
+      if-exponent-eq255 : { is : ¬ (exponent.result ≡ 255); }
+      -- no longer known: if-exponent-eq255
+      after-if-exponent-eq255-2 : { branch :
+      | inl way
+        if-exponent-eq255 : { is : exponent.result ≡ 255; }
+      | inr way
+        if-exponent-eq255 : { is : ¬ (exponent.result ≡ 255); }
+        exponent-else-exponent-eq255 : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.b, result = exponent-else-exponent-eq255.result; }; range : exponent-else-exponent-eq255.result < (2 ^ 64); }
+        if-exponent-eq255-else-exponent-eq255 : { is : exponent-else-exponent-eq255.result ≡ 255; }
+      }
+      -- no longer known: after-if-exponent-eq255-2
+      if-exponent-eq255 : { is : ¬ (exponent.result ≡ 255); }
+      exponent-else-exponent-eq255 : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.b, result = exponent-else-exponent-eq255.result; }; range : exponent-else-exponent-eq255.result < (2 ^ 64); }
+      if-exponent-eq255-else-exponent-eq255 : { is : ¬ (exponent-else-exponent-eq255.result ≡ 255); }
+      sa : { result : ℕ; is : sa.result ≡ args.a / 2147483648; range : sa.result < (2 ^ 64); }
+      sb : { result : ℕ; is : sb.result ≡ args.b / 2147483648; range : sb.result < (2 ^ 64); }
+      if-sa-sb : { is : sa.result < sb.result; }
+    goal returns-then-sa-sb-clause-unnamed-4, line 325 : ⟦((a / 8388608) % 256) < 255 × ((b / 8388608) % 256) < 255 × a / 2147483648 < b / 2147483648 → result ≡ a⟧ where a = args.a, b = args.b, result = args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.b known.args.a`, at `known.args.b` = `2147483648`, `known.args.a` = `0`, `Prim.Native.Nat.◌/◌ known.args.b 8388608` = `256`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.args.b 8388608) 256`
+      -- = `1`, `Prim.Native.Nat.◌/◌ known.args.b 2147483648` = `1`, `known.sb.result` = `1`, `Prim.Native.Nat.◌/◌ known.args.a 8388608` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.args.a 8388608) 256`
+      -- = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.args.a 8388608) 256` = `0`, `Prim.Native.Nat.◌%◌ known.args.a 8388608` = `0`
+      -- `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.args.b 8388608) 256` = `0`, `Prim.Native.Nat.◌%◌ known.args.b 8388608` = `0`, and 6 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.add_batch.crate.needs use max_bits-returns-then-sa-sb-clause-unnamed-4-goal
+      pub max_bits-returns-then-sa-sb-clause-unnamed-4 {𝓁} : max_bits-returns-then-sa-sb-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      max_bits-returns-then-sa-sb-clause-unnamed-4 known = grind_qf
+
+found 1 error

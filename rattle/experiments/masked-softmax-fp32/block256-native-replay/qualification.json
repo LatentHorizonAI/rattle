@@ -1,0 +1,155 @@
+{
+  "scope": "Actual fixed256 native scalar Rattle batch software replay, host abstract decoded SASS control/memory semantics, explicit CPU proxy EX2/RCP supplied, independent per-op and structural checkpoint oracle, no hardware GPU execution or complete machine proof",
+  "conditional_axioms": {
+    "add_batch": [
+      "getchar",
+      "putchar"
+    ],
+    "mul_batch": [
+      "getchar",
+      "putchar"
+    ]
+  },
+  "max_false_mutant_rc": 1,
+  "max_strengthened_binary_identical": true,
+  "files": {
+    "original-add.rt": "5208c33954aff87dd71d273af2529ffb57905815f9d24cb303b5eb8c6a71840d",
+    "original-mul.rt": "ea4585399e87cc8a0ee3b1de2a3594fe35659f02d5657ab25fb77d255ae38d13",
+    "add_batch.rt": "6d03d76ac030b3ee3e2fa8f8cbc559928cc8987dd65666fbdb6bea7000ba5664",
+    "mul_batch.rt": "5dbe8096c83be8bd4f0ec39cb02378a3f9181793b53bcf50f06910044456a6ac",
+    "add_batch.theorem": "7e5d2580af969d8cf552c4231c4825171ea1d39b84735e4f6ae24dfa234f5800",
+    "add_batch.typing": "39c211980190f967188a93972274e2d4c5229e73c562a32e0015b7907b68ec8c",
+    "add_batch.elf": "d0282dde0b59a706ff439d88308915f5fe26de29ef58efdf12afb56bbc07c845",
+    "mul_batch.theorem": "7dd0679e01a4079df399bdf2c5a33f02154ec7aa3bcb629bbc3a9816d3001706",
+    "mul_batch.typing": "3dd635daa656408ebb38ad7367d8b09582b49bb6eb483c8e3c0e103bdca773e4",
+    "mul_batch.elf": "252a5a69020424029fc176300c8db50eb815ac71aec5a37487dd8c472758fd77",
+    "replay.py": "d42ac21e4f09dbe7b7e681dc7572186bb6034aa4820ef543d1e4dda18b232885",
+    "replay_rows.json": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "replay_rows.json.gz": "a5143aa086b627c0838ca69714da8a47afa7370c6e55b1685f9235be8962b414",
+    "semantic_slots.json": "c2134e5f18b0f15aa795d4bff06a8348cc9a8c1109bf881be8cca2903b1e1270",
+    "block_softmax.disasm.txt": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079"
+  },
+  "prior_direct_public_commit": "658f68c65b9492b86aba0c8e90f0774317302835",
+  "prior_direct_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "prior_decoded_chain_public_commit": "904d2b15ff2b3ffb9fa70016eb3beae95def84de",
+  "prior_mul_public_commit": "d36e1f6ca448deafac65a97c9b69e632e4811b8f",
+  "prior_add_public_commit": "ee9516ab5c386e26bdabb2ef00ce586502ab8cec",
+  "actual_replay": {
+    "rows": 12,
+    "lanes_per_row": 256,
+    "checkpoints_per_row": 10,
+    "positive_arithmetic": {
+      "batches": 360,
+      "ops": 92160,
+      "mismatches": 0,
+      "per_op": {
+        "add": 49152,
+        "sub": 6144,
+        "mul": 12288,
+        "max": 24576
+      }
+    },
+    "overflow_edge_batches": [
+      {
+        "op": "add",
+        "output": "7f800000",
+        "count": 256
+      },
+      {
+        "op": "mul",
+        "output": "7f800000",
+        "count": 256
+      },
+      {
+        "op": "sub",
+        "output": "ff800000",
+        "count": 256
+      }
+    ],
+    "negative_controls": [
+      {
+        "case": "wrong-writer-shift",
+        "rc": "REJECT",
+        "reason": "writer alignment/alias"
+      },
+      {
+        "case": "missing-reuse-barrier",
+        "rc": "REJECT",
+        "reason": "missing reuse barrier"
+      },
+      {
+        "case": "max-to-add",
+        "rc": "REJECT",
+        "reason": "partial mismatch phase0"
+      },
+      {
+        "case": "vjp-sign",
+        "rc": "REJECT",
+        "reason": "checkpoint difference"
+      },
+      {
+        "case": "wrong-local-shuffle",
+        "rc": "REJECT",
+        "reason": "partial mismatch phase0"
+      },
+      {
+        "case": "nonfinite-input",
+        "rc": "REJECT",
+        "reason": "domain"
+      },
+      {
+        "case": "overbound-input",
+        "rc": "REJECT",
+        "reason": "domain"
+      },
+      {
+        "case": "short-row",
+        "rc": "REJECT",
+        "reason": "domain"
+      },
+      {
+        "case": "nonfinite-sfu",
+        "rc": "REJECT",
+        "reason": "nonfinite SFU supplied response"
+      },
+      {
+        "case": "batch add_batch.elf",
+        "rc": 1,
+        "frame_hash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "case": "batch mul_batch.elf",
+        "rc": 1,
+        "frame_hash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "case": "batch add_batch.elf",
+        "rc": 1,
+        "frame_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+      },
+      {
+        "case": "batch mul_batch.elf",
+        "rc": 1,
+        "frame_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+      },
+      {
+        "case": "batch add_batch.elf",
+        "rc": 1,
+        "frame_hash": "f6eaed5846ac01fa5b48cd82f5bd0e3de9f78de15d041abcb7930e3883eff29a"
+      },
+      {
+        "case": "batch mul_batch.elf",
+        "rc": 1,
+        "frame_hash": "f6eaed5846ac01fa5b48cd82f5bd0e3de9f78de15d041abcb7930e3883eff29a"
+      },
+      {
+        "case": "batch add_batch.elf",
+        "rc": 1,
+        "frame_hash": "382e008e5bc647359ed6f41cb932f732b000a96c6048edd3cae85e65df04c175"
+      }
+    ],
+    "trace_sha256": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "exact_slot_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+    "scope": "software replay of fixed abstract decoded semantics; actual native per-op Rattle finite add/sub/mul/max, independently checked exact arithmetic; supplied CPU SFU surrogate; no physical GPU or scheduler proof"
+  }
+}

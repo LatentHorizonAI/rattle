@@ -1,0 +1,118 @@
+{
+  "rows": 12,
+  "lanes_per_row": 256,
+  "checkpoints_per_row": 10,
+  "positive_arithmetic": {
+    "batches": 360,
+    "ops": 92160,
+    "mismatches": 0,
+    "per_op": {
+      "add": 49152,
+      "sub": 6144,
+      "mul": 12288,
+      "max": 24576
+    }
+  },
+  "overflow_edge_batches": [
+    {
+      "op": "add",
+      "output": "7f800000",
+      "count": 256
+    },
+    {
+      "op": "mul",
+      "output": "7f800000",
+      "count": 256
+    },
+    {
+      "op": "sub",
+      "output": "ff800000",
+      "count": 256
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "wrong-writer-shift",
+      "rc": "REJECT",
+      "reason": "writer alignment/alias"
+    },
+    {
+      "case": "missing-reuse-barrier",
+      "rc": "REJECT",
+      "reason": "missing reuse barrier"
+    },
+    {
+      "case": "max-to-add",
+      "rc": "REJECT",
+      "reason": "partial mismatch phase0"
+    },
+    {
+      "case": "vjp-sign",
+      "rc": "REJECT",
+      "reason": "checkpoint difference"
+    },
+    {
+      "case": "wrong-local-shuffle",
+      "rc": "REJECT",
+      "reason": "partial mismatch phase0"
+    },
+    {
+      "case": "nonfinite-input",
+      "rc": "REJECT",
+      "reason": "domain"
+    },
+    {
+      "case": "overbound-input",
+      "rc": "REJECT",
+      "reason": "domain"
+    },
+    {
+      "case": "short-row",
+      "rc": "REJECT",
+      "reason": "domain"
+    },
+    {
+      "case": "nonfinite-sfu",
+      "rc": "REJECT",
+      "reason": "nonfinite SFU supplied response"
+    },
+    {
+      "case": "batch add_batch.elf",
+      "rc": 1,
+      "frame_hash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "case": "batch mul_batch.elf",
+      "rc": 1,
+      "frame_hash": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "case": "batch add_batch.elf",
+      "rc": 1,
+      "frame_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "case": "batch mul_batch.elf",
+      "rc": 1,
+      "frame_hash": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "case": "batch add_batch.elf",
+      "rc": 1,
+      "frame_hash": "f6eaed5846ac01fa5b48cd82f5bd0e3de9f78de15d041abcb7930e3883eff29a"
+    },
+    {
+      "case": "batch mul_batch.elf",
+      "rc": 1,
+      "frame_hash": "f6eaed5846ac01fa5b48cd82f5bd0e3de9f78de15d041abcb7930e3883eff29a"
+    },
+    {
+      "case": "batch add_batch.elf",
+      "rc": 1,
+      "frame_hash": "382e008e5bc647359ed6f41cb932f732b000a96c6048edd3cae85e65df04c175"
+    }
+  ],
+  "trace_sha256": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+  "exact_slot_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "scope": "software replay of fixed abstract decoded semantics; actual native per-op Rattle finite add/sub/mul/max, independently checked exact arithmetic; supplied CPU SFU surrogate; no physical GPU or scheduler proof"
+}
