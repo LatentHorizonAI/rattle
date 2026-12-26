@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> <workspace>/limb128-positional-final.8RJnr4/omit-borrow/Field.antt:107:5
+    |
+107 |     grind_qf (e,scaled,mul-add b (value b aa) (radix_pow b (length rs) * bout),mul_assoc b (radix_pow b (length rs)) bout,mul-add b (value b ds + c) (value b rs),mul-add b (value b ds) c)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `value b (a ∷ aa) + radix_pow b (length (r ∷ rs)) * bout ≡ value b (d ∷ ds) + bin + value b (r ∷ rs)`
+      at `b * radix_pow b (length rs) * bout` = `2`, `b * value b aa` = `1`, `b * value b rs` = `1`, `b * value b ds` = `1`, `value b aa` = `0`, `value b ds` = `0`, `value b rs` = `0`, `a` = `0`, `d` = `0`, `r` = `0`, `bin` = `0`, `b * (value b aa + radix_pow b (length rs) * bout)` = `3`, and 6 more terms. It knows nothing more about `b * value b ds`, `value b ds`, `b * value b rs`
+
+found 1 error
