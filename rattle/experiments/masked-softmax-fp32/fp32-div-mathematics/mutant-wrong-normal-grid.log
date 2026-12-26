@@ -1,0 +1,9 @@
+error: expected type `pow2 (t - 130) ≡ 8388608 * pow2 (t - 152)`, but this has type `pow2 (t - 129) ≡ pow2 23 * pow2 (t - 152)`
+    --> mutant-wrong-normal-grid.antt:1180:5
+     |
+1180 |     ap pow2 e ∙ pow2_add 23 (t - 152)
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `pow2 (t - 130)` computes no further: `pow2` matches on `t - 130`; `pow2 (t - 152)` computes no further: `pow2` matches on `t - 152`
+
+found 1 error
