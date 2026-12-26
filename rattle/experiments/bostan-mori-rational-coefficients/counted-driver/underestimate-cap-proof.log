@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutants/underestimate-cap/OddCancellation.antt:1108:5
+     |
+1108 |     grind_qf (projection_closed m (parity_nat side),projection_closed l zero,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `step_terms p q side ≤n per_step_cap m`, at `max (length p) l * max (length p) l` = `1`, `projection_terms m (parity_nat side)` = `1`, `projection_terms l 0` = `1`, `side` = `false`, `length p` = `1`, `max (length p) l` = `1`, `l` = `0`, `parity_nat side` = `0`, `max (length p) l * (max (length p) l + parity_nat side)` = `1`,
+        `l * (l + 0)` = `1`, `max (length p) l * suc (max (length p) l)` = `2`, `l * l` = `1`, `max (length p) l * parity_nat side` = `0`. It knows nothing more about `length p`, `ℚ`, `length q`
+
+found 1 error
