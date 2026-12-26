@@ -1,0 +1,8 @@
+error: a tuple is checked against `◌≡◌ {?ℓ6} {A = ?5 k a b} (?6 k a b) (?7 k a b)`, which is not a `×` type
+   --> Rne.antt:419:40
+    |
+419 |     ap (λ t. t + (k * b - k * a)) (sym (div-eq_of_lt-le, mul-div_cancel, mul-sub k a b))
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      here `?5` is the implicit argument {A} of `sym` (introduced at 419:36), `?6` is the implicit argument {a} of `sym` (introduced at 419:36), `?7` is the implicit argument {b} of `sym` (introduced at 419:36), `?ℓ6` is the level argument {ℓ} of `sym` (introduced at 419:36)
+
+found 1 error
