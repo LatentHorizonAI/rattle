@@ -1,0 +1,555 @@
+-- SPDX-License-Identifier: Apache-2.0
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌≤◌, ◌<◌
+from native.Nat use mod-lt, mod-eq_of_lt, add_comm, le-suc_iff, not-suc-le-zero
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from std.Logic use inl, inr, ◌⊎◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌
+from native.Rat use ℚ, 𝟘, ◌+◌ as ◌+q◌, add_comm as add_comm_q, add_assoc as add_assoc_q, add-zero
+
+-- Natural arithmetic equivalent to toggling the selected one-bit position;
+-- actual fixed supported offsets are checked below, not a general XOR ISA proof.
+abbrev pub partner : ℕ → ℕ → ℕ
+partner d l = (l / (2 * d)) * (2 * d) + l % d + d * (1 - ((l / d) % 2))
+
+abbrev pub Orient : ℕ → ℕ → Type 0
+Orient d l =
+    ((l % (2 * d) ≡ l % d) × (partner d l % (2 * d) ≡ l % d + d))
+    ⊎ ((l % (2 * d) ≡ l % d + d) × (partner d l % (2 * d) ≡ l % d))
+
+abbrev pub PairFact : ℕ → ℕ → Type 0
+PairFact d l = (partner d l < 32) × (partner d (partner d l) ≡ l) × (¬ (partner d l ≡ l)) × Orient d l
+
+abbrev pub PairFacts : ℕ → Type 0
+PairFacts l = PairFact 16 l × PairFact 8 l × PairFact 4 l × PairFact 2 l × PairFact 1 l
+
+abbrev pub PairCert : ℕ → Type 0
+PairCert zero = PairFacts zero
+PairCert (suc k) = PairFacts (suc k) × PairCert k
+
+pub select_pair : (k l : ℕ) → PairCert k → l ≤ k → PairFacts l
+select_pair zero zero c h = c
+select_pair zero (suc l) c h = absurd (not-suc-le-zero h)
+select_pair (suc k) l c h =
+    elim ((le-suc_iff {m = l} {n = k}).0 h) [
+      inl p ↦ select_pair k l c.1 p
+    | inr e ↦ subst PairFacts (sym e) c.0
+    ]
+pf0 : PairFacts 0
+pf0 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf1 : PairFacts 1
+pf1 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf2 : PairFacts 2
+pf2 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf3 : PairFacts 3
+pf3 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf4 : PairFacts 4
+pf4 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf5 : PairFacts 5
+pf5 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf6 : PairFacts 6
+pf6 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf7 : PairFacts 7
+pf7 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf8 : PairFacts 8
+pf8 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf9 : PairFacts 9
+pf9 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf10 : PairFacts 10
+pf10 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf11 : PairFacts 11
+pf11 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf12 : PairFacts 12
+pf12 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf13 : PairFacts 13
+pf13 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf14 : PairFacts 14
+pf14 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf15 : PairFacts 15
+pf15 = ((grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf16 : PairFacts 16
+pf16 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf17 : PairFacts 17
+pf17 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf18 : PairFacts 18
+pf18 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf19 : PairFacts 19
+pf19 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf20 : PairFacts 20
+pf20 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf21 : PairFacts 21
+pf21 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf22 : PairFacts 22
+pf22 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf23 : PairFacts 23
+pf23 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf24 : PairFacts 24
+pf24 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf25 : PairFacts 25
+pf25 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf26 : PairFacts 26
+pf26 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf27 : PairFacts 27
+pf27 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf28 : PairFacts 28
+pf28 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf29 : PairFacts 29
+pf29 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+pf30 : PairFacts 30
+pf30 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inl (grind_qf,grind_qf)))
+pf31 : PairFacts 31
+pf31 = ((grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)), (grind_qf,grind_qf,λ h. grind_qf h,inr (grind_qf,grind_qf)))
+cert0 : PairCert 0
+cert0 = pf0
+cert1 : PairCert 1
+cert1 = (pf1,cert0)
+cert2 : PairCert 2
+cert2 = (pf2,cert1)
+cert3 : PairCert 3
+cert3 = (pf3,cert2)
+cert4 : PairCert 4
+cert4 = (pf4,cert3)
+cert5 : PairCert 5
+cert5 = (pf5,cert4)
+cert6 : PairCert 6
+cert6 = (pf6,cert5)
+cert7 : PairCert 7
+cert7 = (pf7,cert6)
+cert8 : PairCert 8
+cert8 = (pf8,cert7)
+cert9 : PairCert 9
+cert9 = (pf9,cert8)
+cert10 : PairCert 10
+cert10 = (pf10,cert9)
+cert11 : PairCert 11
+cert11 = (pf11,cert10)
+cert12 : PairCert 12
+cert12 = (pf12,cert11)
+cert13 : PairCert 13
+cert13 = (pf13,cert12)
+cert14 : PairCert 14
+cert14 = (pf14,cert13)
+cert15 : PairCert 15
+cert15 = (pf15,cert14)
+cert16 : PairCert 16
+cert16 = (pf16,cert15)
+cert17 : PairCert 17
+cert17 = (pf17,cert16)
+cert18 : PairCert 18
+cert18 = (pf18,cert17)
+cert19 : PairCert 19
+cert19 = (pf19,cert18)
+cert20 : PairCert 20
+cert20 = (pf20,cert19)
+cert21 : PairCert 21
+cert21 = (pf21,cert20)
+cert22 : PairCert 22
+cert22 = (pf22,cert21)
+cert23 : PairCert 23
+cert23 = (pf23,cert22)
+cert24 : PairCert 24
+cert24 = (pf24,cert23)
+cert25 : PairCert 25
+cert25 = (pf25,cert24)
+cert26 : PairCert 26
+cert26 = (pf26,cert25)
+cert27 : PairCert 27
+cert27 = (pf27,cert26)
+cert28 : PairCert 28
+cert28 = (pf28,cert27)
+cert29 : PairCert 29
+cert29 = (pf29,cert28)
+cert30 : PairCert 30
+cert30 = (pf30,cert29)
+cert31 : PairCert 31
+cert31 = (pf31,cert30)
+
+pub all_partners : (l : ℕ) → l < 32 → PairFacts l
+all_partners l h = select_pair 31 l cert31 (grind_qf h)
+
+-- Generic commutative binary operator: associativity is NOT needed for
+-- same-tree lane agreement. Separate exact addition proof below.
+mod _ {A : Type 0} where
+    abbrev pub Comm : (A → A → A) → Type 0
+    Comm op = (a b : A) → op a b ≡ op b a
+    abbrev pub step : ℕ → (A → A → A) → (ℕ → A) → ℕ → A
+    step d op f l = op (f l) (f (partner d l))
+    abbrev pub expand : ℕ → (A → A → A) → (ℕ → A) → ℕ → A
+    expand d op f i = op (f i) (f (i + d))
+
+    pub step_canonical : (d l : ℕ) (op : A → A → A) (f g : ℕ → A) → l < 32 →
+        PairFact d l → Comm op → ((j : ℕ) → j < 32 → f j ≡ g (j % (2 * d))) →
+        step d op f l ≡ expand d op g (l % d)
+    step_canonical d l op f g h facts comm prev =
+        let (pr,back,neq,ori) = facts in
+        let p = partner d l in
+        let e = ap (λ t. op t (f p)) (prev l h) ∙ ap (λ t. op (g (l % (2 * d))) t) (prev p pr) in
+        e ∙ elim ori [
+          inl a ↦ ap (λ t. op (g t) (g (p % (2 * d)))) a.0
+               ∙ ap (λ t. op (g (l % d)) (g t)) a.1
+        | inr a ↦ ap (λ t. op (g t) (g (p % (2 * d)))) a.0
+               ∙ ap (λ t. op (g (l % d + d)) (g t)) a.1
+               ∙ comm (g (l % d + d)) (g (l % d))
+        ]
+
+    abbrev pub g16 : (A → A → A) → (ℕ → A) → ℕ → A
+    g16 op f = expand 16 op f
+    abbrev pub g8 : (A → A → A) → (ℕ → A) → ℕ → A
+    g8 op f = expand 8 op (g16 op f)
+    abbrev pub g4 : (A → A → A) → (ℕ → A) → ℕ → A
+    g4 op f = expand 4 op (g8 op f)
+    abbrev pub g2 : (A → A → A) → (ℕ → A) → ℕ → A
+    g2 op f = expand 2 op (g4 op f)
+    abbrev pub g1 : (A → A → A) → (ℕ → A) → ℕ → A
+    g1 op f = expand 1 op (g2 op f)
+
+    abbrev pub s16 : (A → A → A) → (ℕ → A) → ℕ → A
+    s16 op f = step 16 op f
+    abbrev pub s8 : (A → A → A) → (ℕ → A) → ℕ → A
+    s8 op f = step 8 op (s16 op f)
+    abbrev pub s4 : (A → A → A) → (ℕ → A) → ℕ → A
+    s4 op f = step 4 op (s8 op f)
+    abbrev pub s2 : (A → A → A) → (ℕ → A) → ℕ → A
+    s2 op f = step 2 op (s4 op f)
+    abbrev pub s1 : (A → A → A) → (ℕ → A) → ℕ → A
+    s1 op f = step 1 op (s2 op f)
+
+    pub canonical16 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s16 op f l ≡ g16 op f (l % 16)
+    canonical16 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 16 l op f f h a c (λ j hj. ap f (sym (mod-eq_of_lt hj)))
+    pub canonical8 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s8 op f l ≡ g8 op f (l % 8)
+    canonical8 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 8 l op (s16 op f) (g16 op f) h b c (canonical16 op f c)
+    pub canonical4 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s4 op f l ≡ g4 op f (l % 4)
+    canonical4 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 4 l op (s8 op f) (g8 op f) h d c (canonical8 op f c)
+    pub canonical2 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s2 op f l ≡ g2 op f (l % 2)
+    canonical2 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 2 l op (s4 op f) (g4 op f) h e c (canonical4 op f c)
+    pub canonical1 : (op : A → A → A) (f : ℕ → A) → Comm op → (l : ℕ) → l < 32 →
+        s1 op f l ≡ g1 op f zero
+    canonical1 op f c l h =
+        let (a,b,d,e,g) = all_partners l h in
+        step_canonical 1 l op (s2 op f) (g2 op f) h g c (canonical2 op f c)
+        ∙ ap (g1 op f) (mod_one l)
+      where
+        mod_one : (n : ℕ) → n % 1 ≡ zero
+        mod_one n = grind_qf
+
+    pub lane_agreement : (op : A → A → A) (f : ℕ → A) → Comm op → (l r : ℕ) → l < 32 → r < 32 →
+        s1 op f l ≡ s1 op f r
+    lane_agreement op f c l r hl hr = canonical1 op f c l hl ∙ sym (canonical1 op f c r hr)
+
+-- Actual host eligibility predicate (full participant mask and exactly 32 lanes).
+abbrev pub eqN : ℕ → ℕ → Bool
+eqN zero zero = true
+eqN zero (suc n) = false
+eqN (suc n) zero = false
+eqN (suc n) (suc m) = eqN n m
+abbrev pub andB : Bool → Bool → Bool
+andB true b = b
+andB false b = false
+abbrev pub FullGuard : ℕ → ℕ → Type 0
+FullGuard mask lanes = (mask ≡ 4294967295) × (lanes ≡ 32)
+
+abbrev pub one_if : Bool → ℕ
+one_if true = 1
+one_if false = zero
+abbrev pub indicator : ℕ → ℕ → ℕ
+indicator j i = one_if (eqN i j)
+
+pub one_if_bound : (b : Bool) → one_if b ≤ 1
+one_if_bound true = grind_qf
+one_if_bound false = grind_qf
+pub indicator_bound : (j i : ℕ) → indicator j i ≤ 1
+indicator_bound j i = one_if_bound (eqN i j)
+
+abbrev pub nadd : ℕ → ℕ → ℕ
+nadd a b = a + b
+
+abbrev pub tab : ℕ → ℕ → (ℕ → ℕ) → List ℕ
+tab zero start f = []
+tab (suc n) start f = f start ∷ tab n (suc start) f
+
+abbrev pub at : List ℕ → ℕ → ℕ
+at [] i = zero
+at (x ∷ xs) zero = x
+at (x ∷ xs) (suc i) = at xs i
+
+pub at_tab : (n start i : ℕ) (f : ℕ → ℕ) → i < n → at (tab n start f) i ≡ f (start + i)
+at_tab zero start i f h = absurd (grind_qf h)
+at_tab (suc n) start zero f h = ap f (grind_qf)
+at_tab (suc n) start (suc i) f h = at_tab n (suc start) i f (grind_qf h) ∙ ap f (grind_qf)
+
+pub lookup_table : (n i : ℕ) (f g : ℕ → ℕ) → i < n → tab n zero f ≡ tab n zero g → f i ≡ g i
+lookup_table n i f g h e =
+    sym (at_tab n zero i f h ∙ ap f (grind_qf))
+    ∙ ap (λ t. at t i) e
+    ∙ at_tab n zero i g h ∙ ap g (grind_qf)
+
+-- Exact multiplicity table for every target leaf j. All canonical
+-- groups at each depth are checked, not just the final total.
+abbrev pub CountFacts : ℕ → Type 0
+CountFacts j =
+    (tab 16 zero (g16 nadd (indicator j)) ≡ tab 16 zero (indicator (j % 16))) ×
+    (tab 8 zero (g8 nadd (indicator j)) ≡ tab 8 zero (indicator (j % 8))) ×
+    (tab 4 zero (g4 nadd (indicator j)) ≡ tab 4 zero (indicator (j % 4))) ×
+    (tab 2 zero (g2 nadd (indicator j)) ≡ tab 2 zero (indicator (j % 2))) ×
+    (tab 1 zero (g1 nadd (indicator j)) ≡ tab 1 zero (indicator (j % 1)))
+
+abbrev pub CountCert : ℕ → Type 0
+CountCert zero = CountFacts zero
+CountCert (suc k) = CountFacts (suc k) × CountCert k
+
+pub select_count : (k j : ℕ) → CountCert k → j ≤ k → CountFacts j
+select_count zero zero c h = c
+select_count zero (suc j) c h = absurd (not-suc-le-zero h)
+select_count (suc k) j c h =
+    elim ((le-suc_iff {m = j} {n = k}).0 h) [
+      inl p ↦ select_count k j c.1 p
+    | inr e ↦ subst CountFacts (sym e) c.0
+    ]
+cf0 : CountFacts 0
+cf0 = (refl,refl,refl,refl,refl)
+cf1 : CountFacts 1
+cf1 = (refl,refl,refl,refl,refl)
+cf2 : CountFacts 2
+cf2 = (refl,refl,refl,refl,refl)
+cf3 : CountFacts 3
+cf3 = (refl,refl,refl,refl,refl)
+cf4 : CountFacts 4
+cf4 = (refl,refl,refl,refl,refl)
+cf5 : CountFacts 5
+cf5 = (refl,refl,refl,refl,refl)
+cf6 : CountFacts 6
+cf6 = (refl,refl,refl,refl,refl)
+cf7 : CountFacts 7
+cf7 = (refl,refl,refl,refl,refl)
+cf8 : CountFacts 8
+cf8 = (refl,refl,refl,refl,refl)
+cf9 : CountFacts 9
+cf9 = (refl,refl,refl,refl,refl)
+cf10 : CountFacts 10
+cf10 = (refl,refl,refl,refl,refl)
+cf11 : CountFacts 11
+cf11 = (refl,refl,refl,refl,refl)
+cf12 : CountFacts 12
+cf12 = (refl,refl,refl,refl,refl)
+cf13 : CountFacts 13
+cf13 = (refl,refl,refl,refl,refl)
+cf14 : CountFacts 14
+cf14 = (refl,refl,refl,refl,refl)
+cf15 : CountFacts 15
+cf15 = (refl,refl,refl,refl,refl)
+cf16 : CountFacts 16
+cf16 = (refl,refl,refl,refl,refl)
+cf17 : CountFacts 17
+cf17 = (refl,refl,refl,refl,refl)
+cf18 : CountFacts 18
+cf18 = (refl,refl,refl,refl,refl)
+cf19 : CountFacts 19
+cf19 = (refl,refl,refl,refl,refl)
+cf20 : CountFacts 20
+cf20 = (refl,refl,refl,refl,refl)
+cf21 : CountFacts 21
+cf21 = (refl,refl,refl,refl,refl)
+cf22 : CountFacts 22
+cf22 = (refl,refl,refl,refl,refl)
+cf23 : CountFacts 23
+cf23 = (refl,refl,refl,refl,refl)
+cf24 : CountFacts 24
+cf24 = (refl,refl,refl,refl,refl)
+cf25 : CountFacts 25
+cf25 = (refl,refl,refl,refl,refl)
+cf26 : CountFacts 26
+cf26 = (refl,refl,refl,refl,refl)
+cf27 : CountFacts 27
+cf27 = (refl,refl,refl,refl,refl)
+cf28 : CountFacts 28
+cf28 = (refl,refl,refl,refl,refl)
+cf29 : CountFacts 29
+cf29 = (refl,refl,refl,refl,refl)
+cf30 : CountFacts 30
+cf30 = (refl,refl,refl,refl,refl)
+cf31 : CountFacts 31
+cf31 = (refl,refl,refl,refl,refl)
+ccert0 : CountCert 0
+ccert0 = cf0
+ccert1 : CountCert 1
+ccert1 = (cf1,ccert0)
+ccert2 : CountCert 2
+ccert2 = (cf2,ccert1)
+ccert3 : CountCert 3
+ccert3 = (cf3,ccert2)
+ccert4 : CountCert 4
+ccert4 = (cf4,ccert3)
+ccert5 : CountCert 5
+ccert5 = (cf5,ccert4)
+ccert6 : CountCert 6
+ccert6 = (cf6,ccert5)
+ccert7 : CountCert 7
+ccert7 = (cf7,ccert6)
+ccert8 : CountCert 8
+ccert8 = (cf8,ccert7)
+ccert9 : CountCert 9
+ccert9 = (cf9,ccert8)
+ccert10 : CountCert 10
+ccert10 = (cf10,ccert9)
+ccert11 : CountCert 11
+ccert11 = (cf11,ccert10)
+ccert12 : CountCert 12
+ccert12 = (cf12,ccert11)
+ccert13 : CountCert 13
+ccert13 = (cf13,ccert12)
+ccert14 : CountCert 14
+ccert14 = (cf14,ccert13)
+ccert15 : CountCert 15
+ccert15 = (cf15,ccert14)
+ccert16 : CountCert 16
+ccert16 = (cf16,ccert15)
+ccert17 : CountCert 17
+ccert17 = (cf17,ccert16)
+ccert18 : CountCert 18
+ccert18 = (cf18,ccert17)
+ccert19 : CountCert 19
+ccert19 = (cf19,ccert18)
+ccert20 : CountCert 20
+ccert20 = (cf20,ccert19)
+ccert21 : CountCert 21
+ccert21 = (cf21,ccert20)
+ccert22 : CountCert 22
+ccert22 = (cf22,ccert21)
+ccert23 : CountCert 23
+ccert23 = (cf23,ccert22)
+ccert24 : CountCert 24
+ccert24 = (cf24,ccert23)
+ccert25 : CountCert 25
+ccert25 = (cf25,ccert24)
+ccert26 : CountCert 26
+ccert26 = (cf26,ccert25)
+ccert27 : CountCert 27
+ccert27 = (cf27,ccert26)
+ccert28 : CountCert 28
+ccert28 = (cf28,ccert27)
+ccert29 : CountCert 29
+ccert29 = (cf29,ccert28)
+ccert30 : CountCert 30
+ccert30 = (cf30,ccert29)
+ccert31 : CountCert 31
+ccert31 = (cf31,ccert30)
+
+pub all_counts : (j : ℕ) → j < 32 → CountFacts j
+all_counts j h = select_count 31 j ccert31 (grind_qf h)
+
+pub stage_counts : (j l : ℕ) → j < 32 → l < 32 →
+    (s16 nadd (indicator j) l ≡ indicator (j % 16) (l % 16)) ×
+    (s8 nadd (indicator j) l ≡ indicator (j % 8) (l % 8)) ×
+    (s4 nadd (indicator j) l ≡ indicator (j % 4) (l % 4)) ×
+    (s2 nadd (indicator j) l ≡ indicator (j % 2) (l % 2)) ×
+    (s1 nadd (indicator j) l ≡ indicator (j % 1) zero)
+stage_counts j l hj hl =
+    let (a,b,c,d,e) = all_counts j hj in
+    (canonical16 nadd (indicator j) add_comm l hl ∙ lookup_table 16 (l % 16) (g16 nadd (indicator j)) (indicator (j % 16)) (mod-lt l grind_qf) a,
+     canonical8 nadd (indicator j) add_comm l hl ∙ lookup_table 8 (l % 8) (g8 nadd (indicator j)) (indicator (j % 8)) (mod-lt l grind_qf) b,
+     canonical4 nadd (indicator j) add_comm l hl ∙ lookup_table 4 (l % 4) (g4 nadd (indicator j)) (indicator (j % 4)) (mod-lt l grind_qf) c,
+     canonical2 nadd (indicator j) add_comm l hl ∙ lookup_table 2 (l % 2) (g2 nadd (indicator j)) (indicator (j % 2)) (mod-lt l grind_qf) d,
+     canonical1 nadd (indicator j) add_comm l hl ∙ lookup_table 1 zero (g1 nadd (indicator j)) (indicator (j % 1)) grind_qf e)
+
+pub each_leaf_once : (j l : ℕ) → j < 32 → l < 32 → s1 nadd (indicator j) l ≡ 1
+each_leaf_once j l hj hl =
+    let (a,b,c,d,e) = stage_counts j l hj hl in
+    let z : j % 1 ≡ zero = grind_qf in
+    e ∙ ap (λ t. indicator t zero) z
+
+pub not_both_contribute : (a b : ℕ) → a + b ≤ 1 → ¬ ((1 ≤ a) × (1 ≤ b))
+not_both_contribute a b h both = grind_qf (h,both.0,both.1)
+
+-- Child contribution multiplicities are disjoint at every actual stage,
+-- since the output multiplicity is already proved <=1 for each target.
+pub disjoint_stages : (j l : ℕ) → j < 32 → l < 32 →
+    (¬ ((1 ≤ indicator j l) × (1 ≤ indicator j (partner 16 l)))) ×
+    (¬ ((1 ≤ s16 nadd (indicator j) l) × (1 ≤ s16 nadd (indicator j) (partner 8 l)))) ×
+    (¬ ((1 ≤ s8 nadd (indicator j) l) × (1 ≤ s8 nadd (indicator j) (partner 4 l)))) ×
+    (¬ ((1 ≤ s4 nadd (indicator j) l) × (1 ≤ s4 nadd (indicator j) (partner 2 l)))) ×
+    (¬ ((1 ≤ s2 nadd (indicator j) l) × (1 ≤ s2 nadd (indicator j) (partner 1 l))))
+disjoint_stages j l hj hl =
+    let (a,b,c,d,e) = stage_counts j l hj hl in
+    (not_both_contribute (indicator j l) (indicator j (partner 16 l))
+      (subst (λ t. t ≤ 1) (sym a) (indicator_bound (j % 16) (l % 16))),
+     not_both_contribute (s16 nadd (indicator j) l) (s16 nadd (indicator j) (partner 8 l))
+      (subst (λ t. t ≤ 1) (sym b) (indicator_bound (j % 8) (l % 8))),
+     not_both_contribute (s8 nadd (indicator j) l) (s8 nadd (indicator j) (partner 4 l))
+      (subst (λ t. t ≤ 1) (sym c) (indicator_bound (j % 4) (l % 4))),
+     not_both_contribute (s4 nadd (indicator j) l) (s4 nadd (indicator j) (partner 2 l))
+      (subst (λ t. t ≤ 1) (sym d) (indicator_bound (j % 2) (l % 2))),
+     not_both_contribute (s2 nadd (indicator j) l) (s2 nadd (indicator j) (partner 1 l))
+      (subst (λ t. t ≤ 1) (sym e) (indicator_bound (j % 1) zero)))
+
+abbrev pub qadd : ℚ → ℚ → ℚ
+qadd a b = a +q b
+
+-- Conventional exact sequential coefficient sum over the interval [start,start+n).
+abbrev pub range_sum : (ℕ → ℚ) → ℕ → ℕ → ℚ
+range_sum f start zero = 𝟘
+range_sum f start (suc n) = f (start + n) +q range_sum f start n
+
+pub qshuffle : (a b c d : ℚ) → (a +q b) +q (c +q d) ≡ (a +q c) +q (b +q d)
+qshuffle a b c d =
+    add_assoc_q a b (c +q d)
+    ∙ ap (λ t. a +q t) (sym (add_assoc_q b c d) ∙ ap (λ t. t +q d) (add_comm_q b c) ∙ add_assoc_q c b d)
+    ∙ sym (add_assoc_q a c (b +q d))
+
+pub range_split : (f : ℕ → ℚ) (start m n : ℕ) →
+    range_sum f start (m + n) ≡ range_sum f start m +q range_sum f (start + m) n
+range_split f start m zero = ap (range_sum f start) (grind_qf) ∙ sym (add-zero (range_sum f start m))
+range_split f start m (suc n) =
+    let index : start + (m + n) ≡ start + m + n = grind_qf in
+    let succidx : m + suc n ≡ suc (m + n) = grind_qf in
+    ap (range_sum f start) succidx ∙ ap (λ t. f t +q range_sum f start (m + n)) index
+    ∙ ap (λ t. f (start + m + n) +q t) (range_split f start m n)
+    ∙ sym (add_assoc_q (f (start + m + n)) (range_sum f start m) (range_sum f (start + m) n))
+    ∙ ap (λ t. t +q range_sum f (start + m) n) (add_comm_q (f (start + m + n)) (range_sum f start m))
+    ∙ add_assoc_q (range_sum f start m) (f (start + m + n)) (range_sum f (start + m) n)
+
+pub range_expand : (f : ℕ → ℚ) (d start n : ℕ) →
+    range_sum (expand d qadd f) start n ≡ range_sum f start n +q range_sum f (start + d) n
+range_expand f d start zero = sym (add-zero 𝟘)
+range_expand f d start (suc n) =
+    let index : start + n + d ≡ start + d + n = grind_qf in
+    ap (λ t. (f (start + n) +q f t) +q range_sum (expand d qadd f) start n) index
+    ∙ ap (λ t. (f (start + n) +q f (start + d + n)) +q t) (range_expand f d start n)
+    ∙ qshuffle (f (start + n)) (f (start + d + n)) (range_sum f start n) (range_sum f (start + d) n)
+
+pub expand_preserves_sum : (f : ℕ → ℚ) (d : ℕ) →
+    range_sum (expand d qadd f) zero d ≡ range_sum f zero (2 * d)
+expand_preserves_sum f d =
+    range_expand f d zero d ∙ sym (range_split f zero d d)
+    ∙ ap (range_sum f zero) (grind_qf)
+
+pub exact_rational_sum : (f : ℕ → ℚ) (l : ℕ) → l < 32 →
+    s1 qadd f l ≡ range_sum f zero 32
+exact_rational_sum f l h =
+    canonical1 qadd f add_comm_q l h
+    ∙ sym (add-zero (g1 qadd f zero))
+    ∙ expand_preserves_sum (g2 qadd f) 1
+    ∙ expand_preserves_sum (g4 qadd f) 2
+    ∙ expand_preserves_sum (g8 qadd f) 4
+    ∙ expand_preserves_sum (g16 qadd f) 8
+    ∙ expand_preserves_sum f 16
+
+pub guard_requires_full : (mask lanes : ℕ) → FullGuard mask lanes →
+    (mask ≡ 4294967295) × (lanes ≡ 32)
+guard_requires_full mask lanes h = h
+
+pub guarded_full_sum : (mask lanes : ℕ) → FullGuard mask lanes → (f : ℕ → ℚ) (l : ℕ) →
+    l < lanes → s1 qadd f l ≡ range_sum f zero 32
+guarded_full_sum mask lanes guard f l h =
+    exact_rational_sum f l (subst (λ t. l < t) guard.1 h)
