@@ -1,0 +1,36 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-writer.antt:698:37
+    |
+698 | writer_unique w t hw ht lead addr = grind_qf (hw,ht,lead,addr)
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `t ≡ writer w`, at `w` = `1`, `t` = `32`, `t / 32` = `1`, `t % 32` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-writer.antt:701:34
+    |
+701 | writer_correct w h = (grind_qf h,grind_qf,grind_qf)
+    |                                  ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `writer w % 32 ≡ 0`, at `16 * w % 32` = `16`, `w` = `1`, `16 * w / 32` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-writer.antt:701:43
+    |
+701 | writer_correct w h = (grind_qf h,grind_qf,grind_qf)
+    |                                           ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `write_offset (writer w) ≡ 4 * w`, at `16 * w / 32` = `0`, `w` = `1`, `16 * w % 32` = `16`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-writer.antt:704:32
+    |
+704 | reader_correct t h = (grind_qf,grind_qf,grind_qf)
+    |                                ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `read_offset t ≡ write_offset (writer (t % 8))`, at `16 * (t % 8) / 32` = `0`, `t % 8` = `1`, `t` = `1`, `16 * (t % 8) % 32` = `16`, `t / 8` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-writer.antt:706:26
+    |
+706 | disjoint_slots a b h k = grind_qf (h,k)
+    |                          ^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `write_offset (writer a) + 4 ≤ write_offset (writer b)`, at `16 * a / 32` = `0`, `16 * b / 32` = `0`, `b` = `1`, `a` = `0`, `16 * b % 32` = `16`, `16 * a % 32` = `0`
+
+found 5 errors
