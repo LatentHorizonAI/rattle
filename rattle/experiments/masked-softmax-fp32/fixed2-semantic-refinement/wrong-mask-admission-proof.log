@@ -1,0 +1,7 @@
+error: `grind_qf`: the goal does not follow. The hypotheses hold, and the goal fails, where it asks for `⊥`; change the statement, or bring in a hypothesis that makes it hold
+   --> mutants/wrong-mask-admission/Semantics.antt:275:43
+    |
+275 | eligible_only_both true false h = absurd (grind_qf h)
+    |                                           ^^^^^^^^^^
+
+found 1 error
