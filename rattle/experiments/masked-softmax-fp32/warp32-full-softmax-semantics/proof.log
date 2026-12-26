@@ -1,0 +1,289 @@
+error: this clause follows the signature of `fields0` but does not define it (a clause is `fields0` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:822:1
+    |
+822 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields1` but does not define it (a clause is `fields1` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:824:1
+    |
+824 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields2` but does not define it (a clause is `fields2` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:826:1
+    |
+826 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields3` but does not define it (a clause is `fields3` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:828:1
+    |
+828 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields4` but does not define it (a clause is `fields4` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:830:1
+    |
+830 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields5` but does not define it (a clause is `fields5` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:832:1
+    |
+832 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields6` but does not define it (a clause is `fields6` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:834:1
+    |
+834 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields7` but does not define it (a clause is `fields7` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:836:1
+    |
+836 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields8` but does not define it (a clause is `fields8` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:838:1
+    |
+838 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields9` but does not define it (a clause is `fields9` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:840:1
+    |
+840 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields10` but does not define it (a clause is `fields10` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:842:1
+    |
+842 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields11` but does not define it (a clause is `fields11` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:844:1
+    |
+844 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields12` but does not define it (a clause is `fields12` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:846:1
+    |
+846 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields13` but does not define it (a clause is `fields13` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:848:1
+    |
+848 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields14` but does not define it (a clause is `fields14` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:850:1
+    |
+850 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields15` but does not define it (a clause is `fields15` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:852:1
+    |
+852 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields16` but does not define it (a clause is `fields16` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:854:1
+    |
+854 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields17` but does not define it (a clause is `fields17` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:856:1
+    |
+856 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields18` but does not define it (a clause is `fields18` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:858:1
+    |
+858 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields19` but does not define it (a clause is `fields19` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:860:1
+    |
+860 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields20` but does not define it (a clause is `fields20` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:862:1
+    |
+862 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields21` but does not define it (a clause is `fields21` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:864:1
+    |
+864 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields22` but does not define it (a clause is `fields22` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:866:1
+    |
+866 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields23` but does not define it (a clause is `fields23` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:868:1
+    |
+868 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields24` but does not define it (a clause is `fields24` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:870:1
+    |
+870 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields25` but does not define it (a clause is `fields25` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:872:1
+    |
+872 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields26` but does not define it (a clause is `fields26` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:874:1
+    |
+874 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields27` but does not define it (a clause is `fields27` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:876:1
+    |
+876 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields28` but does not define it (a clause is `fields28` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:878:1
+    |
+878 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields29` but does not define it (a clause is `fields29` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:880:1
+    |
+880 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields30` but does not define it (a clause is `fields30` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:882:1
+    |
+882 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields31` but does not define it (a clause is `fields31` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:884:1
+    |
+884 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields32` but does not define it (a clause is `fields32` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:886:1
+    |
+886 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields33` but does not define it (a clause is `fields33` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:888:1
+    |
+888 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields34` but does not define it (a clause is `fields34` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:890:1
+    |
+890 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields35` but does not define it (a clause is `fields35` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:892:1
+    |
+892 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields36` but does not define it (a clause is `fields36` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:894:1
+    |
+894 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields37` but does not define it (a clause is `fields37` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:896:1
+    |
+896 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields38` but does not define it (a clause is `fields38` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:898:1
+    |
+898 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields39` but does not define it (a clause is `fields39` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:900:1
+    |
+900 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields40` but does not define it (a clause is `fields40` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:902:1
+    |
+902 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields41` but does not define it (a clause is `fields41` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:904:1
+    |
+904 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields42` but does not define it (a clause is `fields42` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:906:1
+    |
+906 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields43` but does not define it (a clause is `fields43` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:908:1
+    |
+908 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields44` but does not define it (a clause is `fields44` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:910:1
+    |
+910 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields45` but does not define it (a clause is `fields45` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:912:1
+    |
+912 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields46` but does not define it (a clause is `fields46` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:914:1
+    |
+914 | fields{j} = refl
+    | ^^^^^^
+
+error: this clause follows the signature of `fields47` but does not define it (a clause is `fields47` applied to patterns, in prefix or operator form)
+   --> Butterfly.antt:916:1
+    |
+916 | fields{j} = refl
+    | ^^^^^^
+
+found 48 errors
