@@ -1,0 +1,51 @@
+{
+  "base_theorem": "d7ee0d1b347c4d444830a676a63f2aa1145aee56e718f7696e0592a6b53c69cd",
+  "base_typing": "a9ca833dfb01eba60b5639f2b30b7e2e5a6606918dd8e13f569fb0f33fcc8e22",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "omitted-denominator": {
+      "source_sha256": "9491ee2394cde62fb9fa0d4d106591304489daf92d6f77f26fe17fd5f2db3871",
+      "theorem_rc": 1
+    },
+    "wrong-dot-source-with-local-fields": {
+      "source_sha256": "8dec42d60a52bc5fc4a3af11ee0f73933559cdefb24d885d5a6486896d5cb44e",
+      "theorem_rc": 1
+    },
+    "wrong-mask-admission": {
+      "source_sha256": "690afd1ec85d74ed30bc09a341680df1cb75681a97ca12d34afdc208575c2a7c",
+      "theorem_rc": 1
+    },
+    "wrong-shift-sign-with-local-fields": {
+      "source_sha256": "09c86c2f6e1a26b8400a17cc03f1bbb6a9e86b1a42354fd80a79d5a4486b4f88",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "concrete_wrong_dataflow_controls": 3,
+    "exact_real_exp": false,
+    "exact_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+    "exact_vendor_words": 32,
+    "inactive_predicated_ops": 2102,
+    "mask_cases": 4,
+    "native_gpu_execution": false,
+    "output_components": 4204,
+    "rational_symbolic_fixtures": 1051
+  },
+  "peer_cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+  "peer_public_commit": "ef80597090b45ae95c90f57408a81485888667f8",
+  "peer_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "source": "c201f3ece796950fdf407de00b7e0618addaa0653352b92cfc10ec71e8213489",
+  "theorem": "d56584f40bc08b407da9b60d8280e6cf03ec5aeb9cc16141a0e479f32ab0fab9",
+  "typing": "0ad5e88cc7f9c7b6c9e32541946ad9063d642fdf6291124318de18c288d095a6",
+  "vendor_disasm": "cd707d4ab4dcfe96b7e0b8a7d09d2fb7205d8503c2033d5fbfebdfff71aa6133",
+  "verdict_elf": "c89fda5ff6419257283476ae784bf5e6529c92bdc2ae3cb1138d4d0d6eac942f"
+}
