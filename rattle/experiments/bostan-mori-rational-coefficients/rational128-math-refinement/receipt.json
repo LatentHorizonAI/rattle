@@ -1,0 +1,147 @@
+{
+  "scope": "canonical signed rational mathematical value and bounded intermediate refinement",
+  "source": "64bbcbdccb125a04e8940ac9b027d77de981d49c57c00653ced4bd50da9d826a",
+  "theorem": "a834b7a3726e920c6057357e073a36f8043cc27e5252bb208484769b674b0a35",
+  "typing": "40b470c571305918f1d4a43b86d2561d7927dc0a02cd6c2f0d40c47fad5f103c",
+  "elf": "2c739ee1062cc3192eef92e991197d829f6f289f1f812de098c2af4aef06b020",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "negative-zero",
+      "rc": 1
+    },
+    {
+      "name": "wrong-canonical-denominator",
+      "rc": 1
+    },
+    {
+      "name": "wrong-cross-denominator",
+      "rc": 1
+    },
+    {
+      "name": "wrong-post-sum-cancel",
+      "rc": 1
+    },
+    {
+      "name": "wrong-product-sign",
+      "rc": 1
+    },
+    {
+      "name": "wrong-reduction-divisor",
+      "rc": 1
+    },
+    {
+      "name": "wrong-signed-subtraction",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "native_source": "22953b0ba0dc1f0d8593d9d63a28f2608e377796959d6f0b1ca71f496a5479a6",
+  "native_elf": "7651968fe34f0f7216b132aa146488ca3914ae81af4a717aa2e12e6f0540f880",
+  "native_frames": "47d2a96e8414553e5b3f41d666e98266f859e8f5a409afc1a8236d9ec286562a",
+  "native_public": "23f7cde7c9e72ade3060218469f897a2fafaee34",
+  "native_private": "3ff0ac8edc99ad23085111013ec83a899b7590a3",
+  "native_map": {
+    "accepted_by_opcode": {
+      "1": 701,
+      "2": 429,
+      "3": 407,
+      "4": 403,
+      "5": 400
+    },
+    "canonical_zero": 611,
+    "classification": {
+      "accepted": 2340,
+      "conservative_reject": 12,
+      "malformed": 78,
+      "nonrepresentable": 971,
+      "zero_denominator": 508,
+      "zero_divisor": 46
+    },
+    "frames": 3955,
+    "source_full_cross_product_columns": 30,
+    "source_normalize_sites": 4,
+    "source_product_sites": 8,
+    "source_sum_sites": 10
+  },
+  "oracle": {
+    "counts": {
+      "add": {
+        "cancel": {
+          "accepted": 483,
+          "conservative_reject": 7,
+          "true_nonrepresentable": 401
+        },
+        "naive": {
+          "accepted": 369,
+          "conservative_reject": 121,
+          "true_nonrepresentable": 401
+        },
+        "post": {
+          "accepted": 484,
+          "conservative_reject": 6,
+          "true_nonrepresentable": 401
+        }
+      },
+      "div": {
+        "cancel": {
+          "accepted": 500,
+          "true_nonrepresentable": 364,
+          "zero_divisor": 27
+        },
+        "naive": {
+          "accepted": 373,
+          "conservative_reject": 127,
+          "true_nonrepresentable": 364,
+          "zero_divisor": 27
+        },
+        "post": {
+          "accepted": 500,
+          "true_nonrepresentable": 364,
+          "zero_divisor": 27
+        }
+      },
+      "mul": {
+        "cancel": {
+          "accepted": 523,
+          "true_nonrepresentable": 368
+        },
+        "naive": {
+          "accepted": 397,
+          "conservative_reject": 126,
+          "true_nonrepresentable": 368
+        },
+        "post": {
+          "accepted": 523,
+          "true_nonrepresentable": 368
+        }
+      },
+      "sub": {
+        "cancel": {
+          "accepted": 462,
+          "conservative_reject": 9,
+          "true_nonrepresentable": 420
+        },
+        "naive": {
+          "accepted": 369,
+          "conservative_reject": 102,
+          "true_nonrepresentable": 420
+        },
+        "post": {
+          "accepted": 463,
+          "conservative_reject": 8,
+          "true_nonrepresentable": 420
+        }
+      }
+    },
+    "negative_or_boundary_controls": 7,
+    "operations": 3564,
+    "pairs": 891,
+    "strategies": 10692
+  }
+}
