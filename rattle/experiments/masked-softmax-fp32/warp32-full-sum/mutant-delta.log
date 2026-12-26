@@ -1,0 +1,58 @@
+error: `stage_delta` has goals that its tactic doesn't prove
+  --> mutant-delta.rt:33:1
+   |
+33 | pub fn stage_delta(k:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { k : ℕ; }
+      requires : ⟦k < 5⟧ where k = args.k
+      ranges : { k : args.k < (2 ^ 64); }
+      if-k-eq0 : { value : ℕ; branch :
+      | inl way
+        if-k-eq0 : { is : args.k ≡ 0; }
+        value-is : if-k-eq0.value ≡ 8
+      | inr way
+        if-k-eq0 : { is : ¬ (args.k ≡ 0); }
+        if-k-eq1 : { value : ℕ; branch :
+        | inl way
+          if-k-eq1 : { is : args.k ≡ 1; }
+          value-is : if-k-eq1.value ≡ 8
+        | inr way
+          if-k-eq1 : { is : ¬ (args.k ≡ 1); }
+          if-k-eq2 : { value : ℕ; branch :
+          | inl way
+            if-k-eq2 : { is : args.k ≡ 2; }
+            value-is : if-k-eq2.value ≡ 4
+          | inr way
+            if-k-eq2 : { is : ¬ (args.k ≡ 2); }
+            if-k-eq3 : { value : ℕ; branch :
+            | inl way
+              if-k-eq3 : { is : args.k ≡ 3; }
+              value-is : if-k-eq3.value ≡ 2
+            | inr way
+              if-k-eq3 : { is : ¬ (args.k ≡ 3); }
+              value-is : if-k-eq3.value ≡ 1
+            }
+            ranges-if-k-eq3 : { value : if-k-eq3.value < (2 ^ 64); }
+            value-is : if-k-eq2.value ≡ if-k-eq3.value
+          }
+          ranges-if-k-eq2 : { value : if-k-eq2.value < (2 ^ 64); }
+          value-is : if-k-eq1.value ≡ if-k-eq2.value
+        }
+        ranges-if-k-eq1 : { value : if-k-eq1.value < (2 ^ 64); }
+        value-is : if-k-eq0.value ≡ if-k-eq1.value
+      }
+      ranges-if-k-eq0 : { value : if-k-eq0.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 41 : ⟦k ≡ 0 → result ≡ 16⟧ where k = args.k, result = if-k-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-k-eq0.value 16`, at `known.if-k-eq0.value` = `8`, `known.args.k` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_direct.crate.needs use stage_delta-returns-clause-unnamed-2-goal
+      pub stage_delta-returns-clause-unnamed-2 {𝓁} : stage_delta-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      stage_delta-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

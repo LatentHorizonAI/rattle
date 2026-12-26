@@ -1,0 +1,39 @@
+.version 8.0
+.target sm_75
+.address_size 64
+.visible .entry warp_sum(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<16>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<8>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.f32 %f0,[%rd3];
+ mov.b32 %r1,%f0;
+ shfl.sync.bfly.b32 %r2,%r1,16,31,0xffffffff;
+ mov.b32 %f6,%r2;
+ add.rn.f32 %f1,%f0,%f6;
+ mov.b32 %r1,%f1;
+ shfl.sync.bfly.b32 %r2,%r1,8,31,0xffffffff;
+ mov.b32 %f6,%r2;
+ add.rn.f32 %f2,%f1,%f6;
+ mov.b32 %r1,%f2;
+ shfl.sync.bfly.b32 %r2,%r1,4,31,0xffffffff;
+ mov.b32 %f6,%r2;
+ add.rn.f32 %f3,%f2,%f6;
+ mov.b32 %r1,%f3;
+ shfl.sync.bfly.b32 %r2,%r1,2,31,0xffffffff;
+ mov.b32 %f6,%r2;
+ add.rn.f32 %f4,%f3,%f6;
+ mov.b32 %r1,%f4;
+ shfl.sync.bfly.b32 %r2,%r1,1,31,0xffffffff;
+ mov.b32 %f6,%r2;
+ add.rn.f32 %f5,%f4,%f6;
+ st.global.f32 [%rd4],%f5;
+ ret;
+}

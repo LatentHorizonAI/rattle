@@ -1,0 +1,119 @@
+#![dialect(Rattle)]
+// sm75 direct full-warp sum text. Metadata scaffold separate.
+#[total]
+pub fn pack(op:u64,rd:u64,rs:u64,imm:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × imm < 4294967296}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+{op + rd * 65536 + rs * 16777216 + imm * 4294967296}
+#[total]
+pub fn cb(op:u64,rd:u64,rs:u64,offset:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × offset < 1024 × offset % 4 ≡ 0}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 1099511627776) * 4 ≡ offset}
+{pack(op,rd,rs,(offset/4)*256)}
+#[total]
+pub fn upper(control:u64,body:u64)->u64
+ requires {control < 16777216 × body < 1099511627776}
+ ensures {result / 1099511627776 ≡ control}
+ ensures {result % 1099511627776 ≡ body}
+{control * 1099511627776 + body}
+#[total]
+pub fn shuffle(rd:u64,rs:u64,d:u64)->u64
+ requires {rd < 14 × rs < 14 × d < 32}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 9007199254740992) % 32 ≡ d}
+ ensures {(result / 1099511627776) % 32 ≡ 31}
+{864725213315628937 + rd * 65536 + rs * 16777216 + d * 9007199254740992}
+#[total]
+pub fn stage_delta(k:u64)->u64
+ requires {k < 5}
+ ensures {0 < result × result ≤ 16}
+ ensures {k ≡ 0 → result ≡ 16}
+ ensures {k ≡ 1 → result ≡ 8}
+ ensures {k ≡ 2 → result ≡ 4}
+ ensures {k ≡ 3 → result ≡ 2}
+ ensures {k ≡ 4 → result ≡ 1}
+{if k==0{16}else if k==1{8}else if k==2{4}else if k==3{2}else{1}}
+#[total]
+pub fn offset(lane:u64)->u64
+ requires {lane < 32}
+ ensures {result ≡ lane * 4 × result ≤ 124 × result % 4 ≡ 0}
+{lane * 4}
+#[total]
+pub fn word_ok(w:u64)->bool
+ requires {w < 4294967296}
+ ensures {result ≡ true → w % 2147483648 ≤ 1233125376}
+ ensures {w % 2147483648 ≤ 1233125376 → result ≡ true}
+{w % 2147483648<=1233125376}
+#[total]
+pub fn launch_ok(x:u64,y:u64,blocks:u64,threads:u64,mask:u64)->bool
+ ensures {result ≡ true → (blocks ≡ 1 × threads ≡ 32 × mask ≡ 4294967295 × 0 < x × 0 < y × x % 4 ≡ 0 × y % 4 ≡ 0 × x ≤ 18446744073709551487 × y ≤ 18446744073709551487 × (x + 128 ≤ y ⊎ y + 128 ≤ x))}
+{if blocks!=1||threads!=32||mask!=4294967295||x==0||y==0||x % 4!=0||y % 4!=0||x>18446744073709551487||y>18446744073709551487{return false;}x+128<=y||y+128<=x}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn put64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+#[total]
+fn emit(lo:u64,hi:u64)->u8{let _a=put64(lo);let _b=put64(hi);0}
+#[total]
+pub fn warp_text()->u8{
+ // MOV stack pointer, lane ID, 4-byte stride, input address/load.
+ let _i0=emit(cb(0x7a02,1,0,0x28),upper(0x000fe4,0x0000000f00));
+ let _i1=emit(pack(0x7919,10,0,0),upper(0x000e22,0x0000002100));
+ let _i2=emit(pack(0x7802,11,0,4),upper(0x000fca,0x0000000f00));
+ let _i3=emit(cb(0x7625,2,10,0x160),upper(0x001fd0,0x00078e000b));
+ let _i4=emit(pack(0x7381,2,2,0),upper(0x000ea8,0x00001ee900));
+ // Descending five SHFL.BFLY + RN FADD pairs. Foreground schedule from vendor reference.
+ let _i5=emit(shuffle(5,2,stage_delta(0)),upper(0x004e24,0x00000e0000));
+ let _i6=emit(pack(0x7221,0,2,5),upper(0x001fd0,0));
+ let _i7=emit(shuffle(5,0,stage_delta(1)),upper(0x000e24,0x00000e0000));
+ let _i8=emit(pack(0x7221,6,0,5),upper(0x001fd0,0));
+ let _i9=0;
+ let _i10=emit(pack(0x7221,7,6,5),upper(0x001fd0,0));
+ let _i11=emit(shuffle(4,7,stage_delta(3)),upper(0x000e24,0x00000e0000));
+ let _i12=emit(pack(0x7221,8,7,4),upper(0x001fe4,0));
+ // Independent output address computes while waiting for final shuffle stage.
+ let _i13=emit(cb(0x7625,4,10,0x168),upper(0x000fcc,0x00078e000b));
+ let _i14=emit(shuffle(9,8,stage_delta(4)),upper(0x000e24,0x00000e0000));
+ let _i15=emit(pack(0x7221,9,8,9),upper(0x001fd0,0));
+ let _i16=emit(pack(0x7386,0,4,9),upper(0x000fe2,0x000010e900));
+ let _i17=emit(pack(0x794d,0,0,0),upper(0x000fea,0x0003800000));
+ // Unreachable reference padding.
+ let _i18=emit(pack(0x7947,0,0,0xfffffff0),upper(0x000fc0,0x000383ffff));
+ let _i19=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i20=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i21=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i22=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i23=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));0}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn combine(h:u64,l:u64)->u64
+ requires {h < 4294967296 × l < 4294967296}
+ ensures {result ≡ h * 4294967296 + l}
+{h*4294967296+l}
+fn main()->u8{
+ let mode=getchar();
+ if mode==0{if getchar()<256{return 1;}return warp_text();}
+ if mode==1{
+ let ah=read_word();let al=read_word();let bh=read_word();let bl=read_word();let b=read_word();let t=read_word();let m=read_word();
+ if ah>=4294967296||al>=4294967296||bh>=4294967296||bl>=4294967296||m>=4294967296||getchar()<256{return 1;}
+ if launch_ok(combine(ah,al),combine(bh,bl),b,t,m){return 0;}else{return 1;}}
+ if mode==2{
+ let k=read_word();let lane=read_word();let w=read_word();
+ if k>=5||lane>=32||w>=4294967296||!word_ok(w)||getchar()<256{return 1;}
+ let _x=putchar(stage_delta(k) as u32);let _y=putchar(offset(lane) as u32);return 0;}
+ 1
+}
+

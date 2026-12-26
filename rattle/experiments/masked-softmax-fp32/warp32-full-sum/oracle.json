@@ -1,0 +1,14 @@
+{
+  "native_frames": 2035,
+  "accepted": 1031,
+  "rejected": 1004,
+  "raw_sha256": "7eda33bbae1cae8444006014a3ced8a961887f8a3f424593d62c340b187275a7",
+  "zero_mismatch": true,
+  "text_sha256": "86f225bb27f34e8b9d07c2ba25631c0f034f22b262a4e9587ac39550bbaaeee6",
+  "cubin_sha256": "2b65b10178cde62372b56c70c4b5744fe90c7a79b4ced07ef59f92949649255b",
+  "scaffold_sha256": "e5ee519f04b920db2cb28cce852f72b9b2ee6f95aeda9311599b7bfb63f63567",
+  "numeric_rows": 80,
+  "numeric_RN_additions": 12800,
+  "ascending_descending_different": 56,
+  "max_absolute_error": 0.58203125
+}

@@ -1,0 +1,53 @@
+{
+  "scope": "complete 24-slot direct sm75 fixed one-warp descending sum, exact byte equivalence to independent assembler witness; metadata-only scaffold; no GPU execution",
+  "local_contracts": 8,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "delta": 1,
+    "stride": 1,
+    "mask": 1,
+    "offset": 1
+  },
+  "semantic_mutants": {
+    "operand": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 384,
+      "expected_length": 384,
+      "first_differing_byte": 243,
+      "sha256": "9ac0f8b8c86a2865cd2ea41753e6d9e20f139db7bf4830ba10485fc9a8e2db0a",
+      "exact_full_text_oracle": "REJECT"
+    },
+    "missing-stage": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 368,
+      "expected_length": 384,
+      "first_differing_byte": 144,
+      "sha256": "555be4da38e8026f24989c5d0a48963d8857332b6f2837d212db9572b8cec5f1",
+      "exact_full_text_oracle": "REJECT"
+    }
+  },
+  "files": {
+    "warp_direct.rt": "4a6399b1daccd2c49f4c2b02a8ae532abff0a5ef449c165cd0496de3c328212b",
+    "warp_direct.theorem": "d06df9fe01f03942aafd02dd84b25405bb8ed702db81aaf7998929222bdb0f9d",
+    "warp_direct.typing": "61c429505b2864ddf93bcee43127a01f598500237b452a1ef018743d41ecc7d8",
+    "warp_direct.elf": "29d10f1e205f337e30cb21bfb30e512d1b0b053a2e2d0edebcf3e6384828740e",
+    "warp_sum.ptx": "259d6b48fb59573d8fd7adca5bcf9a9779b749a83b5ab068c6b43488061877e3",
+    "warp_sum.cubin": "2b65b10178cde62372b56c70c4b5744fe90c7a79b4ced07ef59f92949649255b",
+    "warp_sum.disasm.txt": "5ea7ffbb35674d6e5974c0b1f79b62f5546afbe1e211847a25865c81adec9a45",
+    "direct_text.bin": "86f225bb27f34e8b9d07c2ba25631c0f034f22b262a4e9587ac39550bbaaeee6",
+    "standalone/direct_candidate.cubin": "2b65b10178cde62372b56c70c4b5744fe90c7a79b4ced07ef59f92949649255b",
+    "native_frames.json": "7eda33bbae1cae8444006014a3ced8a961887f8a3f424593d62c340b187275a7",
+    "numeric_rows.json": "5eb2e694ac96b49928215381120e4ec01b0dc3f5d2c2ebc86ae6c35a6f417b71"
+  },
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "nvdisasm_sha256": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078",
+  "cubin_bytes": 2856,
+  "text_bytes": 384,
+  "register_count": 14,
+  "spill_bytes": 0
+}

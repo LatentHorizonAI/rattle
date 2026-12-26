@@ -1,0 +1,26 @@
+error: `cb` has goals that its tactic doesn't prove
+  --> mutant-offset.rt:12:1
+   |
+12 | pub fn cb(op:u64,rd:u64,rs:u64,offset:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { op : ℕ; rd : ℕ; rs : ℕ; offset : ℕ; }
+      requires : ⟦op < 65536 × rd < 256 × rs < 256 × offset < 1024 × offset % 4 ≡ 0⟧ where op = args.op, rd = args.rd, rs = args.rs, offset = args.offset
+      ranges : { op : args.op < (2 ^ 64); rd : args.rd < (2 ^ 64); rs : args.rs < (2 ^ 64); offset : args.offset < (2 ^ 64); }
+      pack : { result : ℕ; ensures : ⟦value : result % 65536 ≡ op; (result / 65536) % 256 ≡ rd; (result / 16777216) % 256 ≡ rs; result / 4294967296 ≡ imm⟧ where op = args.op, rd = args.rd, rs = args.rs, imm = (args.offset / 4) * 255, result = pack.result; range : pack.result < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 17 : ⟦(result / 1099511627776) * 4 ≡ offset⟧ where offset = args.offset, result = pack.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.warp_direct.contracts.cb-ensures-unnamed-3 {𝓁} record {} known.this-call known.args.op known.args.rd known.args.rs known.args.offset known.pack.result`
+      -- at `Prim.Native.Nat.◌/◌ known.pack.result 1099511627776` = `0`, `known.args.offset` = `4`, `known.pack.result` = `1095216660480`, `Prim.Native.Nat.◌%◌ known.pack.result 1099511627776` = `1095216660480`, `Prim.Native.Nat.◌/◌ known.args.offset 4` = `1`, `Prim.Native.Nat.◌/◌ known.pack.result 65536` = `16711680`, `Prim.Native.Nat.◌/◌ known.pack.result 16777216` = `65280`,
+      -- `Prim.Native.Nat.◌/◌ known.pack.result 4294967296` = `255`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.pack.result 65536) 256`
+      -- = `65280`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.pack.result 16777216) 256` = `255`, `known.args.op` = `0`, `known.args.rd` = `0`, and 7 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_direct.crate.needs use cb-returns-clause-unnamed-3-goal
+      pub cb-returns-clause-unnamed-3 {𝓁} : cb-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cb-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error
