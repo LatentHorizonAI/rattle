@@ -1,0 +1,20 @@
+{
+  "normalized": 83380,
+  "t128": 198,
+  "t128_tie": 8,
+  "t128_nonzero": 190,
+  "early_underflow": 7027,
+  "pairs": 85532,
+  "exponent_pairs": 65536,
+  "boundaries": 9996,
+  "random": 10000,
+  "finite": 83455,
+  "rejected": 2077,
+  "zeros": 7111,
+  "negative_zero": 3468,
+  "subnormals": 4089,
+  "normals": 61777,
+  "infinity": 10478,
+  "quotient_rounding": 133184,
+  "quotient_ties": 2048
+}
