@@ -1,0 +1,16 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> Rne.antt:836:27
+    |
+836 | finite_den_positive b h = grind_qf (h,pow2_positive (eff_exp (exp_field b) - 1))
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `0 < quotient_den b`, at `sig_field b * pow2 (eff_exp (exp_field b) - 1)` = `0`, `pow2 (eff_exp (exp_field b) - 1)` = `1`, `sig_field b` = `8388608`, `b` = `8388608`, `b / 8388608` = `1`, `b / 8388608 % 256` = `1`, `compareN (b / 8388608 % 256) 0` = `inr x'`, `eff_exp (exp_field b)` = `1`, `b % 8388608` = `0`, `b / 8388608 / 256` = `0`. It
+        knows nothing more about `sig_field b * pow2 (eff_exp (exp_field b) - 1)`, `compareN`, `pow2 (eff_exp (exp_field b) - 1)`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> Rne.antt:887:28
+    |
+887 |     let denpos : 0 < den = grind_qf (hd,pow2_positive (l - 23)) in
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `0 < den`, at `den` = `0`, `k` = `1`, `d` = `1`, `l` = `23`, `l - 23` = `0`, `p` = `8388608`, `pow2 l` = `8388608`, `p / d` = `8388608`, `d * (p / d)` = `8388608`, `p % d` = `0`, `pow2 (l - 23 + 22)` = `4194304`, `pow2 (l - 23 + 21)` = `2097152`, and 20 more terms. It knows nothing more about `d * pow2 (l - 23)`, `pow2 (l - 23)`
+
+found 2 errors
