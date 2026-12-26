@@ -1,0 +1,14 @@
+error: as printed, the two types differ only where one has `c1 max (λ i. s1 max (s.values 2 i) 0) l` (expected), right after `(max_data ex rc s).values 13 w l ≡`
+    --> mutant-wrong-max-op.antt:2146:27
+     |
+2146 | decoded_max ex rc s w l = refl
+     |                           ^^^^
+      and the other has `(max_data ex rc s).values 13 w l` (found)
+      computed as far as they go, the first 4096 bytes of the two types are identical
+      `max`, `ℚ` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(max_data ex rc s).values 13 w l ≡ c1 max (λ i. s1 max (s.values 2 i) 0) l`, but this has type `(max_data ex rc s).values 13 w l ≡ (max_data ex rc s).values 13 w l`
+      compared part by part, the two types first differ where one has `max (s.values 2 (l % 8) 0) (s.values 2 (l % 8) (partner 16 0))`
+      (expected) and the other has `(apply_block_word b_shuffle (decode w8) ex rc s).values (decode w9).src1 (l % 8) 0 +q signed_q (decode w9).sign ((apply_block_word b_shuffle (decode w8) ex rc s).values (decode w9).src2 (l % 8) 0)`
+      (found): the comparison waits for `max` and `◌+q◌`, which do not unfold here
+
+found 1 error
