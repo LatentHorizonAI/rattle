@@ -1,0 +1,8 @@
+error: expected type `mulF a a ≡ 0`, but this has type `1 ≤ mulF a a`
+   --> mutants/wrong-square-zero/Field.antt:600:26
+    |
+600 | nonzero_square a lo hi = nonzero_product a a lo hi lo hi
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      an equation is to be proved here, and this proves none: a path library's `refl` proves `a ≡ a`, and its chain of `≡⟨ ⟩` ends in `∎`
+
+found 1 error
