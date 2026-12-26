@@ -1,0 +1,18 @@
+{
+  "max-add": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 768,
+    "expected_length": 768,
+    "first_differing_byte": 96,
+    "sha256": "10124202ab5252e6aa7cd9d0f25203160f4e7e3d9c7b471bad946edf837060be",
+    "exact_full_text_oracle": "REJECT"
+  },
+  "vjp-sign": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 768,
+    "expected_length": 768,
+    "first_differing_byte": 663,
+    "sha256": "dcd7edf63a67705b759d56b9ed90848534c1aff3a7e9b809926e1c19b15ddc88",
+    "exact_full_text_oracle": "REJECT"
+  }
+}
