@@ -1,0 +1,10 @@
+error: as printed, the two types differ only where one has `tree_radius t` (expected), right after `Diff (approximate_tree t) (dot_exact xs) (`, and the other has `tree_radius t + dot_radius xs` (found)
+   --> omit-dot-products/Attention.antt:988:5
+    |
+988 |     diff_chain (approximate_tree t) (sum (dot_terms xs)) (dot_exact xs) (tree_radius t) (dot_radius xs)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `tree_radius t` (expected) and the other has `tree_radius t + dot_radius xs` (found), in 2 places
+      expected type `Diff (approximate_tree t) (dot_exact xs) (tree_radius t)`, but this has type `Diff (approximate_tree t) (dot_exact xs) (tree_radius t + dot_radius xs)`
+      `tree_radius t` computes no further: `tree_radius` matches on `t`; `approximate_tree t` computes no further: `approximate_tree` matches on `t`
+
+found 1 error
