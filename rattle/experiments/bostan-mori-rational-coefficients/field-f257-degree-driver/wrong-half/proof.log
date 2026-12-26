@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `idx (half (suc (suc n))) (parity_nat (parity_bit (suc (suc n))))`
+    --> <workspace>/f257-degree-driver.nTHKIm/wrong-half/Field.antt:1447:29
+     |
+1447 | split_exact (suc (suc n)) = ap (λ t. suc (suc t)) (split_exact n)
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (expected), at the start, and the other has `suc (suc (idx (half n) (parity_nat (parity_bit n))))` (found)
+      computed as far as they go, the two types differ only where one has `idx (half n) (parity_nat (parity_bit n))` (expected) and the other has `suc (suc (idx (half n) (parity_nat (parity_bit n))))`
+      (found)
+      expected type `idx (half (suc (suc n))) (parity_nat (parity_bit (suc (suc n)))) ≡ suc (suc n)`, but this has type `suc (suc (idx (half n) (parity_nat (parity_bit n)))) ≡ suc (suc n)`
+      `half n` computes no further: `half` matches on `n`; `parity_bit n` computes no further: `parity_bit` matches on `n`
+
+found 1 error
