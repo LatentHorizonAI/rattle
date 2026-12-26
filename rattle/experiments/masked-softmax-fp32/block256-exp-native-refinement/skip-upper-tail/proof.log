@@ -1,0 +1,12 @@
+error: expected type `UpperGrid z h Q48`, but this has type `z * nat Q48 ≤ nat (h +n (t +n t))`
+    --> skip-upper-tail/Attention.antt:1886:6
+     |
+1886 |      ≤_trans (z * q) ((taylor_prefix x 18 + (taylor_next x 18 + taylor_next x 18)) * q) (nat (h +n (t +n t)))
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `z * 281474976710656 // 1 ≤ h // 1` (expected) and `z * 281474976710656 // 1 ≤ (h +n (t +n t)) // 1` (found)
+      `◌*◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌+◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
