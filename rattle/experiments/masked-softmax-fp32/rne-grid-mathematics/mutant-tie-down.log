@@ -1,0 +1,22 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-tie-down.antt:34:14
+   |
+34 | tie_even q = grind_qf
+   |              ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q % 2 ≡ 0`, at `q % 2` = `1`, `q` = `1`, `q / 2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-tie-down.antt:40:20
+   |
+40 |     | inr h ↦ inr (grind_qf h)
+   |                    ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q ≡ suc q`, at `q` = `1`, `q % 2` = `1`, `q / 2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> mutant-tie-down.antt:46:18
+   |
+46 | tie_odd_up q h = grind_qf h
+   |                  ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `tie q ≡ suc q`, at `q` = `1`, `q % 2` = `1`, `q / 2` = `0`
+
+found 3 errors
