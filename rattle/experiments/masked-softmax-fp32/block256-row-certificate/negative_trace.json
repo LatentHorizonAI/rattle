@@ -1,0 +1,22 @@
+[
+  {
+    "case": "nonfinite_input",
+    "result": "REJECT",
+    "reason": "nonfinite"
+  },
+  {
+    "case": "nonfinite_supplied_sfu",
+    "result": "REJECT",
+    "reason": "trace inconsistency"
+  },
+  {
+    "case": "false_mass_reference",
+    "result": "REJECT",
+    "reason": "mass/dot provenance"
+  },
+  {
+    "case": "forged_final_output",
+    "result": "REJECT",
+    "reason": "trace inconsistency"
+  }
+]

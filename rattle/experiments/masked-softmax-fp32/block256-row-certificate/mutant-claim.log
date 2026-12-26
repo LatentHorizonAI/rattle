@@ -1,0 +1,37 @@
+error: `accepted` has goals that its tactic doesn't prove
+  --> mutant-claim.rt:70:1
+   |
+70 | pub fn accepted(b:u64,claim:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { b : ℕ; claim : ℕ; }
+      ranges : { b : args.b < (2 ^ 64); claim : args.claim < (2 ^ 64); }
+      after-if-b-claim : { value : Bool; branch :
+      | inl way
+        if-b-claim : { is : args.b < args.claim; }
+        if-claim-le9007199254740992 : { is : args.claim ≤ 9007199254740992; }
+        value-is : after-if-b-claim.value ≡ true
+      | inr way
+        not-then-b-claim : { branch :
+        | inl way
+          if-b-claim : { is : args.claim ≤ args.b; }
+        | inr way
+          if-b-claim : { is : args.b < args.claim; }
+          if-claim-le9007199254740992 : { is : 9007199254740992 < args.claim; }
+        }
+        value-is : after-if-b-claim.value ≡ false
+      }
+    goal returns-clause-unnamed-2, line 73 : ⟦b ≤ claim × claim ≤ 9007199254740992 → result ≡ true⟧ where b = args.b, claim = args.claim, result = after-if-b-claim.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.after-if-b-claim.value std.Bool.true`, at `known.after-if-b-claim.value` = `std.Bool.false`, `known.args.b` = `0`
+      -- `known.args.claim` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use accepted-returns-clause-unnamed-2-goal
+      pub accepted-returns-clause-unnamed-2 {𝓁} : accepted-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      accepted-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

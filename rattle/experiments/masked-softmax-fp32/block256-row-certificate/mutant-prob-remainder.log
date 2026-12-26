@@ -1,0 +1,21 @@
+error: `probmul` has goals that its tactic doesn't prove
+  --> mutant-prob-remainder.rt:12:1
+   |
+12 | pub fn probmul(a:u64,b:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      requires : ⟦a ≤ 33554432 × b ≤ 9007199254740992⟧ where a = args.a, b = args.b
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 17 : ⟦(a * (b % 16777216)) % 16777216 ≡ 0 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216⟧ where a = args.a, b = args.b, result = args.a * (args.b / 16777216)
+    goal returns-clause-unnamed-3, line 17 : ⟦0 < (a * (b % 16777216)) % 16777216 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216 + 1⟧ where a = args.a, b = args.b, result = args.a * (args.b / 16777216)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use probmul-returns-clause-unnamed-2-goal
+      pub probmul-returns-clause-unnamed-2 {𝓁} : probmul-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      probmul-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

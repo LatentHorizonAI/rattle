@@ -1,0 +1,72 @@
+{
+  "scope": "Actual native Q24 integer admission of independently validated row certificates for pinned block256 CPU replay and conditional supplied rational ideal points/error assumptions; host trace and provenance checks, not native full-trace authentication or GPU certification",
+  "local_contracts": 7,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "ceil": 1,
+    "prob-remainder": 1,
+    "grad-remainder": 1,
+    "zero-mass": 1,
+    "claim": 1
+  },
+  "semantic_mutant": {
+    "local_theorem_typing_verdict_rc": 0,
+    "frame": "020000100000000000000000000001000000000000000000000000000000002000000000000007d000000000000000000000000000000007f0",
+    "correct_q24": 2032,
+    "wrong_q24": 2000,
+    "mutant_elf_sha256": "43bfa23248d3f66cfc40166f6e7baeaa60903a3f57ea5049547f35da13657580",
+    "independent_exact_oracle": "REJECT"
+  },
+  "files": {
+    "row_cert.rt": "f269e71ad567b02c58da2c4dd87693ae5b826aa937384b37303aa342310ac197",
+    "row_cert.theorem": "497e504b15f269092993318eceab7e646f17a6856e0d458500463fede368c5c6",
+    "row_cert.typing": "63d5d0e89854164ba188094d0c6e2629f5c4a87b5e378435b5603cc1994f4f4f",
+    "row_cert.elf": "3ed7a86cad1786a373b19d4c306e63700a6a9faac42f9378123c1ab5ecd5a694",
+    "certificate.py": "3a415fff8cabad48d21acd8d8fba095c46b18cd957e0c2ad1a93b9ab63941a0e",
+    "certificates.json": "1ed3edd962a7f62185396ab0649f5d74b5d0a8402a8a27b0ad2c7a322213b662",
+    "certificates.json.gz": "e711c3b9e6500c3b583bae74c4db1fc0a178374079378fb232147054f96c6039",
+    "native_frames.json": "e44fbd3ec1eb5d03738a6aaf663c38c71eb067b13a09164b16e3734c9c7b9116",
+    "native_frames.json.gz": "0e090d340ef2576d156a09a57c330f54345840a134e7c4c6008e9c994f2a5198",
+    "Attention.antt": "e261b220d631ce8134f89f14c7b912af5ba9959a5dc6498c69b829b9ef54310d",
+    "prior_replay.py": "d42ac21e4f09dbe7b7e681dc7572186bb6034aa4820ef543d1e4dda18b232885",
+    "replay_rows.json": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "semantic_slots.json": "c2134e5f18b0f15aa795d4bff06a8348cc9a8c1109bf881be8cca2903b1e1270",
+    "block_softmax.disasm.txt": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+    "negative_trace.json": "0470385eed84f62ba73dbcc38ec2fa7b1d3d8add1edc8cd6c6c3ecf75024664c"
+  },
+  "proof_public_commit": "9073e73410902f7d74b7890af7d05afbaa8d8141",
+  "proof_path": "rattle/experiments/masked-softmax-fp32/block256-conditional-error/Attention.antt",
+  "replay_public_commit": "1296d5537500fdedf9ae81ee02c2cdb6a8c47c3c",
+  "replay_path": "rattle/experiments/masked-softmax-fp32/block256-native-replay",
+  "native_recorded_frames": 6678,
+  "recorded_accepted": 6669,
+  "recorded_rejected": 9,
+  "primary_positive_frames": 6156,
+  "additional_unrecorded_malformed_native_rejections": 5,
+  "extra_host_negative_controls": [
+    {
+      "case": "nonfinite_input",
+      "result": "REJECT",
+      "reason": "nonfinite"
+    },
+    {
+      "case": "nonfinite_supplied_sfu",
+      "result": "REJECT",
+      "reason": "trace inconsistency"
+    },
+    {
+      "case": "false_mass_reference",
+      "result": "REJECT",
+      "reason": "mass/dot provenance"
+    },
+    {
+      "case": "forged_final_output",
+      "result": "REJECT",
+      "reason": "trace inconsistency"
+    }
+  ],
+  "final_native_binary_identical": true
+}

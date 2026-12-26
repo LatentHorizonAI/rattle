@@ -1,0 +1,33 @@
+error: `gradmul` has goals that its tactic doesn't prove
+  --> mutant-grad-remainder.rt:19:1
+   |
+19 | pub fn gradmul(g:u64,e:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { g : ℕ; e : ℕ; }
+      requires : ⟦g ≤ 35184372088832 × e ≤ 4294967296⟧ where g = args.g, e = args.e
+      ranges : { g : args.g < (2 ^ 64); e : args.e < (2 ^ 64); }
+      hi : { result : ℕ; is : hi.result ≡ args.g / 16777216; range : hi.result < (2 ^ 64); }
+      lo : { result : ℕ; is : lo.result ≡ args.g % 16777216; range : lo.result < (2 ^ 64); }
+      after-if-hi-gt2097152-2 : { branch :
+      | inl way
+        if-hi-gt2097152 : { is : 2097152 < hi.result; }
+      | inr way
+        if-hi-gt2097152 : { is : hi.result ≤ 2097152; }
+        if-lo-ge16777216 : { is : 16777216 ≤ lo.result; }
+      }
+      -- no longer known: after-if-hi-gt2097152-2
+      if-hi-gt2097152 : { is : hi.result ≤ 2097152; }
+      if-lo-ge16777216 : { is : lo.result < 16777216; }
+    goal returns-clause-unnamed-2, line 26 : ⟦g / 16777216 ≤ 2097152 × g % 16777216 < 16777216 × ((g % 16777216) * e) % 16777216 ≡ 0 → result ≡ (g / 16777216) * e + ((g % 16777216) * e) / 16777216⟧ where g = args.g, e = args.e, result = hi.result * args.e
+    goal returns-clause-unnamed-3, line 26 : ⟦g / 16777216 ≤ 2097152 × g % 16777216 < 16777216 × 0 < ((g % 16777216) * e) % 16777216 → result ≡ (g / 16777216) * e + ((g % 16777216) * e) / 16777216 + 1⟧ where g = args.g, e = args.e, result = hi.result * args.e
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use gradmul-returns-clause-unnamed-2-goal
+      pub gradmul-returns-clause-unnamed-2 {𝓁} : gradmul-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gradmul-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

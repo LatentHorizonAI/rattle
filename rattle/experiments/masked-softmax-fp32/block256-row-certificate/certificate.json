@@ -1,0 +1,199 @@
+{
+  "rows": 12,
+  "lanes": 3072,
+  "accepted_native_positive_frames": 6156,
+  "native_total_frames": 6678,
+  "negative_controls": [
+    {
+      "case": "wrong-proof",
+      "reason": "missing or false source/ideal binding"
+    },
+    {
+      "case": "missing-lane",
+      "reason": "missing lanes"
+    },
+    {
+      "case": "false-mass",
+      "reason": "missing/false outward bound"
+    },
+    {
+      "case": "false-weight-radius",
+      "reason": "missing/false outward bound"
+    },
+    {
+      "case": "false-ideal",
+      "reason": "missing or false source/ideal binding"
+    },
+    {
+      "case": "missing-dot-leaf-radius",
+      "reason": "missing/false outward bound"
+    },
+    {
+      "case": "false-final-claim",
+      "reason": "underclaimed native budget"
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 0
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 0
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 0
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 1
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 2
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 0
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 1
+    },
+    {
+      "case": "native rejected malformed/underclaim",
+      "mode": 2
+    },
+    {
+      "case": "native malformed",
+      "frame_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "native malformed",
+      "frame_sha": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "case": "native malformed",
+      "frame_sha": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "case": "native malformed",
+      "frame_sha": "b68f593141969cfeddf2011667ccdca92d2d22b414194bdf4ccbaa2833c85be2"
+    },
+    {
+      "case": "native malformed",
+      "frame_sha": "83132c2583bf2b8dceb207d8db7f9ba6218aacdfa8ab097b8e9e7637701ae138"
+    },
+    {
+      "case": "forged trace register hash",
+      "reason": "trace inconsistency"
+    }
+  ],
+  "summaries": [
+    {
+      "id": 0,
+      "max_actual_probability_error": 1.491216401577116e-08,
+      "max_prob_budget": 2.384185791015625e-07,
+      "max_actual_gradient_error": 0.0,
+      "max_gradient_budget": 0.0,
+      "dot_budget": 0.0
+    },
+    {
+      "id": 1,
+      "max_actual_probability_error": 1.491216401577116e-08,
+      "max_prob_budget": 2.384185791015625e-07,
+      "max_actual_gradient_error": 0.0,
+      "max_gradient_budget": 0.0,
+      "dot_budget": 0.0
+    },
+    {
+      "id": 2,
+      "max_actual_probability_error": 0.0,
+      "max_prob_budget": 0.0,
+      "max_actual_gradient_error": 0.00012111663818359375,
+      "max_gradient_budget": 0.00012111663818359375,
+      "dot_budget": 0.00048828125
+    },
+    {
+      "id": 3,
+      "max_actual_probability_error": 1.2529772582411234e-30,
+      "max_prob_budget": 5.960464477539063e-08,
+      "max_actual_gradient_error": 2.6276837630748884e-24,
+      "max_gradient_budget": 0.2500000596046448,
+      "dot_budget": 16.000000059604645
+    },
+    {
+      "id": 4,
+      "max_actual_probability_error": 5.473822126268817e-48,
+      "max_prob_budget": 5.960464477539063e-08,
+      "max_actual_gradient_error": 5.473822126268817e-48,
+      "max_gradient_budget": 1.7881393432617188e-07,
+      "dot_budget": 7.68899917602539e-06
+    },
+    {
+      "id": 5,
+      "max_actual_probability_error": 0.0,
+      "max_prob_budget": 0.0,
+      "max_actual_gradient_error": 0.0,
+      "max_gradient_budget": 0.0,
+      "dot_budget": 0.0
+    },
+    {
+      "id": 6,
+      "max_actual_probability_error": 0.0,
+      "max_prob_budget": 0.0,
+      "max_actual_gradient_error": 0.0,
+      "max_gradient_budget": 0.0,
+      "dot_budget": 0.0
+    },
+    {
+      "id": 7,
+      "max_actual_probability_error": 1.3221148661152276e-08,
+      "max_prob_budget": 1.7881393432617188e-07,
+      "max_actual_gradient_error": 0.009614879506818547,
+      "max_gradient_budget": 13.919126451015472,
+      "dot_budget": 47.89116817712784
+    },
+    {
+      "id": 8,
+      "max_actual_probability_error": 2.298473344433851e-08,
+      "max_prob_budget": 1.7881393432617188e-07,
+      "max_actual_gradient_error": 0.014699446078727094,
+      "max_gradient_budget": 9.976430356502533,
+      "dot_budget": 47.230040550231934
+    },
+    {
+      "id": 9,
+      "max_actual_probability_error": 6.09345890636312e-09,
+      "max_prob_budget": 1.7881393432617188e-07,
+      "max_actual_gradient_error": 0.005133484768320754,
+      "max_gradient_budget": 6.182117581367493,
+      "dot_budget": 47.72440141439438
+    },
+    {
+      "id": 10,
+      "max_actual_probability_error": 1.772262889174476e-08,
+      "max_prob_budget": 1.7881393432617188e-07,
+      "max_actual_gradient_error": 0.008781021869901864,
+      "max_gradient_budget": 8.560767948627472,
+      "dot_budget": 47.93246579170227
+    },
+    {
+      "id": 11,
+      "max_actual_probability_error": 5.588995857658356e-09,
+      "max_prob_budget": 1.7881393432617188e-07,
+      "max_actual_gradient_error": 0.0045886581401332815,
+      "max_gradient_budget": 10.834285080432892,
+      "dot_budget": 47.88791209459305
+    }
+  ],
+  "certificate_sha256": "1ed3edd962a7f62185396ab0649f5d74b5d0a8402a8a27b0ad2c7a322213b662",
+  "native_sha256": "e44fbd3ec1eb5d03738a6aaf663c38c71eb067b13a09164b16e3734c9c7b9116",
+  "conditional_ideal_point_only": true,
+  "proof_pins": {
+    "proof": "e261b220d631ce8134f89f14c7b912af5ba9959a5dc6498c69b829b9ef54310d",
+    "replay_source": "d42ac21e4f09dbe7b7e681dc7572186bb6034aa4820ef543d1e4dda18b232885",
+    "trace": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "text": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8"
+  }
+}

@@ -1,0 +1,136 @@
+error: `probability_budget` has goals that its tactic doesn't prove
+  --> mutant-zero-mass.rt:28:1
+   |
+28 | pub fn probability_budget(S:u64,T:u64,v:u64,p:u64,d:u64,D:u64,er:u64,em:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { S : ℕ; T : ℕ; v : ℕ; p : ℕ; d : ℕ; D : ℕ; er : ℕ; em : ℕ; }
+      ranges : { S : args.S < (2 ^ 64); T : args.T < (2 ^ 64); v : args.v < (2 ^ 64); p : args.p < (2 ^ 64); d : args.d < (2 ^ 64); D : args.D < (2 ^ 64); er : args.er < (2 ^ 64); em : args.em < (2 ^ 64); }
+      after-if-S-gt4294967296-2 : { branch :
+      | inl way
+        after-if-S-gt4294967296-3 : { branch :
+        | inl way
+          after-if-S-gt4294967296-4 : { branch :
+          | inl way
+            after-if-S-gt4294967296-5 : { branch :
+            | inl way
+              after-if-S-gt4294967296-6 : { branch :
+              | inl way
+                after-if-S-gt4294967296-7 : { branch :
+                | inl way
+                  after-if-S-gt4294967296-8 : { branch :
+                  | inl way
+                    after-if-S-gt4294967296-9 : { branch :
+                    | inl way
+                      if-S-gt4294967296 : { is : 4294967296 < args.S; }
+                    | inr way
+                      if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                      if-T-lt8388608 : { is : args.T < 8388608; }
+                    }
+                  | inr way
+                    if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                    if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                    if-T-gt4294967296 : { is : 4294967296 < args.T; }
+                  }
+                | inr way
+                  if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                  if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                  if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+                  if-v-gt33554432 : { is : 33554432 < args.v; }
+                }
+              | inr way
+                if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+                if-v-gt33554432 : { is : args.v ≤ 33554432; }
+                if-p-gt33554432 : { is : 33554432 < args.p; }
+              }
+            | inr way
+              if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+              if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+              if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+              if-v-gt33554432 : { is : args.v ≤ 33554432; }
+              if-p-gt33554432 : { is : args.p ≤ 33554432; }
+              if-d-gt4294967296 : { is : 4294967296 < args.d; }
+            }
+          | inr way
+            if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+            if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+            if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+            if-v-gt33554432 : { is : args.v ≤ 33554432; }
+            if-p-gt33554432 : { is : args.p ≤ 33554432; }
+            if-d-gt4294967296 : { is : args.d ≤ 4294967296; }
+            if-D-gt4294967296 : { is : 4294967296 < args.D; }
+          }
+        | inr way
+          if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+          if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+          if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+          if-v-gt33554432 : { is : args.v ≤ 33554432; }
+          if-p-gt33554432 : { is : args.p ≤ 33554432; }
+          if-d-gt4294967296 : { is : args.d ≤ 4294967296; }
+          if-D-gt4294967296 : { is : args.D ≤ 4294967296; }
+          if-er-gt4294967296 : { is : 4294967296 < args.er; }
+        }
+      | inr way
+        if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+        if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+        if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+        if-v-gt33554432 : { is : args.v ≤ 33554432; }
+        if-p-gt33554432 : { is : args.p ≤ 33554432; }
+        if-d-gt4294967296 : { is : args.d ≤ 4294967296; }
+        if-D-gt4294967296 : { is : args.D ≤ 4294967296; }
+        if-er-gt4294967296 : { is : args.er ≤ 4294967296; }
+        if-em-gt4294967296 : { is : 4294967296 < args.em; }
+      }
+      -- no longer known: after-if-S-gt4294967296-2
+      if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+      if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+      if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+      if-v-gt33554432 : { is : args.v ≤ 33554432; }
+      if-p-gt33554432 : { is : args.p ≤ 33554432; }
+      if-d-gt4294967296 : { is : args.d ≤ 4294967296; }
+      if-D-gt4294967296 : { is : args.D ≤ 4294967296; }
+      if-er-gt4294967296 : { is : args.er ≤ 4294967296; }
+      if-em-gt4294967296 : { is : args.em ≤ 4294967296; }
+      probmul-a : { result : ℕ; ensures : ⟦value : result < 36028797018963968; (a * (b % 16777216)) % 16777216 ≡ 0 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216; 0 < (a * (b % 16777216)) % 16777216 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216 + 1⟧ where a = args.v, b = args.er, result = probmul-a.result; range : probmul-a.result < (2 ^ 64); }
+      probmul-b : { result : ℕ; ensures : ⟦value : result < 36028797018963968; (a * (b % 16777216)) % 16777216 ≡ 0 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216; 0 < (a * (b % 16777216)) % 16777216 → result ≡ a * (b / 16777216) + (a * (b % 16777216)) / 16777216 + 1⟧ where a = args.p, b = args.D, result = probmul-b.result; range : probmul-b.result < (2 ^ 64); }
+      after-if-a-gt16777216-2 : { branch :
+      | inl way
+        if-a-gt16777216 : { is : 16777216 < probmul-a.result; }
+      | inr way
+        if-a-gt16777216 : { is : probmul-a.result ≤ 16777216; }
+        if-b-gt4294967296 : { is : 4294967296 < probmul-b.result; }
+      }
+      -- no longer known: after-if-a-gt16777216-2
+      if-a-gt16777216 : { is : probmul-a.result ≤ 16777216; }
+      if-b-gt4294967296 : { is : probmul-b.result ≤ 4294967296; }
+      ceildiv-c : { result : ℕ; ensures : ⟦value : result ≤ n + 1; n % d ≡ 0 → result ≡ n / d; 0 < n % d → result ≡ n / d + 1⟧ where n = (args.d + probmul-b.result) * 16777216, d = args.T, result = ceildiv-c.result; range : ceildiv-c.result < (2 ^ 64); }
+      after-if-c-gt16777216-2 : { branch :
+      | inl way
+        if-c-gt16777216 : { is : 16777216 < ceildiv-c.result; }
+      | inr way
+        if-c-gt16777216 : { is : ceildiv-c.result ≤ 16777216; }
+        if-em-gt16777216 : { is : 16777216 < args.em; }
+      }
+      -- no longer known: after-if-c-gt16777216-2
+      if-c-gt16777216 : { is : ceildiv-c.result ≤ 16777216; }
+      if-em-gt16777216 : { is : args.em ≤ 16777216; }
+      r : { result : ℕ; is : r.result ≡ (args.em + probmul-a.result) + ceildiv-c.result; range : r.result < (2 ^ 64); }
+      if-r-gt16777216 : { is : 16777216 < r.result; }
+      -- no longer known: if-r-gt16777216
+      if-r-gt16777216 : { is : r.result ≤ 16777216; }
+    goal returns-clause-unnamed-2, line 42 : ⟦S ≡ 0 → result ≡ 9223372036854775808⟧ where S = args.S, result = r.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.r.result 9223372036854775808`, at `known.r.result` = `0`, `known.args.T` = `8388608`, `known.args.S` = `0`, `known.args.em` = `0`, `known.probmul-a.result` = `0`, `known.ceildiv-c.result` = `0`, `known.probmul-b.result` = `0`, `known.args.d` = `0`, `known.args.er` = `0`, `known.args.D` = `0`, `known.args.p` =
+      -- `0`, `known.args.v` = `0`, and 15 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use probability_budget-returns-clause-unnamed-2-goal
+      pub probability_budget-returns-clause-unnamed-2 {𝓁} : probability_budget-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      probability_budget-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
