@@ -1,0 +1,14 @@
+{
+  "valid": 1749,
+  "invalid": 43,
+  "direct_recurrence_crosschecks": 663,
+  "large_u64": 496,
+  "noncanonical_decimal": 1483,
+  "q0_inverse_residues": 256,
+  "geometric_checks": 40,
+  "periodic_checks": 10,
+  "total": 1792,
+  "mismatches": 0,
+  "frames_sha256": "32e94494cddb7577c01913149461daab56befb5081bf64ff7fab334aa10865d4",
+  "elf_sha256": "13bea79539d1590ba2f2b0b62a39a964617fa394818dbcf960fff61bcb9fc3a8"
+}

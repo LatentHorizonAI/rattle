@@ -1,0 +1,281 @@
+
+bostan_mod_native.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009370 <bostan_mod_native::coefficient>:
+    9370:	53                   	push   %rbx
+    9371:	55                   	push   %rbp
+    9372:	41 54                	push   %r12
+    9374:	41 55                	push   %r13
+    9376:	48 83 ec 18          	sub    $0x18,%rsp
+    937a:	4c 8b 54 24 40       	mov    0x40(%rsp),%r10
+    937f:	4d 85 c0             	test   %r8,%r8
+    9382:	75 10                	jne    9394 <bostan_mod_native::coefficient+0x24>
+    9384:	b8 01 01 00 00       	mov    $0x101,%eax
+    9389:	48 83 c4 18          	add    $0x18,%rsp
+    938d:	41 5d                	pop    %r13
+    938f:	41 5c                	pop    %r12
+    9391:	5d                   	pop    %rbp
+    9392:	5b                   	pop    %rbx
+    9393:	c3                   	ret
+    9394:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    9399:	48 8b da             	mov    %rdx,%rbx
+    939c:	48 85 ff             	test   %rdi,%rdi
+    939f:	0f 86 29 03 00 00    	jbe    96ce <bostan_mod_native::coefficient+0x35e>
+    93a5:	8b d7                	mov    %edi,%edx
+    93a7:	83 e2 01             	and    $0x1,%edx
+    93aa:	48 85 d2             	test   %rdx,%rdx
+    93ad:	75 2d                	jne    93dc <bostan_mod_native::coefficient+0x6c>
+    93af:	48 8b 6c 24 08       	mov    0x8(%rsp),%rbp
+    93b4:	49 0f af e8          	imul   %r8,%rbp
+    93b8:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    93bf:	ff 00 ff 
+    93c2:	48 f7 e5             	mul    %rbp
+    93c5:	48 c1 ea 08          	shr    $0x8,%rdx
+    93c9:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    93d0:	48 8b c5             	mov    %rbp,%rax
+    93d3:	48 2b c2             	sub    %rdx,%rax
+    93d6:	48 89 04 24          	mov    %rax,(%rsp)
+    93da:	eb 73                	jmp    944f <bostan_mod_native::coefficient+0xdf>
+    93dc:	4c 8b e3             	mov    %rbx,%r12
+    93df:	4d 0f af e0          	imul   %r8,%r12
+    93e3:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    93ea:	ff 00 ff 
+    93ed:	49 f7 e4             	mul    %r12
+    93f0:	48 c1 ea 08          	shr    $0x8,%rdx
+    93f4:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    93fb:	4c 2b e2             	sub    %rdx,%r12
+    93fe:	4c 8b 6c 24 08       	mov    0x8(%rsp),%r13
+    9403:	4d 0f af e9          	imul   %r9,%r13
+    9407:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    940e:	ff 00 ff 
+    9411:	49 f7 e5             	mul    %r13
+    9414:	48 c1 ea 08          	shr    $0x8,%rdx
+    9418:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    941f:	4c 2b ea             	sub    %rdx,%r13
+    9422:	4d 8d a4 24 01 01 00 	lea    0x101(%r12),%r12
+    9429:	00 
+    942a:	4d 2b e5             	sub    %r13,%r12
+    942d:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    9434:	ff 00 ff 
+    9437:	49 f7 e4             	mul    %r12
+    943a:	48 c1 ea 08          	shr    $0x8,%rdx
+    943e:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    9445:	49 8b c4             	mov    %r12,%rax
+    9448:	48 2b c2             	sub    %rdx,%rax
+    944b:	48 89 04 24          	mov    %rax,(%rsp)
+    944f:	8b d7                	mov    %edi,%edx
+    9451:	83 e2 01             	and    $0x1,%edx
+    9454:	48 85 d2             	test   %rdx,%rdx
+    9457:	0f 85 ae 00 00 00    	jne    950b <bostan_mod_native::coefficient+0x19b>
+    945d:	4c 8b e1             	mov    %rcx,%r12
+    9460:	4d 0f af e0          	imul   %r8,%r12
+    9464:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    946b:	ff 00 ff 
+    946e:	49 f7 e4             	mul    %r12
+    9471:	48 c1 ea 08          	shr    $0x8,%rdx
+    9475:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    947c:	4c 2b e2             	sub    %rdx,%r12
+    947f:	4c 8b eb             	mov    %rbx,%r13
+    9482:	4d 0f af e9          	imul   %r9,%r13
+    9486:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    948d:	ff 00 ff 
+    9490:	49 f7 e5             	mul    %r13
+    9493:	48 c1 ea 08          	shr    $0x8,%rdx
+    9497:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    949e:	4c 2b ea             	sub    %rdx,%r13
+    94a1:	4d 8d a4 24 01 01 00 	lea    0x101(%r12),%r12
+    94a8:	00 
+    94a9:	4d 2b e5             	sub    %r13,%r12
+    94ac:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    94b3:	ff 00 ff 
+    94b6:	49 f7 e4             	mul    %r12
+    94b9:	48 c1 ea 08          	shr    $0x8,%rdx
+    94bd:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    94c4:	4c 2b e2             	sub    %rdx,%r12
+    94c7:	4c 8b 6c 24 08       	mov    0x8(%rsp),%r13
+    94cc:	4d 0f af ea          	imul   %r10,%r13
+    94d0:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    94d7:	ff 00 ff 
+    94da:	49 f7 e5             	mul    %r13
+    94dd:	48 c1 ea 08          	shr    $0x8,%rdx
+    94e1:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    94e8:	4c 2b ea             	sub    %rdx,%r13
+    94eb:	4d 03 e5             	add    %r13,%r12
+    94ee:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    94f5:	ff 00 ff 
+    94f8:	49 f7 e4             	mul    %r12
+    94fb:	48 c1 ea 08          	shr    $0x8,%rdx
+    94ff:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    9506:	4c 2b e2             	sub    %rdx,%r12
+    9509:	eb 6c                	jmp    9577 <bostan_mod_native::coefficient+0x207>
+    950b:	4c 8b eb             	mov    %rbx,%r13
+    950e:	4d 0f af ea          	imul   %r10,%r13
+    9512:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    9519:	ff 00 ff 
+    951c:	49 f7 e5             	mul    %r13
+    951f:	48 c1 ea 08          	shr    $0x8,%rdx
+    9523:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    952a:	4c 2b ea             	sub    %rdx,%r13
+    952d:	48 8b e9             	mov    %rcx,%rbp
+    9530:	49 0f af e9          	imul   %r9,%rbp
+    9534:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    953b:	ff 00 ff 
+    953e:	48 f7 e5             	mul    %rbp
+    9541:	48 c1 ea 08          	shr    $0x8,%rdx
+    9545:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    954c:	48 2b ea             	sub    %rdx,%rbp
+    954f:	4d 8d ad 01 01 00 00 	lea    0x101(%r13),%r13
+    9556:	4c 2b ed             	sub    %rbp,%r13
+    9559:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    9560:	ff 00 ff 
+    9563:	49 f7 e5             	mul    %r13
+    9566:	48 c1 ea 08          	shr    $0x8,%rdx
+    956a:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    9571:	4d 8b e5             	mov    %r13,%r12
+    9574:	4c 2b e2             	sub    %rdx,%r12
+    9577:	8b d7                	mov    %edi,%edx
+    9579:	83 e2 01             	and    $0x1,%edx
+    957c:	48 85 d2             	test   %rdx,%rdx
+    957f:	75 24                	jne    95a5 <bostan_mod_native::coefficient+0x235>
+    9581:	48 8b e9             	mov    %rcx,%rbp
+    9584:	49 0f af ea          	imul   %r10,%rbp
+    9588:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    958f:	ff 00 ff 
+    9592:	48 f7 e5             	mul    %rbp
+    9595:	48 c1 ea 08          	shr    $0x8,%rdx
+    9599:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    95a0:	48 2b ea             	sub    %rdx,%rbp
+    95a3:	eb 02                	jmp    95a7 <bostan_mod_native::coefficient+0x237>
+    95a5:	33 ed                	xor    %ebp,%ebp
+    95a7:	4d 8b e8             	mov    %r8,%r13
+    95aa:	49 8b f5             	mov    %r13,%rsi
+    95ad:	49 0f af f5          	imul   %r13,%rsi
+    95b1:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    95b8:	ff 00 ff 
+    95bb:	48 f7 e6             	mul    %rsi
+    95be:	48 c1 ea 08          	shr    $0x8,%rdx
+    95c2:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    95c9:	4c 8b c6             	mov    %rsi,%r8
+    95cc:	4c 2b c2             	sub    %rdx,%r8
+    95cf:	49 8b f5             	mov    %r13,%rsi
+    95d2:	49 0f af f2          	imul   %r10,%rsi
+    95d6:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    95dd:	ff 00 ff 
+    95e0:	48 f7 e6             	mul    %rsi
+    95e3:	48 c1 ea 08          	shr    $0x8,%rdx
+    95e7:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    95ee:	48 2b f2             	sub    %rdx,%rsi
+    95f1:	4d 0f af ea          	imul   %r10,%r13
+    95f5:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    95fc:	ff 00 ff 
+    95ff:	49 f7 e5             	mul    %r13
+    9602:	48 c1 ea 08          	shr    $0x8,%rdx
+    9606:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    960d:	4c 2b ea             	sub    %rdx,%r13
+    9610:	49 03 f5             	add    %r13,%rsi
+    9613:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    961a:	ff 00 ff 
+    961d:	48 f7 e6             	mul    %rsi
+    9620:	48 c1 ea 08          	shr    $0x8,%rdx
+    9624:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    962b:	48 2b f2             	sub    %rdx,%rsi
+    962e:	4d 8b e9             	mov    %r9,%r13
+    9631:	4d 0f af e9          	imul   %r9,%r13
+    9635:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    963c:	ff 00 ff 
+    963f:	49 f7 e5             	mul    %r13
+    9642:	48 c1 ea 08          	shr    $0x8,%rdx
+    9646:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    964d:	4c 2b ea             	sub    %rdx,%r13
+    9650:	48 8d b6 01 01 00 00 	lea    0x101(%rsi),%rsi
+    9657:	49 2b f5             	sub    %r13,%rsi
+    965a:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    9661:	ff 00 ff 
+    9664:	48 f7 e6             	mul    %rsi
+    9667:	48 c1 ea 08          	shr    $0x8,%rdx
+    966b:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    9672:	4c 8b ce             	mov    %rsi,%r9
+    9675:	4c 2b ca             	sub    %rdx,%r9
+    9678:	49 8b f2             	mov    %r10,%rsi
+    967b:	49 0f af f2          	imul   %r10,%rsi
+    967f:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    9686:	ff 00 ff 
+    9689:	48 f7 e6             	mul    %rsi
+    968c:	48 c1 ea 08          	shr    $0x8,%rdx
+    9690:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    9697:	4c 8b d6             	mov    %rsi,%r10
+    969a:	4c 2b d2             	sub    %rdx,%r10
+    969d:	4d 85 c0             	test   %r8,%r8
+    96a0:	75 10                	jne    96b2 <bostan_mod_native::coefficient+0x342>
+    96a2:	b8 01 01 00 00       	mov    $0x101,%eax
+    96a7:	48 83 c4 18          	add    $0x18,%rsp
+    96ab:	41 5d                	pop    %r13
+    96ad:	41 5c                	pop    %r12
+    96af:	5d                   	pop    %rbp
+    96b0:	5b                   	pop    %rbx
+    96b1:	c3                   	ret
+    96b2:	48 8b 04 24          	mov    (%rsp),%rax
+    96b6:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    96bb:	49 8b dc             	mov    %r12,%rbx
+    96be:	48 8b cd             	mov    %rbp,%rcx
+    96c1:	48 c1 ef 01          	shr    $0x1,%rdi
+    96c5:	48 85 ff             	test   %rdi,%rdi
+    96c8:	0f 87 d7 fc ff ff    	ja     93a5 <bostan_mod_native::coefficient+0x35>
+    96ce:	b9 01 00 00 00       	mov    $0x1,%ecx
+    96d3:	48 81 f9 01 01 00 00 	cmp    $0x101,%rcx
+    96da:	73 3a                	jae    9716 <bostan_mod_native::coefficient+0x3a6>
+    96dc:	49 8b f0             	mov    %r8,%rsi
+    96df:	48 0f af f1          	imul   %rcx,%rsi
+    96e3:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    96ea:	ff 00 ff 
+    96ed:	48 f7 e6             	mul    %rsi
+    96f0:	48 c1 ea 08          	shr    $0x8,%rdx
+    96f4:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    96fb:	48 2b f2             	sub    %rdx,%rsi
+    96fe:	48 83 fe 01          	cmp    $0x1,%rsi
+    9702:	75 05                	jne    9709 <bostan_mod_native::coefficient+0x399>
+    9704:	48 8b d1             	mov    %rcx,%rdx
+    9707:	eb 0f                	jmp    9718 <bostan_mod_native::coefficient+0x3a8>
+    9709:	48 8d 49 01          	lea    0x1(%rcx),%rcx
+    970d:	48 81 f9 01 01 00 00 	cmp    $0x101,%rcx
+    9714:	72 c6                	jb     96dc <bostan_mod_native::coefficient+0x36c>
+    9716:	33 d2                	xor    %edx,%edx
+    9718:	48 85 d2             	test   %rdx,%rdx
+    971b:	75 10                	jne    972d <bostan_mod_native::coefficient+0x3bd>
+    971d:	b8 01 01 00 00       	mov    $0x101,%eax
+    9722:	48 83 c4 18          	add    $0x18,%rsp
+    9726:	41 5d                	pop    %r13
+    9728:	41 5c                	pop    %r12
+    972a:	5d                   	pop    %rbp
+    972b:	5b                   	pop    %rbx
+    972c:	c3                   	ret
+    972d:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+    9732:	48 0f af ca          	imul   %rdx,%rcx
+    9736:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    973d:	ff 00 ff 
+    9740:	48 f7 e1             	mul    %rcx
+    9743:	48 c1 ea 08          	shr    $0x8,%rdx
+    9747:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    974e:	48 2b ca             	sub    %rdx,%rcx
+    9751:	48 8b c1             	mov    %rcx,%rax
+    9754:	48 83 c4 18          	add    $0x18,%rsp
+    9758:	41 5d                	pop    %r13
+    975a:	41 5c                	pop    %r12
+    975c:	5d                   	pop    %rbp
+    975d:	5b                   	pop    %rbx
+    975e:	c3                   	ret

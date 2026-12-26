@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ◌≤◌, ◌<◌, ◌-◌
+from Rattle.bostan_mod_native.crate.given use inverse-given, coefficient-given, read_coef-given
+abbrev pub inverse {𝓁} : inverse-given {𝓁, _}
+inverse = record {
+ loop-x = λ now. (1 ≤ now.q) × (now.q ≤ 256) × (1 ≤ now.x) × (now.x ≤ 257);
+ loop-x-measure = λ now. 257 - now.x
+}
+abbrev pub coefficient {𝓁} : coefficient-given {𝓁, _}
+coefficient = record {
+ loop-k = λ now. (now.p0 ≤ 256) × (now.p1 ≤ 256) × (now.p2 ≤ 256) × (1 ≤ now.q0) × (now.q0 ≤ 256) × (now.q1 ≤ 256) × (now.q2 ≤ 256);
+ loop-k-measure = λ now. now.k
+}
+abbrev pub read_coef {𝓁} : read_coef-given {𝓁, _}
+read_coef = record {
+ loop-i = λ now. (now.sg ≤ 1) × (1 ≤ now.len) × (now.len ≤ 256) × (now.i ≤ now.len) × (now.r ≤ 256);
+ loop-i-measure = λ now. now.len - now.i
+}

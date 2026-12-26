@@ -1,0 +1,7 @@
+{
+  "actual_frames": 256,
+  "nonzero_q0_one_halving": 256,
+  "mismatches": 0,
+  "frames_sha256": "ebbf61bba36703df205750addc7489a13012efca6c997ad6526e8e0f323e5800",
+  "elf_sha256": "13bea79539d1590ba2f2b0b62a39a964617fa394818dbcf960fff61bcb9fc3a8"
+}

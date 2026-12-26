@@ -1,0 +1,126 @@
+{
+  "scope": "degree<=2 rational formal series coefficient over F257, signed decimal <=256 digits, u64 index. Residue only, no arbitrary rational/whole compiler/series theorem or GPU",
+  "prior_rational_counted_driver": "f7c936bc849a05291daf98339d35613e19b4339e",
+  "source_sha256": "005748cbe1cdeac328937964798889f3501ee3a8bdc5bde6a4f55acfbb088d68",
+  "invariant_sha256": "363522030610ab6c0423306bf1086f5389cd701118df5ccf4f2d900bf4acd416",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "initial_parse": "spec operator whitespace, corrected before theorem",
+  "theorem": {
+    "rc": 0,
+    "sha256": "e158a16e9a8daec7a3c627ebd336cc7df51112e473c91373f160e9cff2d07d06"
+  },
+  "typing": {
+    "rc": 0,
+    "sha256": "68f6ae2cc2c9beaa3680c4e7aa2a5966d2c5104ab1e2cca7220bdc77d22b4d1f"
+  },
+  "verdict": {
+    "rc": 0,
+    "elf_sha256": "13bea79539d1590ba2f2b0b62a39a964617fa394818dbcf960fff61bcb9fc3a8",
+    "sidecar_sha256": "c5a72888bf9f8631eff77baa580e704f5c767a2de8b57da6cdfcf341e91f668c",
+    "conditional": [
+      "getchar",
+      "putchar"
+    ]
+  },
+  "oracle": {
+    "valid": 1749,
+    "invalid": 43,
+    "direct_recurrence_crosschecks": 663,
+    "large_u64": 496,
+    "noncanonical_decimal": 1483,
+    "q0_inverse_residues": 256,
+    "geometric_checks": 40,
+    "periodic_checks": 10,
+    "total": 1792,
+    "mismatches": 0,
+    "frames_sha256": "32e94494cddb7577c01913149461daab56befb5081bf64ff7fab334aa10865d4",
+    "elf_sha256": "13bea79539d1590ba2f2b0b62a39a964617fa394818dbcf960fff61bcb9fc3a8"
+  },
+  "oracle_source_sha256": "b5f9933a2c81869cb236c3d4be06e79e6d6e2fbac0a6417a892994533d7c7d9b",
+  "raw_trace_gzip_sha256": "088f1869f4538ec57884e7457fad804c60a1c47435b76fbf13c0b38b88788f6a",
+  "parts": [
+    {
+      "file": "frames.json.gz.part-000",
+      "bytes": 31625,
+      "sha256": "088f1869f4538ec57884e7457fad804c60a1c47435b76fbf13c0b38b88788f6a"
+    }
+  ],
+  "supplementary": {
+    "actual_frames": 256,
+    "nonzero_q0_one_halving": 256,
+    "mismatches": 0,
+    "frames_sha256": "ebbf61bba36703df205750addc7489a13012efca6c997ad6526e8e0f323e5800",
+    "elf_sha256": "13bea79539d1590ba2f2b0b62a39a964617fa394818dbcf960fff61bcb9fc3a8"
+  },
+  "supplementary_oracle_source_sha256": "a97545b3d958a23afc6efeb9f4883d2e0656bc2a548fafec5f30801a3358f1b1",
+  "dynamic_coefficient_symbol_bytes": 1007,
+  "unique_frames": 2048,
+  "mutants": {
+    "mutant-add": {
+      "source_sha256": "a5295efe9e9f81a7fa562ed707e0eff15255bbaf593df6a2818458200c720f03",
+      "rc": 1,
+      "log_sha256": "460f22d364c76de65f5cc0b5aa51ae670fe6f5064a6268b5b5ebb9fb6511749d",
+      "named_goals": [
+        "goal returns, line 8 : \u27e6result \u2261 (a + b) % 257 \u00d7 result \u2264 256\u27e7 where a = args.a, b = args.b, result = (args.a + args.b) % 256"
+      ]
+    },
+    "mutant-denominator-sign": {
+      "source_sha256": "d2796d624b42cdc5d4e17674169546e615e1ebc27af59e4d3ea44422129bbe57",
+      "rc": 1,
+      "log_sha256": "2e5c878adf69dbd90cc63b27a2ddcc743945f83d9391f984c49b3d4882866f9f",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 34 : \u27e6result \u2261 (((q0 * q2) % 257 + (q0 * q2) % 257) % 257 + 257 - (q1 * q1) % 257) % 257\u27e7 where q0 = args.q0, q1 = args.q1, q2 = args.q2, result = plus-2.result"
+      ]
+    },
+    "mutant-digit": {
+      "source_sha256": "6b44193ae12eca6dee50bdc30758b16c8d5b71bb95782ef2385477031510af8f",
+      "rc": 1,
+      "log_sha256": "aee884fdca438a1e2744a293c788ebeade148763ea5e551e2067970c03b487fb",
+      "named_goals": [
+        "goal returns, line 23 : \u27e6result \u2261 (10 * r + d) % 257 \u00d7 result \u2264 256\u27e7 where r = args.r, d = args.d, result = (args.r + args.d) % 257"
+      ]
+    },
+    "mutant-halving": {
+      "source_sha256": "42a691d9ce835b9b58c385f10b7a70bdea560a9e8c2a624685510360e4a97895",
+      "rc": 1,
+      "log_sha256": "49cf8c42b81fe9809b87858f89211525a7a596feba15822152875cb4cf968c0b",
+      "named_goals": [
+        "goal loop-k-smaller, line 70 : (coefficient.loop-k-measure { args = { n = args.n; ip0 = args.ip0; ip1 = args.ip1; ip2 = args.ip2; iq0 = args.iq0; iq1 = args.iq1; iq2 = args.iq2; }; k = loop-k.k; p0 = if-k-eq0.a0; p1 = if-k-eq0-2.a1; p2 = if-k-eq0-3.a2; q0 = denominator0-b0.result; q1 = denominator1-b1.result; q2 = times-b2.result; }) < (coefficient.loop-k-measure { args = { n = args.n; ip0 = args.ip0; ip1 = args.ip1; ip2 = args.ip2; iq0 = args.iq0; iq1 = args.iq1; iq2 = args.iq2; }; k = loop-k.k; p0 = loop-k.p0; p1 = loop-k.p1; p2 = loop-k.p2; q0 = loop-k.q0; q1 = loop-k.q1; q2 = loop-k.q2; })"
+      ]
+    },
+    "mutant-inverse": {
+      "source_sha256": "aca9e24bbb34d8ae664413a2af61ef81cc9c72b35ce017a23764a1647f78547f",
+      "rc": 1,
+      "log_sha256": "19362b30fb68c70d32bf260d12552010d4173c08c3d0cbaab001efb5113acaf8",
+      "named_goals": [
+        "goal returns-then-times-eq1-clause-unnamed-2, line 59 : \u27e60 < result \u2192 (q * result) % 257 \u2261 1\u27e7 where q = args.q, result = 1"
+      ]
+    },
+    "mutant-multiply": {
+      "source_sha256": "b3228b7425c3aa4fc693768720019cb88debbd95d7c0193616d29a3c205d4ad3",
+      "rc": 1,
+      "log_sha256": "9c62f05d33cbd15e3ba81f35bf3a0c706aa709bb0ac62cdfa1f209b2bf13a940",
+      "named_goals": [
+        "goal returns, line 13 : \u27e6result \u2261 (a * b) % 257 \u00d7 result \u2264 256\u27e7 where a = args.a, b = args.b, result = (args.a + args.b) % 257"
+      ]
+    },
+    "mutant-projection-odd": {
+      "source_sha256": "6ee38335bd80b56f732f4f446807da0f941858e813121ea46b696950af394231",
+      "rc": 1,
+      "log_sha256": "9f3b1bcd18ece3b4a4cb395cdb51af30e2fbf42d1af26fadbd677b22c399aa74",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 46 : \u27e6result \u2261 ((p1 * q0) % 257 + 257 - (p0 * q1) % 257) % 257\u27e7 where p0 = args.p0, p1 = args.p1, q0 = args.q0, q1 = args.q1, result = plus.result"
+      ]
+    },
+    "mutant-subtract": {
+      "source_sha256": "608b754a5f823fd0da5788311a85907649279a7b66ddf17a95063eadc18850a8",
+      "rc": 1,
+      "log_sha256": "7adde130857cb04a5239af70375ae6e7e52f6e7b921ffe81f8f33889679ba8f0",
+      "named_goals": [
+        "goal returns, line 18 : \u27e6result \u2261 (a + 257 - b) % 257 \u00d7 result \u2264 256\u27e7 where a = args.a, b = args.b, result = (args.a + args.b) % 257"
+      ]
+    }
+  },
+  "cap": "one CPU nice19,4GiB VAS,60s/command and MemAvailable>=6291456KiB"
+}
