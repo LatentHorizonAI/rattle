@@ -1,0 +1,54 @@
+{
+  "scope": "complete 48-slot direct sm75 fixed one-warp forward+VJP normal-domain softmax, exact byte equivalence to independent assembler witness; metadata-only scaffold; no GPU execution",
+  "local_contracts": 10,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "delta": 1,
+    "scale": 1,
+    "mask": 1,
+    "score": 1
+  },
+  "semantic_mutants": {
+    "max-add": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 768,
+      "expected_length": 768,
+      "first_differing_byte": 96,
+      "sha256": "10124202ab5252e6aa7cd9d0f25203160f4e7e3d9c7b471bad946edf837060be",
+      "exact_full_text_oracle": "REJECT"
+    },
+    "vjp-sign": {
+      "local_theorem_typing_verdict_rc": 0,
+      "length": 768,
+      "expected_length": 768,
+      "first_differing_byte": 663,
+      "sha256": "dcd7edf63a67705b759d56b9ed90848534c1aff3a7e9b809926e1c19b15ddc88",
+      "exact_full_text_oracle": "REJECT"
+    }
+  },
+  "files": {
+    "warp_direct.rt": "02f4417d0a486f47262a4c3b24d01ce34f458c278e97981220ad9bf1d51f1fe4",
+    "warp_direct.theorem": "fb9d11b01073ea2c7b2389076472839316a61c1e8d24449973607f3b23d407a5",
+    "warp_direct.typing": "dbd984f9b96dd806c15c6dbc1e278c7533df8486e79b78dec53e744429152b73",
+    "warp_direct.elf": "331d244b4f2bb170921e17d4feb7435c02b82f7cfe50d90aac772d5bc3601089",
+    "warp_softmax.ptx": "dd632e8247884d3188f928ed5a1333fe92b9c7846b0a7af60e08bcaecd8d9b44",
+    "warp_softmax.cubin": "173a24ffa7c0a4be7fe283300da58b315b43bd48d370a77f1eaefbaa81d428d9",
+    "warp_softmax.disasm.txt": "e43ab8588591322b8fbddf55374742fce8e2b6a5e0626eb8e31062cb8a7edba1",
+    "direct_text.bin": "0bbe2112de6dfe7a23bcbac7a0bcb0511757ae5d0f8427299ac2f671fe2c1b1b",
+    "standalone/direct_candidate.cubin": "173a24ffa7c0a4be7fe283300da58b315b43bd48d370a77f1eaefbaa81d428d9",
+    "native_frames.json": "d758dae059ca7e044adb32220bdb5ee42a1732be1ae6b5eb97628b4cf9bf32b7",
+    "numeric_rows.json": "256d7e538fd6079cc8e3f4b01af0df2980fe904b7f22220817242a25bb5b3f7f",
+    "numeric_rows.json.gz": "01532ecb46805160fec9bd37c3a80e93aeaa827e8bac541e350f72f214cd2986"
+  },
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "nvdisasm_sha256": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078",
+  "cubin_bytes": 3368,
+  "text_bytes": 768,
+  "register_count": 15,
+  "spill_bytes": 0
+}
