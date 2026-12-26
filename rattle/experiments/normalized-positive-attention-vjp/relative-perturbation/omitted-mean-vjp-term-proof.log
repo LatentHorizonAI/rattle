@@ -1,0 +1,9 @@
+error: as printed, the two types differ only where one has `(G + G)` (expected), right after `Bound (q * (g + neg n) + neg (p * (g + neg m))) (E *`, and the other has `(G + G) + q * D` (found)
+   --> mutants/omitted-mean-vjp-term/Attention.antt:396:5
+    |
+396 |     subst (λ t. Bound t (E * (G + G) + q * D))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `neg`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Bound (q * (g + neg n) + neg (p * (g + neg m))) (E * (G + G))`, but this has type `Bound (q * (g + neg n) + neg (p * (g + neg m))) (E * (G + G) + q * D)`
+
+found 1 error
