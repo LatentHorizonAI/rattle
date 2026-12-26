@@ -1,0 +1,17 @@
+error: expected type `SL ≡ ?1 xs mode eof bytes SL SU ML MU h`, but this has type `state_sl (stream_scan state_zero xs) ≡ rawlo xs`
+    --> omit-final-mass/Attention.antt:2935:14
+     |
+2935 |     (sym l ∙ ap state_sl a ∙ rawlo_totals xs,
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      the slip may lie here, or in `sym l`, which decided the implicit argument {a} of `◌∙◌` (a path library's `sym` turns a path round)
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 2935:6)
+
+error: expected type `SU ≡ ?2 xs mode eof bytes SL SU ML MU h`, but this has type `state_su (stream_scan state_zero xs) ≡ rawhi xs`
+    --> omit-final-mass/Attention.antt:2936:14
+     |
+2936 |      sym u ∙ ap state_su a ∙ rawhi_totals xs,
+     |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      the slip may lie here, or in `sym u`, which decided the implicit argument {a} of `◌∙◌` (a path library's `sym` turns a path round)
+      here `?2` is the implicit argument {c} of `◌∙◌` (introduced at 2936:6)
+
+found 2 errors
