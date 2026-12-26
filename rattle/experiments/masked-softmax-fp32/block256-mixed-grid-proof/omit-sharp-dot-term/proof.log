@@ -1,0 +1,11 @@
+error: as printed, the two types differ only where one has `b` (expected), right after `UpperGrid (ey + q * es + (E * C + q * D)) (yi +n a +n`, and the other has `(b +n c)` (found)
+    --> omit-sharp-dot-term/Attention.antt:1399:5
+     |
+1399 |     upper_add_grid (ey + q * es) (E * C + q * D) (yi +n a) (b +n c) Q48
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌+◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `UpperGrid (ey + q * es + (E * C + q * D)) (yi +n a +n b) Q48`, but this has type `UpperGrid (ey + q * es + (E * C + q * D)) (yi +n a +n (b +n c)) Q48`
+
+found 1 error
