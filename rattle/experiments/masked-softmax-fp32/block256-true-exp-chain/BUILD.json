@@ -1,0 +1,39 @@
+{
+  "hashes": {
+    "row_cert.rt": "89bc1a8d1dcc63517bcbdfe44c500ba66426f8e94e1e2b0d72f407cdbb5b2528",
+    "row_cert.elf": "71e45c249182d6b10056ecf4c72692fb63c8f97b6da044200e56ac6a52732cb5",
+    "row_cert.theorem": "2a5f34427578748f97ea8e576618975950ba8c93412339e7e89f2fd51c52c7fa",
+    "row_cert.typing": "5ed23fae04b7ee337e7e6928a5fc408a4e9da9fd93877f508f066b731ef87d61",
+    "chain.py": "69aab032cc0d2dfb515d7b5e3d30a300d5933540d838acbc583b31e18470c21d",
+    "chain_frames.json": "e3c3c2f6c5c2adb0e45ad9dcc6dfd7b7bc5d7a2aa6f34b61febd2811000e1f48",
+    "chain_certificates.json": "16f585c70d7ebcc11b826f553f690f253d7847da317493103c4dce1df51c2fc7",
+    "chain.json": "085fe234caa9eb7c446c0f94cff4ad60f7c4c1e0681c377e3b141cfd09383b23",
+    "ExpRefine.antt": "0b748050978d8990b0442189a06b899b2716a7567aa986794f3c17a4ec7d7cf8",
+    "SharpGrid.antt": "39bf9a8e8c5e0af43fa51cd09fa164cbc8791e2468fb0c47f809bebff9de7cc2",
+    "exp.elf": "a878bdcc3eaf2a0cb0e5d0e1bc489f2ec73aa1dd685c2f8090cc0e15fcf6da69",
+    "sharp.elf": "b74ceb1ae682f4d1f9f10622e827bed472fe45ab5297a00f81e8097f4322ed65",
+    "prior_replay.py": "d42ac21e4f09dbe7b7e681dc7572186bb6034aa4820ef543d1e4dda18b232885",
+    "replay_rows.json": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "semantic-complement/row_cert.elf": "46dc1d28c89c65299b6c89bb93ab4f1c6b37467ee5f054eb96882d98d570b1ed"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "lower-order": 1,
+    "complement-order": 1,
+    "missing-anchor": 1,
+    "unit-ratio": 1
+  },
+  "semantic_complement_local": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "independent_oracle": "rejected"
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}

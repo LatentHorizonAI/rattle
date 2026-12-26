@@ -1,0 +1,78 @@
+error: `probability` has goals that its tactic doesn't prove
+  --> <stage>/mutant-complement-order.rt:67:1
+   |
+67 | pub fn probability(l:u64,u:u64,L:u64,U:u64,up:bool)->u64
+   | ^
+      this-call : ThisCall
+      args : { l : ℕ; u : ℕ; L : ℕ; U : ℕ; up : Bool; }
+      ranges : { l : args.l < (2 ^ 64); u : args.u < (2 ^ 64); L : args.L < (2 ^ 64); U : args.U < (2 ^ 64); }
+      after-if-l-u-2 : { branch :
+      | inl way
+        after-if-l-u-3 : { branch :
+        | inl way
+          if-l-u : { is : args.u < args.l; }
+        | inr way
+          if-l-u : { is : args.l ≤ args.u; }
+          if-u-gt281474976710656 : { is : 281474976710656 < args.u; }
+        }
+      | inr way
+        if-l-u : { is : args.l ≤ args.u; }
+        if-u-gt281474976710656 : { is : args.u ≤ 281474976710656; }
+        if-U-gt71776119061217280 : { is : 71776119061217280 < args.U; }
+      }
+      -- no longer known: after-if-l-u-2
+      if-l-u : { is : args.l ≤ args.u; }
+      if-u-gt281474976710656 : { is : args.u ≤ 281474976710656; }
+      if-U-gt71776119061217280 : { is : args.U ≤ 71776119061217280; }
+    goal overflow_add-l, line 74 : (args.l + args.L) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.l known.args.L) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.args.l` = `1`
+      -- `known.args.L` = `18446744073709551615`, `known.args.u` = `1`, `known.args.U` = `0`
+      if-l-lt281474976710656 : { is : (args.l + args.L) < 281474976710656; }
+      -- no longer known: if-l-lt281474976710656
+      if-l-lt281474976710656 : { is : 281474976710656 ≤ (args.l + args.L); }
+      if-up : { is : args.up ≡ true; }
+    goal overflow_add-d, line 75 : (args.u + args.L) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.u known.args.L) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.args.u`
+      -- = `281474976710656`, `known.args.L` = `18446462598732840960`, `known.args.up` = `std.Bool.true`, `known.args.l` = `0`, `known.args.U` = `0`
+      -- no longer known: if-up
+      if-up : { is : args.up ≡ false; }
+      -- no longer known: if-up
+      if-up : { d : ℕ; branch :
+      | inl way
+        if-up : { is : args.up ≡ true; }
+        d : { result : ℕ; is : d.result ≡ args.u + args.L; range : d.result < (2 ^ 64); }
+        d-is : if-up.d ≡ d.result
+      | inr way
+        if-up : { is : args.up ≡ false; }
+        d : { result : ℕ; is : d.result ≡ args.l + args.U; range : d.result < (2 ^ 64); }
+        d-is : if-up.d ≡ d.result
+      }
+      ranges-if-up : { d : if-up.d < (2 ^ 64); }
+      if-up-2 : { n : ℕ; branch :
+      | inl way
+        if-up-2 : { is : args.up ≡ true; }
+        n-is : if-up-2.n ≡ args.u
+      | inr way
+        if-up-2 : { is : args.up ≡ false; }
+        n-is : if-up-2.n ≡ args.l
+      }
+      ranges-if-up-2 : { n : if-up-2.n < (2 ^ 64); }
+    goal ratio48-requires, line 77 : ⟦n ≤ 281474976710656 × n ≤ d × 0 < d × d ≤ 72057594037927936⟧ where n = if-up-2.n, d = if-up.d
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.if-up.d 72057594037927936`, at `known.if-up.d` = `72057594037927937`, `known.args.L` = `72057594037927937`, `known.args.up` = `std.Bool.true`, `known.if-up-2.n` = `0`, `known.args.l` = `0`, `known.args.U` = `0`, `known.args.u` = `0`
+      ratio48 : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 281474976710656; n ≡ 0 → result ≡ 0; n ≡ d → result ≡ 281474976710656⟧ where n = if-up-2.n, d = if-up.d, result = ratio48.result; range : ratio48.result < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 77 : ⟦U < L → result ≡ 9223372036854775808⟧ where L = args.L, U = args.U, result = ratio48.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.ratio48.result 9223372036854775808`, at `known.ratio48.result` = `0`, `known.args.L` = `1`, `known.if-up-2.n` = `281474976710655`, `known.if-up.d` = `281474976710656`, `known.args.l` = `281474976710655`, `known.args.u` = `281474976710655`, `known.args.up` = `std.Bool.true`, `known.args.U` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use probability-overflow_add-l-goal
+      pub probability-overflow_add-l {𝓁} : probability-overflow_add-l-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      probability-overflow_add-l known = grind_qf
+
+found 1 error

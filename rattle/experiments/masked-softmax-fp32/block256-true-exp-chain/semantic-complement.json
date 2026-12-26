@@ -1,0 +1,16 @@
+{
+  "frame_hex": "000000800000000000000080000000000000010000000000000002000000000000",
+  "correct": [
+    56294995342131,
+    93824992236886
+  ],
+  "mutant": [
+    56294995342131,
+    56294995342132
+  ],
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "46dc1d28c89c65299b6c89bb93ab4f1c6b37467ee5f054eb96882d98d570b1ed",
+  "reason": "upper ratio must divide by lower complementary mass; independent exact 1/3 feasible point refutes 1/5 upper"
+}

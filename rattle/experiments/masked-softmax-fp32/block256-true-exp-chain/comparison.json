@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "prior_ideal_point_q48": 0.0,
+    "true_exp_interval_q48": 0.0,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 0.0
+  },
+  {
+    "id": 1,
+    "prior_ideal_point_q48": 0.0,
+    "true_exp_interval_q48": 0.0,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 0.0
+  },
+  {
+    "id": 2,
+    "prior_ideal_point_q48": 0.00012111663818359375,
+    "true_exp_interval_q48": 0.00012111663818359375,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 0.00012111663818359375
+  },
+  {
+    "id": 3,
+    "prior_ideal_point_q48": 7.450587702351186e-09,
+    "true_exp_interval_q48": 7.450587702351186e-09,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 2.6276837630748884e-24
+  },
+  {
+    "id": 4,
+    "prior_ideal_point_q48": 1.0658141036401503e-14,
+    "true_exp_interval_q48": 1.0658141036401503e-14,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 5.473822126268817e-48
+  },
+  {
+    "id": 5,
+    "prior_ideal_point_q48": 0.0,
+    "true_exp_interval_q48": 0.0,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 0.0
+  },
+  {
+    "id": 6,
+    "prior_ideal_point_q48": 0.0,
+    "true_exp_interval_q48": 0.0,
+    "widening": 0.0,
+    "independent_true_gradient_error_upper": 0.0
+  },
+  {
+    "id": 7,
+    "prior_ideal_point_q48": 0.044414347906776896,
+    "true_exp_interval_q48": 0.044414409288858536,
+    "widening": 6.138208163974923e-08,
+    "independent_true_gradient_error_upper": 0.009614879506818547
+  },
+  {
+    "id": 8,
+    "prior_ideal_point_q48": 0.03458124765741033,
+    "true_exp_interval_q48": 0.034581284254542766,
+    "widening": 3.659713243564511e-08,
+    "independent_true_gradient_error_upper": 0.014699446078727094
+  },
+  {
+    "id": 9,
+    "prior_ideal_point_q48": 0.012559367509268782,
+    "true_exp_interval_q48": 0.012559382590083601,
+    "widening": 1.508081481915724e-08,
+    "independent_true_gradient_error_upper": 0.005133484768320754
+  },
+  {
+    "id": 10,
+    "prior_ideal_point_q48": 0.031728485588136124,
+    "true_exp_interval_q48": 0.03172850832409324,
+    "widening": 2.2735957116992722e-08,
+    "independent_true_gradient_error_upper": 0.008781021869901864
+  },
+  {
+    "id": 11,
+    "prior_ideal_point_q48": 0.025855969836868553,
+    "true_exp_interval_q48": 0.025856011552200187,
+    "widening": 4.1715331633440655e-08,
+    "independent_true_gradient_error_upper": 0.0045886581401332815
+  }
+]

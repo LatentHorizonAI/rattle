@@ -1,0 +1,26 @@
+error: `ratio48` has goals that its tactic doesn't prove
+ --> <stage>/mutant-unit-ratio.rt:5:1
+  |
+5 | pub fn ratio48(n:u64,d:u64,up:bool)->u64
+  | ^
+      this-call : ThisCall
+      args : { n : ℕ; d : ℕ; up : Bool; }
+      requires : ⟦n ≤ 281474976710656 × n ≤ d × 0 < d × d ≤ 72057594037927936⟧ where n = args.n, d = args.d
+      ranges : { n : args.n < (2 ^ 64); d : args.d < (2 ^ 64); }
+      if-n-eq0 : { is : args.n ≡ 0; }
+      -- no longer known: if-n-eq0
+      if-n-eq0 : { is : ¬ (args.n ≡ 0); }
+      if-n-d : { is : args.n ≡ args.d; }
+    goal returns-then-n-d-clause-unnamed-4, line 13 : ⟦n ≡ d → result ≡ 281474976710656⟧ where n = args.n, d = args.d, result = 0
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ {A = Prim.Native.Nat.ℕ} 0 281474976710656`, at `known.args.n` = `1`, `known.args.d` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use ratio48-returns-then-n-d-clause-unnamed-4-goal
+      pub ratio48-returns-then-n-d-clause-unnamed-4 {𝓁} : ratio48-returns-then-n-d-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ratio48-returns-then-n-d-clause-unnamed-4 known = grind_qf
+
+found 1 error

@@ -1,0 +1,7 @@
+error: `l+L` is not in scope: it was read as one name; if the `+` in it belongs to the operator in scope, write `l + L`
+  --> <stage>/row_cert.rt:71:65
+   |
+71 |  ensures {u ≤ 281474976710656 × L ≤ 71776119061217280 × l ≤ u × l+L < 281474976710656 → result ≡ 9223372036854775808}
+   |                                                                 ^^^
+
+found 1 error
