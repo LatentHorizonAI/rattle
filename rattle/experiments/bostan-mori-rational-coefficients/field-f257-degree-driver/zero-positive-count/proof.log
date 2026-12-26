@@ -1,0 +1,28 @@
+error: expected type `bit_lower (count_steps (suc f) (suc n)) ≤ suc n`, but this has type `pow2 (count_steps f (half (suc n))) ≤ suc n`
+    --> <workspace>/f257-degree-driver.nTHKIm/zero-positive-count/Field.antt:1783:6
+     |
+1783 |     (lower_lift n (count_steps f (half (suc n))) ih.0,
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `bit_lower (count_steps f (half (suc n))) ≤ suc n` (expected) and `pow2 (count_steps f (half (suc n))) ≤ suc n` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `count_steps f (half (suc n))` computes no further: `count_steps` matches on `f`; `half (suc n)` is stuck on `n`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> <workspace>/f257-degree-driver.nTHKIm/zero-positive-count/Field.antt:1784:6
+     |
+1784 |      grind_qf (ih.1, split_exact (suc n), idx_closed (half (suc n)) (parity_nat (parity_bit (suc n))),parity_bound (parity_bit (suc n))))
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `suc n < pow2 (count_steps (suc f) (suc n))`, at `pow2 (count_steps f (half (suc n)))` = `1`, `f` = `0`, `n` = `0`, `half (suc n)` = `0`, `count_steps f (half (suc n))` = `0`, `parity_bit (suc n)` = `true`, `parity_nat (parity_bit (suc n))` = `1`, `idx (half (suc n)) (parity_nat (parity_bit (suc n)))` = `1`,
+        `bit_lower (count_steps f (half (suc n)))` = `0`, `parity_bit n` = `false`, `half n` = `0`. It knows nothing more about `count_steps f (half (suc n))`
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+    --> <workspace>/f257-degree-driver.nTHKIm/zero-positive-count/Field.antt:1863:5
+     |
+1863 |     grind_qf (ih,degree_cap_preserved p q side,step_terms_bound p q side,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `F257`, `degree_step_p p q (parity_bit (suc n))`, `degree_step_q q`. By the other facts alone, the goal fails, where it asks for `(counted_degree (suc f) p q (suc n)).1 ≤ count_steps (suc f) (suc n) * per_step_cap (degree_cap p q)`
+      at `count_steps f h * (max (length p) (length q) * suc (max (length p) (length q)) + max (length p) (length q) * max (length p) (length q))` = `0`
+      `max (length p) (length q) * suc (max (length p) (length q))` = `1`, `max (length p) (length q) * max (length p) (length q)` = `0`, `(counted_degree f (degree_step_p p q side) (degree_step_q q) h).1`
+      = `0`, `projection_terms (degree_cap p q) (parity_nat side)` = `1`, `projection_terms (length q) 0` = `0`, `length p` = `1`, `max (length p) (length q)` = `1`, `side` = `true`, `parity_nat side` = `1`, `n` = `0`, `length q` = `0`, and 14 more terms
+
+found 3 errors
