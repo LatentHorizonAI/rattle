@@ -1,0 +1,40 @@
+error: expected type `actual_input_address X Y t ≡ X + t * 8`, but this has type `actual_input_address X Y t ≡ actual_input_address X Y t`
+    --> mutant-wrong-output-stride.antt:2059:26
+     |
+2059 | input_address256 X Y t = refl
+     |                          ^^^^
+      computed as far as they go, the two types are `Path ℕ (X + t * 4) (X + t * 8)` (expected) and `Path ℕ (X + t * 4) (X + t * 4)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+error: expected type `actual_output_address X Y t ≡ Y + t * 8`, but this has type `actual_output_address X Y t ≡ actual_output_address X Y t`
+    --> mutant-wrong-output-stride.antt:2061:27
+     |
+2061 | output_address256 X Y t = refl
+     |                           ^^^^
+      computed as far as they go, the two types are `Path ℕ (Y + t * 4) (Y + t * 8)` (expected) and `Path ℕ (Y + t * 4) (Y + t * 4)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+error: computed as far as they go, the two types differ only where one has `8` (expected) and the other has `4` (found)
+    --> mutant-wrong-output-stride.antt:2239:36
+     |
+2239 | actual_loaded X Y mem ex rc w l = (refl,refl)
+     |                                    ^^^^
+      as printed, the two types differ only where one has `score256 X mem (w * 32 + l)` (expected), right after `(afterL X Y mem ex rc).values 2 w l ≡`
+      and the other has `(afterL X Y mem ex rc).values 2 w l` (found)
+      `ℚ` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌*◌`, `◌+◌` (of `Prim.Native.Nat`) do not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside
+        it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `(afterL X Y mem ex rc).values 2 w l ≡ score256 X mem (w * 32 + l)`, but this has type `(afterL X Y mem ex rc).values 2 w l ≡ (afterL X Y mem ex rc).values 2 w l`
+
+error: as printed, the two types differ only where one has `grad256 X mem (w * 32 + l)` (expected), right after `(afterL X Y mem ex rc).values 3 w l ≡`
+    --> mutant-wrong-output-stride.antt:2239:41
+     |
+2239 | actual_loaded X Y mem ex rc w l = (refl,refl)
+     |                                         ^^^^
+      and the other has `(afterL X Y mem ex rc).values 3 w l` (found)
+      `ℚ` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌*◌`, `◌+◌` (of `Prim.Native.Nat`) do not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside
+        it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `(afterL X Y mem ex rc).values 3 w l ≡ grad256 X mem (w * 32 + l)`, but this has type `(afterL X Y mem ex rc).values 3 w l ≡ (afterL X Y mem ex rc).values 3 w l`
+
+found 4 errors
