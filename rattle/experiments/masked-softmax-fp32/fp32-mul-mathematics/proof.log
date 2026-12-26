@@ -1,0 +1,9 @@
+error: expected type `16777216 * pow2 (be + 148) ≡ 8388608 * pow2 (suc be + 148)`, but this has type `8388608 * pow2 (suc (be + 148)) ≡ ?1 be lo hi`
+   --> Rne.antt:611:5
+    |
+611 |     ap (λ t. 8388608 * t) (sym (ap pow2 e)) ∙ grind_qf
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 611:5)
+
+found 1 error
