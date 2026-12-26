@@ -1,0 +1,38 @@
+{
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "bad-inverse-witness": {
+      "source_sha256": "10806be2321ad9fefe97105e59e1711f702be5ba77e9a37b67b3232ddeb7c0a1",
+      "theorem_rc": 1
+    },
+    "bad-multiplier": {
+      "source_sha256": "20b84ac3e8196b2d9f5c217e846b75b0325ac78d7bf020f18649b2bfffd43492",
+      "theorem_rc": 1
+    },
+    "wrong-square-zero": {
+      "source_sha256": "695ee39f32fd04bad13899eb012e047c952fb5d8fab56ac17702cc701d925fe8",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "all_canonical_pairs": 66049,
+    "exact_inverse_witnesses": 256,
+    "native_runtime": false,
+    "seeded_triples": 4096,
+    "wrong_controls": 3
+  },
+  "peer_native_source": "005748cbe1cdeac328937964798889f3501ee3a8bdc5bde6a4f55acfbb088d68",
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "source": "45279b04da64d337d5da4f6e4cb22a0df587a64d43f91ea3c2cf35f82bf7b6ac",
+  "theorem": "843a716af3ef206eb5fabdf8f28fff311c8465daddb82012dc9ac6fd16c29b0c",
+  "typing": "3693aadbb8c6802b5c034622b4a8192302fbd3aa0aaa37112c4902415c8cedda",
+  "verdict_elf": "15cc3f401c52d7413788c162098164bb0519e56d246577a38be0941b3de64f78"
+}
