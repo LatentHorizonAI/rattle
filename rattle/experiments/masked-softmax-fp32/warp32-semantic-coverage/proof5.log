@@ -1,0 +1,9 @@
+error: write the implicit argument {y} of `ap` at 515:5, which no tactic chooses; give that argument by adding `{y = …}` after the arguments that come before it in `ap`'s type (not straight after `ap`)
+   --> Butterfly.antt:515:29
+    |
+515 |     ap (range_sum f start) (grind_qf) ∙ ap (λ t. f t +q range_sum f start (m + n)) index
+    |                             ^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {y} of `ap`)
+
+found 1 error
