@@ -1,0 +1,16 @@
+error: expected type `IsGcd (terminal_gcd (pairs_run 128 (a, b))) a b`, but this has type `IsGcd (pairs_run 128 (a, b)).0 a b`
+   --> <workspace>/div128-math-v2.0O6ViY/wrong-gcd-terminal/Field.antt:329:59
+    |
+329 |       subst (λ t. IsGcd t a b) (sym (ap terminal_gcd eq)) h.1)
+    |                                                           ^^^
+      what the two types compute to is not shown, because one could not be computed (found: computing it took more than 200000 steps)
+      the slip may lie here, or in `sym (ap terminal_gcd eq)`, which decided the implicit argument {x} of `subst`
+
+error: change the statement, or bring in a hypothesis that makes it hold — `grind_qf`: the goal does not follow.
+   --> <workspace>/div128-math-v2.0O6ViY/wrong-gcd-terminal/Field.antt:332:31
+    |
+332 | gcd_terminal_counterexample = grind_qf
+    |                               ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `terminal_gcd (ones_run 256 (48, 18)) ≡ 6`
+
+found 2 errors
