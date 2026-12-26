@@ -1,0 +1,27 @@
+{
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "45fe6f1f46939d74cf00ea6713ff5f69fcc408b82b5a82ffa0adc74cb3ef7583",
+  "cases": [
+    {
+      "frame_sha256": "0204eae35daeef803c8634f734b2f11a457fda4090fa9e5200b7e3d466c6f108",
+      "correct_rc": 1,
+      "mutant_rc": 0,
+      "mutant_output": "000000f0070000000300000000000000"
+    },
+    {
+      "frame_sha256": "732965ee61347855ffde1f3b83513d74805b904c9923995a06d286525a4bfd23",
+      "correct_rc": 1,
+      "mutant_rc": 0,
+      "mutant_output": "000000f0070000000300000000000000"
+    },
+    {
+      "frame_sha256": "43921692232ff87dbfe6c41346741659093a69c7ae360e5578b84e056056ac76",
+      "correct_rc": 1,
+      "mutant_rc": 0,
+      "mutant_output": "000000f0070000000300000000000000"
+    }
+  ],
+  "scope": "local selection contracts do not establish main binding equality; independent host also rejects noncanonical tags"
+}

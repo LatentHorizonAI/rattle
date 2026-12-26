@@ -1,0 +1,72 @@
+error: `distance` has goals that its tactic doesn't prove
+ --> <stage>/mutant-bad-low-limb.rt:5:1
+  |
+5 | pub fn distance(hi:u64,lo:u64,ep:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { hi : ℕ; lo : ℕ; ep : ℕ; }
+      ranges : { hi : args.hi < (2 ^ 64); lo : args.lo < (2 ^ 64); ep : args.ep < (2 ^ 64); }
+      after-if-hi-gt36028797018963968-2 : { branch :
+      | inl way
+        after-if-hi-gt36028797018963968-3 : { branch :
+        | inl way
+          if-hi-gt36028797018963968 : { is : 36028797018963968 < args.hi; }
+        | inr way
+          if-hi-gt36028797018963968 : { is : args.hi ≤ 36028797018963968; }
+          if-ep-gt36028797018963968 : { is : 36028797018963968 < args.ep; }
+        }
+      | inr way
+        if-hi-gt36028797018963968 : { is : args.hi ≤ 36028797018963968; }
+        if-ep-gt36028797018963968 : { is : args.ep ≤ 36028797018963968; }
+        if-lo-ge33554432 : { is : 33554432 ≤ args.lo; }
+      }
+      -- no longer known: after-if-hi-gt36028797018963968-2
+      if-hi-gt36028797018963968 : { is : args.hi ≤ 36028797018963968; }
+      if-ep-gt36028797018963968 : { is : args.ep ≤ 36028797018963968; }
+      if-lo-ge33554432 : { is : args.lo < 33554432; }
+      if-hi-ep : { is : args.ep ≤ args.hi; }
+      d : { result : ℕ; is : d.result ≡ args.hi - args.ep; range : d.result < (2 ^ 64); }
+      if-d-gt17179869184 : { is : 17179869184 < d.result; }
+      -- no longer known: if-d-gt17179869184
+      if-d-gt17179869184 : { is : d.result ≤ 17179869184; }
+      x : { result : ℕ; is : x.result ≡ (d.result * 16777216) + args.lo; range : x.result < (2 ^ 64); }
+      if-x-gt288230376151711744 : { is : 288230376151711744 < x.result; }
+      -- no longer known: if-hi-ep, d, if-d-gt17179869184, x, if-x-gt288230376151711744
+      if-hi-ep : { is : args.hi < args.ep; }
+      d : { result : ℕ; is : d.result ≡ args.ep - args.hi; range : d.result < (2 ^ 64); }
+      if-d-gt17179869184-else-hi-ep : { is : 17179869184 < d.result; }
+      -- no longer known: if-d-gt17179869184-else-hi-ep
+      if-d-gt17179869184-else-hi-ep : { is : d.result ≤ 17179869184; }
+    goal overflow_sub-result, line 17 : args.lo ≤ (d.result * 16777216)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.lo (Prim.Native.Nat.◌*◌ known.d.result 16777216)`, at `known.args.lo` = `16777217`
+      -- `known.d.result` = `1`, `known.args.ep` = `1`, `Prim.Native.Nat.◌-◌ known.args.ep known.args.hi` = `1`, `known.args.hi` = `0`
+      -- no longer known: if-hi-ep, d, if-d-gt17179869184-else-hi-ep
+      if-hi-ep : { value : ℕ; branch :
+      | inl way
+        if-hi-ep : { is : args.ep ≤ args.hi; }
+        d : { result : ℕ; is : d.result ≡ args.hi - args.ep; range : d.result < (2 ^ 64); }
+        if-d-gt17179869184 : { is : d.result ≤ 17179869184; }
+        x : { result : ℕ; is : x.result ≡ (d.result * 16777216) + args.lo; range : x.result < (2 ^ 64); }
+        if-x-gt288230376151711744 : { is : x.result ≤ 288230376151711744; }
+        value-is : if-hi-ep.value ≡ x.result
+      | inr way
+        if-hi-ep : { is : args.hi < args.ep; }
+        d : { result : ℕ; is : d.result ≡ args.ep - args.hi; range : d.result < (2 ^ 64); }
+        if-d-gt17179869184-else-hi-ep : { is : d.result ≤ 17179869184; }
+        value-is : if-hi-ep.value ≡ (d.result * 16777216) - args.lo
+      }
+      ranges-if-hi-ep : { value : if-hi-ep.value < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 18 : ⟦16777216 ≤ lo → result ≡ 9223372036854775808⟧ where lo = args.lo, result = if-hi-ep.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-hi-ep.value 9223372036854775808`, at `known.if-hi-ep.value` = `16777216`, `known.args.lo` = `16777216`, `known.args.ep` = `0`, `known.args.hi` = `0`, `Prim.Native.Nat.◌-◌ known.args.hi known.args.ep` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use distance-overflow_sub-result-goal
+      pub distance-overflow_sub-result {𝓁} : distance-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      distance-overflow_sub-result known = grind_qf
+
+found 1 error

@@ -1,0 +1,79 @@
+error: `choose` has goals that its tactic doesn't prove
+  --> <stage>/mutant-allow-none.rt:32:1
+   |
+32 | pub fn choose(dv:u64,sv:u64,d:u64,s:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { dv : ℕ; sv : ℕ; d : ℕ; s : ℕ; }
+      ranges : { dv : args.dv < (2 ^ 64); sv : args.sv < (2 ^ 64); d : args.d < (2 ^ 64); s : args.s < (2 ^ 64); }
+      after-if-dv-gt1-2 : { branch :
+      | inl way
+        after-if-dv-gt1-3 : { branch :
+        | inl way
+          after-if-dv-gt1-4 : { branch :
+          | inl way
+            if-dv-gt1 : { is : 1 < args.dv; }
+          | inr way
+            if-dv-gt1 : { is : args.dv ≤ 1; }
+            if-sv-gt1 : { is : 1 < args.sv; }
+          }
+        | inr way
+          if-dv-gt1 : { is : args.dv ≤ 1; }
+          if-sv-gt1 : { is : args.sv ≤ 1; }
+          if-d-gt288230376151711744 : { is : 288230376151711744 < args.d; }
+        }
+      | inr way
+        if-dv-gt1 : { is : args.dv ≤ 1; }
+        if-sv-gt1 : { is : args.sv ≤ 1; }
+        if-d-gt288230376151711744 : { is : args.d ≤ 288230376151711744; }
+        if-s-gt288230376151711744 : { is : 288230376151711744 < args.s; }
+      }
+      -- no longer known: after-if-dv-gt1-2
+      if-dv-gt1 : { is : args.dv ≤ 1; }
+      if-sv-gt1 : { is : args.sv ≤ 1; }
+      if-d-gt288230376151711744 : { is : args.d ≤ 288230376151711744; }
+      if-s-gt288230376151711744 : { is : args.s ≤ 288230376151711744; }
+      after-if-dv-eq0-2 : { branch :
+      | inl way
+        if-dv-eq0 : { is : args.dv ≡ 0; }
+        if-d-ne0 : { is : ¬ (args.d ≡ 0); }
+      | inr way
+        not-then-dv-eq0 : { branch :
+        | inl way
+          if-dv-eq0 : { is : ¬ (args.dv ≡ 0); }
+        | inr way
+          if-dv-eq0 : { is : args.dv ≡ 0; }
+          if-d-ne0 : { is : args.d ≡ 0; }
+        }
+        if-sv-eq0 : { is : args.sv ≡ 0; }
+        if-s-ne0 : { is : ¬ (args.s ≡ 0); }
+      }
+      -- no longer known: after-if-dv-eq0-2
+      not-then-dv-eq0 : { branch :
+      | inl way
+        if-dv-eq0 : { is : ¬ (args.dv ≡ 0); }
+      | inr way
+        if-dv-eq0 : { is : args.dv ≡ 0; }
+        if-d-ne0 : { is : args.d ≡ 0; }
+      }
+      not-then-sv-eq0 : { branch :
+      | inl way
+        if-sv-eq0 : { is : ¬ (args.sv ≡ 0); }
+      | inr way
+        if-sv-eq0 : { is : args.sv ≡ 0; }
+        if-s-ne0 : { is : args.s ≡ 0; }
+      }
+      if-dv-eq0-2 : { is : args.dv ≡ 0; }
+    goal returns-then-dv-eq0-clause-unnamed-2, line 42 : ⟦dv ≡ 0 × sv ≡ 0 → result ≡ 9223372036854775808⟧ where dv = args.dv, sv = args.sv, result = args.s
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.s 9223372036854775808`, at `known.args.s` = `0`, `known.args.dv` = `0`, `known.args.sv` = `0`, `known.args.d` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use choose-returns-then-dv-eq0-clause-unnamed-2-goal
+      pub choose-returns-then-dv-eq0-clause-unnamed-2 {𝓁} : choose-returns-then-dv-eq0-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      choose-returns-then-dv-eq0-clause-unnamed-2 known = grind_qf
+
+found 1 error

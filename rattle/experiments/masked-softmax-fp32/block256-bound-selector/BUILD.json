@@ -1,0 +1,37 @@
+{
+  "hashes": {
+    "row_cert.rt": "24c00e276090470594defdf02fff5e4dbcc5be2daeead80fb60a92c4138545e3",
+    "row_cert.elf": "59db39e1138323c4b3a129779e7ab7c65f48fa9605a1a56fd80b907fab742c1a",
+    "row_cert.theorem": "2e4c845cd8a68c7316a4fe6824b275f0d2b85248acab787924744eec53aebcfe",
+    "row_cert.typing": "8e53055cdab9ecf42930b3edd2940a364fe3149e9d62087112e173c8aaaef0d2",
+    "selector.py": "4011423ea79d68283f6ecf6b2393b9007f73e0d1173f4dd8ec0eda745790ef4c",
+    "selector_frames.json": "f43b9057f227fb3dbca88a0a40c86b90cca7a68b755abbdc7784723501afca81",
+    "selector.json": "b06f70499dd64e8eab7f150208b73cbd7e93e89f5d97845799899a8e6b5b7c1d",
+    "StreamProof.antt": "be53b9ac6442550e51461c2251a70bf2f753424a806860643b920e6d55dcb26a",
+    "row_frames.json": "6d00c759e3f5edc135cc955d2777aa0d8b4fdb3b6e485efab2a017f3e39dccee",
+    "sharp_center_frames.json": "3baa72471e77cad1001789ea9a1a05152b3e3984b2610df5689d98c4e715a4dc",
+    "replay_rows.json": "9ce01aa0ce69d1f536bdb91ee70665329800c03013e799524342a0b3e68e8279",
+    "chain_certificates.json": "16f585c70d7ebcc11b826f553f690f253d7847da317493103c4dce1df51c2fc7",
+    "semantic-omit-binding/row_cert.elf": "45fe6f1f46939d74cf00ea6713ff5f69fcc408b82b5a82ffa0adc74cb3ef7583"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "bad-low-limb": 1,
+    "reversed-vjp": 1,
+    "choose-max": 1,
+    "allow-none": 1
+  },
+  "semantic_omit_binding_local": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "independent_oracle": "rejected three mismatched tags"
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}

@@ -1,0 +1,59 @@
+error: `direct` has goals that its tactic doesn't prove
+  --> <stage>/mutant-reversed-vjp.rt:21:1
+   |
+21 | pub fn direct(vl:u64,ll:u64,vu:u64,lu:u64,yl:u64,yu:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { vl : ℕ; ll : ℕ; vu : ℕ; lu : ℕ; yl : ℕ; yu : ℕ; }
+      ranges : { vl : args.vl < (2 ^ 64); ll : args.ll < (2 ^ 64); vu : args.vu < (2 ^ 64); lu : args.lu < (2 ^ 64); yl : args.yl < (2 ^ 64); yu : args.yu < (2 ^ 64); }
+      after-if-vl-vu-2 : { branch :
+      | inl way
+        if-vl-vu : { is : args.vu < args.vl; }
+      | inr way
+        if-vl-vu : { is : args.vl ≤ args.vu; }
+        if-vl-vu-else-vl-vu : { is : args.vl ≡ args.vu; }
+        if-ll-lu : { is : args.lu < args.ll; }
+      }
+      -- no longer known: after-if-vl-vu-2
+      if-vl-vu : { is : args.vl ≤ args.vu; }
+      not-then-vl-vu : { branch :
+      | inl way
+        if-vl-vu-else-vl-vu : { is : ¬ (args.vl ≡ args.vu); }
+      | inr way
+        if-vl-vu-else-vl-vu : { is : args.vl ≡ args.vu; }
+        if-ll-lu : { is : args.ll ≤ args.lu; }
+      }
+      distance-a : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 288230376151711744; 16777216 ≤ lo → result ≡ 9223372036854775808⟧ where lo = args.ll, result = distance-a.result; range : distance-a.result < (2 ^ 64); }
+      distance-b : { result : ℕ; ensures : ⟦value : result ≤ 9223372036854775808; result < 9223372036854775808 → result ≤ 288230376151711744; 16777216 ≤ lo → result ≡ 9223372036854775808⟧ where lo = args.lu, result = distance-b.result; range : distance-b.result < (2 ^ 64); }
+      after-if-a-gt288230376151711744-2 : { branch :
+      | inl way
+        if-a-gt288230376151711744 : { is : 288230376151711744 < distance-a.result; }
+      | inr way
+        if-a-gt288230376151711744 : { is : distance-a.result ≤ 288230376151711744; }
+        if-b-gt288230376151711744 : { is : 288230376151711744 < distance-b.result; }
+      }
+      -- no longer known: after-if-a-gt288230376151711744-2
+      if-a-gt288230376151711744 : { is : distance-a.result ≤ 288230376151711744; }
+      if-b-gt288230376151711744 : { is : distance-b.result ≤ 288230376151711744; }
+      if-a-b : { value : ℕ; branch :
+      | inl way
+        if-a-b : { is : distance-b.result < distance-a.result; }
+        value-is : if-a-b.value ≡ distance-a.result
+      | inr way
+        if-a-b : { is : distance-a.result ≤ distance-b.result; }
+        value-is : if-a-b.value ≡ distance-b.result
+      }
+      ranges-if-a-b : { value : if-a-b.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 29 : ⟦yu < yl → result ≡ 9223372036854775808⟧ where yl = args.yl, yu = args.yu, result = if-a-b.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-a-b.value 9223372036854775808`, at `known.if-a-b.value` = `1`, `known.args.yl` = `1`, `known.distance-a.result` = `1`, `known.args.vu` = `1`, `known.args.yu` = `0`, `known.distance-b.result` = `0`, `known.args.vl` = `0`, `known.args.ll` = `0`, `known.args.lu` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use direct-returns-clause-unnamed-2-goal
+      pub direct-returns-clause-unnamed-2 {𝓁} : direct-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      direct-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
