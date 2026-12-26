@@ -1,0 +1,9 @@
+error: expected type `s1 op f l ≡ g1 op f 0`, but this has type `step 1 op (s2 op f) l ≡ g1 op f 0`
+   --> mutants/omitted-stage/Butterfly.antt:241:9
+    |
+241 |         step_canonical 1 l op (s2 op f) (g2 op f) h g c (canonical2 op f c)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `f l` (expected) and the other has `op (f l) (f (◌+◌ (◌+◌ (◌*◌ (◌/◌ l 32) 32) (◌%◌ l 16)) (◌*◌ 16 (◌-◌ 1 (◌%◌ (◌/◌ l 16) 2)))))`
+      (found)
+
+found 1 error
