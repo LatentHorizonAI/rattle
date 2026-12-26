@@ -1,0 +1,7 @@
+error: `grind_qf`: the goal does not follow. The hypotheses hold, and the goal fails, where it asks for `⊥`, at `exp` = `253`; change the statement, or bring in a hypothesis that rules out the values shown
+   --> mutant-overflow-carry.antt:169:34
+    |
+169 | overflow_carry_fails exp h bad = grind_qf (h,bad)
+    |                                  ^^^^^^^^^^^^^^^^
+
+found 1 error
