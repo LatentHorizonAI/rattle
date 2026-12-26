@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `round_div n (2 * d)` (expected), right after `native_sub128_case n d 128 (inr (inl eq)) ≡`
+    --> mutant-premature-t128-zero.antt:1253:39
+     |
+1253 | native_t128_case n d (inr (inl eq)) = refl
+     |                                       ^^^^
+      and the other has `native_sub128_case n d 128 (inr (inl eq))` (found)
+      computed as far as they go, the two types are `Path ℕ 0 (round_case (n / (2 * d)) (n % (2 * d)) (2 * d) (compareN (2 * (n % (2 * d))) (2 * d)))` (expected) and `Path ℕ 0 0` (found)
+      `◌*◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `native_sub128_case n d 128 (inr (inl eq)) ≡ round_div n (2 * d)`, but this has type `native_sub128_case n d 128 (inr (inl eq)) ≡ native_sub128_case n d 128 (inr (inl eq))`
+
+found 1 error
