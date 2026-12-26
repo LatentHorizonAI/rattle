@@ -1,0 +1,7 @@
+error: `andB` is already declared in this block
+    --> Butterfly.antt:2335:12
+     |
+2335 | abbrev pub andB : Bool → Bool → Bool
+     |            ^^^^
+
+found 1 error
