@@ -1,0 +1,9 @@
+error: expected type `x * (inv x * inv y) ≡ ?0 x y hx`, but this has type `x * inv x * inv y ≡ inv y`
+   --> Attention.antt:227:34
+    |
+227 |     mul_comm (inv x * inv y) x ∙ mul_assoc x (inv x) (inv y)
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `inv`, `ℚ`, `◌*◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 227:5)
+
+found 1 error
