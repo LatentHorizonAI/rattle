@@ -1,0 +1,18 @@
+error: computed as far as they go, the two types differ only where one has `at p 0` (expected) and the other has `(at p 0).0 * (invC (at q 0)).0 % 257, canonical_mul (at p 0).0 (invC (at q 0)).0` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/wrong-terminal-value/Field.antt:1715:44
+     |
+1715 | run_degree_correct (suc f) p q zero nz h = sym (coefficient_zero p q nz)
+     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `run_degree (suc f) p q 0 ≡ coefficient p q 0 nz`, but this has type `at p 0 *f invC (at q 0) ≡ coefficient p q 0 nz`
+      `at p 0` computes no further: `at` matches on `p`; `at q 0` computes no further: `at` matches on `q`
+
+error: computed as far as they go, the two types differ only where one has `at p 0` (expected) and the other has `(at p 0).0 * (invC (at q 0)).0 % 257, canonical_mul (at p 0).0 (invC (at q 0)).0` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/wrong-terminal-value/Field.antt:1851:34
+     |
+1851 | counted_value (suc f) p q zero = refl
+     |                                  ^^^^
+      as printed, the two types differ only where one has `run_degree (suc f) p q 0` (expected), right after `(counted_degree (suc f) p q 0).0 ≡`, and the other has `(counted_degree (suc f) p q 0).0`
+      (found)
+      expected type `(counted_degree (suc f) p q 0).0 ≡ run_degree (suc f) p q 0`, but this has type `(counted_degree (suc f) p q 0).0 ≡ (counted_degree (suc f) p q 0).0`
+
+found 2 errors
