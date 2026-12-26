@@ -1,0 +1,15 @@
+{
+  "pairs": 95936,
+  "zeros": 8892,
+  "negative_zero": 4653,
+  "subnormals": 3855,
+  "normals": 68194,
+  "infinity": 11596,
+  "nonfinite_rejected": 3399,
+  "exponent_grid_pairs": 65536,
+  "boundaries": 20400,
+  "random_pairs": 10000,
+  "grid_halfway": 191,
+  "grid_carry": 24,
+  "grid_zero_shortcut": 101
+}
