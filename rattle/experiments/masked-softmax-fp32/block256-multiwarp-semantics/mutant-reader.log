@@ -1,0 +1,15 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-reader.antt:704:23
+    |
+704 | reader_correct t h = (grind_qf,grind_qf,grind_qf)
+    |                       ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `read_offset t < 32`, at `t % 8` = `4`, `t` = `4`, `t / 8` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-reader.antt:704:32
+    |
+704 | reader_correct t h = (grind_qf,grind_qf,grind_qf)
+    |                                ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `read_offset t ≡ write_offset (writer (t % 8))`, at `32 * (t % 8) / 32` = `1`, `t % 8` = `1`, `t` = `1`, `t / 8` = `0`, `32 * (t % 8) % 32` = `0`
+
+found 2 errors
