@@ -1,0 +1,13 @@
+error: computed as far as they go, the two types are `CanonicalSign s 0` (expected) and `Unit {0}` (found): expected type `CanonicalSign (norm_sign s 0) 0`, but this has type `Unit {0}`
+   --> <workspace>/rational128-math-final.uaPjwN/negative-zero/Field.antt:425:33
+    |
+425 | norm_sign_is_canonical s zero = tt
+    |                                 ^^
+
+error: computed as far as they go, the two types are `Path Bool s false` (expected) and `Path Bool s s` (found): expected type `norm_sign s 0 ≡ false`, but this has type `norm_sign s 0 ≡ norm_sign s 0`
+   --> <workspace>/rational128-math-final.uaPjwN/negative-zero/Field.antt:663:6
+    |
+663 |     (refl,(canonical_zero_ratio d hd).0,(canonical_zero_ratio d hd).1)
+    |      ^^^^
+
+found 2 errors
