@@ -1,0 +1,1335 @@
+-- SPDX-License-Identifier: Apache-2.0
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Nat use mod-lt, mod-eq_of_lt, mod-add-mod, add-mod-mod, mod-mul-mod, mul-mod-mod, mul-mod, mul_comm, add_comm, add_assoc, le-suc_iff, not-suc-le-zero
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst, Σ_path
+from std.HLevel use prop→path_p
+from native.Bridge use le_prop
+from std.Bool use Bool, true, false, not
+from std.List use List, [], ◌∷◌
+from native.Nat use mul-suc
+from std.Logic use inl, inr
+
+infixl 65 ◌+f◌
+infixl 70 ◌*f◌
+
+abbrev pub addF : ℕ → ℕ → ℕ
+addF a b = (a + b) % 257
+abbrev pub mulF : ℕ → ℕ → ℕ
+mulF a b = (a * b) % 257
+abbrev pub subF : ℕ → ℕ → ℕ
+subF a b = (a + 257 - b) % 257
+
+pub canonical_add : (a b : ℕ) → addF a b ≤ 256
+canonical_add a b = grind_qf (mod-lt (a + b) {m = 257} grind_qf)
+pub canonical_mul : (a b : ℕ) → mulF a b ≤ 256
+canonical_mul a b = grind_qf (mod-lt (a * b) {m = 257} grind_qf)
+pub canonical_sub : (a b : ℕ) → subF a b ≤ 256
+canonical_sub a b = grind_qf (mod-lt (a + 257 - b) {m = 257} grind_qf)
+
+pub add_commF : (a b : ℕ) → addF a b ≡ addF b a
+add_commF a b = ap (λ t. t % 257) (add_comm a b)
+pub mul_commF : (a b : ℕ) → mulF a b ≡ mulF b a
+mul_commF a b = ap (λ t. t % 257) (mul_comm a b)
+pub add_assocF : (a b c : ℕ) → addF (addF a b) c ≡ addF a (addF b c)
+add_assocF a b c = mod-add-mod (a + b) 257 c ∙ ap (λ t. t % 257) (add_assoc a b c) ∙ sym (add-mod-mod a (b + c) 257)
+pub mul_assocF : (a b c : ℕ) → mulF (mulF a b) c ≡ mulF a (mulF b c)
+mul_assocF a b c =
+    let aa : c * (a * b) ≡ a * (b * c) = grind_qf in
+    mul_commF (mulF a b) c ∙ mul-mod-mod c (a * b) 257
+    ∙ ap (λ t. t % 257) aa
+    ∙ sym (mul-mod-mod a (b * c) 257)
+
+pub distributeF : (a b c : ℕ) → mulF a (addF b c) ≡ addF (mulF a b) (mulF a c)
+distributeF a b c =
+    let aa : a * (b + c) ≡ a * b + a * c = grind_qf in
+    mul-mod-mod a (b + c) 257
+    ∙ ap (λ t. t % 257) aa
+    ∙ sym (mod-add-mod (a * b) 257 ((a * c) % 257) ∙ add-mod-mod (a * b) (a * c) 257)
+
+pub mul_oneF : (a : ℕ) → a ≤ 256 → mulF a 1 ≡ a
+mul_oneF a h = grind_qf (mod-eq_of_lt {n = a} {m = 257} (grind_qf h))
+pub add_zeroF : (a : ℕ) → a ≤ 256 → addF a zero ≡ a
+add_zeroF a h = grind_qf (mod-eq_of_lt {n = a} {m = 257} (grind_qf h))
+pub mul_zeroF : (a : ℕ) → mulF a zero ≡ zero
+mul_zeroF a = grind_qf
+pub additive_inverse : (a : ℕ) → a ≤ 256 → addF a (subF zero a) ≡ zero
+additive_inverse a h = grind_qf (add-mod-mod a (257 - a) 257)
+
+-- Each constructive witness is a checked multiplication equality plus bounds.
+abbrev pub Inverse : ℕ → Type 0
+Inverse a = (b : ℕ) × (1 ≤ b) × (b ≤ 256) × (mulF a b ≡ 1)
+abbrev pub Cert : ℕ → Type 0
+Cert zero = Unit {0}
+Cert (suc k) = Inverse (suc k) × Cert k
+
+pub choose_cert : (k a : ℕ) → Cert k → 1 ≤ a → a ≤ k → Inverse a
+choose_cert zero a c lo hi = absurd (grind_qf (lo,hi))
+choose_cert (suc k) a c lo hi =
+    elim ((le-suc_iff {m = a} {n = k}).0 hi) [
+      inl p ↦ choose_cert k a c.1 lo p
+    | inr e ↦ subst Inverse (sym e) c.0
+    ]
+
+cert0 : Cert zero
+cert0 = tt
+cert1 : Cert 1
+cert1 = ((1,grind_qf,grind_qf,grind_qf),cert0)
+cert2 : Cert 2
+cert2 = ((129,grind_qf,grind_qf,grind_qf),cert1)
+cert3 : Cert 3
+cert3 = ((86,grind_qf,grind_qf,grind_qf),cert2)
+cert4 : Cert 4
+cert4 = ((193,grind_qf,grind_qf,grind_qf),cert3)
+cert5 : Cert 5
+cert5 = ((103,grind_qf,grind_qf,grind_qf),cert4)
+cert6 : Cert 6
+cert6 = ((43,grind_qf,grind_qf,grind_qf),cert5)
+cert7 : Cert 7
+cert7 = ((147,grind_qf,grind_qf,grind_qf),cert6)
+cert8 : Cert 8
+cert8 = ((225,grind_qf,grind_qf,grind_qf),cert7)
+cert9 : Cert 9
+cert9 = ((200,grind_qf,grind_qf,grind_qf),cert8)
+cert10 : Cert 10
+cert10 = ((180,grind_qf,grind_qf,grind_qf),cert9)
+cert11 : Cert 11
+cert11 = ((187,grind_qf,grind_qf,grind_qf),cert10)
+cert12 : Cert 12
+cert12 = ((150,grind_qf,grind_qf,grind_qf),cert11)
+cert13 : Cert 13
+cert13 = ((178,grind_qf,grind_qf,grind_qf),cert12)
+cert14 : Cert 14
+cert14 = ((202,grind_qf,grind_qf,grind_qf),cert13)
+cert15 : Cert 15
+cert15 = ((120,grind_qf,grind_qf,grind_qf),cert14)
+cert16 : Cert 16
+cert16 = ((241,grind_qf,grind_qf,grind_qf),cert15)
+cert17 : Cert 17
+cert17 = ((121,grind_qf,grind_qf,grind_qf),cert16)
+cert18 : Cert 18
+cert18 = ((100,grind_qf,grind_qf,grind_qf),cert17)
+cert19 : Cert 19
+cert19 = ((230,grind_qf,grind_qf,grind_qf),cert18)
+cert20 : Cert 20
+cert20 = ((90,grind_qf,grind_qf,grind_qf),cert19)
+cert21 : Cert 21
+cert21 = ((49,grind_qf,grind_qf,grind_qf),cert20)
+cert22 : Cert 22
+cert22 = ((222,grind_qf,grind_qf,grind_qf),cert21)
+cert23 : Cert 23
+cert23 = ((190,grind_qf,grind_qf,grind_qf),cert22)
+cert24 : Cert 24
+cert24 = ((75,grind_qf,grind_qf,grind_qf),cert23)
+cert25 : Cert 25
+cert25 = ((72,grind_qf,grind_qf,grind_qf),cert24)
+cert26 : Cert 26
+cert26 = ((89,grind_qf,grind_qf,grind_qf),cert25)
+cert27 : Cert 27
+cert27 = ((238,grind_qf,grind_qf,grind_qf),cert26)
+cert28 : Cert 28
+cert28 = ((101,grind_qf,grind_qf,grind_qf),cert27)
+cert29 : Cert 29
+cert29 = ((195,grind_qf,grind_qf,grind_qf),cert28)
+cert30 : Cert 30
+cert30 = ((60,grind_qf,grind_qf,grind_qf),cert29)
+cert31 : Cert 31
+cert31 = ((199,grind_qf,grind_qf,grind_qf),cert30)
+cert32 : Cert 32
+cert32 = ((249,grind_qf,grind_qf,grind_qf),cert31)
+cert33 : Cert 33
+cert33 = ((148,grind_qf,grind_qf,grind_qf),cert32)
+cert34 : Cert 34
+cert34 = ((189,grind_qf,grind_qf,grind_qf),cert33)
+cert35 : Cert 35
+cert35 = ((235,grind_qf,grind_qf,grind_qf),cert34)
+cert36 : Cert 36
+cert36 = ((50,grind_qf,grind_qf,grind_qf),cert35)
+cert37 : Cert 37
+cert37 = ((132,grind_qf,grind_qf,grind_qf),cert36)
+cert38 : Cert 38
+cert38 = ((115,grind_qf,grind_qf,grind_qf),cert37)
+cert39 : Cert 39
+cert39 = ((145,grind_qf,grind_qf,grind_qf),cert38)
+cert40 : Cert 40
+cert40 = ((45,grind_qf,grind_qf,grind_qf),cert39)
+cert41 : Cert 41
+cert41 = ((163,grind_qf,grind_qf,grind_qf),cert40)
+cert42 : Cert 42
+cert42 = ((153,grind_qf,grind_qf,grind_qf),cert41)
+cert43 : Cert 43
+cert43 = ((6,grind_qf,grind_qf,grind_qf),cert42)
+cert44 : Cert 44
+cert44 = ((111,grind_qf,grind_qf,grind_qf),cert43)
+cert45 : Cert 45
+cert45 = ((40,grind_qf,grind_qf,grind_qf),cert44)
+cert46 : Cert 46
+cert46 = ((95,grind_qf,grind_qf,grind_qf),cert45)
+cert47 : Cert 47
+cert47 = ((175,grind_qf,grind_qf,grind_qf),cert46)
+cert48 : Cert 48
+cert48 = ((166,grind_qf,grind_qf,grind_qf),cert47)
+cert49 : Cert 49
+cert49 = ((21,grind_qf,grind_qf,grind_qf),cert48)
+cert50 : Cert 50
+cert50 = ((36,grind_qf,grind_qf,grind_qf),cert49)
+cert51 : Cert 51
+cert51 = ((126,grind_qf,grind_qf,grind_qf),cert50)
+cert52 : Cert 52
+cert52 = ((173,grind_qf,grind_qf,grind_qf),cert51)
+cert53 : Cert 53
+cert53 = ((97,grind_qf,grind_qf,grind_qf),cert52)
+cert54 : Cert 54
+cert54 = ((119,grind_qf,grind_qf,grind_qf),cert53)
+cert55 : Cert 55
+cert55 = ((243,grind_qf,grind_qf,grind_qf),cert54)
+cert56 : Cert 56
+cert56 = ((179,grind_qf,grind_qf,grind_qf),cert55)
+cert57 : Cert 57
+cert57 = ((248,grind_qf,grind_qf,grind_qf),cert56)
+cert58 : Cert 58
+cert58 = ((226,grind_qf,grind_qf,grind_qf),cert57)
+cert59 : Cert 59
+cert59 = ((61,grind_qf,grind_qf,grind_qf),cert58)
+cert60 : Cert 60
+cert60 = ((30,grind_qf,grind_qf,grind_qf),cert59)
+cert61 : Cert 61
+cert61 = ((59,grind_qf,grind_qf,grind_qf),cert60)
+cert62 : Cert 62
+cert62 = ((228,grind_qf,grind_qf,grind_qf),cert61)
+cert63 : Cert 63
+cert63 = ((102,grind_qf,grind_qf,grind_qf),cert62)
+cert64 : Cert 64
+cert64 = ((253,grind_qf,grind_qf,grind_qf),cert63)
+cert65 : Cert 65
+cert65 = ((87,grind_qf,grind_qf,grind_qf),cert64)
+cert66 : Cert 66
+cert66 = ((74,grind_qf,grind_qf,grind_qf),cert65)
+cert67 : Cert 67
+cert67 = ((234,grind_qf,grind_qf,grind_qf),cert66)
+cert68 : Cert 68
+cert68 = ((223,grind_qf,grind_qf,grind_qf),cert67)
+cert69 : Cert 69
+cert69 = ((149,grind_qf,grind_qf,grind_qf),cert68)
+cert70 : Cert 70
+cert70 = ((246,grind_qf,grind_qf,grind_qf),cert69)
+cert71 : Cert 71
+cert71 = ((181,grind_qf,grind_qf,grind_qf),cert70)
+cert72 : Cert 72
+cert72 = ((25,grind_qf,grind_qf,grind_qf),cert71)
+cert73 : Cert 73
+cert73 = ((169,grind_qf,grind_qf,grind_qf),cert72)
+cert74 : Cert 74
+cert74 = ((66,grind_qf,grind_qf,grind_qf),cert73)
+cert75 : Cert 75
+cert75 = ((24,grind_qf,grind_qf,grind_qf),cert74)
+cert76 : Cert 76
+cert76 = ((186,grind_qf,grind_qf,grind_qf),cert75)
+cert77 : Cert 77
+cert77 = ((247,grind_qf,grind_qf,grind_qf),cert76)
+cert78 : Cert 78
+cert78 = ((201,grind_qf,grind_qf,grind_qf),cert77)
+cert79 : Cert 79
+cert79 = ((244,grind_qf,grind_qf,grind_qf),cert78)
+cert80 : Cert 80
+cert80 = ((151,grind_qf,grind_qf,grind_qf),cert79)
+cert81 : Cert 81
+cert81 = ((165,grind_qf,grind_qf,grind_qf),cert80)
+cert82 : Cert 82
+cert82 = ((210,grind_qf,grind_qf,grind_qf),cert81)
+cert83 : Cert 83
+cert83 = ((96,grind_qf,grind_qf,grind_qf),cert82)
+cert84 : Cert 84
+cert84 = ((205,grind_qf,grind_qf,grind_qf),cert83)
+cert85 : Cert 85
+cert85 = ((127,grind_qf,grind_qf,grind_qf),cert84)
+cert86 : Cert 86
+cert86 = ((3,grind_qf,grind_qf,grind_qf),cert85)
+cert87 : Cert 87
+cert87 = ((65,grind_qf,grind_qf,grind_qf),cert86)
+cert88 : Cert 88
+cert88 = ((184,grind_qf,grind_qf,grind_qf),cert87)
+cert89 : Cert 89
+cert89 = ((26,grind_qf,grind_qf,grind_qf),cert88)
+cert90 : Cert 90
+cert90 = ((20,grind_qf,grind_qf,grind_qf),cert89)
+cert91 : Cert 91
+cert91 = ((209,grind_qf,grind_qf,grind_qf),cert90)
+cert92 : Cert 92
+cert92 = ((176,grind_qf,grind_qf,grind_qf),cert91)
+cert93 : Cert 93
+cert93 = ((152,grind_qf,grind_qf,grind_qf),cert92)
+cert94 : Cert 94
+cert94 = ((216,grind_qf,grind_qf,grind_qf),cert93)
+cert95 : Cert 95
+cert95 = ((46,grind_qf,grind_qf,grind_qf),cert94)
+cert96 : Cert 96
+cert96 = ((83,grind_qf,grind_qf,grind_qf),cert95)
+cert97 : Cert 97
+cert97 = ((53,grind_qf,grind_qf,grind_qf),cert96)
+cert98 : Cert 98
+cert98 = ((139,grind_qf,grind_qf,grind_qf),cert97)
+cert99 : Cert 99
+cert99 = ((135,grind_qf,grind_qf,grind_qf),cert98)
+cert100 : Cert 100
+cert100 = ((18,grind_qf,grind_qf,grind_qf),cert99)
+cert101 : Cert 101
+cert101 = ((28,grind_qf,grind_qf,grind_qf),cert100)
+cert102 : Cert 102
+cert102 = ((63,grind_qf,grind_qf,grind_qf),cert101)
+cert103 : Cert 103
+cert103 = ((5,grind_qf,grind_qf,grind_qf),cert102)
+cert104 : Cert 104
+cert104 = ((215,grind_qf,grind_qf,grind_qf),cert103)
+cert105 : Cert 105
+cert105 = ((164,grind_qf,grind_qf,grind_qf),cert104)
+cert106 : Cert 106
+cert106 = ((177,grind_qf,grind_qf,grind_qf),cert105)
+cert107 : Cert 107
+cert107 = ((245,grind_qf,grind_qf,grind_qf),cert106)
+cert108 : Cert 108
+cert108 = ((188,grind_qf,grind_qf,grind_qf),cert107)
+cert109 : Cert 109
+cert109 = ((224,grind_qf,grind_qf,grind_qf),cert108)
+cert110 : Cert 110
+cert110 = ((250,grind_qf,grind_qf,grind_qf),cert109)
+cert111 : Cert 111
+cert111 = ((44,grind_qf,grind_qf,grind_qf),cert110)
+cert112 : Cert 112
+cert112 = ((218,grind_qf,grind_qf,grind_qf),cert111)
+cert113 : Cert 113
+cert113 = ((116,grind_qf,grind_qf,grind_qf),cert112)
+cert114 : Cert 114
+cert114 = ((124,grind_qf,grind_qf,grind_qf),cert113)
+cert115 : Cert 115
+cert115 = ((38,grind_qf,grind_qf,grind_qf),cert114)
+cert116 : Cert 116
+cert116 = ((113,grind_qf,grind_qf,grind_qf),cert115)
+cert117 : Cert 117
+cert117 = ((134,grind_qf,grind_qf,grind_qf),cert116)
+cert118 : Cert 118
+cert118 = ((159,grind_qf,grind_qf,grind_qf),cert117)
+cert119 : Cert 119
+cert119 = ((54,grind_qf,grind_qf,grind_qf),cert118)
+cert120 : Cert 120
+cert120 = ((15,grind_qf,grind_qf,grind_qf),cert119)
+cert121 : Cert 121
+cert121 = ((17,grind_qf,grind_qf,grind_qf),cert120)
+cert122 : Cert 122
+cert122 = ((158,grind_qf,grind_qf,grind_qf),cert121)
+cert123 : Cert 123
+cert123 = ((140,grind_qf,grind_qf,grind_qf),cert122)
+cert124 : Cert 124
+cert124 = ((114,grind_qf,grind_qf,grind_qf),cert123)
+cert125 : Cert 125
+cert125 = ((220,grind_qf,grind_qf,grind_qf),cert124)
+cert126 : Cert 126
+cert126 = ((51,grind_qf,grind_qf,grind_qf),cert125)
+cert127 : Cert 127
+cert127 = ((85,grind_qf,grind_qf,grind_qf),cert126)
+cert128 : Cert 128
+cert128 = ((255,grind_qf,grind_qf,grind_qf),cert127)
+cert129 : Cert 129
+cert129 = ((2,grind_qf,grind_qf,grind_qf),cert128)
+cert130 : Cert 130
+cert130 = ((172,grind_qf,grind_qf,grind_qf),cert129)
+cert131 : Cert 131
+cert131 = ((206,grind_qf,grind_qf,grind_qf),cert130)
+cert132 : Cert 132
+cert132 = ((37,grind_qf,grind_qf,grind_qf),cert131)
+cert133 : Cert 133
+cert133 = ((143,grind_qf,grind_qf,grind_qf),cert132)
+cert134 : Cert 134
+cert134 = ((117,grind_qf,grind_qf,grind_qf),cert133)
+cert135 : Cert 135
+cert135 = ((99,grind_qf,grind_qf,grind_qf),cert134)
+cert136 : Cert 136
+cert136 = ((240,grind_qf,grind_qf,grind_qf),cert135)
+cert137 : Cert 137
+cert137 = ((242,grind_qf,grind_qf,grind_qf),cert136)
+cert138 : Cert 138
+cert138 = ((203,grind_qf,grind_qf,grind_qf),cert137)
+cert139 : Cert 139
+cert139 = ((98,grind_qf,grind_qf,grind_qf),cert138)
+cert140 : Cert 140
+cert140 = ((123,grind_qf,grind_qf,grind_qf),cert139)
+cert141 : Cert 141
+cert141 = ((144,grind_qf,grind_qf,grind_qf),cert140)
+cert142 : Cert 142
+cert142 = ((219,grind_qf,grind_qf,grind_qf),cert141)
+cert143 : Cert 143
+cert143 = ((133,grind_qf,grind_qf,grind_qf),cert142)
+cert144 : Cert 144
+cert144 = ((141,grind_qf,grind_qf,grind_qf),cert143)
+cert145 : Cert 145
+cert145 = ((39,grind_qf,grind_qf,grind_qf),cert144)
+cert146 : Cert 146
+cert146 = ((213,grind_qf,grind_qf,grind_qf),cert145)
+cert147 : Cert 147
+cert147 = ((7,grind_qf,grind_qf,grind_qf),cert146)
+cert148 : Cert 148
+cert148 = ((33,grind_qf,grind_qf,grind_qf),cert147)
+cert149 : Cert 149
+cert149 = ((69,grind_qf,grind_qf,grind_qf),cert148)
+cert150 : Cert 150
+cert150 = ((12,grind_qf,grind_qf,grind_qf),cert149)
+cert151 : Cert 151
+cert151 = ((80,grind_qf,grind_qf,grind_qf),cert150)
+cert152 : Cert 152
+cert152 = ((93,grind_qf,grind_qf,grind_qf),cert151)
+cert153 : Cert 153
+cert153 = ((42,grind_qf,grind_qf,grind_qf),cert152)
+cert154 : Cert 154
+cert154 = ((252,grind_qf,grind_qf,grind_qf),cert153)
+cert155 : Cert 155
+cert155 = ((194,grind_qf,grind_qf,grind_qf),cert154)
+cert156 : Cert 156
+cert156 = ((229,grind_qf,grind_qf,grind_qf),cert155)
+cert157 : Cert 157
+cert157 = ((239,grind_qf,grind_qf,grind_qf),cert156)
+cert158 : Cert 158
+cert158 = ((122,grind_qf,grind_qf,grind_qf),cert157)
+cert159 : Cert 159
+cert159 = ((118,grind_qf,grind_qf,grind_qf),cert158)
+cert160 : Cert 160
+cert160 = ((204,grind_qf,grind_qf,grind_qf),cert159)
+cert161 : Cert 161
+cert161 = ((174,grind_qf,grind_qf,grind_qf),cert160)
+cert162 : Cert 162
+cert162 = ((211,grind_qf,grind_qf,grind_qf),cert161)
+cert163 : Cert 163
+cert163 = ((41,grind_qf,grind_qf,grind_qf),cert162)
+cert164 : Cert 164
+cert164 = ((105,grind_qf,grind_qf,grind_qf),cert163)
+cert165 : Cert 165
+cert165 = ((81,grind_qf,grind_qf,grind_qf),cert164)
+cert166 : Cert 166
+cert166 = ((48,grind_qf,grind_qf,grind_qf),cert165)
+cert167 : Cert 167
+cert167 = ((237,grind_qf,grind_qf,grind_qf),cert166)
+cert168 : Cert 168
+cert168 = ((231,grind_qf,grind_qf,grind_qf),cert167)
+cert169 : Cert 169
+cert169 = ((73,grind_qf,grind_qf,grind_qf),cert168)
+cert170 : Cert 170
+cert170 = ((192,grind_qf,grind_qf,grind_qf),cert169)
+cert171 : Cert 171
+cert171 = ((254,grind_qf,grind_qf,grind_qf),cert170)
+cert172 : Cert 172
+cert172 = ((130,grind_qf,grind_qf,grind_qf),cert171)
+cert173 : Cert 173
+cert173 = ((52,grind_qf,grind_qf,grind_qf),cert172)
+cert174 : Cert 174
+cert174 = ((161,grind_qf,grind_qf,grind_qf),cert173)
+cert175 : Cert 175
+cert175 = ((47,grind_qf,grind_qf,grind_qf),cert174)
+cert176 : Cert 176
+cert176 = ((92,grind_qf,grind_qf,grind_qf),cert175)
+cert177 : Cert 177
+cert177 = ((106,grind_qf,grind_qf,grind_qf),cert176)
+cert178 : Cert 178
+cert178 = ((13,grind_qf,grind_qf,grind_qf),cert177)
+cert179 : Cert 179
+cert179 = ((56,grind_qf,grind_qf,grind_qf),cert178)
+cert180 : Cert 180
+cert180 = ((10,grind_qf,grind_qf,grind_qf),cert179)
+cert181 : Cert 181
+cert181 = ((71,grind_qf,grind_qf,grind_qf),cert180)
+cert182 : Cert 182
+cert182 = ((233,grind_qf,grind_qf,grind_qf),cert181)
+cert183 : Cert 183
+cert183 = ((191,grind_qf,grind_qf,grind_qf),cert182)
+cert184 : Cert 184
+cert184 = ((88,grind_qf,grind_qf,grind_qf),cert183)
+cert185 : Cert 185
+cert185 = ((232,grind_qf,grind_qf,grind_qf),cert184)
+cert186 : Cert 186
+cert186 = ((76,grind_qf,grind_qf,grind_qf),cert185)
+cert187 : Cert 187
+cert187 = ((11,grind_qf,grind_qf,grind_qf),cert186)
+cert188 : Cert 188
+cert188 = ((108,grind_qf,grind_qf,grind_qf),cert187)
+cert189 : Cert 189
+cert189 = ((34,grind_qf,grind_qf,grind_qf),cert188)
+cert190 : Cert 190
+cert190 = ((23,grind_qf,grind_qf,grind_qf),cert189)
+cert191 : Cert 191
+cert191 = ((183,grind_qf,grind_qf,grind_qf),cert190)
+cert192 : Cert 192
+cert192 = ((170,grind_qf,grind_qf,grind_qf),cert191)
+cert193 : Cert 193
+cert193 = ((4,grind_qf,grind_qf,grind_qf),cert192)
+cert194 : Cert 194
+cert194 = ((155,grind_qf,grind_qf,grind_qf),cert193)
+cert195 : Cert 195
+cert195 = ((29,grind_qf,grind_qf,grind_qf),cert194)
+cert196 : Cert 196
+cert196 = ((198,grind_qf,grind_qf,grind_qf),cert195)
+cert197 : Cert 197
+cert197 = ((227,grind_qf,grind_qf,grind_qf),cert196)
+cert198 : Cert 198
+cert198 = ((196,grind_qf,grind_qf,grind_qf),cert197)
+cert199 : Cert 199
+cert199 = ((31,grind_qf,grind_qf,grind_qf),cert198)
+cert200 : Cert 200
+cert200 = ((9,grind_qf,grind_qf,grind_qf),cert199)
+cert201 : Cert 201
+cert201 = ((78,grind_qf,grind_qf,grind_qf),cert200)
+cert202 : Cert 202
+cert202 = ((14,grind_qf,grind_qf,grind_qf),cert201)
+cert203 : Cert 203
+cert203 = ((138,grind_qf,grind_qf,grind_qf),cert202)
+cert204 : Cert 204
+cert204 = ((160,grind_qf,grind_qf,grind_qf),cert203)
+cert205 : Cert 205
+cert205 = ((84,grind_qf,grind_qf,grind_qf),cert204)
+cert206 : Cert 206
+cert206 = ((131,grind_qf,grind_qf,grind_qf),cert205)
+cert207 : Cert 207
+cert207 = ((221,grind_qf,grind_qf,grind_qf),cert206)
+cert208 : Cert 208
+cert208 = ((236,grind_qf,grind_qf,grind_qf),cert207)
+cert209 : Cert 209
+cert209 = ((91,grind_qf,grind_qf,grind_qf),cert208)
+cert210 : Cert 210
+cert210 = ((82,grind_qf,grind_qf,grind_qf),cert209)
+cert211 : Cert 211
+cert211 = ((162,grind_qf,grind_qf,grind_qf),cert210)
+cert212 : Cert 212
+cert212 = ((217,grind_qf,grind_qf,grind_qf),cert211)
+cert213 : Cert 213
+cert213 = ((146,grind_qf,grind_qf,grind_qf),cert212)
+cert214 : Cert 214
+cert214 = ((251,grind_qf,grind_qf,grind_qf),cert213)
+cert215 : Cert 215
+cert215 = ((104,grind_qf,grind_qf,grind_qf),cert214)
+cert216 : Cert 216
+cert216 = ((94,grind_qf,grind_qf,grind_qf),cert215)
+cert217 : Cert 217
+cert217 = ((212,grind_qf,grind_qf,grind_qf),cert216)
+cert218 : Cert 218
+cert218 = ((112,grind_qf,grind_qf,grind_qf),cert217)
+cert219 : Cert 219
+cert219 = ((142,grind_qf,grind_qf,grind_qf),cert218)
+cert220 : Cert 220
+cert220 = ((125,grind_qf,grind_qf,grind_qf),cert219)
+cert221 : Cert 221
+cert221 = ((207,grind_qf,grind_qf,grind_qf),cert220)
+cert222 : Cert 222
+cert222 = ((22,grind_qf,grind_qf,grind_qf),cert221)
+cert223 : Cert 223
+cert223 = ((68,grind_qf,grind_qf,grind_qf),cert222)
+cert224 : Cert 224
+cert224 = ((109,grind_qf,grind_qf,grind_qf),cert223)
+cert225 : Cert 225
+cert225 = ((8,grind_qf,grind_qf,grind_qf),cert224)
+cert226 : Cert 226
+cert226 = ((58,grind_qf,grind_qf,grind_qf),cert225)
+cert227 : Cert 227
+cert227 = ((197,grind_qf,grind_qf,grind_qf),cert226)
+cert228 : Cert 228
+cert228 = ((62,grind_qf,grind_qf,grind_qf),cert227)
+cert229 : Cert 229
+cert229 = ((156,grind_qf,grind_qf,grind_qf),cert228)
+cert230 : Cert 230
+cert230 = ((19,grind_qf,grind_qf,grind_qf),cert229)
+cert231 : Cert 231
+cert231 = ((168,grind_qf,grind_qf,grind_qf),cert230)
+cert232 : Cert 232
+cert232 = ((185,grind_qf,grind_qf,grind_qf),cert231)
+cert233 : Cert 233
+cert233 = ((182,grind_qf,grind_qf,grind_qf),cert232)
+cert234 : Cert 234
+cert234 = ((67,grind_qf,grind_qf,grind_qf),cert233)
+cert235 : Cert 235
+cert235 = ((35,grind_qf,grind_qf,grind_qf),cert234)
+cert236 : Cert 236
+cert236 = ((208,grind_qf,grind_qf,grind_qf),cert235)
+cert237 : Cert 237
+cert237 = ((167,grind_qf,grind_qf,grind_qf),cert236)
+cert238 : Cert 238
+cert238 = ((27,grind_qf,grind_qf,grind_qf),cert237)
+cert239 : Cert 239
+cert239 = ((157,grind_qf,grind_qf,grind_qf),cert238)
+cert240 : Cert 240
+cert240 = ((136,grind_qf,grind_qf,grind_qf),cert239)
+cert241 : Cert 241
+cert241 = ((16,grind_qf,grind_qf,grind_qf),cert240)
+cert242 : Cert 242
+cert242 = ((137,grind_qf,grind_qf,grind_qf),cert241)
+cert243 : Cert 243
+cert243 = ((55,grind_qf,grind_qf,grind_qf),cert242)
+cert244 : Cert 244
+cert244 = ((79,grind_qf,grind_qf,grind_qf),cert243)
+cert245 : Cert 245
+cert245 = ((107,grind_qf,grind_qf,grind_qf),cert244)
+cert246 : Cert 246
+cert246 = ((70,grind_qf,grind_qf,grind_qf),cert245)
+cert247 : Cert 247
+cert247 = ((77,grind_qf,grind_qf,grind_qf),cert246)
+cert248 : Cert 248
+cert248 = ((57,grind_qf,grind_qf,grind_qf),cert247)
+cert249 : Cert 249
+cert249 = ((32,grind_qf,grind_qf,grind_qf),cert248)
+cert250 : Cert 250
+cert250 = ((110,grind_qf,grind_qf,grind_qf),cert249)
+cert251 : Cert 251
+cert251 = ((214,grind_qf,grind_qf,grind_qf),cert250)
+cert252 : Cert 252
+cert252 = ((154,grind_qf,grind_qf,grind_qf),cert251)
+cert253 : Cert 253
+cert253 = ((64,grind_qf,grind_qf,grind_qf),cert252)
+cert254 : Cert 254
+cert254 = ((171,grind_qf,grind_qf,grind_qf),cert253)
+cert255 : Cert 255
+cert255 = ((128,grind_qf,grind_qf,grind_qf),cert254)
+cert256 : Cert 256
+cert256 = ((256,grind_qf,grind_qf,grind_qf),cert255)
+
+pub canonical_inverse : (a : ℕ) → 1 ≤ a → a ≤ 256 → Inverse a
+canonical_inverse a lo hi = choose_cert 256 a cert256 lo hi
+
+pub cancel_nonzero : (a b c : ℕ) → 1 ≤ a → a ≤ 256 → b ≤ 256 → c ≤ 256 →
+    mulF a b ≡ mulF a c → b ≡ c
+cancel_nonzero a b c lo hi hb hc e =
+    let (i, li, hi2, eq) = canonical_inverse a lo hi in
+    let one = mul_commF i a ∙ eq in
+    sym (sym (mul_assocF i a b) ∙ ap (λ t. mulF t b) one ∙ mul_commF 1 b ∙ mul_oneF b hb)
+    ∙ ap (λ t. mulF i t) e
+    ∙ sym (mul_assocF i a c) ∙ ap (λ t. mulF t c) one ∙ mul_commF 1 c ∙ mul_oneF c hc
+
+pub nonzero_product : (a b : ℕ) → 1 ≤ a → a ≤ 256 → 1 ≤ b → b ≤ 256 → 1 ≤ mulF a b
+nonzero_product a b ha hA hb hB =
+    let (i, li, hi, eq) = canonical_inverse a ha hA in
+    let recover = sym (mul_assocF i a b) ∙ ap (λ t. mulF t b) (mul_commF i a ∙ eq)
+      ∙ mul_commF 1 b ∙ mul_oneF b hB in
+    grind_qf (recover,hb)
+
+pub nonzero_square : (a : ℕ) → 1 ≤ a → a ≤ 256 → 1 ≤ mulF a a
+nonzero_square a lo hi = nonzero_product a a lo hi lo hi
+
+-- Canonical field elements. The proof component is proposition-valued,
+-- so equality of residues is equality of field elements (no axiom).
+abbrev pub F257 : Type 0
+F257 = (a : ℕ) × (a ≤ 256)
+
+pub field_eq : (a b : F257) → a.0 ≡ b.0 → a ≡ b
+field_eq a b p = Σ_path p (prop→path_p (λ i. p i ≤ 256) le_prop a.1 b.1)
+
+abbrev pub fzero : F257
+fzero = (zero,grind_qf)
+abbrev pub fone : F257
+fone = (1,grind_qf)
+
+abbrev pub ◌+f◌ : F257 → F257 → F257
+a +f b = (addF a.0 b.0,canonical_add a.0 b.0)
+abbrev pub ◌*f◌ : F257 → F257 → F257
+a *f b = (mulF a.0 b.0,canonical_mul a.0 b.0)
+abbrev pub negC : F257 → F257
+negC a = (subF zero a.0,canonical_sub zero a.0)
+
+
+pub c_add_comm : (a b : F257) → a +f b ≡ b +f a
+c_add_comm a b = field_eq (a +f b) (b +f a) (add_commF a.0 b.0)
+pub c_mul_comm : (a b : F257) → a *f b ≡ b *f a
+c_mul_comm a b = field_eq (a *f b) (b *f a) (mul_commF a.0 b.0)
+pub c_add_assoc : (a b c : F257) → (a +f b) +f c ≡ a +f (b +f c)
+c_add_assoc a b c = field_eq ((a +f b) +f c) (a +f (b +f c)) (add_assocF a.0 b.0 c.0)
+pub c_mul_assoc : (a b c : F257) → (a *f b) *f c ≡ a *f (b *f c)
+c_mul_assoc a b c = field_eq ((a *f b) *f c) (a *f (b *f c)) (mul_assocF a.0 b.0 c.0)
+pub c_distribute : (a b c : F257) → a *f (b +f c) ≡ a *f b +f a *f c
+c_distribute a b c = field_eq (a *f (b +f c)) (a *f b +f a *f c) (distributeF a.0 b.0 c.0)
+pub c_add_zero : (a : F257) → a +f fzero ≡ a
+c_add_zero a = field_eq (a +f fzero) a (add_zeroF a.0 a.1)
+pub c_zero_add : (a : F257) → fzero +f a ≡ a
+c_zero_add a = c_add_comm fzero a ∙ c_add_zero a
+pub c_mul_zero : (a : F257) → a *f fzero ≡ fzero
+c_mul_zero a = field_eq (a *f fzero) fzero (mul_zeroF a.0)
+pub c_zero_mul : (a : F257) → fzero *f a ≡ fzero
+c_zero_mul a = c_mul_comm fzero a ∙ c_mul_zero a
+pub c_mul_one : (a : F257) → a *f fone ≡ a
+c_mul_one a = field_eq (a *f fone) a (mul_oneF a.0 a.1)
+
+pub c_add_neg : (a : F257) → a +f negC a ≡ fzero
+c_add_neg a = field_eq (a +f negC a) fzero (additive_inverse a.0 a.1)
+
+abbrev pub invC : F257 → F257
+invC (zero,h) = fzero
+invC (suc a,h) =
+    let (i,li,hi,eq) = canonical_inverse (suc a) grind_qf h in (i,hi)
+
+pub c_mul_inv : (a : F257) → ¬ (a ≡ fzero) → a *f invC a ≡ fone
+c_mul_inv (zero,h) nz = absurd (nz (field_eq (zero,h) fzero refl))
+c_mul_inv (suc a,h) nz =
+    let (i,li,hi,eq) = canonical_inverse (suc a) grind_qf h in
+    field_eq ((suc a,h) *f invC (suc a,h)) fone eq
+
+pub c_cancel_add : (a b d : F257) → a +f d ≡ b +f d → a ≡ b
+c_cancel_add a b d e =
+    sym (c_add_zero a) ∙ ap (λ t. a +f t) (sym (c_add_neg d))
+    ∙ sym (c_add_assoc a d (negC d)) ∙ ap (λ t. t +f negC d) e
+    ∙ c_add_assoc b d (negC d) ∙ ap (λ t. b +f t) (c_add_neg d) ∙ c_add_zero b
+
+pub c_inverse_unique : (a b : F257) → a +f b ≡ fzero → b ≡ negC a
+c_inverse_unique a b h =
+    c_cancel_add b (negC a) a (c_add_comm b a ∙ h ∙ sym (c_add_neg a) ∙ c_add_comm a (negC a))
+
+pub c_reorder_four : (a b c d : F257) → (a +f b) +f (c +f d) ≡ (a +f c) +f (b +f d)
+c_reorder_four a b c d =
+    c_add_assoc a b (c +f d)
+    ∙ ap (λ t. a +f t) (sym (c_add_assoc b c d)
+      ∙ ap (λ t. t +f d) (c_add_comm b c) ∙ c_add_assoc c b d)
+    ∙ sym (c_add_assoc a c (b +f d))
+
+pub c_neg_sum : (a b : F257) → negC (a +f b) ≡ negC a +f negC b
+c_neg_sum a b =
+    sym (c_inverse_unique (a +f b) (negC a +f negC b)
+       (c_reorder_four a b (negC a) (negC b)
+       ∙ ap (λ t. t +f (b +f negC b)) (c_add_neg a)
+       ∙ ap (λ t. fzero +f t) (c_add_neg b) ∙ c_add_zero fzero))
+
+pub c_mul_neg : (a b : F257) → a *f negC b ≡ negC (a *f b)
+c_mul_neg a b =
+    c_inverse_unique (a *f b) (a *f negC b)
+      (sym (c_distribute a b (negC b)) ∙ ap (λ t. a *f t) (c_add_neg b) ∙ c_mul_zero a)
+
+-- Zero-extended coefficient lookup over arbitrary finite F257 lists.
+abbrev pub at : List F257 → ℕ → F257
+at [] n = fzero
+at (x ∷ xs) zero = x
+at (x ∷ xs) (suc n) = at xs n
+
+-- Odd coefficient 2n+1 in A(x)B(-x), with true = even exponent of B.
+-- Pair decomposition: remove the two endpoints i=0 and j=0; each inner
+-- term belongs to tail(A), tail(B) at degree 2n-1, with polarity flipped.
+abbrev pub bucket : List F257 → List F257 → ℕ → Bool → F257
+bucket [] ys n b = fzero
+bucket (a ∷ xs) [] n b = fzero
+bucket (a ∷ xs) (b ∷ ys) zero true = at xs zero *f b
+bucket (a ∷ xs) (b ∷ ys) zero false = a *f at ys zero
+bucket (a ∷ xs) (b ∷ ys) (suc n) true =
+    at xs (2 * suc n) *f b +f bucket xs ys n false
+bucket (a ∷ xs) (b ∷ ys) (suc n) false =
+    a *f at ys (2 * suc n) +f bucket xs ys n true
+
+-- Pair each (i,j) with (j,i): odd total degree flips the parity
+-- of j, and F257 multiplication commutes. This holds for
+-- arbitrary distinct A,B as well as the equal-list Q case.
+pub swap_bucket : (xs ys : List F257) (n : ℕ) (side : Bool) →
+    bucket xs ys n side ≡ bucket ys xs n (not side)
+swap_bucket [] [] n side = refl
+swap_bucket [] (b ∷ ys) n side = refl
+swap_bucket (a ∷ xs) [] n side = refl
+swap_bucket (a ∷ xs) (b ∷ ys) zero true = c_mul_comm (at xs zero) b
+swap_bucket (a ∷ xs) (b ∷ ys) zero false = c_mul_comm a (at ys zero)
+swap_bucket (a ∷ xs) (b ∷ ys) (suc n) true =
+    ap (λ t. t +f bucket xs ys n false) (c_mul_comm (at xs (2 * suc n)) b)
+    ∙ ap (λ t. b *f at xs (2 * suc n) +f t) (swap_bucket xs ys n false)
+swap_bucket (a ∷ xs) (b ∷ ys) (suc n) false =
+    ap (λ t. t +f bucket xs ys n true) (c_mul_comm a (at ys (2 * suc n)))
+    ∙ ap (λ t. at ys (2 * suc n) *f a +f t) (swap_bucket xs ys n true)
+
+abbrev pub odd_coefficient : List F257 → List F257 → ℕ → F257
+odd_coefficient xs ys n = bucket xs ys n true +f negC (bucket xs ys n false)
+
+pub odd_cancellation : (q : List F257) (n : ℕ) → odd_coefficient q q n ≡ fzero
+odd_cancellation q n =
+    ap (λ t. t +f negC (bucket q q n false)) (swap_bucket q q n true)
+    ∙ c_add_neg (bucket q q n false)
+
+-- Direct finite Cauchy enumeration bridge; prior source above is unchanged.
+
+-- idx(n,a) is a+2n, written structurally.
+abbrev pub idx : ℕ → ℕ → ℕ
+idx zero a = a
+idx (suc n) a = suc (suc (idx n a))
+
+pub idx_closed : (n a : ℕ) → idx n a ≡ 2 * n + a
+idx_closed zero a = grind_qf
+idx_closed (suc n) a = grind_qf (idx_closed n a, mul-suc 2 n)
+
+pub idx_zero : (n : ℕ) → idx n zero ≡ 2 * n
+idx_zero n = grind_qf (idx_closed n zero)
+
+pub idx_shift : (n a : ℕ) → idx n (suc a) ≡ suc (idx n a)
+idx_shift zero a = refl
+idx_shift (suc n) a = ap (λ t. suc (suc t)) (idx_shift n a)
+
+pub idx_shift2 : (n a : ℕ) → idx n (suc (suc a)) ≡ idx (suc n) a
+idx_shift2 n a = idx_shift n (suc a) ∙ ap suc (idx_shift n a)
+
+-- Enumerates n+1 terms, j=b,b+2,...,b+2n; i=a+2n,a+2(n-1),...,a.
+-- Consequently each term i+j=a+b+2n, with no repeated index.
+abbrev pub indexed_sum : List F257 → List F257 → ℕ → ℕ → ℕ → F257
+indexed_sum xs ys zero a b = at xs a *f at ys b
+indexed_sum xs ys (suc n) a b =
+    at xs (idx (suc n) a) *f at ys b +f indexed_sum xs ys n a (suc (suc b))
+
+pub indexed_nil_left : (ys : List F257) (n a b : ℕ) → indexed_sum [] ys n a b ≡ fzero
+indexed_nil_left ys zero a b = c_zero_mul (at ys b)
+indexed_nil_left ys (suc n) a b =
+    ap (λ t. t +f indexed_sum [] ys n a (suc (suc b))) (c_zero_mul (at ys b))
+    ∙ ap (λ t. fzero +f t) (indexed_nil_left ys n a (suc (suc b)))
+    ∙ c_add_zero fzero
+
+pub indexed_nil_right : (xs : List F257) (n a b : ℕ) → indexed_sum xs [] n a b ≡ fzero
+indexed_nil_right xs zero a b = c_mul_zero (at xs a)
+indexed_nil_right xs (suc n) a b =
+    ap (λ t. t +f indexed_sum xs [] n a (suc (suc b))) (c_mul_zero (at xs (idx (suc n) a)))
+    ∙ ap (λ t. fzero +f t) (indexed_nil_right xs n a (suc (suc b)))
+    ∙ c_add_zero fzero
+
+-- Dropping the head of each input corresponds to subtracting one from both
+-- exponents, for an arbitrary number of conventional indexed terms.
+pub indexed_shift : (x y : F257) (xs ys : List F257) (n a b : ℕ) →
+    indexed_sum (x ∷ xs) (y ∷ ys) n (suc a) (suc b) ≡ indexed_sum xs ys n a b
+indexed_shift x y xs ys zero a b = refl
+indexed_shift x y xs ys (suc n) a b =
+    ap (λ t. t *f at ys b +f indexed_sum (x ∷ xs) (y ∷ ys) n (suc a) (suc (suc (suc b))))
+       (ap (at (x ∷ xs)) (idx_shift (suc n) a))
+    ∙ ap (λ t. at xs (idx (suc n) a) *f at ys b +f t)
+         (indexed_shift x y xs ys n a (suc (suc b)))
+
+-- Isolate the last term while preserving the original first-to-last
+-- enumeration. This is the needed regrouping when the odd-j bucket
+-- removes its high-j endpoint.
+pub indexed_snoc : (xs ys : List F257) (n a b : ℕ) →
+    indexed_sum xs ys (suc n) a b ≡
+    indexed_sum xs ys n (suc (suc a)) b +f at xs a *f at ys (idx (suc n) b)
+indexed_snoc xs ys zero a b = refl
+indexed_snoc xs ys (suc n) a b =
+    ap (λ t. at xs (idx (suc (suc n)) a) *f at ys b +f t)
+       (indexed_snoc xs ys n a (suc (suc b)))
+    ∙ ap (λ t. t *f at ys b +f (indexed_sum xs ys n (suc (suc a)) (suc (suc b)) +f at xs a *f at ys (idx (suc n) (suc (suc b)))))
+         (ap (at xs) (sym (idx_shift2 (suc n) a)))
+    ∙ sym (c_add_assoc (at xs (idx (suc n) (suc (suc a))) *f at ys b)
+          (indexed_sum xs ys n (suc (suc a)) (suc (suc b)))
+          (at xs a *f at ys (idx (suc n) (suc (suc b)))))
+    ∙ ap (λ t. indexed_sum xs ys (suc n) (suc (suc a)) b +f at xs a *f t)
+         (ap (at ys) (idx_shift2 (suc n) b))
+
+pub odd_at : (x : F257) (xs : List F257) (n : ℕ) →
+    at (x ∷ xs) (idx n 1) ≡ at xs (2 * n)
+odd_at x xs n =
+    ap (at (x ∷ xs)) (idx_shift n zero) ∙ ap (at xs) (idx_zero n)
+
+-- For k=2n+1, true: j=0,2,...,2n; false: j=1,3,...,2n+1.
+-- The corresponding i=k-j in both cases is explicitly generated.
+abbrev pub direct_bucket : List F257 → List F257 → ℕ → Bool → F257
+direct_bucket xs ys n true = indexed_sum xs ys n 1 0
+direct_bucket xs ys n false = indexed_sum xs ys n 0 1
+
+pub direct_bridge : (xs ys : List F257) (n : ℕ) (side : Bool) →
+    direct_bucket xs ys n side ≡ bucket xs ys n side
+direct_bridge [] ys n true = indexed_nil_left ys n 1 0
+direct_bridge [] ys n false = indexed_nil_left ys n 0 1
+direct_bridge (a ∷ xs) [] n true = indexed_nil_right (a ∷ xs) n 1 0
+direct_bridge (a ∷ xs) [] n false = indexed_nil_right (a ∷ xs) n 0 1
+direct_bridge (a ∷ xs) (b ∷ ys) zero true = refl
+direct_bridge (a ∷ xs) (b ∷ ys) zero false = refl
+direct_bridge (a ∷ xs) (b ∷ ys) (suc n) true =
+    ap (λ t. t *f b +f indexed_sum (a ∷ xs) (b ∷ ys) n 1 2) (odd_at a xs (suc n))
+    ∙ ap (λ t. at xs (2 * suc n) *f b +f t)
+         (indexed_shift a b xs ys n zero 1 ∙ direct_bridge xs ys n false)
+direct_bridge (a ∷ xs) (b ∷ ys) (suc n) false =
+    indexed_snoc (a ∷ xs) (b ∷ ys) n 0 1
+    ∙ ap (λ t. t +f a *f at (b ∷ ys) (idx (suc n) 1))
+         (indexed_shift a b xs ys n 1 zero ∙ direct_bridge xs ys n true)
+    ∙ ap (λ t. bucket xs ys n true +f a *f t) (odd_at b ys (suc n))
+    ∙ c_add_comm (bucket xs ys n true) (a *f at ys (2 * suc n))
+
+abbrev pub direct_odd_coefficient : List F257 → List F257 → ℕ → F257
+direct_odd_coefficient xs ys n = direct_bucket xs ys n true +f negC (direct_bucket xs ys n false)
+
+pub complete_bridge : (xs ys : List F257) (n : ℕ) →
+    direct_odd_coefficient xs ys n ≡ odd_coefficient xs ys n
+complete_bridge xs ys n =
+    ap (λ t. t +f negC (direct_bucket xs ys n false)) (direct_bridge xs ys n true)
+    ∙ ap (λ t. bucket xs ys n true +f negC t) (direct_bridge xs ys n false)
+
+pub direct_odd_cancellation : (q : List F257) (n : ℕ) →
+    direct_odd_coefficient q q n ≡ fzero
+direct_odd_cancellation q n = complete_bridge q q n ∙ odd_cancellation q n
+
+-- Single ordinary alternating Cauchy sum, term-by-term j increasing by 1.
+abbrev pub signed_term : F257 → Bool → F257
+signed_term x true = x
+signed_term x false = negC x
+
+abbrev pub alternating_sum : List F257 → List F257 → ℕ → ℕ → Bool → F257
+alternating_sum xs ys zero j side = signed_term (at xs zero *f at ys j) side
+alternating_sum xs ys (suc k) j side =
+    signed_term (at xs (suc k) *f at ys j) side +f alternating_sum xs ys k (suc j) (not side)
+
+-- Pair adjacent terms of the ordinary sum at odd total degree; preserve
+-- order and toggle sign twice before the induction tail.
+abbrev pub paired_sum : List F257 → List F257 → ℕ → ℕ → F257
+paired_sum xs ys zero j = at xs 1 *f at ys j +f negC (at xs 0 *f at ys (suc j))
+paired_sum xs ys (suc n) j =
+    (at xs (idx (suc n) 1) *f at ys j +f negC (at xs (idx (suc n) 0) *f at ys (suc j)))
+    +f paired_sum xs ys n (suc (suc j))
+
+pub alternating_to_pairs : (xs ys : List F257) (n j : ℕ) →
+    alternating_sum xs ys (suc (idx n zero)) j true ≡ paired_sum xs ys n j
+alternating_to_pairs xs ys zero j = refl
+alternating_to_pairs xs ys (suc n) j =
+    ap (λ t. at xs (suc (idx (suc n) zero)) *f at ys j +f
+       (negC (at xs (idx (suc n) zero) *f at ys (suc j)) +f t))
+       (alternating_to_pairs xs ys n (suc (suc j)))
+    ∙ sym (c_add_assoc (at xs (suc (idx (suc n) zero)) *f at ys j)
+        (negC (at xs (idx (suc n) zero) *f at ys (suc j)))
+        (paired_sum xs ys n (suc (suc j))))
+    ∙ ap (λ t. (t *f at ys j +f negC (at xs (idx (suc n) zero) *f at ys (suc j))) +f
+        paired_sum xs ys n (suc (suc j)))
+        (ap (at xs) (sym (idx_shift (suc n) zero)))
+
+-- Field negation distributes over addition by the checked modular additive inverse law.
+
+pub reorder_four : (a b c d : F257) →
+    (a +f b) +f (c +f d) ≡ (a +f c) +f (b +f d)
+reorder_four a b c d =
+    c_add_assoc a b (c +f d)
+    ∙ ap (λ t. a +f t) (sym (c_add_assoc b c d)
+      ∙ ap (λ t. t +f d) (c_add_comm b c) ∙ c_add_assoc c b d)
+    ∙ sym (c_add_assoc a c (b +f d))
+
+pub paired_to_buckets : (xs ys : List F257) (n j : ℕ) →
+    paired_sum xs ys n j ≡ indexed_sum xs ys n 1 j +f negC (indexed_sum xs ys n 0 (suc j))
+paired_to_buckets xs ys zero j = refl
+paired_to_buckets xs ys (suc n) j =
+    ap (λ t. (at xs (idx (suc n) 1) *f at ys j +f
+      negC (at xs (idx (suc n) 0) *f at ys (suc j))) +f t)
+      (paired_to_buckets xs ys n (suc (suc j)))
+    ∙ reorder_four (at xs (idx (suc n) 1) *f at ys j)
+      (negC (at xs (idx (suc n) 0) *f at ys (suc j)))
+      (indexed_sum xs ys n 1 (suc (suc j)))
+      (negC (indexed_sum xs ys n 0 (suc (suc (suc j)))))
+    ∙ ap (λ t. indexed_sum xs ys (suc n) 1 j +f t)
+      (sym (c_neg_sum (at xs (idx (suc n) 0) *f at ys (suc j))
+        (indexed_sum xs ys n 0 (suc (suc (suc j))))))
+
+pub ordinary_odd_bridge : (xs ys : List F257) (n : ℕ) →
+    alternating_sum xs ys (suc (2 * n)) zero true ≡ odd_coefficient xs ys n
+ordinary_odd_bridge xs ys n =
+    ap (λ k. alternating_sum xs ys (suc k) zero true) (sym (idx_zero n))
+    ∙ alternating_to_pairs xs ys n zero
+    ∙ paired_to_buckets xs ys n zero
+    ∙ complete_bridge xs ys n
+
+pub ordinary_odd_cancellation : (q : List F257) (n : ℕ) →
+    alternating_sum q q (suc (2 * n)) zero true ≡ fzero
+ordinary_odd_cancellation q n = ordinary_odd_bridge q q n ∙ odd_cancellation q n
+
+-- Coefficient functions model arbitrary formal F257 series; every product
+-- coefficient is a finite conventional Cauchy sum (the right sequence shifts).
+abbrev pub Series : Type 0
+Series = ℕ → F257
+
+abbrev pub shift : Series → Series
+shift F n = F (suc n)
+
+abbrev pub project : Series → ℕ → Series
+project F p n = F (idx n p)
+
+abbrev pub prod : Series → Series → ℕ → F257
+prod F D zero = F zero *f D zero
+prod F D (suc n) = F (suc n) *f D zero +f prod F (shift D) n
+
+abbrev pub EvenSupport : Series → Type 0
+EvenSupport D = (j : ℕ) → D (suc (idx j zero)) ≡ fzero
+
+pub shift_even : (D : Series) → EvenSupport D → EvenSupport (shift (shift D))
+shift_even D h j = h (suc j)
+
+pub zero_add_q : (x : F257) → fzero +f x ≡ x
+zero_add_q x = c_add_comm fzero x ∙ c_add_zero x
+
+-- Peel j=0 and j=1. The latter vanishes, so the residual convolution
+-- has both offsets shifted by two; no coefficient is discarded except zero.
+pub peel_even : (F D : Series) (n p : ℕ) → EvenSupport D →
+    prod F D (idx (suc n) p) ≡
+    F (idx (suc n) p) *f D zero +f prod F (shift (shift D)) (idx n p)
+peel_even F D n p h =
+    ap (λ t. F (idx (suc n) p) *f D zero +f
+       (F (suc (idx n p)) *f t +f prod F (shift (shift D)) (idx n p))) (h zero)
+    ∙ ap (λ t. F (idx (suc n) p) *f D zero +f
+       (t +f prod F (shift (shift D)) (idx n p))) (c_mul_zero (F (suc (idx n p))))
+    ∙ ap (λ t. F (idx (suc n) p) *f D zero +f t)
+         (zero_add_q (prod F (shift (shift D)) (idx n p)))
+
+pub decimate_even : (F D : Series) → EvenSupport D → (n : ℕ) →
+    prod F D (idx n zero) ≡ prod (project F zero) (project D zero) n
+decimate_even F D h zero = refl
+decimate_even F D h (suc n) =
+    peel_even F D n zero h
+    ∙ ap (λ t. F (idx (suc n) zero) *f D zero +f t)
+       (decimate_even F (shift (shift D)) (shift_even D h) n)
+
+pub decimate_odd : (F D : Series) → EvenSupport D → (n : ℕ) →
+    prod F D (idx n 1) ≡ prod (project F 1) (project D zero) n
+decimate_odd F D h zero =
+    ap (λ t. F 1 *f D zero +f F zero *f t) (h zero)
+    ∙ ap (λ t. F 1 *f D zero +f t) (c_mul_zero (F zero))
+    ∙ c_add_zero (F 1 *f D zero)
+decimate_odd F D h (suc n) =
+    peel_even F D n 1 h
+    ∙ ap (λ t. F (idx (suc n) 1) *f D zero +f t)
+       (decimate_odd F (shift (shift D)) (shift_even D h) n)
+
+-- Q(x)Q(-x) coefficients and P(x)Q(-x) coefficients in the exact
+-- conventional alternating enumeration already proved above.
+abbrev pub signed_product : List F257 → List F257 → Series
+signed_product p q k = alternating_sum p q k zero true
+
+abbrev pub denominator : List F257 → Series
+denominator q = signed_product q q
+
+pub denominator_even : (q : List F257) → EvenSupport (denominator q)
+denominator_even q n =
+    ap (λ k. denominator q (suc k)) (idx_zero n)
+    ∙ ordinary_odd_cancellation q n
+
+-- Cancellation by a nonzero F257 denominator constant.
+pub mul_cancel_right_q : (a b d : F257) → ¬ (d ≡ fzero) → a *f d ≡ b *f d → a ≡ b
+mul_cancel_right_q a b d nz e =
+    sym (c_mul_one a) ∙ ap (λ t. a *f t) (sym (c_mul_inv d nz))
+    ∙ sym (c_mul_assoc a d (invC d)) ∙ ap (λ t. t *f invC d) e
+    ∙ c_mul_assoc b d (invC d) ∙ ap (λ t. b *f t) (c_mul_inv d nz) ∙ c_mul_one b
+
+pub add_cancel_right_q : (a b d : F257) → a +f d ≡ b +f d → a ≡ b
+add_cancel_right_q a b d e =
+    sym (c_add_zero a) ∙ ap (λ t. a +f t) (sym (c_add_neg d))
+    ∙ sym (c_add_assoc a d (negC d)) ∙ ap (λ t. t +f negC d) e
+    ∙ c_add_assoc b d (negC d) ∙ ap (λ t. b +f t) (c_add_neg d) ∙ c_add_zero b
+
+pub denominator_unit : (q : List F257) → ¬ (at q zero ≡ fzero) →
+    ¬ (project (denominator q) zero zero ≡ fzero)
+denominator_unit q nz e =
+    nz (mul_cancel_right_q (at q zero) fzero (at q zero) nz (e ∙ sym (c_zero_mul (at q zero))))
+
+-- Equality on a finite prefix, recursively including all smaller indices.
+abbrev pub Agree : Series → Series → ℕ → Type 0
+Agree F G zero = F zero ≡ G zero
+Agree F G (suc n) = (F (suc n) ≡ G (suc n)) × Agree F G n
+
+pub prod_agree : (F G D : Series) (n : ℕ) → Agree F G n → prod F D n ≡ prod G D n
+prod_agree F G D zero h = ap (λ t. t *f D zero) h
+prod_agree F G D (suc n) (h,tail) =
+    ap (λ t. t *f D zero +f prod F (shift D) n) h
+    ∙ ap (λ t. G (suc n) *f D zero +f t) (prod_agree F G (shift D) n tail)
+
+abbrev pub product_series : Series → Series → Series
+product_series F D n = prod F D n
+
+pub unique_prefix : (F G D : Series) (n : ℕ) → ¬ (D zero ≡ fzero) →
+    Agree (product_series F D) (product_series G D) n → Agree F G n
+unique_prefix F G D zero nz h = mul_cancel_right_q (F zero) (G zero) (D zero) nz h
+unique_prefix F G D (suc n) nz (h,tail) =
+    let ih = unique_prefix F G D n nz tail in
+    (mul_cancel_right_q (F (suc n)) (G (suc n)) (D zero) nz
+      (add_cancel_right_q (F (suc n) *f D zero) (G (suc n) *f D zero) (prod G (shift D) n)
+        (sym (ap (λ t. F (suc n) *f D zero +f t) (prod_agree F G (shift D) n ih)) ∙ h)),ih)
+
+-- One exact coefficient after multiplying by Q(-x), under the product identity.
+-- The next separate associativity step will establish that identity from FQ=P.
+pub extract_even_given_product : (F : Series) (p q : List F257) (n : ℕ) →
+    prod F (denominator q) (idx n zero) ≡ signed_product p q (idx n zero) →
+    prod (project F zero) (project (denominator q) zero) n ≡ project (signed_product p q) zero n
+extract_even_given_product F p q n h = sym (decimate_even F (denominator q) (denominator_even q) n) ∙ h
+
+pub extract_odd_given_product : (F : Series) (p q : List F257) (n : ℕ) →
+    prod F (denominator q) (idx n 1) ≡ signed_product p q (idx n 1) →
+    prod (project F 1) (project (denominator q) zero) n ≡ project (signed_product p q) 1 n
+extract_odd_given_product F p q n h = sym (decimate_odd F (denominator q) (denominator_even q) n) ∙ h
+
+-- Linearity and coefficientwise associativity of the finite Cauchy sum.
+pub mul_add_right_q : (a b c : F257) → (a +f b) *f c ≡ a *f c +f b *f c
+mul_add_right_q a b c =
+    c_mul_comm (a +f b) c ∙ c_distribute c a b
+    ∙ ap (λ t. t +f c *f b) (c_mul_comm c a)
+    ∙ ap (λ t. a *f c +f t) (c_mul_comm c b)
+
+abbrev pub add_series : Series → Series → Series
+add_series G H k = G k +f H k
+abbrev pub scale_series : Series → F257 → Series
+scale_series G c k = G k *f c
+
+pub prod_add_right : (F G H : Series) (n : ℕ) →
+    prod F (add_series G H) n ≡ prod F G n +f prod F H n
+prod_add_right F G H zero = c_distribute (F zero) (G zero) (H zero)
+prod_add_right F G H (suc n) =
+    ap (λ t. t +f prod F (add_series (shift G) (shift H)) n) (c_distribute (F (suc n)) (G zero) (H zero))
+    ∙ ap (λ t. (F (suc n) *f G zero +f F (suc n) *f H zero) +f t)
+      (prod_add_right F (shift G) (shift H) n)
+    ∙ reorder_four (F (suc n) *f G zero) (F (suc n) *f H zero)
+      (prod F (shift G) n) (prod F (shift H) n)
+
+pub prod_scale_right : (F G : Series) (c : F257) (n : ℕ) →
+    prod F (scale_series G c) n ≡ prod F G n *f c
+prod_scale_right F G c zero = sym (c_mul_assoc (F zero) (G zero) c)
+prod_scale_right F G c (suc n) =
+    ap (λ t. t +f prod F (scale_series (shift G) c) n) (sym (c_mul_assoc (F (suc n)) (G zero) c))
+    ∙ ap (λ t. (F (suc n) *f G zero) *f c +f t) (prod_scale_right F (shift G) c n)
+    ∙ sym (mul_add_right_q (F (suc n) *f G zero) (prod F (shift G) n) c)
+
+pub prod_assoc : (F G H : Series) (n : ℕ) →
+    prod (product_series F G) H n ≡ prod F (product_series G H) n
+prod_assoc F G H zero = c_mul_assoc (F zero) (G zero) (H zero)
+prod_assoc F G H (suc n) =
+    ap (λ t. t +f prod (product_series F G) (shift H) n)
+      (mul_add_right_q (F (suc n) *f G zero) (prod F (shift G) n) (H zero))
+    ∙ ap (λ t. (t +f prod F (shift G) n *f H zero) +f prod (product_series F G) (shift H) n)
+      (c_mul_assoc (F (suc n)) (G zero) (H zero))
+    ∙ ap (λ t. (F (suc n) *f (G zero *f H zero) +f prod F (shift G) n *f H zero) +f t)
+      (prod_assoc F G (shift H) n)
+    ∙ c_add_assoc (F (suc n) *f (G zero *f H zero)) (prod F (shift G) n *f H zero) (prod F (product_series G (shift H)) n)
+    ∙ ap (λ t. F (suc n) *f (G zero *f H zero) +f
+          (t +f prod F (product_series G (shift H)) n))
+      (sym (prod_scale_right F (shift G) (H zero) n))
+    ∙ ap (λ t. F (suc n) *f (G zero *f H zero) +f t)
+      (sym (prod_add_right F (scale_series (shift G) (H zero)) (product_series G (shift H)) n))
+
+pub prod_right_ext : (F D E : Series) (n : ℕ) →
+    ((k : ℕ) → D k ≡ E k) → prod F D n ≡ prod F E n
+prod_right_ext F D E zero h = ap (λ t. F zero *f t) (h zero)
+prod_right_ext F D E (suc n) h =
+    ap (λ t. F (suc n) *f t +f prod F (shift D) n) (h zero)
+    ∙ ap (λ t. F (suc n) *f E zero +f t)
+      (prod_right_ext F (shift D) (shift E) n (λ k. h (suc k)))
+
+-- Encode the actual sign-flipped polynomial as a coefficient function, not
+-- an abstract multiplication premise. The offset shifts definitionally.
+abbrev pub offset : ℕ → ℕ → ℕ
+offset j zero = j
+offset j (suc n) = offset (suc j) n
+abbrev pub flip_at : ℕ → Bool → Bool
+flip_at zero side = side
+flip_at (suc n) side = flip_at n (not side)
+
+abbrev pub signed_tail : List F257 → ℕ → Bool → Series
+signed_tail q j side n = signed_term (at q (offset j n)) (flip_at n side)
+
+abbrev pub qminus : List F257 → Series
+qminus q = signed_tail q zero true
+
+
+pub sign_mul : (a b : F257) (side : Bool) → a *f signed_term b side ≡ signed_term (a *f b) side
+sign_mul a b true = refl
+sign_mul a b false = c_mul_neg a b
+
+pub product_signed_list : (p q : List F257) (k j : ℕ) (side : Bool) →
+    prod (at p) (signed_tail q j side) k ≡ alternating_sum p q k j side
+product_signed_list p q zero j side = sign_mul (at p zero) (at q j) side
+product_signed_list p q (suc k) j side =
+    ap (λ t. t +f prod (at p) (signed_tail q (suc j) (not side)) k) (sign_mul (at p (suc k)) (at q j) side)
+    ∙ ap (λ t. signed_term (at p (suc k) *f at q j) side +f t)
+      (product_signed_list p q k (suc j) (not side))
+
+-- Derive F (QQ−) = P Q− from known FQ=P coefficients through this
+-- finite degree. No omitted association or infinite sum interchange.
+pub multiplied_identity : (F : Series) (p q : List F257) (k : ℕ) →
+    Agree (product_series F (at q)) (at p) k →
+    prod F (denominator q) k ≡ signed_product p q k
+multiplied_identity F p q k h =
+    prod_right_ext F (denominator q) (product_series (at q) (qminus q)) k
+      (λ j. sym (product_signed_list q q j zero true))
+    ∙ sym (prod_assoc F (at q) (qminus q) k)
+    ∙ prod_agree (product_series F (at q)) (at p) (qminus q) k h
+    ∙ product_signed_list p q k zero true
+
+pub bostan_even_step : (F : Series) (p q : List F257) (n : ℕ) →
+    Agree (product_series F (at q)) (at p) (idx n zero) →
+    prod (project F zero) (project (denominator q) zero) n ≡ project (signed_product p q) zero n
+bostan_even_step F p q n h =
+    extract_even_given_product F p q n (multiplied_identity F p q (idx n zero) h)
+
+pub bostan_odd_step : (F : Series) (p q : List F257) (n : ℕ) →
+    Agree (product_series F (at q)) (at p) (idx n 1) →
+    prod (project F 1) (project (denominator q) zero) n ≡ project (signed_product p q) 1 n
+bostan_odd_step F p q n h =
+    extract_odd_given_product F p q n (multiplied_identity F p q (idx n 1) h)
+
+pub bostan_even_prefix : (F : Series) (p q : List F257) (n : ℕ) →
+    Agree (product_series F (at q)) (at p) (idx n zero) →
+    Agree (product_series (project F zero) (project (denominator q) zero)) (project (signed_product p q) zero) n
+bostan_even_prefix F p q zero h = bostan_even_step F p q zero h
+bostan_even_prefix F p q (suc n) h =
+    (bostan_even_step F p q (suc n) h,bostan_even_prefix F p q n h.1.1)
+
+pub bostan_odd_prefix : (F : Series) (p q : List F257) (n : ℕ) →
+    Agree (product_series F (at q)) (at p) (idx n 1) →
+    Agree (product_series (project F 1) (project (denominator q) zero)) (project (signed_product p q) 1) n
+bostan_odd_prefix F p q zero h = bostan_odd_step F p q zero h
+bostan_odd_prefix F p q (suc n) h =
+    (bostan_odd_step F p q (suc n) h,bostan_odd_prefix F p q n h.1.1)
+
+pub agree_sym : (F G : Series) (n : ℕ) → Agree F G n → Agree G F n
+agree_sym F G zero h = sym h
+agree_sym F G (suc n) (h,tail) = (sym h,agree_sym F G n tail)
+
+pub agree_trans : (F G H : Series) (n : ℕ) → Agree F G n → Agree G H n → Agree F H n
+agree_trans F G H zero h k = h ∙ k
+agree_trans F G H (suc n) (h,ht) (k,kt) = (h ∙ k,agree_trans F G H n ht kt)
+
+pub agree_head : (F G : Series) (n : ℕ) → Agree F G n → F n ≡ G n
+agree_head F G zero h = h
+agree_head F G (suc n) (h,tail) = h
+
+-- One true Bostan–Mori halving coefficient identity, for any F,G
+-- satisfying their original/reduced finite-prefix equations and Q0≠0.
+pub bostan_even_coefficient : (F G : Series) (p q : List F257) (n : ℕ) →
+    ¬ (at q zero ≡ fzero) →
+    Agree (product_series F (at q)) (at p) (idx n zero) →
+    Agree (product_series G (project (denominator q) zero)) (project (signed_product p q) zero) n →
+    F (idx n zero) ≡ G n
+bostan_even_coefficient F G p q n nz h hg =
+    agree_head (project F zero) G n
+      (unique_prefix (project F zero) G (project (denominator q) zero) n (denominator_unit q nz)
+        (agree_trans (product_series (project F zero) (project (denominator q) zero))
+          (project (signed_product p q) zero) (product_series G (project (denominator q) zero)) n
+          (bostan_even_prefix F p q n h)
+          (agree_sym (product_series G (project (denominator q) zero)) (project (signed_product p q) zero) n hg)))
+
+pub bostan_odd_coefficient : (F G : Series) (p q : List F257) (n : ℕ) →
+    ¬ (at q zero ≡ fzero) →
+    Agree (product_series F (at q)) (at p) (idx n 1) →
+    Agree (product_series G (project (denominator q) zero)) (project (signed_product p q) 1) n →
+    F (idx n 1) ≡ G n
+bostan_odd_coefficient F G p q n nz h hg =
+    agree_head (project F 1) G n
+      (unique_prefix (project F 1) G (project (denominator q) zero) n (denominator_unit q nz)
+        (agree_trans (product_series (project F 1) (project (denominator q) zero))
+          (project (signed_product p q) 1) (product_series G (project (denominator q) zero)) n
+          (bostan_odd_prefix F p q n h)
+          (agree_sym (product_series G (project (denominator q) zero)) (project (signed_product p q) 1) n hg)))
+
+-- Existence of a solution on any finite prefix when the constant is a unit.
+-- Updating one coefficient is represented as a total coefficient function,
+-- not raw unbounded memory or a claim of a native modular implementation.
+abbrev pub set_series : Series → ℕ → F257 → Series
+set_series F zero v zero = v
+set_series F zero v (suc k) = F (suc k)
+set_series F (suc n) v zero = F zero
+set_series F (suc n) v (suc k) = set_series (shift F) n v k
+
+pub set_at : (F : Series) (n : ℕ) (v : F257) → set_series F n v n ≡ v
+set_at F zero v = refl
+set_at F (suc n) v = set_at (shift F) n v
+
+pub agree_prepend : (F G : Series) (n : ℕ) → F zero ≡ G zero →
+    Agree (shift F) (shift G) n → Agree F G (suc n)
+agree_prepend F G zero h t = (t,h)
+agree_prepend F G (suc n) h (t,tail) =
+    (t,agree_prepend F G n h tail)
+
+pub set_preserve : (F : Series) (n : ℕ) (v : F257) → Agree (set_series F (suc n) v) F n
+set_preserve F zero v = refl
+set_preserve F (suc n) v =
+    agree_prepend (set_series F (suc (suc n)) v) F n refl (set_preserve (shift F) n v)
+
+pub prod_prefix_agree : (F G D : Series) (n : ℕ) → Agree F G n →
+    Agree (product_series F D) (product_series G D) n
+prod_prefix_agree F G D zero h = prod_agree F G D zero h
+prod_prefix_agree F G D (suc n) h =
+    (prod_agree F G D (suc n) h,prod_prefix_agree F G D n h.1)
+
+pub solve_mul : (target d : F257) → ¬ (d ≡ fzero) → (target *f invC d) *f d ≡ target
+solve_mul target d nz =
+    c_mul_assoc target (invC d) d
+    ∙ ap (λ t. target *f t) (c_mul_comm (invC d) d ∙ c_mul_inv d nz)
+    ∙ c_mul_one target
+
+pub solve_sum : (target residual d : F257) → ¬ (d ≡ fzero) →
+    ((target +f negC residual) *f invC d) *f d +f residual ≡ target
+solve_sum target residual d nz =
+    ap (λ t. t +f residual) (solve_mul (target +f negC residual) d nz)
+    ∙ c_add_assoc target (negC residual) residual
+    ∙ ap (λ t. target +f t) (c_add_comm (negC residual) residual ∙ c_add_neg residual)
+    ∙ c_add_zero target
+
+pub solution_exists : (N D : Series) (n : ℕ) → ¬ (D zero ≡ fzero) →
+    (F : Series) × Agree (product_series F D) N n
+solution_exists N D zero nz =
+    (λ k. N zero *f invC (D zero),solve_mul (N zero) (D zero) nz)
+solution_exists N D (suc n) nz =
+    let past = solution_exists N D n nz in
+    let F : Series = past.0 in
+    let v = (N (suc n) +f negC (prod F (shift D) n)) *f invC (D zero) in
+    let G : Series = set_series F (suc n) v in
+    let keep = set_preserve F n v in
+    (G,(ap (λ t. t *f D zero +f prod G (shift D) n) (set_at F (suc n) v)
+      ∙ ap (λ t. v *f D zero +f t) (prod_agree G F (shift D) n keep)
+      ∙ solve_sum (N (suc n)) (prod F (shift D) n) (D zero) nz,
+      agree_trans (product_series G D) (product_series F D) N n
+        (prod_prefix_agree G F D n keep) past.1))
+
+-- For arbitrary finite P,Q with Q0≠0, both required solutions exist on
+-- the finite prefixes of the selected coefficient, and the coefficient
+-- is identical. This closes the algebraic one-step extraction statement.
+pub existent_even_step : (p q : List F257) (n : ℕ) → ¬ (at q zero ≡ fzero) →
+    (F G : Series) ×
+    Agree (product_series F (at q)) (at p) (idx n zero) ×
+    Agree (product_series G (project (denominator q) zero)) (project (signed_product p q) zero) n ×
+    (F (idx n zero) ≡ G n)
+existent_even_step p q n nz =
+    let orig = solution_exists (at p) (at q) (idx n zero) nz in
+    let red = solution_exists (project (signed_product p q) zero) (project (denominator q) zero) n (denominator_unit q nz) in
+    (orig.0,red.0,orig.1,red.1,bostan_even_coefficient orig.0 red.0 p q n nz orig.1 red.1)
+
+pub existent_odd_step : (p q : List F257) (n : ℕ) → ¬ (at q zero ≡ fzero) →
+    (F G : Series) ×
+    Agree (product_series F (at q)) (at p) (idx n 1) ×
+    Agree (product_series G (project (denominator q) zero)) (project (signed_product p q) 1) n ×
+    (F (idx n 1) ≡ G n)
+existent_odd_step p q n nz =
+    let orig = solution_exists (at p) (at q) (idx n 1) nz in
+    let red = solution_exists (project (signed_product p q) 1) (project (denominator q) zero) n (denominator_unit q nz) in
+    (orig.0,red.0,orig.1,red.1,bostan_odd_coefficient orig.0 red.0 p q n nz orig.1 red.1)
+
+-- Explicit raw-residue bridge for native canonical arrays; values are
+-- represented by the same exact mod 257 operations, never rational lift.
+abbrev pub embedF : ℕ → F257
+embedF a = (a % 257,grind_qf (mod-lt a {m = 257} grind_qf))
+
+pub embed_canonical : (a : F257) → embedF a.0 ≡ a
+embed_canonical a = field_eq (embedF a.0) a (mod-eq_of_lt {n = a.0}{m = 257} (grind_qf a.1))
+
+abbrev pub decode_list : List ℕ → List F257
+decode_list [] = []
+decode_list (x ∷ xs) = embedF x ∷ decode_list xs
+
+abbrev pub raw_at : List ℕ → ℕ → ℕ
+raw_at [] n = zero
+raw_at (a ∷ xs) zero = a % 257
+raw_at (a ∷ xs) (suc n) = raw_at xs n
+
+pub decode_at : (xs : List ℕ) (n : ℕ) → (at (decode_list xs) n).0 ≡ raw_at xs n
+decode_at [] n = refl
+decode_at (x ∷ xs) zero = refl
+decode_at (x ∷ xs) (suc n) = decode_at xs n
+
+abbrev pub RawSeries : Type 0
+RawSeries = ℕ → ℕ
+abbrev pub raw_shift : RawSeries → RawSeries
+raw_shift f n = f (suc n)
+abbrev pub raw_prod : RawSeries → RawSeries → ℕ → ℕ
+raw_prod f g zero = mulF (f zero) (g zero)
+raw_prod f g (suc n) = addF (mulF (f (suc n)) (g zero)) (raw_prod f (raw_shift g) n)
+
+pub prod_residue : (f g : Series) (n : ℕ) →
+    (prod f g n).0 ≡ raw_prod (λ k. (f k).0) (λ k. (g k).0) n
+prod_residue f g zero = refl
+prod_residue f g (suc n) =
+    ap (λ t. addF (mulF (f (suc n)).0 (g zero).0) t) (prod_residue f (shift g) n)
+
+-- Every admitted native inverse is the same field element; the proof
+-- depends on checked inverse certificate, not native search order.
+pub inverse_residue_unique : (a b : F257) → ¬ (a ≡ fzero) → a *f b ≡ fone → b ≡ invC a
+inverse_residue_unique a b nz h =
+    let e = h ∙ sym (c_mul_inv a nz) in
+    field_eq b (invC a)
+      (cancel_nonzero a.0 b.0 (invC a).0
+        (positive_residue a nz) a.1 b.1 (invC a).1 (ap (λ t. t.0) e))
+  where
+    positive_residue : (a : F257) → ¬ (a ≡ fzero) → 1 ≤ a.0
+    positive_residue (zero,h) nz = absurd (nz (field_eq (zero,h) fzero refl))
+    positive_residue (suc a,h) nz = grind_qf
