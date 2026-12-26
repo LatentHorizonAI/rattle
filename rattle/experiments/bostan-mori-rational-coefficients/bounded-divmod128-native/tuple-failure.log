@@ -1,0 +1,5 @@
+error: `pair` has a tuple or `!`, so its proof needs `core`
+
+error: `main` has a tuple or `!`, so its proof needs `core`
+
+found 2 errors

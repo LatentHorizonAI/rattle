@@ -1,0 +1,38 @@
+{
+  "hashes": {
+    "div128.rt": "e47c37bb60b8e30d79149190bc096495363ba15716d25e583dd186bbb30f1ece",
+    "Invariants.antt": "c4cdc1336e26ec3a88d53c18898b0c097493782c39a97a4d17d03b9e86db99c0",
+    "initial-invariants.antt": "59971a31f913d25171fece59260999793a0e810698a6b92e7084ec0da81eb6e0",
+    "div128.elf": "205928efd40bdd2038eb92cd0622e1975f54a58afc65de0960cf54359a69283b",
+    "initial-qualified.elf": "205928efd40bdd2038eb92cd0622e1975f54a58afc65de0960cf54359a69283b",
+    "div128.theorem": "d6a622203123f36cb90057082cd743af28a3ccda9a2d902767cc9ea3cec49dee",
+    "div128.typing": "7b8c10265f08d17259a9fe292be2d5ad14b9afa17dd8fb9e307ab90a23f2cf81",
+    "oracle.py": "0d36edfdbeccd0c85e5e0c708fb80a9f60d23fa22018d66aa98b323837cfc9af",
+    "frames.json": "11145bacc3ccb73597ca3476f76c1c26da575592b5b98ac0562c10e06fcf37cc",
+    "oracle.json": "888437cbadc4d3f40b06f62d26a026c7907be009ab7e463385047abeef19283c",
+    "semantic-gcd-value/div128.elf": "7a1ce2b79ae33013250c113c370f85b4611b482d28a63d6a0529d6087cf7aaa6"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "step-bit": 1,
+    "omit-remainder": 1,
+    "remainder-order": 1,
+    "gcd-stall": 1,
+    "compare-high": 1
+  },
+  "semantic_gcd_value_local": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "independent_oracle": "rejected gcd48,18 -> 1"
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "prior_limb128_public": "6d9eb22595c6bb30ebaf715b13a7ca447b4608d2",
+  "prior_limb128_math_public": "de2b241a0a259450f5c75e40ca8a0d7d571fc98a"
+}

@@ -1,0 +1,21 @@
+{
+  "valid_divmod": 3440,
+  "valid_gcd": 1939,
+  "zero_divisor_reject": 39,
+  "malformed_reject": 42,
+  "division_identity": 3440,
+  "exact_division": 1639,
+  "max_magnitude": 236,
+  "fibonacci_cases": 340,
+  "gcd_reduction_divisions": 1338,
+  "large_divisor": 125,
+  "frames": 5460,
+  "mismatches": 0,
+  "max_fibonacci_pair_bits": [
+    128,
+    128
+  ],
+  "max_fibonacci_index": 186,
+  "frames_sha256": "11145bacc3ccb73597ca3476f76c1c26da575592b5b98ac0562c10e06fcf37cc",
+  "elf_sha256": "205928efd40bdd2038eb92cd0622e1975f54a58afc65de0960cf54359a69283b"
+}

@@ -1,0 +1,78 @@
+error: `gcd` has goals that its tactic doesn't prove
+   --> <stage>/mutant-gcd-stall.rt:272:1
+    |
+272 | pub fn gcd(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->Gcd
+    | ^
+    given loop-fuel : gcd-loop-fuel → Type κ
+    given loop-fuel-measure : gcd-loop-fuel-measure → ℕ
+      -- gcd-loop-fuel is { this-call : ThisCall; args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; }; a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; fuel : ℕ; fuel-initial : ℕ; xa0 : ℕ; xa0-initial : ℕ; xa1 : ℕ; xa1-initial : ℕ; xa2 : ℕ; xa2-initial : ℕ; xa3 : ℕ; xa3-initial : ℕ; xa4 : ℕ; xa4-initial : ℕ; xa5 : ℕ; xa5-initial : ℕ; xa6 : ℕ; xa6-initial : ℕ; xa7 : ℕ; xa7-initial : ℕ; yb0 : ℕ; yb0-initial : ℕ; yb1 : ℕ; yb1-initial : ℕ; yb2 : ℕ; yb2-initial : ℕ; yb3 : ℕ; yb3-initial : ℕ; yb4 : ℕ; yb4-initial : ℕ; yb5 : ℕ; yb5-initial : ℕ; yb6 : ℕ; yb6-initial : ℕ; yb7 : ℕ; yb7-initial : ℕ; }
+      -- gcd-loop-fuel-measure is { args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; }; fuel : ℕ; xa0 : ℕ; xa1 : ℕ; xa2 : ℕ; xa3 : ℕ; xa4 : ℕ; xa5 : ℕ; xa6 : ℕ; xa7 : ℕ; yb0 : ℕ; yb1 : ℕ; yb2 : ℕ; yb3 : ℕ; yb4 : ℕ; yb5 : ℕ; yb6 : ℕ; yb7 : ℕ; }
+      this-call : ThisCall
+      args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; }
+      requires : ⟦a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535⟧ where a0 = args.a0, a1 = args.a1, a2 = args.a2, a3 = args.a3, a4 = args.a4, a5 = args.a5, a6 = args.a6, a7 = args.a7, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7
+      ranges : { a0 : args.a0 < (2 ^ 64); a1 : args.a1 < (2 ^ 64); a2 : args.a2 < (2 ^ 64); a3 : args.a3 < (2 ^ 64); a4 : args.a4 < (2 ^ 64); a5 : args.a5 < (2 ^ 64); a6 : args.a6 < (2 ^ 64); a7 : args.a7 < (2 ^ 64); b0 : args.b0 < (2 ^ 64); b1 : args.b1 < (2 ^ 64); b2 : args.b2 < (2 ^ 64); b3 : args.b3 < (2 ^ 64); b4 : args.b4 < (2 ^ 64); b5 : args.b5 < (2 ^ 64); b6 : args.b6 < (2 ^ 64); b7 : args.b7 < (2 ^ 64); }
+      loop-fuel : { fuel : ℕ; xa0 : ℕ; xa1 : ℕ; xa2 : ℕ; xa3 : ℕ; xa4 : ℕ; xa5 : ℕ; xa6 : ℕ; xa7 : ℕ; yb0 : ℕ; yb1 : ℕ; yb2 : ℕ; yb3 : ℕ; yb4 : ℕ; yb5 : ℕ; yb6 : ℕ; yb7 : ℕ; invariant : gcd.loop-fuel { this-call = this-call; args = args; a0 = args.a0; a1 = args.a1; a2 = args.a2; a3 = args.a3; a4 = args.a4; a5 = args.a5; a6 = args.a6; a7 = args.a7; b0 = args.b0; b1 = args.b1; b2 = args.b2; b3 = args.b3; b4 = args.b4; b5 = args.b5; b6 = args.b6; b7 = args.b7; fuel = loop-fuel.fuel; xa0 = loop-fuel.xa0; xa1 = loop-fuel.xa1; xa2 = loop-fuel.xa2; xa3 = loop-fuel.xa3; xa4 = loop-fuel.xa4; xa5 = loop-fuel.xa5; xa6 = loop-fuel.xa6; xa7 = loop-fuel.xa7; yb0 = loop-fuel.yb0; yb1 = loop-fuel.yb1; yb2 = loop-fuel.yb2; yb3 = loop-fuel.yb3; yb4 = loop-fuel.yb4; yb5 = loop-fuel.yb5; yb6 = loop-fuel.yb6; yb7 = loop-fuel.yb7; fuel-initial = 256; xa0-initial = args.a0; xa1-initial = args.a1; xa2-initial = args.a2; xa3-initial = args.a3; xa4-initial = args.a4; xa5-initial = args.a5; xa6-initial = args.a6; xa7-initial = args.a7; yb0-initial = args.b0; yb1-initial = args.b1; yb2-initial = args.b2; yb3-initial = args.b3; yb4-initial = args.b4; yb5-initial = args.b5; yb6-initial = args.b6; yb7-initial = args.b7; }; }
+      ranges-loop-fuel : { fuel : loop-fuel.fuel < (2 ^ 64); xa0 : loop-fuel.xa0 < (2 ^ 64); xa1 : loop-fuel.xa1 < (2 ^ 64); xa2 : loop-fuel.xa2 < (2 ^ 64); xa3 : loop-fuel.xa3 < (2 ^ 64); xa4 : loop-fuel.xa4 < (2 ^ 64); xa5 : loop-fuel.xa5 < (2 ^ 64); xa6 : loop-fuel.xa6 < (2 ^ 64); xa7 : loop-fuel.xa7 < (2 ^ 64); yb0 : loop-fuel.yb0 < (2 ^ 64); yb1 : loop-fuel.yb1 < (2 ^ 64); yb2 : loop-fuel.yb2 < (2 ^ 64); yb3 : loop-fuel.yb3 < (2 ^ 64); yb4 : loop-fuel.yb4 < (2 ^ 64); yb5 : loop-fuel.yb5 < (2 ^ 64); yb6 : loop-fuel.yb6 < (2 ^ 64); yb7 : loop-fuel.yb7 < (2 ^ 64); }
+      loop-fuel-test : { is : 0 < loop-fuel.fuel; }
+      if-yb0-eq0 : { is : loop-fuel.yb0 ≡ 0; }
+      if-yb1-eq0 : { is : loop-fuel.yb1 ≡ 0; }
+      if-yb2-eq0 : { is : loop-fuel.yb2 ≡ 0; }
+      if-yb3-eq0 : { is : loop-fuel.yb3 ≡ 0; }
+      if-yb4-eq0 : { is : loop-fuel.yb4 ≡ 0; }
+      if-yb5-eq0 : { is : loop-fuel.yb5 ≡ 0; }
+      if-yb6-eq0 : { is : loop-fuel.yb6 ≡ 0; }
+      if-yb7-eq0 : { is : loop-fuel.yb7 ≡ 0; }
+      -- no longer known: if-yb0-eq0, if-yb1-eq0, if-yb2-eq0, if-yb3-eq0, if-yb4-eq0, if-yb5-eq0, if-yb6-eq0, if-yb7-eq0
+      not-then-yb0-eq0 : { branch :
+      | inl way
+        if-yb0-eq0 : { is : ¬ (loop-fuel.yb0 ≡ 0); }
+      | inr (inl way)
+        if-yb0-eq0 : { is : loop-fuel.yb0 ≡ 0; }
+        if-yb1-eq0 : { is : ¬ (loop-fuel.yb1 ≡ 0); }
+      | inr (inr (inl way))
+        -- as in the way before, through if-yb0-eq0
+        if-yb1-eq0 : { is : loop-fuel.yb1 ≡ 0; }
+        if-yb2-eq0 : { is : ¬ (loop-fuel.yb2 ≡ 0); }
+      | inr (inr (inr (inl way)))
+        -- as in the way before, through if-yb1-eq0
+        if-yb2-eq0 : { is : loop-fuel.yb2 ≡ 0; }
+        if-yb3-eq0 : { is : ¬ (loop-fuel.yb3 ≡ 0); }
+      | inr (inr (inr (inr (inl way))))
+        -- as in the way before, through if-yb2-eq0
+        if-yb3-eq0 : { is : loop-fuel.yb3 ≡ 0; }
+        if-yb4-eq0 : { is : ¬ (loop-fuel.yb4 ≡ 0); }
+      | inr (inr (inr (inr (inr (inl way)))))
+        -- as in the way before, through if-yb3-eq0
+        if-yb4-eq0 : { is : loop-fuel.yb4 ≡ 0; }
+        if-yb5-eq0 : { is : ¬ (loop-fuel.yb5 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inl way))))))
+        -- as in the way before, through if-yb4-eq0
+        if-yb5-eq0 : { is : loop-fuel.yb5 ≡ 0; }
+        if-yb6-eq0 : { is : ¬ (loop-fuel.yb6 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inr way))))))
+        -- as in the way before, through if-yb5-eq0
+        if-yb6-eq0 : { is : loop-fuel.yb6 ≡ 0; }
+        if-yb7-eq0 : { is : ¬ (loop-fuel.yb7 ≡ 0); }
+      }
+      divide-ok : { result : Div-Value; ensures : ⟦value : result.ok ≤ 1 × result.q0 ≤ 65535 × result.q1 ≤ 65535 × result.q2 ≤ 65535 × result.q3 ≤ 65535 × result.q4 ≤ 65535 × result.q5 ≤ 65535 × result.q6 ≤ 65535 × result.q7 ≤ 65535 × result.r0 ≤ 65535 × result.r1 ≤ 65535 × result.r2 ≤ 65535 × result.r3 ≤ 65535 × result.r4 ≤ 65535 × result.r5 ≤ 65535 × result.r6 ≤ 65535 × result.r7 ≤ 65535; result.ok ≡ 1 → (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) < (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096); result.ok ≡ 1 → (result.q0 + result.q1 * 65536 + result.q2 * 4294967296 + result.q3 * 281474976710656 + result.q4 * 18446744073709551616 + result.q5 * 1208925819614629174706176 + result.q6 * 79228162514264337593543950336 + result.q7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096) + (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) ≡ (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = loop-fuel.xa0, a1 = loop-fuel.xa1, a2 = loop-fuel.xa2, a3 = loop-fuel.xa3, a4 = loop-fuel.xa4, a5 = loop-fuel.xa5, a6 = loop-fuel.xa6, a7 = loop-fuel.xa7, d0 = loop-fuel.yb0, d1 = loop-fuel.yb1, d2 = loop-fuel.yb2, d3 = loop-fuel.yb3, d4 = loop-fuel.yb4, d5 = loop-fuel.yb5, d6 = loop-fuel.yb6, d7 = loop-fuel.yb7, result = divide-ok.result; range-ok : divide-ok.result.ok < (2 ^ 64); range-q0 : divide-ok.result.q0 < (2 ^ 64); range-q1 : divide-ok.result.q1 < (2 ^ 64); range-q2 : divide-ok.result.q2 < (2 ^ 64); range-q3 : divide-ok.result.q3 < (2 ^ 64); range-q4 : divide-ok.result.q4 < (2 ^ 64); range-q5 : divide-ok.result.q5 < (2 ^ 64); range-q6 : divide-ok.result.q6 < (2 ^ 64); range-q7 : divide-ok.result.q7 < (2 ^ 64); range-r0 : divide-ok.result.r0 < (2 ^ 64); range-r1 : divide-ok.result.r1 < (2 ^ 64); range-r2 : divide-ok.result.r2 < (2 ^ 64); range-r3 : divide-ok.result.r3 < (2 ^ 64); range-r4 : divide-ok.result.r4 < (2 ^ 64); range-r5 : divide-ok.result.r5 < (2 ^ 64); range-r6 : divide-ok.result.r6 < (2 ^ 64); range-r7 : divide-ok.result.r7 < (2 ^ 64); }
+      if-ok-ne1 : { is : ¬ (divide-ok.result.ok ≡ 1); }
+      reject_gcd : { result : Gcd-Value; ensures : { value : ⟦result.ok ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_gcd.result; }; range-ok; range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      -- no longer known: if-ok-ne1, reject_gcd
+      if-ok-ne1 : { is : divide-ok.result.ok ≡ 1; }
+      fuel : { result : ℕ; is : fuel.result ≡ loop-fuel.fuel - 1; range : fuel.result < (2 ^ 64); }
+    goal loop-fuel-smaller, line 277 : (gcd.loop-fuel-measure { args = { a0 = args.a0; a1 = args.a1; a2 = args.a2; a3 = args.a3; a4 = args.a4; a5 = args.a5; a6 = args.a6; a7 = args.a7; b0 = args.b0; b1 = args.b1; b2 = args.b2; b3 = args.b3; b4 = args.b4; b5 = args.b5; b6 = args.b6; b7 = args.b7; }; fuel = fuel.result; xa0 = loop-fuel.yb0; xa1 = loop-fuel.yb1; xa2 = loop-fuel.yb2; xa3 = loop-fuel.yb3; xa4 = loop-fuel.yb4; xa5 = loop-fuel.yb5; xa6 = loop-fuel.yb6; xa7 = loop-fuel.yb7; yb0 = loop-fuel.yb0; yb1 = loop-fuel.yb1; yb2 = loop-fuel.yb2; yb3 = loop-fuel.yb3; yb4 = loop-fuel.yb4; yb5 = loop-fuel.yb5; yb6 = loop-fuel.yb6; yb7 = loop-fuel.yb7; }) < (gcd.loop-fuel-measure { args = { a0 = args.a0; a1 = args.a1; a2 = args.a2; a3 = args.a3; a4 = args.a4; a5 = args.a5; a6 = args.a6; a7 = args.a7; b0 = args.b0; b1 = args.b1; b2 = args.b2; b3 = args.b3; b4 = args.b4; b5 = args.b5; b6 = args.b6; b7 = args.b7; }; fuel = loop-fuel.fuel; xa0 = loop-fuel.xa0; xa1 = loop-fuel.xa1; xa2 = loop-fuel.xa2; xa3 = loop-fuel.xa3; xa4 = loop-fuel.xa4; xa5 = loop-fuel.xa5; xa6 = loop-fuel.xa6; xa7 = loop-fuel.xa7; yb0 = loop-fuel.yb0; yb1 = loop-fuel.yb1; yb2 = loop-fuel.yb2; yb3 = loop-fuel.yb3; yb4 = loop-fuel.yb4; yb5 = loop-fuel.yb5; yb6 = loop-fuel.yb6; yb7 = loop-fuel.yb7; })
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `RattleTyping.Proofs.Citations.Less {𝓁} (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.loop-fuel.yb0 (Prim.Native.Nat.◌*◌ known.loop-fuel.yb1 65536)) (Prim.Native.Nat.◌*◌ known.loop-fuel.yb2
+      -- 4294967296)) (Prim.Native.Nat.◌*◌ known.loop-fuel.yb3 2814749…`
+      -- at `known.loop-fuel.yb0` = `1`, `known.loop-fuel.yb1` = `0`, `known.loop-fuel.yb2` = `0`, `known.loop-fuel.yb3` = `0`, `known.loop-fuel.yb4` = `0`, `known.loop-fuel.yb5` = `0`, `known.loop-fuel.yb6` = `0`, `known.loop-fuel.yb7` = `0`, `known.loop-fuel.fuel` = `1`, `known.divide-ok.result.ok` = `1`, `known.fuel.result` = `0`, `Prim.Native.Nat.◌-◌ known.loop-fuel.fuel 1` = `0`, and 105 more
+      -- terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.div128.crate.needs use gcd-loop-fuel-smaller-goal
+      pub gcd-loop-fuel-smaller {𝓁} : gcd-loop-fuel-smaller-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gcd-loop-fuel-smaller known = grind_qf
+
+found 1 error

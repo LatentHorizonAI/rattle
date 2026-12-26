@@ -1,0 +1,10 @@
+{
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "7a1ce2b79ae33013250c113c370f85b4611b482d28a63d6a0529d6087cf7aaa6",
+  "frame_hex": "0200003000000000000000000000000000000000120000000000000000000000000000",
+  "correct": "010000060000000000000000000000000000",
+  "mutant": "010000010000000000000000000000000000",
+  "reason": "value correctness of GCD not established by strict descent/conditional exact divmod contract alone"
+}

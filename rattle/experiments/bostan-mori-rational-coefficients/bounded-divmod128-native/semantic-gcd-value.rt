@@ -1,0 +1,306 @@
+#![dialect(Rattle)]
+// Signed magnitude 128-bit bounded integers, eight base-2^16 limbs.
+// Finite polynomial/rational building block, not arbitrary precision.
+#[total]
+pub fn addcarry(a:u64,b:u64,c:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535 × c ≤ 1}
+ ensures {result ≡ a + b + c × result ≤ 131071}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ a + b + c}
+{a+b+c}
+#[total]
+pub fn subborrow(a:u64,b:u64,c:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535 × c ≤ 1}
+ ensures {result ≡ a + 65536 - (b + c) × result ≤ 131071}
+ ensures {result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)}
+{a+65536-(b+c)}
+#[total]
+pub fn rawterm(a:u64,b:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535}
+ ensures {result ≡ a * b × result ≤ 4294836225}
+{a*b}
+#[total]
+pub fn compare_limb(a:u64,b:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535}
+ ensures {result ≤ 2}
+ ensures {a < b → result ≡ 0}
+ ensures {a ≡ b → result ≡ 1}
+ ensures {b < a → result ≡ 2}
+{if a<b{0}else if b<a{2}else{1}}
+#[total]
+pub fn compare_mag(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≤ 2}
+ ensures {result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096)}
+ ensures {result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096)}
+ ensures {result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)}
+{
+ let r7=compare_limb(a7,b7);if r7!=1{return r7;}
+ let r6=compare_limb(a6,b6);if r6!=1{return r6;}
+ let r5=compare_limb(a5,b5);if r5!=1{return r5;}
+ let r4=compare_limb(a4,b4);if r4!=1{return r4;}
+ let r3=compare_limb(a3,b3);if r3!=1{return r3;}
+ let r2=compare_limb(a2,b2);if r2!=1{return r2;}
+ let r1=compare_limb(a1,b1);if r1!=1{return r1;}
+ let r0=compare_limb(a0,b0);if r0!=1{return r0;}
+ 1
+}
+#[total]
+pub fn column0(carry:u64,a0:u64,b0:u64)->u64
+ requires {carry ≤ 524288 × a0 ≤ 65535 × b0 ≤ 65535}
+ ensures {result ≡ carry + a0 * b0}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a0 * b0}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a0,b0)}
+#[total]
+pub fn column1(carry:u64,a1:u64,a0:u64,b0:u64,b1:u64)->u64
+ requires {carry ≤ 524288 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535}
+ ensures {result ≡ carry + a1 * b0 + a0 * b1}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a1 * b0 + a0 * b1}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a1,b0)+rawterm(a0,b1)}
+#[total]
+pub fn column2(carry:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64)->u64
+ requires {carry ≤ 524288 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535}
+ ensures {result ≡ carry + a2 * b0 + a1 * b1 + a0 * b2}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a2 * b0 + a1 * b1 + a0 * b2}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a2,b0)+rawterm(a1,b1)+rawterm(a0,b2)}
+#[total]
+pub fn column3(carry:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64)->u64
+ requires {carry ≤ 524288 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535}
+ ensures {result ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a3,b0)+rawterm(a2,b1)+rawterm(a1,b2)+rawterm(a0,b3)}
+#[total]
+pub fn column4(carry:u64,a4:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64)->u64
+ requires {carry ≤ 524288 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535}
+ ensures {result ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a4,b0)+rawterm(a3,b1)+rawterm(a2,b2)+rawterm(a1,b3)+rawterm(a0,b4)}
+#[total]
+pub fn column5(carry:u64,a5:u64,a4:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64)->u64
+ requires {carry ≤ 524288 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535}
+ ensures {result ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a5,b0)+rawterm(a4,b1)+rawterm(a3,b2)+rawterm(a2,b3)+rawterm(a1,b4)+rawterm(a0,b5)}
+#[total]
+pub fn column6(carry:u64,a6:u64,a5:u64,a4:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64)->u64
+ requires {carry ≤ 524288 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535}
+ ensures {result ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a6,b0)+rawterm(a5,b1)+rawterm(a4,b2)+rawterm(a3,b3)+rawterm(a2,b4)+rawterm(a1,b5)+rawterm(a0,b6)}
+#[total]
+pub fn column7(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b0)+rawterm(a6,b1)+rawterm(a5,b2)+rawterm(a4,b3)+rawterm(a3,b4)+rawterm(a2,b5)+rawterm(a1,b6)+rawterm(a0,b7)}
+#[total]
+pub fn column8(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,a3:u64,a2:u64,a1:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b1)+rawterm(a6,b2)+rawterm(a5,b3)+rawterm(a4,b4)+rawterm(a3,b5)+rawterm(a2,b6)+rawterm(a1,b7)}
+#[total]
+pub fn column9(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,a3:u64,a2:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b2)+rawterm(a6,b3)+rawterm(a5,b4)+rawterm(a4,b5)+rawterm(a3,b6)+rawterm(a2,b7)}
+#[total]
+pub fn column10(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,a3:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b3)+rawterm(a6,b4)+rawterm(a5,b5)+rawterm(a4,b6)+rawterm(a3,b7)}
+#[total]
+pub fn column11(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b4)+rawterm(a6,b5)+rawterm(a5,b6)+rawterm(a4,b7)}
+#[total]
+pub fn column12(carry:u64,a7:u64,a6:u64,a5:u64,b5:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b5 + a6 * b6 + a5 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b5 + a6 * b6 + a5 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b5)+rawterm(a6,b6)+rawterm(a5,b7)}
+#[total]
+pub fn column13(carry:u64,a7:u64,a6:u64,b6:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b6 + a6 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b6 + a6 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b6)+rawterm(a6,b7)}
+#[total]
+pub fn column14(carry:u64,a7:u64,b7:u64)->u64
+ requires {carry ≤ 524288 × a7 ≤ 65535 × b7 ≤ 65535}
+ ensures {result ≡ carry + a7 * b7}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b7}
+ ensures {result ≤ 34359738368}
+{carry+rawterm(a7,b7)}
+pub struct Step {ok:u64,bit:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64}
+pub struct Div {ok:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64}
+pub struct Gcd {ok:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64}
+#[total]
+fn reject_step()->Step
+ ensures {result.ok ≡ 0 × result.bit ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0}
+{Step{ok:0,bit:0,r0:0,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0}}
+#[total]
+fn reject_div()->Div
+ ensures {result.ok ≡ 0 × result.q0 ≡ 0 × result.q1 ≡ 0 × result.q2 ≡ 0 × result.q3 ≡ 0 × result.q4 ≡ 0 × result.q5 ≡ 0 × result.q6 ≡ 0 × result.q7 ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0}
+{Div{ok:0,q0:0,q1:0,q2:0,q3:0,q4:0,q5:0,q6:0,q7:0,r0:0,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0}}
+#[total]
+fn reject_gcd()->Gcd
+ ensures {result.ok ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0}
+{Gcd{ok:0,r0:0,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0}}
+#[total]
+pub fn step(bit:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->Step
+ requires {bit ≤ 1 × r0 ≤ 65535 × r1 ≤ 65535 × r2 ≤ 65535 × r3 ≤ 65535 × r4 ≤ 65535 × r5 ≤ 65535 × r6 ≤ 65535 × r7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535}
+ ensures {result.ok ≤ 1 × result.bit ≤ 1 × result.r0 ≤ 65535 × result.r1 ≤ 65535 × result.r2 ≤ 65535 × result.r3 ≤ 65535 × result.r4 ≤ 65535 × result.r5 ≤ 65535 × result.r6 ≤ 65535 × result.r7 ≤ 65535}
+ ensures {result.ok ≡ 1 → (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) < (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)}
+ ensures {result.ok ≡ 1 → 2 * (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) + bit ≡ (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) + result.bit * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)}
+{
+ if d0==0&&d1==0&&d2==0&&d3==0&&d4==0&&d5==0&&d6==0&&d7==0||compare_mag(r0,r1,r2,r3,r4,r5,r6,r7,d0,d1,d2,d3,d4,d5,d6,d7)!=0{return reject_step();}
+ let c0=bit;
+ let t0=r0*2+c0;let z0=t0%65536;let c1=t0/65536;
+ let t1=r1*2+c1;let z1=t1%65536;let c2=t1/65536;
+ let t2=r2*2+c2;let z2=t2%65536;let c3=t2/65536;
+ let t3=r3*2+c3;let z3=t3%65536;let c4=t3/65536;
+ let t4=r4*2+c4;let z4=t4%65536;let c5=t4/65536;
+ let t5=r5*2+c5;let z5=t5%65536;let c6=t5/65536;
+ let t6=r6*2+c6;let z6=t6%65536;let c7=t6/65536;
+ let t7=r7*2+c7;let z7=t7%65536;let c8=t7/65536;
+ if c8==0&&compare_mag(z0,z1,z2,z3,z4,z5,z6,z7,d0,d1,d2,d3,d4,d5,d6,d7)==0{return Step{ok:1,bit:0,r0:z0,r1:z1,r2:z2,r3:z3,r4:z4,r5:z5,r6:z6,r7:z7};}
+ let b0=0;
+ let u0=subborrow(z0,d0,b0);let w0=u0%65536;let b1=1-u0/65536;
+ let u1=subborrow(z1,d1,b1);let w1=u1%65536;let b2=1-u1/65536;
+ let u2=subborrow(z2,d2,b2);let w2=u2%65536;let b3=1-u2/65536;
+ let u3=subborrow(z3,d3,b3);let w3=u3%65536;let b4=1-u3/65536;
+ let u4=subborrow(z4,d4,b4);let w4=u4%65536;let b5=1-u4/65536;
+ let u5=subborrow(z5,d5,b5);let w5=u5%65536;let b6=1-u5/65536;
+ let u6=subborrow(z6,d6,b6);let w6=u6%65536;let b7=1-u6/65536;
+ let u7=subborrow(z7,d7,b7);let w7=u7%65536;let b8=1-u7/65536;
+ if b8!=c8||compare_mag(w0,w1,w2,w3,w4,w5,w6,w7,d0,d1,d2,d3,d4,d5,d6,d7)!=0{return reject_step();}
+ Step{ok:1,bit:1,r0:w0,r1:w1,r2:w2,r3:w3,r4:w4,r5:w5,r6:w6,r7:w7}
+}
+#[total]
+pub fn verify_product(q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64,n0:u64,n1:u64,n2:u64,n3:u64,n4:u64,n5:u64,n6:u64,n7:u64)->bool
+ requires {q0 ≤ 65535 × q1 ≤ 65535 × q2 ≤ 65535 × q3 ≤ 65535 × q4 ≤ 65535 × q5 ≤ 65535 × q6 ≤ 65535 × q7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535 × r0 ≤ 65535 × r1 ≤ 65535 × r2 ≤ 65535 × r3 ≤ 65535 × r4 ≤ 65535 × r5 ≤ 65535 × r6 ≤ 65535 × r7 ≤ 65535 × n0 ≤ 65535 × n1 ≤ 65535 × n2 ≤ 65535 × n3 ≤ 65535 × n4 ≤ 65535 × n5 ≤ 65535 × n6 ≤ 65535 × n7 ≤ 65535}
+ ensures {result ≡ true → (q0 + q1 * 65536 + q2 * 4294967296 + q3 * 281474976710656 + q4 * 18446744073709551616 + q5 * 1208925819614629174706176 + q6 * 79228162514264337593543950336 + q7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096) + (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) ≡ (n0 + n1 * 65536 + n2 * 4294967296 + n3 * 281474976710656 + n4 * 18446744073709551616 + n5 * 1208925819614629174706176 + n6 * 79228162514264337593543950336 + n7 * 5192296858534827628530496329220096)}
+{
+ let c0=0;
+ let t0=column0(c0,q0,d0)+r0;let z0=t0%65536;let c1=t0/65536;
+ if z0!=n0{return false;}
+ let t1=column1(c1,q1,q0,d0,d1)+r1;let z1=t1%65536;let c2=t1/65536;
+ if z1!=n1{return false;}
+ let t2=column2(c2,q2,q1,q0,d0,d1,d2)+r2;let z2=t2%65536;let c3=t2/65536;
+ if z2!=n2{return false;}
+ let t3=column3(c3,q3,q2,q1,q0,d0,d1,d2,d3)+r3;let z3=t3%65536;let c4=t3/65536;
+ if z3!=n3{return false;}
+ let t4=column4(c4,q4,q3,q2,q1,q0,d0,d1,d2,d3,d4)+r4;let z4=t4%65536;let c5=t4/65536;
+ if z4!=n4{return false;}
+ let t5=column5(c5,q5,q4,q3,q2,q1,q0,d0,d1,d2,d3,d4,d5)+r5;let z5=t5%65536;let c6=t5/65536;
+ if z5!=n5{return false;}
+ let t6=column6(c6,q6,q5,q4,q3,q2,q1,q0,d0,d1,d2,d3,d4,d5,d6)+r6;let z6=t6%65536;let c7=t6/65536;
+ if z6!=n6{return false;}
+ let t7=column7(c7,q7,q6,q5,q4,q3,q2,q1,q0,d0,d1,d2,d3,d4,d5,d6,d7)+r7;let z7=t7%65536;let c8=t7/65536;
+ if z7!=n7{return false;}
+ let t8=column8(c8,q7,q6,q5,q4,q3,q2,q1,d1,d2,d3,d4,d5,d6,d7);let z8=t8%65536;let c9=t8/65536;
+ if z8!=0{return false;}
+ let t9=column9(c9,q7,q6,q5,q4,q3,q2,d2,d3,d4,d5,d6,d7);let z9=t9%65536;let c10=t9/65536;
+ if z9!=0{return false;}
+ let t10=column10(c10,q7,q6,q5,q4,q3,d3,d4,d5,d6,d7);let z10=t10%65536;let c11=t10/65536;
+ if z10!=0{return false;}
+ let t11=column11(c11,q7,q6,q5,q4,d4,d5,d6,d7);let z11=t11%65536;let c12=t11/65536;
+ if z11!=0{return false;}
+ let t12=column12(c12,q7,q6,q5,d5,d6,d7);let z12=t12%65536;let c13=t12/65536;
+ if z12!=0{return false;}
+ let t13=column13(c13,q7,q6,d6,d7);let z13=t13%65536;let c14=t13/65536;
+ if z13!=0{return false;}
+ let t14=column14(c14,q7,d7);let z14=t14%65536;let c15=t14/65536;
+ if z14!=0{return false;}
+ c15==0
+}
+#[total]
+pub fn divide(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->Div
+ requires {a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535}
+ ensures {result.ok ≤ 1 × result.q0 ≤ 65535 × result.q1 ≤ 65535 × result.q2 ≤ 65535 × result.q3 ≤ 65535 × result.q4 ≤ 65535 × result.q5 ≤ 65535 × result.q6 ≤ 65535 × result.q7 ≤ 65535 × result.r0 ≤ 65535 × result.r1 ≤ 65535 × result.r2 ≤ 65535 × result.r3 ≤ 65535 × result.r4 ≤ 65535 × result.r5 ≤ 65535 × result.r6 ≤ 65535 × result.r7 ≤ 65535}
+ ensures {result.ok ≡ 1 → (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) < (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)}
+ ensures {result.ok ≡ 1 → (result.q0 + result.q1 * 65536 + result.q2 * 4294967296 + result.q3 * 281474976710656 + result.q4 * 18446744073709551616 + result.q5 * 1208925819614629174706176 + result.q6 * 79228162514264337593543950336 + result.q7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096) + (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) ≡ (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)}
+{
+ if d0==0&&d1==0&&d2==0&&d3==0&&d4==0&&d5==0&&d6==0&&d7==0{return reject_div();}
+ let mut i:u64=0;let mut n0=a0;let mut n1=a1;let mut n2=a2;let mut n3=a3;let mut n4=a4;let mut n5=a5;let mut n6=a6;let mut n7=a7;let mut q0=0u64;let mut q1=0u64;let mut q2=0u64;let mut q3=0u64;let mut q4=0u64;let mut q5=0u64;let mut q6=0u64;let mut q7=0u64;let mut r0=0u64;let mut r1=0u64;let mut r2=0u64;let mut r3=0u64;let mut r4=0u64;let mut r5=0u64;let mut r6=0u64;let mut r7=0u64;
+ while i<128 {
+ let c0=0;
+ let t0=n0*2+c0;let c1=t0/65536;n0=t0%65536;
+ let t1=n1*2+c1;let c2=t1/65536;n1=t1%65536;
+ let t2=n2*2+c2;let c3=t2/65536;n2=t2%65536;
+ let t3=n3*2+c3;let c4=t3/65536;n3=t3%65536;
+ let t4=n4*2+c4;let c5=t4/65536;n4=t4%65536;
+ let t5=n5*2+c5;let c6=t5/65536;n5=t5%65536;
+ let t6=n6*2+c6;let c7=t6/65536;n6=t6%65536;
+ let t7=n7*2+c7;let c8=t7/65536;n7=t7%65536;
+ let Step {ok,bit,r0: wr0,r1: wr1,r2: wr2,r3: wr3,r4: wr4,r5: wr5,r6: wr6,r7: wr7}=step(c8,r0,r1,r2,r3,r4,r5,r6,r7,d0,d1,d2,d3,d4,d5,d6,d7);
+ if ok!=1{return reject_div();}
+ r0=wr0;r1=wr1;r2=wr2;r3=wr3;r4=wr4;r5=wr5;r6=wr6;r7=wr7;
+ let b0=bit;
+ let u0=q0*2+b0;let b1=u0/65536;q0=u0%65536;
+ let u1=q1*2+b1;let b2=u1/65536;q1=u1%65536;
+ let u2=q2*2+b2;let b3=u2/65536;q2=u2%65536;
+ let u3=q3*2+b3;let b4=u3/65536;q3=u3%65536;
+ let u4=q4*2+b4;let b5=u4/65536;q4=u4%65536;
+ let u5=q5*2+b5;let b6=u5/65536;q5=u5%65536;
+ let u6=q6*2+b6;let b7=u6/65536;q6=u6%65536;
+ let u7=q7*2+b7;let b8=u7/65536;q7=u7%65536;
+ if b8!=0{return reject_div();}i+=1;
+ }
+ if compare_mag(r0,r1,r2,r3,r4,r5,r6,r7,d0,d1,d2,d3,d4,d5,d6,d7)!=0||!verify_product(q0,q1,q2,q3,q4,q5,q6,q7,d0,d1,d2,d3,d4,d5,d6,d7,r0,r1,r2,r3,r4,r5,r6,r7,a0,a1,a2,a3,a4,a5,a6,a7){return reject_div();}
+ Div{ok:1,q0:q0,q1:q1,q2:q2,q3:q3,q4:q4,q5:q5,q6:q6,q7:q7,r0:r0,r1:r1,r2:r2,r3:r3,r4:r4,r5:r5,r6:r6,r7:r7}
+}
+#[total]
+pub fn gcd(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->Gcd
+ requires {a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535}
+ ensures {result.ok ≤ 1 × result.r0 ≤ 65535 × result.r1 ≤ 65535 × result.r2 ≤ 65535 × result.r3 ≤ 65535 × result.r4 ≤ 65535 × result.r5 ≤ 65535 × result.r6 ≤ 65535 × result.r7 ≤ 65535}
+{
+ let mut fuel=256u64;let mut xa0= a0;let mut xa1= a1;let mut xa2= a2;let mut xa3= a3;let mut xa4= a4;let mut xa5= a5;let mut xa6= a6;let mut xa7= a7;let mut yb0= b0;let mut yb1= b1;let mut yb2= b2;let mut yb3= b3;let mut yb4= b4;let mut yb5= b5;let mut yb6= b6;let mut yb7= b7;
+ while fuel>0 {
+ if yb0==0&&yb1==0&&yb2==0&&yb3==0&&yb4==0&&yb5==0&&yb6==0&&yb7==0{return Gcd{ok:1,r0:1,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0};}
+ let Div {ok,q0: _q0,q1: _q1,q2: _q2,q3: _q3,q4: _q4,q5: _q5,q6: _q6,q7: _q7,r0,r1,r2,r3,r4,r5,r6,r7}=divide(xa0,xa1,xa2,xa3,xa4,xa5,xa6,xa7,yb0,yb1,yb2,yb3,yb4,yb5,yb6,yb7);
+ if ok!=1{return reject_gcd();}
+ xa0=yb0;yb0=r0;xa1=yb1;yb1=r1;xa2=yb2;yb2=r2;xa3=yb3;yb3=r3;xa4=yb4;yb4=r4;xa5=yb5;yb5=r5;xa6=yb6;yb6=r6;xa7=yb7;yb7=r7;
+ fuel-=1;
+ }
+ if yb0==0&&yb1==0&&yb2==0&&yb3==0&&yb4==0&&yb5==0&&yb6==0&&yb7==0{Gcd{ok:1,r0:1,r1:0,r2:0,r3:0,r4:0,r5:0,r6:0,r7:0}}else{reject_gcd()}
+}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read16()->u64
+ ensures {result ≤ 65536}
+{let a=getchar() as u64;let b=getchar() as u64;if a<256&&b<256{a*256+b}else{65536}}
+#[total]
+fn put16(z:u64)->u8
+ requires {z ≤ 65535}
+{let _a=putchar((z/256) as u32);let _b=putchar((z%256) as u32);0}
+#[total]
+fn invalid()->u8 {let _a=putchar(0);0}
+#[total]
+fn putmag(r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64)->u8
+ requires {r0 ≤ 65535 × r1 ≤ 65535 × r2 ≤ 65535 × r3 ≤ 65535 × r4 ≤ 65535 × r5 ≤ 65535 × r6 ≤ 65535 × r7 ≤ 65535}
+{let _s=putchar(0);let _r0=put16(r0);let _r1=put16(r1);let _r2=put16(r2);let _r3=put16(r3);let _r4=put16(r4);let _r5=put16(r5);let _r6=put16(r6);let _r7=put16(r7);0}
+fn main()->u8{
+ let op=getchar();let sa=getchar();let a0=read16();let a1=read16();let a2=read16();let a3=read16();let a4=read16();let a5=read16();let a6=read16();let a7=read16();let sb=getchar();let b0=read16();let b1=read16();let b2=read16();let b3=read16();let b4=read16();let b5=read16();let b6=read16();let b7=read16();
+ if op<1||op>2||sa!=0||sb!=0||a0>65535||a1>65535||a2>65535||a3>65535||a4>65535||a5>65535||a6>65535||a7>65535||b0>65535||b1>65535||b2>65535||b3>65535||b4>65535||b5>65535||b6>65535||b7>65535||getchar()<256{return invalid();}
+ if op==1{let Div {ok,q0,q1,q2,q3,q4,q5,q6,q7,r0,r1,r2,r3,r4,r5,r6,r7}=divide(a0,a1,a2,a3,a4,a5,a6,a7,b0,b1,b2,b3,b4,b5,b6,b7);if ok!=1{return invalid();}let _x=putchar(1);let _q=putmag(q0,q1,q2,q3,q4,q5,q6,q7);return putmag(r0,r1,r2,r3,r4,r5,r6,r7);}
+ let Gcd {ok,r0,r1,r2,r3,r4,r5,r6,r7}=gcd(a0,a1,a2,a3,a4,a5,a6,a7,b0,b1,b2,b3,b4,b5,b6,b7);if ok!=1{return invalid();}let _x=putchar(1);putmag(r0,r1,r2,r3,r4,r5,r6,r7)
+}

@@ -1,0 +1,216 @@
+error: `step` has goals that its tactic doesn't prove
+   --> <stage>/mutant-step-bit.rt:168:1
+    |
+168 | pub fn step(bit:u64,r0:u64,r1:u64,r2:u64,r3:u64,r4:u64,r5:u64,r6:u64,r7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->Step
+    | ^
+      this-call : ThisCall
+      args : { bit : ℕ; r0 : ℕ; r1 : ℕ; r2 : ℕ; r3 : ℕ; r4 : ℕ; r5 : ℕ; r6 : ℕ; r7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; }
+      requires : ⟦bit ≤ 1 × r0 ≤ 65535 × r1 ≤ 65535 × r2 ≤ 65535 × r3 ≤ 65535 × r4 ≤ 65535 × r5 ≤ 65535 × r6 ≤ 65535 × r7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535⟧ where bit = args.bit, r0 = args.r0, r1 = args.r1, r2 = args.r2, r3 = args.r3, r4 = args.r4, r5 = args.r5, r6 = args.r6, r7 = args.r7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7
+      ranges : { bit : args.bit < (2 ^ 64); r0 : args.r0 < (2 ^ 64); r1 : args.r1 < (2 ^ 64); r2 : args.r2 < (2 ^ 64); r3 : args.r3 < (2 ^ 64); r4 : args.r4 < (2 ^ 64); r5 : args.r5 < (2 ^ 64); r6 : args.r6 < (2 ^ 64); r7 : args.r7 < (2 ^ 64); d0 : args.d0 < (2 ^ 64); d1 : args.d1 < (2 ^ 64); d2 : args.d2 < (2 ^ 64); d3 : args.d3 < (2 ^ 64); d4 : args.d4 < (2 ^ 64); d5 : args.d5 < (2 ^ 64); d6 : args.d6 < (2 ^ 64); d7 : args.d7 < (2 ^ 64); }
+      not-then-d0-eq0 : { branch :
+      | inl way
+        if-d0-eq0 : { is : ¬ (args.d0 ≡ 0); }
+      | inr (inl way)
+        if-d0-eq0 : { is : args.d0 ≡ 0; }
+        if-d1-eq0 : { is : ¬ (args.d1 ≡ 0); }
+      | inr (inr (inl way))
+        -- as in the way before, through if-d0-eq0
+        if-d1-eq0 : { is : args.d1 ≡ 0; }
+        if-d2-eq0 : { is : ¬ (args.d2 ≡ 0); }
+      | inr (inr (inr (inl way)))
+        -- as in the way before, through if-d1-eq0
+        if-d2-eq0 : { is : args.d2 ≡ 0; }
+        if-d3-eq0 : { is : ¬ (args.d3 ≡ 0); }
+      | inr (inr (inr (inr (inl way))))
+        -- as in the way before, through if-d2-eq0
+        if-d3-eq0 : { is : args.d3 ≡ 0; }
+        if-d4-eq0 : { is : ¬ (args.d4 ≡ 0); }
+      | inr (inr (inr (inr (inr (inl way)))))
+        -- as in the way before, through if-d3-eq0
+        if-d4-eq0 : { is : args.d4 ≡ 0; }
+        if-d5-eq0 : { is : ¬ (args.d5 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inl way))))))
+        -- as in the way before, through if-d4-eq0
+        if-d5-eq0 : { is : args.d5 ≡ 0; }
+        if-d6-eq0 : { is : ¬ (args.d6 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inr way))))))
+        -- as in the way before, through if-d5-eq0
+        if-d6-eq0 : { is : args.d6 ≡ 0; }
+        if-d7-eq0 : { is : ¬ (args.d7 ≡ 0); }
+      }
+      -- no longer known: not-then-d0-eq0
+      after-if-d0-eq0-2 : { branch :
+      | inl way
+        if-d0-eq0 : { is : args.d0 ≡ 0; }
+        if-d1-eq0 : { is : args.d1 ≡ 0; }
+        if-d2-eq0 : { is : args.d2 ≡ 0; }
+        if-d3-eq0 : { is : args.d3 ≡ 0; }
+        if-d4-eq0 : { is : args.d4 ≡ 0; }
+        if-d5-eq0 : { is : args.d5 ≡ 0; }
+        if-d6-eq0 : { is : args.d6 ≡ 0; }
+        if-d7-eq0 : { is : args.d7 ≡ 0; }
+      | inr way
+        not-then-d0-eq0 : { branch :
+        | inl way
+          if-d0-eq0 : { is : ¬ (args.d0 ≡ 0); }
+        | inr (inl way)
+          if-d0-eq0 : { is : args.d0 ≡ 0; }
+          if-d1-eq0 : { is : ¬ (args.d1 ≡ 0); }
+        | inr (inr (inl way))
+          -- as in the way before, through if-d0-eq0
+          if-d1-eq0 : { is : args.d1 ≡ 0; }
+          if-d2-eq0 : { is : ¬ (args.d2 ≡ 0); }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through if-d1-eq0
+          if-d2-eq0 : { is : args.d2 ≡ 0; }
+          if-d3-eq0 : { is : ¬ (args.d3 ≡ 0); }
+        | inr (inr (inr (inr (inl way))))
+          -- as in the way before, through if-d2-eq0
+          if-d3-eq0 : { is : args.d3 ≡ 0; }
+          if-d4-eq0 : { is : ¬ (args.d4 ≡ 0); }
+        | inr (inr (inr (inr (inr (inl way)))))
+          -- as in the way before, through if-d3-eq0
+          if-d4-eq0 : { is : args.d4 ≡ 0; }
+          if-d5-eq0 : { is : ¬ (args.d5 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inl way))))))
+          -- as in the way before, through if-d4-eq0
+          if-d5-eq0 : { is : args.d5 ≡ 0; }
+          if-d6-eq0 : { is : ¬ (args.d6 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr way))))))
+          -- as in the way before, through if-d5-eq0
+          if-d6-eq0 : { is : args.d6 ≡ 0; }
+          if-d7-eq0 : { is : ¬ (args.d7 ≡ 0); }
+        }
+        compare_mag : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = args.r0, a1 = args.r1, a2 = args.r2, a3 = args.r3, a4 = args.r4, a5 = args.r5, a6 = args.r6, a7 = args.r7, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag.result; range : compare_mag.result < (2 ^ 64); }
+        if-compare_mag-ne0 : { is : ¬ (compare_mag.result ≡ 0); }
+      }
+      reject_step : { result : Step-Value; ensures : { value : ⟦result.ok ≡ 0 × result.bit ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_step.result; }; range-ok : reject_step.result.ok < (2 ^ 64); range-bit : reject_step.result.bit < (2 ^ 64); range-r0 : reject_step.result.r0 < (2 ^ 64); range-r1 : reject_step.result.r1 < (2 ^ 64); range-r2 : reject_step.result.r2 < (2 ^ 64); range-r3 : reject_step.result.r3 < (2 ^ 64); range-r4 : reject_step.result.r4 < (2 ^ 64); range-r5 : reject_step.result.r5 < (2 ^ 64); range-r6 : reject_step.result.r6 < (2 ^ 64); range-r7 : reject_step.result.r7 < (2 ^ 64); }
+      -- no longer known: after-if-d0-eq0-2, reject_step
+      not-then-d0-eq0 : { branch :
+      | inl way
+        if-d0-eq0 : { is : ¬ (args.d0 ≡ 0); }
+      | inr (inl way)
+        if-d0-eq0 : { is : args.d0 ≡ 0; }
+        if-d1-eq0 : { is : ¬ (args.d1 ≡ 0); }
+      | inr (inr (inl way))
+        -- as in the way before, through if-d0-eq0
+        if-d1-eq0 : { is : args.d1 ≡ 0; }
+        if-d2-eq0 : { is : ¬ (args.d2 ≡ 0); }
+      | inr (inr (inr (inl way)))
+        -- as in the way before, through if-d1-eq0
+        if-d2-eq0 : { is : args.d2 ≡ 0; }
+        if-d3-eq0 : { is : ¬ (args.d3 ≡ 0); }
+      | inr (inr (inr (inr (inl way))))
+        -- as in the way before, through if-d2-eq0
+        if-d3-eq0 : { is : args.d3 ≡ 0; }
+        if-d4-eq0 : { is : ¬ (args.d4 ≡ 0); }
+      | inr (inr (inr (inr (inr (inl way)))))
+        -- as in the way before, through if-d3-eq0
+        if-d4-eq0 : { is : args.d4 ≡ 0; }
+        if-d5-eq0 : { is : ¬ (args.d5 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inl way))))))
+        -- as in the way before, through if-d4-eq0
+        if-d5-eq0 : { is : args.d5 ≡ 0; }
+        if-d6-eq0 : { is : ¬ (args.d6 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inr way))))))
+        -- as in the way before, through if-d5-eq0
+        if-d6-eq0 : { is : args.d6 ≡ 0; }
+        if-d7-eq0 : { is : ¬ (args.d7 ≡ 0); }
+      }
+      compare_mag : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = args.r0, a1 = args.r1, a2 = args.r2, a3 = args.r3, a4 = args.r4, a5 = args.r5, a6 = args.r6, a7 = args.r7, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag.result; range : compare_mag.result < (2 ^ 64); }
+      if-compare_mag-ne0 : { is : compare_mag.result ≡ 0; }
+      t0 : { result : ℕ; is : t0.result ≡ (args.r0 * 2) + 0; range : t0.result < (2 ^ 64); }
+      z0 : { result : ℕ; is : z0.result ≡ t0.result % 65536; range : z0.result < (2 ^ 64); }
+      c1 : { result : ℕ; is : c1.result ≡ t0.result / 65536; range : c1.result < (2 ^ 64); }
+      t1 : { result : ℕ; is : t1.result ≡ (args.r1 * 2) + c1.result; range : t1.result < (2 ^ 64); }
+      z1 : { result : ℕ; is : z1.result ≡ t1.result % 65536; range : z1.result < (2 ^ 64); }
+      c2 : { result : ℕ; is : c2.result ≡ t1.result / 65536; range : c2.result < (2 ^ 64); }
+      t2 : { result : ℕ; is : t2.result ≡ (args.r2 * 2) + c2.result; range : t2.result < (2 ^ 64); }
+      z2 : { result : ℕ; is : z2.result ≡ t2.result % 65536; range : z2.result < (2 ^ 64); }
+      c3 : { result : ℕ; is : c3.result ≡ t2.result / 65536; range : c3.result < (2 ^ 64); }
+      t3 : { result : ℕ; is : t3.result ≡ (args.r3 * 2) + c3.result; range : t3.result < (2 ^ 64); }
+      z3 : { result : ℕ; is : z3.result ≡ t3.result % 65536; range : z3.result < (2 ^ 64); }
+      c4 : { result : ℕ; is : c4.result ≡ t3.result / 65536; range : c4.result < (2 ^ 64); }
+      t4 : { result : ℕ; is : t4.result ≡ (args.r4 * 2) + c4.result; range : t4.result < (2 ^ 64); }
+      z4 : { result : ℕ; is : z4.result ≡ t4.result % 65536; range : z4.result < (2 ^ 64); }
+      c5 : { result : ℕ; is : c5.result ≡ t4.result / 65536; range : c5.result < (2 ^ 64); }
+      t5 : { result : ℕ; is : t5.result ≡ (args.r5 * 2) + c5.result; range : t5.result < (2 ^ 64); }
+      z5 : { result : ℕ; is : z5.result ≡ t5.result % 65536; range : z5.result < (2 ^ 64); }
+      c6 : { result : ℕ; is : c6.result ≡ t5.result / 65536; range : c6.result < (2 ^ 64); }
+      t6 : { result : ℕ; is : t6.result ≡ (args.r6 * 2) + c6.result; range : t6.result < (2 ^ 64); }
+      z6 : { result : ℕ; is : z6.result ≡ t6.result % 65536; range : z6.result < (2 ^ 64); }
+      c7 : { result : ℕ; is : c7.result ≡ t6.result / 65536; range : c7.result < (2 ^ 64); }
+      t7 : { result : ℕ; is : t7.result ≡ (args.r7 * 2) + c7.result; range : t7.result < (2 ^ 64); }
+      z7 : { result : ℕ; is : z7.result ≡ t7.result % 65536; range : z7.result < (2 ^ 64); }
+      c8 : { result : ℕ; is : c8.result ≡ t7.result / 65536; range : c8.result < (2 ^ 64); }
+      if-c8-eq0 : { is : c8.result ≡ 0; }
+      compare_mag-then-c8-eq0 : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = z0.result, a1 = z1.result, a2 = z2.result, a3 = z3.result, a4 = z4.result, a5 = z5.result, a6 = z6.result, a7 = z7.result, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag-then-c8-eq0.result; range : compare_mag-then-c8-eq0.result < (2 ^ 64); }
+      if-compare_mag-eq0 : { is : compare_mag-then-c8-eq0.result ≡ 0; }
+    goal returns-then-compare_mag-eq0-clause-unnamed-3, line 184 : ⟦result.ok ≡ 1 → 2 * (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) + bit ≡ (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) + result.bit * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)⟧ where bit = args.bit, r0 = args.r0, r1 = args.r1, r2 = args.r2, r3 = args.r3, r4 = args.r4, r5 = args.r5, r6 = args.r6, r7 = args.r7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, result = { ok = 1; bit = 0; r0 = z0.result; r1 = z1.result; r2 = z2.result; r3 = z3.result; r4 = z4.result; r5 = z5.result; r6 = z6.result; r7 = z7.result; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ 2 (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.args.r0 (Prim.Native.Nat.◌*◌ known.args.r1 65536)) (Prim.Native.Nat.◌*◌
+      -- known.args.r2 4294967296)) (Prim.Native.Nat.◌*◌ known.args.r3 28…`
+      -- at `known.args.bit` = `1`, `known.args.d0` = `1`, `known.args.r0` = `0`, `known.args.r1` = `0`, `known.args.r2` = `0`, `known.args.r3` = `0`, `known.args.r4` = `0`, `known.args.r5` = `0`, `known.args.r6` = `0`, `known.args.r7` = `0`, `known.args.d1` = `0`, `known.args.d2` = `0`, and 47 more terms
+      -- no longer known: if-c8-eq0, compare_mag-then-c8-eq0, if-compare_mag-eq0
+      not-then-c8-eq0 : { branch :
+      | inl way
+        if-c8-eq0 : { is : ¬ (c8.result ≡ 0); }
+      | inr way
+        if-c8-eq0 : { is : c8.result ≡ 0; }
+        compare_mag-then-c8-eq0 : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = z0.result, a1 = z1.result, a2 = z2.result, a3 = z3.result, a4 = z4.result, a5 = z5.result, a6 = z6.result, a7 = z7.result, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag-then-c8-eq0.result; range : compare_mag-then-c8-eq0.result < (2 ^ 64); }
+        if-compare_mag-eq0 : { is : ¬ (compare_mag-then-c8-eq0.result ≡ 0); }
+      }
+      subborrow-u0 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z0.result, b = args.d0, c = 0, result = subborrow-u0.result; range : subborrow-u0.result < (2 ^ 64); }
+      w0 : { result : ℕ; is : w0.result ≡ subborrow-u0.result % 65536; range : w0.result < (2 ^ 64); }
+      b1 : { result : ℕ; is : b1.result ≡ 1 - (subborrow-u0.result / 65536); range : b1.result < (2 ^ 64); }
+      subborrow-u1 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z1.result, b = args.d1, c = b1.result, result = subborrow-u1.result; range : subborrow-u1.result < (2 ^ 64); }
+      w1 : { result : ℕ; is : w1.result ≡ subborrow-u1.result % 65536; range : w1.result < (2 ^ 64); }
+      b2 : { result : ℕ; is : b2.result ≡ 1 - (subborrow-u1.result / 65536); range : b2.result < (2 ^ 64); }
+      subborrow-u2 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z2.result, b = args.d2, c = b2.result, result = subborrow-u2.result; range : subborrow-u2.result < (2 ^ 64); }
+      w2 : { result : ℕ; is : w2.result ≡ subborrow-u2.result % 65536; range : w2.result < (2 ^ 64); }
+      b3 : { result : ℕ; is : b3.result ≡ 1 - (subborrow-u2.result / 65536); range : b3.result < (2 ^ 64); }
+      subborrow-u3 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z3.result, b = args.d3, c = b3.result, result = subborrow-u3.result; range : subborrow-u3.result < (2 ^ 64); }
+      w3 : { result : ℕ; is : w3.result ≡ subborrow-u3.result % 65536; range : w3.result < (2 ^ 64); }
+      b4 : { result : ℕ; is : b4.result ≡ 1 - (subborrow-u3.result / 65536); range : b4.result < (2 ^ 64); }
+      subborrow-u4 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z4.result, b = args.d4, c = b4.result, result = subborrow-u4.result; range : subborrow-u4.result < (2 ^ 64); }
+      w4 : { result : ℕ; is : w4.result ≡ subborrow-u4.result % 65536; range : w4.result < (2 ^ 64); }
+      b5 : { result : ℕ; is : b5.result ≡ 1 - (subborrow-u4.result / 65536); range : b5.result < (2 ^ 64); }
+      subborrow-u5 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z5.result, b = args.d5, c = b5.result, result = subborrow-u5.result; range : subborrow-u5.result < (2 ^ 64); }
+      w5 : { result : ℕ; is : w5.result ≡ subborrow-u5.result % 65536; range : w5.result < (2 ^ 64); }
+      b6 : { result : ℕ; is : b6.result ≡ 1 - (subborrow-u5.result / 65536); range : b6.result < (2 ^ 64); }
+      subborrow-u6 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z6.result, b = args.d6, c = b6.result, result = subborrow-u6.result; range : subborrow-u6.result < (2 ^ 64); }
+      w6 : { result : ℕ; is : w6.result ≡ subborrow-u6.result % 65536; range : w6.result < (2 ^ 64); }
+      b7 : { result : ℕ; is : b7.result ≡ 1 - (subborrow-u6.result / 65536); range : b7.result < (2 ^ 64); }
+      subborrow-u7 : { result : ℕ; ensures : ⟦value : result ≡ a + 65536 - (b + c) × result ≤ 131071; result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = z7.result, b = args.d7, c = b7.result, result = subborrow-u7.result; range : subborrow-u7.result < (2 ^ 64); }
+      w7 : { result : ℕ; is : w7.result ≡ subborrow-u7.result % 65536; range : w7.result < (2 ^ 64); }
+      b8 : { result : ℕ; is : b8.result ≡ 1 - (subborrow-u7.result / 65536); range : b8.result < (2 ^ 64); }
+      if-b8-c8 : { is : b8.result ≡ c8.result; }
+      -- no longer known: if-b8-c8
+      after-if-b8-c8-2 : { branch :
+      | inl way
+        if-b8-c8 : { is : ¬ (b8.result ≡ c8.result); }
+      | inr way
+        if-b8-c8 : { is : b8.result ≡ c8.result; }
+        compare_mag-else-b8-c8 : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = w0.result, a1 = w1.result, a2 = w2.result, a3 = w3.result, a4 = w4.result, a5 = w5.result, a6 = w6.result, a7 = w7.result, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag-else-b8-c8.result; range : compare_mag-else-b8-c8.result < (2 ^ 64); }
+        if-compare_mag-ne0-else-b8-c8 : { is : ¬ (compare_mag-else-b8-c8.result ≡ 0); }
+      }
+      reject_step-then-compare_mag-ne0 : { result : Step-Value; ensures : { value : ⟦result.ok ≡ 0 × result.bit ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_step-then-compare_mag-ne0.result; }; range-ok; range-bit; range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      -- no longer known: after-if-b8-c8-2, reject_step-then-compare_mag-ne0
+      if-b8-c8 : { is : b8.result ≡ c8.result; }
+      compare_mag-else-b8-c8 : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = w0.result, a1 = w1.result, a2 = w2.result, a3 = w3.result, a4 = w4.result, a5 = w5.result, a6 = w6.result, a7 = w7.result, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag-else-b8-c8.result; range : compare_mag-else-b8-c8.result < (2 ^ 64); }
+      if-compare_mag-ne0-else-b8-c8 : { is : compare_mag-else-b8-c8.result ≡ 0; }
+    goal returns-clause-unnamed-3, line 195 : ⟦result.ok ≡ 1 → 2 * (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) + bit ≡ (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) + result.bit * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)⟧ where bit = args.bit, r0 = args.r0, r1 = args.r1, r2 = args.r2, r3 = args.r3, r4 = args.r4, r5 = args.r5, r6 = args.r6, r7 = args.r7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, result = { ok = 1; bit = 1; r0 = w0.result; r1 = w1.result; r2 = w2.result; r3 = w3.result; r4 = w4.result; r5 = w5.result; r6 = w6.result; r7 = w7.result; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ 2 (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.args.r0 (Prim.Native.Nat.◌*◌ known.args.r1 65536)) (Prim.Native.Nat.◌*◌
+      -- known.args.r2 4294967296)) (Prim.Native.Nat.◌*◌ known.args.r3 28…`
+      -- at `known.args.r0` = `1`, `known.args.r7` = `32768`, `known.args.bit` = `1`, `known.args.d0` = `1`, `known.args.d1` = `1`, `known.args.d7` = `32768`, `known.args.r1` = `0`, `known.args.r2` = `0`, `known.args.r3` = `0`, `known.args.r4` = `0`, `known.args.r5` = `0`, `known.args.r6` = `0`, and 103 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.div128.crate.needs use step-returns-then-compare_mag-eq0-clause-unnamed-3-goal
+      pub step-returns-then-compare_mag-eq0-clause-unnamed-3 {𝓁} : step-returns-then-compare_mag-eq0-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      step-returns-then-compare_mag-eq0-clause-unnamed-3 known = grind_qf
+
+found 1 error

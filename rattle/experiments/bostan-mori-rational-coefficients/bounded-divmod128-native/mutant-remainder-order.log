@@ -1,0 +1,148 @@
+error: `divide` has goals that its tactic doesn't prove
+   --> <stage>/mutant-remainder-order.rt:236:1
+    |
+236 | pub fn divide(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->Div
+    | ^
+    given loop-i : divide-loop-i → Type κ
+    given loop-i-measure : divide-loop-i-measure → ℕ
+      -- divide-loop-i is { this-call : ThisCall; args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; }; a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; i : ℕ; i-initial : ℕ; n0 : ℕ; n0-initial : ℕ; n1 : ℕ; n1-initial : ℕ; n2 : ℕ; n2-initial : ℕ; n3 : ℕ; n3-initial : ℕ; n4 : ℕ; n4-initial : ℕ; n5 : ℕ; n5-initial : ℕ; n6 : ℕ; n6-initial : ℕ; n7 : ℕ; n7-initial : ℕ; q0 : ℕ; q0-initial : ℕ; q1 : ℕ; q1-initial : ℕ; q2 : ℕ; q2-initial : ℕ; q3 : ℕ; q3-initial : ℕ; q4 : ℕ; q4-initial : ℕ; q5 : ℕ; q5-initial : ℕ; q6 : ℕ; q6-initial : ℕ; q7 : ℕ; q7-initial : ℕ; r0 : ℕ; r0-initial : ℕ; r1 : ℕ; r1-initial : ℕ; r2 : ℕ; r2-initial : ℕ; r3 : ℕ; r3-initial : ℕ; r4 : ℕ; r4-initial : ℕ; r5 : ℕ; r5-initial : ℕ; r6 : ℕ; r6-initial : ℕ; r7 : ℕ; r7-initial : ℕ; }
+      -- divide-loop-i-measure is { args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; }; a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; i : ℕ; n0 : ℕ; n1 : ℕ; n2 : ℕ; n3 : ℕ; n4 : ℕ; n5 : ℕ; n6 : ℕ; n7 : ℕ; q0 : ℕ; q1 : ℕ; q2 : ℕ; q3 : ℕ; q4 : ℕ; q5 : ℕ; q6 : ℕ; q7 : ℕ; r0 : ℕ; r1 : ℕ; r2 : ℕ; r3 : ℕ; r4 : ℕ; r5 : ℕ; r6 : ℕ; r7 : ℕ; }
+      this-call : ThisCall
+      args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; }
+      requires : ⟦a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535⟧ where a0 = args.a0, a1 = args.a1, a2 = args.a2, a3 = args.a3, a4 = args.a4, a5 = args.a5, a6 = args.a6, a7 = args.a7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7
+      ranges : { a0 : args.a0 < (2 ^ 64); a1 : args.a1 < (2 ^ 64); a2 : args.a2 < (2 ^ 64); a3 : args.a3 < (2 ^ 64); a4 : args.a4 < (2 ^ 64); a5 : args.a5 < (2 ^ 64); a6 : args.a6 < (2 ^ 64); a7 : args.a7 < (2 ^ 64); d0 : args.d0 < (2 ^ 64); d1 : args.d1 < (2 ^ 64); d2 : args.d2 < (2 ^ 64); d3 : args.d3 < (2 ^ 64); d4 : args.d4 < (2 ^ 64); d5 : args.d5 < (2 ^ 64); d6 : args.d6 < (2 ^ 64); d7 : args.d7 < (2 ^ 64); }
+      if-d0-eq0 : { is : args.d0 ≡ 0; }
+      if-d1-eq0 : { is : args.d1 ≡ 0; }
+      if-d2-eq0 : { is : args.d2 ≡ 0; }
+      if-d3-eq0 : { is : args.d3 ≡ 0; }
+      if-d4-eq0 : { is : args.d4 ≡ 0; }
+      if-d5-eq0 : { is : args.d5 ≡ 0; }
+      if-d6-eq0 : { is : args.d6 ≡ 0; }
+      if-d7-eq0 : { is : args.d7 ≡ 0; }
+      reject_div : { result : Div-Value; ensures : { value : ⟦result.ok ≡ 0 × result.q0 ≡ 0 × result.q1 ≡ 0 × result.q2 ≡ 0 × result.q3 ≡ 0 × result.q4 ≡ 0 × result.q5 ≡ 0 × result.q6 ≡ 0 × result.q7 ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_div.result; }; range-ok : reject_div.result.ok < (2 ^ 64); range-q0 : reject_div.result.q0 < (2 ^ 64); range-q1 : reject_div.result.q1 < (2 ^ 64); range-q2 : reject_div.result.q2 < (2 ^ 64); range-q3 : reject_div.result.q3 < (2 ^ 64); range-q4 : reject_div.result.q4 < (2 ^ 64); range-q5 : reject_div.result.q5 < (2 ^ 64); range-q6 : reject_div.result.q6 < (2 ^ 64); range-q7 : reject_div.result.q7 < (2 ^ 64); range-r0 : reject_div.result.r0 < (2 ^ 64); range-r1 : reject_div.result.r1 < (2 ^ 64); range-r2 : reject_div.result.r2 < (2 ^ 64); range-r3 : reject_div.result.r3 < (2 ^ 64); range-r4 : reject_div.result.r4 < (2 ^ 64); range-r5 : reject_div.result.r5 < (2 ^ 64); range-r6 : reject_div.result.r6 < (2 ^ 64); range-r7 : reject_div.result.r7 < (2 ^ 64); }
+      -- no longer known: if-d0-eq0, if-d1-eq0, if-d2-eq0, if-d3-eq0, if-d4-eq0, if-d5-eq0, if-d6-eq0, if-d7-eq0, reject_div
+      not-then-d0-eq0 : { branch :
+      | inl way
+        if-d0-eq0 : { is : ¬ (args.d0 ≡ 0); }
+      | inr (inl way)
+        if-d0-eq0 : { is : args.d0 ≡ 0; }
+        if-d1-eq0 : { is : ¬ (args.d1 ≡ 0); }
+      | inr (inr (inl way))
+        -- as in the way before, through if-d0-eq0
+        if-d1-eq0 : { is : args.d1 ≡ 0; }
+        if-d2-eq0 : { is : ¬ (args.d2 ≡ 0); }
+      | inr (inr (inr (inl way)))
+        -- as in the way before, through if-d1-eq0
+        if-d2-eq0 : { is : args.d2 ≡ 0; }
+        if-d3-eq0 : { is : ¬ (args.d3 ≡ 0); }
+      | inr (inr (inr (inr (inl way))))
+        -- as in the way before, through if-d2-eq0
+        if-d3-eq0 : { is : args.d3 ≡ 0; }
+        if-d4-eq0 : { is : ¬ (args.d4 ≡ 0); }
+      | inr (inr (inr (inr (inr (inl way)))))
+        -- as in the way before, through if-d3-eq0
+        if-d4-eq0 : { is : args.d4 ≡ 0; }
+        if-d5-eq0 : { is : ¬ (args.d5 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inl way))))))
+        -- as in the way before, through if-d4-eq0
+        if-d5-eq0 : { is : args.d5 ≡ 0; }
+        if-d6-eq0 : { is : ¬ (args.d6 ≡ 0); }
+      | inr (inr (inr (inr (inr (inr (inr way))))))
+        -- as in the way before, through if-d5-eq0
+        if-d6-eq0 : { is : args.d6 ≡ 0; }
+        if-d7-eq0 : { is : ¬ (args.d7 ≡ 0); }
+      }
+      loop-i : { i : ℕ; n0 : ℕ; n1 : ℕ; n2 : ℕ; n3 : ℕ; n4 : ℕ; n5 : ℕ; n6 : ℕ; n7 : ℕ; q0 : ℕ; q1 : ℕ; q2 : ℕ; q3 : ℕ; q4 : ℕ; q5 : ℕ; q6 : ℕ; q7 : ℕ; r0 : ℕ; r1 : ℕ; r2 : ℕ; r3 : ℕ; r4 : ℕ; r5 : ℕ; r6 : ℕ; r7 : ℕ; invariant : divide.loop-i { this-call = this-call; args = args; a0 = args.a0; a1 = args.a1; a2 = args.a2; a3 = args.a3; a4 = args.a4; a5 = args.a5; a6 = args.a6; a7 = args.a7; d0 = args.d0; d1 = args.d1; d2 = args.d2; d3 = args.d3; d4 = args.d4; d5 = args.d5; d6 = args.d6; d7 = args.d7; i = loop-i.i; n0 = loop-i.n0; n1 = loop-i.n1; n2 = loop-i.n2; n3 = loop-i.n3; n4 = loop-i.n4; n5 = loop-i.n5; n6 = loop-i.n6; n7 = loop-i.n7; q0 = loop-i.q0; q1 = loop-i.q1; q2 = loop-i.q2; q3 = loop-i.q3; q4 = loop-i.q4; q5 = loop-i.q5; q6 = loop-i.q6; q7 = loop-i.q7; r0 = loop-i.r0; r1 = loop-i.r1; r2 = loop-i.r2; r3 = loop-i.r3; r4 = loop-i.r4; r5 = loop-i.r5; r6 = loop-i.r6; r7 = loop-i.r7; i-initial = 0; n0-initial = args.a0; n1-initial = args.a1; n2-initial = args.a2; n3-initial = args.a3; n4-initial = args.a4; n5-initial = args.a5; n6-initial = args.a6; n7-initial = args.a7; q0-initial = 0; q1-initial = 0; q2-initial = 0; q3-initial = 0; q4-initial = 0; q5-initial = 0; q6-initial = 0; q7-initial = 0; r0-initial = 0; r1-initial = 0; r2-initial = 0; r3-initial = 0; r4-initial = 0; r5-initial = 0; r6-initial = 0; r7-initial = 0; }; }
+      ranges-loop-i : { i : loop-i.i < (2 ^ 64); n0 : loop-i.n0 < (2 ^ 64); n1 : loop-i.n1 < (2 ^ 64); n2 : loop-i.n2 < (2 ^ 64); n3 : loop-i.n3 < (2 ^ 64); n4 : loop-i.n4 < (2 ^ 64); n5 : loop-i.n5 < (2 ^ 64); n6 : loop-i.n6 < (2 ^ 64); n7 : loop-i.n7 < (2 ^ 64); q0 : loop-i.q0 < (2 ^ 64); q1 : loop-i.q1 < (2 ^ 64); q2 : loop-i.q2 < (2 ^ 64); q3 : loop-i.q3 < (2 ^ 64); q4 : loop-i.q4 < (2 ^ 64); q5 : loop-i.q5 < (2 ^ 64); q6 : loop-i.q6 < (2 ^ 64); q7 : loop-i.q7 < (2 ^ 64); r0 : loop-i.r0 < (2 ^ 64); r1 : loop-i.r1 < (2 ^ 64); r2 : loop-i.r2 < (2 ^ 64); r3 : loop-i.r3 < (2 ^ 64); r4 : loop-i.r4 < (2 ^ 64); r5 : loop-i.r5 < (2 ^ 64); r6 : loop-i.r6 < (2 ^ 64); r7 : loop-i.r7 < (2 ^ 64); }
+      loop-i-test : { is : loop-i.i < 128; }
+      t0 : { result : ℕ; is : t0.result ≡ (loop-i.n0 * 2) + 0; range : t0.result < (2 ^ 64); }
+      c1 : { result : ℕ; is : c1.result ≡ t0.result / 65536; range : c1.result < (2 ^ 64); }
+      n0 : { result : ℕ; is : n0.result ≡ t0.result % 65536; range : n0.result < (2 ^ 64); }
+      t1 : { result : ℕ; is : t1.result ≡ (loop-i.n1 * 2) + c1.result; range : t1.result < (2 ^ 64); }
+      c2 : { result : ℕ; is : c2.result ≡ t1.result / 65536; range : c2.result < (2 ^ 64); }
+      n1 : { result : ℕ; is : n1.result ≡ t1.result % 65536; range : n1.result < (2 ^ 64); }
+      t2 : { result : ℕ; is : t2.result ≡ (loop-i.n2 * 2) + c2.result; range : t2.result < (2 ^ 64); }
+      c3 : { result : ℕ; is : c3.result ≡ t2.result / 65536; range : c3.result < (2 ^ 64); }
+      n2 : { result : ℕ; is : n2.result ≡ t2.result % 65536; range : n2.result < (2 ^ 64); }
+      t3 : { result : ℕ; is : t3.result ≡ (loop-i.n3 * 2) + c3.result; range : t3.result < (2 ^ 64); }
+      c4 : { result : ℕ; is : c4.result ≡ t3.result / 65536; range : c4.result < (2 ^ 64); }
+      n3 : { result : ℕ; is : n3.result ≡ t3.result % 65536; range : n3.result < (2 ^ 64); }
+      t4 : { result : ℕ; is : t4.result ≡ (loop-i.n4 * 2) + c4.result; range : t4.result < (2 ^ 64); }
+      c5 : { result : ℕ; is : c5.result ≡ t4.result / 65536; range : c5.result < (2 ^ 64); }
+      n4 : { result : ℕ; is : n4.result ≡ t4.result % 65536; range : n4.result < (2 ^ 64); }
+      t5 : { result : ℕ; is : t5.result ≡ (loop-i.n5 * 2) + c5.result; range : t5.result < (2 ^ 64); }
+      c6 : { result : ℕ; is : c6.result ≡ t5.result / 65536; range : c6.result < (2 ^ 64); }
+      n5 : { result : ℕ; is : n5.result ≡ t5.result % 65536; range : n5.result < (2 ^ 64); }
+      t6 : { result : ℕ; is : t6.result ≡ (loop-i.n6 * 2) + c6.result; range : t6.result < (2 ^ 64); }
+      c7 : { result : ℕ; is : c7.result ≡ t6.result / 65536; range : c7.result < (2 ^ 64); }
+      n6 : { result : ℕ; is : n6.result ≡ t6.result % 65536; range : n6.result < (2 ^ 64); }
+      t7 : { result : ℕ; is : t7.result ≡ (loop-i.n7 * 2) + c7.result; range : t7.result < (2 ^ 64); }
+      c8 : { result : ℕ; is : c8.result ≡ t7.result / 65536; range : c8.result < (2 ^ 64); }
+      n7 : { result : ℕ; is : n7.result ≡ t7.result % 65536; range : n7.result < (2 ^ 64); }
+      step-ok : { result : Step-Value; ensures : ⟦value : result.ok ≤ 1 × result.bit ≤ 1 × result.r0 ≤ 65535 × result.r1 ≤ 65535 × result.r2 ≤ 65535 × result.r3 ≤ 65535 × result.r4 ≤ 65535 × result.r5 ≤ 65535 × result.r6 ≤ 65535 × result.r7 ≤ 65535; result.ok ≡ 1 → (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) < (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096); result.ok ≡ 1 → 2 * (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) + bit ≡ (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) + result.bit * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)⟧ where bit = c8.result, r0 = loop-i.r0, r1 = loop-i.r1, r2 = loop-i.r2, r3 = loop-i.r3, r4 = loop-i.r4, r5 = loop-i.r5, r6 = loop-i.r6, r7 = loop-i.r7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, result = step-ok.result; range-ok; range-bit : step-ok.result.bit < (2 ^ 64); range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      if-ok-ne1 : { is : ¬ (step-ok.result.ok ≡ 1); }
+      reject_div-then-ok-ne1 : { result : Div-Value; ensures : { value : ⟦result.ok ≡ 0 × result.q0 ≡ 0 × result.q1 ≡ 0 × result.q2 ≡ 0 × result.q3 ≡ 0 × result.q4 ≡ 0 × result.q5 ≡ 0 × result.q6 ≡ 0 × result.q7 ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_div-then-ok-ne1.result; }; range-ok; range-q0; range-q1; range-q2; range-q3; range-q4; range-q5; range-q6; range-q7; range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      -- no longer known: if-ok-ne1, reject_div-then-ok-ne1
+      if-ok-ne1 : { is : step-ok.result.ok ≡ 1; }
+      u0 : { result : ℕ; is : u0.result ≡ (loop-i.q0 * 2) + step-ok.result.bit; range : u0.result < (2 ^ 64); }
+      b1 : { result : ℕ; is : b1.result ≡ u0.result / 65536; range : b1.result < (2 ^ 64); }
+      q0 : { result : ℕ; is : q0.result ≡ u0.result % 65536; range : q0.result < (2 ^ 64); }
+      u1 : { result : ℕ; is : u1.result ≡ (loop-i.q1 * 2) + b1.result; range : u1.result < (2 ^ 64); }
+      b2 : { result : ℕ; is : b2.result ≡ u1.result / 65536; range : b2.result < (2 ^ 64); }
+      q1 : { result : ℕ; is : q1.result ≡ u1.result % 65536; range : q1.result < (2 ^ 64); }
+      u2 : { result : ℕ; is : u2.result ≡ (loop-i.q2 * 2) + b2.result; range : u2.result < (2 ^ 64); }
+      b3 : { result : ℕ; is : b3.result ≡ u2.result / 65536; range : b3.result < (2 ^ 64); }
+      q2 : { result : ℕ; is : q2.result ≡ u2.result % 65536; range : q2.result < (2 ^ 64); }
+      u3 : { result : ℕ; is : u3.result ≡ (loop-i.q3 * 2) + b3.result; range : u3.result < (2 ^ 64); }
+      b4 : { result : ℕ; is : b4.result ≡ u3.result / 65536; range : b4.result < (2 ^ 64); }
+      q3 : { result : ℕ; is : q3.result ≡ u3.result % 65536; range : q3.result < (2 ^ 64); }
+      u4 : { result : ℕ; is : u4.result ≡ (loop-i.q4 * 2) + b4.result; range : u4.result < (2 ^ 64); }
+      b5 : { result : ℕ; is : b5.result ≡ u4.result / 65536; range : b5.result < (2 ^ 64); }
+      q4 : { result : ℕ; is : q4.result ≡ u4.result % 65536; range : q4.result < (2 ^ 64); }
+      u5 : { result : ℕ; is : u5.result ≡ (loop-i.q5 * 2) + b5.result; range : u5.result < (2 ^ 64); }
+      b6 : { result : ℕ; is : b6.result ≡ u5.result / 65536; range : b6.result < (2 ^ 64); }
+      q5 : { result : ℕ; is : q5.result ≡ u5.result % 65536; range : q5.result < (2 ^ 64); }
+      u6 : { result : ℕ; is : u6.result ≡ (loop-i.q6 * 2) + b6.result; range : u6.result < (2 ^ 64); }
+      b7 : { result : ℕ; is : b7.result ≡ u6.result / 65536; range : b7.result < (2 ^ 64); }
+      q6 : { result : ℕ; is : q6.result ≡ u6.result % 65536; range : q6.result < (2 ^ 64); }
+      u7 : { result : ℕ; is : u7.result ≡ (loop-i.q7 * 2) + b7.result; range : u7.result < (2 ^ 64); }
+      b8 : { result : ℕ; is : b8.result ≡ u7.result / 65536; range : b8.result < (2 ^ 64); }
+      q7 : { result : ℕ; is : q7.result ≡ u7.result % 65536; range : q7.result < (2 ^ 64); }
+      if-b8-ne0 : { is : ¬ (b8.result ≡ 0); }
+      reject_div-then-b8-ne0 : { result : Div-Value; ensures : { value : ⟦result.ok ≡ 0 × result.q0 ≡ 0 × result.q1 ≡ 0 × result.q2 ≡ 0 × result.q3 ≡ 0 × result.q4 ≡ 0 × result.q5 ≡ 0 × result.q6 ≡ 0 × result.q7 ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_div-then-b8-ne0.result; }; range-ok; range-q0; range-q1; range-q2; range-q3; range-q4; range-q5; range-q6; range-q7; range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      -- no longer known: if-b8-ne0, reject_div-then-b8-ne0
+      if-b8-ne0 : { is : b8.result ≡ 0; }
+      i : { result : ℕ; is : i.result ≡ loop-i.i + 1; range : i.result < (2 ^ 64); }
+      -- no longer known: loop-i-test, t0, c1, n0, t1, c2, n1, t2, c3, n2, t3, c4, n3, t4, c5, n4, t5, c6, n5, t6, c7, n6, t7, c8, n7, step-ok, if-ok-ne1, u0, b1, q0, u1, b2, q1, u2, b3, q2, u3, b4, q3, u4, b5, q4, u5, b6, q5, u6, b7, q6, u7, b8, q7, if-b8-ne0, i
+      loop-i-test : { is : 128 ≤ loop-i.i; }
+      compare_mag : { result : ℕ; ensures : ⟦value : result ≤ 2; result ≡ 0 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) < (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 1 → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) ≡ (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096); result ≡ 2 → (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) < (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)⟧ where a0 = loop-i.r0, a1 = loop-i.r1, a2 = loop-i.r2, a3 = loop-i.r3, a4 = loop-i.r4, a5 = loop-i.r5, a6 = loop-i.r6, a7 = loop-i.r7, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = compare_mag.result; range : compare_mag.result < (2 ^ 64); }
+      if-compare_mag-gt1 : { is : compare_mag.result ≤ 1; }
+      -- no longer known: if-compare_mag-gt1
+      after-if-compare_mag-gt1-2 : { branch :
+      | inl way
+        if-compare_mag-gt1 : { is : 1 < compare_mag.result; }
+      | inr way
+        if-compare_mag-gt1 : { is : compare_mag.result ≤ 1; }
+        verify_product : { result : Bool; ensures : { value : ⟦result ≡ true → (q0 + q1 * 65536 + q2 * 4294967296 + q3 * 281474976710656 + q4 * 18446744073709551616 + q5 * 1208925819614629174706176 + q6 * 79228162514264337593543950336 + q7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096) + (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) ≡ (n0 + n1 * 65536 + n2 * 4294967296 + n3 * 281474976710656 + n4 * 18446744073709551616 + n5 * 1208925819614629174706176 + n6 * 79228162514264337593543950336 + n7 * 5192296858534827628530496329220096)⟧ where q0 = loop-i.q0, q1 = loop-i.q1, q2 = loop-i.q2, q3 = loop-i.q3, q4 = loop-i.q4, q5 = loop-i.q5, q6 = loop-i.q6, q7 = loop-i.q7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, r0 = loop-i.r0, r1 = loop-i.r1, r2 = loop-i.r2, r3 = loop-i.r3, r4 = loop-i.r4, r5 = loop-i.r5, r6 = loop-i.r6, r7 = loop-i.r7, n0 = args.a0, n1 = args.a1, n2 = args.a2, n3 = args.a3, n4 = args.a4, n5 = args.a5, n6 = args.a6, n7 = args.a7, result = verify_product.result; }; }
+        if-not-verify_product : { is : verify_product.result ≡ false; }
+      }
+      reject_div-then-not-verify_product : { result : Div-Value; ensures : { value : ⟦result.ok ≡ 0 × result.q0 ≡ 0 × result.q1 ≡ 0 × result.q2 ≡ 0 × result.q3 ≡ 0 × result.q4 ≡ 0 × result.q5 ≡ 0 × result.q6 ≡ 0 × result.q7 ≡ 0 × result.r0 ≡ 0 × result.r1 ≡ 0 × result.r2 ≡ 0 × result.r3 ≡ 0 × result.r4 ≡ 0 × result.r5 ≡ 0 × result.r6 ≡ 0 × result.r7 ≡ 0⟧ where result = reject_div-then-not-verify_product.result; }; range-ok; range-q0; range-q1; range-q2; range-q3; range-q4; range-q5; range-q6; range-q7; range-r0; range-r1; range-r2; range-r3; range-r4; range-r5; range-r6; range-r7; }
+      -- no longer known: after-if-compare_mag-gt1-2, reject_div-then-not-verify_product
+      if-compare_mag-gt1 : { is : compare_mag.result ≤ 1; }
+      verify_product : { result : Bool; ensures : { value : ⟦result ≡ true → (q0 + q1 * 65536 + q2 * 4294967296 + q3 * 281474976710656 + q4 * 18446744073709551616 + q5 * 1208925819614629174706176 + q6 * 79228162514264337593543950336 + q7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096) + (r0 + r1 * 65536 + r2 * 4294967296 + r3 * 281474976710656 + r4 * 18446744073709551616 + r5 * 1208925819614629174706176 + r6 * 79228162514264337593543950336 + r7 * 5192296858534827628530496329220096) ≡ (n0 + n1 * 65536 + n2 * 4294967296 + n3 * 281474976710656 + n4 * 18446744073709551616 + n5 * 1208925819614629174706176 + n6 * 79228162514264337593543950336 + n7 * 5192296858534827628530496329220096)⟧ where q0 = loop-i.q0, q1 = loop-i.q1, q2 = loop-i.q2, q3 = loop-i.q3, q4 = loop-i.q4, q5 = loop-i.q5, q6 = loop-i.q6, q7 = loop-i.q7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, r0 = loop-i.r0, r1 = loop-i.r1, r2 = loop-i.r2, r3 = loop-i.r3, r4 = loop-i.r4, r5 = loop-i.r5, r6 = loop-i.r6, r7 = loop-i.r7, n0 = args.a0, n1 = args.a1, n2 = args.a2, n3 = args.a3, n4 = args.a4, n5 = args.a5, n6 = args.a6, n7 = args.a7, result = verify_product.result; }; }
+      if-not-verify_product : { is : verify_product.result ≡ true; }
+    goal returns-clause-unnamed-2, line 269 : ⟦result.ok ≡ 1 → (result.r0 + result.r1 * 65536 + result.r2 * 4294967296 + result.r3 * 281474976710656 + result.r4 * 18446744073709551616 + result.r5 * 1208925819614629174706176 + result.r6 * 79228162514264337593543950336 + result.r7 * 5192296858534827628530496329220096) < (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)⟧ where d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, result = { ok = 1; q0 = loop-i.q0; q1 = loop-i.q1; q2 = loop-i.q2; q3 = loop-i.q3; q4 = loop-i.q4; q5 = loop-i.q5; q6 = loop-i.q6; q7 = loop-i.q7; r0 = loop-i.r0; r1 = loop-i.r1; r2 = loop-i.r2; r3 = loop-i.r3; r4 = loop-i.r4; r5 = loop-i.r5; r6 = loop-i.r6; r7 = loop-i.r7; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.loop-i.r0 (Prim.Native.Nat.◌*◌ known.loop-i.r1 65536)) (Prim.Native.Nat.◌*◌ known.loop-i.r2 4294967296))
+      -- (Prim.Native.Nat.◌*◌ known.loop-i.r3 281474976710656)) (Prim.Native.Nat.◌*…`
+      -- at `known.args.d0` = `1`, `known.args.d1` = `0`, `known.args.d2` = `0`, `known.args.d3` = `0`, `known.args.d4` = `0`, `known.args.d5` = `0`, `known.args.d6` = `0`, `known.args.d7` = `0`, `known.loop-i.r0` = `1`, `known.loop-i.r1` = `0`, `known.loop-i.r2` = `0`, `known.loop-i.r3` = `0`, and 96 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.div128.crate.needs use divide-returns-clause-unnamed-2-goal
+      pub divide-returns-clause-unnamed-2 {𝓁} : divide-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      divide-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

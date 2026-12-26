@@ -1,0 +1,11 @@
+error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound
+ --> <stage>/div128.rt:8:2
+  |
+8 |  (x.a+x.b) as u8
+  |  ^^^^^^^^^^^^^^^
+note: the value is at <stage>/div128.rt:7:6
+  |
+7 |  let x=pair(19,23);
+  |      ^
+
+found 1 error
