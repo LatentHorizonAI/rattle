@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.bostan_counted.specs.OddCancellation use exact_binary_band, exact_terminal, projection_closed, counted_value, binary_driver_bound, no_earlier_terminal, counted_alt_value, counted_alt_count, terms_adds_outputs, counted_driver_value };
+#[total]
+pub fn main() -> u8 { 42 }
