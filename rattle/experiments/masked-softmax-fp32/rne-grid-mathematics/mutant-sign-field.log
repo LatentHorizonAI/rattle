@@ -1,0 +1,30 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-sign-field.antt:152:26
+    |
+152 |     (grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf))
+    |                          ^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `Header sign exp frac / 2147483648 ≡ sign`, at `(sign * 1073741824 + exp * 8388608 + frac) / 2147483648` = `0`, `sign` = `1`, `exp` = `0`, `frac` = `0`, `(sign * 1073741824 + exp * 8388608 + frac) % 2147483648` = `1073741824`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-sign-field.antt:152:46
+    |
+152 |     (grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf))
+    |                                              ^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `Header sign exp frac / 8388608 % 256 ≡ exp`, at `(sign * 1073741824 + exp * 8388608 + frac) / 8388608 % 256` = `128`, `(sign * 1073741824 + exp * 8388608 + frac) / 8388608` = `128`, `sign` = `1`, `exp` = `0`, `frac` = `0`, `(sign * 1073741824 + exp * 8388608 + frac) / 8388608 / 256` = `0`,
+        `(sign * 1073741824 + exp * 8388608 + frac) % 8388608` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-sign-field.antt:154:25
+    |
+154 | subnormal_zero sign h = grind_qf
+    |                         ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `Header sign 0 0 ≡ sign * 2147483648`, at `sign` = `1`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-sign-field.antt:156:32
+    |
+156 | min_normal_transition sign h = grind_qf
+    |                                ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `Header sign 1 0 ≡ sign * 2147483648 + 8388608`, at `sign` = `1`
+
+found 4 errors
