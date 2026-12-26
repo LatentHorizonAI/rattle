@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_row_error.specs.Attention use shift_scale, weight_chain, rounded_mass, probability_with_rcp, rounded_dot, rounded_vjp, scale_constant_error, product_leaf_budget, dot_tree_budget, final_row_budget };
+#[total]
+pub fn main() -> u8 { 42 }
+
