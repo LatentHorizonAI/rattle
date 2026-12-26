@@ -1,0 +1,16 @@
+error: module `native.Nat` has no `mod-add` that can be named from here (names in it that begin alike: `mod-add-div`, `mod-add-div'`, `mod-add-mod`)
+ --> Field.antt:3:43
+  |
+3 | from native.Nat use mod-lt, mod-eq_of_lt, mod-add, mod-add-mod, add-mod-mod, mod-mul-mod, mul-mod-mod, mul-mod, mul_comm, add_comm, add_assoc, le-suc_iff, not-suc-le-zero
+  |                                           ^^^^^^^
+
+error: expected type `b ≡ ?1 a b c lo hi hb hc e`, but this has type `mulF (canonical_inverse a lo hi).0 (mulF a b) ≡ c`
+   --> Field.antt:589:7
+    |
+589 |     ∙ ap (λ t. mulF i t) e
+    |       ^^^^^^^^^^^^^^^^^^^^
+      the slip may lie here, or in `sym (sym (mul_oneF b hb) ∙ mul_commF b 1 ∙ ap (λ t. mulF t b…`, which decided the implicit argument {b} of `◌∙◌` (a path library's `sym` turns a path round)
+      `canonical_inverse` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 588:5)
+
+found 2 errors
