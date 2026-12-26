@@ -1,0 +1,89 @@
+#![dialect(Rattle)]
+// Bounded GPU row/address and SFU interval guard. Device semantics separate.
+#[total]
+pub fn visible_ok(w:u64,g:u64,m:u64)->bool
+ requires {w ≤ 4294967295 × g ≤ 4294967295}
+ ensures {result ≡ true → (m ≡ 0 ⊎ (m ≡ 1 × w % 2147483648 < 2139095040 × g % 2147483648 ≤ 1233125376))}
+ ensures {m ≡ 0 → result ≡ true}
+ ensures {m ≡ 1 × 2139095040 ≤ w % 2147483648 → result ≡ false}
+ ensures {m ≡ 1 × 1233125376 < g % 2147483648 → result ≡ false}
+{m==0 || (m==1 && w%2147483648<2139095040 && g%2147483648<=1233125376)}
+#[total]
+pub fn row_gate(n:u64,active:u64,bad:u64)->bool
+ ensures {result ≡ true → (1 ≤ n × n ≤ 256 × 1 ≤ active × active ≤ n × bad ≡ 0)}
+ ensures {1 ≤ n × n ≤ 256 × 1 ≤ active × active ≤ n × bad ≡ 0 → result ≡ true}
+{n>0&&n<=256&&active>0&&active<=n&&bad==0}
+#[total]
+pub fn flat_index(rows:u64,n:u64,row:u64,i:u64)->u64
+ requires {1 ≤ rows × rows ≤ 65535 × 1 ≤ n × n ≤ 256 × row < rows × i < n}
+ ensures {result ≡ row * n + i × result < rows * n × result ≤ 16776959}
+{row*n+i}
+#[total]
+pub fn buffer_ok(base:u64,elements:u64,bytes:u64)->bool
+ requires {elements ≤ 16776960 × (bytes ≡ 1 ⊎ bytes ≡ 4)}
+ ensures {result ≡ true → (0 < base × base % bytes ≡ 0 × base ≤ 18446744073709551615 - elements * bytes)}
+{base>0&&base%bytes==0&&base<=18446744073709551615-elements*bytes}
+#[total]
+pub fn disjoint(a:u64,alen:u64,b:u64,blen:u64)->bool
+ requires {0 < alen × 0 < blen × a ≤ 18446744073709551615 - alen × b ≤ 18446744073709551615 - blen}
+ ensures {result ≡ true → (a + alen ≤ b ⊎ b + blen ≤ a)}
+ ensures {(a + alen ≤ b ⊎ b + blen ≤ a) → result ≡ true}
+{a+alen<=b||b+blen<=a}
+#[total]
+pub fn ulp_lower(w:u64,r:u64)->u64
+ requires {w ≤ 1065353216 × r ≤ 4}
+ ensures {result ≤ w}
+ ensures {r ≤ w → result ≡ w - r}
+ ensures {w < r → result ≡ 0}
+{if w<r{0}else{w-r}}
+#[total]
+pub fn ulp_upper(w:u64,r:u64)->u64
+ requires {w ≤ 1065353216 × r ≤ 4}
+ ensures {w ≤ result × result ≤ 1065353220 × result ≡ w + r}
+{w+r}
+// Positive raw-binary32 interval neighbors only. Vendor error interpretation
+// and exact transcendental value are separate assumptions, not proved here.
+#[total]
+pub fn ex2_anchor(w:u64)->u64
+ requires {w ≤ 4294967295}
+ ensures {w ≡ 0 → result ≡ 1065353216}
+ ensures {w ≡ 2147483648 → result ≡ 1065353216}
+ ensures {w ≡ 4286578688 → result ≡ 0}
+ ensures {result ≡ 0 → w ≡ 4286578688}
+ ensures {result ≡ 1065353216 → (w ≡ 0 ⊎ w ≡ 2147483648)}
+{if w==0||w==2147483648{1065353216}else{if w==4286578688{0}else{4294967296}}}
+unsafe extern "C" { #[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32; }
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn combine(h:u64,l:u64)->u64
+ requires {h < 4294967296 × l < 4294967296}
+ ensures {result ≡ h * 4294967296 + l}
+{h*4294967296+l}
+#[total]
+fn emit(n:u64)->u8 {let _x0=putchar(((n/72057594037927936)%256) as u32);
+ let _x1=putchar(((n/281474976710656)%256) as u32);
+ let _x2=putchar(((n/1099511627776)%256) as u32);
+ let _x3=putchar(((n/4294967296)%256) as u32);
+ let _x4=putchar(((n/16777216)%256) as u32);
+ let _x5=putchar(((n/65536)%256) as u32);
+ let _x6=putchar(((n/256)%256) as u32);
+ let _x7=putchar((n%256) as u32);0}
+fn main()->u8{
+ let op=getchar();
+ let h0=read_word();let l0=read_word();let h1=read_word();let l1=read_word();
+ let h2=read_word();let l2=read_word();let h3=read_word();let l3=read_word();
+ if h0>=4294967296||l0>=4294967296||h1>=4294967296||l1>=4294967296||h2>=4294967296||l2>=4294967296||h3>=4294967296||l3>=4294967296||getchar()<256{return emit(18446744073709551615);}
+ let a=combine(h0,l0);let b=combine(h1,l1);let c=combine(h2,l2);let d=combine(h3,l3);
+ if op==0 {if a>4294967295||b>4294967295{return emit(18446744073709551615);}return emit(if visible_ok(a,b,c){1}else{0});}
+ if op==1 {return emit(if row_gate(a,b,c){1}else{0});}
+ if op==2 {if a==0||a>65535||b==0||b>256||c>=a||d>=b{return emit(18446744073709551615);}return emit(flat_index(a,b,c,d));}
+ if op==3 {if b>16776960||(c!=1&&c!=4){return emit(18446744073709551615);}return emit(if buffer_ok(a,b,c){1}else{0});}
+ if op==4 {if b==0||d==0||a>18446744073709551615-b||c>18446744073709551615-d{return emit(18446744073709551615);}return emit(if disjoint(a,b,c,d){1}else{0});}
+ if op==5||op==6 {if a>1065353216||b>4{return emit(18446744073709551615);}return emit(if op==5{ulp_lower(a,b)}else{ulp_upper(a,b)});}
+ if op==7 {if a>4294967295{return emit(18446744073709551615);}return emit(ex2_anchor(a));}
+ emit(18446744073709551615)
+}

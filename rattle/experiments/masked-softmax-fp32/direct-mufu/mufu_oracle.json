@@ -1,0 +1,46 @@
+{
+  "oracle_slots": 4,
+  "runtime_field_controls": 816,
+  "invalid": 7,
+  "nonzero_src": 808,
+  "total": 827,
+  "mismatches": 0,
+  "frames_sha256": "9b4bd27a3c8152dbbbbbde981a6b7a1426c616c5a5064c744783b069b83e1155",
+  "elf_sha256": "a22e4393dfc6dabc35dbf52d16393cc4e7b4651d7a892fb7c60c1c5f43506356",
+  "reference_text_sha256": "be48419d645395f843a32dc0cc254695041db518842412438827a5ab62aa4b1b",
+  "reference_cubin_sha256": "a675ee6f74f8588dc88b825a82b3846c4f649cd0c21916092f6efebb917ce102",
+  "slots": [
+    {
+      "offset": 1168,
+      "lo": "0000000e00137308",
+      "hi": "000e240000000800",
+      "kind": 0,
+      "rd": 19,
+      "src": 14
+    },
+    {
+      "offset": 3248,
+      "lo": "0000001000117308",
+      "hi": "000e240000000800",
+      "kind": 0,
+      "rd": 17,
+      "src": 16
+    },
+    {
+      "offset": 3456,
+      "lo": "0000000a000a7308",
+      "hi": "000e240000001000",
+      "kind": 1,
+      "rd": 10,
+      "src": 10
+    },
+    {
+      "offset": 6736,
+      "lo": "0000000b000f7308",
+      "hi": "000e240000000800",
+      "kind": 0,
+      "rd": 15,
+      "src": 11
+    }
+  ]
+}

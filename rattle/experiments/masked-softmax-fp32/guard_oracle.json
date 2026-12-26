@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "visible": 544,
+    "row_gate": 126,
+    "index": 400,
+    "buffer": 120,
+    "disjoint": 300,
+    "ulp": 144,
+    "anchor": 17,
+    "invalid_frame": 34,
+    "invalid_op": 1
+  },
+  "frames": 1686,
+  "exact_mismatches": 0,
+  "frames_sha256": "d3337fe34f9b1fdcb0ebe3b5fb21c8cd4f2c0ca78389f25f336d9c164229217d",
+  "elf_sha256": "936bbc613e5275acbeffae7dc9b8ce5f4014fdc7ce03fc3a7603f8833e5428d4"
+}

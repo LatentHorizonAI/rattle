@@ -1,0 +1,131 @@
+{
+  "source": "https://pypi.org/project/nvidia-cuda-nvcc-cu12/12.4.131/",
+  "wheel": "nvidia_cuda_nvcc_cu12-12.4.131-py3-none-manylinux2014_x86_64.whl",
+  "wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "wheel_bytes": 22265199,
+  "ptxas_entry": "nvidia/cuda_nvcc/bin/ptxas",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "version": "Cuda compilation tools, release 12.4, V12.4.131; Build cuda_12.4.r12.4/compiler.34097967_0",
+  "ptx_sha256": "ae662452b1600f2e3e15b5f01f31bcde0f5c88c39a2a99194aec5e9ef85eb788",
+  "cubin_sha256": "a675ee6f74f8588dc88b825a82b3846c4f649cd0c21916092f6efebb917ce102",
+  "cubin_bytes": 11816,
+  "text_sha256": "be48419d645395f843a32dc0cc254695041db518842412438827a5ab62aa4b1b",
+  "text_offset": 1664,
+  "text_bytes": 9216,
+  "registers": 38,
+  "stack_frame_bytes": 0,
+  "spill_store_bytes": 0,
+  "spill_load_bytes": 0,
+  "constant0_bytes": 408,
+  "sections": [
+    {
+      "nameoff": 0,
+      "type": 0,
+      "offset": 0,
+      "size": 0,
+      "info": 0,
+      "align": 0,
+      "name": ""
+    },
+    {
+      "nameoff": 1,
+      "type": 3,
+      "offset": 64,
+      "size": 294,
+      "info": 0,
+      "align": 1,
+      "name": ".shstrtab"
+    },
+    {
+      "nameoff": 11,
+      "type": 3,
+      "offset": 358,
+      "size": 313,
+      "info": 0,
+      "align": 1,
+      "name": ".strtab"
+    },
+    {
+      "nameoff": 19,
+      "type": 2,
+      "offset": 672,
+      "size": 168,
+      "info": 6,
+      "align": 8,
+      "name": ".symtab"
+    },
+    {
+      "nameoff": 203,
+      "type": 1,
+      "offset": 840,
+      "size": 112,
+      "info": 0,
+      "align": 1,
+      "name": ".debug_frame"
+    },
+    {
+      "nameoff": 41,
+      "type": 1879048192,
+      "offset": 952,
+      "size": 48,
+      "info": 0,
+      "align": 4,
+      "name": ".nv.info"
+    },
+    {
+      "nameoff": 75,
+      "type": 1879048192,
+      "offset": 1000,
+      "size": 188,
+      "info": 11,
+      "align": 4,
+      "name": ".nv.info.masked_softmax_vjp"
+    },
+    {
+      "nameoff": 251,
+      "type": 1879048193,
+      "offset": 1188,
+      "size": 32,
+      "info": 0,
+      "align": 4,
+      "name": ".nv.callgraph"
+    },
+    {
+      "nameoff": 279,
+      "type": 1879048203,
+      "offset": 1224,
+      "size": 16,
+      "info": 0,
+      "align": 8,
+      "name": ".nv.rel.action"
+    },
+    {
+      "nameoff": 216,
+      "type": 9,
+      "offset": 1240,
+      "size": 16,
+      "info": 4,
+      "align": 8,
+      "name": ".rel.debug_frame"
+    },
+    {
+      "nameoff": 133,
+      "type": 1,
+      "offset": 1256,
+      "size": 408,
+      "info": 11,
+      "align": 4,
+      "name": ".nv.constant0.masked_softmax_vjp"
+    },
+    {
+      "nameoff": 50,
+      "type": 1,
+      "offset": 1664,
+      "size": 9216,
+      "info": 637534214,
+      "align": 128,
+      "name": ".text.masked_softmax_vjp"
+    }
+  ],
+  "scope": "Vendor PTX assembler oracle; not direct kernel or device run. Metadata reconstructed from actual tool receipt after reset; exact cubin preserved in staging and independently parsed by mufu_oracle."
+}

@@ -1,0 +1,198 @@
+{
+  "scope": "serial-row FP32 masked softmax/VJP PTX candidate assembled but not physically run; exact native Rattle host policy and direct single-instruction MUFU encoding only; CPU exact finite binary32 arithmetic plus high precision transcendental proxy and conservative interval tests, not actual SFU",
+  "vendor_docs": [
+    "https://docs.nvidia.com/cuda/parallel-thread-execution/#floating-point-instructions-ex2",
+    "https://docs.nvidia.com/cuda/parallel-thread-execution/#floating-point-instructions-rcp"
+  ],
+  "guard": {
+    "source_sha256": "1e57651e92fe49aa820b28fe27e88125b13ee815d8435f319c517cd0ecaeba6a",
+    "theorem_sha256": "7a8138876073ee71f91c22a76fc2c2bb42f46e1163060bca5359c1fd203fbf47",
+    "typing_sha256": "1943433150f80df3251962d8d6525844ee8f9fbd699926d62f0d158b96d28746",
+    "native_elf_sha256": "936bbc613e5275acbeffae7dc9b8ce5f4014fdc7ce03fc3a7603f8833e5428d4",
+    "conditional_stdio": true,
+    "positive_rc": [
+      0,
+      0,
+      0
+    ],
+    "oracle": {
+      "counts": {
+        "visible": 544,
+        "row_gate": 126,
+        "index": 400,
+        "buffer": 120,
+        "disjoint": 300,
+        "ulp": 144,
+        "anchor": 17,
+        "invalid_frame": 34,
+        "invalid_op": 1
+      },
+      "frames": 1686,
+      "exact_mismatches": 0,
+      "frames_sha256": "d3337fe34f9b1fdcb0ebe3b5fb21c8cd4f2c0ca78389f25f336d9c164229217d",
+      "elf_sha256": "936bbc613e5275acbeffae7dc9b8ce5f4014fdc7ce03fc3a7603f8833e5428d4"
+    },
+    "oracle_gzip_sha256": "f83660a219c1bccc58d51acdfa311513fda3f6449b46d26ff643af2852f1feaf",
+    "restored_source_hash_equal_for_mutants": true
+  },
+  "cpu_model": {
+    "valid_rows": 62,
+    "invalid_rows": 6,
+    "components": 4064,
+    "envelope_component_checks": 32512,
+    "ftz_changed_prob": 70,
+    "ftz_changed_vjp": 76,
+    "extreme_subtraction_overflow": 668,
+    "subnormal_prob": 70,
+    "max_abs_probability_error": 2.384185791015625e-7,
+    "max_abs_vjp_error_scaled": 2.5766534598227134e-7,
+    "max_probability_sum_error": 7.301568984985352e-7,
+    "max_vjp_sum_error_scaled": 2.5766534598227134e-7,
+    "largest_probability_interval_width": 6.556510925292969e-7,
+    "largest_vjp_interval_width_scaled": 6.854534149169922e-7,
+    "rne_named_controls": 6,
+    "rows_sha256": "4ccfe99a805d84f8efea3569285574aae3cdb8db22bbd020962b31aed033dcb2",
+    "gzip_sha256": "4b432925e7436e72d2d4e66228aaab1de2aba6a6504c90e39f8530eb12130689",
+    "transcendental": "110-digit Decimal exp2 proxy,100-digit independent Decimal softmax; exact Fraction RNE for finite binary32 arithmetic; conditional conservative neighboring raw word bounds, not formal SFU error theorem"
+  },
+  "direct_mufu": {
+    "source_sha256": "ed29d5ceedf2e738e8af682795f6fd595c6b1c057a3048e7f020156567aca35e",
+    "theorem_sha256": "5a2616de37e79b8621d30b35b9abc5548d1585d69796129355e2f7eea1172510",
+    "typing_sha256": "18b67260524714bf9ae649db71fec5c9fb9b82f11b7fc40894d863b8d331f158",
+    "native_elf_sha256": "a22e4393dfc6dabc35dbf52d16393cc4e7b4651d7a892fb7c60c1c5f43506356",
+    "conditional_stdio": true,
+    "positive_rc": [
+      0,
+      0,
+      0
+    ],
+    "oracle": {
+      "oracle_slots": 4,
+      "runtime_field_controls": 816,
+      "invalid": 7,
+      "nonzero_src": 808,
+      "total": 827,
+      "mismatches": 0,
+      "frames_sha256": "9b4bd27a3c8152dbbbbbde981a6b7a1426c616c5a5064c744783b069b83e1155",
+      "elf_sha256": "a22e4393dfc6dabc35dbf52d16393cc4e7b4651d7a892fb7c60c1c5f43506356",
+      "reference_text_sha256": "be48419d645395f843a32dc0cc254695041db518842412438827a5ab62aa4b1b",
+      "reference_cubin_sha256": "a675ee6f74f8588dc88b825a82b3846c4f649cd0c21916092f6efebb917ce102",
+      "slots": [
+        {
+          "offset": 1168,
+          "lo": "0000000e00137308",
+          "hi": "000e240000000800",
+          "kind": 0,
+          "rd": 19,
+          "src": 14
+        },
+        {
+          "offset": 3248,
+          "lo": "0000001000117308",
+          "hi": "000e240000000800",
+          "kind": 0,
+          "rd": 17,
+          "src": 16
+        },
+        {
+          "offset": 3456,
+          "lo": "0000000a000a7308",
+          "hi": "000e240000001000",
+          "kind": 1,
+          "rd": 10,
+          "src": 10
+        },
+        {
+          "offset": 6736,
+          "lo": "0000000b000f7308",
+          "hi": "000e240000000800",
+          "kind": 0,
+          "rd": 15,
+          "src": 11
+        }
+      ]
+    },
+    "trace_gzip_sha256": "07efaac7d2c1e3f3d2b88eb3068eea37dfe1be4f1abe85cc9e96ebb68bb59695",
+    "scope": "actual dynamic single instruction emission, no full kernel schedule"
+  },
+  "mutants": {
+    "guard-negative/mutant-alignment": {
+      "rc": 1,
+      "log_sha256": "d1f9307fbd342484b55de2f4a653917f50d1e8a9e362116139d6baf7c9a5536a",
+      "named_goals": [
+        "goal returns, line 25 : ⟦result ≡ true → (0 < base × base % bytes ≡ 0 × base ≤ 18446744073709551615 - elements * bytes)⟧ where base = args.base, elements = args.elements, bytes = args.bytes, result = after-if-base-gt0.value"
+      ]
+    },
+    "guard-negative/mutant-overlap": {
+      "rc": 1,
+      "log_sha256": "d7073f54a17eb720542827118639061fb2cec19c6f2c310490d89de433cb1f9f",
+      "named_goals": [
+        "goal returns, line 31 : ⟦result ≡ true → (a + alen ≤ b ⊎ b + blen ≤ a)⟧ where a = args.a, alen = args.alen, b = args.b, blen = args.blen, result = after-if-a-b.value",
+        "goal returns-clause-unnamed-2, line 31 : ⟦(a + alen ≤ b ⊎ b + blen ≤ a) → result ≡ true⟧ where a = args.a, alen = args.alen, b = args.b, blen = args.blen, result = after-if-a-b.value"
+      ]
+    },
+    "guard-negative/mutant-anchor": {
+      "rc": 1,
+      "log_sha256": "446a445ba3dc2531cf893862857924d1201bb0c6f20ff0bf42c946d6e3108636",
+      "named_goals": [
+        "goal returns-clause-unnamed-3, line 54 : ⟦w ≡ 4286578688 → result ≡ 0⟧ where w = args.w, result = after-if-w-eq0.value",
+        "goal returns-clause-unnamed-5, line 54 : ⟦result ≡ 1065353216 → (w ≡ 0 ⊎ w ≡ 2147483648)⟧ where w = args.w, result = after-if-w-eq0.value"
+      ]
+    },
+    "guard-negative/mutant-all-masked": {
+      "rc": 1,
+      "log_sha256": "9458c52857bb18932034d1273d898c8750573ef3ff43599a44ac7a29c508ce89",
+      "named_goals": [
+        "goal returns, line 15 : ⟦result ≡ true → (1 ≤ n × n ≤ 256 × 1 ≤ active × active ≤ n × bad ≡ 0)⟧ where n = args.n, active = args.active, bad = args.bad, result = after-if-n-gt0.value"
+      ]
+    },
+    "guard-negative/mutant-visible": {
+      "rc": 1,
+      "log_sha256": "c870b2da76591f4fe26ce81f6d4e90580b66ea71b43d408337812e2dd5d0c348",
+      "named_goals": [
+        "goal returns, line 10 : ⟦result ≡ true → (m ≡ 0 ⊎ (m ≡ 1 × w % 2147483648 < 2139095040 × g % 2147483648 ≤ 1233125376))⟧ where w = args.w, g = args.g, m = args.m, result = after-if-m-eq0.value"
+      ]
+    },
+    "guard-negative/mutant-index": {
+      "rc": 1,
+      "log_sha256": "10042acbbb835e7ba72a5460266ac6ec76abd9da1b528e0aa3321314fdaa7175",
+      "named_goals": [
+        "goal returns, line 20 : ⟦result ≡ row * n + i × result < rows * n × result ≤ 16776959⟧ where rows = args.rows, n = args.n, row = args.row, i = args.i, result = ((args.row * args.n) + args.i) + 1"
+      ]
+    },
+    "guard-negative/mutant-ulp": {
+      "rc": 1,
+      "log_sha256": "b9c52eb8debd7b03f436e8fa26aa86b137431af6ac1b4aa0c5ef0cdf5a7b12bc",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 38 : ⟦r ≤ w → result ≡ w - r⟧ where w = args.w, r = args.r, result = if-w-r.value"
+      ]
+    },
+    "mufu-negative/mutant-control": {
+      "rc": 1,
+      "log_sha256": "2c844c610e383ce0e802344d8f4769608a7c7870ccaa47b1ea06f9fc1e7ce41a",
+      "named_goals": [
+        "goal returns, line 19 : ⟦result / 1099511627776 ≡ 3620⟧ where result = (3621 * 1099511627776) + if-kind-eq0.value"
+      ]
+    },
+    "mufu-negative/mutant-selector": {
+      "rc": 1,
+      "log_sha256": "1cf23a2a96e20ab95209e86c0613481bbb6aeb1e65422d25cb391a6cfc0d7112",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 19 : ⟦kind ≡ 0 → result % 1099511627776 ≡ 2048⟧ where kind = args.kind, result = (3620 * 1099511627776) + if-kind-eq0.value",
+        "goal returns-clause-unnamed-3, line 19 : ⟦kind ≡ 1 → result % 1099511627776 ≡ 4096⟧ where kind = args.kind, result = (3620 * 1099511627776) + if-kind-eq0.value"
+      ]
+    },
+    "mufu-negative/mutant-source-field": {
+      "rc": 1,
+      "log_sha256": "0d4538404289ef443c93c0e28cb2229404e98566d0f911e389107dc533df556d",
+      "named_goals": [
+        "goal returns-clause-unnamed-3, line 12 : ⟦(result / 16777216) % 256 ≡ 0⟧ where result = (29448 + (args.rd * 65536)) + (args.rs * 16777216)",
+        "goal returns-clause-unnamed-4, line 12 : ⟦(result / 4294967296) % 256 ≡ rs⟧ where rs = args.rs, result = (29448 + (args.rd * 65536)) + (args.rs * 16777216)"
+      ]
+    }
+  },
+  "reset": "Cloud reset after positive guard/model/PTX. Exact base source and raw traces, cubin preserved in V8 store. Original guard source hash verified upon restore for mutants; no positive rerun or additional count. Original vendor package receipt reconstructed from observed tool output, not repeated download.",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "physical_device": "not run at this publication, synthetic exact harness staged"
+}

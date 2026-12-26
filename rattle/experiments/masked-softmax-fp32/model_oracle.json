@@ -1,0 +1,18 @@
+{
+  "valid_rows": 62,
+  "invalid_rows": 6,
+  "components": 4064,
+  "envelope_component_checks": 32512,
+  "ftz_changed_prob": 70,
+  "ftz_changed_vjp": 76,
+  "extreme_subtraction_overflow": 668,
+  "subnormal_prob": 70,
+  "max_abs_probability_error": 2.384185791015625e-07,
+  "max_abs_vjp_error_scaled": 2.5766534598227134e-07,
+  "max_probability_sum_error": 7.301568984985352e-07,
+  "max_vjp_sum_error_scaled": 2.5766534598227134e-07,
+  "largest_probability_interval_width": 6.556510925292969e-07,
+  "largest_vjp_interval_width_scaled": 6.854534149169922e-07,
+  "rne_named_controls": 6,
+  "rows_sha256": "4ccfe99a805d84f8efea3569285574aae3cdb8db22bbd020962b31aed033dcb2"
+}

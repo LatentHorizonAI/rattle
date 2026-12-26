@@ -1,0 +1,31 @@
+#![dialect(Rattle)]
+// Direct parametric sm75 MUFU instruction encoding (not full kernel/schedule).
+// Actual observed unpredicated opcode 0x7308, register source bits32..39.
+#[total]
+pub fn mufu_low(rd:u64,rs:u64)->u64
+ requires {rd < 255 × rs < 255}
+ ensures {result % 65536 ≡ 29448}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ 0}
+ ensures {(result / 4294967296) % 256 ≡ rs}
+ ensures {result / 1099511627776 ≡ 0}
+{29448+rd*65536+rs*4294967296}
+#[total]
+pub fn mufu_high(kind:u64)->u64
+ requires {kind ≤ 1}
+ ensures {result / 1099511627776 ≡ 3620}
+ ensures {kind ≡ 0 → result % 1099511627776 ≡ 2048}
+ ensures {kind ≡ 1 → result % 1099511627776 ≡ 4096}
+{3621*1099511627776+if kind==0{2048}else{4096}}
+unsafe extern "C" { #[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32; }
+#[total]
+fn put64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+fn main()->u8{
+ let k=getchar() as u64;let rd=getchar() as u64;let rs=getchar() as u64;
+ if k>1||rd>=255||rs>=255||getchar()<256{let _q=putchar(0);return 0;}
+ let _q=putchar(1);let _a=put64(mufu_low(rd,rs));let _b=put64(mufu_high(k));0
+}
