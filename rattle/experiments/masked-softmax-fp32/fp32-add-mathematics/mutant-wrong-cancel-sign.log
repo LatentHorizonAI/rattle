@@ -1,0 +1,32 @@
+error: as printed, the two types differ only where one has `signed_rat (add_sign_case 0 1 x y (inr (inl eq))) (nat (add_magnitude_case x y (inr (inl eq))))` (expected), right after `nat (diff y x) ≡`
+   --> mutant-wrong-cancel-sign.antt:951:45
+    |
+951 |     exact_gap_direction y x (grind_qf eq) ∙ ap nat (grind_qf eq)
+    |                                             ^^^^^^^^^^^^^^^^^^^
+      and the other has `nat (?0 x y eq)` (found)
+      expected type `nat (diff y x) ≡ signed_rat (add_sign_case 0 1 x y (inr (inl eq))) (nat (add_magnitude_case x y (inr (inl eq))))`, but this has type `nat (diff y x) ≡ nat (?0 x y eq)`
+      here `?0` is the implicit argument {y} of `ap` (introduced at 951:45)
+
+error: as printed, the two types differ only where one has `signed_rat (add_sign_case 1 0 x y (inr (inl eq))) (nat (add_magnitude_case x y (inr (inl eq))))` (expected), right after `nat (diff x y) ≡`
+   --> mutant-wrong-cancel-sign.antt:959:78
+    |
+959 |     add_comm (neg (nat x)) (nat y) ∙ exact_gap_direction x y (grind_qf eq) ∙ ap nat (grind_qf eq)
+    |                                                                              ^^^^^^^^^^^^^^^^^^^
+      and the other has `nat (?0 x y eq)` (found)
+      expected type `nat (diff x y) ≡ signed_rat (add_sign_case 1 0 x y (inr (inl eq))) (nat (add_magnitude_case x y (inr (inl eq))))`, but this has type `nat (diff x y) ≡ nat (?0 x y eq)`
+      here `?0` is the implicit argument {y} of `ap` (introduced at 959:78)
+
+error: expected type `add_sign_case 0 1 x x (inr (inl eq)) ≡ 0`, but this has type `add_sign_case 0 1 x x (inr (inl eq)) ≡ add_sign_case 0 1 x x (inr (inl eq))`
+   --> mutant-wrong-cancel-sign.antt:976:49
+    |
+976 | opposite_zero_case x (inr (inl eq)) = (grind_qf,refl,refl)
+    |                                                 ^^^^
+      computed as far as they go, the two types are `Path ℕ 1 0` (expected) and `Path ℕ 1 1` (found)
+
+error: expected type `add_sign_case 1 0 x x (inr (inl eq)) ≡ 0`, but this has type `add_sign_case 1 0 x x (inr (inl eq)) ≡ add_sign_case 1 0 x x (inr (inl eq))`
+   --> mutant-wrong-cancel-sign.antt:976:54
+    |
+976 | opposite_zero_case x (inr (inl eq)) = (grind_qf,refl,refl)
+    |                                                      ^^^^
+
+found 4 errors
