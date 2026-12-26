@@ -1,0 +1,16 @@
+error: as printed, the two types differ only where one has `(suc a)` (expected), right after `mulF (suc a)`, and the other has `(canonical_inverse (suc a) (follows (leaf a) 1 (num 1) (up (Prim.Native.Nat.Arith.at 1)) start (zero-le {n = 0})) h).0`
+   --> <workspace>/f257-formal-series.gq02a2/wrong-inverse/Field.antt:663:49
+    |
+663 |     field_eq ((suc a,h) *f invC (suc a,h)) fone eq
+    |                                                 ^^
+      (found)
+      computed as far as they go, the two types differ only where one has `suc a` (expected) and the other has `(canonical_inverse (suc a) (follows (leaf a) 1 (num 1) (up (Prim.Native.Nat.Arith.at 1)) start (zero-le {n = 0})) h).0`
+      (found)
+      `canonical_inverse` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      if the two types differ only in proofs that `omega` found (each call gives its own term): take the proof as an argument, or join the proofs, by `grind le_prop` or as in `ap f (le_prop _ _)`, with `from native.Bridge use le_prop`; for equations, `ℕ_set _ _ _ _` of `native.Nat`
+      `follows` (of `Prim.Native.Nat.Arith`) does not unfold here: if that is in the way, use a lemma about it, or unfold `K`, if the library has a list `pub unfolding K = …` for it (this module may not unfold it by name: not marked `unfoldable`)
+      expected type `mulF (suc a) (suc a) ≡ 1`, but this has type `mulF (suc a) (canonical_inverse (suc a) (follows (leaf a) 1 (num 1) (up (Prim.Native.Nat.Arith.at 1)) start (zero-le {n = 0})) h).0 ≡ 1`
+      one side (expected) is shown computed, as a hole's goal is
+      (to paste this, add: from Prim.Native.Nat use zero-le; from Prim.Native.Nat.Arith use follows, leaf, num, start, up)
+
+found 1 error
