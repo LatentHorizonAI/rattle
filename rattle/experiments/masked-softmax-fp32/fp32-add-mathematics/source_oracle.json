@@ -1,0 +1,14 @@
+{
+  "source_sha256": "5208c33954aff87dd71d273af2529ffb57905815f9d24cb303b5eb8c6a71840d",
+  "lead_rows": 55,
+  "power_rows": 57,
+  "smallpower_rows": 32,
+  "branch_checks": 15,
+  "Fraction_operations": 4096,
+  "cutoffs_tested": [
+    31,
+    25
+  ],
+  "exact_bad_gap24_and_gap25": true,
+  "physical_gpu": false
+}
