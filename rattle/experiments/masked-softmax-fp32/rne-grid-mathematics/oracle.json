@@ -1,0 +1,11 @@
+{
+  "exhaustive": 65482,
+  "boundary": 730,
+  "ties": 706,
+  "exact": 790,
+  "signed": 66212,
+  "tick_scaled": 66212,
+  "cases": 66212,
+  "encoding_fixtures": 9,
+  "wrong_controls": 6
+}
