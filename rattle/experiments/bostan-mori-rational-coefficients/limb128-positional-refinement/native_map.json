@@ -1,0 +1,1 @@
+{"canonical_zero": 235, "classification": {"accepted": 8790, "malformed": 42, "overflow": 2503}, "frames": 11335, "operations": {"1": 3601, "2": 3601, "3": 4091}, "semantic_overflow_mutants_rejected": 2, "source_add_sub_steps": 16, "source_column_equations": 15, "source_product_terms": 64, "validated_limb_steps": 118981}
