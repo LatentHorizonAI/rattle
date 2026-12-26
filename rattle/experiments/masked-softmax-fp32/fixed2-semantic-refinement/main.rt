@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.fixed2_semantic.specs.Semantics use fields0, fields5, fields6, fields25, fields31, exact_dataflow, eligible_only_both, both_shifts, modeled_normalization };
+#[total]
+pub fn main() -> u8 { 42 }
