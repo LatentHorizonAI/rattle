@@ -1,0 +1,61 @@
+{
+  "base_theorem": "e21ec597230a55d5f47c98e027b05ac9fb070a55c613d62dfef6e89a1b8537b0",
+  "base_typing": "6a618b71533c5ef2cded79e643e0e4a5704e86654eca4285a84b2372a8c1dbf8",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "coverage_theorem": "470af889c7bfdb06e2cb4a9ea29b5f18f547193b3b3a5017ab323163895d6124",
+  "coverage_typing": "00ce5156c601cfcfd30365078ffb22bca7f2d997a99b91ec3bea35a2c68eac0d",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "omitted-stage": {
+      "sanitized_log_sha256": "36152e3f96306cd21197f43a82dc51af72a545204592f6b6ed97188a80a699ee",
+      "source_sha256": "ab88eebba84b46f9024b3cbf9ae9095232826777881265b0b04a1b3b0ae1a4ab",
+      "theorem_rc": 1
+    },
+    "partial-mask-admitted": {
+      "sanitized_log_sha256": "8ff4b5f46e2ff19335a686b28c75f200c228b40088beee140b4aef4df30ae085",
+      "source_sha256": "c8b63520acebea67653a496474bad2a059677c7e074f87c69b06a80e771e60b0",
+      "theorem_rc": 1
+    },
+    "repeated-delta": {
+      "sanitized_log_sha256": "77449a77dec0ffdecc7f7c95129c62c095d97d71c88259a6d28bdc29dbe1704a",
+      "source_sha256": "ceed07cef5d0e79dcdd288ec702055fce5d7d7ce9c3802b7de7fed828a9e4bc0",
+      "theorem_rc": 1
+    },
+    "self-partner": {
+      "sanitized_log_sha256": "797755696dfcb218bac8aa1f226cb600c8b0185facf2fa3f22e87176960e8067",
+      "source_sha256": "d7724417914ad9dccb447563db5aa59ce5222275ecf71510dd3cc0d6a0d577bd",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "commutative_nonassociative_symbolic_lanes": 32,
+    "disjoint_pairs": 160,
+    "exact_output_values": 16384,
+    "exact_rational_cases": 512,
+    "fp32_host_counterexample": {
+      "butterfly": 1.0,
+      "sequential": 0.0
+    },
+    "native_gpu_execution": false,
+    "partner_cases": 160,
+    "reference_subgraphs": 5,
+    "stage_leaf_membership_checks": 5120,
+    "wrong_controls": 4
+  },
+  "peer_native_source": "c681495ee1fd85827aa455de46e85c10144dd5319f8d0dbe1cd8868f40cfd080",
+  "peer_public_commit": "0f34f51595f233068e1b7d17702745a287849fda",
+  "peer_vendor_disasm": "e81c28d0346d1c848543f453eec8b58a7e2b61afc05abeb3d76e134c1c71daf5",
+  "peer_vendor_ptx": "1a48058b10f0d274eeffd2398148382ca000b8102a6e20d5aa44c388786a9c50",
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "source": "4d26742362c61b4224f6af1e70de57fcbe4162c1e498bbac6f3e6195f20d7114",
+  "theorem": "610744a940ada84a6cb299f477a80712d7b0f86037cec11723a7f366023333a9",
+  "typing": "f1b233df37a40f004d7a70664c1b7fd930ce3eda47bc04bbb18abaea08b6f8b8",
+  "verdict_elf": "c902fddf35265a2b22922458f48f644a0b5f6f1968692ecad2f15ca1b2aca28c"
+}
