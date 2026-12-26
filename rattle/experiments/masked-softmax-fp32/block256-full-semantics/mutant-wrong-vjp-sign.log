@@ -1,0 +1,11 @@
+error: computed as far as they go, the two types differ only where one has `neg (s.values 2 w l)` (expected) and the other has `s.values 2 w l` (found)
+    --> mutant-wrong-vjp-sign.antt:2167:30
+     |
+2167 | decoded_tail_v ex rc s w l = refl
+     |                              ^^^^
+      as printed, the two types differ only where one has `s.values 8 w l *q (s.values 3 w l +q neg (s.values 2 w l))` (expected), right after `(tail_data ex rc s).out_v w l ≡`
+      and the other has `(tail_data ex rc s).out_v w l` (found)
+      `neg`, `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(tail_data ex rc s).out_v w l ≡ s.values 8 w l *q (s.values 3 w l +q neg (s.values 2 w l))`, but this has type `(tail_data ex rc s).out_v w l ≡ (tail_data ex rc s).out_v w l`
+
+found 1 error
