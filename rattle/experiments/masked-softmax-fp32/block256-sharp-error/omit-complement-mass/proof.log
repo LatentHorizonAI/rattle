@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `complement_radius (inv S * w) T d O` (expected), right after `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (`
+    --> omit-complement-mass/Attention.antt:1142:89
+     |
+1142 |     subst (λ t. Bound t (complement_radius p T d O)) (abs_ratio_identity w v S T hS hT) b3
+     |                                                                                         ^^
+      and the other has `inv T * ((𝟙 + neg (inv S * w)) * d + inv S * w * O)` (found)
+      computed as far as they go, the two types first differ where one has `d` (expected) and the other has `d + inv S * w * O` (found)
+      `inv`, `neg`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (complement_radius (inv S * w) T d O)`
+      but this has type `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (inv T * ((𝟙 + neg (inv S * w)) * d + inv S * w * O))`
+
+found 1 error
