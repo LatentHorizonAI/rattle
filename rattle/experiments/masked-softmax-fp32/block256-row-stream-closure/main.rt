@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_stream_closure.specs.Attention use stream_prefix, closed_row, truncated_rejected, extra_rejected, final_complements, local_mean_product, local_signed_mean, exact_signed_stream_mean, sample_mean_bound, mean_bias_guard, biased_mean_lo, biased_mean_hi, closed_mean_interval, global_magnitudes, accepted_final_equalities, accepted_length, accepted_no_short, accepted_no_long, accepted_mean_sound, invalid_at_rejected, stream_append_guard, local_claim_at_position, centered_tick_sound, accepted_center_radius };
+#[total]
+pub fn main() -> u8 { 42 }
