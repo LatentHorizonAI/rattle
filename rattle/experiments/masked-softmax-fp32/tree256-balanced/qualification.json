@@ -1,0 +1,42 @@
+{
+  "scope": "fixed 256-thread, 256 physical lanes, one CTA; masked forward and VJP; assembled PTX, not direct SASS or GPU execution",
+  "native_contracts": 4,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "negative_rc": {
+    "spacing": 1,
+    "pair": 1,
+    "partner": 1,
+    "byteoff": 1
+  },
+  "files": {
+    "tree_bounds.rt": "4dbc81097c986d4e7044b2d94e60e6f59e618b16ca0071a39ba6399666892c1d",
+    "tree_bounds.theorem": "30cc54aa63c1343b8130b2f125ebe25f7619d8c7445b65bc0f7072ae962e7db0",
+    "tree_bounds.typing": "bacad4a7a2fc3aa249c56748001c5a10912491cbed8d19736516f604c35d68c0",
+    "tree_bounds.elf": "e80d2fb64e2508ef5ff0c512457081c87d4c54a16810663ceb6decb83d0fe11b",
+    "tree256.ptx": "b77864b523a151074dfe7ad9ef0ad16a37dc467dfe2250204f76d9105e2da911",
+    "tree256.cubin": "60a4c1f1bb951951bb7e5a748707a329db1ccd1a74c3449513c9f1eb1e1cc7ef",
+    "tree256.disasm.txt": "7b4055a84f9fec4fbfcdd000d77ea4c45dc04814ba1dc34d443f14357308b083",
+    "rows.json": "fb077a9cffeca2e8b14f5d22a2118c7db78576c8f18202a066790c95043a8940",
+    "native_frames.json": "1df31818be573c2321e358ae58f37d4d332a7f7f34018e0124e62a1c09bf95cd",
+    "ptxas": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+    "nvdisasm": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078"
+  },
+  "native_elf_nonconstant_note": "External input frames drive pair arithmetic; output bytes checked independently. Not the GPU device algorithm.",
+  "ptxas_version": "12.4.131",
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "nvdisasm_version": "12.4.127",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "disassembly_counts": {
+    "BAR.SYNC": 39,
+    "MUFU": 2,
+    "FADD": 18
+  },
+  "shared_bytes": 1024,
+  "registers_per_thread": 16,
+  "spills": 0,
+  "cubin_bytes": 7072,
+  "text_bytes": 4224
+}

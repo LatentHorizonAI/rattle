@@ -1,0 +1,23 @@
+error: `byteoff` has goals that its tactic doesn't prove
+  --> mutant-byteoff.rt:21:1
+   |
+21 | pub fn byteoff(lane:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { lane : ℕ; }
+      requires : ⟦lane < 256⟧ where lane = args.lane
+      ranges : { lane : args.lane < (2 ^ 64); }
+    goal returns, line 24 : ⟦result ≡ lane * 4 × result ≤ 1020 × result % 4 ≡ 0⟧ where lane = args.lane, result = (args.lane * 4) + 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.lane 4) 1) (Prim.Native.Nat.◌*◌ known.args.lane 4)`
+      -- at `known.args.lane` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.tree_bounds.crate.needs use byteoff-returns-goal
+      pub byteoff-returns {𝓁} : byteoff-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      byteoff-returns known = grind_qf
+
+found 1 error

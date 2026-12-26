@@ -1,0 +1,23 @@
+error: `partner` has goals that its tactic doesn't prove
+  --> mutant-partner.rt:16:1
+   |
+16 | pub fn partner(left:u64,d:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { left : ℕ; d : ℕ; }
+      requires : ⟦left < 256 × 0 < d × d ≤ 128 × left + d < 256⟧ where left = args.left, d = args.d
+      ranges : { left : args.left < (2 ^ 64); d : args.d < (2 ^ 64); }
+    goal returns, line 19 : ⟦result ≡ left + d × result < 256 × left < result⟧ where left = args.left, d = args.d, result = (args.left + args.d) - 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.left known.args.d) 1) (Prim.Native.Nat.◌+◌ known.args.left known.args.d)`
+      -- at `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.left known.args.d) 1` = `0`, `known.args.d` = `1`, `known.args.left` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.tree_bounds.crate.needs use partner-returns-goal
+      pub partner-returns {𝓁} : partner-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      partner-returns known = grind_qf
+
+found 1 error

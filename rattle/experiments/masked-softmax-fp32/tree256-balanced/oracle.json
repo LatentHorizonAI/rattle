@@ -1,0 +1,96 @@
+{
+  "rows": 18,
+  "valid": 15,
+  "components": 3840,
+  "native_frames": 1174,
+  "valid_pair_frames": 255,
+  "mismatches": 0,
+  "rows_sha256": "fb077a9cffeca2e8b14f5d22a2118c7db78576c8f18202a066790c95043a8940",
+  "native_sha256": "1df31818be573c2321e358ae58f37d4d332a7f7f34018e0124e62a1c09bf95cd",
+  "controls": [
+    {
+      "id": "forward-anchor-first",
+      "valid": true,
+      "exact_proxy_mass_sum": 1.0000037998010871,
+      "exact_tree_rounded_term_sum": 0.0,
+      "sequential": {
+        "sum_word": "3f800000",
+        "sum": 1.0,
+        "dot_word": "00000000",
+        "dot": 0.0,
+        "max_abs_p": 3.799785101565867e-06,
+        "max_abs_vjp": 0.0,
+        "max_scaled_vjp": 0.0,
+        "sum_p_error": 3.799801087112087e-06,
+        "sum_vjp_abs": 0.0
+      },
+      "tree": {
+        "sum_word": "3f800020",
+        "sum": 1.0000038146972656,
+        "dot_word": "00000000",
+        "dot": 0.0,
+        "max_abs_p": 1.4912164059133204e-08,
+        "max_abs_vjp": 0.0,
+        "max_scaled_vjp": 0.0,
+        "sum_p_error": 1.4910673584722645e-08,
+        "sum_vjp_abs": 0.0
+      }
+    },
+    {
+      "id": "forward-anchor-last",
+      "valid": true,
+      "exact_proxy_mass_sum": 1.0000037998010871,
+      "exact_tree_rounded_term_sum": 0.0,
+      "sequential": {
+        "sum_word": "3f800020",
+        "sum": 1.0000038146972656,
+        "dot_word": "00000000",
+        "dot": 0.0,
+        "max_abs_p": 1.4912164059133204e-08,
+        "max_abs_vjp": 0.0,
+        "max_scaled_vjp": 0.0,
+        "sum_p_error": 1.4910673584722645e-08,
+        "sum_vjp_abs": 0.0
+      },
+      "tree": {
+        "sum_word": "3f800020",
+        "sum": 1.0000038146972656,
+        "dot_word": "00000000",
+        "dot": 0.0,
+        "max_abs_p": 1.4912164059133204e-08,
+        "max_abs_vjp": 0.0,
+        "max_scaled_vjp": 0.0,
+        "sum_p_error": 1.4910673584722645e-08,
+        "sum_vjp_abs": 0.0
+      }
+    },
+    {
+      "id": "backward-cancellation",
+      "valid": true,
+      "exact_proxy_mass_sum": 256.0,
+      "exact_tree_rounded_term_sum": 0.031005859375,
+      "sequential": {
+        "sum_word": "43800000",
+        "sum": 256.0,
+        "dot_word": "00000000",
+        "dot": 0.0,
+        "max_abs_p": 0.0,
+        "max_abs_vjp": 0.00012111663818359375,
+        "max_scaled_vjp": 1.1550582712516189e-10,
+        "sum_p_error": 0.0,
+        "sum_vjp_abs": 0.031005859375
+      },
+      "tree": {
+        "sum_word": "43800000",
+        "sum": 256.0,
+        "dot_word": "3cfa0000",
+        "dot": 0.030517578125,
+        "max_abs_p": 0.0,
+        "max_abs_vjp": 0.00012111663818359375,
+        "max_scaled_vjp": 1.1550582712516189e-10,
+        "sum_p_error": 0.0,
+        "sum_vjp_abs": 0.0007266998291015625
+      }
+    }
+  ]
+}
