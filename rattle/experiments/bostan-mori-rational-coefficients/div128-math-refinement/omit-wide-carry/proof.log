@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/div128-math-v2.0O6ViY/omit-wide-carry/Field.antt:304:27
+    |
+304 |     let e : borrow ≡ hi = grind_qf (hr,hd,hb,hlo,hw,hh,hbo,ge,sh,sub) in
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `borrow ≡ hi`, at `hi` = `1`, `borrow` = `0`, `bit` = `1`, `d` = `1`, `lo` = `1`, `r` = `0`, `w` = `0`
+
+found 1 error
