@@ -1,0 +1,7 @@
+error: expected type `s ≡ r`, but this has type `s ≡ s`
+    --> omit-seven-claim-equality/Attention.antt:2972:42
+     |
+2972 | local_claim_at_position [] after s r h = h.0
+     |                                          ^^^
+
+found 1 error
