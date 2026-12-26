@@ -1,0 +1,86 @@
+error: `sharp_gradient` has goals that its tactic doesn't prove
+   --> <stage>/mutant-sharp-gradient-radius.rt:121:1
+    |
+121 | pub fn sharp_gradient(C:u64,q:u64,e:u64,D:u64,es:u64,em:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { C : ℕ; q : ℕ; e : ℕ; D : ℕ; es : ℕ; em : ℕ; }
+      ranges : { C : args.C < (2 ^ 64); q : args.q < (2 ^ 64); e : args.e < (2 ^ 64); D : args.D < (2 ^ 64); es : args.es < (2 ^ 64); em : args.em < (2 ^ 64); }
+      after-if-C-gt35184372088832-2 : { branch :
+      | inl way
+        after-if-C-gt35184372088832-3 : { branch :
+        | inl way
+          after-if-C-gt35184372088832-4 : { branch :
+          | inl way
+            after-if-C-gt35184372088832-5 : { branch :
+            | inl way
+              if-C-gt35184372088832 : { is : 35184372088832 < args.C; }
+            | inr way
+              if-C-gt35184372088832 : { is : args.C ≤ 35184372088832; }
+              if-q-gt562949953421312 : { is : 562949953421312 < args.q; }
+            }
+          | inr way
+            if-C-gt35184372088832 : { is : args.C ≤ 35184372088832; }
+            if-q-gt562949953421312 : { is : args.q ≤ 562949953421312; }
+            if-D-gt288230376151711744 : { is : 288230376151711744 < args.D; }
+          }
+        | inr way
+          if-C-gt35184372088832 : { is : args.C ≤ 35184372088832; }
+          if-q-gt562949953421312 : { is : args.q ≤ 562949953421312; }
+          if-D-gt288230376151711744 : { is : args.D ≤ 288230376151711744; }
+          if-es-gt288230376151711744 : { is : 288230376151711744 < args.es; }
+        }
+      | inr way
+        if-C-gt35184372088832 : { is : args.C ≤ 35184372088832; }
+        if-q-gt562949953421312 : { is : args.q ≤ 562949953421312; }
+        if-D-gt288230376151711744 : { is : args.D ≤ 288230376151711744; }
+        if-es-gt288230376151711744 : { is : args.es ≤ 288230376151711744; }
+        if-em-gt288230376151711744 : { is : 288230376151711744 < args.em; }
+      }
+      -- no longer known: after-if-C-gt35184372088832-2
+      if-C-gt35184372088832 : { is : args.C ≤ 35184372088832; }
+      if-q-gt562949953421312 : { is : args.q ≤ 562949953421312; }
+      if-D-gt288230376151711744 : { is : args.D ≤ 288230376151711744; }
+      if-es-gt288230376151711744 : { is : args.es ≤ 288230376151711744; }
+      if-em-gt288230376151711744 : { is : args.em ≤ 288230376151711744; }
+      mul48-a : { result : ℕ; ensures : { value : ⟦result < 1152921504606846976⟧ where result = mul48-a.result; }; range : mul48-a.result < (2 ^ 64); }
+    goal mulg-b-requires, line 127 : ⟦g ≤ 35184372088832 × e ≤ 1099511627776⟧ where g = args.C, e = args.e
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.e 1099511627776`, at `known.args.e` = `1099511627777`, `known.args.C` = `0`, `known.mul48-a.result` = `0`, `known.args.em` = `0`, `known.args.es` = `0`, `known.args.D` = `0`, `known.args.q` = `0`
+      mulg-b : { result : ℕ; ensures : { value : ⟦result < 4611686018427387904⟧ where result = mulg-b.result; }; range : mulg-b.result < (2 ^ 64); }
+      mul48-c : { result : ℕ; ensures : { value : ⟦result < 1152921504606846976⟧ where result = mul48-c.result; }; range : mul48-c.result < (2 ^ 64); }
+      after-if-a-gt288230376151711744-2 : { branch :
+      | inl way
+        after-if-a-gt288230376151711744-3 : { branch :
+        | inl way
+          if-a-gt288230376151711744 : { is : 288230376151711744 < mul48-a.result; }
+        | inr way
+          if-a-gt288230376151711744 : { is : mul48-a.result ≤ 288230376151711744; }
+          if-b-gt288230376151711744 : { is : 288230376151711744 < mulg-b.result; }
+        }
+      | inr way
+        if-a-gt288230376151711744 : { is : mul48-a.result ≤ 288230376151711744; }
+        if-b-gt288230376151711744 : { is : mulg-b.result ≤ 288230376151711744; }
+        if-c-gt288230376151711744 : { is : 288230376151711744 < mul48-c.result; }
+      }
+      -- no longer known: after-if-a-gt288230376151711744-2
+      if-a-gt288230376151711744 : { is : mul48-a.result ≤ 288230376151711744; }
+      if-b-gt288230376151711744 : { is : mulg-b.result ≤ 288230376151711744; }
+      if-c-gt288230376151711744 : { is : mul48-c.result ≤ 288230376151711744; }
+      r : { result : ℕ; is : r.result ≡ ((args.em + mul48-a.result) + mulg-b.result) + mul48-c.result; range : r.result < (2 ^ 64); }
+      if-r-gt288230376151711744 : { is : 288230376151711744 < r.result; }
+      -- no longer known: if-r-gt288230376151711744
+      if-r-gt288230376151711744 : { is : r.result ≤ 288230376151711744; }
+    goal returns-clause-unnamed-3, line 130 : ⟦1099511627776 < e → result ≡ 9223372036854775808⟧ where e = args.e, result = r.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.r.result 9223372036854775808`, at `known.r.result` = `0`, `known.args.e` = `1099511627777`, `known.args.em` = `0`, `known.mul48-a.result` = `0`, `known.mulg-b.result` = `0`, `known.mul48-c.result` = `0`, `known.args.es` = `0`, `known.args.D` = `0`, `known.args.q` = `0`, `known.args.C` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use sharp_gradient-mulg-b-requires-goal
+      pub sharp_gradient-mulg-b-requires {𝓁} : sharp_gradient-mulg-b-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sharp_gradient-mulg-b-requires known = grind_qf
+
+found 1 error

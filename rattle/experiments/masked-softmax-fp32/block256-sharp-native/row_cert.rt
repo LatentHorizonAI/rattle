@@ -1,0 +1,175 @@
+#![dialect(Rattle)]
+// Mixed Q48 radii/weights, Q24 mass endpoints and gradient magnitudes.
+// Conservative checked outward arithmetic. No SFU accuracy assertion.
+#[total]
+pub fn ceildiv(n:u64,d:u64)->u64
+ requires {n < 4611686018427387904 × 0 < d × d ≤ 4294967296}
+ ensures {result ≤ n + 1}
+ ensures {n % d ≡ 0 → result ≡ n / d}
+ ensures {0 < n % d → result ≡ n / d + 1}
+{let q=n/d;if n%d==0{q}else{q+1}}
+#[total]
+pub fn mul48(a:u64,b:u64)->u64
+ requires {a ≤ 562949953421312 × b ≤ 288230376151711744}
+ ensures {result < 1152921504606846976}
+{
+ let ah=a/16777216;let al=a%16777216;
+ let bh=b/16777216;let bl=b%16777216;
+ if ah>33554432||al>=16777216||bh>17179869184||bl>=16777216{return 576460752303423488;}
+ let cross=ah*bl+al*bh;
+ ah*bh+ceildiv(cross+ceildiv(al*bl,16777216),16777216)
+}
+#[total]
+pub fn mulg(g:u64,e:u64)->u64
+ requires {g ≤ 35184372088832 × e ≤ 1099511627776}
+ ensures {result < 4611686018427387904}
+{
+ let gh=g/16777216;let gl=g%16777216;
+ let eh=e/16777216;let el=e%16777216;
+ if gh>2097152||gl>=16777216||eh>65536||el>=16777216{return 2305843009213693952;}
+ gh*e+gl*eh+ceildiv(gl*el,16777216)
+}
+#[total]
+pub fn ratio(n:u64,t:u64)->u64
+ requires {n ≤ 36028797018963968 × 8388608 ≤ t × t ≤ 4294967296}
+ ensures {result < 144115188075855872}
+{
+ let a=n/t;let b=n%t;
+ if a>4294967296||b>=4294967296{return 72057594037927936;}
+ a*16777216+ceildiv(b*16777216,t)
+}
+#[total]
+pub fn probability_budget(S:u64,T:u64,v:u64,p:u64,d:u64,D:u64,er:u64,em:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {S ≡ 0 → result ≡ 9223372036854775808}
+ ensures {T < 8388608 → result ≡ 9223372036854775808}
+ ensures {18014398509481984 < D → result ≡ 9223372036854775808}
+{
+ if S==0||S>4294967296||T<8388608||T>4294967296||v>562949953421312||p>562949953421312||d>18014398509481984||D>18014398509481984||er>18014398509481984||em>281474976710656{return 9223372036854775808;}
+ let a=mul48(v,er);let b=mul48(p,D);
+ if a>281474976710656||b>18014398509481984{return 9223372036854775808;}
+ let c=ratio(d+b,T);
+ if c>281474976710656{return 9223372036854775808;}
+ let r=em+a+c;
+ if r>281474976710656{return 9223372036854775808;}
+ r
+}
+#[total]
+pub fn dot_budget(g:u64,e:u64,tree:u64,leaf:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {17592186044416 < g → result ≡ 9223372036854775808}
+ ensures {1099511627776 < e → result ≡ 9223372036854775808}
+{
+ if g>17592186044416||e>1099511627776||tree>288230376151711744||leaf>288230376151711744{return 9223372036854775808;}
+ let a=mulg(g,e);
+ if a>288230376151711744{return 9223372036854775808;}
+ let r=a+tree+leaf;
+ if r>288230376151711744{return 9223372036854775808;}
+ r
+}
+#[total]
+pub fn gradient_budget(g:u64,q:u64,e:u64,D:u64,es:u64,em:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {288230376151711744 < D → result ≡ 9223372036854775808}
+ ensures {1099511627776 < e → result ≡ 9223372036854775808}
+{
+ if g>17592186044416||q>562949953421312||e>1099511627776||D>288230376151711744||es>288230376151711744||em>288230376151711744{return 9223372036854775808;}
+ let a=mul48(q,es);let b=mulg(g*2,e);let c=mul48(q,D);
+ if a>288230376151711744||b>288230376151711744||c>288230376151711744{return 9223372036854775808;}
+ let r=em+a+b+c;
+ if r>288230376151711744{return 9223372036854775808;}
+ r
+}
+#[total]
+pub fn accepted(b:u64,claim:u64)->bool
+ ensures {result ≡ true → b ≤ claim × claim ≤ 288230376151711744}
+ ensures {b ≤ claim × claim ≤ 288230376151711744 → result ≡ true}
+{b<=claim&&claim<=288230376151711744}
+
+// Sharp formula: independent complement upper error O and p lower/upper endpoints.
+// The host validates all exact provenance. Native code checks representable domain.
+#[total]
+pub fn sharp_probability(S:u64,T:u64,v:u64,pl:u64,pu:u64,d:u64,O:u64,er:u64,em:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {S ≡ 0 → result ≡ 9223372036854775808}
+ ensures {T < 8388608 → result ≡ 9223372036854775808}
+ ensures {281474976710656 < pl → result ≡ 9223372036854775808}
+ ensures {pu < pl → result ≡ 9223372036854775808}
+{
+ if S==0||S>4294967296||T<8388608||T>4294967296||v>562949953421312||pl>281474976710656||pu>281474976710656||pu<pl||d>18014398509481984||O>18014398509481984||er>18014398509481984||em>281474976710656{return 9223372036854775808;}
+ let a=mul48(v,er);
+ let b=mul48(281474976710656-pl,d);let c=mul48(pu,O);
+ if a>281474976710656||b>18014398509481984||c>18014398509481984{return 9223372036854775808;}
+ let z=ratio(b+c,T);
+ if z>281474976710656{return 9223372036854775808;}
+ let r=em+a+z;
+ if r>281474976710656{return 9223372036854775808;}r
+}
+#[total]
+pub fn weighted_append(g:u64,e:u64,acc:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {35184372088832 < g → result ≡ 9223372036854775808}
+ ensures {1099511627776 < e → result ≡ 9223372036854775808}
+ ensures {288230376151711744 < acc → result ≡ 9223372036854775808}
+{
+ if g>35184372088832||e>1099511627776||acc>288230376151711744{return 9223372036854775808;}
+ let a=mulg(g,e);
+ if a>288230376151711744-acc{return 9223372036854775808;}
+ acc+a
+}
+#[total]
+pub fn sharp_gradient(C:u64,q:u64,e:u64,D:u64,es:u64,em:u64)->u64
+ ensures {result ≤ 9223372036854775808}
+ ensures {288230376151711744 < D → result ≡ 9223372036854775808}
+ ensures {1099511627776 < e → result ≡ 9223372036854775808}
+{
+ if C>35184372088832||q>562949953421312||e>1099511627776||D>288230376151711744||es>288230376151711744||em>288230376151711744{return 9223372036854775808;}
+ let a=mul48(q,es);let b=mulg(C,e);let c=mul48(q,D);
+ if a>288230376151711744||b>288230376151711744||c>288230376151711744{return 9223372036854775808;}
+ let r=em+a+b+c;
+ if r>288230376151711744{return 9223372036854775808;}r
+}
+
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn read_u64()->u64
+ ensures {result ≤ 9223372036854775808}
+{let hi=read_word();let lo=read_word();
+ if hi<2147483648&&lo<4294967296{hi*4294967296+lo}else{9223372036854775808}}
+#[total]
+fn out64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+fn main()->u8{
+ let m=getchar();
+ if m==0{
+ let S=read_u64();let T=read_u64();let v=read_u64();let p=read_u64();let d=read_u64();let D=read_u64();let er=read_u64();let em=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}
+ let b=probability_budget(S,T,v,p,d,D,er,em);
+ if !accepted(b,c){return 1;}return out64(b);}
+ if m==1{
+ let G=read_u64();let E=read_u64();let t=read_u64();let l=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}let b=dot_budget(G,E,t,l);if !accepted(b,c){return 1;}return out64(b);}
+ if m==2{
+ let G=read_u64();let q=read_u64();let E=read_u64();let D=read_u64();let es=read_u64();let em=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}let b=gradient_budget(G,q,E,D,es,em);if !accepted(b,c){return 1;}return out64(b);}
+ if m==3{
+ let S=read_u64();let T=read_u64();let v=read_u64();let pl=read_u64();let pu=read_u64();let d=read_u64();let O=read_u64();let er=read_u64();let em=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}let b=sharp_probability(S,T,v,pl,pu,d,O,er,em);if !accepted(b,c){return 1;}return out64(b);}
+ if m==4{
+ let G=read_u64();let E=read_u64();let acc=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}let b=weighted_append(G,E,acc);if !accepted(b,c){return 1;}return out64(b);}
+ if m==5{
+ let C=read_u64();let q=read_u64();let E=read_u64();let D=read_u64();let es=read_u64();let em=read_u64();let c=read_u64();
+ if getchar()<256{return 1;}let b=sharp_gradient(C,q,E,D,es,em);if !accepted(b,c){return 1;}return out64(b);}
+
+ 1
+}
+

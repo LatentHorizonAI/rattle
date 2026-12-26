@@ -1,0 +1,28 @@
+{
+  "hashes": {
+    "row_cert.rt": "e3076968403892bfbd80068dd7184137720de8cfa1ec42f6ebef53dc782afe7b",
+    "row_cert.elf": "b74ceb1ae682f4d1f9f10622e827bed472fe45ab5297a00f81e8097f4322ed65",
+    "row_cert.theorem": "3de050a604bc0001b85b20566f84efef3772d6e7339586eae36ed9794628a861",
+    "row_cert.typing": "4bd6a7ca0a718072fff4802f16c769e9cb1ad4909814f9606c14071874996944",
+    "sharp_certificate.py": "30c263337c16cbed27bfc85574e62a4d1e97d5bc768c8ec160eab1607a0a6141",
+    "sharp_frames.json": "c0430f7da61619b2d3dafed08acfa2f6141bbead1642ff246f2ec1f87736efb3",
+    "sharp_certificate.json": "a900193c1d8ed0ff19e8c533e8ef7891415fb999029cbc1b0c2b52bab2325da7",
+    "SharpGrid.antt": "39bf9a8e8c5e0af43fa51cd09fa164cbc8791e2468fb0c47f809bebff9de7cc2",
+    "certificate.py": "75811b8f4076389e45e6645f9bee2627ac11c4459069dcb130fac85249548ea7",
+    "prior_certificates.json": "4a6dabdd22c2308772cae26793e5061a12ce88c9c996b6ff4c6dfbe357a2997d"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "sharp-zero-mass": 1,
+    "sharp-endpoint-order": 1,
+    "append-cap": 1,
+    "sharp-gradient-radius": 1
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}

@@ -1,0 +1,169 @@
+error: `sharp_probability` has goals that its tactic doesn't prove
+  --> <stage>/mutant-sharp-endpoint-order.rt:92:1
+   |
+92 | pub fn sharp_probability(S:u64,T:u64,v:u64,pl:u64,pu:u64,d:u64,O:u64,er:u64,em:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { S : ℕ; T : ℕ; v : ℕ; pl : ℕ; pu : ℕ; d : ℕ; O : ℕ; er : ℕ; em : ℕ; }
+      ranges : { S : args.S < (2 ^ 64); T : args.T < (2 ^ 64); v : args.v < (2 ^ 64); pl : args.pl < (2 ^ 64); pu : args.pu < (2 ^ 64); d : args.d < (2 ^ 64); O : args.O < (2 ^ 64); er : args.er < (2 ^ 64); em : args.em < (2 ^ 64); }
+      after-if-S-eq0-2 : { branch :
+      | inl way
+        after-if-S-eq0-3 : { branch :
+        | inl way
+          after-if-S-eq0-4 : { branch :
+          | inl way
+            after-if-S-eq0-5 : { branch :
+            | inl way
+              after-if-S-eq0-6 : { branch :
+              | inl way
+                after-if-S-eq0-7 : { branch :
+                | inl way
+                  after-if-S-eq0-8 : { branch :
+                  | inl way
+                    after-if-S-eq0-9 : { branch :
+                    | inl way
+                      after-if-S-eq0-10 : { branch :
+                      | inl way
+                        after-if-S-eq0-11 : { branch :
+                        | inl way
+                          if-S-eq0 : { is : args.S ≡ 0; }
+                        | inr way
+                          if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                          if-S-gt4294967296 : { is : 4294967296 < args.S; }
+                        }
+                      | inr way
+                        if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                        if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                        if-T-lt8388608 : { is : args.T < 8388608; }
+                      }
+                    | inr way
+                      if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                      if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                      if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                      if-T-gt4294967296 : { is : 4294967296 < args.T; }
+                    }
+                  | inr way
+                    if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                    if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                    if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                    if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+                    if-v-gt562949953421312 : { is : 562949953421312 < args.v; }
+                  }
+                | inr way
+                  if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                  if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                  if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                  if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+                  if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+                  if-pl-gt281474976710656 : { is : 281474976710656 < args.pl; }
+                }
+              | inr way
+                if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+                if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+                if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+                if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+                if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+                if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+                if-pu-gt281474976710656 : { is : 281474976710656 < args.pu; }
+              }
+            | inr way
+              if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+              if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+              if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+              if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+              if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+              if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+              if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+              if-d-gt18014398509481984 : { is : 18014398509481984 < args.d; }
+            }
+          | inr way
+            if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+            if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+            if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+            if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+            if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+            if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+            if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+            if-d-gt18014398509481984 : { is : args.d ≤ 18014398509481984; }
+            if-O-gt18014398509481984 : { is : 18014398509481984 < args.O; }
+          }
+        | inr way
+          if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+          if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+          if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+          if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+          if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+          if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+          if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+          if-d-gt18014398509481984 : { is : args.d ≤ 18014398509481984; }
+          if-O-gt18014398509481984 : { is : args.O ≤ 18014398509481984; }
+          if-er-gt18014398509481984 : { is : 18014398509481984 < args.er; }
+        }
+      | inr way
+        if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+        if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+        if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+        if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+        if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+        if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+        if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+        if-d-gt18014398509481984 : { is : args.d ≤ 18014398509481984; }
+        if-O-gt18014398509481984 : { is : args.O ≤ 18014398509481984; }
+        if-er-gt18014398509481984 : { is : args.er ≤ 18014398509481984; }
+        if-em-gt281474976710656 : { is : 281474976710656 < args.em; }
+      }
+      -- no longer known: after-if-S-eq0-2
+      if-S-eq0 : { is : ¬ (args.S ≡ 0); }
+      if-S-gt4294967296 : { is : args.S ≤ 4294967296; }
+      if-T-lt8388608 : { is : 8388608 ≤ args.T; }
+      if-T-gt4294967296 : { is : args.T ≤ 4294967296; }
+      if-v-gt562949953421312 : { is : args.v ≤ 562949953421312; }
+      if-pl-gt281474976710656 : { is : args.pl ≤ 281474976710656; }
+      if-pu-gt281474976710656 : { is : args.pu ≤ 281474976710656; }
+      if-d-gt18014398509481984 : { is : args.d ≤ 18014398509481984; }
+      if-O-gt18014398509481984 : { is : args.O ≤ 18014398509481984; }
+      if-er-gt18014398509481984 : { is : args.er ≤ 18014398509481984; }
+      if-em-gt281474976710656 : { is : args.em ≤ 281474976710656; }
+      mul48-a : { result : ℕ; ensures : { value : ⟦result < 1152921504606846976⟧ where result = mul48-a.result; }; range : mul48-a.result < (2 ^ 64); }
+      mul48-b : { result : ℕ; ensures : { value : ⟦result < 1152921504606846976⟧ where result = mul48-b.result; }; range : mul48-b.result < (2 ^ 64); }
+      mul48-c : { result : ℕ; ensures : { value : ⟦result < 1152921504606846976⟧ where result = mul48-c.result; }; range : mul48-c.result < (2 ^ 64); }
+      after-if-a-gt281474976710656-2 : { branch :
+      | inl way
+        after-if-a-gt281474976710656-3 : { branch :
+        | inl way
+          if-a-gt281474976710656 : { is : 281474976710656 < mul48-a.result; }
+        | inr way
+          if-a-gt281474976710656 : { is : mul48-a.result ≤ 281474976710656; }
+          if-b-gt18014398509481984 : { is : 18014398509481984 < mul48-b.result; }
+        }
+      | inr way
+        if-a-gt281474976710656 : { is : mul48-a.result ≤ 281474976710656; }
+        if-b-gt18014398509481984 : { is : mul48-b.result ≤ 18014398509481984; }
+        if-c-gt18014398509481984 : { is : 18014398509481984 < mul48-c.result; }
+      }
+      -- no longer known: after-if-a-gt281474976710656-2
+      if-a-gt281474976710656 : { is : mul48-a.result ≤ 281474976710656; }
+      if-b-gt18014398509481984 : { is : mul48-b.result ≤ 18014398509481984; }
+      if-c-gt18014398509481984 : { is : mul48-c.result ≤ 18014398509481984; }
+      ratio-z : { result : ℕ; ensures : { value : ⟦result < 144115188075855872⟧ where result = ratio-z.result; }; range : ratio-z.result < (2 ^ 64); }
+      if-z-gt281474976710656 : { is : 281474976710656 < ratio-z.result; }
+      -- no longer known: if-z-gt281474976710656
+      if-z-gt281474976710656 : { is : ratio-z.result ≤ 281474976710656; }
+      r : { result : ℕ; is : r.result ≡ (args.em + mul48-a.result) + ratio-z.result; range : r.result < (2 ^ 64); }
+      if-r-gt281474976710656 : { is : 281474976710656 < r.result; }
+      -- no longer known: if-r-gt281474976710656
+      if-r-gt281474976710656 : { is : r.result ≤ 281474976710656; }
+    goal returns-clause-unnamed-5, line 106 : ⟦pu < pl → result ≡ 9223372036854775808⟧ where pl = args.pl, pu = args.pu, result = r.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.r.result 9223372036854775808`, at `known.r.result` = `0`, `known.args.pl` = `1`, `known.args.T` = `8388608`, `known.args.S` = `1`, `known.args.pu` = `0`, `known.args.em` = `0`, `known.mul48-a.result` = `0`, `known.ratio-z.result` = `0`, `known.mul48-c.result` = `0`, `known.mul48-b.result` = `0`, `known.args.er`
+      -- = `0`, `known.args.O` = `0`, and 2 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use sharp_probability-returns-clause-unnamed-5-goal
+      pub sharp_probability-returns-clause-unnamed-5 {𝓁} : sharp_probability-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sharp_probability-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error

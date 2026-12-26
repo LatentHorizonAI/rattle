@@ -1,0 +1,47 @@
+error: `weighted_append` has goals that its tactic doesn't prove
+   --> <stage>/mutant-append-cap.rt:109:1
+    |
+109 | pub fn weighted_append(g:u64,e:u64,acc:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { g : ℕ; e : ℕ; acc : ℕ; }
+      ranges : { g : args.g < (2 ^ 64); e : args.e < (2 ^ 64); acc : args.acc < (2 ^ 64); }
+      after-if-g-gt35184372088832-2 : { branch :
+      | inl way
+        after-if-g-gt35184372088832-3 : { branch :
+        | inl way
+          if-g-gt35184372088832 : { is : 35184372088832 < args.g; }
+        | inr way
+          if-g-gt35184372088832 : { is : args.g ≤ 35184372088832; }
+          if-e-gt1099511627776 : { is : 1099511627776 < args.e; }
+        }
+      | inr way
+        if-g-gt35184372088832 : { is : args.g ≤ 35184372088832; }
+        if-e-gt1099511627776 : { is : args.e ≤ 1099511627776; }
+        if-acc-gt576460752303423488 : { is : 576460752303423488 < args.acc; }
+      }
+      -- no longer known: after-if-g-gt35184372088832-2
+      if-g-gt35184372088832 : { is : args.g ≤ 35184372088832; }
+      if-e-gt1099511627776 : { is : args.e ≤ 1099511627776; }
+      if-acc-gt576460752303423488 : { is : args.acc ≤ 576460752303423488; }
+      mulg-a : { result : ℕ; ensures : { value : ⟦result < 4611686018427387904⟧ where result = mulg-a.result; }; range : mulg-a.result < (2 ^ 64); }
+    goal overflow_sub-acc, line 117 : args.acc ≤ 288230376151711744
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.acc 288230376151711744`, at `known.args.acc` = `288230376151711745`, `known.mulg-a.result` = `0`, `known.args.e` = `0`, `known.args.g` = `0`
+      if-a-acc : { is : (288230376151711744 - args.acc) < mulg-a.result; }
+      -- no longer known: if-a-acc
+      if-a-acc : { is : mulg-a.result ≤ (288230376151711744 - args.acc); }
+    goal returns-clause-unnamed-4, line 118 : ⟦288230376151711744 < acc → result ≡ 9223372036854775808⟧ where acc = args.acc, result = args.acc + mulg-a.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.args.acc known.mulg-a.result) 9223372036854775808`, at `known.args.acc`
+      -- = `288230376151711745`, `known.mulg-a.result` = `0`, `Prim.Native.Nat.◌-◌ 288230376151711744 known.args.acc` = `0`, `known.args.e` = `0`, `known.args.g` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use weighted_append-overflow_sub-acc-goal
+      pub weighted_append-overflow_sub-acc {𝓁} : weighted_append-overflow_sub-acc-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      weighted_append-overflow_sub-acc known = grind_qf
+
+found 1 error
