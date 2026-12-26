@@ -1,0 +1,19 @@
+error: expected type `mean_ticks_lo (lane_contrib (minus, l, u, b, lo, hi)) ≤ p * neg z * nat B24`, but this has type `𝟘 + neg (nat hi) ≤ p * neg z * nat B24`
+    --> omit-negative-sign/Attention.antt:2643:6
+     |
+2643 |     (subst (λ t. t ≤ (p * neg z) * nat B24) (sym (add_comm 𝟘 (neg (nat hi)) ∙ add-zero (neg (nat hi))))
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `lo // 1 + neg (0 // 1) ≤ p * neg z * 16777216 // 1` (expected) and `0 // 1 + neg (hi // 1) ≤ p * neg z * 16777216 // 1` (found)
+      `neg`, `◌*◌`, `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: as printed, the two types differ only where one has `mean_ticks_hi (lane_contrib (minus, l, u, b, lo, hi))` (expected), right after `p * neg z * nat B24 ≤`, and the other has `𝟘 + neg (nat lo)`
+    --> omit-negative-sign/Attention.antt:2645:6
+     |
+2645 |      subst (λ t. (p * neg z) * nat B24 ≤ t) (sym (add_comm 𝟘 (neg (nat lo)) ∙ add-zero (neg (nat lo))))
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (found)
+      `neg`, `◌*◌`, `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `p * neg z * nat B24 ≤ mean_ticks_hi (lane_contrib (minus, l, u, b, lo, hi))`, but this has type `p * neg z * nat B24 ≤ 𝟘 + neg (nat lo)`
+
+found 2 errors
