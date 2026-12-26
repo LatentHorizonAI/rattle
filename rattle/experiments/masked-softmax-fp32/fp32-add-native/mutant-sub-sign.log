@@ -1,0 +1,42 @@
+error: `flip` has goals that its tactic doesn't prove
+   --> mutant-sub-sign.rt:288:1
+    |
+288 | pub fn flip(w:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { w : ℕ; }
+      requires : ⟦w < 4294967296⟧ where w = args.w
+      ranges : { w : args.w < (2 ^ 64); }
+      if-w-lt2147483648 : { is : args.w < 2147483648; }
+      -- no longer known: if-w-lt2147483648
+      if-w-lt2147483648 : { is : 2147483648 ≤ args.w; }
+      -- no longer known: if-w-lt2147483648
+      if-w-lt2147483648 : { value : ℕ; branch :
+      | inl way
+        if-w-lt2147483648 : { is : args.w < 2147483648; }
+        value-is : if-w-lt2147483648.value ≡ args.w + 2147483647
+      | inr way
+        if-w-lt2147483648 : { is : 2147483648 ≤ args.w; }
+        value-is : if-w-lt2147483648.value ≡ args.w - 2147483648
+      }
+      ranges-if-w-lt2147483648 : { value : if-w-lt2147483648.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 294 : ⟦result % 2147483648 ≡ w % 2147483648⟧ where w = args.w, result = if-w-lt2147483648.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.f32_add.contracts.flip-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.w known.if-w-lt2147483648.value`
+      -- at `Prim.Native.Nat.◌%◌ known.args.w 2147483648` = `0`, `Prim.Native.Nat.◌%◌ known.if-w-lt2147483648.value 2147483648` = `2147483647`, `known.args.w` = `0`, `known.if-w-lt2147483648.value`
+      -- = `2147483647`, `Prim.Native.Nat.◌/◌ known.if-w-lt2147483648.value 2147483648` = `0`, `Prim.Native.Nat.◌/◌ known.args.w 2147483648` = `0`
+    goal returns-clause-unnamed-3, line 294 : ⟦w < 2147483648 → result / 2147483648 ≡ 1⟧ where w = args.w, result = if-w-lt2147483648.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌/◌ known.if-w-lt2147483648.value 2147483648) 1`
+      -- at `Prim.Native.Nat.◌/◌ known.if-w-lt2147483648.value 2147483648` = `0`, `known.if-w-lt2147483648.value` = `2147483647`, `Prim.Native.Nat.◌%◌ known.if-w-lt2147483648.value 2147483648`
+      -- = `2147483647`, `known.args.w` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_add.crate.needs use flip-returns-clause-unnamed-2-goal
+      pub flip-returns-clause-unnamed-2 {𝓁} : flip-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      flip-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

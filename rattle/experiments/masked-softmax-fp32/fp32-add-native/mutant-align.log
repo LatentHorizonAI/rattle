@@ -1,0 +1,24 @@
+error: `align` has goals that its tactic doesn't prove
+   --> mutant-align.rt:185:1
+    |
+185 | pub fn align(a:u64,d:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { a : ℕ; d : ℕ; }
+      requires : ⟦a < 16777216 × d ≤ 31⟧ where a = args.a, d = args.d
+      ranges : { a : args.a < (2 ^ 64); d : args.d < (2 ^ 64); }
+      smallpower : { result : ℕ; ensures : ⟦value : 0 < result × result ≤ 2147483648; s ≡ 0 → result ≡ 1; s ≡ 31 → result ≡ 2147483648⟧ where s = args.d, result = smallpower.result; range : smallpower.result < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 189 : ⟦d ≡ 0 → result ≡ a⟧ where a = args.a, d = args.d, result = (args.a * smallpower.result) + 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.a known.smallpower.result) 1) known.args.a`
+      -- at `Prim.Native.Nat.◌*◌ known.args.a known.smallpower.result` = `0`, `known.args.a` = `0`, `known.smallpower.result` = `1`, `known.args.d` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_add.crate.needs use align-returns-clause-unnamed-2-goal
+      pub align-returns-clause-unnamed-2 {𝓁} : align-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      align-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

@@ -1,0 +1,48 @@
+error: `sign_result` has goals that its tactic doesn't prove
+   --> mutant-cancel-sign.rt:201:1
+    |
+201 | pub fn sign_result(x:u64,y:u64,sa:u64,sb:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; sa : ℕ; sb : ℕ; }
+      requires : ⟦x < 36028797018963968 × y < 36028797018963968 × sa < 2 × sb < 2⟧ where x = args.x, y = args.y, sa = args.sa, sb = args.sb
+      ranges : { x : args.x < (2 ^ 64); y : args.y < (2 ^ 64); sa : args.sa < (2 ^ 64); sb : args.sb < (2 ^ 64); }
+      if-sa-sb : { value : ℕ; branch :
+      | inl way
+        if-sa-sb : { is : args.sa ≡ args.sb; }
+        value-is : if-sa-sb.value ≡ args.sa
+      | inr way
+        if-sa-sb : { is : ¬ (args.sa ≡ args.sb); }
+        if-x-y : { value : ℕ; branch :
+        | inl way
+          if-x-y : { is : args.y < args.x; }
+          value-is : if-x-y.value ≡ args.sa
+        | inr way
+          if-x-y : { is : args.x ≤ args.y; }
+          if-y-x : { value : ℕ; branch :
+          | inl way
+            if-y-x : { is : args.x < args.y; }
+            value-is : if-y-x.value ≡ args.sb
+          | inr way
+            if-y-x : { is : args.y ≤ args.x; }
+            value-is : if-y-x.value ≡ 1
+          }
+          ranges-if-y-x : { value : if-y-x.value < (2 ^ 64); }
+          value-is : if-x-y.value ≡ if-y-x.value
+        }
+        ranges-if-x-y : { value : if-x-y.value < (2 ^ 64); }
+        value-is : if-sa-sb.value ≡ if-x-y.value
+      }
+      ranges-if-sa-sb : { value : if-sa-sb.value < (2 ^ 64); }
+    goal returns-clause-unnamed-5, line 209 : ⟦x ≡ y × sa < sb → result ≡ 0⟧ where x = args.x, y = args.y, sa = args.sa, sb = args.sb, result = if-sa-sb.value
+    goal returns-clause-unnamed-6, line 209 : ⟦x ≡ y × sb < sa → result ≡ 0⟧ where x = args.x, y = args.y, sa = args.sa, sb = args.sb, result = if-sa-sb.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_add.crate.needs use sign_result-returns-clause-unnamed-5-goal
+      pub sign_result-returns-clause-unnamed-5 {𝓁} : sign_result-returns-clause-unnamed-5-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sign_result-returns-clause-unnamed-5 known = grind_qf
+
+found 1 error

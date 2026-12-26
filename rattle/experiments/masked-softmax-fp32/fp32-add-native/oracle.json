@@ -1,0 +1,22 @@
+{
+  "actual_native_frames": 7381,
+  "accepted": 6280,
+  "rejected": 1101,
+  "finite_add_sub_pairs": 6031,
+  "hardware_addss_subss_pairs": 6031,
+  "mismatches": 0,
+  "categories": {
+    "add": 3016,
+    "sub": 3015,
+    "far": 3854,
+    "cancel": 86
+  },
+  "output_zero": 95,
+  "output_negative_zero": 2,
+  "output_subnormal": 322,
+  "output_overflow_inf": 66,
+  "native_sha256": "53e153226dc4cd34c065cb5ce93a4c680541e8eb10c3a1d01b8f2e67155560ee",
+  "hardware_input_sha256": "63ad7595bcb44c6a225e0c2953d01c6cdb32d0219c92296c8072746f633b3ba8",
+  "hardware_output_sha256": "f9eb53ae13d73e75750ecbc2583e9ab0530c966790973ba7e30e4bc1f5ce1756",
+  "hardware_policy": "x86 SSE binary32 addss/subss, RN ties-even, MXCSR FTZ/DAZ disabled, finite input only"
+}

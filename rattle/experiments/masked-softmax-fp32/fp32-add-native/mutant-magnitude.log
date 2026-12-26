@@ -1,0 +1,46 @@
+error: `magnitude` has goals that its tactic doesn't prove
+   --> mutant-magnitude.rt:191:1
+    |
+191 | pub fn magnitude(x:u64,y:u64,sa:u64,sb:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { x : ℕ; y : ℕ; sa : ℕ; sb : ℕ; }
+      requires : ⟦x < 36028797018963968 × y < 36028797018963968 × sa < 2 × sb < 2⟧ where x = args.x, y = args.y, sa = args.sa, sb = args.sb
+      ranges : { x : args.x < (2 ^ 64); y : args.y < (2 ^ 64); sa : args.sa < (2 ^ 64); sb : args.sb < (2 ^ 64); }
+      if-sa-sb : { is : ¬ (args.sa ≡ args.sb); }
+      if-x-y : { is : args.y ≤ args.x; }
+      -- no longer known: if-x-y
+      if-x-y : { is : args.x < args.y; }
+      -- no longer known: if-sa-sb, if-x-y
+      if-sa-sb : { value : ℕ; branch :
+      | inl way
+        if-sa-sb : { is : args.sa ≡ args.sb; }
+        value-is : if-sa-sb.value ≡ args.x
+      | inr way
+        if-sa-sb : { is : ¬ (args.sa ≡ args.sb); }
+        if-x-y : { value : ℕ; branch :
+        | inl way
+          if-x-y : { is : args.y ≤ args.x; }
+          value-is : if-x-y.value ≡ args.x - args.y
+        | inr way
+          if-x-y : { is : args.x < args.y; }
+          value-is : if-x-y.value ≡ args.y - args.x
+        }
+        ranges-if-x-y : { value : if-x-y.value < (2 ^ 64); }
+        value-is : if-sa-sb.value ≡ if-x-y.value
+      }
+      ranges-if-sa-sb : { value : if-sa-sb.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 199 : ⟦sa ≡ sb → result ≡ x + y⟧ where x = args.x, y = args.y, sa = args.sa, sb = args.sb, result = if-sa-sb.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-sa-sb.value (Prim.Native.Nat.◌+◌ known.args.x known.args.y)`, at `known.args.x` = `1`, `known.args.y`
+      -- = `1`, `known.if-sa-sb.value` = `1`, `known.args.sa` = `0`, `known.args.sb` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_add.crate.needs use magnitude-returns-clause-unnamed-2-goal
+      pub magnitude-returns-clause-unnamed-2 {𝓁} : magnitude-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      magnitude-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
