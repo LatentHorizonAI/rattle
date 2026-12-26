@@ -1,0 +1,63 @@
+{
+  "scope": "F257 canonical finite-series one-step mathematical proof",
+  "source": "d7845c0c332dec14c5583e8a35fdedd76afbe26600b74f55d83afc68a0b0f8dc",
+  "theorem": "f7cca32a3678a12dbbbd2fbc30fe315c34aa051c9d8daf50363993caf412a14e",
+  "typing": "a7c14fce231db8d12b209aed717e757ab42f4b70f245b527d585be744f03467d",
+  "elf": "2c739ee1062cc3192eef92e991197d829f6f289f1f812de098c2af4aef06b020",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "missing-alternating-sign",
+      "rc": 1
+    },
+    {
+      "name": "wrong-inverse",
+      "rc": 1
+    },
+    {
+      "name": "wrong-odd-projection",
+      "rc": 1
+    },
+    {
+      "name": "wrong-residual-sign",
+      "rc": 1
+    },
+    {
+      "name": "zero-denominator-unit",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "native_peer_public": "932f128d9c7f740be821b6f1ca2ee584b5e5996f",
+  "native_peer_private": "b550875f7d7dd7ae7b37b250496e0f50979a3330",
+  "native_map": {
+    "exact_projection_sites": 18,
+    "exact_source_signed_equations": 17,
+    "frames": 2170,
+    "invalid": 100,
+    "maximum_index": 18446744073709552000,
+    "op_counts": {
+      "1": 1158,
+      "2": 456,
+      "3": 456
+    },
+    "small_independent_recurrence": 731
+  },
+  "oracle": {
+    "association": 480,
+    "cancellation": 1811,
+    "cases": 480,
+    "even": 238,
+    "huge_cases": 66,
+    "negative_controls": 6,
+    "odd": 242,
+    "original_prefix": 37464,
+    "period_cases": 7,
+    "reduced_prefix": 18851
+  }
+}
