@@ -1,0 +1,12 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/limb128-positional-final.8RJnr4/omit-column-product/Field.antt:281:5
+    |
+281 |     grind_qf (schoolbook_value 65536 ((a0) ∷ (a1) ∷ (a2) ∷ (a3) ∷ (a4) ∷ (a5) ∷ (a6) ∷ (a7) ∷ []) ((b0) ∷ (b1) ∷ (b2) ∷ (b3) ∷ (b4) ∷ (b5) ∷ (b6) ∷ (b7) ∷ []))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `a0 * b0 + 65536 * (a1 * b0 + a0 * b1 + 65536 * (a2 * b0 + a1 * b1 + a0 * b2 + 65536 * (a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3 + 65536 * (a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4 + 65536 * (a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5 + 65536 * (a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6 +
+        65536 * (a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6…`
+      at `(a0 + 65536 * (a1 + 65536 * (a2 + 65536 * (a3 + 65536 * (a4 + 65536 * (a5 + 65536 * (a6 + 65536 * (a7 + 0)))))))) * (b0 + 65536 * (b1 + 65536 * (b2 + 65536 * (b3 + 65536 * (b4 + 65536 * (b5 + 65536 * (b6 + 65536 * (b7 + 0))))))))`
+      = `4124987027790957295924201666471076659057992543940366598036230549798932`, `a0 * b0` = `20`, `a0 * b1` = `22`, `a1 * b0` = `30`, `a0 * b2` = `24`, `a1 * b1` = `33`, `a2 * b0` = `40`, `a0 * b3`
+      = `26`, `a1 * b2` = `36`, `a2 * b1` = `44`, `a3 * b0` = `50`, `a0 * b4` = `28`, and 104 more terms
+
+found 1 error
