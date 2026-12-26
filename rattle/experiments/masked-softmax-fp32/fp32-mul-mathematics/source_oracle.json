@@ -1,0 +1,10 @@
+{
+  "peer_source_sha256": "ea4585399e87cc8a0ee3b1de2a3594fe35659f02d5657ab25fb77d255ae38d13",
+  "lead_literal_rows": 47,
+  "power_rows_including_default": 49,
+  "smallpower_rows_including_default": 24,
+  "branch_string_checks": 17,
+  "independent_Fraction_pairs": 2048,
+  "wrong_controls": 6,
+  "physical_gpu": false
+}
