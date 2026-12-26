@@ -1,0 +1,177 @@
+{
+  "native_frames": 1308,
+  "accepted": 1236,
+  "rejected": 72,
+  "zero_mismatch": true,
+  "reference_exchange_slots": [
+    {
+      "args": [
+        4,
+        11,
+        6,
+        7
+      ],
+      "words": [
+        "0000000b04008388",
+        "000fe80000000800",
+        "0000000000007b1d",
+        "000fea0000000000",
+        "0000000006077984",
+        "000e280000001800"
+      ]
+    },
+    {
+      "args": [
+        4,
+        11,
+        6,
+        2
+      ],
+      "words": [
+        "0000000b04008388",
+        "000fe80000000800",
+        "0000000000007b1d",
+        "000fea0000000000",
+        "0000000006027984",
+        "000e280000001800"
+      ]
+    },
+    {
+      "args": [
+        4,
+        7,
+        6,
+        6
+      ],
+      "words": [
+        "0000000704008388",
+        "000fe80000000800",
+        "0000000000007b1d",
+        "000fea0000000000",
+        "0000000006067984",
+        "000e280000001800"
+      ]
+    }
+  ],
+  "native_sha256": "7b053cc9c1eebaa988933f6ca346bc3caffd389c4de64d9f4e00bebc27c6f11a",
+  "numeric_rows": 18,
+  "numeric_components_each_topology": 4608,
+  "numeric_sha256": "0e3171f4f60bb0efe27e9b278745acf7e81e122af3830cf22341d69162f9c5c6",
+  "controls": [
+    {
+      "multiwarp": {
+        "sum": 1.0000038146972656,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 1.4912164059133204e-08,
+          "vjp_abs": 0.0,
+          "p_sum": 1.4910673584722645e-08,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      },
+      "adjacent": {
+        "sum": 1.0000038146972656,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 1.4912164059133204e-08,
+          "vjp_abs": 0.0,
+          "p_sum": 1.4910673584722645e-08,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      },
+      "sequential": {
+        "sum": 1.0,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 3.799785101565867e-06,
+          "vjp_abs": 0.0,
+          "p_sum": 3.799801087112087e-06,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      }
+    },
+    {
+      "multiwarp": {
+        "sum": 1.0000038146972656,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 1.4912164059133204e-08,
+          "vjp_abs": 0.0,
+          "p_sum": 1.4910673584722645e-08,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      },
+      "adjacent": {
+        "sum": 1.0000038146972656,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 1.4912164059133204e-08,
+          "vjp_abs": 0.0,
+          "p_sum": 1.4910673584722645e-08,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      },
+      "sequential": {
+        "sum": 1.0000038146972656,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 1.4912164059133204e-08,
+          "vjp_abs": 0.0,
+          "p_sum": 1.4910673584722645e-08,
+          "vjp_sum_abs": 0.0,
+          "vjp_scaled": 0.0,
+          "vjp_sum_scaled": 0.0
+        }
+      }
+    },
+    {
+      "multiwarp": {
+        "sum": 256.0,
+        "dot": 0.030517578125,
+        "error": {
+          "p_abs": 0.0,
+          "vjp_abs": 0.00012111663818359375,
+          "p_sum": 0.0,
+          "vjp_sum_abs": 0.0007266998291015625,
+          "vjp_scaled": 1.1550582712516189e-10,
+          "vjp_sum_scaled": 6.930349627509713e-10
+        }
+      },
+      "adjacent": {
+        "sum": 256.0,
+        "dot": 0.030517578125,
+        "error": {
+          "p_abs": 0.0,
+          "vjp_abs": 0.00012111663818359375,
+          "p_sum": 0.0,
+          "vjp_sum_abs": 0.0007266998291015625,
+          "vjp_scaled": 1.1550582712516189e-10,
+          "vjp_sum_scaled": 6.930349627509713e-10
+        }
+      },
+      "sequential": {
+        "sum": 256.0,
+        "dot": 0.0,
+        "error": {
+          "p_abs": 0.0,
+          "vjp_abs": 0.00012111663818359375,
+          "p_sum": 0.0,
+          "vjp_sum_abs": 0.031005859375,
+          "vjp_scaled": 1.1550582712516189e-10,
+          "vjp_sum_scaled": 2.9569491744041443e-08
+        }
+      }
+    }
+  ],
+  "scope": "CPU exact elementary binary32 RNE + high precision EX2/RCP proxy, not actual SFU/device model or timing"
+}

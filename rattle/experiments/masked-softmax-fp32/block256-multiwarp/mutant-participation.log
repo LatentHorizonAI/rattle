@@ -1,0 +1,45 @@
+error: `covered` has goals that its tactic doesn't prove
+  --> mutant-participation.rt:36:1
+   |
+36 | pub fn covered(n:u64,threads:u64,active:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { n : ℕ; threads : ℕ; active : ℕ; }
+      ranges : { n : args.n < (2 ^ 64); threads : args.threads < (2 ^ 64); active : args.active < (2 ^ 64); }
+      after-if-n-eq256 : { value : Bool; branch :
+      | inl way
+        if-n-eq256 : { is : args.n ≡ 256; }
+        if-threads-eq256 : { is : args.threads ≡ 256; }
+        if-active-eq255 : { is : args.active ≡ 255; }
+        value-is : after-if-n-eq256.value ≡ true
+      | inr way
+        not-then-n-eq256 : { branch :
+        | inl way
+          if-n-eq256 : { is : ¬ (args.n ≡ 256); }
+        | inr (inl way)
+          if-n-eq256 : { is : args.n ≡ 256; }
+          if-threads-eq256 : { is : ¬ (args.threads ≡ 256); }
+        | inr (inr way)
+          -- as in the way before, through if-n-eq256
+          if-threads-eq256 : { is : args.threads ≡ 256; }
+          if-active-eq255 : { is : ¬ (args.active ≡ 255); }
+        }
+        value-is : after-if-n-eq256.value ≡ false
+      }
+    goal returns, line 39 : ⟦result ≡ true → n ≡ 256 × threads ≡ 256 × active ≡ 256⟧ where n = args.n, threads = args.threads, active = args.active, result = after-if-n-eq256.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.active 256`, at `known.args.active` = `255`, `known.after-if-n-eq256.value` = `std.Bool.true`, `known.args.n` = `256`, `known.args.threads` = `256`
+    goal returns-clause-unnamed-2, line 39 : ⟦n ≡ 256 × threads ≡ 256 × active ≡ 256 → result ≡ true⟧ where n = args.n, threads = args.threads, active = args.active, result = after-if-n-eq256.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.after-if-n-eq256.value std.Bool.true`, at `known.after-if-n-eq256.value` = `std.Bool.false`, `known.args.n`
+      -- = `256`, `known.args.threads` = `256`, `known.args.active` = `256`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_bounds.crate.needs use covered-returns-goal
+      pub covered-returns {𝓁} : covered-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      covered-returns known = grind_qf
+
+found 1 error

@@ -1,0 +1,34 @@
+error: `writer` has goals that its tactic doesn't prove
+ --> mutant-writer.rt:4:1
+  |
+4 | pub fn writer(tid:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { tid : ℕ; }
+      requires : ⟦tid < 256⟧ where tid = args.tid
+      ranges : { tid : args.tid < (2 ^ 64); }
+      if-tid-eq0 : { is : args.tid % 32 ≡ 0; }
+      -- no longer known: if-tid-eq0
+      if-tid-eq0 : { value : ℕ; branch :
+      | inl way
+        if-tid-eq0 : { is : args.tid % 32 ≡ 0; }
+        value-is : if-tid-eq0.value ≡ (args.tid / 32) * 8
+      | inr way
+        if-tid-eq0 : { is : ¬ (args.tid % 32 ≡ 0); }
+        value-is : if-tid-eq0.value ≡ 256
+      }
+      ranges-if-tid-eq0 : { value : if-tid-eq0.value < (2 ^ 64); }
+    goal returns, line 9 : ⟦tid % 32 ≡ 0 → result ≡ (tid / 32) * 4⟧ where tid = args.tid, result = if-tid-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-tid-eq0.value (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌/◌ known.args.tid 32) 4)`
+      -- at `Prim.Native.Nat.◌/◌ known.args.tid 32` = `1`, `known.args.tid` = `32`, `known.if-tid-eq0.value` = `8`, `Prim.Native.Nat.◌%◌ known.args.tid 32` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_bounds.crate.needs use writer-returns-goal
+      pub writer-returns {𝓁} : writer-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      writer-returns known = grind_qf
+
+found 1 error

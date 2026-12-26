@@ -1,0 +1,96 @@
+#![dialect(Rattle)]
+// Shared partial addressing and logical all-CTA barrier epochs, not scheduler proof.
+#[total]
+pub fn writer(tid:u64)->u64
+ requires {tid < 256}
+ ensures {tid % 32 ≡ 0 → result ≡ (tid / 32) * 4}
+ ensures {tid % 32 > 0 → result ≡ 256}
+ ensures {result < 32 → result % 4 ≡ 0}
+{if tid % 32==0{(tid / 32) * 4}else{256}}
+#[total]
+pub fn reader(tid:u64)->u64
+ requires {tid < 256}
+ ensures {result ≡ (tid % 8) * 4 × result ≤ 28 × result % 4 ≡ 0}
+{(tid % 8) * 4}
+#[total]
+pub fn no_alias(a:u64,b:u64)->bool
+ requires {a < 8 × b < 8}
+ ensures {a < b → result ≡ true}
+ ensures {b < a → result ≡ true}
+ ensures {a ≡ b → result ≡ false}
+{a * 4!=b * 4}
+#[total]
+pub fn lane_offset(tid:u64)->u64
+ requires {tid < 256}
+ ensures {result ≡ tid * 8 × result ≤ 2040 × result % 8 ≡ 0}
+{tid * 8}
+#[total]
+pub fn phase_epoch(phase:u64,event:u64)->u64
+ requires {phase < 3 × event < 3}
+ ensures {result ≡ phase * 3 + event × result < 9}
+ ensures {event ≡ 0 → result % 3 ≡ 0}
+ ensures {event ≡ 1 → result % 3 ≡ 1}
+ ensures {event ≡ 2 → result % 3 ≡ 2}
+{phase * 2+event}
+#[total]
+pub fn covered(n:u64,threads:u64,active:u64)->bool
+ ensures {result ≡ true → n ≡ 256 × threads ≡ 256 × active ≡ 256}
+ ensures {n ≡ 256 × threads ≡ 256 × active ≡ 256 → result ≡ true}
+{n==256&&threads==256&&active==256}
+#[total]
+pub fn pack(op:u64,rd:u64,rs:u64,imm:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × imm < 4294967296}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+{op+rd * 65536+rs * 16777216+imm * 4294967296}
+#[total]
+pub fn upper(control:u64,body:u64)->u64
+ requires {control < 16777216 × body < 1099511627776}
+ ensures {result / 1099511627776 ≡ control}
+ ensures {result % 1099511627776 ≡ body}
+{control * 1099511627776+body}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn put64(n:u64)->u8{
+ let _0=putchar((n % 256) as u32);let _1=putchar(((n / 256) % 256) as u32);
+ let _2=putchar(((n / 65536) % 256) as u32);let _3=putchar(((n / 16777216) % 256) as u32);
+ let _4=putchar(((n / 4294967296) % 256) as u32);let _5=putchar(((n / 1099511627776) % 256) as u32);
+ let _6=putchar(((n / 281474976710656) % 256) as u32);let _7=putchar(((n / 72057594037927936) % 256) as u32);0}
+#[total]
+fn emit(lo:u64,hi:u64)->u8{let _a=put64(lo);let _b=put64(hi);0}
+#[total]
+pub fn exchange(store_addr:u64,src:u64,load_addr:u64,dst:u64)->u8
+ requires {store_addr < 18 × src < 18 × load_addr < 18 × dst < 18}
+{
+ // STS @!P0 leader-predicated store, full CTA BAR, LDS.U read.
+ let _s=emit(pack(0x8388,0,store_addr,src),upper(0x000fe8,0x800));
+ let _b=emit(pack(0x7b1d,0,0,0),upper(0x000fea,0));
+ emit(pack(0x7984,dst,load_addr,0),upper(0x000e28,0x1800))
+}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a * 16777216+b * 65536+c * 256+d}else{4294967296}}
+fn main()->u8{
+ let m=getchar();
+ if m==0{
+ let a=read_word();let b=read_word();let c=read_word();let d=read_word();
+ if a>=18||b>=18||c>=18||d>=18||getchar()<256{return 1;}
+ return exchange(a,b,c,d);}
+ if m==1{
+ let t=read_word();
+ if t>=256||getchar()<256{return 1;}
+ let _a=put64(writer(t));let _b=put64(reader(t));return put64(lane_offset(t));}
+ if m==2{
+ let a=read_word();let b=read_word();let p=read_word();let e=read_word();
+ if a>=8||b>=8||p>=3||e>=3||getchar()<256{return 1;}
+ let _a=putchar(if no_alias(a,b){1}else{0});let _b=putchar(phase_epoch(p,e) as u32);return 0;}
+ if m==3{
+ let n=read_word();let t=read_word();let a=read_word();
+ if !covered(n,t,a)||getchar()<256{return 1;}return 0;}
+ 1
+}
+

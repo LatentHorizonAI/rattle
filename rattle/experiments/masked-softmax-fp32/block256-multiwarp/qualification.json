@@ -1,0 +1,67 @@
+{
+  "scope": "fixed one CTA 256-thread, eight-warp full participation, bounded normal-domain softmax/VJP, complete PTX static assembly only; direct Rattle three-slot exchange emitter; no device execution",
+  "local_contracts": 8,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "writer": 1,
+    "reader": 1,
+    "alias": 1,
+    "epoch": 1,
+    "participation": 1
+  },
+  "files": {
+    "block_bounds.rt": "90251ee5bcfdd537d8947d969cca55ed0c6cbbb645a525160b6b663fbb9c467f",
+    "block_bounds.theorem": "8178d7f64c904d26d2c59a3705a530780820657183326006f87bcd5fc85ee4d2",
+    "block_bounds.typing": "47ddf9680690fcdd4c9fd6589b35384bbd90e38471fd3465601a660fc6df4825",
+    "block_bounds.elf": "3aa96e9ecc6f324ce9b05ae2c1d25b6c20f6283b18008bbfcc638fc2ac39a44b",
+    "block_softmax.ptx": "01e1a469c64dd78d0f808c8038986fe51e242932f54708fc99429f370db9d698",
+    "block_softmax.cubin": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+    "block_softmax.disasm.txt": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+    "native_frames.json": "7b053cc9c1eebaa988933f6ca346bc3caffd389c4de64d9f4e00bebc27c6f11a",
+    "numeric_rows.json": "0e3171f4f60bb0efe27e9b278745acf7e81e122af3830cf22341d69162f9c5c6",
+    "numeric_rows.json.gz": "3fcfbcc2c19fae7285ca92640ed55e40b6310a2e4d546cb162324b670311966b"
+  },
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "nvdisasm_sha256": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078",
+  "text_bytes": 1408,
+  "register_count": 18,
+  "shared_bytes": 32,
+  "spill_bytes": 0,
+  "static_shfl": 24,
+  "static_barriers": 6,
+  "different_multiwarp_adjacent_rows": {
+    "p": 6,
+    "v": 9
+  },
+  "maxima": {
+    "multiwarp": {
+      "p_abs": 3.0571164100212656e-08,
+      "vjp_abs": 0.02725983812706545,
+      "p_sum": 1.0221307977786864e-07,
+      "vjp_sum_abs": 0.04642113789916671,
+      "vjp_scaled": 2.6011489829990215e-08,
+      "vjp_sum_scaled": 4.4295309118577476e-08
+    },
+    "adjacent": {
+      "p_abs": 2.903348067517797e-08,
+      "vjp_abs": 0.049420079856645316,
+      "p_sum": 9.199876949139707e-08,
+      "vjp_sum_abs": 0.05689339468407146,
+      "vjp_scaled": 4.7300327504608174e-08,
+      "vjp_sum_scaled": 5.445309293735704e-08
+    },
+    "sequential": {
+      "p_abs": 3.799785101565867e-06,
+      "vjp_abs": 0.11261380664655007,
+      "p_sum": 3.799801087112087e-06,
+      "vjp_sum_abs": 0.13612147636851984,
+      "vjp_scaled": 1.0765030667523341e-07,
+      "vjp_sum_scaled": 1.2987359846458464e-07
+    }
+  }
+}

@@ -1,0 +1,5 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'softmax_block256' for 'sm_75'
+ptxas info    : Function properties for softmax_block256
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 32 bytes smem, 368 bytes cmem[0]

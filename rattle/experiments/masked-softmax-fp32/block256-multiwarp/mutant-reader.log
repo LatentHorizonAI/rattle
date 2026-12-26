@@ -1,0 +1,23 @@
+error: `reader` has goals that its tactic doesn't prove
+  --> mutant-reader.rt:11:1
+   |
+11 | pub fn reader(tid:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { tid : ℕ; }
+      requires : ⟦tid < 256⟧ where tid = args.tid
+      ranges : { tid : args.tid < (2 ^ 64); }
+    goal returns, line 14 : ⟦result ≡ (tid % 8) * 4 × result ≤ 28 × result % 4 ≡ 0⟧ where tid = args.tid, result = (args.tid % 8) * 8
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌%◌ known.args.tid 8) 8) (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌%◌ known.args.tid 8) 4)`
+      -- at `Prim.Native.Nat.◌%◌ known.args.tid 8` = `1`, `known.args.tid` = `1`, `Prim.Native.Nat.◌/◌ known.args.tid 8` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_bounds.crate.needs use reader-returns-goal
+      pub reader-returns {𝓁} : reader-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      reader-returns known = grind_qf
+
+found 1 error

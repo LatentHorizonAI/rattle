@@ -1,0 +1,38 @@
+error: `phase_epoch` has goals that its tactic doesn't prove
+  --> mutant-epoch.rt:28:1
+   |
+28 | pub fn phase_epoch(phase:u64,event:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { phase : ℕ; event : ℕ; }
+      requires : ⟦phase < 3 × event < 3⟧ where phase = args.phase, event = args.event
+      ranges : { phase : args.phase < (2 ^ 64); event : args.event < (2 ^ 64); }
+    goal returns, line 34 : ⟦result ≡ phase * 3 + event × result < 9⟧ where phase = args.phase, event = args.event, result = (args.phase * 2) + args.event
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 3) known.args.event)`
+      -- at `known.args.phase` = `1`, `known.args.event` = `0`
+    goal returns-clause-unnamed-2, line 34 : ⟦event ≡ 0 → result % 3 ≡ 0⟧ where event = args.event, result = (args.phase * 2) + args.event
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3) 0`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `2`, `known.args.phase` = `1`, `known.args.event` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `0`
+    goal returns-clause-unnamed-3, line 34 : ⟦event ≡ 1 → result % 3 ≡ 1⟧ where event = args.event, result = (args.phase * 2) + args.event
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3) 1`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `2`, `known.args.event` = `1`, `known.args.phase` = `2`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `1`
+    goal returns-clause-unnamed-4, line 34 : ⟦event ≡ 2 → result % 3 ≡ 2⟧ where event = args.event, result = (args.phase * 2) + args.event
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3) 2`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `1`, `known.args.event` = `2`, `known.args.phase` = `1`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.phase 2) known.args.event) 3` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_bounds.crate.needs use phase_epoch-returns-goal
+      pub phase_epoch-returns {𝓁} : phase_epoch-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      phase_epoch-returns known = grind_qf
+
+found 1 error

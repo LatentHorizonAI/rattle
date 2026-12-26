@@ -1,0 +1,32 @@
+error: `no_alias` has goals that its tactic doesn't prove
+  --> mutant-alias.rt:16:1
+   |
+16 | pub fn no_alias(a:u64,b:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      requires : ⟦a < 8 × b < 8⟧ where a = args.a, b = args.b
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); }
+    goal returns, line 21 : ⟦a < b → result ≡ true⟧ where a = args.a, b = args.b, result = eqb (args.a * 4) (args.b * 4)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)) std.Bool.true`
+      -- at `native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)` = `std.Bool.false`, `known.args.b` = `1`, `known.args.a` = `0`
+    goal returns-clause-unnamed-2, line 21 : ⟦b < a → result ≡ true⟧ where a = args.a, b = args.b, result = eqb (args.a * 4) (args.b * 4)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)) std.Bool.true`
+      -- at `native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)` = `std.Bool.false`, `known.args.a` = `1`, `known.args.b` = `0`
+    goal returns-clause-unnamed-3, line 21 : ⟦a ≡ b → result ≡ false⟧ where a = args.a, b = args.b, result = eqb (args.a * 4) (args.b * 4)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)) std.Bool.false`
+      -- at `native.Bool.eqb (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)` = `std.Bool.true`
+      -- `Prim.Native.Nat.compare (Prim.Native.Nat.◌*◌ known.args.a 4) (Prim.Native.Nat.◌*◌ known.args.b 4)` = `Prim.Native.Nat.eq`, `known.args.a` = `0`, `known.args.b` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.block_bounds.crate.needs use no_alias-returns-goal
+      pub no_alias-returns {𝓁} : no_alias-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      no_alias-returns known = grind_qf
+
+found 1 error
