@@ -1,0 +1,33 @@
+error: expected type `actual_output inp ex rc ≡ formula inp ex rc`, but this has type `actual_output inp ex rc ≡ actual_output inp ex rc`
+   --> mutants/wrong-shift-sign-with-local-fields/Semantics.antt:264:28
+    |
+264 | exact_dataflow inp ex rc = refl
+    |                            ^^^^
+      computed as far as they go, the two types first differ where one has `neg (max inp.x0 inp.x1)` (expected) and the other has `max inp.x0 inp.x1` (found)
+
+error: as printed, the two types differ only where one has `(actual_output inp ex inv).p0 +q (actual_output inp ex inv).p1`
+   --> mutants/wrong-shift-sign-with-local-fields/Semantics.antt:473:6
+    |
+473 |     (hn,pair_vjp_zero (e0 *q r) (e1 *q r) inp.g0 inp.g1 hn)
+    |      ^^
+      (expected), at the start, and the other has `ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q…[166 bytes]…kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa))`
+      (found)
+      computed as far as they go, the two types first differ where one has `max inp.x0 inp.x1` (expected) and the other has `neg (max inp.x0 inp.x1)` (found)
+      `inv`, `max`, `neg`, `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(actual_output inp ex inv).p0 +q (actual_output inp ex inv).p1 ≡ 𝟙`
+      but this has type `ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa)) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa)) ≡ 𝟙`
+
+error: as printed, the two types differ only where one has `(actual_output inp ex inv).v0 +q (actual_output inp ex inv).v1`
+   --> mutants/wrong-shift-sign-with-local-fields/Semantics.antt:473:9
+    |
+473 |     (hn,pair_vjp_zero (e0 *q r) (e1 *q r) inp.g0 inp.g1 hn)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (expected), at the start, and the other has `ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q…[902 bytes]…p.x1 +q neg (max inp.x0 inp.x1)) *q kappa))) inp.g0 inp.g1))`
+      (found)
+      `inv`, `max`, `neg`, `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(actual_output inp ex inv).v0 +q (actual_output inp ex inv).v1 ≡ 𝟘`
+      but this has type `ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa)) *q (inp.g0 +q neg (dot2 (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa))) (ex ((inp.x1 +q neg (max
+        inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa))) inp.g0 inp.g1)) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa)) *q (inp.g1 +q neg (dot2 (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa)
+        *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa))) (ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa) *q inv (ex ((inp.x0 +q neg (max inp.x0 inp.x1)) *q kappa) +q ex ((inp.x1 +q neg (max inp.x0 inp.x1)) *q kappa))) inp.g0 inp.g1)) ≡ 𝟘`
+
+found 3 errors
