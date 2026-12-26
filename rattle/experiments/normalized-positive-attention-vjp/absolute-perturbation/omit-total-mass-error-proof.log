@@ -1,0 +1,20 @@
+error: expected type `𝟘 ≤ abs_probability_radius w S T d D`, but this has type `𝟘 ≤ inv T * (d + inv S * w * D)`
+   --> mutants/omit-total-mass-error/Attention.antt:714:6
+    |
+714 |     (mul_nonneg (inv T) (d + p * D) tn (add_nonnegative d (p * D) hd (mul_nonneg p D pn hD)),
+    |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `0 // 1 ≤ inv T * d` (expected) and `0 // 1 ≤ inv T * (d + inv S * w * D)` (found)
+      `inv`, `◌*◌`, `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: as printed, the two types differ only where one has `abs_probability_radius w S T d D` (expected), right after `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (`
+   --> mutants/omit-total-mass-error/Attention.antt:715:97
+    |
+715 |      subst (λ t. Bound t (abs_probability_radius w S T d D)) (abs_ratio_identity w v S T hS hT) t3)
+    |                                                                                                 ^^
+      and the other has `inv T * (d + inv S * w * D)` (found)
+      `inv`, `neg`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (abs_probability_radius w S T d D)`
+      but this has type `Bound (inv T * (v + neg w + neg (inv S * w * (T + neg S)))) (inv T * (d + inv S * w * D))`
+
+found 2 errors
