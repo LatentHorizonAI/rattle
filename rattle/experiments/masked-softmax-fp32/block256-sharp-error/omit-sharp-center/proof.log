@@ -1,0 +1,9 @@
+error: expected type `Diff (q * (g + neg n)) (p * (g + neg m)) (q * D)`, but this has type `Bound (q * (g + neg n) + neg (p * (g + neg m))) (E * C + q * D)`
+    --> omit-sharp-center/Attention.antt:1075:5
+     |
+1075 |     subst (λ t. Bound t (E * C + q * D)) (sym (vjp_component_decomposition p q g m n))
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `q * D` (expected) and the other has `E * C + q * D` (found)
+      `neg`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+
+found 1 error
