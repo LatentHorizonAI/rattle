@@ -1,0 +1,473 @@
+-- SPDX-License-Identifier: Apache-2.0
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌/◌, ◌%◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from native.Rat use ℚ, 𝟘, 𝟙, neg, inv, max, ◌+◌ as ◌+q◌, ◌*◌ as ◌*q◌, ◌//◌, ◌<◌, ◌≤◌, mul_comm, add_comm, add_assoc, mul-add, add-neg, add-zero, zero-mul, mul-zero, mul-one, mul_assoc, mul-inv_of_pos, inv-pos, ind₂, ind₃, ℚ_set, sound, computes, ≤_refl, add_mono, ≤_trans, total, max-eq_left, max-eq_right, <_of_<_of_≤, ≤_dec, mul_nonneg, mul-pos, leb→≤, ind
+from std.Logic use inl, inr
+
+abbrev pub Word : Type 0
+Word = ℕ × ℕ
+
+pub record Fields : Type 0 where
+    op : ℕ
+    dst : ℕ
+    src1 : ℕ
+    src2 : ℕ
+    sign : ℕ
+    imm : ℕ
+    control : ℕ
+    body : ℕ
+
+abbrev pub decode : Word → Fields
+decode (lo,hi) = record {
+    op = lo % 65536;
+    dst = (lo / 65536) % 256;
+    src1 = (lo / 16777216) % 256;
+    src2 = (lo / 4294967296) % 256;
+    sign = lo / 9223372036854775808;
+    imm = lo / 4294967296;
+    control = hi / 1099511627776;
+    body = hi % 1099511627776
+}
+
+abbrev pub eqN : ℕ → ℕ → Bool
+eqN zero zero = true
+eqN zero (suc n) = false
+eqN (suc n) zero = false
+eqN (suc n) (suc m) = eqN n m
+
+abbrev pub chooseQ : Bool → ℚ → ℚ → ℚ
+chooseQ true x y = x
+chooseQ false x y = y
+
+abbrev pub signed : ℕ → ℚ → ℚ
+signed zero x = x
+signed (suc n) x = neg x
+
+abbrev pub RF : Type 0
+RF = ℕ → ℚ
+
+abbrev pub write : RF → ℕ → ℚ → RF
+write r i v j = chooseQ (eqN i j) v (r j)
+
+abbrev pub initial : RF
+initial i = 𝟘
+
+pub record Input : Type 0 where
+    x0 : ℚ
+    x1 : ℚ
+    g0 : ℚ
+    g1 : ℚ
+
+pub record Output : Type 0 where
+    p0 : ℚ
+    p1 : ℚ
+    v0 : ℚ
+    v1 : ℚ
+
+-- A deliberately small typed semantic instruction subset. Memory/register
+-- allocation, inactive predicate and control assumptions are explicit.
+pub data Kind : Type 0 where
+    scaffold : Kind
+    load : Kind
+    maxop : Kind
+    addop : Kind
+    mulop : Kind
+    scaleop : Kind
+    expop : Kind
+    invop : Kind
+    inactive : Kind
+    storeop : Kind
+    exitop : Kind
+
+-- Exact rational value of the binary32 log2(e) constant 0x3fb8aa3b;
+-- this does not assert the constant is exact log2(e).
+abbrev pub kappa : ℚ
+kappa = 12102203 // 8388608
+
+abbrev pub step : Kind → Fields → Input → (ℚ → ℚ) → (ℚ → ℚ) → RF → RF
+step scaffold f inp ex rc r = r
+step load f inp ex rc r =
+    write (write (write (write r f.dst inp.x0) (f.dst + 1) inp.x1) (f.dst + 2) inp.g0) (f.dst + 3) inp.g1
+step maxop f inp ex rc r = write r f.dst (max (r f.src1) (r f.src2))
+step addop f inp ex rc r = write r f.dst (r f.src1 +q signed f.sign (r f.src2))
+step mulop f inp ex rc r = write r f.dst (r f.src1 *q r f.src2)
+step scaleop f inp ex rc r = write r f.dst (r f.src1 *q kappa)
+step expop f inp ex rc r = write r f.dst (ex (r f.src2))
+step invop f inp ex rc r = write r f.dst (rc (r f.src2))
+step inactive f inp ex rc r = r
+step storeop f inp ex rc r = r
+step exitop f inp ex rc r = r
+
+abbrev pub run : List Kind → List Word → Input → (ℚ → ℚ) → (ℚ → ℚ) → RF → RF
+run [] ws inp ex rc r = r
+run (k ∷ ks) [] inp ex rc r = r
+run (exitop ∷ ks) (w ∷ ws) inp ex rc r = r
+run (k ∷ ks) (w ∷ ws) inp ex rc r = run ks ws inp ex rc (step k (decode w) inp ex rc r)
+
+-- Typed field-form assumption: slot numbers and forms are admitted only
+-- against the exact independently assembled text below; this is not a
+-- general NVIDIA decoder, scoreboard, memory or launch model.
+abbrev pub w0 : Word
+w0 = (10995116374530,4472813301796608)
+abbrev pub w1 : Word
+w1 = (96757023537849,4472813301795328)
+abbrev pub w2 : Word
+w2 = (21458352513,4118770761002240)
+abbrev pub w3 : Word
+w3 = (98956046793401,4470614278539776)
+abbrev pub w4 : Word
+w4 = (21541974537,22458624634781696)
+abbrev pub w5 : Word
+w5 = (9223372036939018785,1157394317908639744)
+abbrev pub w6 : Word
+w6 = (9223372036921913889,4472813301792768)
+abbrev pub w7 : Word
+w7 = (4591606990568257568,4472813305987072)
+abbrev pub w8 : Word
+w8 = (4591606990484043808,4439827957153792)
+abbrev pub w9 : Word
+w9 = (14050104937573021707,4439828019077120)
+abbrev pub w10 : Word
+w10 = (29448,4488206464583680)
+abbrev pub w11 : Word
+w11 = (4539628424473708576,4446425026920448)
+abbrev pub w12 : Word
+w12 = (21475062536,3980232092551168)
+abbrev pub w13 : Word
+w13 = (12935463456,8945626607779840)
+abbrev pub w14 : Word
+w14 = (12885062177,4446425022726144)
+abbrev pub w15 : Word
+w15 = (8590095112,3980232092553216)
+abbrev pub w16 : Word
+w16 = (8590488096,585437165236781056)
+abbrev pub w17 : Word
+w17 = (8640885280,4472813305987072)
+abbrev pub w18 : Word
+w18 = (34460627488,4472813305987072)
+abbrev pub w19 : Word
+w19 = (38772437536,4442026980409344)
+abbrev pub w20 : Word
+w20 = (17230426657,4442026976215040)
+abbrev pub w21 : Word
+w21 = (9223372049840697889,1157394317908639744)
+abbrev pub w22 : Word
+w22 = (9223372049857409569,4472813301792768)
+abbrev pub w23 : Word
+w23 = (21609738784,4472813305987072)
+abbrev pub w24 : Word
+w24 = (17331614240,4450823073431552)
+abbrev pub w25 : Word
+w25 = (38637959558,4470614480973060)
+abbrev pub w26 : Word
+w26 = (31053,4479410430279680)
+abbrev pub w27 : Word
+w27 = (18446744004990105927,4433230942175231)
+abbrev pub w28 : Word
+w28 = (31000,4433230883192832)
+abbrev pub w29 : Word
+w29 = (31000,4433230883192832)
+abbrev pub w30 : Word
+w30 = (31000,4433230883192832)
+abbrev pub w31 : Word
+w31 = (31000,4433230883192832)
+
+abbrev pub actual_words : List Word
+actual_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ []
+abbrev pub approved_schedule : List Kind
+approved_schedule = scaffold ∷ scaffold ∷ load ∷ scaffold ∷ maxop ∷ addop ∷ addop ∷ scaleop ∷ scaleop ∷ inactive ∷ expop ∷ inactive ∷ expop ∷ inactive ∷ addop ∷ invop ∷ mulop ∷ mulop ∷ mulop ∷ mulop ∷ addop ∷ addop ∷ addop ∷ mulop ∷ mulop ∷ storeop ∷ exitop ∷ scaffold ∷ scaffold ∷ scaffold ∷ scaffold ∷ scaffold ∷ []
+pub fields0 : decode w0 ≡ record {op = 31234; dst = 1; src1 = 0; src2 = 0; sign = 0; imm = 2560; control = 4068; body = 3840}
+fields0 = refl
+pub fields1 : decode w1 ≡ record {op = 31417; dst = 4; src1 = 0; src2 = 0; sign = 0; imm = 22528; control = 4068; body = 2560}
+fields1 = refl
+pub fields2 : decode w2 ≡ record {op = 31105; dst = 4; src1 = 255; src2 = 4; sign = 0; imm = 4; control = 3746; body = 203353344}
+fields2 = refl
+pub fields3 : decode w3 ≡ record {op = 31417; dst = 4; src1 = 0; src2 = 0; sign = 0; imm = 23040; control = 4066; body = 2560}
+fields3 = refl
+pub fields4 : decode w4 ≡ record {op = 29193; dst = 0; src1 = 4; src2 = 5; sign = 0; imm = 5; control = 20426; body = 125829120}
+fields4 = refl
+pub fields5 : decode w5 ≡ record {op = 29217; dst = 5; src1 = 5; src2 = 0; sign = 1; imm = 2147483648; control = 1052644; body = 0}
+fields5 = refl
+pub fields6 : decode w6 ≡ record {op = 29217; dst = 0; src1 = 4; src2 = 0; sign = 1; imm = 2147483648; control = 4068; body = 0}
+fields6 = refl
+pub fields7 : decode w7 ≡ record {op = 30752; dst = 5; src1 = 5; src2 = 59; sign = 0; imm = 1069066811; control = 4068; body = 4194304}
+fields7 = refl
+pub fields8 : decode w8 ≡ record {op = 30752; dst = 0; src1 = 0; src2 = 59; sign = 0; imm = 1069066811; control = 4038; body = 4194304}
+fields8 = refl
+pub fields9 : decode w9 ≡ record {op = 30731; dst = 0; src1 = 5; src2 = 0; sign = 1; imm = 3271294976; control = 4038; body = 66117632}
+fields9 = refl
+pub fields10 : decode w10 ≡ record {op = 29448; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4082; body = 2048}
+fields10 = refl
+pub fields11 : decode w11 ≡ record {op = 34848; dst = 5; src1 = 5; src2 = 0; sign = 0; imm = 1056964608; control = 4044; body = 4194304}
+fields11 = refl
+pub fields12 : decode w12 ≡ record {op = 29448; dst = 3; src1 = 0; src2 = 5; sign = 0; imm = 5; control = 3620; body = 2048}
+fields12 = refl
+pub fields13 : decode w13 ≡ record {op = 33312; dst = 3; src1 = 3; src2 = 3; sign = 0; imm = 3; control = 8136; body = 4194304}
+fields13 = refl
+pub fields14 : decode w14 ≡ record {op = 29217; dst = 2; src1 = 0; src2 = 3; sign = 0; imm = 3; control = 4044; body = 0}
+fields14 = refl
+pub fields15 : decode w15 ≡ record {op = 29448; dst = 2; src1 = 0; src2 = 2; sign = 0; imm = 2; control = 3620; body = 4096}
+fields15 = refl
+pub fields16 : decode w16 ≡ record {op = 29216; dst = 8; src1 = 0; src2 = 2; sign = 0; imm = 2; control = 532452; body = 4194304}
+fields16 = refl
+pub fields17 : decode w17 ≡ record {op = 29216; dst = 9; src1 = 3; src2 = 2; sign = 0; imm = 2; control = 4068; body = 4194304}
+fields17 = refl
+pub fields18 : decode w18 ≡ record {op = 29216; dst = 3; src1 = 6; src2 = 8; sign = 0; imm = 8; control = 4068; body = 4194304}
+fields18 = refl
+pub fields19 : decode w19 ≡ record {op = 29216; dst = 4; src1 = 7; src2 = 9; sign = 0; imm = 9; control = 4040; body = 4194304}
+fields19 = refl
+pub fields20 : decode w20 ≡ record {op = 29217; dst = 3; src1 = 3; src2 = 4; sign = 0; imm = 4; control = 4040; body = 0}
+fields20 = refl
+pub fields21 : decode w21 ≡ record {op = 29217; dst = 5; src1 = 6; src2 = 3; sign = 1; imm = 2147483651; control = 1052644; body = 0}
+fields21 = refl
+pub fields22 : decode w22 ≡ record {op = 29217; dst = 4; src1 = 7; src2 = 3; sign = 1; imm = 2147483651; control = 4068; body = 0}
+fields22 = refl
+pub fields23 : decode w23 ≡ record {op = 29216; dst = 10; src1 = 8; src2 = 5; sign = 0; imm = 5; control = 4068; body = 4194304}
+fields23 = refl
+pub fields24 : decode w24 ≡ record {op = 29216; dst = 11; src1 = 9; src2 = 4; sign = 0; imm = 4; control = 4048; body = 4194304}
+fields24 = refl
+pub fields25 : decode w25 ≡ record {op = 31110; dst = 0; src1 = 255; src2 = 8; sign = 0; imm = 8; control = 4066; body = 202435844}
+fields25 = refl
+pub fields26 : decode w26 ≡ record {op = 31053; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4074; body = 58720256}
+fields26 = refl
+pub fields27 : decode w27 ≡ record {op = 31047; dst = 0; src1 = 0; src2 = 240; sign = 1; imm = 4294967280; control = 4032; body = 58982399}
+fields27 = refl
+pub fields28 : decode w28 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4032; body = 0}
+fields28 = refl
+pub fields29 : decode w29 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4032; body = 0}
+fields29 = refl
+pub fields30 : decode w30 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4032; body = 0}
+fields30 = refl
+pub fields31 : decode w31 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; sign = 0; imm = 0; control = 4032; body = 0}
+fields31 = refl
+
+abbrev pub actual_output : Input → (ℚ → ℚ) → (ℚ → ℚ) → Output
+actual_output inp ex rc =
+    let r = run approved_schedule actual_words inp ex rc initial in
+    let base = (decode w25).src2 in
+    record {p0 = r base; p1 = r (base + 1); v0 = r (base + 2); v1 = r (base + 3)}
+
+-- Independent high-level formula, not a literal instruction schedule.
+abbrev pub formula : Input → (ℚ → ℚ) → (ℚ → ℚ) → Output
+formula inp ex rc =
+    let m = max inp.x0 inp.x1 in
+    let e0 = ex ((inp.x0 +q neg m) *q kappa) in
+    let e1 = ex ((inp.x1 +q neg m) *q kappa) in
+    let d = rc (e0 +q e1) in
+    let p0 = e0 *q d in let p1 = e1 *q d in
+    let dot = inp.g0 *q p0 +q inp.g1 *q p1 in
+    record {p0 = p0; p1 = p1; v0 = p0 *q (inp.g0 +q neg dot); v1 = p1 *q (inp.g1 +q neg dot)}
+
+pub exact_dataflow : (inp : Input) (ex rc : ℚ → ℚ) → actual_output inp ex rc ≡ formula inp ex rc
+exact_dataflow inp ex rc = refl
+
+-- This unmasked kernel must not consume a masked row; selection is upstream.
+abbrev pub eligible : Bool → Bool → Bool
+eligible true true = true
+eligible true false = false
+eligible false true = false
+eligible false false = false
+
+pub eligible_only_both : (a b : Bool) → eligible a b ≡ true → (a ≡ true) × (b ≡ true)
+eligible_only_both true true h = (refl,refl)
+eligible_only_both true false h = absurd (grind_qf h)
+eligible_only_both false true h = absurd (grind_qf h)
+eligible_only_both false false h = absurd (grind_qf h)
+pub order_from_diff : (x y : ℚ) → 𝟘 ≤ y +q neg x → x ≤ y
+order_from_diff x y h =
+    let hh = add_mono 𝟘 (y +q neg x) x h in
+    let left = add_comm 𝟘 x ∙ add-zero x in
+    let right = add_assoc y (neg x) x ∙
+      ap (λ t. y +q t) (add_comm (neg x) x ∙ add-neg x) ∙ add-zero y in
+    subst (λ t. x ≤ t) right (subst (λ t. t ≤ (y +q neg x) +q x) left hh)
+
+pub diff_from_order : (x y : ℚ) → x ≤ y → 𝟘 ≤ y +q neg x
+diff_from_order x y h = subst (λ t. t ≤ y +q neg x) (add-neg x) (add_mono x y (neg x) h)
+
+pub mul_neg_local : (z x : ℚ) → z *q neg x ≡ neg (z *q x)
+unfolding computes
+mul_neg_local = ind₂ (λ z x. ℚ_set _ _) λ z x. sound omega
+
+pub mul_order_nonneg : (x y z : ℚ) → x ≤ y → 𝟘 ≤ z → z *q x ≤ z *q y
+mul_order_nonneg x y z h hz =
+    order_from_diff (z *q x) (z *q y)
+      (subst (λ t. 𝟘 ≤ t) (mul-add z y (neg x) ∙ ap (λ t. z *q y +q t) (mul_neg_local z x))
+        (mul_nonneg z (y +q neg x) hz (diff_from_order x y h)))
+
+pub add_order_both : (a b c d : ℚ) → a ≤ b → c ≤ d → a +q c ≤ b +q d
+add_order_both a b c d h k =
+    ≤_trans (a +q c) (b +q c) (b +q d) (add_mono a b c h)
+      (subst (λ t. t ≤ b +q d) (add_comm c b)
+        (subst (λ t. c +q b ≤ t) (add_comm d b) (add_mono c d b k)))
+
+pub pos_nonneg : (x : ℚ) → 𝟘 < x → 𝟘 ≤ x
+pos_nonneg x h = total x 𝟘 h
+
+pub left_inverse_recover : (x y : ℚ) → 𝟘 < x → (inv x *q inv y) *q x ≡ inv y
+left_inverse_recover x y hx =
+    mul_comm (inv x *q inv y) x
+    -- Rearrange back to a product of a checked inverse pair.
+    ∙ sym (mul_assoc x (inv x) (inv y))
+    ∙ ap (λ t. t *q inv y) (mul-inv_of_pos x hx)
+    ∙ mul_comm 𝟙 (inv y) ∙ mul-one (inv y)
+
+pub inv_reverses : (x y : ℚ) → 𝟘 < x → 𝟘 < y → x ≤ y → inv y ≤ inv x
+inv_reverses x y hx hy h =
+    let z = inv x *q inv y in
+    let pos = mul_nonneg (inv x) (inv y) (pos_nonneg (inv x) (inv-pos x hx)) (pos_nonneg (inv y) (inv-pos y hy)) in
+    let zz = mul_order_nonneg x y z h pos in
+    let left = left_inverse_recover x y hx in
+    let right = ap (λ t. t *q y) (mul_comm (inv x) (inv y)) ∙ left_inverse_recover y x hy in
+    subst (λ t. inv y ≤ t) right (subst (λ t. t ≤ z *q y) left zz)
+
+pub neg_neg_local : (x : ℚ) → neg (neg x) ≡ x
+unfolding computes
+neg_neg_local = ind (λ x. ℚ_set _ _) λ a. sound omega
+
+pub neg_reverses : (x y : ℚ) → x ≤ y → neg y ≤ neg x
+neg_reverses x y h =
+    order_from_diff (neg y) (neg x)
+      (subst (λ t. 𝟘 ≤ t) (add_comm y (neg x) ∙ ap (λ t. neg x +q t) (sym (neg_neg_local y))) (diff_from_order x y h))
+
+
+pub add_nonnegative : (x y : ℚ) → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x +q y
+add_nonnegative x y hx hy =
+  let h = add_mono 𝟘 x y hx in
+  native.Rat.≤_trans 𝟘 y (x +q y) hy (subst (λ t. t ≤ x +q y) (add_comm 𝟘 y ∙ add-zero y) h)
+
+
+pub algebra_center : (w d c : ℚ) → w *q (d +q neg c) ≡ w *q d +q neg (c *q w)
+unfolding computes
+algebra_center = ind₃ (λ w d c. ℚ_set _ _) λ w d c. sound omega
+
+pub algebra_sum : (a b c : ℚ) → (a +q neg b) +q c ≡ (a +q c) +q neg b
+unfolding computes
+algebra_sum = ind₃ (λ a b c. ℚ_set _ _) λ a b c. sound omega
+
+pub neg_dist : (a b : ℚ) → neg (a +q b) ≡ neg a +q neg b
+unfolding computes
+neg_dist = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+
+
+pub shuffle4 : (a b c d : ℚ) → (a +q b) +q (c +q d) ≡ (a +q c) +q (b +q d)
+shuffle4 a b c d =
+  add_assoc a b (c +q d) ∙ ap (λ t. a +q t) (sym (add_assoc b c d) ∙ ap (λ t. t +q d) (add_comm b c) ∙ add_assoc c b d)
+  ∙ sym (add_assoc a c (b +q d))
+
+
+pub max_in_range : (x y L U : ℚ) → L ≤ x → x ≤ U → L ≤ y → y ≤ U →
+    (L ≤ max x y) × (max x y ≤ U) × (x ≤ max x y) × (y ≤ max x y)
+max_in_range x y L U xl xu yl yu =
+    elim (≤_dec x y) [
+      inl h ↦
+        let e = sym (max-eq_right x y h) in
+        (subst (λ t. L ≤ t) e yl,subst (λ t. t ≤ U) e yu,
+         subst (λ t. x ≤ t) e h,subst (λ t. y ≤ t) e (≤_refl y))
+    | inr n ↦
+        let h = total x y n in
+        let e = sym (max-eq_left x y h) in
+        (subst (λ t. L ≤ t) e xl,subst (λ t. t ≤ U) e xu,
+         subst (λ t. x ≤ t) e (≤_refl x),subst (λ t. y ≤ t) e h)
+    ]
+
+pub double_neg32_closed : neg (64 // 1) ≡ neg (32 // 1) +q neg (32 // 1)
+unfolding computes
+double_neg32_closed = sound omega
+
+pub max_shift_bounds : (x m : ℚ) → neg (32 // 1) ≤ x → m ≤ 32 // 1 → x ≤ m →
+    (neg (64 // 1) ≤ x +q neg m) × (x +q neg m ≤ 𝟘)
+max_shift_bounds x m hx hm h =
+    let lower : neg (64 // 1) ≡ neg (32 // 1) +q neg (32 // 1) = double_neg32_closed in
+    (subst (λ t. t ≤ x +q neg m) (sym lower)
+      (add_order_both (neg (32 // 1)) x (neg (32 // 1)) (neg m) hx (neg_reverses m (32 // 1) hm)),
+     subst (λ t. x +q neg m ≤ t) (add-neg m) (add_mono x m (neg m) h))
+
+pub kappa_nonnegative : 𝟘 ≤ kappa
+unfolding computes
+kappa_nonnegative = leb→≤ 𝟘 kappa tt
+
+pub kappa_cap : kappa ≤ 3 // 2
+unfolding computes
+kappa_cap = leb→≤ kappa (3 // 2) tt
+
+pub neg96 : neg (96 // 1) ≡ neg ((3 // 2) *q (64 // 1))
+unfolding computes
+neg96 = sound omega
+
+pub nonneg64 : 𝟘 ≤ 64 // 1
+unfolding computes
+nonneg64 = leb→≤ 𝟘 (64 // 1) tt
+
+pub scaled_shift_bounds : (s : ℚ) → neg (64 // 1) ≤ s → s ≤ 𝟘 →
+    (neg (96 // 1) ≤ s *q kappa) × (s *q kappa ≤ 𝟘)
+scaled_shift_bounds s lo hi =
+    let lower = mul_order_nonneg (neg (64 // 1)) s kappa lo kappa_nonnegative in
+    let upper = mul_order_nonneg s 𝟘 kappa hi kappa_nonnegative in
+    let kc = mul_order_nonneg kappa (3 // 2) (64 // 1) kappa_cap nonneg64 in
+    let n = neg_reverses ((64 // 1) *q kappa) ((64 // 1) *q (3 // 2)) kc in
+    let n2 = subst (λ t. t ≤ neg ((64 // 1) *q kappa))
+        (ap neg (mul_comm (64 // 1) (3 // 2)) ∙ sym neg96) n in
+    let n3 = subst (λ t. neg (96 // 1) ≤ t)
+        (ap neg (mul_comm (64 // 1) kappa) ∙ sym (mul_neg_local kappa (64 // 1))) n2 in
+    (subst (λ t. neg (96 // 1) ≤ t) (mul_comm kappa s)
+       (≤_trans (neg (96 // 1)) (kappa *q neg (64 // 1)) (kappa *q s) n3 lower),
+     subst (λ t. t ≤ 𝟘) (mul_comm kappa s)
+       (subst (λ t. kappa *q s ≤ t) (mul-zero kappa) upper))
+
+pub both_shifts : (inp : Input) →
+    neg (32 // 1) ≤ inp.x0 → inp.x0 ≤ 32 // 1 →
+    neg (32 // 1) ≤ inp.x1 → inp.x1 ≤ 32 // 1 →
+    let m = max inp.x0 inp.x1 in
+    ((neg (96 // 1) ≤ (inp.x0 +q neg m) *q kappa) × ((inp.x0 +q neg m) *q kappa ≤ 𝟘)) ×
+    ((neg (96 // 1) ≤ (inp.x1 +q neg m) *q kappa) × ((inp.x1 +q neg m) *q kappa ≤ 𝟘))
+both_shifts inp xl xu yl yu =
+    let (ml,mu,xm,ym) = max_in_range inp.x0 inp.x1 (neg (32 // 1)) (32 // 1) xl xu yl yu in
+    let m = max inp.x0 inp.x1 in
+    let a = max_shift_bounds inp.x0 m xl mu xm in
+    let b = max_shift_bounds inp.x1 m yl mu ym in
+    (scaled_shift_bounds (inp.x0 +q neg m) a.0 a.1,scaled_shift_bounds (inp.x1 +q neg m) b.0 b.1)
+
+pub add_positive_local : (a b : ℚ) → 𝟘 < a → 𝟘 < b → 𝟘 < a +q b
+add_positive_local a b ha hb =
+    <_of_<_of_≤ 𝟘 a (a +q b) ha
+      (subst (λ t. t ≤ a +q b) (add_comm 𝟘 a ∙ add-zero a)
+        (subst (λ t. 𝟘 +q a ≤ t) (add_comm b a) (add_mono 𝟘 b a (pos_nonneg b hb))))
+
+pub pair_normalizes : (a b : ℚ) → 𝟘 < a → 𝟘 < b →
+    a *q inv (a +q b) +q b *q inv (a +q b) ≡ 𝟙
+pair_normalizes a b ha hb =
+    ap (λ t. t +q b *q inv (a +q b)) (mul_comm a (inv (a +q b)))
+    ∙ ap (λ t. inv (a +q b) *q a +q t) (mul_comm b (inv (a +q b)))
+    ∙ sym (mul-add (inv (a +q b)) a b)
+    ∙ mul_comm (inv (a +q b)) (a +q b)
+    ∙ mul-inv_of_pos (a +q b) (add_positive_local a b ha hb)
+
+abbrev pub dot2 : ℚ → ℚ → ℚ → ℚ → ℚ
+dot2 p q a b = a *q p +q b *q q
+
+pub pair_vjp_zero : (p q a b : ℚ) → p +q q ≡ 𝟙 →
+    p *q (a +q neg (dot2 p q a b)) +q q *q (b +q neg (dot2 p q a b)) ≡ 𝟘
+pair_vjp_zero p q a b h =
+    let d = dot2 p q a b in
+    ap (λ t. t +q q *q (b +q neg d)) (algebra_center p a d)
+    ∙ ap (λ t. p *q a +q neg (d *q p) +q t) (algebra_center q b d)
+    ∙ shuffle4 (p *q a) (neg (d *q p)) (q *q b) (neg (d *q q))
+    ∙ ap (λ t. t +q (neg (d *q p) +q neg (d *q q)))
+        (ap (λ t. t +q q *q b) (mul_comm p a) ∙ ap (λ t. a *q p +q t) (mul_comm q b))
+    ∙ ap (λ t. d +q t) (sym (neg_dist (d *q p) (d *q q)) ∙ ap neg (sym (mul-add d p q)))
+    ∙ ap (λ t. d +q neg (d *q t)) h
+    ∙ ap (λ t. d +q neg t) (mul-one d) ∙ add-neg d
+
+pub modeled_normalization : (inp : Input) (ex : ℚ → ℚ) →
+    ((t : ℚ) → 𝟘 < ex t) →
+    let out = actual_output inp ex inv in
+    (out.p0 +q out.p1 ≡ 𝟙) × (out.v0 +q out.v1 ≡ 𝟘)
+modeled_normalization inp ex hp =
+    let m = max inp.x0 inp.x1 in
+    let t0 = (inp.x0 +q neg m) *q kappa in let t1 = (inp.x1 +q neg m) *q kappa in
+    let e0 = ex t0 in let e1 = ex t1 in
+    let r = inv (e0 +q e1) in
+    let hn = pair_normalizes e0 e1 (hp t0) (hp t1) in
+    (hn,pair_vjp_zero (e0 *q r) (e1 *q r) inp.g0 inp.g1 hn)
