@@ -1,0 +1,24 @@
+error: expected type `tab 256 0 leader_pred ≡ tab 256 0 target_leader`, but this has type `tab 256 0 leader_pred ≡ tab 256 0 leader_pred`
+    --> Butterfly.antt:1465:16
+     |
+1465 | leader_table = refl
+     |                ^^^^
+      what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+      compared part by part, the two types first differ where one has `0` (expected) and the other has `1` (found)
+
+error: expected type `tab 256 0 actual_reader ≡ tab 256 0 read_offset`, but this has type `tab 256 0 actual_reader ≡ tab 256 0 actual_reader`
+    --> Butterfly.antt:1467:16
+     |
+1467 | reader_table = refl
+     |                ^^^^
+      what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+      compared part by part, the two types first differ where one has `0` (expected) and the other has `28` (found)
+
+error: expected type `phases body_words 0 ≡ 12`, but this has type `phases body_words 0 ≡ phases body_words 0`
+    --> Butterfly.antt:1490:18
+     |
+1490 | phase_complete = refl
+     |                  ^^^^
+      computed as far as they go, the two types are `Path ℕ 255 12` (expected) and `Path ℕ 255 255` (found)
+
+found 3 errors
