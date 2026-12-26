@@ -1,0 +1,14 @@
+{
+  "words": 88,
+  "text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "field_records": 88,
+  "abstract_rational_rows": 64,
+  "output_checks": 32768,
+  "conventional_reduction_checks": 49152,
+  "shared_and_global_address_checks": 83456,
+  "negative_controls": 5,
+  "valid_host_geometry": 2,
+  "invalid_host_geometry": 6,
+  "physical_gpu": false,
+  "fp32": false
+}
