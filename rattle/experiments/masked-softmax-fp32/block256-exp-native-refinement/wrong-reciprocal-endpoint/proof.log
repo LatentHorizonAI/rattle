@@ -1,0 +1,7 @@
+error: expected type `Floors (Q48 *n Q48) h a`, but this has type `Floors (Q48 *n Q48) l a`
+    --> wrong-reciprocal-endpoint/Attention.antt:1806:43
+     |
+1806 |     (reciprocal_grid_lower x h a hx box.1 f,reciprocal_grid_upper x l b hx box.0 c)
+     |                                           ^
+
+found 1 error
