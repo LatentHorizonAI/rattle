@@ -1,0 +1,25 @@
+error: as printed, the two types differ only where one has `s1 qadd (lane_input X mem) l` (expected), right after `(execute X Y mem).out_value l ≡`, and the other has `(execute X Y mem).out_value l`
+   --> mutants/peer-wrong-final-fadd-with-local-fields/Butterfly.antt:780:27
+    |
+780 | decoded_chain X Y mem l = refl
+    |                           ^^^^
+      (found)
+      computed as far as they go, the first 4096 bytes of the two types are identical
+      `ℚ` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(execute X Y mem).out_value l ≡ s1 qadd (lane_input X mem) l`, but this has type `(execute X Y mem).out_value l ≡ (execute X Y mem).out_value l`
+      compared part by part, the two types first differ where one has `lane_input X mem l +q lane_input X mem (partner 16 l)` (expected) and the other has `mem ((apply_word addressop (decode w3) X Y mem (apply_word stride (decode w2) X Y mem (apply_word tid (decode w1) X Y mem (apply_word scaffold (decode w0) X Y mem init_warp)))).addresses (decode w4).src1 l)`
+      (found): the comparison waits for `◌+q◌`, which does not unfold here
+
+error: as printed, the two types differ only where one has `s1 qadd (lane_input X mem) l` (expected), right after `(state_after 16 X Y mem).values 9 l ≡`
+   --> mutants/peer-wrong-final-fadd-with-local-fields/Butterfly.antt:885:26
+    |
+885 | decoded_add1 X Y mem l = refl
+    |                          ^^^^
+      and the other has `(state_after 16 X Y mem).values 9 l` (found)
+      computed as far as they go, the first 4096 bytes of the two types are identical
+      `ℚ` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(state_after 16 X Y mem).values 9 l ≡ s1 qadd (lane_input X mem) l`, but this has type `(state_after 16 X Y mem).values 9 l ≡ (state_after 16 X Y mem).values 9 l`
+      compared part by part, the two types first differ where one has `lane_input X mem l +q lane_input X mem (partner 16 l)` (expected) and the other has `mem ((apply_word addressop (decode w3) X Y mem (apply_word stride (decode w2) X Y mem (apply_word tid (decode w1) X Y mem (apply_word scaffold (decode w0) X Y mem init_warp)))).addresses (decode w4).src1 l)`
+      (found): the comparison waits for `◌+q◌`, which does not unfold here
+
+found 2 errors
