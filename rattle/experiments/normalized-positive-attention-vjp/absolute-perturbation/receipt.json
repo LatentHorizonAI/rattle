@@ -1,0 +1,49 @@
+{
+  "base_theorem": "72318882a2644e85672eeb4c942e7752be9d3f7b0fba9936d07dafe893af423c",
+  "base_typing": "11459246bef5379f52265dc2670160dbf880c81e788daa1dff6ded220c54e28d",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "accept-empty-anchor": {
+      "source_sha256": "4125f533f790b3b14f53541d28facc23da55f33a58d8d188f4c60bd663de1223",
+      "theorem_rc": 1
+    },
+    "ignore-child-sum-errors": {
+      "source_sha256": "a8ba86917425d1cef321d0bc7b688ce4ac0a92b4dbbdd21089c3fc3f455bfb2b",
+      "theorem_rc": 1
+    },
+    "omit-total-mass-error": {
+      "source_sha256": "183b7ee24f302821a961411d61b0fa6804c3fb58d12a3f283ef6bdb19236ca7f",
+      "theorem_rc": 1
+    },
+    "undercount-tree-addition": {
+      "source_sha256": "13f0ca89b621e84c2b0f2bd3a4c1c24edebce99c161f2438a180a9a0f67cfcd5",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "cases": 486,
+    "components": 4977,
+    "invalid_domains": 5,
+    "logical_additions": 1888,
+    "native_runtime": false,
+    "perturbed_zero": 1210,
+    "positive_to_zero": 912,
+    "raw_zero": 1253,
+    "trees": 224,
+    "wrong_controls": 4
+  },
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "prior_source": "dc6d30e1094f27f7cb94dd0f597811b72e8cd75cb342e4ec2ebdb474955fee3a",
+  "source": "00de051160fe966f2cfd63465282782a0f3a0cf46938605c91825cadabdb5553",
+  "theorem": "2ebcda8a765ba860d797aac7ee78fa3eaf933badb3be50696a8d86440a8ba032",
+  "typing": "9111d6df3b4dbd2992cc2370621ec336c2ea057f0d2caa8eeddb159216c399d7",
+  "verdict_elf": "a3affc097fcd923286b85106cb0cbe9a8c10ce17fce93bf0762e3c263ffbd886"
+}
