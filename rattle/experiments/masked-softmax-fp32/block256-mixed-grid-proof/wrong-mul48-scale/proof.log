@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> wrong-mul48-scale/Attention.antt:1236:5
+     |
+1236 |     grind_qf final
+     |     ^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `(ah *n B24 +n al) *n (bh *n B24 +n bl) ≤n (ah *n bh +n mid) *n B24`, at `(ah *n 16777216 +n al) *n (bh *n 16777216 +n bl)`
+      = `281474976710656`, `ah *n bh` = `1`, `mid` = `0`, `low` = `0`, `al *n bl` = `0`, `al *n bh` = `0`, `ah *n bl` = `0`. It knows nothing more about `ah *n bh`, `(ah *n 16777216 +n al) *n (bh *n 16777216 +n bl)`, `al *n bl`
+
+found 1 error
