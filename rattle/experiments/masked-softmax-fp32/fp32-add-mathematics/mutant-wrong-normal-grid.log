@@ -1,0 +1,16 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-wrong-normal-grid.antt:990:14
+    |
+990 |     ap pow2 (grind_qf (he,hl)) ∙ pow2_add (E - 1) (l - 23)
+    |              ^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `E + l - 23 ≡ E - 1 + (l - 23)`, at `E + l - 23` = `1`, `E - 1` = `0`, `l - 23` = `0`, `E` = `1`, `l` = `23`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> mutant-wrong-normal-grid.antt:995:68
+    |
+995 |     ap (λ t. z * t) (ap pow2 e ∙ pow2_add (23 - l) (E + l - 24)) ∙ grind_qf
+    |                                                                    ^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `z * (pow2 (23 - l) * pow2 (E + l - 24)) ≡ z * pow2 (23 - l) * aligned_normal_grid E l`, at `z * (pow2 (23 - l) * pow2 (E + l - 24))` = `1`
+      `z * pow2 (23 - l) * aligned_normal_grid E l` = `0`, `E` = `24`, `23 - l` = `23`, `E + l - 23` = `1`, `l` = `0`, `E + l - 24` = `0`, `E - 1` = `23`, `z * pow2 (23 - l) * pow2 (E + l - 24)` = `1`. It knows nothing more about `z * pow2 (23 - l) * aligned_normal_grid E l`, `pow2 (23 - l)`, `aligned_normal_grid E l`
+
+found 2 errors
