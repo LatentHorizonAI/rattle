@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.f257_field.specs.Field use canonical_inverse, nonzero_square, cancel_nonzero, distributeF, additive_inverse };
+#[total]
+pub fn main() -> u8 { 42 }
