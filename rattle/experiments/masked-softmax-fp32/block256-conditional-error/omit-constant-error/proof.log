@@ -1,0 +1,8 @@
+error: expected type `Diff arg (k0 * sh0) (da + ds * K)`, but this has type `Diff arg (k0 * sh0) (da + ds * K + ek * A)`
+   --> omit-constant-error/Attention.antt:955:5
+    |
+955 |     diff_chain arg (k * sh0) (k0 * sh0) (da + ds * K) (ek * A) h
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+
+found 1 error
