@@ -1,0 +1,1 @@
+{"index_cases": 533, "large_additions": 361925, "large_multiplication_terms": 508229, "large_periodic_cases": 21, "large_steps": 24384, "native_runtime": false, "small_additions": 49358, "small_cases": 240, "small_multiplication_terms": 60052, "small_steps": 1210, "terminal_checks": 2129, "wrong_controls": 4}
