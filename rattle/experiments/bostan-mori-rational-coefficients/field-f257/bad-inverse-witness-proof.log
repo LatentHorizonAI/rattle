@@ -1,0 +1,7 @@
+error: `grind_qf`: the goal does not follow. The hypotheses hold, and the goal fails, where it asks for `mulF 2 128 ≡ 1`; change the statement, or bring in a hypothesis that makes it hold
+  --> mutants/bad-inverse-witness/Field.antt:70:33
+   |
+70 | cert2 = ((128,grind_qf,grind_qf,grind_qf),cert1)
+   |                                 ^^^^^^^^
+
+found 1 error
