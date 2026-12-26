@@ -1,0 +1,22 @@
+error: computed as far as they go, the two types differ only where one has `0` (expected) and the other has `parity_nat side` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/wrong-degree-parity/Field.antt:1645:5
+     |
+1645 |     take_global (project (signed_product p q) (parity_nat side)) (degree_cap p q)
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types differ only where one has `degree_step_p p q side` (expected), right after `at (`
+      and the other has `take_series (project (signed_product p q) (parity_nat side)) (degree_cap p q)` (found)
+      expected type `at (degree_step_p p q side) k ≡ project (signed_product p q) (parity_nat side) k`
+      but this has type `at (take_series (project (signed_product p q) (parity_nat side)) (degree_cap p q)) k ≡ project (signed_product p q) (parity_nat side) k`
+      `parity_nat side` computes no further: `parity_nat` matches on `side`
+
+error: computed as far as they go, the two types differ only where one has `0` (expected) and the other has `parity_nat side` (found)
+    --> <workspace>/f257-degree-driver.nTHKIm/wrong-degree-parity/Field.antt:1660:6
+     |
+1660 |     (take_length (project (signed_product p q) (parity_nat side)) (degree_cap p q),
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types differ only where one has `degree_step_p p q side` (expected), right after `length (`
+      and the other has `take_series (project (signed_product p q) (parity_nat side)) (degree_cap p q)` (found)
+      expected type `length (degree_step_p p q side) ≡ degree_cap p q`, but this has type `length (take_series (project (signed_product p q) (parity_nat side)) (degree_cap p q)) ≡ degree_cap p q`
+      `parity_nat side` computes no further: `parity_nat` matches on `side`
+
+found 2 errors
