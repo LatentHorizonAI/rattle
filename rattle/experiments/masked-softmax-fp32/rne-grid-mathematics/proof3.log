@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> Rne.antt:216:17
+    |
+216 |         inl h ↦ grind_qf (hi,hr,h)
+    |                 ^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `diff (scaled q r d) (round_grid q r d * d) ≤ diff (scaled q r d) (z * d)`, at `q * d + r - round_grid q r d * d` = `1`
+      `round_grid q r d * d - (q * d + r)` = `0`, `q * d + r - z * d` = `0`, `z * d - (q * d + r)` = `0`, `round_grid q r d * d` = `0`, `round_grid q r d` = `0`, `z * d` = `1`, `q * d` = `0`, `z` = `1`, `r` = `1`, `d` = `3`, `compareN (2 * r) d` = `inl x5`, and 4 more terms. It knows nothing more about `z * d`, `compareN`, `d * z`
+
+found 1 error
