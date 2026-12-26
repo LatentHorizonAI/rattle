@@ -1,0 +1,21 @@
+{
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "mutant_elf_sha256": "866e1befa4d56e7912c0b417786b96b3c9d3de0c2e3bc97a2005c3df6cdffb61",
+  "cases": [
+    {
+      "label": "max-plus-one",
+      "frame_hex": "0100ffffffffffffffffffffffffffffffff0000010000000000000000000000000000",
+      "correct": "00",
+      "mutant": "010000000000000000000000000000000000"
+    },
+    {
+      "label": "max-times-two",
+      "frame_hex": "0300ffffffffffffffffffffffffffffffff0000020000000000000000000000000000",
+      "correct": "00",
+      "mutant": "0100fffeffffffffffffffffffffffffffff"
+    }
+  ],
+  "reason": "local helper contracts do not authenticate final emitted overflow branches; exact BigInt rejects unrepresentable result"
+}

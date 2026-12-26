@@ -1,0 +1,484 @@
+
+limb128.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009c30 <limb128::signed_add>:
+    9c30:	53                   	push   %rbx
+    9c31:	55                   	push   %rbp
+    9c32:	41 54                	push   %r12
+    9c34:	41 55                	push   %r13
+    9c36:	48 81 ec 18 01 00 00 	sub    $0x118,%rsp
+    9c3d:	4c 39 fc             	cmp    %r15,%rsp
+    9c40:	0f 8c ea 0f 00 00    	jl     ac30 <_overflow>
+    9c46:	48 89 7c 24 18       	mov    %rdi,0x18(%rsp)
+    9c4b:	48 89 74 24 20       	mov    %rsi,0x20(%rsp)
+    9c50:	48 89 54 24 28       	mov    %rdx,0x28(%rsp)
+    9c55:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    9c5a:	4c 89 44 24 38       	mov    %r8,0x38(%rsp)
+    9c5f:	4c 89 4c 24 40       	mov    %r9,0x40(%rsp)
+    9c64:	48 8b 84 24 40 01 00 	mov    0x140(%rsp),%rax
+    9c6b:	00 
+    9c6c:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    9c71:	48 8b 84 24 48 01 00 	mov    0x148(%rsp),%rax
+    9c78:	00 
+    9c79:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    9c7e:	48 8b 84 24 50 01 00 	mov    0x150(%rsp),%rax
+    9c85:	00 
+    9c86:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    9c8b:	48 8b 84 24 58 01 00 	mov    0x158(%rsp),%rax
+    9c92:	00 
+    9c93:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    9c98:	48 8b 84 24 60 01 00 	mov    0x160(%rsp),%rax
+    9c9f:	00 
+    9ca0:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    9ca5:	48 8b 84 24 68 01 00 	mov    0x168(%rsp),%rax
+    9cac:	00 
+    9cad:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    9cb2:	48 8b 84 24 70 01 00 	mov    0x170(%rsp),%rax
+    9cb9:	00 
+    9cba:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    9cbf:	48 8b 84 24 78 01 00 	mov    0x178(%rsp),%rax
+    9cc6:	00 
+    9cc7:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    9cce:	00 
+    9ccf:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    9cd6:	00 
+    9cd7:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    9cde:	00 
+    9cdf:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    9ce6:	00 
+    9ce7:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    9cee:	00 
+    9cef:	4c 8b ac 24 80 01 00 	mov    0x180(%rsp),%r13
+    9cf6:	00 
+    9cf7:	4c 8b a4 24 88 01 00 	mov    0x188(%rsp),%r12
+    9cfe:	00 
+    9cff:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    9d04:	48 3b 44 24 20       	cmp    0x20(%rsp),%rax
+    9d09:	0f 85 ac 01 00 00    	jne    9ebb <limb128::signed_add+0x28b>
+    9d0f:	48 8b 5c 24 28       	mov    0x28(%rsp),%rbx
+    9d14:	48 03 5c 24 68       	add    0x68(%rsp),%rbx
+    9d19:	8b c3                	mov    %ebx,%eax
+    9d1b:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9d21:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    9d28:	00 
+    9d29:	48 c1 eb 10          	shr    $0x10,%rbx
+    9d2d:	48 8b 6c 24 30       	mov    0x30(%rsp),%rbp
+    9d32:	48 03 6c 24 70       	add    0x70(%rsp),%rbp
+    9d37:	48 03 eb             	add    %rbx,%rbp
+    9d3a:	44 8b cd             	mov    %ebp,%r9d
+    9d3d:	41 81 e1 ff ff 00 00 	and    $0xffff,%r9d
+    9d44:	48 c1 ed 10          	shr    $0x10,%rbp
+    9d48:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+    9d4d:	48 03 5c 24 78       	add    0x78(%rsp),%rbx
+    9d52:	48 03 dd             	add    %rbp,%rbx
+    9d55:	44 8b c3             	mov    %ebx,%r8d
+    9d58:	41 81 e0 ff ff 00 00 	and    $0xffff,%r8d
+    9d5f:	48 c1 eb 10          	shr    $0x10,%rbx
+    9d63:	48 8b 6c 24 40       	mov    0x40(%rsp),%rbp
+    9d68:	48 03 ac 24 80 00 00 	add    0x80(%rsp),%rbp
+    9d6f:	00 
+    9d70:	48 03 eb             	add    %rbx,%rbp
+    9d73:	44 8b d5             	mov    %ebp,%r10d
+    9d76:	41 81 e2 ff ff 00 00 	and    $0xffff,%r10d
+    9d7d:	48 c1 ed 10          	shr    $0x10,%rbp
+    9d81:	48 8b 5c 24 48       	mov    0x48(%rsp),%rbx
+    9d86:	49 03 dd             	add    %r13,%rbx
+    9d89:	48 03 dd             	add    %rbp,%rbx
+    9d8c:	8b cb                	mov    %ebx,%ecx
+    9d8e:	81 e1 ff ff 00 00    	and    $0xffff,%ecx
+    9d94:	48 c1 eb 10          	shr    $0x10,%rbx
+    9d98:	48 8b 6c 24 50       	mov    0x50(%rsp),%rbp
+    9d9d:	49 03 ec             	add    %r12,%rbp
+    9da0:	48 03 eb             	add    %rbx,%rbp
+    9da3:	8b fd                	mov    %ebp,%edi
+    9da5:	81 e7 ff ff 00 00    	and    $0xffff,%edi
+    9dab:	48 c1 ed 10          	shr    $0x10,%rbp
+    9daf:	48 8b 5c 24 58       	mov    0x58(%rsp),%rbx
+    9db4:	48 03 9c 24 98 00 00 	add    0x98(%rsp),%rbx
+    9dbb:	00 
+    9dbc:	48 03 dd             	add    %rbp,%rbx
+    9dbf:	8b d3                	mov    %ebx,%edx
+    9dc1:	81 e2 ff ff 00 00    	and    $0xffff,%edx
+    9dc7:	48 c1 eb 10          	shr    $0x10,%rbx
+    9dcb:	48 8b 6c 24 60       	mov    0x60(%rsp),%rbp
+    9dd0:	48 03 ac 24 88 00 00 	add    0x88(%rsp),%rbp
+    9dd7:	00 
+    9dd8:	48 03 eb             	add    %rbx,%rbp
+    9ddb:	8b f5                	mov    %ebp,%esi
+    9ddd:	81 e6 ff ff 00 00    	and    $0xffff,%esi
+    9de3:	48 c1 ed 10          	shr    $0x10,%rbp
+    9de7:	48 85 ed             	test   %rbp,%rbp
+    9dea:	0f 84 87 00 00 00    	je     9e77 <limb128::signed_add+0x247>
+    9df0:	4c 89 8c 24 a0 00 00 	mov    %r9,0xa0(%rsp)
+    9df7:	00 
+    9df8:	4c 89 84 24 a8 00 00 	mov    %r8,0xa8(%rsp)
+    9dff:	00 
+    9e00:	4c 89 94 24 b0 00 00 	mov    %r10,0xb0(%rsp)
+    9e07:	00 
+    9e08:	48 89 8c 24 b8 00 00 	mov    %rcx,0xb8(%rsp)
+    9e0f:	00 
+    9e10:	48 89 bc 24 c0 00 00 	mov    %rdi,0xc0(%rsp)
+    9e17:	00 
+    9e18:	48 89 94 24 c8 00 00 	mov    %rdx,0xc8(%rsp)
+    9e1f:	00 
+    9e20:	48 89 b4 24 d0 00 00 	mov    %rsi,0xd0(%rsp)
+    9e27:	00 
+    9e28:	33 ff                	xor    %edi,%edi
+    9e2a:	e8 d1 05 00 00       	call   a400 <limb128::putchar::adapter>
+    9e2f:	4c 8b 8c 24 a0 00 00 	mov    0xa0(%rsp),%r9
+    9e36:	00 
+    9e37:	4c 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%r8
+    9e3e:	00 
+    9e3f:	4c 8b 94 24 b0 00 00 	mov    0xb0(%rsp),%r10
+    9e46:	00 
+    9e47:	48 8b 8c 24 b8 00 00 	mov    0xb8(%rsp),%rcx
+    9e4e:	00 
+    9e4f:	48 8b bc 24 c0 00 00 	mov    0xc0(%rsp),%rdi
+    9e56:	00 
+    9e57:	48 8b 94 24 c8 00 00 	mov    0xc8(%rsp),%rdx
+    9e5e:	00 
+    9e5f:	48 8b b4 24 d0 00 00 	mov    0xd0(%rsp),%rsi
+    9e66:	00 
+    9e67:	33 c0                	xor    %eax,%eax
+    9e69:	48 81 c4 18 01 00 00 	add    $0x118,%rsp
+    9e70:	41 5d                	pop    %r13
+    9e72:	41 5c                	pop    %r12
+    9e74:	5d                   	pop    %rbp
+    9e75:	5b                   	pop    %rbx
+    9e76:	c3                   	ret
+    9e77:	48 89 3c 24          	mov    %rdi,(%rsp)
+    9e7b:	48 89 54 24 08       	mov    %rdx,0x8(%rsp)
+    9e80:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+    9e85:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+    9e8a:	48 8b b4 24 90 00 00 	mov    0x90(%rsp),%rsi
+    9e91:	00 
+    9e92:	49 8b d1             	mov    %r9,%rdx
+    9e95:	4c 8b c9             	mov    %rcx,%r9
+    9e98:	49 8b c8             	mov    %r8,%rcx
+    9e9b:	4d 8b c2             	mov    %r10,%r8
+    9e9e:	e8 fd fb ff ff       	call   9aa0 <limb128::emit>
+    9ea3:	4c 8b d0             	mov    %rax,%r10
+    9ea6:	45 0f b6 d2          	movzbl %r10b,%r10d
+    9eaa:	49 8b c2             	mov    %r10,%rax
+    9ead:	48 81 c4 18 01 00 00 	add    $0x118,%rsp
+    9eb4:	41 5d                	pop    %r13
+    9eb6:	41 5c                	pop    %r12
+    9eb8:	5d                   	pop    %rbp
+    9eb9:	5b                   	pop    %rbx
+    9eba:	c3                   	ret
+    9ebb:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    9ec0:	48 3b 84 24 88 00 00 	cmp    0x88(%rsp),%rax
+    9ec7:	00 
+    9ec8:	0f 82 f8 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9ece:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    9ed5:	00 
+    9ed6:	48 3b 44 24 60       	cmp    0x60(%rsp),%rax
+    9edb:	0f 82 be 00 00 00    	jb     9f9f <limb128::signed_add+0x36f>
+    9ee1:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    9ee6:	48 3b 84 24 98 00 00 	cmp    0x98(%rsp),%rax
+    9eed:	00 
+    9eee:	0f 82 d2 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9ef4:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    9efb:	00 
+    9efc:	48 3b 44 24 58       	cmp    0x58(%rsp),%rax
+    9f01:	0f 82 98 00 00 00    	jb     9f9f <limb128::signed_add+0x36f>
+    9f07:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    9f0c:	49 3b c4             	cmp    %r12,%rax
+    9f0f:	0f 82 b1 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f15:	4c 3b 64 24 50       	cmp    0x50(%rsp),%r12
+    9f1a:	0f 82 7f 00 00 00    	jb     9f9f <limb128::signed_add+0x36f>
+    9f20:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    9f25:	49 3b c5             	cmp    %r13,%rax
+    9f28:	0f 82 98 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f2e:	4c 3b 6c 24 48       	cmp    0x48(%rsp),%r13
+    9f33:	72 6a                	jb     9f9f <limb128::signed_add+0x36f>
+    9f35:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    9f3a:	48 3b 84 24 80 00 00 	cmp    0x80(%rsp),%rax
+    9f41:	00 
+    9f42:	0f 82 7e 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f48:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    9f4f:	00 
+    9f50:	48 3b 44 24 40       	cmp    0x40(%rsp),%rax
+    9f55:	72 48                	jb     9f9f <limb128::signed_add+0x36f>
+    9f57:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    9f5c:	48 3b 44 24 78       	cmp    0x78(%rsp),%rax
+    9f61:	0f 82 5f 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f67:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    9f6c:	48 3b 44 24 38       	cmp    0x38(%rsp),%rax
+    9f71:	72 2c                	jb     9f9f <limb128::signed_add+0x36f>
+    9f73:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    9f78:	48 3b 44 24 70       	cmp    0x70(%rsp),%rax
+    9f7d:	0f 82 43 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f83:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    9f88:	48 3b 44 24 30       	cmp    0x30(%rsp),%rax
+    9f8d:	72 10                	jb     9f9f <limb128::signed_add+0x36f>
+    9f8f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    9f94:	48 3b 44 24 68       	cmp    0x68(%rsp),%rax
+    9f99:	0f 82 27 02 00 00    	jb     a1c6 <limb128::signed_add+0x596>
+    9f9f:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    9fa4:	48 8d 88 00 00 01 00 	lea    0x10000(%rax),%rcx
+    9fab:	48 2b 4c 24 68       	sub    0x68(%rsp),%rcx
+    9fb0:	8b c1                	mov    %ecx,%eax
+    9fb2:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9fb8:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    9fbf:	00 
+    9fc0:	48 c1 e9 10          	shr    $0x10,%rcx
+    9fc4:	b8 01 00 00 00       	mov    $0x1,%eax
+    9fc9:	48 2b c1             	sub    %rcx,%rax
+    9fcc:	48 8b c8             	mov    %rax,%rcx
+    9fcf:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    9fd4:	48 8d 90 00 00 01 00 	lea    0x10000(%rax),%rdx
+    9fdb:	48 03 4c 24 70       	add    0x70(%rsp),%rcx
+    9fe0:	48 2b d1             	sub    %rcx,%rdx
+    9fe3:	8b ca                	mov    %edx,%ecx
+    9fe5:	81 e1 ff ff 00 00    	and    $0xffff,%ecx
+    9feb:	48 c1 ea 10          	shr    $0x10,%rdx
+    9fef:	b8 01 00 00 00       	mov    $0x1,%eax
+    9ff4:	48 2b c2             	sub    %rdx,%rax
+    9ff7:	48 8b d0             	mov    %rax,%rdx
+    9ffa:	48 8b 44 24 38       	mov    0x38(%rsp),%rax
+    9fff:	48 8d b8 00 00 01 00 	lea    0x10000(%rax),%rdi
+    a006:	48 03 54 24 78       	add    0x78(%rsp),%rdx
+    a00b:	48 2b fa             	sub    %rdx,%rdi
+    a00e:	8b d7                	mov    %edi,%edx
+    a010:	81 e2 ff ff 00 00    	and    $0xffff,%edx
+    a016:	48 c1 ef 10          	shr    $0x10,%rdi
+    a01a:	b8 01 00 00 00       	mov    $0x1,%eax
+    a01f:	48 2b c7             	sub    %rdi,%rax
+    a022:	48 8b f8             	mov    %rax,%rdi
+    a025:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    a02a:	4c 8d 80 00 00 01 00 	lea    0x10000(%rax),%r8
+    a031:	48 03 bc 24 80 00 00 	add    0x80(%rsp),%rdi
+    a038:	00 
+    a039:	4c 2b c7             	sub    %rdi,%r8
+    a03c:	41 8b f8             	mov    %r8d,%edi
+    a03f:	81 e7 ff ff 00 00    	and    $0xffff,%edi
+    a045:	49 c1 e8 10          	shr    $0x10,%r8
+    a049:	b8 01 00 00 00       	mov    $0x1,%eax
+    a04e:	49 2b c0             	sub    %r8,%rax
+    a051:	4c 8b c0             	mov    %rax,%r8
+    a054:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    a059:	4c 8d 88 00 00 01 00 	lea    0x10000(%rax),%r9
+    a060:	4d 03 c5             	add    %r13,%r8
+    a063:	4d 2b c8             	sub    %r8,%r9
+    a066:	45 8b c1             	mov    %r9d,%r8d
+    a069:	41 81 e0 ff ff 00 00 	and    $0xffff,%r8d
+    a070:	49 c1 e9 10          	shr    $0x10,%r9
+    a074:	b8 01 00 00 00       	mov    $0x1,%eax
+    a079:	49 2b c1             	sub    %r9,%rax
+    a07c:	4c 8b c8             	mov    %rax,%r9
+    a07f:	48 8b 44 24 50       	mov    0x50(%rsp),%rax
+    a084:	4c 8d 90 00 00 01 00 	lea    0x10000(%rax),%r10
+    a08b:	4d 03 cc             	add    %r12,%r9
+    a08e:	4d 2b d1             	sub    %r9,%r10
+    a091:	45 8b ca             	mov    %r10d,%r9d
+    a094:	41 81 e1 ff ff 00 00 	and    $0xffff,%r9d
+    a09b:	49 c1 ea 10          	shr    $0x10,%r10
+    a09f:	b8 01 00 00 00       	mov    $0x1,%eax
+    a0a4:	49 2b c2             	sub    %r10,%rax
+    a0a7:	4c 8b d0             	mov    %rax,%r10
+    a0aa:	48 8b 44 24 58       	mov    0x58(%rsp),%rax
+    a0af:	48 8d 98 00 00 01 00 	lea    0x10000(%rax),%rbx
+    a0b6:	4c 03 94 24 98 00 00 	add    0x98(%rsp),%r10
+    a0bd:	00 
+    a0be:	49 2b da             	sub    %r10,%rbx
+    a0c1:	44 8b d3             	mov    %ebx,%r10d
+    a0c4:	41 81 e2 ff ff 00 00 	and    $0xffff,%r10d
+    a0cb:	48 c1 eb 10          	shr    $0x10,%rbx
+    a0cf:	b8 01 00 00 00       	mov    $0x1,%eax
+    a0d4:	48 2b c3             	sub    %rbx,%rax
+    a0d7:	48 8b d8             	mov    %rax,%rbx
+    a0da:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    a0df:	48 8d a8 00 00 01 00 	lea    0x10000(%rax),%rbp
+    a0e6:	48 03 9c 24 88 00 00 	add    0x88(%rsp),%rbx
+    a0ed:	00 
+    a0ee:	48 2b eb             	sub    %rbx,%rbp
+    a0f1:	8b f5                	mov    %ebp,%esi
+    a0f3:	81 e6 ff ff 00 00    	and    $0xffff,%esi
+    a0f9:	48 c1 ed 10          	shr    $0x10,%rbp
+    a0fd:	bb 01 00 00 00       	mov    $0x1,%ebx
+    a102:	48 2b dd             	sub    %rbp,%rbx
+    a105:	48 85 db             	test   %rbx,%rbx
+    a108:	74 7b                	je     a185 <limb128::signed_add+0x555>
+    a10a:	48 89 8c 24 e0 00 00 	mov    %rcx,0xe0(%rsp)
+    a111:	00 
+    a112:	48 89 94 24 e8 00 00 	mov    %rdx,0xe8(%rsp)
+    a119:	00 
+    a11a:	48 89 bc 24 f0 00 00 	mov    %rdi,0xf0(%rsp)
+    a121:	00 
+    a122:	4c 89 84 24 f8 00 00 	mov    %r8,0xf8(%rsp)
+    a129:	00 
+    a12a:	4c 89 8c 24 00 01 00 	mov    %r9,0x100(%rsp)
+    a131:	00 
+    a132:	4c 89 94 24 08 01 00 	mov    %r10,0x108(%rsp)
+    a139:	00 
+    a13a:	48 89 b4 24 10 01 00 	mov    %rsi,0x110(%rsp)
+    a141:	00 
+    a142:	33 ff                	xor    %edi,%edi
+    a144:	e8 b7 02 00 00       	call   a400 <limb128::putchar::adapter>
+    a149:	48 8b 8c 24 e0 00 00 	mov    0xe0(%rsp),%rcx
+    a150:	00 
+    a151:	48 8b 94 24 e8 00 00 	mov    0xe8(%rsp),%rdx
+    a158:	00 
+    a159:	48 8b bc 24 f0 00 00 	mov    0xf0(%rsp),%rdi
+    a160:	00 
+    a161:	4c 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%r8
+    a168:	00 
+    a169:	4c 8b 8c 24 00 01 00 	mov    0x100(%rsp),%r9
+    a170:	00 
+    a171:	4c 8b 94 24 08 01 00 	mov    0x108(%rsp),%r10
+    a178:	00 
+    a179:	48 8b b4 24 10 01 00 	mov    0x110(%rsp),%rsi
+    a180:	00 
+    a181:	33 db                	xor    %ebx,%ebx
+    a183:	eb 30                	jmp    a1b5 <limb128::signed_add+0x585>
+    a185:	4c 89 0c 24          	mov    %r9,(%rsp)
+    a189:	4c 89 54 24 08       	mov    %r10,0x8(%rsp)
+    a18e:	48 89 74 24 10       	mov    %rsi,0x10(%rsp)
+    a193:	48 8b b4 24 d8 00 00 	mov    0xd8(%rsp),%rsi
+    a19a:	00 
+    a19b:	4d 8b c8             	mov    %r8,%r9
+    a19e:	4c 8b c7             	mov    %rdi,%r8
+    a1a1:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+    a1a6:	48 87 d1             	xchg   %rdx,%rcx
+    a1a9:	e8 f2 f8 ff ff       	call   9aa0 <limb128::emit>
+    a1ae:	4c 8b d0             	mov    %rax,%r10
+    a1b1:	41 0f b6 da          	movzbl %r10b,%ebx
+    a1b5:	48 8b c3             	mov    %rbx,%rax
+    a1b8:	48 81 c4 18 01 00 00 	add    $0x118,%rsp
+    a1bf:	41 5d                	pop    %r13
+    a1c1:	41 5c                	pop    %r12
+    a1c3:	5d                   	pop    %rbp
+    a1c4:	5b                   	pop    %rbx
+    a1c5:	c3                   	ret
+    a1c6:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    a1cb:	48 8d 88 00 00 01 00 	lea    0x10000(%rax),%rcx
+    a1d2:	48 2b 4c 24 28       	sub    0x28(%rsp),%rcx
+    a1d7:	8b f1                	mov    %ecx,%esi
+    a1d9:	81 e6 ff ff 00 00    	and    $0xffff,%esi
+    a1df:	48 c1 e9 10          	shr    $0x10,%rcx
+    a1e3:	b8 01 00 00 00       	mov    $0x1,%eax
+    a1e8:	48 2b c1             	sub    %rcx,%rax
+    a1eb:	48 8b c8             	mov    %rax,%rcx
+    a1ee:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    a1f3:	48 8d 90 00 00 01 00 	lea    0x10000(%rax),%rdx
+    a1fa:	48 03 4c 24 30       	add    0x30(%rsp),%rcx
+    a1ff:	48 2b d1             	sub    %rcx,%rdx
+    a202:	8b ca                	mov    %edx,%ecx
+    a204:	81 e1 ff ff 00 00    	and    $0xffff,%ecx
+    a20a:	48 c1 ea 10          	shr    $0x10,%rdx
+    a20e:	b8 01 00 00 00       	mov    $0x1,%eax
+    a213:	48 2b c2             	sub    %rdx,%rax
+    a216:	48 8b d0             	mov    %rax,%rdx
+    a219:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    a21e:	48 8d b8 00 00 01 00 	lea    0x10000(%rax),%rdi
+    a225:	48 03 54 24 38       	add    0x38(%rsp),%rdx
+    a22a:	48 2b fa             	sub    %rdx,%rdi
+    a22d:	8b d7                	mov    %edi,%edx
+    a22f:	81 e2 ff ff 00 00    	and    $0xffff,%edx
+    a235:	48 c1 ef 10          	shr    $0x10,%rdi
+    a239:	b8 01 00 00 00       	mov    $0x1,%eax
+    a23e:	48 2b c7             	sub    %rdi,%rax
+    a241:	48 8b f8             	mov    %rax,%rdi
+    a244:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    a24b:	00 
+    a24c:	4c 8d 80 00 00 01 00 	lea    0x10000(%rax),%r8
+    a253:	48 03 7c 24 40       	add    0x40(%rsp),%rdi
+    a258:	4c 2b c7             	sub    %rdi,%r8
+    a25b:	41 8b f8             	mov    %r8d,%edi
+    a25e:	81 e7 ff ff 00 00    	and    $0xffff,%edi
+    a264:	49 c1 e8 10          	shr    $0x10,%r8
+    a268:	b8 01 00 00 00       	mov    $0x1,%eax
+    a26d:	49 2b c0             	sub    %r8,%rax
+    a270:	4c 8b c0             	mov    %rax,%r8
+    a273:	4d 8d ad 00 00 01 00 	lea    0x10000(%r13),%r13
+    a27a:	4c 03 44 24 48       	add    0x48(%rsp),%r8
+    a27f:	4d 2b e8             	sub    %r8,%r13
+    a282:	41 8b dd             	mov    %r13d,%ebx
+    a285:	81 e3 ff ff 00 00    	and    $0xffff,%ebx
+    a28b:	49 c1 ed 10          	shr    $0x10,%r13
+    a28f:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    a295:	4d 2b c5             	sub    %r13,%r8
+    a298:	4d 8d a4 24 00 00 01 	lea    0x10000(%r12),%r12
+    a29f:	00 
+    a2a0:	4c 03 44 24 50       	add    0x50(%rsp),%r8
+    a2a5:	4d 2b e0             	sub    %r8,%r12
+    a2a8:	41 8b ec             	mov    %r12d,%ebp
+    a2ab:	81 e5 ff ff 00 00    	and    $0xffff,%ebp
+    a2b1:	49 c1 ec 10          	shr    $0x10,%r12
+    a2b5:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    a2bb:	4d 2b c4             	sub    %r12,%r8
+    a2be:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    a2c5:	00 
+    a2c6:	4c 8d 88 00 00 01 00 	lea    0x10000(%rax),%r9
+    a2cd:	4c 03 44 24 58       	add    0x58(%rsp),%r8
+    a2d2:	4d 2b c8             	sub    %r8,%r9
+    a2d5:	45 8b e1             	mov    %r9d,%r12d
+    a2d8:	41 81 e4 ff ff 00 00 	and    $0xffff,%r12d
+    a2df:	49 c1 e9 10          	shr    $0x10,%r9
+    a2e3:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    a2e9:	4d 2b c1             	sub    %r9,%r8
+    a2ec:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    a2f3:	00 
+    a2f4:	4c 8d 88 00 00 01 00 	lea    0x10000(%rax),%r9
+    a2fb:	4c 03 44 24 60       	add    0x60(%rsp),%r8
+    a300:	4d 2b c8             	sub    %r8,%r9
+    a303:	45 8b e9             	mov    %r9d,%r13d
+    a306:	41 81 e5 ff ff 00 00 	and    $0xffff,%r13d
+    a30d:	49 c1 e9 10          	shr    $0x10,%r9
+    a311:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    a317:	4d 2b c1             	sub    %r9,%r8
+    a31a:	4d 85 c0             	test   %r8,%r8
+    a31d:	74 4c                	je     a36b <limb128::signed_add+0x73b>
+    a31f:	48 89 b4 24 90 00 00 	mov    %rsi,0x90(%rsp)
+    a326:	00 
+    a327:	48 89 8c 24 a0 00 00 	mov    %rcx,0xa0(%rsp)
+    a32e:	00 
+    a32f:	48 89 94 24 a8 00 00 	mov    %rdx,0xa8(%rsp)
+    a336:	00 
+    a337:	48 89 bc 24 b0 00 00 	mov    %rdi,0xb0(%rsp)
+    a33e:	00 
+    a33f:	33 ff                	xor    %edi,%edi
+    a341:	e8 ba 00 00 00       	call   a400 <limb128::putchar::adapter>
+    a346:	48 8b b4 24 90 00 00 	mov    0x90(%rsp),%rsi
+    a34d:	00 
+    a34e:	48 8b 8c 24 a0 00 00 	mov    0xa0(%rsp),%rcx
+    a355:	00 
+    a356:	48 8b 94 24 a8 00 00 	mov    0xa8(%rsp),%rdx
+    a35d:	00 
+    a35e:	48 8b bc 24 b0 00 00 	mov    0xb0(%rsp),%rdi
+    a365:	00 
+    a366:	45 33 c0             	xor    %r8d,%r8d
+    a369:	eb 28                	jmp    a393 <limb128::signed_add+0x763>
+    a36b:	48 89 2c 24          	mov    %rbp,(%rsp)
+    a36f:	4c 89 64 24 08       	mov    %r12,0x8(%rsp)
+    a374:	4c 89 6c 24 10       	mov    %r13,0x10(%rsp)
+    a379:	4c 8b c7             	mov    %rdi,%r8
+    a37c:	4c 8b cb             	mov    %rbx,%r9
+    a37f:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+    a384:	48 87 d1             	xchg   %rdx,%rcx
+    a387:	e8 14 f7 ff ff       	call   9aa0 <limb128::emit>
+    a38c:	4c 8b d0             	mov    %rax,%r10
+    a38f:	45 0f b6 c2          	movzbl %r10b,%r8d
+    a393:	49 8b c0             	mov    %r8,%rax
+    a396:	48 81 c4 18 01 00 00 	add    $0x118,%rsp
+    a39d:	41 5d                	pop    %r13
+    a39f:	41 5c                	pop    %r12
+    a3a1:	5d                   	pop    %rbp
+    a3a2:	5b                   	pop    %rbx
+    a3a3:	c3                   	ret

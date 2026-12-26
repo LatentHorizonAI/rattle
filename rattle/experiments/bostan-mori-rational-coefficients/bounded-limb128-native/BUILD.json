@@ -1,0 +1,37 @@
+{
+  "hashes": {
+    "limb128.rt": "50b1c3dce9f38761731f6d9e43fee33339f1d782dbcd92fa80a2561f5499165a",
+    "limb128.elf": "18592668222ee04f327855d70680af39765db5675de04f67eacff68cf1a0fb2c",
+    "limb128.theorem": "cf46dcc723a25ac35ebbcf1a7282bd64d63efb1d788d6a9ddea006cffbc7af6e",
+    "limb128.typing": "764455cd39937dff4649f0514f480d6d76f6fefa8dfe08bd5be7534d0452a04b",
+    "initial-qualified.rt": "b9057fc6d49a2928bcfa033e356488da378421da2853c50ad5642a0eca43aa14",
+    "initial-qualified.elf": "18592668222ee04f327855d70680af39765db5675de04f67eacff68cf1a0fb2c",
+    "oracle.py": "047ede86f161a890837993676028778eb513fc98cff0dfab1aa47634795cc691",
+    "oracle-first.py": "55ad27e32a3019027466e455d8970341de72ae5d49c7721dcb0355e5c6d3a0fc",
+    "frames.json": "ba44a3cf99890eafd85d5175ac586266fe325231c83368f1743992b25573e983",
+    "oracle.json": "c2035fcef2a69f6617e7ae7ba5ffe1ed8fd05f1824776cabbc1260dc27849550",
+    "targeted-membership.json": "5740ed0670ac268f5a191818d4c62816abe5a618cd3b90048e54701705a1b3b6",
+    "semantic-overflow/limb128.elf": "866e1befa4d56e7912c0b417786b96b3c9d3de0c2e3bc97a2005c3df6cdffb61"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "carry": 1,
+    "borrow": 1,
+    "limb-product": 1,
+    "compare-high": 1,
+    "column-seven": 1
+  },
+  "semantic_overflow_local": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "independent_oracle": "rejected wrapped addition and multiplication"
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}

@@ -1,0 +1,319 @@
+
+limb128.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009000 <limb128::main>:
+    9000:	55                   	push   %rbp
+    9001:	41 54                	push   %r12
+    9003:	41 55                	push   %r13
+    9005:	48 81 ec f0 00 00 00 	sub    $0xf0,%rsp
+    900c:	4c 39 fc             	cmp    %r15,%rsp
+    900f:	0f 8c 1b 1c 00 00    	jl     ac30 <_overflow>
+    9015:	e8 96 13 00 00       	call   a3b0 <limb128::getchar::adapter>
+    901a:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    901f:	e8 8c 13 00 00       	call   a3b0 <limb128::getchar::adapter>
+    9024:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    9029:	8b 44 24 68          	mov    0x68(%rsp),%eax
+    902d:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    9032:	e8 d9 04 00 00       	call   9510 <limb128::read16>
+    9037:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    903c:	e8 cf 04 00 00       	call   9510 <limb128::read16>
+    9041:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    9048:	00 
+    9049:	e8 c2 04 00 00       	call   9510 <limb128::read16>
+    904e:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    9055:	00 
+    9056:	e8 b5 04 00 00       	call   9510 <limb128::read16>
+    905b:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    9062:	00 
+    9063:	e8 a8 04 00 00       	call   9510 <limb128::read16>
+    9068:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    906f:	00 
+    9070:	e8 9b 04 00 00       	call   9510 <limb128::read16>
+    9075:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    907c:	00 
+    907d:	e8 8e 04 00 00       	call   9510 <limb128::read16>
+    9082:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    9089:	00 
+    908a:	e8 81 04 00 00       	call   9510 <limb128::read16>
+    908f:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    9096:	00 
+    9097:	e8 14 13 00 00       	call   a3b0 <limb128::getchar::adapter>
+    909c:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    90a3:	00 
+    90a4:	8b 84 24 b8 00 00 00 	mov    0xb8(%rsp),%eax
+    90ab:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    90b2:	00 
+    90b3:	e8 58 04 00 00       	call   9510 <limb128::read16>
+    90b8:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    90bf:	00 
+    90c0:	e8 4b 04 00 00       	call   9510 <limb128::read16>
+    90c5:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    90cc:	00 
+    90cd:	e8 3e 04 00 00       	call   9510 <limb128::read16>
+    90d2:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    90d9:	00 
+    90da:	e8 31 04 00 00       	call   9510 <limb128::read16>
+    90df:	48 89 84 24 e0 00 00 	mov    %rax,0xe0(%rsp)
+    90e6:	00 
+    90e7:	e8 24 04 00 00       	call   9510 <limb128::read16>
+    90ec:	4c 8b e8             	mov    %rax,%r13
+    90ef:	e8 1c 04 00 00       	call   9510 <limb128::read16>
+    90f4:	4c 8b e0             	mov    %rax,%r12
+    90f7:	e8 14 04 00 00       	call   9510 <limb128::read16>
+    90fc:	48 8b e8             	mov    %rax,%rbp
+    90ff:	e8 0c 04 00 00       	call   9510 <limb128::read16>
+    9104:	4c 8b d0             	mov    %rax,%r10
+    9107:	83 7c 24 60 01       	cmpl   $0x1,0x60(%rsp)
+    910c:	0f 82 39 01 00 00    	jb     924b <limb128::main+0x24b>
+    9112:	83 7c 24 60 03       	cmpl   $0x3,0x60(%rsp)
+    9117:	0f 87 2e 01 00 00    	ja     924b <limb128::main+0x24b>
+    911d:	83 7c 24 68 01       	cmpl   $0x1,0x68(%rsp)
+    9122:	0f 87 23 01 00 00    	ja     924b <limb128::main+0x24b>
+    9128:	83 bc 24 b8 00 00 00 	cmpl   $0x1,0xb8(%rsp)
+    912f:	01 
+    9130:	0f 87 15 01 00 00    	ja     924b <limb128::main+0x24b>
+    9136:	48 81 7c 24 78 ff ff 	cmpq   $0xffff,0x78(%rsp)
+    913d:	00 00 
+    913f:	0f 87 06 01 00 00    	ja     924b <limb128::main+0x24b>
+    9145:	48 81 bc 24 80 00 00 	cmpq   $0xffff,0x80(%rsp)
+    914c:	00 ff ff 00 00 
+    9151:	0f 87 f4 00 00 00    	ja     924b <limb128::main+0x24b>
+    9157:	48 81 bc 24 88 00 00 	cmpq   $0xffff,0x88(%rsp)
+    915e:	00 ff ff 00 00 
+    9163:	0f 87 e2 00 00 00    	ja     924b <limb128::main+0x24b>
+    9169:	48 81 bc 24 90 00 00 	cmpq   $0xffff,0x90(%rsp)
+    9170:	00 ff ff 00 00 
+    9175:	0f 87 d0 00 00 00    	ja     924b <limb128::main+0x24b>
+    917b:	48 81 bc 24 98 00 00 	cmpq   $0xffff,0x98(%rsp)
+    9182:	00 ff ff 00 00 
+    9187:	0f 87 be 00 00 00    	ja     924b <limb128::main+0x24b>
+    918d:	48 81 bc 24 a0 00 00 	cmpq   $0xffff,0xa0(%rsp)
+    9194:	00 ff ff 00 00 
+    9199:	0f 87 ac 00 00 00    	ja     924b <limb128::main+0x24b>
+    919f:	48 81 bc 24 a8 00 00 	cmpq   $0xffff,0xa8(%rsp)
+    91a6:	00 ff ff 00 00 
+    91ab:	0f 87 9a 00 00 00    	ja     924b <limb128::main+0x24b>
+    91b1:	48 81 bc 24 b0 00 00 	cmpq   $0xffff,0xb0(%rsp)
+    91b8:	00 ff ff 00 00 
+    91bd:	0f 87 88 00 00 00    	ja     924b <limb128::main+0x24b>
+    91c3:	48 81 bc 24 c8 00 00 	cmpq   $0xffff,0xc8(%rsp)
+    91ca:	00 ff ff 00 00 
+    91cf:	0f 87 76 00 00 00    	ja     924b <limb128::main+0x24b>
+    91d5:	48 81 bc 24 d0 00 00 	cmpq   $0xffff,0xd0(%rsp)
+    91dc:	00 ff ff 00 00 
+    91e1:	0f 87 64 00 00 00    	ja     924b <limb128::main+0x24b>
+    91e7:	48 81 bc 24 d8 00 00 	cmpq   $0xffff,0xd8(%rsp)
+    91ee:	00 ff ff 00 00 
+    91f3:	0f 87 52 00 00 00    	ja     924b <limb128::main+0x24b>
+    91f9:	48 81 bc 24 e0 00 00 	cmpq   $0xffff,0xe0(%rsp)
+    9200:	00 ff ff 00 00 
+    9205:	77 44                	ja     924b <limb128::main+0x24b>
+    9207:	49 81 fd ff ff 00 00 	cmp    $0xffff,%r13
+    920e:	77 3b                	ja     924b <limb128::main+0x24b>
+    9210:	49 81 fc ff ff 00 00 	cmp    $0xffff,%r12
+    9217:	77 32                	ja     924b <limb128::main+0x24b>
+    9219:	48 81 fd ff ff 00 00 	cmp    $0xffff,%rbp
+    9220:	77 29                	ja     924b <limb128::main+0x24b>
+    9222:	49 81 fa ff ff 00 00 	cmp    $0xffff,%r10
+    9229:	77 20                	ja     924b <limb128::main+0x24b>
+    922b:	4c 89 94 24 e8 00 00 	mov    %r10,0xe8(%rsp)
+    9232:	00 
+    9233:	e8 78 11 00 00       	call   a3b0 <limb128::getchar::adapter>
+    9238:	48 8b c8             	mov    %rax,%rcx
+    923b:	4c 8b 94 24 e8 00 00 	mov    0xe8(%rsp),%r10
+    9242:	00 
+    9243:	81 f9 00 01 00 00    	cmp    $0x100,%ecx
+    9249:	73 26                	jae    9271 <limb128::main+0x271>
+    924b:	4c 89 94 24 e8 00 00 	mov    %r10,0xe8(%rsp)
+    9252:	00 
+    9253:	33 ff                	xor    %edi,%edi
+    9255:	e8 a6 11 00 00       	call   a400 <limb128::putchar::adapter>
+    925a:	4c 8b 94 24 e8 00 00 	mov    0xe8(%rsp),%r10
+    9261:	00 
+    9262:	33 c0                	xor    %eax,%eax
+    9264:	48 81 c4 f0 00 00 00 	add    $0xf0,%rsp
+    926b:	41 5d                	pop    %r13
+    926d:	41 5c                	pop    %r12
+    926f:	5d                   	pop    %rbp
+    9270:	c3                   	ret
+    9271:	83 7c 24 68 01       	cmpl   $0x1,0x68(%rsp)
+    9276:	0f 85 61 00 00 00    	jne    92dd <limb128::main+0x2dd>
+    927c:	48 83 7c 24 78 00    	cmpq   $0x0,0x78(%rsp)
+    9282:	0f 85 55 00 00 00    	jne    92dd <limb128::main+0x2dd>
+    9288:	48 83 bc 24 80 00 00 	cmpq   $0x0,0x80(%rsp)
+    928f:	00 00 
+    9291:	0f 85 46 00 00 00    	jne    92dd <limb128::main+0x2dd>
+    9297:	48 83 bc 24 88 00 00 	cmpq   $0x0,0x88(%rsp)
+    929e:	00 00 
+    92a0:	75 3b                	jne    92dd <limb128::main+0x2dd>
+    92a2:	48 83 bc 24 90 00 00 	cmpq   $0x0,0x90(%rsp)
+    92a9:	00 00 
+    92ab:	75 30                	jne    92dd <limb128::main+0x2dd>
+    92ad:	48 83 bc 24 98 00 00 	cmpq   $0x0,0x98(%rsp)
+    92b4:	00 00 
+    92b6:	75 25                	jne    92dd <limb128::main+0x2dd>
+    92b8:	48 83 bc 24 a0 00 00 	cmpq   $0x0,0xa0(%rsp)
+    92bf:	00 00 
+    92c1:	75 1a                	jne    92dd <limb128::main+0x2dd>
+    92c3:	48 83 bc 24 a8 00 00 	cmpq   $0x0,0xa8(%rsp)
+    92ca:	00 00 
+    92cc:	75 0f                	jne    92dd <limb128::main+0x2dd>
+    92ce:	48 83 bc 24 b0 00 00 	cmpq   $0x0,0xb0(%rsp)
+    92d5:	00 00 
+    92d7:	0f 84 56 00 00 00    	je     9333 <limb128::main+0x333>
+    92dd:	83 bc 24 b8 00 00 00 	cmpl   $0x1,0xb8(%rsp)
+    92e4:	01 
+    92e5:	0f 85 6e 00 00 00    	jne    9359 <limb128::main+0x359>
+    92eb:	48 83 bc 24 c8 00 00 	cmpq   $0x0,0xc8(%rsp)
+    92f2:	00 00 
+    92f4:	0f 85 5f 00 00 00    	jne    9359 <limb128::main+0x359>
+    92fa:	48 83 bc 24 d0 00 00 	cmpq   $0x0,0xd0(%rsp)
+    9301:	00 00 
+    9303:	0f 85 50 00 00 00    	jne    9359 <limb128::main+0x359>
+    9309:	48 83 bc 24 d8 00 00 	cmpq   $0x0,0xd8(%rsp)
+    9310:	00 00 
+    9312:	75 45                	jne    9359 <limb128::main+0x359>
+    9314:	48 83 bc 24 e0 00 00 	cmpq   $0x0,0xe0(%rsp)
+    931b:	00 00 
+    931d:	75 3a                	jne    9359 <limb128::main+0x359>
+    931f:	4d 85 ed             	test   %r13,%r13
+    9322:	75 35                	jne    9359 <limb128::main+0x359>
+    9324:	4d 85 e4             	test   %r12,%r12
+    9327:	75 30                	jne    9359 <limb128::main+0x359>
+    9329:	48 85 ed             	test   %rbp,%rbp
+    932c:	75 2b                	jne    9359 <limb128::main+0x359>
+    932e:	4d 85 d2             	test   %r10,%r10
+    9331:	75 26                	jne    9359 <limb128::main+0x359>
+    9333:	4c 89 94 24 e8 00 00 	mov    %r10,0xe8(%rsp)
+    933a:	00 
+    933b:	33 ff                	xor    %edi,%edi
+    933d:	e8 be 10 00 00       	call   a400 <limb128::putchar::adapter>
+    9342:	4c 8b 94 24 e8 00 00 	mov    0xe8(%rsp),%r10
+    9349:	00 
+    934a:	33 c0                	xor    %eax,%eax
+    934c:	48 81 c4 f0 00 00 00 	add    $0xf0,%rsp
+    9353:	41 5d                	pop    %r13
+    9355:	41 5c                	pop    %r12
+    9357:	5d                   	pop    %rbp
+    9358:	c3                   	ret
+    9359:	83 7c 24 60 03       	cmpl   $0x3,0x60(%rsp)
+    935e:	0f 85 d0 00 00 00    	jne    9434 <limb128::main+0x434>
+    9364:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    936b:	00 
+    936c:	48 89 04 24          	mov    %rax,(%rsp)
+    9370:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    9377:	00 
+    9378:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    937d:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    9384:	00 
+    9385:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    938a:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    9391:	00 
+    9392:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    9397:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    939e:	00 
+    939f:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    93a4:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    93ab:	00 
+    93ac:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    93b1:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    93b8:	00 
+    93b9:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    93be:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    93c5:	00 
+    93c6:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    93cb:	4c 89 6c 24 40       	mov    %r13,0x40(%rsp)
+    93d0:	4c 89 64 24 48       	mov    %r12,0x48(%rsp)
+    93d5:	48 89 6c 24 50       	mov    %rbp,0x50(%rsp)
+    93da:	4c 89 54 24 58       	mov    %r10,0x58(%rsp)
+    93df:	4c 89 94 24 e8 00 00 	mov    %r10,0xe8(%rsp)
+    93e6:	00 
+    93e7:	48 8b 7c 24 70       	mov    0x70(%rsp),%rdi
+    93ec:	48 8b b4 24 c0 00 00 	mov    0xc0(%rsp),%rsi
+    93f3:	00 
+    93f4:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    93f9:	48 8b 8c 24 80 00 00 	mov    0x80(%rsp),%rcx
+    9400:	00 
+    9401:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+    9408:	00 
+    9409:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+    9410:	00 
+    9411:	e8 5a 01 00 00       	call   9570 <limb128::signed_mul>
+    9416:	48 8b c8             	mov    %rax,%rcx
+    9419:	4c 8b 94 24 e8 00 00 	mov    0xe8(%rsp),%r10
+    9420:	00 
+    9421:	0f b6 c9             	movzbl %cl,%ecx
+    9424:	48 8b c1             	mov    %rcx,%rax
+    9427:	48 81 c4 f0 00 00 00 	add    $0xf0,%rsp
+    942e:	41 5d                	pop    %r13
+    9430:	41 5c                	pop    %r12
+    9432:	5d                   	pop    %rbp
+    9433:	c3                   	ret
+    9434:	83 7c 24 60 02       	cmpl   $0x2,0x60(%rsp)
+    9439:	75 0f                	jne    944a <limb128::main+0x44a>
+    943b:	be 01 00 00 00       	mov    $0x1,%esi
+    9440:	48 2b b4 24 c0 00 00 	sub    0xc0(%rsp),%rsi
+    9447:	00 
+    9448:	eb 08                	jmp    9452 <limb128::main+0x452>
+    944a:	48 8b b4 24 c0 00 00 	mov    0xc0(%rsp),%rsi
+    9451:	00 
+    9452:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    9459:	00 
+    945a:	48 89 04 24          	mov    %rax,(%rsp)
+    945e:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    9465:	00 
+    9466:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    946b:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    9472:	00 
+    9473:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    9478:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    947f:	00 
+    9480:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    9485:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    948c:	00 
+    948d:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    9492:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    9499:	00 
+    949a:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    949f:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    94a6:	00 
+    94a7:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    94ac:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    94b3:	00 
+    94b4:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    94b9:	4c 89 6c 24 40       	mov    %r13,0x40(%rsp)
+    94be:	4c 89 64 24 48       	mov    %r12,0x48(%rsp)
+    94c3:	48 89 6c 24 50       	mov    %rbp,0x50(%rsp)
+    94c8:	4c 89 54 24 58       	mov    %r10,0x58(%rsp)
+    94cd:	48 8b 7c 24 70       	mov    0x70(%rsp),%rdi
+    94d2:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    94d7:	48 8b 8c 24 80 00 00 	mov    0x80(%rsp),%rcx
+    94de:	00 
+    94df:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+    94e6:	00 
+    94e7:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+    94ee:	00 
+    94ef:	e8 3c 07 00 00       	call   9c30 <limb128::signed_add>
+    94f4:	4c 8b d0             	mov    %rax,%r10
+    94f7:	45 0f b6 d2          	movzbl %r10b,%r10d
+    94fb:	49 8b c2             	mov    %r10,%rax
+    94fe:	48 81 c4 f0 00 00 00 	add    $0xf0,%rsp
+    9505:	41 5d                	pop    %r13
+    9507:	41 5c                	pop    %r12
+    9509:	5d                   	pop    %rbp
+    950a:	c3                   	ret

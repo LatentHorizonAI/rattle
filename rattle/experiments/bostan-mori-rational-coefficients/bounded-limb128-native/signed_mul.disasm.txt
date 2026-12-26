@@ -1,0 +1,355 @@
+
+limb128.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009570 <limb128::signed_mul>:
+    9570:	53                   	push   %rbx
+    9571:	55                   	push   %rbp
+    9572:	41 54                	push   %r12
+    9574:	41 55                	push   %r13
+    9576:	48 81 ec a8 00 00 00 	sub    $0xa8,%rsp
+    957d:	4c 39 fc             	cmp    %r15,%rsp
+    9580:	0f 8c aa 16 00 00    	jl     ac30 <_overflow>
+    9586:	48 89 7c 24 18       	mov    %rdi,0x18(%rsp)
+    958b:	48 89 74 24 20       	mov    %rsi,0x20(%rsp)
+    9590:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    9597:	00 
+    9598:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    959d:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    95a4:	00 
+    95a5:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    95aa:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    95b1:	00 
+    95b2:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    95b7:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    95be:	00 
+    95bf:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    95c4:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    95cb:	00 
+    95cc:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    95d1:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    95d8:	00 
+    95d9:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    95de:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    95e5:	00 
+    95e6:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    95eb:	4c 8b ac 24 f0 00 00 	mov    0xf0(%rsp),%r13
+    95f2:	00 
+    95f3:	48 8b bc 24 f8 00 00 	mov    0xf8(%rsp),%rdi
+    95fa:	00 
+    95fb:	48 8b b4 24 00 01 00 	mov    0x100(%rsp),%rsi
+    9602:	00 
+    9603:	4c 8b a4 24 08 01 00 	mov    0x108(%rsp),%r12
+    960a:	00 
+    960b:	48 8b ac 24 10 01 00 	mov    0x110(%rsp),%rbp
+    9612:	00 
+    9613:	4c 8b d2             	mov    %rdx,%r10
+    9616:	4d 0f af d5          	imul   %r13,%r10
+    961a:	41 8b c2             	mov    %r10d,%eax
+    961d:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9623:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    9628:	49 c1 ea 10          	shr    $0x10,%r10
+    962c:	48 8b d9             	mov    %rcx,%rbx
+    962f:	49 0f af dd          	imul   %r13,%rbx
+    9633:	4c 03 d3             	add    %rbx,%r10
+    9636:	48 8b da             	mov    %rdx,%rbx
+    9639:	48 0f af df          	imul   %rdi,%rbx
+    963d:	4c 03 d3             	add    %rbx,%r10
+    9640:	41 8b c2             	mov    %r10d,%eax
+    9643:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9649:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    964e:	49 c1 ea 10          	shr    $0x10,%r10
+    9652:	49 8b d8             	mov    %r8,%rbx
+    9655:	49 0f af dd          	imul   %r13,%rbx
+    9659:	4c 03 d3             	add    %rbx,%r10
+    965c:	48 8b d9             	mov    %rcx,%rbx
+    965f:	48 0f af df          	imul   %rdi,%rbx
+    9663:	4c 03 d3             	add    %rbx,%r10
+    9666:	48 8b da             	mov    %rdx,%rbx
+    9669:	48 0f af de          	imul   %rsi,%rbx
+    966d:	4c 03 d3             	add    %rbx,%r10
+    9670:	41 8b c2             	mov    %r10d,%eax
+    9673:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9679:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    967e:	49 c1 ea 10          	shr    $0x10,%r10
+    9682:	49 8b d9             	mov    %r9,%rbx
+    9685:	49 0f af dd          	imul   %r13,%rbx
+    9689:	4c 03 d3             	add    %rbx,%r10
+    968c:	49 8b d8             	mov    %r8,%rbx
+    968f:	48 0f af df          	imul   %rdi,%rbx
+    9693:	4c 03 d3             	add    %rbx,%r10
+    9696:	48 8b d9             	mov    %rcx,%rbx
+    9699:	48 0f af de          	imul   %rsi,%rbx
+    969d:	4c 03 d3             	add    %rbx,%r10
+    96a0:	48 8b da             	mov    %rdx,%rbx
+    96a3:	49 0f af dc          	imul   %r12,%rbx
+    96a7:	4c 03 d3             	add    %rbx,%r10
+    96aa:	41 8b c2             	mov    %r10d,%eax
+    96ad:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    96b3:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    96b8:	49 c1 ea 10          	shr    $0x10,%r10
+    96bc:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    96c1:	49 0f af dd          	imul   %r13,%rbx
+    96c5:	4c 03 d3             	add    %rbx,%r10
+    96c8:	49 8b d9             	mov    %r9,%rbx
+    96cb:	48 0f af df          	imul   %rdi,%rbx
+    96cf:	4c 03 d3             	add    %rbx,%r10
+    96d2:	49 8b d8             	mov    %r8,%rbx
+    96d5:	48 0f af de          	imul   %rsi,%rbx
+    96d9:	4c 03 d3             	add    %rbx,%r10
+    96dc:	48 8b d9             	mov    %rcx,%rbx
+    96df:	49 0f af dc          	imul   %r12,%rbx
+    96e3:	4c 03 d3             	add    %rbx,%r10
+    96e6:	48 8b da             	mov    %rdx,%rbx
+    96e9:	48 0f af dd          	imul   %rbp,%rbx
+    96ed:	4c 03 d3             	add    %rbx,%r10
+    96f0:	41 8b c2             	mov    %r10d,%eax
+    96f3:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    96f9:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    9700:	00 
+    9701:	49 c1 ea 10          	shr    $0x10,%r10
+    9705:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+    970a:	49 0f af dd          	imul   %r13,%rbx
+    970e:	4c 03 d3             	add    %rbx,%r10
+    9711:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    9716:	48 0f af df          	imul   %rdi,%rbx
+    971a:	4c 03 d3             	add    %rbx,%r10
+    971d:	49 8b d9             	mov    %r9,%rbx
+    9720:	48 0f af de          	imul   %rsi,%rbx
+    9724:	4c 03 d3             	add    %rbx,%r10
+    9727:	49 8b d8             	mov    %r8,%rbx
+    972a:	49 0f af dc          	imul   %r12,%rbx
+    972e:	4c 03 d3             	add    %rbx,%r10
+    9731:	48 8b d9             	mov    %rcx,%rbx
+    9734:	48 0f af dd          	imul   %rbp,%rbx
+    9738:	4c 03 d3             	add    %rbx,%r10
+    973b:	48 8b da             	mov    %rdx,%rbx
+    973e:	48 0f af 5c 24 60    	imul   0x60(%rsp),%rbx
+    9744:	4c 03 d3             	add    %rbx,%r10
+    9747:	41 8b c2             	mov    %r10d,%eax
+    974a:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    9750:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    9757:	00 
+    9758:	49 c1 ea 10          	shr    $0x10,%r10
+    975c:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+    9761:	49 0f af dd          	imul   %r13,%rbx
+    9765:	4c 03 d3             	add    %rbx,%r10
+    9768:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+    976d:	48 0f af df          	imul   %rdi,%rbx
+    9771:	4c 03 d3             	add    %rbx,%r10
+    9774:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    9779:	48 0f af de          	imul   %rsi,%rbx
+    977d:	4c 03 d3             	add    %rbx,%r10
+    9780:	49 8b d9             	mov    %r9,%rbx
+    9783:	49 0f af dc          	imul   %r12,%rbx
+    9787:	4c 03 d3             	add    %rbx,%r10
+    978a:	49 8b d8             	mov    %r8,%rbx
+    978d:	48 0f af dd          	imul   %rbp,%rbx
+    9791:	4c 03 d3             	add    %rbx,%r10
+    9794:	48 8b d9             	mov    %rcx,%rbx
+    9797:	48 0f af 5c 24 60    	imul   0x60(%rsp),%rbx
+    979d:	4c 03 d3             	add    %rbx,%r10
+    97a0:	48 8b da             	mov    %rdx,%rbx
+    97a3:	48 0f af 5c 24 40    	imul   0x40(%rsp),%rbx
+    97a9:	4c 03 d3             	add    %rbx,%r10
+    97ac:	41 8b c2             	mov    %r10d,%eax
+    97af:	81 e0 ff ff 00 00    	and    $0xffff,%eax
+    97b5:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    97bc:	00 
+    97bd:	49 c1 ea 10          	shr    $0x10,%r10
+    97c1:	48 8b 5c 24 28       	mov    0x28(%rsp),%rbx
+    97c6:	49 0f af dd          	imul   %r13,%rbx
+    97ca:	4c 03 d3             	add    %rbx,%r10
+    97cd:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+    97d2:	48 0f af df          	imul   %rdi,%rbx
+    97d6:	4c 03 d3             	add    %rbx,%r10
+    97d9:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+    97de:	48 0f af de          	imul   %rsi,%rbx
+    97e2:	4c 03 d3             	add    %rbx,%r10
+    97e5:	48 8b 5c 24 50       	mov    0x50(%rsp),%rbx
+    97ea:	49 0f af dc          	imul   %r12,%rbx
+    97ee:	4c 03 d3             	add    %rbx,%r10
+    97f1:	49 8b d9             	mov    %r9,%rbx
+    97f4:	48 0f af dd          	imul   %rbp,%rbx
+    97f8:	4c 03 d3             	add    %rbx,%r10
+    97fb:	49 8b d8             	mov    %r8,%rbx
+    97fe:	48 0f af 5c 24 60    	imul   0x60(%rsp),%rbx
+    9804:	4c 03 d3             	add    %rbx,%r10
+    9807:	48 8b d9             	mov    %rcx,%rbx
+    980a:	48 0f af 5c 24 40    	imul   0x40(%rsp),%rbx
+    9810:	4c 03 d3             	add    %rbx,%r10
+    9813:	48 0f af 54 24 48    	imul   0x48(%rsp),%rdx
+    9819:	4c 03 d2             	add    %rdx,%r10
+    981c:	41 8b d2             	mov    %r10d,%edx
+    981f:	81 e2 ff ff 00 00    	and    $0xffff,%edx
+    9825:	49 c1 ea 10          	shr    $0x10,%r10
+    9829:	48 0f af 7c 24 28    	imul   0x28(%rsp),%rdi
+    982f:	4c 03 d7             	add    %rdi,%r10
+    9832:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+    9837:	48 0f af fe          	imul   %rsi,%rdi
+    983b:	4c 03 d7             	add    %rdi,%r10
+    983e:	48 8b 7c 24 38       	mov    0x38(%rsp),%rdi
+    9843:	49 0f af fc          	imul   %r12,%rdi
+    9847:	4c 03 d7             	add    %rdi,%r10
+    984a:	48 8b 7c 24 50       	mov    0x50(%rsp),%rdi
+    984f:	48 0f af fd          	imul   %rbp,%rdi
+    9853:	4c 03 d7             	add    %rdi,%r10
+    9856:	49 8b f9             	mov    %r9,%rdi
+    9859:	48 0f af 7c 24 60    	imul   0x60(%rsp),%rdi
+    985f:	4c 03 d7             	add    %rdi,%r10
+    9862:	49 8b f8             	mov    %r8,%rdi
+    9865:	48 0f af 7c 24 40    	imul   0x40(%rsp),%rdi
+    986b:	4c 03 d7             	add    %rdi,%r10
+    986e:	48 0f af 4c 24 48    	imul   0x48(%rsp),%rcx
+    9874:	4c 03 d1             	add    %rcx,%r10
+    9877:	41 8b ca             	mov    %r10d,%ecx
+    987a:	81 e1 ff ff 00 00    	and    $0xffff,%ecx
+    9880:	49 c1 ea 10          	shr    $0x10,%r10
+    9884:	48 0f af 74 24 28    	imul   0x28(%rsp),%rsi
+    988a:	4c 03 d6             	add    %rsi,%r10
+    988d:	48 8b 74 24 30       	mov    0x30(%rsp),%rsi
+    9892:	49 0f af f4          	imul   %r12,%rsi
+    9896:	4c 03 d6             	add    %rsi,%r10
+    9899:	48 8b 74 24 38       	mov    0x38(%rsp),%rsi
+    989e:	48 0f af f5          	imul   %rbp,%rsi
+    98a2:	4c 03 d6             	add    %rsi,%r10
+    98a5:	48 8b 74 24 50       	mov    0x50(%rsp),%rsi
+    98aa:	48 0f af 74 24 60    	imul   0x60(%rsp),%rsi
+    98b0:	4c 03 d6             	add    %rsi,%r10
+    98b3:	49 8b f1             	mov    %r9,%rsi
+    98b6:	48 0f af 74 24 40    	imul   0x40(%rsp),%rsi
+    98bc:	4c 03 d6             	add    %rsi,%r10
+    98bf:	4c 0f af 44 24 48    	imul   0x48(%rsp),%r8
+    98c5:	4d 03 d0             	add    %r8,%r10
+    98c8:	41 8b f2             	mov    %r10d,%esi
+    98cb:	81 e6 ff ff 00 00    	and    $0xffff,%esi
+    98d1:	49 c1 ea 10          	shr    $0x10,%r10
+    98d5:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+    98da:	49 0f af fc          	imul   %r12,%rdi
+    98de:	4c 03 d7             	add    %rdi,%r10
+    98e1:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+    98e6:	48 0f af fd          	imul   %rbp,%rdi
+    98ea:	4c 03 d7             	add    %rdi,%r10
+    98ed:	48 8b 7c 24 38       	mov    0x38(%rsp),%rdi
+    98f2:	48 0f af 7c 24 60    	imul   0x60(%rsp),%rdi
+    98f8:	4c 03 d7             	add    %rdi,%r10
+    98fb:	48 8b 7c 24 50       	mov    0x50(%rsp),%rdi
+    9900:	48 0f af 7c 24 40    	imul   0x40(%rsp),%rdi
+    9906:	4c 03 d7             	add    %rdi,%r10
+    9909:	4c 0f af 4c 24 48    	imul   0x48(%rsp),%r9
+    990f:	4d 03 d1             	add    %r9,%r10
+    9912:	41 8b fa             	mov    %r10d,%edi
+    9915:	81 e7 ff ff 00 00    	and    $0xffff,%edi
+    991b:	49 c1 ea 10          	shr    $0x10,%r10
+    991f:	4c 8b 44 24 28       	mov    0x28(%rsp),%r8
+    9924:	4c 0f af c5          	imul   %rbp,%r8
+    9928:	4d 03 d0             	add    %r8,%r10
+    992b:	4c 8b 44 24 30       	mov    0x30(%rsp),%r8
+    9930:	4c 0f af 44 24 60    	imul   0x60(%rsp),%r8
+    9936:	4d 03 d0             	add    %r8,%r10
+    9939:	4c 8b 44 24 38       	mov    0x38(%rsp),%r8
+    993e:	4c 0f af 44 24 40    	imul   0x40(%rsp),%r8
+    9944:	4d 03 d0             	add    %r8,%r10
+    9947:	4c 8b 44 24 50       	mov    0x50(%rsp),%r8
+    994c:	4c 0f af 44 24 48    	imul   0x48(%rsp),%r8
+    9952:	4d 03 d0             	add    %r8,%r10
+    9955:	45 8b c2             	mov    %r10d,%r8d
+    9958:	41 81 e0 ff ff 00 00 	and    $0xffff,%r8d
+    995f:	49 c1 ea 10          	shr    $0x10,%r10
+    9963:	4c 8b 4c 24 28       	mov    0x28(%rsp),%r9
+    9968:	4c 0f af 4c 24 60    	imul   0x60(%rsp),%r9
+    996e:	4d 03 d1             	add    %r9,%r10
+    9971:	4c 8b 4c 24 30       	mov    0x30(%rsp),%r9
+    9976:	4c 0f af 4c 24 40    	imul   0x40(%rsp),%r9
+    997c:	4d 03 d1             	add    %r9,%r10
+    997f:	4c 8b 4c 24 38       	mov    0x38(%rsp),%r9
+    9984:	4c 0f af 4c 24 48    	imul   0x48(%rsp),%r9
+    998a:	4d 03 d1             	add    %r9,%r10
+    998d:	45 8b ca             	mov    %r10d,%r9d
+    9990:	41 81 e1 ff ff 00 00 	and    $0xffff,%r9d
+    9997:	49 c1 ea 10          	shr    $0x10,%r10
+    999b:	48 8b 5c 24 28       	mov    0x28(%rsp),%rbx
+    99a0:	48 0f af 5c 24 40    	imul   0x40(%rsp),%rbx
+    99a6:	4c 03 d3             	add    %rbx,%r10
+    99a9:	48 8b 5c 24 30       	mov    0x30(%rsp),%rbx
+    99ae:	48 0f af 5c 24 48    	imul   0x48(%rsp),%rbx
+    99b4:	4c 03 d3             	add    %rbx,%r10
+    99b7:	41 8b da             	mov    %r10d,%ebx
+    99ba:	81 e3 ff ff 00 00    	and    $0xffff,%ebx
+    99c0:	49 c1 ea 10          	shr    $0x10,%r10
+    99c4:	48 8b 6c 24 28       	mov    0x28(%rsp),%rbp
+    99c9:	48 0f af 6c 24 48    	imul   0x48(%rsp),%rbp
+    99cf:	4c 03 d5             	add    %rbp,%r10
+    99d2:	41 8b ea             	mov    %r10d,%ebp
+    99d5:	81 e5 ff ff 00 00    	and    $0xffff,%ebp
+    99db:	49 c1 ea 10          	shr    $0x10,%r10
+    99df:	48 85 c9             	test   %rcx,%rcx
+    99e2:	75 23                	jne    9a07 <limb128::signed_mul+0x497>
+    99e4:	48 85 f6             	test   %rsi,%rsi
+    99e7:	75 1e                	jne    9a07 <limb128::signed_mul+0x497>
+    99e9:	48 85 ff             	test   %rdi,%rdi
+    99ec:	75 19                	jne    9a07 <limb128::signed_mul+0x497>
+    99ee:	4d 85 c0             	test   %r8,%r8
+    99f1:	75 14                	jne    9a07 <limb128::signed_mul+0x497>
+    99f3:	4d 85 c9             	test   %r9,%r9
+    99f6:	75 0f                	jne    9a07 <limb128::signed_mul+0x497>
+    99f8:	48 85 db             	test   %rbx,%rbx
+    99fb:	75 0a                	jne    9a07 <limb128::signed_mul+0x497>
+    99fd:	48 85 ed             	test   %rbp,%rbp
+    9a00:	75 05                	jne    9a07 <limb128::signed_mul+0x497>
+    9a02:	4d 85 d2             	test   %r10,%r10
+    9a05:	74 27                	je     9a2e <limb128::signed_mul+0x4be>
+    9a07:	48 89 94 24 98 00 00 	mov    %rdx,0x98(%rsp)
+    9a0e:	00 
+    9a0f:	33 ff                	xor    %edi,%edi
+    9a11:	e8 ea 09 00 00       	call   a400 <limb128::putchar::adapter>
+    9a16:	48 8b 94 24 98 00 00 	mov    0x98(%rsp),%rdx
+    9a1d:	00 
+    9a1e:	33 c0                	xor    %eax,%eax
+    9a20:	48 81 c4 a8 00 00 00 	add    $0xa8,%rsp
+    9a27:	41 5d                	pop    %r13
+    9a29:	41 5c                	pop    %r12
+    9a2b:	5d                   	pop    %rbp
+    9a2c:	5b                   	pop    %rbx
+    9a2d:	c3                   	ret
+    9a2e:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    9a33:	48 3b 44 24 20       	cmp    0x20(%rsp),%rax
+    9a38:	bf 00 00 00 00       	mov    $0x0,%edi
+    9a3d:	40 0f 95 c7          	setne  %dil
+    9a41:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    9a48:	00 
+    9a49:	48 89 04 24          	mov    %rax,(%rsp)
+    9a4d:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    9a54:	00 
+    9a55:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    9a5a:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+    9a5f:	48 8b 74 24 58       	mov    0x58(%rsp),%rsi
+    9a64:	48 8b 54 24 68       	mov    0x68(%rsp),%rdx
+    9a69:	48 8b 4c 24 70       	mov    0x70(%rsp),%rcx
+    9a6e:	4c 8b 44 24 78       	mov    0x78(%rsp),%r8
+    9a73:	4c 8b 8c 24 80 00 00 	mov    0x80(%rsp),%r9
+    9a7a:	00 
+    9a7b:	e8 20 00 00 00       	call   9aa0 <limb128::emit>
+    9a80:	4c 8b d0             	mov    %rax,%r10
+    9a83:	45 0f b6 d2          	movzbl %r10b,%r10d
+    9a87:	49 8b c2             	mov    %r10,%rax
+    9a8a:	48 81 c4 a8 00 00 00 	add    $0xa8,%rsp
+    9a91:	41 5d                	pop    %r13
+    9a93:	41 5c                	pop    %r12
+    9a95:	5d                   	pop    %rbp
+    9a96:	5b                   	pop    %rbx
+    9a97:	c3                   	ret

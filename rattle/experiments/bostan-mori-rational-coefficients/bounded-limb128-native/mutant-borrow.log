@@ -1,0 +1,31 @@
+error: `subborrow` has goals that its tactic doesn't prove
+  --> <stage>/mutant-borrow.rt:11:1
+   |
+11 | pub fn subborrow(a:u64,b:u64,c:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; c : ℕ; }
+      requires : ⟦a ≤ 65535 × b ≤ 65535 × c ≤ 1⟧ where a = args.a, b = args.b, c = args.c
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); c : args.c < (2 ^ 64); }
+    goal returns, line 15 : ⟦result ≡ a + 65536 - (b + c) × result ≤ 131071⟧ where a = args.a, b = args.b, c = args.c, result = (args.a + 65536) - args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b) (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) (Prim.Native.Nat.◌+◌ known.args.b known.args.c))`
+      -- at `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) (Prim.Native.Nat.◌+◌ known.args.b known.args.c)` = `65535`
+      -- `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b` = `65536`, `known.args.c` = `1`, `known.args.a` = `0`, `known.args.b` = `0`
+    goal returns-clause-unnamed-2, line 15 : ⟦result % 65536 + b + c ≡ a + 65536 * (1 - result / 65536)⟧ where a = args.a, b = args.b, c = args.c, result = (args.a + 65536) - args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.limb128.contracts.subborrow-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.a known.args.b known.args.c (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b)`
+      -- at `Prim.Native.Nat.◌-◌ 1 (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b) 65536)` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b) 65536` = `1`
+      -- `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b) 65536` = `0`
+      -- `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌+◌ known.args.a 65536) known.args.b` = `65536`, `known.args.c` = `1`, `known.args.a` = `0`, `known.args.b` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.limb128.crate.needs use subborrow-returns-goal
+      pub subborrow-returns {𝓁} : subborrow-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      subborrow-returns known = grind_qf
+
+found 1 error

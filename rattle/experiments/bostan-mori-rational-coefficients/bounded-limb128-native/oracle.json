@@ -1,0 +1,21 @@
+{
+  "add": 3601,
+  "subtract": 3601,
+  "multiply": 4091,
+  "accepted": 8790,
+  "overflow_rejected": 2503,
+  "malformed_rejected": 42,
+  "carry_edges": 0,
+  "borrow_edges": 0,
+  "cancellation": 0,
+  "multiplication_edges": 490,
+  "max_magnitude": 600,
+  "zero_results": 235,
+  "frames": 11335,
+  "mismatches": 0,
+  "magnitude_bits": 128,
+  "limbs": 8,
+  "radix": 65536,
+  "frames_sha256": "ba44a3cf99890eafd85d5175ac586266fe325231c83368f1743992b25573e983",
+  "elf_sha256": "18592668222ee04f327855d70680af39765db5675de04f67eacff68cf1a0fb2c"
+}

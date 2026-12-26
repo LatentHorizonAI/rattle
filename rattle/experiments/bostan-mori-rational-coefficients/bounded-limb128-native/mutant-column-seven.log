@@ -1,0 +1,28 @@
+error: `column7` has goals that its tactic doesn't prove
+  --> <stage>/mutant-column-seven.rt:97:1
+   |
+97 | pub fn column7(carry:u64,a7:u64,a6:u64,a5:u64,a4:u64,a3:u64,a2:u64,a1:u64,a0:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { carry : ℕ; a7 : ℕ; a6 : ℕ; a5 : ℕ; a4 : ℕ; a3 : ℕ; a2 : ℕ; a1 : ℕ; a0 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; }
+      requires : ⟦carry ≤ 524288 × a7 ≤ 65535 × a6 ≤ 65535 × a5 ≤ 65535 × a4 ≤ 65535 × a3 ≤ 65535 × a2 ≤ 65535 × a1 ≤ 65535 × a0 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535⟧ where carry = args.carry, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7
+      ranges : { carry : args.carry < (2 ^ 64); a7 : args.a7 < (2 ^ 64); a6 : args.a6 < (2 ^ 64); a5 : args.a5 < (2 ^ 64); a4 : args.a4 < (2 ^ 64); a3 : args.a3 < (2 ^ 64); a2 : args.a2 < (2 ^ 64); a1 : args.a1 < (2 ^ 64); a0 : args.a0 < (2 ^ 64); b0 : args.b0 < (2 ^ 64); b1 : args.b1 < (2 ^ 64); b2 : args.b2 < (2 ^ 64); b3 : args.b3 < (2 ^ 64); b4 : args.b4 < (2 ^ 64); b5 : args.b5 < (2 ^ 64); b6 : args.b6 < (2 ^ 64); b7 : args.b7 < (2 ^ 64); }
+      rawterm : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a7, b = args.b0, result = rawterm.result; }; range : rawterm.result < (2 ^ 64); }
+      rawterm-2 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a6, b = args.b1, result = rawterm-2.result; }; range : rawterm-2.result < (2 ^ 64); }
+      rawterm-3 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a5, b = args.b2, result = rawterm-3.result; }; range : rawterm-3.result < (2 ^ 64); }
+      rawterm-4 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a4, b = args.b3, result = rawterm-4.result; }; range : rawterm-4.result < (2 ^ 64); }
+      rawterm-5 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a3, b = args.b4, result = rawterm-5.result; }; range : rawterm-5.result < (2 ^ 64); }
+      rawterm-6 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a2, b = args.b5, result = rawterm-6.result; }; range : rawterm-6.result < (2 ^ 64); }
+      rawterm-7 : { result : ℕ; ensures : { value : ⟦result ≡ a * b × result ≤ 4294836225⟧ where a = args.a1, b = args.b6, result = rawterm-7.result; }; range : rawterm-7.result < (2 ^ 64); }
+    goal returns, line 102 : ⟦result ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7⟧ where carry = args.carry, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = ((((((args.carry + rawterm.result) + rawterm-2.result) + rawterm-3.result) + rawterm-4.result) + rawterm-5.result) + rawterm-6.result) + rawterm-7.result
+    goal returns-clause-unnamed-2, line 102 : ⟦result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7⟧ where carry = args.carry, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = ((((((args.carry + rawterm.result) + rawterm-2.result) + rawterm-3.result) + rawterm-4.result) + rawterm-5.result) + rawterm-6.result) + rawterm-7.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.limb128.crate.needs use column7-returns-goal
+      pub column7-returns {𝓁} : column7-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      column7-returns known = grind_qf
+
+found 1 error
