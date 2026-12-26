@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+  --> <workspace>/limb128-positional-final.8RJnr4/forget-incoming-carry/Field.antt:85:5
+   |
+85 |     grind_qf (e,scaled,mul-add b (value b aa + value b ds) c,mul-add b (value b aa) (value b ds),mul-add b (value b rs) (radix_pow b (length rs) * cout),mul_assoc b (radix_pow b (length rs)) cout)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `value b (a ∷ aa) + value b (d ∷ ds) + cin ≡ value b (r ∷ rs) + radix_pow b (length (r ∷ rs)) * cout`
+      at `b * radix_pow b (length rs) * cout` = `0`, `b * value b aa` = `0`, `b * value b ds` = `0`, `b * value b rs` = `0`, `value b aa` = `0`, `value b ds` = `0`, `value b rs` = `0`, `cin` = `1`, `a` = `0`, `d` = `0`, `r` = `0`, `c` = `0`, and 6 more terms. It knows nothing more about `value b rs`, `b * radix_pow b (length rs) * cout`, `radix_pow b (length rs)`
+
+found 1 error
