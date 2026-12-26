@@ -1,0 +1,25 @@
+error: expected type `ML ≡ ?1 xs mode eof bytes SL SU ML MU h`, but this has type `computed_ML (stream_scan state_zero xs) ≡ computed_ML (lane_totals xs)`
+    --> omit-final-mean/Attention.antt:2937:11
+     |
+2937 |      ml ∙ ap computed_ML a,mu ∙ ap computed_MU a)
+     |           ^^^^^^^^^^^^^^^^
+      the slip may lie here, or in `ml`, which decided the implicit argument {b} of `◌∙◌` (a path library's `sym` turns a path round)
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 2937:6)
+
+error: expected type `MU ≡ ?2 xs mode eof bytes SL SU ML MU h`, but this has type `computed_MU (stream_scan state_zero xs) ≡ computed_MU (lane_totals xs)`
+    --> omit-final-mean/Attention.antt:2937:33
+     |
+2937 |      ml ∙ ap computed_ML a,mu ∙ ap computed_MU a)
+     |                                 ^^^^^^^^^^^^^^^^
+      here `?2` is the implicit argument {c} of `◌∙◌` (introduced at 2937:28)
+
+error: expected type `ML ≡ computed_ML (stream_scan state_zero (sample_lanes xs))`, but this has type `ML ≡ ML`
+    --> omit-final-mean/Attention.antt:2956:98
+     |
+2956 |     closed_mean_interval xs (stream_scan state_zero (sample_lanes xs)) ML MU hs hm mass refl dom ml mu
+     |                                                                                                  ^^
+      computed as far as they go, the two types differ only where one has `(maxn (18014398509481984 +n (stream_scan (0, 0, 0, 0, 0, 0, 0) (sample_lanes xs)).3 -n (stream_scan …[63 bytes]…-n (stream_scan (0, 0, 0, 0, 0, 0, 0) (sample_lanes xs)).2))`
+      (expected) and the other has `ML` (found)
+      `sample_lanes xs` is stuck on `xs`
+
+found 3 errors
