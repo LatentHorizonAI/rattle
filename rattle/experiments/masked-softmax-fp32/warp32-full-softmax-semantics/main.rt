@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.warpfull_chain.specs.Butterfly use fields6, fields41, fields47, block_max, block_sum, block_dot, block_tail_value, whole_block_chain, input_values, weight_value, probability_value, dot_term_value, dot_preserves_prob_grad, output_address, output_exists, exact_rational_max, actual_output, guarded_output, lane_address_bounds, separated_lane_addresses, lane_address_distinct, normalized_sum32, vjp_sum32 };
+#[total]
+pub fn main() -> u8 { 42 }
