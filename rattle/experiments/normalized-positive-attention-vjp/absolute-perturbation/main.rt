@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_absolute.specs.Attention use positive_sum_witness, abs_mass_error, abs_probability_error, complete_absolute_head_budget, tree_absolute_error, tree_operation_count, tree_uniform_error };
+#[total]
+pub fn main() -> u8 { 42 }
