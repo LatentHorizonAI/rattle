@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_perturbation.specs.Attention use normalize_scale_invariant, relative_mass, probability_interval, vjp_component_budget, mean_error_bound, full_vjp_budget, relative_probability_error, complete_raw_head_budget };
+#[total]
+pub fn main() -> u8 { 42 }
