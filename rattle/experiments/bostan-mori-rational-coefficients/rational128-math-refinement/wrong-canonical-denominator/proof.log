@@ -1,0 +1,7 @@
+error: expected type `d ≡ suc e`, but this has type `d ≡ e`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-canonical-denominator/Field.antt:406:45
+    |
+406 |     (eq_of_mul-eq-mul_right d ha.0 a b same,de)
+    |                                             ^^
+
+found 1 error
