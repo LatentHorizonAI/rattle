@@ -1,0 +1,136 @@
+.version 8.0
+.target sm_75
+.address_size 64
+
+.visible .entry pair_1(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<5>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<3>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.b32 %r1,[%rd3];
+ shfl.sync.bfly.b32 %r2,%r1,1,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r2;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.f32 [%rd4],%f2;
+ ret;
+}
+
+.visible .entry pair_2(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<5>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<3>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.b32 %r1,[%rd3];
+ shfl.sync.bfly.b32 %r2,%r1,2,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r2;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.f32 [%rd4],%f2;
+ ret;
+}
+
+.visible .entry pair_4(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<5>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<3>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.b32 %r1,[%rd3];
+ shfl.sync.bfly.b32 %r2,%r1,4,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r2;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.f32 [%rd4],%f2;
+ ret;
+}
+
+.visible .entry pair_8(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<5>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<3>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.b32 %r1,[%rd3];
+ shfl.sync.bfly.b32 %r2,%r1,8,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r2;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.f32 [%rd4],%f2;
+ ret;
+}
+
+.visible .entry pair_16(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<5>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<3>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,4;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.b32 %r1,[%rd3];
+ shfl.sync.bfly.b32 %r2,%r1,16,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r2;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.f32 [%rd4],%f2;
+ ret;
+}
+
+.visible .entry register_stress(.param .u64 X,.param .u64 Y)
+.reqntid 32,1,1
+{
+ .reg .b32 %r<10>;
+ .reg .b64 %rd<6>;
+ .reg .f32 %f<7>;
+ mov.u32 %r0,%tid.x;
+ mul.wide.u32 %rd0,%r0,16;
+ ld.param.u64 %rd1,[X];
+ ld.param.u64 %rd2,[Y];
+ add.u64 %rd3,%rd1,%rd0;
+ add.u64 %rd4,%rd2,%rd0;
+ ld.global.v4.b32 {%r1,%r2,%r3,%r4},[%rd3];
+ shfl.sync.bfly.b32 %r5,%r1,1,31,0xffffffff;
+ shfl.sync.bfly.b32 %r6,%r2,2,31,0xffffffff;
+ shfl.sync.bfly.b32 %r7,%r3,4,31,0xffffffff;
+ shfl.sync.bfly.b32 %r8,%r4,8,31,0xffffffff;
+ mov.b32 %f0,%r1;
+ mov.b32 %f1,%r5;
+ add.rn.f32 %f2,%f0,%f1;
+ st.global.b32 [%rd4],%r5;
+ st.global.b32 [%rd4+128],%r6;
+ st.global.b32 [%rd4+256],%r7;
+ st.global.b32 [%rd4+384],%r8;
+ st.global.f32 [%rd4+512],%f2;
+ ret;
+}
