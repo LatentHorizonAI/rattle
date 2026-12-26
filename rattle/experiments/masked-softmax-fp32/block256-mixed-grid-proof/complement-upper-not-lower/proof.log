@@ -1,0 +1,10 @@
+error: expected type `nat pl ≤ p * nat Q48`, but this has type `UpperGrid p pl Q48`
+    --> complement-upper-not-lower/Attention.antt:1332:49
+     |
+1332 |     let h = neg_reverses (nat pl) (p * nat Q48) hl in
+     |                                                 ^^
+      computed as far as they go, the two types are `pl // 1 ≤ p * 281474976710656 // 1` (expected) and `p * 281474976710656 // 1 ≤ pl // 1` (found)
+      `◌*◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
