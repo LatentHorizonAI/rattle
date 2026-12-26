@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-early-zero.antt:527:30
+    |
+527 |     let e = pow2_mono 49 sh (grind_qf hs) in
+    |                              ^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `49 ≤ sh`, at `sh` = `48`, `p` = `0`
+
+found 1 error
