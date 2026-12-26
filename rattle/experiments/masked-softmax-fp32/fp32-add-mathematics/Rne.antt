@@ -1,0 +1,1057 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact integer grid RNE; this is not an IEEE instruction implementation.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌^◌, ◌<◌, ◌≤◌
+from native.Nat use mod-lt, mod-eq_of_lt, le-suc_iff, div-add-mod', mul-le-mul_right, mul-le-mul, mul-lt-mul_of_pos_right, pow-succ', pow-add, pow-le-pow_right, le-div_iff_mul-le, div-lt_iff_lt-mul, div-eq_of_lt, mul-sub
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from native.Rat use ℚ, 𝟘, 𝟙, neg, nat, ◌+◌ as ◌+q◌, ◌*◌ as ◌*q◌, ◌≤◌ as ◌≤q◌, add_comm, add-zero, add_assoc, add-neg, ◌//◌, //_nonneg, nat-add, nat-mul, nat-suc, nat_mono, ind₂, ind₃, ℚ_set, sound, computes, add_mono, ≤_refl, ≤_trans, mul-add, mul_comm, mul_nonneg
+
+abbrev pub Order : ℕ → ℕ → Type 0
+Order a b = (a < b) ⊎ ((a ≡ b) ⊎ (b < a))
+pub compareN : (a b : ℕ) → Order a b
+compareN zero zero = inr (inl refl)
+compareN zero (suc b) = inl grind_qf
+compareN (suc a) zero = inr (inr grind_qf)
+compareN (suc a) (suc b) =
+    elim (compareN a b) [
+      inl h ↦ inl (grind_qf h)
+    | inr e ↦ elim e [
+        inl h ↦ inr (inl (ap suc h))
+      | inr h ↦ inr (inr (grind_qf h))
+      ]
+    ]
+
+abbrev pub pow2 : ℕ → ℕ
+pow2 zero = 1
+pow2 (suc k) = 2 * pow2 k
+pub pow2_positive : (k : ℕ) → 0 < pow2 k
+pow2_positive zero = grind_qf
+pow2_positive (suc k) = grind_qf (pow2_positive k)
+
+abbrev pub tie : ℕ → ℕ
+tie q = q + q % 2
+pub tie_even : (q : ℕ) → tie q % 2 ≡ 0
+tie_even q = grind_qf
+pub tie_neighbor : (q : ℕ) → (tie q ≡ q) ⊎ (tie q ≡ suc q)
+tie_neighbor q = elim (compareN (q % 2) zero) [
+    inl h ↦ absurd (grind_qf h)
+  | inr e ↦ elim e [
+      inl h ↦ inl (grind_qf h)
+    | inr h ↦ inr (grind_qf h)
+    ]
+]
+pub tie_even_keeps : (q : ℕ) → q % 2 ≡ zero → tie q ≡ q
+tie_even_keeps q h = grind_qf h
+pub tie_odd_up : (q : ℕ) → q % 2 ≡ 1 → tie q ≡ suc q
+tie_odd_up q h = grind_qf h
+
+abbrev pub round_case : (q r d : ℕ) → Order (2 * r) d → ℕ
+round_case q r d c = elim c [
+    inl low ↦ q
+  | inr e ↦ elim e [ inl eq ↦ tie q | inr high ↦ suc q ]
+]
+abbrev pub round_grid : ℕ → ℕ → ℕ → ℕ
+round_grid q r d = round_case q r d (compareN (2 * r) d)
+abbrev pub diff : ℕ → ℕ → ℕ
+diff a b = (a - b) + (b - a)
+abbrev pub scaled : ℕ → ℕ → ℕ → ℕ
+scaled q r d = q * d + r
+
+pub lower_gap : (q r d : ℕ) → diff (scaled q r d) (q * d) ≡ r
+lower_gap q r d = grind_qf
+pub upper_gap : (q r d : ℕ) → r ≤ d → diff (scaled q r d) (suc q * d) ≡ d - r
+upper_gap q r d h = grind_qf h
+
+abbrev pub AdjacentNearest : ℕ → ℕ → ℕ → ℕ → Type 0
+AdjacentNearest q r d z =
+    ((z ≡ q) ⊎ (z ≡ suc q)) ×
+    (2 * diff (scaled q r d) (z * d) ≤ d) ×
+    (diff (scaled q r d) (z * d) ≤ r) ×
+    (diff (scaled q r d) (z * d) ≤ d - r)
+
+pub lower_neighbor : (q r d : ℕ) → 2 * r ≤ d → AdjacentNearest q r d q
+lower_neighbor q r d h =
+    let eq = lower_gap q r d in
+    (inl refl,
+     subst (λ t. 2 * t ≤ d) (sym eq) h,
+     subst (λ t. t ≤ r) (sym eq) (grind_qf),
+     subst (λ t. t ≤ d - r) (sym eq) (grind_qf h))
+pub upper_neighbor : (q r d : ℕ) → r < d → d ≤ 2 * r → AdjacentNearest q r d (suc q)
+upper_neighbor q r d hr hd =
+    let eq = upper_gap q r d (grind_qf hr) in
+    (inr refl,
+     subst (λ t. 2 * t ≤ d) (sym eq) (grind_qf (hr,hd)),
+     subst (λ t. t ≤ r) (sym eq) (grind_qf (hr,hd)),
+     subst (λ t. t ≤ d - r) (sym eq) (grind_qf))
+pub tie_nearest : (q r d : ℕ) → r < d → 2 * r ≡ d → AdjacentNearest q r d (tie q)
+tie_nearest q r d hr he = elim (tie_neighbor q) [
+    inl eq ↦ subst (AdjacentNearest q r d) (sym eq) (lower_neighbor q r d (grind_qf he))
+  | inr eq ↦ subst (AdjacentNearest q r d) (sym eq) (upper_neighbor q r d hr (grind_qf he))
+]
+pub round_nearest_case : (q r d : ℕ) → r < d → (c : Order (2 * r) d) →
+    AdjacentNearest q r d (round_case q r d c)
+round_nearest_case q r d hr (inl h) = lower_neighbor q r d (grind_qf h)
+round_nearest_case q r d hr (inr (inl e)) = tie_nearest q r d hr e
+round_nearest_case q r d hr (inr (inr h)) = upper_neighbor q r d hr (grind_qf h)
+pub round_nearest : (q r d : ℕ) → r < d → AdjacentNearest q r d (round_grid q r d)
+round_nearest q r d hr = round_nearest_case q r d hr (compareN (2 * r) d)
+
+pub exact_grid_case : (q d : ℕ) → zero < d → (c : Order (2 * zero) d) →
+    round_case q zero d c ≡ q
+exact_grid_case q d h (inl low) = refl
+exact_grid_case q d h (inr (inl eq)) = absurd (grind_qf (h,eq))
+exact_grid_case q d h (inr (inr high)) = absurd (grind_qf high)
+pub exact_grid : (q d : ℕ) → zero < d → round_grid q zero d ≡ q
+exact_grid q d h = exact_grid_case q d h (compareN (2 * zero) d)
+
+pub ties_even_case : (q r d : ℕ) → 2 * r ≡ d → (c : Order (2 * r) d) →
+    round_case q r d c % 2 ≡ zero
+ties_even_case q r d e (inl low) = absurd (grind_qf (e,low))
+ties_even_case q r d e (inr (inl eq)) = tie_even q
+ties_even_case q r d e (inr (inr high)) = absurd (grind_qf (e,high))
+pub ties_even : (q r d : ℕ) → 2 * r ≡ d → round_grid q r d % 2 ≡ zero
+ties_even q r d e = ties_even_case q r d e (compareN (2 * r) d)
+
+-- Explicit Euclidean quotient/remainder relation for supplied exact significand n.
+-- Caller must establish this via exact integer division, not arbitrary operands.
+abbrev pub Decomposition : ℕ → ℕ → ℕ → ℕ → Type 0
+Decomposition n q r d = (n ≡ scaled q r d) × (r < d)
+pub half_ulp_pow2 : (n q r k : ℕ) → Decomposition n q r (pow2 k) →
+    2 * diff n (round_grid q r (pow2 k) * pow2 k) ≤ pow2 k
+half_ulp_pow2 n q r k h =
+    let (neighbor,bound,lo,hi) = round_nearest q r (pow2 k) h.1 in
+    subst (λ t. 2 * diff t (round_grid q r (pow2 k) * pow2 k) ≤ pow2 k) (sym h.0) bound
+
+-- Common signed rounding of the magnitude: exact rational negation commute
+-- with multiplication by the (positive) chosen ULP; no IEEE signed-zero claim.
+pub signed_scale : (q u : ℚ) → neg (q *q u) ≡ neg q *q u
+unfolding computes
+signed_scale = ind₂ (λ q u. ℚ_set _ _) λ q u. sound omega
+
+-- Binary32 exponent/precision domain expressed independently of rounding:
+-- normal: 2^23 <= q <= 2^24-1, exponent E in [-126,127].
+-- carry at q=2^24 renormalizes to 2^23 at E+1 only when E<127.
+-- subnormal spacing 2^-149, q in 0..2^23-1; q=2^23 touches minimum normal.
+-- Encode only after exponent and sign/zero checks; overflow and bit-level
+-- signed-zero policy are deliberately separate from the exact grid proof.
+pub normal_carry : (q : ℕ) → q ≡ 16777216 → q ≡ 2 * 8388608
+normal_carry q eq = grind_qf eq
+pub subnormal_boundary : (q : ℕ) → q ≡ 8388608 → q * 1 ≡ 8388608
+subnormal_boundary q eq = grind_qf eq
+
+-- Canonical finite Binary32 payload arithmetic. Biased E in [1,254],
+-- E=1 may be used for subnormal effective scaling 2^-149.
+abbrev pub Header : ℕ → ℕ → ℕ → ℕ
+Header sign exp frac = sign * 2147483648 + exp * 8388608 + frac
+pub payload_fields : (sign exp frac : ℕ) → sign < 2 → exp < 255 → frac < 8388608 →
+    (Header sign exp frac < 4294967296) ×
+    (Header sign exp frac / 2147483648 ≡ sign) ×
+    (Header sign exp frac / 8388608 % 256 ≡ exp) ×
+    (Header sign exp frac % 8388608 ≡ frac)
+payload_fields sign exp frac hs he hf =
+    (grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf),grind_qf (hs,he,hf))
+pub subnormal_zero : (sign : ℕ) → sign < 2 → Header sign zero zero ≡ sign * 2147483648
+subnormal_zero sign h = grind_qf
+pub min_normal_transition : (sign : ℕ) → sign < 2 → Header sign 1 zero ≡ sign * 2147483648 + 8388608
+min_normal_transition sign h = grind_qf
+pub normal_fields : (sign exp q : ℕ) → sign < 2 → 0 < exp → exp < 255 →
+    8388608 ≤ q → q < 16777216 →
+    (Header sign exp (q - 8388608) / 8388608 % 256 ≡ exp) ×
+    (Header sign exp (q - 8388608) % 8388608 ≡ q - 8388608)
+normal_fields sign exp q hs low he hq hi =
+    let (bound,sg,ex,fr) = payload_fields sign exp (q - 8388608) hs he (grind_qf (hq,hi)) in (ex,fr)
+pub normal_carry_fields : (sign exp : ℕ) → sign < 2 → 0 < exp → exp < 254 →
+    (Header sign (suc exp) zero / 8388608 % 256 ≡ suc exp) ×
+    (Header sign (suc exp) zero % 8388608 ≡ zero)
+normal_carry_fields sign exp hs lo hi =
+    normal_fields sign (suc exp) 8388608 hs (grind_qf lo) (grind_qf hi) (grind_qf) (grind_qf)
+pub overflow_carry_fails : (exp : ℕ) → exp ≡ 254 → ¬ (suc exp < 255)
+overflow_carry_fails exp h bad = grind_qf (h,bad)
+
+-- Positive exact grid scaling; proved embedding order is kept separately
+-- from the RNE choice proof. It converts integer half-ULP inequality into
+-- a rational per-operation absolute radius under a supplied positive tick.
+pub nat_order : (a b : ℕ) → a ≤ b → nat a ≤q nat b
+nat_order a b h = nat_mono a b h
+
+pub nat_difference : (a b : ℕ) → a ≤ b → nat b ≡ nat a +q nat (b - a)
+nat_difference a b h =
+    ap nat (grind_qf h) ∙ nat-add a (b - a)
+pub difference_algebra : (a e : ℚ) → (a +q e) +q neg a ≡ e
+unfolding computes
+difference_algebra = ind₂ (λ a e. ℚ_set _ _) λ a e. sound omega
+pub diff_comm : (a b : ℕ) → diff a b ≡ diff b a
+diff_comm a b = grind_qf
+pub exact_gap_direction : (a b : ℕ) → a ≤ b → nat b +q neg (nat a) ≡ nat (diff a b)
+exact_gap_direction a b h =
+    ap (λ t. t +q neg (nat a)) (nat_difference a b h)
+    ∙ difference_algebra (nat a) (nat (b - a))
+    ∙ ap nat (grind_qf h)
+
+pub two_gap_embedding : (g d : ℕ) → 2 * g ≤ d → nat g +q nat g ≤q nat d
+two_gap_embedding g d h =
+    subst (λ t. t ≤q nat d) (nat-add g g)
+      (nat_order (g + g) d (grind_qf h))
+pub rational_error_numerator : (a b : ℕ) → a ≤ b → nat b +q neg (nat a) ≡ nat (diff a b)
+rational_error_numerator a b h = exact_gap_direction a b h
+
+-- To use the existing SumTree bound, a downstream adapter must use the
+-- exact tick scale and supply each node's actual rounded add/mul result.
+-- No full binary32 operation or SFU refinement is asserted here.
+
+pub div_decomposition : (n k : ℕ) → Decomposition n (n / pow2 k) (n % pow2 k) (pow2 k)
+div_decomposition n k = (sym (div-add-mod' n (pow2 k)),mod-lt n (pow2_positive k))
+abbrev pub round_pow2 : ℕ → ℕ → ℕ
+round_pow2 n k = round_grid (n / pow2 k) (n % pow2 k) (pow2 k)
+pub actual_half_ulp : (n k : ℕ) → 2 * diff n (round_pow2 n k * pow2 k) ≤ pow2 k
+actual_half_ulp n k = half_ulp_pow2 n (n / pow2 k) (n % pow2 k) k (div_decomposition n k)
+pub adjacent_global : (q r d z : ℕ) → r < d →
+    AdjacentNearest q r d (round_grid q r d) →
+    diff (scaled q r d) (round_grid q r d * d) ≤ diff (scaled q r d) (z * d)
+adjacent_global q r d z hr near = 
+    let (nbr,half,lo,hi) = near in
+    elim (compareN z (suc q)) [
+      inl h ↦ grind_qf (lo,mul-le-mul_right {m = z} {n = q} d (grind_qf h))
+    | inr rest ↦ elim rest [
+        inl h ↦ grind_qf (hi,hr,ap (λ t. t * d) h)
+      | inr h ↦ grind_qf (hi,hr,mul-le-mul_right {m = suc q} {n = z} d (grind_qf h))
+      ]
+    ]
+pub actual_global_nearest : (n k z : ℕ) → diff n (round_pow2 n k * pow2 k) ≤ diff n (z * pow2 k)
+actual_global_nearest n k z =
+    let (e,hr) = div_decomposition n k in
+    subst (λ t. diff t (round_pow2 n k * pow2 k) ≤ diff t (z * pow2 k)) (sym e)
+      (adjacent_global (n / pow2 k) (n % pow2 k) (pow2 k) z hr
+        (round_nearest (n / pow2 k) (n % pow2 k) (pow2 k) hr))
+pub actual_rational_half : (n k : ℕ) →
+    nat (diff n (round_pow2 n k * pow2 k)) +q nat (diff n (round_pow2 n k * pow2 k)) ≤q nat (pow2 k)
+actual_rational_half n k = two_gap_embedding (diff n (round_pow2 n k * pow2 k)) (pow2 k) (actual_half_ulp n k)
+
+pub order_from_diff : (x y : ℚ) → 𝟘 ≤q y +q neg x → x ≤q y
+order_from_diff x y h =
+    let hh = add_mono 𝟘 (y +q neg x) x h in
+    let left = add_comm 𝟘 x ∙ add-zero x in
+    let right = add_assoc y (neg x) x ∙
+      ap (λ t. y +q t) (add_comm (neg x) x ∙ add-neg x) ∙ add-zero y in
+    subst (λ t. x ≤q t) right (subst (λ t. t ≤q (y +q neg x) +q x) left hh)
+pub diff_from_order : (x y : ℚ) → x ≤q y → 𝟘 ≤q y +q neg x
+diff_from_order x y h = subst (λ t. t ≤q y +q neg x) (add-neg x) (add_mono x y (neg x) h)
+pub mul_neg_local : (z x : ℚ) → z *q neg x ≡ neg (z *q x)
+unfolding computes
+mul_neg_local = ind₂ (λ z x. ℚ_set _ _) λ z x. sound omega
+pub mul_order_nonneg : (x y z : ℚ) → x ≤q y → 𝟘 ≤q z → z *q x ≤q z *q y
+mul_order_nonneg x y z h hz =
+    order_from_diff (z *q x) (z *q y)
+      (subst (λ t. 𝟘 ≤q t) (mul-add z y (neg x) ∙ ap (λ t. z *q y +q t) (mul_neg_local z x))
+        (mul_nonneg z (y +q neg x) hz (diff_from_order x y h)))
+pub half_twice : (x : ℚ) → (1 // 2) *q (x +q x) ≡ x
+unfolding computes
+half_twice = native.Rat.ind (λ x. ℚ_set _ _) λ x. sound omega
+pub exact_half_radius : (n k : ℕ) →
+    nat (diff n (round_pow2 n k * pow2 k)) ≤q (1 // 2) *q nat (pow2 k)
+exact_half_radius n k =
+    subst (λ t. t ≤q (1 // 2) *q nat (pow2 k))
+      (half_twice (nat (diff n (round_pow2 n k * pow2 k))))
+      (mul_order_nonneg
+        (nat (diff n (round_pow2 n k * pow2 k)) +q nat (diff n (round_pow2 n k * pow2 k)))
+        (nat (pow2 k)) (1 // 2) (actual_rational_half n k) (//_nonneg 1 2))
+pub scaled_half_radius : (n k : ℕ) (tick : ℚ) → 𝟘 ≤q tick →
+    tick *q nat (diff n (round_pow2 n k * pow2 k)) ≤q tick *q ((1 // 2) *q nat (pow2 k))
+scaled_half_radius n k tick h =
+    mul_order_nonneg (nat (diff n (round_pow2 n k * pow2 k))) ((1 // 2) *q nat (pow2 k)) tick
+      (exact_half_radius n k) h
+
+abbrev pub Bound : ℚ → ℚ → Type 0
+Bound x radius = (neg radius ≤q x) × (x ≤q radius)
+pub neg_neg_local : (x : ℚ) → neg (neg x) ≡ x
+unfolding computes
+neg_neg_local = native.Rat.ind (λ x. ℚ_set _ _) λ x. sound omega
+pub neg_reverses : (x y : ℚ) → x ≤q y → neg y ≤q neg x
+neg_reverses x y h =
+    order_from_diff (neg y) (neg x)
+      (subst (λ t. 𝟘 ≤q t) (add_comm y (neg x) ∙ ap (λ t. neg x +q t) (sym (neg_neg_local y))) (diff_from_order x y h))
+pub bound_negate : (x r : ℚ) → Bound x r → Bound (neg x) r
+bound_negate x r h =
+    (neg_reverses x r h.1, subst (λ t. neg x ≤q t) (neg_neg_local r) (neg_reverses (neg r) x h.0))
+pub neg_zero : neg 𝟘 ≡ 𝟘
+unfolding computes
+neg_zero = sound omega
+pub nonnegative_bound : (x r : ℚ) → 𝟘 ≤q x → x ≤q r → Bound x r
+nonnegative_bound x r h k =
+    let rpos = ≤_trans 𝟘 x r h k in
+    (≤_trans (neg r) 𝟘 x (subst (λ t. neg r ≤q t) neg_zero (neg_reverses 𝟘 r rpos)) h,k)
+pub signed_diff_swap : (x y : ℚ) → neg (x +q neg y) ≡ y +q neg x
+unfolding computes
+signed_diff_swap = ind₂ (λ x y. ℚ_set _ _) λ x y. sound omega
+pub scaled_diff_identity : (x y u : ℚ) → u *q x +q neg (u *q y) ≡ u *q (x +q neg y)
+unfolding computes
+scaled_diff_identity = ind₃ (λ x y u. ℚ_set _ _) λ x y u. sound omega
+pub rounded_error_general : (n k : ℕ) (tick : ℚ) → 𝟘 ≤q tick →
+    Bound (tick *q nat (round_pow2 n k * pow2 k) +q neg (tick *q nat n))
+      (tick *q ((1 // 2) *q nat (pow2 k)))
+rounded_error_general n k tick ht =
+    let z = round_pow2 n k * pow2 k in
+    let r = tick *q ((1 // 2) *q nat (pow2 k)) in
+    let gap = tick *q nat (diff n z) in
+    let hb = nonnegative_bound gap r (mul_nonneg tick (nat (diff n z)) ht (nat_mono zero (diff n z) grind_qf))
+      (scaled_half_radius n k tick ht) in
+    elim (compareN n z) [
+      inl less ↦ subst (λ t. Bound t r)
+        (sym (scaled_diff_identity (nat z) (nat n) tick ∙ ap (λ t. tick *q t) (exact_gap_direction n z (grind_qf less)))) hb
+    | inr rest ↦ elim rest [
+        inl eq ↦ subst (λ t. Bound t r)
+          (sym (scaled_diff_identity (nat z) (nat n) tick ∙ ap (λ t. tick *q t) (exact_gap_direction n z (grind_qf eq)))) hb
+      | inr greater ↦
+          let e = scaled_diff_identity (nat n) (nat z) tick
+            ∙ ap (λ t. tick *q t) (exact_gap_direction z n (grind_qf greater) ∙ ap nat (diff_comm z n)) in
+          subst (λ t. Bound t r) (ap neg (sym e)
+            ∙ signed_diff_swap (tick *q nat n) (tick *q nat z)) (bound_negate gap r hb)
+      ]
+    ]
+
+pub pow2_native : (k : ℕ) → pow2 k ≡ 2 ^ k
+pow2_native zero = refl
+pow2_native (suc k) = ap (λ t. 2 * t) (pow2_native k) ∙ sym (pow-succ' 2 k)
+pub pow2_add : (a b : ℕ) → pow2 (a + b) ≡ pow2 a * pow2 b
+pow2_add a b = pow2_native (a + b) ∙ pow-add 2 a b ∙
+    ap (λ t. t * (2 ^ b)) (sym (pow2_native a)) ∙ ap (λ t. pow2 a * t) (sym (pow2_native b))
+pub pow2_mono : (a b : ℕ) → a ≤ b → pow2 a ≤ pow2 b
+pow2_mono a b h =
+    subst (λ t. t ≤ pow2 b) (sym (pow2_native a))
+      (subst (λ t. 2 ^ a ≤ t) (sym (pow2_native b)) (pow-le-pow_right {n = 2} grind_qf {i = a} {j = b} h))
+pub pow2_decompose : (a b : ℕ) → a ≤ b → pow2 b ≡ pow2 a * pow2 (b - a)
+pow2_decompose a b h = ap pow2 (grind_qf h) ∙ pow2_add a (b - a)
+abbrev pub LeadFact : ℕ → ℕ → Type 0
+LeadFact p l = (pow2 l ≤ p) × (p < pow2 (suc l))
+abbrev pub lead_search : ℕ → ℕ → ℕ
+lead_search p zero = zero
+lead_search p (suc k) = elim (compareN p (pow2 (suc k))) [
+    inl lo ↦ lead_search p k
+  | inr hi ↦ suc k
+]
+pub lead_case : (p k : ℕ) → 0 < p → p < pow2 (suc k) → LeadFact p (lead_search p k)
+lead_case p zero hp h = (grind_qf hp,h)
+lead_case p (suc k) hp h =
+    elim (compareN p (pow2 (suc k))) as (λ c. LeadFact p (elim c [ inl lo ↦ lead_search p k | inr hi ↦ suc k ])) [
+      inl low ↦ lead_case p k hp low
+    | inr rest ↦ elim rest [ inl eq ↦ (grind_qf eq,h) | inr high ↦ (grind_qf high,h) ]
+    ]
+abbrev pub lead48 : ℕ → ℕ
+lead48 p = lead_search p 47
+pub lead48_correct : (p : ℕ) → 0 < p → p < 281474976710656 → LeadFact p (lead48 p)
+lead48_correct p hp hi = lead_case p 47 hp hi
+pub lead_le : (p k : ℕ) → lead_search p k ≤ k
+lead_le p zero = grind_qf
+lead_le p (suc k) =
+    elim (compareN p (pow2 (suc k))) as (λ c. (elim c [ inl lo ↦ lead_search p k | inr hi ↦ suc k ]) ≤ suc k) [
+      inl lo ↦ grind_qf (lead_le p k)
+    | inr hi ↦ grind_qf
+    ]
+abbrev pub exp_field : ℕ → ℕ
+exp_field w = w / 8388608 % 256
+abbrev pub sign_field : ℕ → ℕ
+sign_field w = w / 2147483648
+abbrev pub frac_field : ℕ → ℕ
+frac_field w = w % 8388608
+abbrev pub choose_nat : (a b x y : ℕ) → ℕ
+choose_nat a b x y = elim (compareN a b) [ inl h ↦ y | inr rest ↦ elim rest [ inl e ↦ x | inr g ↦ y ] ]
+abbrev pub sig_field : ℕ → ℕ
+sig_field w = choose_nat (exp_field w) zero (frac_field w) (frac_field w + 8388608)
+abbrev pub eff_exp : ℕ → ℕ
+eff_exp zero = 1
+eff_exp (suc k) = suc k
+pub eff_bound : (e : ℕ) → e < 255 → (0 < eff_exp e) × (eff_exp e ≤ 254)
+eff_bound zero h = (grind_qf,grind_qf)
+eff_bound (suc k) h = (grind_qf,grind_qf h)
+pub finite_exp : (w : ℕ) → w < 4294967296 → exp_field w < 255 → (0 < eff_exp (exp_field w)) × (eff_exp (exp_field w) ≤ 254)
+finite_exp w hw he = eff_bound (exp_field w) he
+pub sig_bound : (w : ℕ) → w < 4294967296 → sig_field w < 16777216
+sig_bound w h =
+    elim (compareN (exp_field w) zero) [
+      inl lo ↦ grind_qf
+    | inr rest ↦ elim rest [ inl eq ↦ grind_qf | inr gt ↦ grind_qf ]
+    ]
+pub sign_bounded : (w : ℕ) → w < 4294967296 → sign_field w < 2
+sign_bounded w h = grind_qf h
+abbrev pub mul_sign : ℕ → ℕ → ℕ
+mul_sign a b = (sign_field a + sign_field b) % 2
+pub mul_sign_bound : (a b : ℕ) → mul_sign a b < 2
+mul_sign_bound a b = grind_qf
+abbrev pub units149 : ℕ → ℕ
+units149 w = sig_field w * pow2 (eff_exp (exp_field w) - 1)
+abbrev pub Pmul : ℕ → ℕ → ℕ
+Pmul a b = sig_field a * sig_field b
+abbrev pub Etotal : ℕ → ℕ → ℕ
+Etotal a b = eff_exp (exp_field a) + eff_exp (exp_field b)
+abbrev pub units298 : ℕ → ℕ → ℕ
+units298 a b = Pmul a b * pow2 (Etotal a b - 2)
+pub finite_units_product : (a b : ℕ) → a < 4294967296 → b < 4294967296 →
+    exp_field a < 255 → exp_field b < 255 → units149 a * units149 b ≡ units298 a b
+finite_units_product a b ha hb ea eb =
+    let ae = (finite_exp a ha ea).0 in let be = (finite_exp b hb eb).0 in
+    let ed : Etotal a b - 2 ≡ (eff_exp (exp_field a) - 1) + (eff_exp (exp_field b) - 1) = grind_qf (ae,be) in
+    let pw = ap pow2 ed ∙ pow2_add (eff_exp (exp_field a) - 1) (eff_exp (exp_field b) - 1) in
+    let pr : units149 a * units149 b ≡ Pmul a b * (pow2 (eff_exp (exp_field a) - 1) * pow2 (eff_exp (exp_field b) - 1)) = grind_qf in
+    pr ∙ ap (λ t. Pmul a b * t) (sym pw)
+pub finite_p_bound : (a b : ℕ) → a < 4294967296 → b < 4294967296 → Pmul a b < 281474976710656
+finite_p_bound a b ha hb = grind_qf (mul-le-mul {n₁ = sig_field a} {m₁ = sig_field b} {n₂ = 16777215} {m₂ = 16777215} (grind_qf (sig_bound a ha)) (grind_qf (sig_bound b hb)))
+abbrev pub tick149 : ℚ
+tick149 = 1 // pow2 149
+abbrev pub tick298 : ℚ
+tick298 = 1 // pow2 298
+pub tick_product : tick149 *q tick149 ≡ tick298
+unfolding computes
+tick_product = sound omega
+pub rational_mul_assoc4 : (x y z : ℚ) → (x *q z) *q (y *q z) ≡ (x *q y) *q (z *q z)
+unfolding computes
+rational_mul_assoc4 = ind₃ (λ x y z. ℚ_set _ _) λ x y z. sound omega
+abbrev pub magnitude : ℕ → ℚ
+magnitude w = nat (units149 w) *q tick149
+pub rational_product_exact : (a b : ℕ) → a < 4294967296 → b < 4294967296 →
+    exp_field a < 255 → exp_field b < 255 → magnitude a *q magnitude b ≡ nat (units298 a b) *q tick298
+rational_product_exact a b ha hb ea eb =
+    rational_mul_assoc4 (nat (units149 a)) (nat (units149 b)) tick149
+    ∙ ap (λ t. t *q (tick149 *q tick149))
+      (sym (nat-mul (units149 a) (units149 b)) ∙ ap nat (finite_units_product a b ha hb ea eb))
+    ∙ ap (λ t. nat (units298 a b) *q t) tick_product
+pub diff_scale : (k a b : ℕ) → diff (k * a) (k * b) ≡ k * diff a b
+diff_scale k a b =
+    ap (λ t. t + (k * b - k * a)) (sym (mul-sub k a b))
+    ∙ ap (λ t. k * (a - b) + t) (sym (mul-sub k b a)) ∙ grind_qf
+pub scaled_global_nearest : (p sh k z : ℕ) →
+    diff (k * p) (round_pow2 p sh * (k * pow2 sh)) ≤ diff (k * p) (z * (k * pow2 sh))
+scaled_global_nearest p sh k z =
+    let a : round_pow2 p sh * (k * pow2 sh) ≡ k * (round_pow2 p sh * pow2 sh) = grind_qf in
+    let b : z * (k * pow2 sh) ≡ k * (z * pow2 sh) = grind_qf in
+    let e = actual_global_nearest p sh z in
+    let h = mul-le-mul_right {m = diff p (round_pow2 p sh * pow2 sh)} {n = diff p (z * pow2 sh)} k e in
+    let left = ap (diff (k * p)) a ∙ diff_scale k p (round_pow2 p sh * pow2 sh) ∙ grind_qf in
+    let right = ap (diff (k * p)) b ∙ diff_scale k p (z * pow2 sh) ∙ grind_qf in
+    subst (λ t. t ≤ diff (k * p) (z * (k * pow2 sh))) (sym left)
+      (subst (λ t. diff p (round_pow2 p sh * pow2 sh) * k ≤ t) (sym right) h)
+pub scaled_half_ulp : (p sh k : ℕ) →
+    2 * diff (k * p) (round_pow2 p sh * (k * pow2 sh)) ≤ k * pow2 sh
+scaled_half_ulp p sh k =
+    let e = actual_half_ulp p sh in
+    let a : round_pow2 p sh * (k * pow2 sh) ≡ k * (round_pow2 p sh * pow2 sh) = grind_qf in
+    let left = ap (diff (k * p)) a ∙ diff_scale k p (round_pow2 p sh * pow2 sh) in
+    let h = mul-le-mul_right {m = 2 * diff p (round_pow2 p sh * pow2 sh)} {n = pow2 sh} k e in
+    grind_qf (left,h)
+abbrev pub product_units : ℕ → ℕ → ℕ
+product_units p E = p * pow2 (E - 2)
+abbrev pub normal_grid_units : ℕ → ℕ → ℕ
+normal_grid_units E l = pow2 (E + l - 25)
+abbrev pub subnormal_grid_units : ℕ
+subnormal_grid_units = pow2 149
+pub normal_right_grid : (E l : ℕ) → 2 ≤ E → 23 ≤ l →
+    normal_grid_units E l ≡ pow2 (E - 2) * pow2 (l - 23)
+normal_right_grid E l he hl = ap pow2 (grind_qf (he,hl)) ∙ pow2_add (E - 2) (l - 23)
+pub normal_left_exact : (p E l : ℕ) → 2 ≤ E → l < 23 → 174 ≤ E + l →
+    product_units p E ≡ (p * pow2 (23 - l)) * normal_grid_units E l
+normal_left_exact p E l he hl ht =
+    let e : E - 2 ≡ (23 - l) + (E + l - 25) = grind_qf (he,hl,ht) in
+    ap (λ t. p * t) (ap pow2 e ∙ pow2_add (23 - l) (E + l - 25)) ∙ grind_qf
+pub subnormal_right_grid : (E : ℕ) → 2 ≤ E → E < 151 →
+    subnormal_grid_units ≡ pow2 (E - 2) * pow2 (151 - E)
+subnormal_right_grid E he hi =
+    let eq : 149 ≡ (E - 2) + (151 - E) = grind_qf (he,hi) in
+    ap pow2 eq ∙ pow2_add (E - 2) (151 - E)
+pub subnormal_left_exact : (p E : ℕ) → 151 ≤ E →
+    product_units p E ≡ (p * pow2 (E - 151)) * subnormal_grid_units
+subnormal_left_exact p E h =
+    ap (λ t. p * t) (ap pow2 (grind_qf h) ∙ pow2_add (E - 151) 149) ∙ grind_qf
+pub normal_right_floor : (p l : ℕ) → 23 ≤ l → LeadFact p l →
+    (8388608 ≤ p / pow2 (l - 23)) × (p / pow2 (l - 23) < 16777216)
+normal_right_floor p l hl h =
+    let d = pow2 (l - 23) in
+    let a : pow2 l ≡ 8388608 * d = pow2_decompose 23 l hl in
+    let b : pow2 (suc l) ≡ 16777216 * d =
+      pow2_decompose 24 (suc l) (grind_qf hl) ∙ ap (λ t. 16777216 * pow2 t) (grind_qf hl) in
+    ((le-div_iff_mul-le {k = d} {x = 8388608} {y = p} (pow2_positive (l - 23))).1
+      (subst (λ t. t ≤ p) a h.0),
+     (div-lt_iff_lt-mul {k = d} {x = p} {y = 16777216} (pow2_positive (l - 23))).1
+      (subst (λ t. p < t) b h.1))
+pub round_neighbor : (p k : ℕ) → (round_pow2 p k ≡ p / pow2 k) ⊎ (round_pow2 p k ≡ suc (p / pow2 k))
+round_neighbor p k =
+    let (n,h,a,b) = round_nearest (p / pow2 k) (p % pow2 k) (pow2 k) (mod-lt p (pow2_positive k)) in n
+pub normal_right_bounds : (p l : ℕ) → 23 ≤ l → LeadFact p l →
+    (8388608 ≤ round_pow2 p (l - 23)) × (round_pow2 p (l - 23) ≤ 16777216)
+normal_right_bounds p l hl h =
+    let (lo,hi) = normal_right_floor p l hl h in
+    elim (round_neighbor p (l - 23)) [
+      inl eq ↦ (grind_qf (lo,eq),grind_qf (hi,eq))
+    | inr eq ↦ (grind_qf (lo,eq),grind_qf (hi,eq))
+    ]
+pub normal_left_bounds : (p l : ℕ) → l < 23 → LeadFact p l →
+    (8388608 ≤ p * pow2 (23 - l)) × (p * pow2 (23 - l) < 16777216)
+normal_left_bounds p l hl h =
+    let d = pow2 (23 - l) in
+    let ea : l + (23 - l) ≡ 23 = grind_qf hl in
+    let eb : suc l + (23 - l) ≡ 24 = grind_qf hl in
+    let a : pow2 l * d ≡ 8388608 = sym (pow2_add l (23 - l)) ∙ ap pow2 ea in
+    let b : pow2 (suc l) * d ≡ 16777216 = sym (pow2_add (suc l) (23 - l)) ∙ ap pow2 eb in
+    let lo = mul-le-mul_right {m = pow2 l} {n = p} d h.0 in
+    let hi = mul-lt-mul_of_pos_right {m = p} {n = pow2 (suc l)} {k = d} h.1 (pow2_positive (23 - l)) in
+    (subst (λ t. t ≤ p * d) a lo,subst (λ t. p * d < t) b hi)
+pub tiny_floor_bound : (p E l : ℕ) → E < 151 → E + l < 174 → LeadFact p l →
+    p / pow2 (151 - E) < 8388608
+tiny_floor_bound p E l he ht h =
+    let d = pow2 (151 - E) in
+    let le = pow2_mono (suc l) (23 + (151 - E)) (grind_qf (he,ht)) in
+    let eq : pow2 (23 + (151 - E)) ≡ 8388608 * d = pow2_add 23 (151 - E) in
+    let upper : p < 8388608 * d = grind_qf (h.1,le,eq) in
+    (div-lt_iff_lt-mul {k = d} {x = p} {y = 8388608} (pow2_positive (151 - E))).1 upper
+pub subnormal_right_bounds : (p E l : ℕ) → E < 151 → E + l < 174 → LeadFact p l →
+    round_pow2 p (151 - E) ≤ 8388608
+subnormal_right_bounds p E l he ht h =
+    let hi = tiny_floor_bound p E l he ht h in
+    elim (round_neighbor p (151 - E)) [
+      inl eq ↦ grind_qf (hi,eq)
+    | inr eq ↦ grind_qf (hi,eq)
+    ]
+pub subnormal_left_bounds : (p E l : ℕ) → 151 ≤ E → E + l < 174 → LeadFact p l →
+    p * pow2 (E - 151) < 8388608
+subnormal_left_bounds p E l he ht h =
+    let d = pow2 (E - 151) in
+    let a = mul-lt-mul_of_pos_right {m = p} {n = pow2 (suc l)} {k = d} h.1 (pow2_positive (E - 151)) in
+    let b = sym (pow2_add (suc l) (E - 151)) in
+    let c = pow2_mono (suc l + (E - 151)) 23 (grind_qf (he,ht)) in
+    grind_qf (a,b,c)
+pub round_less_half_case : (q r d : ℕ) → 2 * r < d → (c : Order (2 * r) d) → round_case q r d c ≡ q
+round_less_half_case q r d h (inl low) = refl
+round_less_half_case q r d h (inr (inl e)) = absurd (grind_qf (h,e))
+round_less_half_case q r d h (inr (inr hi)) = absurd (grind_qf (h,hi))
+pub underflow_fast_zero : (p sh : ℕ) → p < 281474976710656 → 48 < sh → round_pow2 p sh ≡ zero
+underflow_fast_zero p sh hp hs =
+    let d = pow2 sh in
+    let e = pow2_mono 49 sh (grind_qf hs) in
+    let hd : 2 * p < d = grind_qf (hp,e) in
+    let fq : p / d ≡ zero = div-eq_of_lt {n = p} {m = d} (grind_qf hd) in
+    let fr : p % d ≡ p = mod-eq_of_lt {n = p} {m = d} (grind_qf hd) in
+    let low : 2 * (p % d) < d = grind_qf (hd,fr) in
+    round_less_half_case (p / d) (p % d) d low (compareN (2 * (p % d)) d) ∙ fq
+pub native_normal_guards : (p E l : ℕ) → 0 < p → p < 281474976710656 → l ≤ 47 →
+    2 ≤ E → 174 ≤ E + l → E + l ≤ 427 → LeadFact p l →
+    (0 < E + l - 173) × (E + l - 173 < 255) ×
+    (23 ≤ l → l - 23 ≤ 48) × (l < 23 → (23 - l ≤ 23) × (p < 8388608))
+native_normal_guards p E l hp hi hl he ht ht2 f =
+    (grind_qf ht,grind_qf ht2,λ lo. grind_qf (lo,hl),
+     λ low. (grind_qf,grind_qf (f.1,pow2_mono (suc l) 23 (grind_qf low))))
+pub native_subnormal_guards : (p E l : ℕ) → 0 < p → p < 281474976710656 →
+    2 ≤ E → E + l < 174 → LeadFact p l →
+    (151 ≤ E → (E ≤ 173) × (E - 151 ≤ 23) × (p < 8388608))
+native_subnormal_guards p E l hp hi he ht f big =
+    (grind_qf ht,grind_qf ht,grind_qf (f.1,pow2_mono (suc l) 23 (grind_qf (big,ht))))
+pub round_critical_low : (r d : ℕ) → 2 * r < d → round_grid 16777215 r d ≡ 16777215
+round_critical_low r d h = round_less_half_case 16777215 r d h (compareN (2 * r) d)
+pub round_critical_up_case : (r d : ℕ) → d ≤ 2 * r → (c : Order (2 * r) d) →
+    round_case 16777215 r d c ≡ 16777216
+round_critical_up_case r d h (inl low) = absurd (grind_qf (h,low))
+round_critical_up_case r d h (inr (inl eq)) = refl
+round_critical_up_case r d h (inr (inr hi)) = refl
+pub round_critical_up : (r d : ℕ) → d ≤ 2 * r → round_grid 16777215 r d ≡ 16777216
+round_critical_up r d h = round_critical_up_case r d h (compareN (2 * r) d)
+pub top_midpoint : (p k : ℕ) → p / pow2 k ≡ 16777215 →
+    ((pow2 k * 33554431 ≤ 2 * p) → round_pow2 p k ≡ 16777216) ×
+    ((2 * p < pow2 k * 33554431) → round_pow2 p k ≡ 16777215)
+top_midpoint p k fq =
+    let d = pow2 k in
+    let r = p % d in
+    let e : p ≡ 16777215 * d + r = sym (div-add-mod' p d) ∙ ap (λ t. t * d + r) fq in
+    let qeq : round_pow2 p k ≡ round_grid 16777215 r d = ap (λ t. round_grid t r d) fq in
+    (λ h. qeq ∙ round_critical_up r d (grind_qf (e,h)),
+     λ h. qeq ∙ round_critical_low r d (grind_qf (e,h)))
+pub overflow_early : (p E l : ℕ) → 2 ≤ E → 427 < E + l → LeadFact p l →
+    pow2 426 ≤ product_units p E
+overflow_early p E l he ht f =
+    let d = pow2 (E - 2) in
+    let a = mul-le-mul_right {m = pow2 l} {n = p} d f.0 in
+    let b = sym (pow2_add l (E - 2)) in
+    let c = pow2_mono 426 (l + (E - 2)) (grind_qf (he,ht)) in
+    grind_qf (a,b,c)
+abbrev pub signed_rat : ℕ → ℚ → ℚ
+signed_rat zero q = q
+signed_rat (suc s) q = neg q
+pub negate_both_product : (a b : ℚ) → neg a *q neg b ≡ a *q b
+unfolding computes
+negate_both_product = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+pub negate_left_product : (a b : ℚ) → neg a *q b ≡ neg (a *q b)
+unfolding computes
+negate_left_product = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+pub negate_right_product : (a b : ℚ) → a *q neg b ≡ neg (a *q b)
+unfolding computes
+negate_right_product = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+pub signed_product : (s t : ℕ) (a b : ℚ) → s < 2 → t < 2 →
+    signed_rat s a *q signed_rat t b ≡ signed_rat ((s + t) % 2) (a *q b)
+signed_product zero zero a b hs ht = refl
+signed_product zero (suc zero) a b hs ht = negate_right_product a b
+signed_product (suc zero) zero a b hs ht = negate_left_product a b
+signed_product (suc zero) (suc zero) a b hs ht = negate_both_product a b
+signed_product (suc (suc s)) t a b hs ht = absurd (grind_qf hs)
+signed_product s (suc (suc t)) a b hs ht = absurd (grind_qf ht)
+abbrev pub signed_value : ℕ → ℚ
+signed_value w = signed_rat (sign_field w) (magnitude w)
+pub finite_signed_product : (a b : ℕ) → a < 4294967296 → b < 4294967296 →
+    exp_field a < 255 → exp_field b < 255 →
+    signed_value a *q signed_value b ≡ signed_rat (mul_sign a b) (nat (units298 a b) *q tick298)
+finite_signed_product a b ha hb ea eb =
+    signed_product (sign_field a) (sign_field b) (magnitude a) (magnitude b) (sign_bounded a ha) (sign_bounded b hb)
+    ∙ ap (signed_rat (mul_sign a b)) (rational_product_exact a b ha hb ea eb)
+pub signed_zero_fields : (s : ℕ) → s < 2 →
+    (Header s zero zero / 2147483648 ≡ s) × (Header s zero zero / 8388608 % 256 ≡ zero) × (Header s zero zero % 8388608 ≡ zero)
+signed_zero_fields s h = (grind_qf h,grind_qf h,grind_qf h)
+pub signed_inf_fields : (s : ℕ) → s < 2 →
+    (Header s 255 zero < 4294967296) × (Header s 255 zero / 2147483648 ≡ s) ×
+    (Header s 255 zero / 8388608 % 256 ≡ 255) × (Header s 255 zero % 8388608 ≡ zero)
+signed_inf_fields s h = (grind_qf h,grind_qf h,grind_qf h,grind_qf h)
+pub normal_carry_exact_units : (be : ℕ) → 0 < be → be < 254 →
+    16777216 * pow2 (be + 148) ≡ 8388608 * pow2 (suc be + 148)
+normal_carry_exact_units be lo hi =
+    let e : suc be + 148 ≡ suc (be + 148) = grind_qf in
+    let f : 16777216 * pow2 (be + 148) ≡ 8388608 * pow2 (suc (be + 148)) = grind_qf in
+    f ∙ ap (λ t. 8388608 * t) (sym (ap pow2 e))
+
+-- The finishing functions are abstract but exactly field-shaped like the
+-- native finite multiply source. Their valid domains exclude its sentinel.
+abbrev pub normal_q_case : (p l : ℕ) → Order l 23 → ℕ
+normal_q_case p l c = elim c [
+    inl lo ↦ p * pow2 (23 - l)
+  | inr hi ↦ round_pow2 p (l - 23)
+]
+abbrev pub normal_q : ℕ → ℕ → ℕ
+normal_q p l = normal_q_case p l (compareN l 23)
+pub normal_q_bounds_case : (p l : ℕ) → LeadFact p l → (c : Order l 23) →
+    (8388608 ≤ normal_q_case p l c) × (normal_q_case p l c ≤ 16777216)
+normal_q_bounds_case p l f (inl lo) =
+    let (a,b) = normal_left_bounds p l lo f in (a,grind_qf b)
+normal_q_bounds_case p l f (inr (inl eq)) = normal_right_bounds p l (grind_qf eq) f
+normal_q_bounds_case p l f (inr (inr hi)) = normal_right_bounds p l (grind_qf hi) f
+pub normal_q_bounds : (p l : ℕ) → LeadFact p l →
+    (8388608 ≤ normal_q p l) × (normal_q p l ≤ 16777216)
+normal_q_bounds p l f = normal_q_bounds_case p l f (compareN l 23)
+abbrev pub subnormal_q_case : (p E : ℕ) → Order E 151 → ℕ
+subnormal_q_case p E c = elim c [
+    inl lo ↦ round_pow2 p (151 - E)
+  | inr hi ↦ p * pow2 (E - 151)
+]
+abbrev pub subnormal_q : ℕ → ℕ → ℕ
+subnormal_q p E = subnormal_q_case p E (compareN E 151)
+pub subnormal_q_bounds_case : (p E l : ℕ) → E + l < 174 → LeadFact p l → (c : Order E 151) → subnormal_q_case p E c ≤ 8388608
+subnormal_q_bounds_case p E l ht f (inl lo) = subnormal_right_bounds p E l lo ht f
+subnormal_q_bounds_case p E l ht f (inr (inl eq)) = grind_qf (subnormal_left_bounds p E l (grind_qf eq) ht f)
+subnormal_q_bounds_case p E l ht f (inr (inr hi)) = grind_qf (subnormal_left_bounds p E l (grind_qf hi) ht f)
+pub subnormal_q_bounds : (p E l : ℕ) → E + l < 174 → LeadFact p l → subnormal_q p E ≤ 8388608
+subnormal_q_bounds p E l ht f = subnormal_q_bounds_case p E l ht f (compareN E 151)
+
+abbrev pub finishN_case : (q be s : ℕ) → Order q 16777216 → ℕ
+finishN_case q be s c = elim c [
+    inl lo ↦ Header s be (q - 8388608)
+  | inr hi ↦ elim hi [ inl eq ↦ Header s (suc be) zero | inr bad ↦ 4294967296 ]
+]
+abbrev pub finishN : ℕ → ℕ → ℕ → ℕ
+finishN q be s = finishN_case q be s (compareN q 16777216)
+pub finishN_case_bound : (q be s : ℕ) → 8388608 ≤ q → q ≤ 16777216 → 0 < be → be < 255 → s < 2 →
+    (c : Order q 16777216) → finishN_case q be s c < 4294967296
+finishN_case_bound q be s lo hi eb et hs (inl less) = grind_qf (lo,less,et,hs)
+finishN_case_bound q be s lo hi eb et hs (inr (inl eq)) = grind_qf (et,hs)
+finishN_case_bound q be s lo hi eb et hs (inr (inr bad)) = absurd (grind_qf (hi,bad))
+pub finishN_bound : (q be s : ℕ) → 8388608 ≤ q → q ≤ 16777216 → 0 < be → be < 255 → s < 2 → finishN q be s < 4294967296
+finishN_bound q be s lo hi eb et hs = finishN_case_bound q be s lo hi eb et hs (compareN q 16777216)
+abbrev pub finishS_case : (q s : ℕ) → Order q 8388608 → ℕ
+finishS_case q s c = elim c [
+    inl lo ↦ Header s zero q
+  | inr hi ↦ elim hi [ inl eq ↦ Header s 1 zero | inr bad ↦ 4294967296 ]
+]
+abbrev pub finishS : ℕ → ℕ → ℕ
+finishS q s = finishS_case q s (compareN q 8388608)
+pub finishS_case_bound : (q s : ℕ) → q ≤ 8388608 → s < 2 → (c : Order q 8388608) → finishS_case q s c < 4294967296
+finishS_case_bound q s hi hs (inl less) = grind_qf (less,hs)
+finishS_case_bound q s hi hs (inr (inl eq)) = grind_qf hs
+finishS_case_bound q s hi hs (inr (inr bad)) = absurd (grind_qf (hi,bad))
+pub finishS_bound : (q s : ℕ) → q ≤ 8388608 → s < 2 → finishS q s < 4294967296
+finishS_bound q s hi hs = finishS_case_bound q s hi hs (compareN q 8388608)
+pub top_carry_case : (s : ℕ) (c : Order 16777216 16777216) → finishN_case 16777216 254 s c ≡ Header s 255 zero
+top_carry_case s (inl low) = absurd (grind_qf low)
+top_carry_case s (inr (inl eq)) = refl
+top_carry_case s (inr (inr high)) = absurd (grind_qf high)
+pub top_carry_fields : (s : ℕ) → finishN 16777216 254 s ≡ Header s 255 zero
+top_carry_fields s = top_carry_case s (compareN 16777216 16777216)
+pub subnormal_carry_case : (s : ℕ) (c : Order 8388608 8388608) → finishS_case 8388608 s c ≡ Header s 1 zero
+subnormal_carry_case s (inl low) = absurd (grind_qf low)
+subnormal_carry_case s (inr (inl eq)) = refl
+subnormal_carry_case s (inr (inr high)) = absurd (grind_qf high)
+pub subnormal_carry_fields : (s : ℕ) → finishS 8388608 s ≡ Header s 1 zero
+subnormal_carry_fields s = subnormal_carry_case s (compareN 8388608 8388608)
+
+abbrev pub finite_case : (p E s : ℕ) → ℕ
+finite_case p E s =
+    let l = lead48 p in
+    let t = E + l in
+    elim (compareN t 428) [
+      inl below ↦ elim (compareN t 174) [
+        inl tiny ↦ finishS (subnormal_q p E) s
+      | inr normal ↦ finishN (normal_q p l) (t - 173) s
+      ]
+    | inr overflow ↦ Header s 255 zero
+    ]
+pub finite_case_bound : (p E s : ℕ) → 0 < p → p < 281474976710656 → 2 ≤ E → s < 2 → finite_case p E s < 4294967296
+finite_case_bound p E s hp hi he hs =
+    let l = lead48 p in
+    let t = E + l in
+    let f = lead48_correct p hp hi in
+    elim (compareN t 428) as (λ c. (elim c [
+      inl below ↦ elim (compareN t 174) [ inl tiny ↦ finishS (subnormal_q p E) s | inr normal ↦ finishN (normal_q p l) (t - 173) s ]
+    | inr overflow ↦ Header s 255 zero ]) < 4294967296) [
+      inl below ↦ elim (compareN t 174) as (λ c. (elim c [ inl tiny ↦ finishS (subnormal_q p E) s | inr normal ↦ finishN (normal_q p l) (t - 173) s ]) < 4294967296) [
+        inl tiny ↦ finishS_bound (subnormal_q p E) s (subnormal_q_bounds p E l tiny f) hs
+      | inr normal ↦
+          let (lo,hi) = normal_q_bounds p l f in
+          let h : 174 ≤ t = elim normal [ inl eq ↦ grind_qf eq | inr gt ↦ grind_qf gt ] in
+          finishN_bound (normal_q p l) (t - 173) s lo hi (grind_qf h) (grind_qf below) hs
+      ]
+    | inr overflow ↦ grind_qf hs
+    ]
+abbrev pub finite_mul_model : ℕ → ℕ → ℕ
+finite_mul_model a b =
+    elim (compareN (Pmul a b) zero) [
+      inl lo ↦ Header (mul_sign a b) zero zero
+    | inr rest ↦ elim rest [ inl eq ↦ Header (mul_sign a b) zero zero | inr gt ↦ finite_case (Pmul a b) (Etotal a b) (mul_sign a b) ]
+    ]
+pub finite_mul_no_sentinel : (a b : ℕ) → a < 4294967296 → b < 4294967296 → exp_field a < 255 → exp_field b < 255 →
+    finite_mul_model a b < 4294967296
+finite_mul_no_sentinel a b ha hb ea eb =
+    let s = mul_sign a b in
+    let p = Pmul a b in
+    let E = Etotal a b in
+    let hs = mul_sign_bound a b in
+    let he : 2 ≤ E = grind_qf ((finite_exp a ha ea).0,(finite_exp b hb eb).0) in
+    elim (compareN p zero) as (λ c. (elim c [ inl lo ↦ Header s zero zero | inr rest ↦ elim rest [ inl eq ↦ Header s zero zero | inr gt ↦ finite_case p E s ] ]) < 4294967296) [
+      inl lo ↦ grind_qf hs
+    | inr rest ↦ elim rest as (λ c. (elim c [ inl eq ↦ Header s zero zero | inr gt ↦ finite_case p E s ]) < 4294967296) [
+        inl eq ↦ grind_qf hs
+      | inr gt ↦ finite_case_bound p E s gt (finite_p_bound a b ha hb) he hs
+      ]
+    ]
+
+pub zero_model_case : (p E s : ℕ) → p ≡ zero → (c : Order p zero) →
+    (elim c [ inl lo ↦ Header s zero zero | inr rest ↦ elim rest [ inl eq ↦ Header s zero zero | inr gt ↦ finite_case p E s ] ]) ≡ Header s zero zero
+zero_model_case p E s h (inl lo) = refl
+zero_model_case p E s h (inr (inl eq)) = refl
+zero_model_case p E s h (inr (inr gt)) = absurd (grind_qf (h,gt))
+pub zero_model : (a b : ℕ) → Pmul a b ≡ zero →
+    finite_mul_model a b ≡ Header (mul_sign a b) zero zero
+zero_model a b h = zero_model_case (Pmul a b) (Etotal a b) (mul_sign a b) h (compareN (Pmul a b) zero)
+
+-- A chosen grid point that minimizes distance over all grid points is
+-- also nearest to any representable candidate outside the current bin:
+-- both bin endpoints themselves are admissible grid points.
+abbrev pub NearestBin : ℕ → ℕ → ℕ → ℕ → ℕ → Type 0
+NearestBin x y g lo hi = (lo * g ≤ x) × (x ≤ hi * g) ×
+    ((z : ℕ) → diff x y ≤ diff x (z * g))
+pub nearest_bin_external : (x y g lo hi z : ℕ) → NearestBin x y g lo hi →
+    (z ≤ lo * g) ⊎ ((hi * g ≤ z) ⊎ ((q : ℕ) × (z ≡ q * g))) →
+    diff x y ≤ diff x z
+nearest_bin_external x y g lo hi z f c =
+    let (low,high,near) = f in
+    elim c [
+      inl zlo ↦ grind_qf (low,zlo,near lo)
+    | inr e ↦ elim e [
+        inl zhi ↦ grind_qf (high,zhi,near hi)
+      | inr q ↦ subst (λ t. diff x y ≤ diff x t) (sym q.1) (near q.0)
+      ]
+    ]
+
+-- Exact finite add/sub far-gap geometry in common 2^-149 integer units.
+abbrev pub FormatMag : ℕ → ℕ → Type 0
+FormatMag e q = (e < 255) × (q < 16777216) ×
+    (e ≡ zero → q < 8388608) × (0 < e → 8388608 ≤ q)
+abbrev pub add_units : ℕ → ℕ → ℕ
+add_units e q = q * pow2 (eff_exp e - 1)
+pub format_sig_normal : (e q : ℕ) → FormatMag e q → 0 < e → 8388608 ≤ q
+format_sig_normal e q f hp = let (a,b,c,d) = f in d hp
+pub eff_exact : (e : ℕ) → 0 < e → eff_exp e ≡ e
+eff_exact zero h = absurd (grind_qf h)
+eff_exact (suc e) h = refl
+pub eff_small : (e A : ℕ) → 2 ≤ A → e < A → eff_exp e ≤ A - 1
+eff_small zero A hA he = grind_qf hA
+eff_small (suc e) A hA he = grind_qf he
+
+-- Below a normal bin, even the largest lower-exponent representation is
+-- at least half the upward grid spacing away from the bin's lower edge.
+pub lower_bin_gap : (A e q : ℕ) → 2 ≤ A → e < A → FormatMag e q →
+    add_units e q + pow2 (A - 2) ≤ 8388608 * pow2 (A - 1)
+lower_bin_gap A e q hA he f =
+    let (a,b,c,d) = f in
+    let k = pow2 (A - 2) in
+    let u = pow2 (eff_exp e - 1) in
+    let h : u ≤ k = pow2_mono (eff_exp e - 1) (A - 2) (grind_qf (eff_small e A hA he)) in
+    let m = mul-le-mul {n₁ = q} {m₁ = u} {n₂ = 16777215} {m₂ = k} (grind_qf b) h in
+    let ie : A - 1 ≡ suc (A - 2) = grind_qf hA in
+    let eq : pow2 (A - 1) ≡ 2 * k = ap pow2 ie in
+    grind_qf (m,eq)
+
+pub upper_bin_gap : (A e q : ℕ) → 2 ≤ A → A < e → FormatMag e q →
+    16777216 * pow2 (A - 1) ≤ add_units e q
+upper_bin_gap A e q hA he f =
+    let d = pow2 (A - 1) in
+    let u = pow2 (eff_exp e - 1) in
+    let eq : eff_exp e ≡ e = eff_exact e (grind_qf he) in
+    let le = pow2_mono A (eff_exp e - 1) (grind_qf (he,eq)) in
+    let ie : A ≡ suc (A - 1) = grind_qf hA in
+    let rel : pow2 A ≡ 2 * d = ap pow2 ie in
+    let m = mul-le-mul {n₁ = 8388608} {m₁ = pow2 A} {n₂ = q} {m₂ = u}
+      (format_sig_normal e q f (grind_qf he)) le in
+    grind_qf (m,rel)
+
+pub same_bin_gap : (A q r : ℕ) → 2 ≤ A → ¬ (q ≡ r) →
+    pow2 (A - 1) ≤ diff (q * pow2 (A - 1)) (r * pow2 (A - 1))
+same_bin_gap A q r hA diffqr =
+    let g = pow2 (A - 1) in
+    elim (compareN q r) [
+      inl less ↦ grind_qf (mul-le-mul_right {m = suc q} {n = r} g (grind_qf less))
+    | inr rest ↦ elim rest [
+        inl eq ↦ absurd (diffqr eq)
+      | inr high ↦ grind_qf (mul-le-mul_right {m = suc r} {n = q} g (grind_qf high))
+      ]
+    ]
+
+-- Every distinct canonical finite nonnegative magnitude is separated by
+-- at least half the normal anchor's upward ULP. This accounts for the
+-- asymmetric predecessor spacing just below an exact power of two.
+pub format_gap : (A p e q : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q →
+    ¬ (add_units A p ≡ add_units e q) →
+    pow2 (A - 2) ≤ diff (add_units A p) (add_units e q)
+format_gap A p e q hA fa fb ne =
+    let g = pow2 (A - 1) in
+    let k = pow2 (A - 2) in
+    let eq : eff_exp A ≡ A = eff_exact A (grind_qf hA) in
+    let big : add_units A p ≡ p * g = ap (λ t. p * pow2 (t - 1)) eq in
+    let lo = format_sig_normal A p fa (grind_qf hA) in
+    let (ea,hi,ea0,ean) = fa in
+    let ie : A - 1 ≡ suc (A - 2) = grind_qf hA in
+    let step : g ≡ 2 * k = ap pow2 ie in
+    elim (compareN e A) [
+      inl below ↦ grind_qf (big,lower_bin_gap A e q hA below fb,mul-le-mul_right {m = 8388608} {n = p} g lo)
+    | inr rest ↦ elim rest [
+        inl same ↦
+          let b : add_units e q ≡ q * g = ap (λ t. add_units t q) same ∙ ap (λ t. q * pow2 (t - 1)) eq in
+          let neq : ¬ (p ≡ q) = λ pq. ne (big ∙ ap (λ t. t * g) pq ∙ sym b) in
+          grind_qf (same_bin_gap A p q hA neq,big,b,step)
+      | inr above ↦ grind_qf (big,upper_bin_gap A e q hA above fb,
+          mul-le-mul_right {m = suc p} {n = 16777216} g (grind_qf hi),step)
+      ]
+    ]
+
+-- Universal strict far-gap: d≥26. Because the downward gap at a power
+-- of two is half an upward ULP, merely d≥25 is insufficient for opposite
+-- signs. This proves stronger sufficiency than native d>31.
+pub small_quarter : (A B q : ℕ) → 1 ≤ B → B + 26 ≤ A → q < 16777216 →
+    q * pow2 (B - 1) < pow2 (A - 3)
+small_quarter A B q hB gap hq =
+    let d = pow2 (B - 1) in
+    let a = mul-lt-mul_of_pos_right {m = q} {n = 16777216} {k = d} hq (pow2_positive (B - 1)) in
+    let e : 16777216 * d ≡ pow2 (24 + (B - 1)) = sym (pow2_add 24 (B - 1)) in
+    let b = pow2_mono (24 + (B - 1)) (A - 3) (grind_qf (hB,gap)) in
+    grind_qf (a,e,b)
+pub small_far : (A e q : ℕ) → FormatMag e q → eff_exp e + 26 ≤ A →
+    2 * add_units e q < pow2 (A - 2)
+small_far A e q f h =
+    let (eh,qh,c,d) = f in
+    let epos = (eff_bound e eh).0 in
+    let b = small_quarter A (eff_exp e) q epos h qh in
+    let ie : A - 2 ≡ suc (A - 3) = grind_qf (epos,h) in
+    let eq : pow2 (A - 2) ≡ 2 * pow2 (A - 3) = ap pow2 ie in
+    grind_qf (b,eq)
+
+pub far_after_add : (big small other sep : ℕ) → 2 * small < sep → sep ≤ diff big other →
+    diff (big + small) big < diff (big + small) other
+far_after_add big small other sep hs hg = grind_qf (hs,hg)
+pub far_after_sub : (big small other sep : ℕ) → small ≤ big → 2 * small < sep → sep ≤ diff big other →
+    diff (big - small) big < diff (big - small) other
+far_after_sub big small other sep hb hs hg = grind_qf (hb,hs,hg)
+
+pub far_strict_nearest_add : (A p e q x y : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → FormatMag x y →
+    eff_exp e + 26 ≤ A → ¬ (add_units A p ≡ add_units x y) →
+    diff (add_units A p + add_units e q) (add_units A p) < diff (add_units A p + add_units e q) (add_units x y)
+far_strict_nearest_add A p e q x y hA fa fb fc hgap ne =
+    far_after_add (add_units A p) (add_units e q) (add_units x y) (pow2 (A - 2))
+      (small_far A e q fb hgap) (format_gap A p x y hA fa fc ne)
+pub far_small_lt_big : (A p e q : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → eff_exp e + 26 ≤ A →
+    add_units e q < add_units A p
+far_small_lt_big A p e q hA fa fb hgap =
+    let (eh,ph,c,d) = fa in
+    let g = pow2 (A - 1) in
+    let eq : add_units A p ≡ p * g = ap (λ t. p * pow2 (t - 1)) (eff_exact A (grind_qf hA)) in
+    let ie : A - 1 ≡ suc (A - 2) = grind_qf hA in
+    let step : g ≡ 2 * pow2 (A - 2) = ap pow2 ie in
+    let lo = mul-le-mul_right {m = 1} {n = p} g (grind_qf (d (grind_qf hA))) in
+    grind_qf (eq,step,lo,small_far A e q fb hgap)
+pub far_strict_nearest_sub : (A p e q x y : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → FormatMag x y →
+    eff_exp e + 26 ≤ A → ¬ (add_units A p ≡ add_units x y) →
+    diff (add_units A p - add_units e q) (add_units A p) < diff (add_units A p - add_units e q) (add_units x y)
+far_strict_nearest_sub A p e q x y hA fa fb fc hgap ne =
+    far_after_sub (add_units A p) (add_units e q) (add_units x y) (pow2 (A - 2))
+      (grind_qf (far_small_lt_big A p e q hA fa fb hgap))
+      (small_far A e q fb hgap) (format_gap A p x y hA fa fc ne)
+
+-- Finite exact aligned add/sub arithmetic in the smaller exponent's units.
+pub align_value : (A B p : ℕ) → 1 ≤ B → B ≤ A →
+    p * pow2 (A - 1) ≡ (p * pow2 (A - B)) * pow2 (B - 1)
+align_value A B p hb h =
+    let e : A - 1 ≡ (A - B) + (B - 1) = grind_qf (hb,h) in
+    ap (λ t. p * t) (ap pow2 e ∙ pow2_add (A - B) (B - 1)) ∙ grind_qf
+pub align_bound : (q d : ℕ) → q < 16777216 → d ≤ 31 → q * pow2 d < 36028797018963968
+align_bound q d hq hd =
+    let k = pow2 d in
+    let h = pow2_mono d 31 hd in
+    let e = mul-le-mul {n₁ = q} {m₁ = k} {n₂ = 16777215} {m₂ = 2147483648} (grind_qf hq) h in
+    grind_qf e
+
+abbrev pub add_magnitude_case : (x y : ℕ) → Order x y → ℕ
+add_magnitude_case x y c = elim c [
+    inl low ↦ y - x
+  | inr hi ↦ x - y
+]
+abbrev pub add_sign_case : (sa sb x y : ℕ) → Order x y → ℕ
+add_sign_case sa sb x y c = elim c [
+    inl low ↦ sb
+  | inr rest ↦ elim rest [ inl eq ↦ zero | inr high ↦ sa ]
+]
+abbrev pub add_magnitude : ℕ → ℕ → ℕ → ℕ → ℕ
+add_magnitude x y sa sb =
+    choose_nat sa sb (x + y) (add_magnitude_case x y (compareN x y))
+abbrev pub add_sign : ℕ → ℕ → ℕ → ℕ → ℕ
+add_sign x y sa sb =
+    choose_nat sa sb sa (add_sign_case sa sb x y (compareN x y))
+pub aligned_magnitude_bound : (x y sa sb : ℕ) → x < 36028797018963968 → y < 36028797018963968 →
+    add_magnitude x y sa sb < 72057594037927936
+aligned_magnitude_bound x y sa sb hx hy =
+    elim (compareN sa sb) [
+      inl lo ↦ grind_qf (hx,hy)
+    | inr rest ↦ elim rest [ inl eq ↦ grind_qf (hx,hy) | inr high ↦ grind_qf (hx,hy) ]
+    ]
+pub aligned_sign_bound : (x y sa sb : ℕ) → sa < 2 → sb < 2 → add_sign x y sa sb < 2
+aligned_sign_bound x y sa sb ha hb =
+    elim (compareN sa sb) [
+      inl lo ↦ grind_qf (ha,hb)
+    | inr rest ↦ elim rest [ inl eq ↦ grind_qf (ha,hb) | inr high ↦ grind_qf (ha,hb) ]
+    ]
+pub neg_add : (a b : ℚ) → neg a +q neg b ≡ neg (a +q b)
+unfolding computes
+neg_add = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+pub diff_zero_cancel : (a : ℚ) → a +q neg a ≡ 𝟘
+diff_zero_cancel a = add-neg a
+pub exact_opposite_case : (x y : ℕ) (c : Order x y) →
+    nat x +q neg (nat y) ≡ signed_rat (add_sign_case zero 1 x y c) (nat (add_magnitude_case x y c))
+exact_opposite_case x y (inl less) =
+    sym (signed_diff_swap (nat y) (nat x))
+    ∙ ap neg (exact_gap_direction x y (grind_qf less))
+    ∙ ap (λ t. neg (nat t)) (grind_qf less)
+exact_opposite_case x y (inr (inl eq)) =
+    exact_gap_direction y x (grind_qf eq) ∙ ap nat (grind_qf eq)
+exact_opposite_case x y (inr (inr greater)) =
+    exact_gap_direction y x (grind_qf greater) ∙ ap nat (grind_qf greater)
+pub exact_other_opposite_case : (x y : ℕ) (c : Order x y) →
+    neg (nat x) +q nat y ≡ signed_rat (add_sign_case 1 zero x y c) (nat (add_magnitude_case x y c))
+exact_other_opposite_case x y (inl less) =
+    add_comm (neg (nat x)) (nat y) ∙ exact_gap_direction x y (grind_qf less) ∙ ap nat (grind_qf less)
+exact_other_opposite_case x y (inr (inl eq)) =
+    add_comm (neg (nat x)) (nat y) ∙ exact_gap_direction x y (grind_qf eq) ∙ ap nat (grind_qf eq)
+exact_other_opposite_case x y (inr (inr greater)) =
+    add_comm (neg (nat x)) (nat y) ∙ sym (signed_diff_swap (nat x) (nat y))
+    ∙ ap neg (exact_gap_direction y x (grind_qf greater)) ∙ ap (λ t. neg (nat t)) (grind_qf greater)
+pub exact_aligned_signed_sum : (x y sa sb : ℕ) → sa < 2 → sb < 2 →
+    signed_rat sa (nat x) +q signed_rat sb (nat y) ≡ signed_rat (add_sign x y sa sb) (nat (add_magnitude x y sa sb))
+unfolding compareN ◌//◌
+exact_aligned_signed_sum x y zero zero ha hb = sym (nat-add x y)
+exact_aligned_signed_sum x y zero (suc zero) ha hb = exact_opposite_case x y (compareN x y)
+exact_aligned_signed_sum x y (suc zero) zero ha hb = exact_other_opposite_case x y (compareN x y)
+exact_aligned_signed_sum x y (suc zero) (suc zero) ha hb = neg_add (nat x) (nat y) ∙ ap neg (sym (nat-add x y))
+exact_aligned_signed_sum x y (suc (suc a)) sb ha hb = absurd (grind_qf ha)
+exact_aligned_signed_sum x y sa (suc (suc b)) ha hb = absurd (grind_qf hb)
+
+pub opposite_zero_case : (x : ℕ) (c : Order x x) →
+    (add_magnitude_case x x c ≡ zero) × (add_sign_case zero 1 x x c ≡ zero) × (add_sign_case 1 zero x x c ≡ zero)
+opposite_zero_case x (inl less) = absurd (grind_qf less)
+opposite_zero_case x (inr (inl eq)) = (grind_qf,refl,refl)
+opposite_zero_case x (inr (inr greater)) = absurd (grind_qf greater)
+pub exact_cancel_positive_zero : (x : ℕ) →
+    (add_magnitude x x zero 1 ≡ zero) × (add_sign x x zero 1 ≡ zero) × (add_sign x x 1 zero ≡ zero)
+unfolding compareN
+exact_cancel_positive_zero x = opposite_zero_case x (compareN x x)
+
+abbrev pub aligned_units : ℕ → ℕ → ℕ
+aligned_units z E = z * pow2 (E - 1)
+abbrev pub aligned_normal_grid : ℕ → ℕ → ℕ
+aligned_normal_grid E l = pow2 (E + l - 24)
+pub aligned_normal_right_grid : (E l : ℕ) → 1 ≤ E → 23 ≤ l →
+    aligned_normal_grid E l ≡ pow2 (E - 1) * pow2 (l - 23)
+aligned_normal_right_grid E l he hl =
+    ap pow2 (grind_qf (he,hl)) ∙ pow2_add (E - 1) (l - 23)
+pub aligned_normal_left_exact : (z E l : ℕ) → 1 ≤ E → l < 23 → 24 ≤ E + l →
+    aligned_units z E ≡ (z * pow2 (23 - l)) * aligned_normal_grid E l
+aligned_normal_left_exact z E l he hl ht =
+    let e : E - 1 ≡ (23 - l) + (E + l - 24) = grind_qf (he,hl,ht) in
+    ap (λ t. z * t) (ap pow2 e ∙ pow2_add (23 - l) (E + l - 24)) ∙ grind_qf
+pub aligned_subnormal_exact : (z E l : ℕ) → 1 ≤ E → E + l < 24 → LeadFact z l →
+    z * pow2 (E - 1) < 8388608
+aligned_subnormal_exact z E l he ht f =
+    let d = pow2 (E - 1) in
+    let a = mul-lt-mul_of_pos_right {m = z} {n = pow2 (suc l)} {k = d} f.1 (pow2_positive (E - 1)) in
+    let b = sym (pow2_add (suc l) (E - 1)) in
+    let c = pow2_mono (suc l + (E - 1)) 23 (grind_qf (he,ht)) in
+    grind_qf (a,b,c)
+pub aligned_early_overflow : (z E l : ℕ) → 1 ≤ E → 277 < E + l → LeadFact z l →
+    pow2 277 ≤ aligned_units z E
+aligned_early_overflow z E l he ht f =
+    let d = pow2 (E - 1) in
+    let a = mul-le-mul_right {m = pow2 l} {n = z} d f.0 in
+    let b = sym (pow2_add l (E - 1)) in
+    let c = pow2_mono 277 (l + (E - 1)) (grind_qf (he,ht)) in
+    grind_qf (a,b,c)
+abbrev pub lead56 : ℕ → ℕ
+lead56 p = lead_search p 55
+pub lead56_correct : (p : ℕ) → 0 < p → p < 72057594037927936 → LeadFact p (lead56 p)
+lead56_correct p hp hi = lead_case p 55 hp hi
+
+-- Exact d24 halfway to the odd anchor's next even representable number.
+pub general_tie_case : (q r d : ℕ) → 2 * r ≡ d → (c : Order (2 * r) d) → round_case q r d c ≡ tie q
+general_tie_case q r d h (inl lo) = absurd (grind_qf (h,lo))
+general_tie_case q r d h (inr (inl eq)) = refl
+general_tie_case q r d h (inr (inr hi)) = absurd (grind_qf (h,hi))
+pub d24_odd_tie : round_grid 8388609 8388608 16777216 ≡ 8388610
+d24_odd_tie = general_tie_case 8388609 8388608 16777216 grind_qf (compareN (2 * 8388608) 16777216)
+    ∙ tie_odd_up 8388609 grind_qf
+-- Counterexample to an unsafe d>24 shortcut for subtraction: big is
+-- 1.0, small is the largest positive operand at effective gap25.
+-- Scale all values by the small operand's upward ULP.
+pub d25_sub_counterexample :
+    diff (8388608 * 33554432 - 16777215) (16777215 * 16777216) <
+    diff (8388608 * 33554432 - 16777215) (8388608 * 33554432)
+d25_sub_counterexample = grind_qf
+pub d25_sub_predecessor_distance :
+    diff (8388608 * 33554432 - 16777215) (16777215 * 16777216) ≡ 1
+d25_sub_predecessor_distance = grind_qf
+
+pub far_native_add : (A p e q x y : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → FormatMag x y →
+    eff_exp e + 32 ≤ A → ¬ (add_units A p ≡ add_units x y) →
+    diff (add_units A p + add_units e q) (add_units A p) < diff (add_units A p + add_units e q) (add_units x y)
+far_native_add A p e q x y hA fa fb fc hg ne =
+    far_strict_nearest_add A p e q x y hA fa fb fc (grind_qf hg) ne
+pub far_native_sub : (A p e q x y : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → FormatMag x y →
+    eff_exp e + 32 ≤ A → ¬ (add_units A p ≡ add_units x y) →
+    diff (add_units A p - add_units e q) (add_units A p) < diff (add_units A p - add_units e q) (add_units x y)
+far_native_sub A p e q x y hA fa fb fc hg ne =
+    far_strict_nearest_sub A p e q x y hA fa fb fc (grind_qf hg) ne
+pub far_opposite_sign : (A p e q other : ℕ) → 2 ≤ A → FormatMag A p → FormatMag e q → eff_exp e + 26 ≤ A →
+    ((diff (add_units A p + add_units e q) (add_units A p)) < (add_units A p + add_units e q + other)) ×
+    ((diff (add_units A p - add_units e q) (add_units A p)) < (add_units A p - add_units e q + other))
+far_opposite_sign A p e q other hA fa fb hgap =
+    let (eh,ph,c,d) = fa in
+    let g = pow2 (A - 1) in
+    let eq : add_units A p ≡ p * g = ap (λ t. p * pow2 (t - 1)) (eff_exact A (grind_qf hA)) in
+    let ie : A - 1 ≡ suc (A - 2) = grind_qf hA in
+    let step : g ≡ 2 * pow2 (A - 2) = ap pow2 ie in
+    let lo = mul-le-mul_right {m = 1} {n = p} g (grind_qf (d (grind_qf hA))) in
+    let sm = small_far A e q fb hgap in
+    (grind_qf (eq,step,lo,sm),grind_qf (eq,step,lo,sm))
