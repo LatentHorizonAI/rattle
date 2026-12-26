@@ -1,0 +1,16 @@
+{
+  "pairs": 88736,
+  "operations": 177472,
+  "optimized_checks": 177472,
+  "finite": 176326,
+  "rejected": 1146,
+  "far_native": 118820,
+  "far_stronger": 136488,
+  "gap24": 4876,
+  "gap25": 4856,
+  "gap26": 4902,
+  "zeros": 2,
+  "negative_zero": 0,
+  "subnormal": 9,
+  "overflow": 2
+}
