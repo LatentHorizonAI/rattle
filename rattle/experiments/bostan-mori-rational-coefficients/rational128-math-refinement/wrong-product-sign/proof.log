@@ -1,0 +1,17 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-product-sign/Field.antt:627:36
+    |
+627 | signed_mul_parts true false a b = (grind_qf,grind_qf)
+    |                                    ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `pos_part (xor_sign true false) (a * b) ≡ pos_part true a * pos_part false b + neg_part true a * neg_part false b`, at `a * b` = `6`, `a`
+      = `2`, `b` = `3`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-product-sign/Field.antt:627:45
+    |
+627 | signed_mul_parts true false a b = (grind_qf,grind_qf)
+    |                                             ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `neg_part (xor_sign true false) (a * b) ≡ pos_part true a * neg_part false b + neg_part true a * pos_part false b`, at `a * b` = `6`, `a`
+      = `2`, `b` = `3`
+
+found 2 errors
