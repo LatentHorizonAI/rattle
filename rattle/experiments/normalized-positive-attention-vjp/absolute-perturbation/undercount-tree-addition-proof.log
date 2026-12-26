@@ -1,0 +1,22 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> mutants/undercount-tree-addition/Attention.antt:827:5
+    |
+827 |     grind_qf (tree_operation_count l,tree_operation_count r)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `suc (add_count (branch l r e b)) ≡ leaf_count (branch l r e b)`, at `leaf_count l` = `1`, `leaf_count r` = `1`, `add_count l` = `0`
+      `add_count r` = `0`. It knows nothing more about `leaf_count l`, `leaf_count r`, `add_count l`
+      these don't unfold here, and an `unfolding` line may name them: `ℚ`
+
+error: as printed, the two types first differ where one has `add_count` (expected), right after `tree_radius (branch l r e b) ≤ B * nat (`, and the other has `suc` (found)
+   --> mutants/undercount-tree-addition/Attention.antt:861:5
+    |
+861 |     subst (λ t. tree_radius (branch l r e b) ≤ t) final hsum
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `(add_count l +n add_count r)` (expected) and the other has `suc (add_count l +n add_count r)` (found)
+      `◌*◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌+◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `tree_radius (branch l r e b) ≤ B * nat (add_count (branch l r e b))`, but this has type `tree_radius (branch l r e b) ≤ B * nat (suc (add_count l +n add_count r))`
+      `add_count l` computes no further: `add_count` matches on `l`; `add_count r` computes no further: `add_count` matches on `r`
+
+found 2 errors
