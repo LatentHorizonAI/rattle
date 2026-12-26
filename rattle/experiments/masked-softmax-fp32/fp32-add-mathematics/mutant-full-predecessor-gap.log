@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-full-predecessor-gap.antt:791:5
+    |
+791 |     grind_qf (m,eq)
+    |     ^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `add_units e q + pow2 (A - 1) ≤ 8388608 * pow2 (A - 1)`, at `q * u` = `134217720`, `u` = `8`, `pow2 (A - 1)` = `16`, `q` = `16777215`, `A` = `5`, `e` = `4`, `eff_exp e` = `4`, `eff_exp e - 1` = `3`, `A - 1` = `4`, `A - 2` = `3`, `k` = `8`
+
+found 1 error
