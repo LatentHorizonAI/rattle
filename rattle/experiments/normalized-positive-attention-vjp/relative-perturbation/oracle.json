@@ -1,0 +1,1 @@
+{"arithmetic": "Fraction", "cases": 448, "dense_entries": 87936, "discarded_mask_slots": 1792, "eligible_components": 4224, "invalid_controls": 7, "native_runtime": false, "wrong_formula_controls": 4}
