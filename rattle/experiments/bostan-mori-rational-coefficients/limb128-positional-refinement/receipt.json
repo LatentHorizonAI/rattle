@@ -1,0 +1,81 @@
+{
+  "scope": "generic radix and fixed 8-limb conditional signed128 mathematical refinement",
+  "source": "0d363335134987c4a5d6bb740a80450cb82c8461d1d520248426c883691f2734",
+  "theorem": "b9d8946104cacf5290c30efbf68e0a2a8371e022d2cebf4f112e6c04dedf5a9e",
+  "typing": "903c1ba8898104178d5af1f89f96ada2c31022bd91142b99758146f419813f92",
+  "elf": "2c739ee1062cc3192eef92e991197d829f6f289f1f812de098c2af4aef06b020",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "forget-incoming-carry",
+      "rc": 1
+    },
+    {
+      "name": "ignore-carry-guard",
+      "rc": 1
+    },
+    {
+      "name": "negative-zero",
+      "rc": 1
+    },
+    {
+      "name": "omit-borrow",
+      "rc": 1
+    },
+    {
+      "name": "omit-column-product",
+      "rc": 1
+    },
+    {
+      "name": "omit-high-limb",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "native_source": "50b1c3dce9f38761731f6d9e43fee33339f1d782dbcd92fa80a2561f5499165a",
+  "native_elf": "18592668222ee04f327855d70680af39765db5675de04f67eacff68cf1a0fb2c",
+  "native_frames": "ba44a3cf99890eafd85d5175ac586266fe325231c83368f1743992b25573e983",
+  "native_map": {
+    "canonical_zero": 235,
+    "classification": {
+      "accepted": 8790,
+      "malformed": 42,
+      "overflow": 2503
+    },
+    "frames": 11335,
+    "operations": {
+      "1": 3601,
+      "2": 3601,
+      "3": 4091
+    },
+    "semantic_overflow_mutants_rejected": 2,
+    "source_add_sub_steps": 16,
+    "source_column_equations": 15,
+    "source_product_terms": 64,
+    "validated_limb_steps": 118981
+  },
+  "oracle": {
+    "cases": 1120,
+    "radices": [
+      "2",
+      "3",
+      "10",
+      "257",
+      "65536",
+      "4294967296",
+      "18446744073709551616"
+    ],
+    "limb_add_sub_steps": 34860,
+    "schoolbook_products": 94885,
+    "overflow": 1289,
+    "underflow": 929,
+    "zero_cancellation": 261,
+    "maxBits": 1025,
+    "negative_controls": 6
+  }
+}
