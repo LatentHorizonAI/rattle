@@ -1,0 +1,11 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> <workspace>/f257-degree-driver.nTHKIm/underestimate-cost/Field.antt:1835:5
+     |
+1835 |     grind_qf (projection_closed m (parity_nat side),projection_closed l zero,
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `step_terms p q side ≤ per_step_cap m`, at `max (length p) l * max (length p) l` = `9`, `projection_terms m (parity_nat side)` = `9`, `projection_terms l 0` = `9`, `p` = `(0, zero-le {n = 256}) ∷ (0, zero-le {n = 256}) ∷ (0, zero-le {n = 256}) ∷ []`
+      `q` = `(0, zero-le {n = 256}) ∷ (0, zero-le {n = 256}) ∷ (0, zero-le {n = 256}) ∷ []`, `side` = `false`, `length p` = `3`, `l` = `3`, `max (length p) l` = `3`, `parity_nat side` = `0`
+      `max (length p) l * (max (length p) l + parity_nat side)` = `9`, `l * (l + 0)` = `9`, and 3 more terms
+      (to paste this, add: from Prim.Native.Nat use zero-le)
+
+found 1 error
