@@ -1,0 +1,400 @@
+
+bostan_mod_native.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009000 <bostan_mod_native::main>:
+    9000:	53                   	push   %rbx
+    9001:	55                   	push   %rbp
+    9002:	41 54                	push   %r12
+    9004:	41 55                	push   %r13
+    9006:	48 81 ec f8 00 00 00 	sub    $0xf8,%rsp
+    900d:	4c 39 fc             	cmp    %r15,%rsp
+    9010:	0f 8c fa 28 00 00    	jl     b910 <_overflow>
+    9016:	e8 75 20 00 00       	call   b090 <bostan_mod_native::getchar::adapter>
+    901b:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    9020:	e8 eb 05 00 00       	call   9610 <bostan_mod_native::read32>
+    9025:	48 8b e8             	mov    %rax,%rbp
+    9028:	e8 e3 05 00 00       	call   9610 <bostan_mod_native::read32>
+    902d:	48 8b d8             	mov    %rax,%rbx
+    9030:	83 7c 24 68 00       	cmpl   $0x0,0x68(%rsp)
+    9035:	74 25                	je     905c <bostan_mod_native::main+0x5c>
+    9037:	83 7c 24 68 03       	cmpl   $0x3,0x68(%rsp)
+    903c:	77 1e                	ja     905c <bostan_mod_native::main+0x5c>
+    903e:	49 bb 00 00 00 00 01 	movabs $0x100000000,%r11
+    9045:	00 00 00 
+    9048:	49 3b eb             	cmp    %r11,%rbp
+    904b:	73 0f                	jae    905c <bostan_mod_native::main+0x5c>
+    904d:	49 bb 00 00 00 00 01 	movabs $0x100000000,%r11
+    9054:	00 00 00 
+    9057:	49 3b db             	cmp    %r11,%rbx
+    905a:	72 17                	jb     9073 <bostan_mod_native::main+0x73>
+    905c:	33 ff                	xor    %edi,%edi
+    905e:	e8 7d 20 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    9063:	33 c0                	xor    %eax,%eax
+    9065:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    906c:	41 5d                	pop    %r13
+    906e:	41 5c                	pop    %r12
+    9070:	5d                   	pop    %rbp
+    9071:	5b                   	pop    %rbx
+    9072:	c3                   	ret
+    9073:	e8 48 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9078:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    907d:	e8 3e 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9082:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    9087:	e8 34 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    908c:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    9093:	00 
+    9094:	e8 27 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9099:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    90a0:	00 
+    90a1:	e8 1a 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90a6:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    90ad:	00 
+    90ae:	e8 0d 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90b3:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    90ba:	00 
+    90bb:	e8 00 06 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90c0:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    90c7:	00 
+    90c8:	e8 f3 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90cd:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    90d4:	00 
+    90d5:	e8 e6 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90da:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    90e1:	00 
+    90e2:	e8 d9 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90e7:	4c 8b e0             	mov    %rax,%r12
+    90ea:	e8 d1 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90ef:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    90f6:	00 
+    90f7:	e8 c4 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    90fc:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    9103:	00 
+    9104:	e8 b7 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9109:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    9110:	00 
+    9111:	e8 aa 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9116:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    911d:	00 
+    911e:	e8 9d 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9123:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    912a:	00 
+    912b:	e8 90 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    9130:	48 89 84 24 e0 00 00 	mov    %rax,0xe0(%rsp)
+    9137:	00 
+    9138:	e8 83 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    913d:	48 89 84 24 e8 00 00 	mov    %rax,0xe8(%rsp)
+    9144:	00 
+    9145:	e8 76 05 00 00       	call   96c0 <bostan_mod_native::read_coef>
+    914a:	4c 8b e8             	mov    %rax,%r13
+    914d:	48 81 7c 24 70 00 01 	cmpq   $0x100,0x70(%rsp)
+    9154:	00 00 
+    9156:	0f 87 22 01 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    915c:	48 81 7c 24 78 00 01 	cmpq   $0x100,0x78(%rsp)
+    9163:	00 00 
+    9165:	0f 87 13 01 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    916b:	48 81 bc 24 80 00 00 	cmpq   $0x100,0x80(%rsp)
+    9172:	00 00 01 00 00 
+    9177:	0f 87 01 01 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    917d:	48 81 bc 24 88 00 00 	cmpq   $0x100,0x88(%rsp)
+    9184:	00 00 01 00 00 
+    9189:	0f 87 ef 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    918f:	48 81 bc 24 90 00 00 	cmpq   $0x100,0x90(%rsp)
+    9196:	00 00 01 00 00 
+    919b:	0f 87 dd 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91a1:	48 81 bc 24 98 00 00 	cmpq   $0x100,0x98(%rsp)
+    91a8:	00 00 01 00 00 
+    91ad:	0f 87 cb 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91b3:	48 81 bc 24 a0 00 00 	cmpq   $0x100,0xa0(%rsp)
+    91ba:	00 00 01 00 00 
+    91bf:	0f 87 b9 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91c5:	48 81 bc 24 a8 00 00 	cmpq   $0x100,0xa8(%rsp)
+    91cc:	00 00 01 00 00 
+    91d1:	0f 87 a7 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91d7:	48 81 bc 24 b0 00 00 	cmpq   $0x100,0xb0(%rsp)
+    91de:	00 00 01 00 00 
+    91e3:	0f 87 95 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91e9:	49 81 fc 00 01 00 00 	cmp    $0x100,%r12
+    91f0:	0f 87 88 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    91f6:	48 81 bc 24 b8 00 00 	cmpq   $0x100,0xb8(%rsp)
+    91fd:	00 00 01 00 00 
+    9202:	0f 87 76 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    9208:	48 81 bc 24 c0 00 00 	cmpq   $0x100,0xc0(%rsp)
+    920f:	00 00 01 00 00 
+    9214:	0f 87 64 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    921a:	48 81 bc 24 c8 00 00 	cmpq   $0x100,0xc8(%rsp)
+    9221:	00 00 01 00 00 
+    9226:	0f 87 52 00 00 00    	ja     927e <bostan_mod_native::main+0x27e>
+    922c:	48 81 bc 24 d0 00 00 	cmpq   $0x100,0xd0(%rsp)
+    9233:	00 00 01 00 00 
+    9238:	77 44                	ja     927e <bostan_mod_native::main+0x27e>
+    923a:	48 81 bc 24 d8 00 00 	cmpq   $0x100,0xd8(%rsp)
+    9241:	00 00 01 00 00 
+    9246:	77 36                	ja     927e <bostan_mod_native::main+0x27e>
+    9248:	48 81 bc 24 e0 00 00 	cmpq   $0x100,0xe0(%rsp)
+    924f:	00 00 01 00 00 
+    9254:	77 28                	ja     927e <bostan_mod_native::main+0x27e>
+    9256:	48 81 bc 24 e8 00 00 	cmpq   $0x100,0xe8(%rsp)
+    925d:	00 00 01 00 00 
+    9262:	77 1a                	ja     927e <bostan_mod_native::main+0x27e>
+    9264:	49 81 fd 00 01 00 00 	cmp    $0x100,%r13
+    926b:	77 11                	ja     927e <bostan_mod_native::main+0x27e>
+    926d:	e8 1e 1e 00 00       	call   b090 <bostan_mod_native::getchar::adapter>
+    9272:	4c 8b d0             	mov    %rax,%r10
+    9275:	41 81 fa 00 01 00 00 	cmp    $0x100,%r10d
+    927c:	73 17                	jae    9295 <bostan_mod_native::main+0x295>
+    927e:	33 ff                	xor    %edi,%edi
+    9280:	e8 5b 1e 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    9285:	33 c0                	xor    %eax,%eax
+    9287:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    928e:	41 5d                	pop    %r13
+    9290:	41 5c                	pop    %r12
+    9292:	5d                   	pop    %rbp
+    9293:	5b                   	pop    %rbx
+    9294:	c3                   	ret
+    9295:	48 c1 e5 20          	shl    $0x20,%rbp
+    9299:	48 03 eb             	add    %rbx,%rbp
+    929c:	4d 85 e4             	test   %r12,%r12
+    929f:	75 17                	jne    92b8 <bostan_mod_native::main+0x2b8>
+    92a1:	33 ff                	xor    %edi,%edi
+    92a3:	e8 38 1e 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    92a8:	33 c0                	xor    %eax,%eax
+    92aa:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    92b1:	41 5d                	pop    %r13
+    92b3:	41 5c                	pop    %r12
+    92b5:	5d                   	pop    %rbp
+    92b6:	5b                   	pop    %rbx
+    92b7:	c3                   	ret
+    92b8:	83 7c 24 68 02       	cmpl   $0x2,0x68(%rsp)
+    92bd:	0f 85 18 01 00 00    	jne    93db <bostan_mod_native::main+0x3db>
+    92c3:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    92ca:	00 
+    92cb:	48 89 04 24          	mov    %rax,(%rsp)
+    92cf:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    92d6:	00 
+    92d7:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    92dc:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    92e3:	00 
+    92e4:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    92e9:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    92f0:	00 
+    92f1:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    92f6:	4c 89 64 24 20       	mov    %r12,0x20(%rsp)
+    92fb:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    9302:	00 
+    9303:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    9308:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    930f:	00 
+    9310:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    9315:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    931c:	00 
+    931d:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    9322:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    9329:	00 
+    932a:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    932f:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    9336:	00 
+    9337:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    933c:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    9343:	00 
+    9344:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    9349:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    9350:	00 
+    9351:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    9356:	4c 89 6c 24 60       	mov    %r13,0x60(%rsp)
+    935b:	48 8b fd             	mov    %rbp,%rdi
+    935e:	48 8b 74 24 70       	mov    0x70(%rsp),%rsi
+    9363:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    9368:	48 8b 8c 24 80 00 00 	mov    0x80(%rsp),%rcx
+    936f:	00 
+    9370:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+    9377:	00 
+    9378:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+    937f:	00 
+    9380:	e8 7b 04 00 00       	call   9800 <bostan_mod_native::project>
+    9385:	48 8b d8             	mov    %rax,%rbx
+    9388:	48 81 fb 01 01 00 00 	cmp    $0x101,%rbx
+    938f:	75 17                	jne    93a8 <bostan_mod_native::main+0x3a8>
+    9391:	33 ff                	xor    %edi,%edi
+    9393:	e8 48 1d 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    9398:	33 c0                	xor    %eax,%eax
+    939a:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    93a1:	41 5d                	pop    %r13
+    93a3:	41 5c                	pop    %r12
+    93a5:	5d                   	pop    %rbp
+    93a6:	5b                   	pop    %rbx
+    93a7:	c3                   	ret
+    93a8:	bf 01 00 00 00       	mov    $0x1,%edi
+    93ad:	e8 2e 1d 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    93b2:	48 8b fb             	mov    %rbx,%rdi
+    93b5:	48 c1 ef 08          	shr    $0x8,%rdi
+    93b9:	e8 22 1d 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    93be:	8b fb                	mov    %ebx,%edi
+    93c0:	81 e7 ff 00 00 00    	and    $0xff,%edi
+    93c6:	e8 15 1d 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    93cb:	33 c0                	xor    %eax,%eax
+    93cd:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    93d4:	41 5d                	pop    %r13
+    93d6:	41 5c                	pop    %r12
+    93d8:	5d                   	pop    %rbp
+    93d9:	5b                   	pop    %rbx
+    93da:	c3                   	ret
+    93db:	83 7c 24 68 03       	cmpl   $0x3,0x68(%rsp)
+    93e0:	0f 85 11 01 00 00    	jne    94f7 <bostan_mod_native::main+0x4f7>
+    93e6:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    93ed:	00 
+    93ee:	48 89 04 24          	mov    %rax,(%rsp)
+    93f2:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    93f9:	00 
+    93fa:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    93ff:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    9406:	00 
+    9407:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    940c:	4c 89 6c 24 18       	mov    %r13,0x18(%rsp)
+    9411:	4c 89 64 24 20       	mov    %r12,0x20(%rsp)
+    9416:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    941d:	00 
+    941e:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    9423:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    942a:	00 
+    942b:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    9430:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    9437:	00 
+    9438:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    943d:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    9444:	00 
+    9445:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    944a:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    9451:	00 
+    9452:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    9457:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    945e:	00 
+    945f:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    9464:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    946b:	00 
+    946c:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    9471:	4c 89 6c 24 60       	mov    %r13,0x60(%rsp)
+    9476:	48 8b fd             	mov    %rbp,%rdi
+    9479:	49 8b f4             	mov    %r12,%rsi
+    947c:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    9483:	00 
+    9484:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    948b:	00 
+    948c:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    9493:	00 
+    9494:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    949b:	00 
+    949c:	e8 5f 03 00 00       	call   9800 <bostan_mod_native::project>
+    94a1:	48 8b d8             	mov    %rax,%rbx
+    94a4:	48 81 fb 01 01 00 00 	cmp    $0x101,%rbx
+    94ab:	75 17                	jne    94c4 <bostan_mod_native::main+0x4c4>
+    94ad:	33 ff                	xor    %edi,%edi
+    94af:	e8 2c 1c 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    94b4:	33 c0                	xor    %eax,%eax
+    94b6:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    94bd:	41 5d                	pop    %r13
+    94bf:	41 5c                	pop    %r12
+    94c1:	5d                   	pop    %rbp
+    94c2:	5b                   	pop    %rbx
+    94c3:	c3                   	ret
+    94c4:	bf 01 00 00 00       	mov    $0x1,%edi
+    94c9:	e8 12 1c 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    94ce:	48 8b fb             	mov    %rbx,%rdi
+    94d1:	48 c1 ef 08          	shr    $0x8,%rdi
+    94d5:	e8 06 1c 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    94da:	8b fb                	mov    %ebx,%edi
+    94dc:	81 e7 ff 00 00 00    	and    $0xff,%edi
+    94e2:	e8 f9 1b 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    94e7:	33 c0                	xor    %eax,%eax
+    94e9:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    94f0:	41 5d                	pop    %r13
+    94f2:	41 5c                	pop    %r12
+    94f4:	5d                   	pop    %rbp
+    94f5:	5b                   	pop    %rbx
+    94f6:	c3                   	ret
+    94f7:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    94fe:	00 
+    94ff:	48 89 04 24          	mov    %rax,(%rsp)
+    9503:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    950a:	00 
+    950b:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    9510:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    9517:	00 
+    9518:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    951d:	48 8b 84 24 b0 00 00 	mov    0xb0(%rsp),%rax
+    9524:	00 
+    9525:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    952a:	4c 89 64 24 20       	mov    %r12,0x20(%rsp)
+    952f:	48 8b 84 24 b8 00 00 	mov    0xb8(%rsp),%rax
+    9536:	00 
+    9537:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    953c:	48 8b 84 24 c0 00 00 	mov    0xc0(%rsp),%rax
+    9543:	00 
+    9544:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    9549:	48 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%rax
+    9550:	00 
+    9551:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    9556:	48 8b 84 24 d0 00 00 	mov    0xd0(%rsp),%rax
+    955d:	00 
+    955e:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    9563:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    956a:	00 
+    956b:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    9570:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    9577:	00 
+    9578:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    957d:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    9584:	00 
+    9585:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    958a:	4c 89 6c 24 60       	mov    %r13,0x60(%rsp)
+    958f:	48 8b fd             	mov    %rbp,%rdi
+    9592:	48 8b 74 24 70       	mov    0x70(%rsp),%rsi
+    9597:	48 8b 54 24 78       	mov    0x78(%rsp),%rdx
+    959c:	48 8b 8c 24 80 00 00 	mov    0x80(%rsp),%rcx
+    95a3:	00 
+    95a4:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+    95ab:	00 
+    95ac:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+    95b3:	00 
+    95b4:	e8 97 0a 00 00       	call   a050 <bostan_mod_native::coefficient>
+    95b9:	48 8b d8             	mov    %rax,%rbx
+    95bc:	48 81 fb 01 01 00 00 	cmp    $0x101,%rbx
+    95c3:	75 17                	jne    95dc <bostan_mod_native::main+0x5dc>
+    95c5:	33 ff                	xor    %edi,%edi
+    95c7:	e8 14 1b 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    95cc:	33 c0                	xor    %eax,%eax
+    95ce:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    95d5:	41 5d                	pop    %r13
+    95d7:	41 5c                	pop    %r12
+    95d9:	5d                   	pop    %rbp
+    95da:	5b                   	pop    %rbx
+    95db:	c3                   	ret
+    95dc:	bf 01 00 00 00       	mov    $0x1,%edi
+    95e1:	e8 fa 1a 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    95e6:	48 8b fb             	mov    %rbx,%rdi
+    95e9:	48 c1 ef 08          	shr    $0x8,%rdi
+    95ed:	e8 ee 1a 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    95f2:	8b fb                	mov    %ebx,%edi
+    95f4:	81 e7 ff 00 00 00    	and    $0xff,%edi
+    95fa:	e8 e1 1a 00 00       	call   b0e0 <bostan_mod_native::putchar::adapter>
+    95ff:	33 c0                	xor    %eax,%eax
+    9601:	48 81 c4 f8 00 00 00 	add    $0xf8,%rsp
+    9608:	41 5d                	pop    %r13
+    960a:	41 5c                	pop    %r12
+    960c:	5d                   	pop    %rbp
+    960d:	5b                   	pop    %rbx
+    960e:	c3                   	ret

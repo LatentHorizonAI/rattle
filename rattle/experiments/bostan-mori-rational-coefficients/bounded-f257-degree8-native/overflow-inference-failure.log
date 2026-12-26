@@ -1,0 +1,20 @@
+error: `signed8` has goals that its tactic doesn't prove
+  --> <stage>/bostan_mod_native.rt:73:1
+   |
+73 | pub fn signed8(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { p8 : ℕ; p7 : ℕ; p6 : ℕ; p5 : ℕ; p4 : ℕ; p3 : ℕ; p2 : ℕ; p1 : ℕ; p0 : ℕ; q0 : ℕ; q1 : ℕ; q2 : ℕ; q3 : ℕ; q4 : ℕ; q5 : ℕ; q6 : ℕ; q7 : ℕ; q8 : ℕ; }
+      requires : ⟦p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256⟧ where p8 = args.p8, p7 = args.p7, p6 = args.p6, p5 = args.p5, p4 = args.p4, p3 = args.p3, p2 = args.p2, p1 = args.p1, p0 = args.p0, q0 = args.q0, q1 = args.q1, q2 = args.q2, q3 = args.q3, q4 = args.q4, q5 = args.q5, q6 = args.q6, q7 = args.q7, q8 = args.q8
+      ranges : { p8 : args.p8 < (2 ^ 64); p7 : args.p7 < (2 ^ 64); p6 : args.p6 < (2 ^ 64); p5 : args.p5 < (2 ^ 64); p4 : args.p4 < (2 ^ 64); p3 : args.p3 < (2 ^ 64); p2 : args.p2 < (2 ^ 64); p1 : args.p1 < (2 ^ 64); p0 : args.p0 < (2 ^ 64); q0 : args.q0 < (2 ^ 64); q1 : args.q1 < (2 ^ 64); q2 : args.q2 < (2 ^ 64); q3 : args.q3 < (2 ^ 64); q4 : args.q4 < (2 ^ 64); q5 : args.q5 < (2 ^ 64); q6 : args.q6 < (2 ^ 64); q7 : args.q7 < (2 ^ 64); q8 : args.q8 < (2 ^ 64); }
+    goal overflow_add-result-8, line 77 : (((((((((args.p8 * args.q0) + (args.p7 * (257 - args.q1))) + (args.p6 * args.q2)) + (args.p5 * (257 - args.q3))) + (args.p4 * args.q4)) + (args.p3 * (257 - args.q5))) + (args.p2 * args.q6)) + (args.p1 * (257 - args.q7))) + (args.p0 * args.q8)) < (2 ^ 64)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bostan_mod_native.crate.needs use signed8-overflow_add-result-8-goal
+      pub signed8-overflow_add-result-8 {𝓁} : signed8-overflow_add-result-8-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      signed8-overflow_add-result-8 known = grind_qf
+
+found 1 error

@@ -1,0 +1,1008 @@
+
+bostan_mod_native.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+000000000000a050 <bostan_mod_native::coefficient>:
+    a050:	53                   	push   %rbx
+    a051:	55                   	push   %rbp
+    a052:	41 54                	push   %r12
+    a054:	41 55                	push   %r13
+    a056:	48 81 ec 68 01 00 00 	sub    $0x168,%rsp
+    a05d:	4c 39 fc             	cmp    %r15,%rsp
+    a060:	0f 8c aa 18 00 00    	jl     b910 <_overflow>
+    a066:	48 8b 84 24 b8 01 00 	mov    0x1b8(%rsp),%rax
+    a06d:	00 
+    a06e:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    a073:	48 8b 84 24 c0 01 00 	mov    0x1c0(%rsp),%rax
+    a07a:	00 
+    a07b:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    a080:	48 8b 84 24 c8 01 00 	mov    0x1c8(%rsp),%rax
+    a087:	00 
+    a088:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    a08d:	48 8b 84 24 d0 01 00 	mov    0x1d0(%rsp),%rax
+    a094:	00 
+    a095:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    a09c:	00 
+    a09d:	48 8b 84 24 d8 01 00 	mov    0x1d8(%rsp),%rax
+    a0a4:	00 
+    a0a5:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    a0ac:	00 
+    a0ad:	48 8b 84 24 e0 01 00 	mov    0x1e0(%rsp),%rax
+    a0b4:	00 
+    a0b5:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    a0bc:	00 
+    a0bd:	48 8b 84 24 e8 01 00 	mov    0x1e8(%rsp),%rax
+    a0c4:	00 
+    a0c5:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    a0cc:	00 
+    a0cd:	48 8b 84 24 f0 01 00 	mov    0x1f0(%rsp),%rax
+    a0d4:	00 
+    a0d5:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    a0dc:	00 
+    a0dd:	4c 8b 94 24 90 01 00 	mov    0x190(%rsp),%r10
+    a0e4:	00 
+    a0e5:	48 8b 9c 24 98 01 00 	mov    0x198(%rsp),%rbx
+    a0ec:	00 
+    a0ed:	48 8b ac 24 a0 01 00 	mov    0x1a0(%rsp),%rbp
+    a0f4:	00 
+    a0f5:	4c 8b a4 24 a8 01 00 	mov    0x1a8(%rsp),%r12
+    a0fc:	00 
+    a0fd:	4c 8b ac 24 b0 01 00 	mov    0x1b0(%rsp),%r13
+    a104:	00 
+    a105:	4d 85 ed             	test   %r13,%r13
+    a108:	75 13                	jne    a11d <bostan_mod_native::coefficient+0xcd>
+    a10a:	b8 01 01 00 00       	mov    $0x101,%eax
+    a10f:	48 81 c4 68 01 00 00 	add    $0x168,%rsp
+    a116:	41 5d                	pop    %r13
+    a118:	41 5c                	pop    %r12
+    a11a:	5d                   	pop    %rbp
+    a11b:	5b                   	pop    %rbx
+    a11c:	c3                   	ret
+    a11d:	48 89 bc 24 a8 00 00 	mov    %rdi,0xa8(%rsp)
+    a124:	00 
+    a125:	48 89 b4 24 b0 00 00 	mov    %rsi,0xb0(%rsp)
+    a12c:	00 
+    a12d:	48 89 94 24 b8 00 00 	mov    %rdx,0xb8(%rsp)
+    a134:	00 
+    a135:	48 89 8c 24 c0 00 00 	mov    %rcx,0xc0(%rsp)
+    a13c:	00 
+    a13d:	4c 89 84 24 c8 00 00 	mov    %r8,0xc8(%rsp)
+    a144:	00 
+    a145:	4c 89 8c 24 d0 00 00 	mov    %r9,0xd0(%rsp)
+    a14c:	00 
+    a14d:	4c 89 94 24 d8 00 00 	mov    %r10,0xd8(%rsp)
+    a154:	00 
+    a155:	48 89 9c 24 e0 00 00 	mov    %rbx,0xe0(%rsp)
+    a15c:	00 
+    a15d:	48 89 ac 24 e8 00 00 	mov    %rbp,0xe8(%rsp)
+    a164:	00 
+    a165:	4c 89 a4 24 f0 00 00 	mov    %r12,0xf0(%rsp)
+    a16c:	00 
+    a16d:	49 8b dd             	mov    %r13,%rbx
+    a170:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    a175:	48 89 84 24 f8 00 00 	mov    %rax,0xf8(%rsp)
+    a17c:	00 
+    a17d:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    a182:	48 89 84 24 00 01 00 	mov    %rax,0x100(%rsp)
+    a189:	00 
+    a18a:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    a18f:	48 89 84 24 08 01 00 	mov    %rax,0x108(%rsp)
+    a196:	00 
+    a197:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    a19e:	00 
+    a19f:	48 89 84 24 10 01 00 	mov    %rax,0x110(%rsp)
+    a1a6:	00 
+    a1a7:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    a1ae:	00 
+    a1af:	48 89 84 24 18 01 00 	mov    %rax,0x118(%rsp)
+    a1b6:	00 
+    a1b7:	4c 8b ac 24 90 00 00 	mov    0x90(%rsp),%r13
+    a1be:	00 
+    a1bf:	4c 8b a4 24 98 00 00 	mov    0x98(%rsp),%r12
+    a1c6:	00 
+    a1c7:	48 8b ac 24 a0 00 00 	mov    0xa0(%rsp),%rbp
+    a1ce:	00 
+    a1cf:	48 83 bc 24 a8 00 00 	cmpq   $0x0,0xa8(%rsp)
+    a1d6:	00 00 
+    a1d8:	0f 86 0f 0e 00 00    	jbe    afed <bostan_mod_native::coefficient+0xf9d>
+    a1de:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    a1e5:	00 
+    a1e6:	83 e0 01             	and    $0x1,%eax
+    a1e9:	48 89 84 24 20 01 00 	mov    %rax,0x120(%rsp)
+    a1f0:	00 
+    a1f1:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a1f8:	00 
+    a1f9:	48 89 04 24          	mov    %rax,(%rsp)
+    a1fd:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a204:	00 
+    a205:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a20a:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a211:	00 
+    a212:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a217:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a21e:	00 
+    a21f:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a224:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a229:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a230:	00 
+    a231:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a236:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a23d:	00 
+    a23e:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a243:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a24a:	00 
+    a24b:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a250:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a257:	00 
+    a258:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a25d:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a264:	00 
+    a265:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a26a:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a26f:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a274:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a279:	48 8b bc 24 20 01 00 	mov    0x120(%rsp),%rdi
+    a280:	00 
+    a281:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a288:	00 
+    a289:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a290:	00 
+    a291:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a298:	00 
+    a299:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a2a0:	00 
+    a2a1:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a2a8:	00 
+    a2a9:	e8 52 f5 ff ff       	call   9800 <bostan_mod_native::project>
+    a2ae:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    a2b3:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a2ba:	00 
+    a2bb:	48 8d 78 02          	lea    0x2(%rax),%rdi
+    a2bf:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a2c6:	00 
+    a2c7:	48 89 04 24          	mov    %rax,(%rsp)
+    a2cb:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a2d2:	00 
+    a2d3:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a2d8:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a2df:	00 
+    a2e0:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a2e5:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a2ec:	00 
+    a2ed:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a2f2:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a2f7:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a2fe:	00 
+    a2ff:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a304:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a30b:	00 
+    a30c:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a311:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a318:	00 
+    a319:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a31e:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a325:	00 
+    a326:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a32b:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a332:	00 
+    a333:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a338:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a33d:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a342:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a347:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a34e:	00 
+    a34f:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a356:	00 
+    a357:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a35e:	00 
+    a35f:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a366:	00 
+    a367:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a36e:	00 
+    a36f:	e8 8c f4 ff ff       	call   9800 <bostan_mod_native::project>
+    a374:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    a379:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a380:	00 
+    a381:	48 8d 78 04          	lea    0x4(%rax),%rdi
+    a385:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a38c:	00 
+    a38d:	48 89 04 24          	mov    %rax,(%rsp)
+    a391:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a398:	00 
+    a399:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a39e:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a3a5:	00 
+    a3a6:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a3ab:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a3b2:	00 
+    a3b3:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a3b8:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a3bd:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a3c4:	00 
+    a3c5:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a3ca:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a3d1:	00 
+    a3d2:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a3d7:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a3de:	00 
+    a3df:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a3e4:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a3eb:	00 
+    a3ec:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a3f1:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a3f8:	00 
+    a3f9:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a3fe:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a403:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a408:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a40d:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a414:	00 
+    a415:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a41c:	00 
+    a41d:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a424:	00 
+    a425:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a42c:	00 
+    a42d:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a434:	00 
+    a435:	e8 c6 f3 ff ff       	call   9800 <bostan_mod_native::project>
+    a43a:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    a43f:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a446:	00 
+    a447:	48 8d 78 06          	lea    0x6(%rax),%rdi
+    a44b:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a452:	00 
+    a453:	48 89 04 24          	mov    %rax,(%rsp)
+    a457:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a45e:	00 
+    a45f:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a464:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a46b:	00 
+    a46c:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a471:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a478:	00 
+    a479:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a47e:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a483:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a48a:	00 
+    a48b:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a490:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a497:	00 
+    a498:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a49d:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a4a4:	00 
+    a4a5:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a4aa:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a4b1:	00 
+    a4b2:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a4b7:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a4be:	00 
+    a4bf:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a4c4:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a4c9:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a4ce:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a4d3:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a4da:	00 
+    a4db:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a4e2:	00 
+    a4e3:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a4ea:	00 
+    a4eb:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a4f2:	00 
+    a4f3:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a4fa:	00 
+    a4fb:	e8 00 f3 ff ff       	call   9800 <bostan_mod_native::project>
+    a500:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    a507:	00 
+    a508:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a50f:	00 
+    a510:	48 8d 78 08          	lea    0x8(%rax),%rdi
+    a514:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a51b:	00 
+    a51c:	48 89 04 24          	mov    %rax,(%rsp)
+    a520:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a527:	00 
+    a528:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a52d:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a534:	00 
+    a535:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a53a:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a541:	00 
+    a542:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a547:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a54c:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a553:	00 
+    a554:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a559:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a560:	00 
+    a561:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a566:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a56d:	00 
+    a56e:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a573:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a57a:	00 
+    a57b:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a580:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a587:	00 
+    a588:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a58d:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a592:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a597:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a59c:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a5a3:	00 
+    a5a4:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a5ab:	00 
+    a5ac:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a5b3:	00 
+    a5b4:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a5bb:	00 
+    a5bc:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a5c3:	00 
+    a5c4:	e8 37 f2 ff ff       	call   9800 <bostan_mod_native::project>
+    a5c9:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    a5d0:	00 
+    a5d1:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a5d8:	00 
+    a5d9:	48 8d 78 0a          	lea    0xa(%rax),%rdi
+    a5dd:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a5e4:	00 
+    a5e5:	48 89 04 24          	mov    %rax,(%rsp)
+    a5e9:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a5f0:	00 
+    a5f1:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a5f6:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a5fd:	00 
+    a5fe:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a603:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a60a:	00 
+    a60b:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a610:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a615:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a61c:	00 
+    a61d:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a622:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a629:	00 
+    a62a:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a62f:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a636:	00 
+    a637:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a63c:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a643:	00 
+    a644:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a649:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a650:	00 
+    a651:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a656:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a65b:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a660:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a665:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a66c:	00 
+    a66d:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a674:	00 
+    a675:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a67c:	00 
+    a67d:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a684:	00 
+    a685:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a68c:	00 
+    a68d:	e8 6e f1 ff ff       	call   9800 <bostan_mod_native::project>
+    a692:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    a699:	00 
+    a69a:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a6a1:	00 
+    a6a2:	48 8d 78 0c          	lea    0xc(%rax),%rdi
+    a6a6:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a6ad:	00 
+    a6ae:	48 89 04 24          	mov    %rax,(%rsp)
+    a6b2:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a6b9:	00 
+    a6ba:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a6bf:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a6c6:	00 
+    a6c7:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a6cc:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a6d3:	00 
+    a6d4:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a6d9:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a6de:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a6e5:	00 
+    a6e6:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a6eb:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a6f2:	00 
+    a6f3:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a6f8:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a6ff:	00 
+    a700:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a705:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a70c:	00 
+    a70d:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a712:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a719:	00 
+    a71a:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a71f:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a724:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a729:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a72e:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a735:	00 
+    a736:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a73d:	00 
+    a73e:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a745:	00 
+    a746:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a74d:	00 
+    a74e:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a755:	00 
+    a756:	e8 a5 f0 ff ff       	call   9800 <bostan_mod_native::project>
+    a75b:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    a762:	00 
+    a763:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a76a:	00 
+    a76b:	48 8d 78 0e          	lea    0xe(%rax),%rdi
+    a76f:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a776:	00 
+    a777:	48 89 04 24          	mov    %rax,(%rsp)
+    a77b:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a782:	00 
+    a783:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a788:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a78f:	00 
+    a790:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a795:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a79c:	00 
+    a79d:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a7a2:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a7a7:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a7ae:	00 
+    a7af:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a7b4:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a7bb:	00 
+    a7bc:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a7c1:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a7c8:	00 
+    a7c9:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a7ce:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a7d5:	00 
+    a7d6:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a7db:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a7e2:	00 
+    a7e3:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a7e8:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a7ed:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a7f2:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a7f7:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a7fe:	00 
+    a7ff:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a806:	00 
+    a807:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a80e:	00 
+    a80f:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a816:	00 
+    a817:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a81e:	00 
+    a81f:	e8 dc ef ff ff       	call   9800 <bostan_mod_native::project>
+    a824:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    a82b:	00 
+    a82c:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a833:	00 
+    a834:	48 8d 78 10          	lea    0x10(%rax),%rdi
+    a838:	48 8b 84 24 d8 00 00 	mov    0xd8(%rsp),%rax
+    a83f:	00 
+    a840:	48 89 04 24          	mov    %rax,(%rsp)
+    a844:	48 8b 84 24 e0 00 00 	mov    0xe0(%rsp),%rax
+    a84b:	00 
+    a84c:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a851:	48 8b 84 24 e8 00 00 	mov    0xe8(%rsp),%rax
+    a858:	00 
+    a859:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a85e:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a865:	00 
+    a866:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a86b:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a870:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a877:	00 
+    a878:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a87d:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a884:	00 
+    a885:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a88a:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a891:	00 
+    a892:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a897:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a89e:	00 
+    a89f:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a8a4:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a8ab:	00 
+    a8ac:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a8b1:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a8b6:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a8bb:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a8c0:	48 8b b4 24 b0 00 00 	mov    0xb0(%rsp),%rsi
+    a8c7:	00 
+    a8c8:	48 8b 94 24 b8 00 00 	mov    0xb8(%rsp),%rdx
+    a8cf:	00 
+    a8d0:	48 8b 8c 24 c0 00 00 	mov    0xc0(%rsp),%rcx
+    a8d7:	00 
+    a8d8:	4c 8b 84 24 c8 00 00 	mov    0xc8(%rsp),%r8
+    a8df:	00 
+    a8e0:	4c 8b 8c 24 d0 00 00 	mov    0xd0(%rsp),%r9
+    a8e7:	00 
+    a8e8:	e8 13 ef ff ff       	call   9800 <bostan_mod_native::project>
+    a8ed:	48 89 84 24 28 01 00 	mov    %rax,0x128(%rsp)
+    a8f4:	00 
+    a8f5:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a8fc:	00 
+    a8fd:	48 89 04 24          	mov    %rax,(%rsp)
+    a901:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    a906:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    a90b:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    a910:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a915:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a91c:	00 
+    a91d:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a922:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a929:	00 
+    a92a:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a92f:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a936:	00 
+    a937:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a93c:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a943:	00 
+    a944:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a949:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a950:	00 
+    a951:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a956:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a95b:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    a960:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    a965:	33 ff                	xor    %edi,%edi
+    a967:	48 8b f3             	mov    %rbx,%rsi
+    a96a:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    a971:	00 
+    a972:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    a979:	00 
+    a97a:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    a981:	00 
+    a982:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    a989:	00 
+    a98a:	e8 71 ee ff ff       	call   9800 <bostan_mod_native::project>
+    a98f:	48 89 84 24 30 01 00 	mov    %rax,0x130(%rsp)
+    a996:	00 
+    a997:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a99e:	00 
+    a99f:	48 89 04 24          	mov    %rax,(%rsp)
+    a9a3:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    a9a8:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    a9ad:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    a9b2:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    a9b7:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a9be:	00 
+    a9bf:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a9c4:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a9cb:	00 
+    a9cc:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a9d1:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a9d8:	00 
+    a9d9:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a9de:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a9e5:	00 
+    a9e6:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a9eb:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a9f2:	00 
+    a9f3:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a9f8:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    a9fd:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    aa02:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    aa07:	bf 02 00 00 00       	mov    $0x2,%edi
+    aa0c:	48 8b f3             	mov    %rbx,%rsi
+    aa0f:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    aa16:	00 
+    aa17:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    aa1e:	00 
+    aa1f:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    aa26:	00 
+    aa27:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    aa2e:	00 
+    aa2f:	e8 cc ed ff ff       	call   9800 <bostan_mod_native::project>
+    aa34:	48 89 84 24 20 01 00 	mov    %rax,0x120(%rsp)
+    aa3b:	00 
+    aa3c:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    aa43:	00 
+    aa44:	48 89 04 24          	mov    %rax,(%rsp)
+    aa48:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    aa4d:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    aa52:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    aa57:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    aa5c:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    aa63:	00 
+    aa64:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    aa69:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    aa70:	00 
+    aa71:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    aa76:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    aa7d:	00 
+    aa7e:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    aa83:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    aa8a:	00 
+    aa8b:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    aa90:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    aa97:	00 
+    aa98:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    aa9d:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    aaa2:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    aaa7:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    aaac:	bf 04 00 00 00       	mov    $0x4,%edi
+    aab1:	48 8b f3             	mov    %rbx,%rsi
+    aab4:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    aabb:	00 
+    aabc:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    aac3:	00 
+    aac4:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    aacb:	00 
+    aacc:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    aad3:	00 
+    aad4:	e8 27 ed ff ff       	call   9800 <bostan_mod_native::project>
+    aad9:	48 89 84 24 38 01 00 	mov    %rax,0x138(%rsp)
+    aae0:	00 
+    aae1:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    aae8:	00 
+    aae9:	48 89 04 24          	mov    %rax,(%rsp)
+    aaed:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    aaf2:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    aaf7:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    aafc:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    ab01:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    ab08:	00 
+    ab09:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    ab0e:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    ab15:	00 
+    ab16:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    ab1b:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    ab22:	00 
+    ab23:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    ab28:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    ab2f:	00 
+    ab30:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    ab35:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ab3c:	00 
+    ab3d:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    ab42:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    ab47:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    ab4c:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    ab51:	bf 06 00 00 00       	mov    $0x6,%edi
+    ab56:	48 8b f3             	mov    %rbx,%rsi
+    ab59:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    ab60:	00 
+    ab61:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    ab68:	00 
+    ab69:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    ab70:	00 
+    ab71:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    ab78:	00 
+    ab79:	e8 82 ec ff ff       	call   9800 <bostan_mod_native::project>
+    ab7e:	48 89 84 24 40 01 00 	mov    %rax,0x140(%rsp)
+    ab85:	00 
+    ab86:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ab8d:	00 
+    ab8e:	48 89 04 24          	mov    %rax,(%rsp)
+    ab92:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    ab97:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    ab9c:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    aba1:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    aba6:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    abad:	00 
+    abae:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    abb3:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    abba:	00 
+    abbb:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    abc0:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    abc7:	00 
+    abc8:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    abcd:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    abd4:	00 
+    abd5:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    abda:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    abe1:	00 
+    abe2:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    abe7:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    abec:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    abf1:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    abf6:	bf 08 00 00 00       	mov    $0x8,%edi
+    abfb:	48 8b f3             	mov    %rbx,%rsi
+    abfe:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    ac05:	00 
+    ac06:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    ac0d:	00 
+    ac0e:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    ac15:	00 
+    ac16:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    ac1d:	00 
+    ac1e:	e8 dd eb ff ff       	call   9800 <bostan_mod_native::project>
+    ac23:	48 89 84 24 48 01 00 	mov    %rax,0x148(%rsp)
+    ac2a:	00 
+    ac2b:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ac32:	00 
+    ac33:	48 89 04 24          	mov    %rax,(%rsp)
+    ac37:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    ac3c:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    ac41:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    ac46:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    ac4b:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    ac52:	00 
+    ac53:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    ac58:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    ac5f:	00 
+    ac60:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    ac65:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    ac6c:	00 
+    ac6d:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    ac72:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    ac79:	00 
+    ac7a:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    ac7f:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ac86:	00 
+    ac87:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    ac8c:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    ac91:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    ac96:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    ac9b:	bf 0a 00 00 00       	mov    $0xa,%edi
+    aca0:	48 8b f3             	mov    %rbx,%rsi
+    aca3:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    acaa:	00 
+    acab:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    acb2:	00 
+    acb3:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    acba:	00 
+    acbb:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    acc2:	00 
+    acc3:	e8 38 eb ff ff       	call   9800 <bostan_mod_native::project>
+    acc8:	48 89 84 24 50 01 00 	mov    %rax,0x150(%rsp)
+    accf:	00 
+    acd0:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    acd7:	00 
+    acd8:	48 89 04 24          	mov    %rax,(%rsp)
+    acdc:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    ace1:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    ace6:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    aceb:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    acf0:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    acf7:	00 
+    acf8:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    acfd:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    ad04:	00 
+    ad05:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    ad0a:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    ad11:	00 
+    ad12:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    ad17:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    ad1e:	00 
+    ad1f:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    ad24:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ad2b:	00 
+    ad2c:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    ad31:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    ad36:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    ad3b:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    ad40:	bf 0c 00 00 00       	mov    $0xc,%edi
+    ad45:	48 8b f3             	mov    %rbx,%rsi
+    ad48:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    ad4f:	00 
+    ad50:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    ad57:	00 
+    ad58:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    ad5f:	00 
+    ad60:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    ad67:	00 
+    ad68:	e8 93 ea ff ff       	call   9800 <bostan_mod_native::project>
+    ad6d:	48 89 84 24 58 01 00 	mov    %rax,0x158(%rsp)
+    ad74:	00 
+    ad75:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ad7c:	00 
+    ad7d:	48 89 04 24          	mov    %rax,(%rsp)
+    ad81:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    ad86:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    ad8b:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    ad90:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    ad95:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    ad9c:	00 
+    ad9d:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    ada2:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    ada9:	00 
+    adaa:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    adaf:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    adb6:	00 
+    adb7:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    adbc:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    adc3:	00 
+    adc4:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    adc9:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    add0:	00 
+    add1:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    add6:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    addb:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    ade0:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    ade5:	bf 0e 00 00 00       	mov    $0xe,%edi
+    adea:	48 8b f3             	mov    %rbx,%rsi
+    aded:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    adf4:	00 
+    adf5:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    adfc:	00 
+    adfd:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    ae04:	00 
+    ae05:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    ae0c:	00 
+    ae0d:	e8 ee e9 ff ff       	call   9800 <bostan_mod_native::project>
+    ae12:	48 89 84 24 60 01 00 	mov    %rax,0x160(%rsp)
+    ae19:	00 
+    ae1a:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ae21:	00 
+    ae22:	48 89 04 24          	mov    %rax,(%rsp)
+    ae26:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+    ae2b:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    ae30:	48 89 6c 24 18       	mov    %rbp,0x18(%rsp)
+    ae35:	48 89 5c 24 20       	mov    %rbx,0x20(%rsp)
+    ae3a:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    ae41:	00 
+    ae42:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    ae47:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    ae4e:	00 
+    ae4f:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    ae54:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    ae5b:	00 
+    ae5c:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    ae61:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    ae68:	00 
+    ae69:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    ae6e:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    ae75:	00 
+    ae76:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    ae7b:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+    ae80:	4c 89 64 24 58       	mov    %r12,0x58(%rsp)
+    ae85:	48 89 6c 24 60       	mov    %rbp,0x60(%rsp)
+    ae8a:	bf 10 00 00 00       	mov    $0x10,%edi
+    ae8f:	48 8b f3             	mov    %rbx,%rsi
+    ae92:	48 8b 94 24 f8 00 00 	mov    0xf8(%rsp),%rdx
+    ae99:	00 
+    ae9a:	48 8b 8c 24 00 01 00 	mov    0x100(%rsp),%rcx
+    aea1:	00 
+    aea2:	4c 8b 84 24 08 01 00 	mov    0x108(%rsp),%r8
+    aea9:	00 
+    aeaa:	4c 8b 8c 24 10 01 00 	mov    0x110(%rsp),%r9
+    aeb1:	00 
+    aeb2:	e8 49 e9 ff ff       	call   9800 <bostan_mod_native::project>
+    aeb7:	4c 8b d0             	mov    %rax,%r10
+    aeba:	48 83 bc 24 30 01 00 	cmpq   $0x0,0x130(%rsp)
+    aec1:	00 00 
+    aec3:	75 13                	jne    aed8 <bostan_mod_native::coefficient+0xe88>
+    aec5:	b8 01 01 00 00       	mov    $0x101,%eax
+    aeca:	48 81 c4 68 01 00 00 	add    $0x168,%rsp
+    aed1:	41 5d                	pop    %r13
+    aed3:	41 5c                	pop    %r12
+    aed5:	5d                   	pop    %rbp
+    aed6:	5b                   	pop    %rbx
+    aed7:	c3                   	ret
+    aed8:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+    aedd:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    aee4:	00 
+    aee5:	48 8b 44 24 70       	mov    0x70(%rsp),%rax
+    aeea:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    aef1:	00 
+    aef2:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    aef7:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    aefe:	00 
+    aeff:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    af06:	00 
+    af07:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    af0e:	00 
+    af0f:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    af16:	00 
+    af17:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    af1e:	00 
+    af1f:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    af26:	00 
+    af27:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    af2e:	00 
+    af2f:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    af36:	00 
+    af37:	48 89 84 24 e0 00 00 	mov    %rax,0xe0(%rsp)
+    af3e:	00 
+    af3f:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    af46:	00 
+    af47:	48 89 84 24 e8 00 00 	mov    %rax,0xe8(%rsp)
+    af4e:	00 
+    af4f:	48 8b 84 24 28 01 00 	mov    0x128(%rsp),%rax
+    af56:	00 
+    af57:	48 89 84 24 f0 00 00 	mov    %rax,0xf0(%rsp)
+    af5e:	00 
+    af5f:	48 8b 9c 24 30 01 00 	mov    0x130(%rsp),%rbx
+    af66:	00 
+    af67:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    af6e:	00 
+    af6f:	48 89 84 24 f8 00 00 	mov    %rax,0xf8(%rsp)
+    af76:	00 
+    af77:	48 8b 84 24 38 01 00 	mov    0x138(%rsp),%rax
+    af7e:	00 
+    af7f:	48 89 84 24 00 01 00 	mov    %rax,0x100(%rsp)
+    af86:	00 
+    af87:	48 8b 84 24 40 01 00 	mov    0x140(%rsp),%rax
+    af8e:	00 
+    af8f:	48 89 84 24 08 01 00 	mov    %rax,0x108(%rsp)
+    af96:	00 
+    af97:	48 8b 84 24 48 01 00 	mov    0x148(%rsp),%rax
+    af9e:	00 
+    af9f:	48 89 84 24 10 01 00 	mov    %rax,0x110(%rsp)
+    afa6:	00 
+    afa7:	48 8b 84 24 50 01 00 	mov    0x150(%rsp),%rax
+    afae:	00 
+    afaf:	48 89 84 24 18 01 00 	mov    %rax,0x118(%rsp)
+    afb6:	00 
+    afb7:	4c 8b ac 24 58 01 00 	mov    0x158(%rsp),%r13
+    afbe:	00 
+    afbf:	4c 8b a4 24 60 01 00 	mov    0x160(%rsp),%r12
+    afc6:	00 
+    afc7:	49 8b ea             	mov    %r10,%rbp
+    afca:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    afd1:	00 
+    afd2:	48 c1 e8 01          	shr    $0x1,%rax
+    afd6:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    afdd:	00 
+    afde:	48 83 bc 24 a8 00 00 	cmpq   $0x0,0xa8(%rsp)
+    afe5:	00 00 
+    afe7:	0f 87 f1 f1 ff ff    	ja     a1de <bostan_mod_native::coefficient+0x18e>
+    afed:	b9 01 00 00 00       	mov    $0x1,%ecx
+    aff2:	48 81 f9 01 01 00 00 	cmp    $0x101,%rcx
+    aff9:	73 3a                	jae    b035 <bostan_mod_native::coefficient+0xfe5>
+    affb:	48 8b f3             	mov    %rbx,%rsi
+    affe:	48 0f af f1          	imul   %rcx,%rsi
+    b002:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    b009:	ff 00 ff 
+    b00c:	48 f7 e6             	mul    %rsi
+    b00f:	48 c1 ea 08          	shr    $0x8,%rdx
+    b013:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    b01a:	48 2b f2             	sub    %rdx,%rsi
+    b01d:	48 83 fe 01          	cmp    $0x1,%rsi
+    b021:	75 05                	jne    b028 <bostan_mod_native::coefficient+0xfd8>
+    b023:	48 8b d1             	mov    %rcx,%rdx
+    b026:	eb 0f                	jmp    b037 <bostan_mod_native::coefficient+0xfe7>
+    b028:	48 8d 49 01          	lea    0x1(%rcx),%rcx
+    b02c:	48 81 f9 01 01 00 00 	cmp    $0x101,%rcx
+    b033:	72 c6                	jb     affb <bostan_mod_native::coefficient+0xfab>
+    b035:	33 d2                	xor    %edx,%edx
+    b037:	48 85 d2             	test   %rdx,%rdx
+    b03a:	75 13                	jne    b04f <bostan_mod_native::coefficient+0xfff>
+    b03c:	b8 01 01 00 00       	mov    $0x101,%eax
+    b041:	48 81 c4 68 01 00 00 	add    $0x168,%rsp
+    b048:	41 5d                	pop    %r13
+    b04a:	41 5c                	pop    %r12
+    b04c:	5d                   	pop    %rbp
+    b04d:	5b                   	pop    %rbx
+    b04e:	c3                   	ret
+    b04f:	48 8b 8c 24 b0 00 00 	mov    0xb0(%rsp),%rcx
+    b056:	00 
+    b057:	48 0f af ca          	imul   %rdx,%rcx
+    b05b:	48 b8 01 ff 00 ff 00 	movabs $0xff00ff00ff00ff01,%rax
+    b062:	ff 00 ff 
+    b065:	48 f7 e1             	mul    %rcx
+    b068:	48 c1 ea 08          	shr    $0x8,%rdx
+    b06c:	48 69 d2 01 01 00 00 	imul   $0x101,%rdx,%rdx
+    b073:	48 2b ca             	sub    %rdx,%rcx
+    b076:	48 8b c1             	mov    %rcx,%rax
+    b079:	48 81 c4 68 01 00 00 	add    $0x168,%rsp
+    b080:	41 5d                	pop    %r13
+    b082:	41 5c                	pop    %r12
+    b084:	5d                   	pop    %rbp
+    b085:	5b                   	pop    %rbx
+    b086:	c3                   	ret

@@ -1,0 +1,19 @@
+{
+  "quotient": 1158,
+  "signed_product": 456,
+  "denominator_product": 456,
+  "valid": 2070,
+  "invalid": 100,
+  "direct_recurrence": 805,
+  "matrix_huge": 353,
+  "periodic_huge": 72,
+  "odd_cancel": 192,
+  "beyond_support": 96,
+  "high_degree": 1158,
+  "frames": 2170,
+  "mismatches": 0,
+  "degree_cap": 8,
+  "field": 257,
+  "frames_sha256": "0ab68858a0329fd4e537c637672614f134e99bea4e5b62bb0d1f07ac467d11f1",
+  "elf_sha256": "8faa3dcf17132c0593bf31cb39609f5d7363ea0cc5a6afba71dac3459ea7817b"
+}

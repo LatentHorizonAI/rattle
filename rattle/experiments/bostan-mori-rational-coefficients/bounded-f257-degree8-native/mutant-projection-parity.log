@@ -1,0 +1,23 @@
+error: `project_index` has goals that its tactic doesn't prove
+   --> <stage>/mutant-projection-parity.rt:134:1
+    |
+134 | pub fn project_index(i:u64,parity:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { i : ℕ; parity : ℕ; }
+      requires : ⟦i ≤ 8 × parity ≤ 1⟧ where i = args.i, parity = args.parity
+      ranges : { i : args.i < (2 ^ 64); parity : args.parity < (2 ^ 64); }
+    goal returns, line 137 : ⟦result ≡ 2 * i + parity × result ≤ 17⟧ where i = args.i, parity = args.parity, result = 2 * args.i
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌*◌ 2 known.args.i) (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ 2 known.args.i) known.args.parity)`
+      -- at `known.args.parity` = `1`, `known.args.i` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bostan_mod_native.crate.needs use project_index-returns-goal
+      pub project_index-returns {𝓁} : project_index-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      project_index-returns known = grind_qf
+
+found 1 error

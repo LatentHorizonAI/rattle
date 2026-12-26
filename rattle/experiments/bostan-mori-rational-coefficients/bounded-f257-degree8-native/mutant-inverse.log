@@ -1,0 +1,29 @@
+error: `inverse` has goals that its tactic doesn't prove
+   --> <stage>/mutant-inverse.rt:181:1
+    |
+181 | pub fn inverse(q:u64)->u64
+    | ^
+    given loop-x : inverse-loop-x → Type κ
+    given loop-x-measure : inverse-loop-x-measure → ℕ
+      -- inverse-loop-x is { this-call : ThisCall; args : { q : ℕ; }; q : ℕ; x : ℕ; x-initial : ℕ; }
+      -- inverse-loop-x-measure is { args : { q : ℕ; }; q : ℕ; x : ℕ; }
+      this-call : ThisCall
+      args : { q : ℕ; }
+      requires : ⟦1 ≤ q × q ≤ 256⟧ where q = args.q
+      ranges : { q : args.q < (2 ^ 64); }
+      loop-x : { x : ℕ; invariant : inverse.loop-x { this-call = this-call; args = args; q = args.q; x = loop-x.x; x-initial = 1; }; }
+      ranges-loop-x : { x : loop-x.x < (2 ^ 64); }
+      loop-x-test : { is : loop-x.x < 257; }
+      times : { result : ℕ; ensures : { value : ⟦result ≡ (a * b) % 257 × result ≤ 256⟧ where a = args.q, b = loop-x.x, result = times.result; }; range : times.result < (2 ^ 64); }
+      if-times-eq1 : { is : times.result ≡ 1; }
+    goal returns-then-times-eq1-clause-unnamed-2, line 186 : ⟦0 < result → (q * result) % 257 ≡ 1⟧ where q = args.q, result = 1
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bostan_mod_native.crate.needs use inverse-returns-then-times-eq1-clause-unnamed-2-goal
+      pub inverse-returns-then-times-eq1-clause-unnamed-2 {𝓁} : inverse-returns-then-times-eq1-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      inverse-returns-then-times-eq1-clause-unnamed-2 known = grind_qf
+
+found 1 error

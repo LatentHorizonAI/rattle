@@ -1,0 +1,20 @@
+error: `rawterm` has goals that its tactic doesn't prove
+  --> <stage>/mutant-signed-term.rt:25:1
+   |
+25 | pub fn rawterm(a:u64,b:u64,sign:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; sign : ℕ; }
+      requires : ⟦a ≤ 256 × b ≤ 256 × sign ≤ 1⟧ where a = args.a, b = args.b, sign = args.sign
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); sign : args.sign < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 30 : ⟦sign ≡ 1 → result ≡ a * (257 - b)⟧ where a = args.a, b = args.b, sign = args.sign, result = args.a * args.b
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bostan_mod_native.crate.needs use rawterm-returns-clause-unnamed-3-goal
+      pub rawterm-returns-clause-unnamed-3 {𝓁} : rawterm-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      rawterm-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

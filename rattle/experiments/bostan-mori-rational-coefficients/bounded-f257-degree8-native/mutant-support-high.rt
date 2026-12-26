@@ -1,0 +1,256 @@
+#![dialect(Rattle)]
+// Coefficient of P(x)/Q(x) over F_257, degree(P),degree(Q)<=8.
+// External index full u64. Coefficients signed decimal, at most 256 digits.
+#[total]
+pub fn plus(a:u64,b:u64)->u64
+ requires {a ≤ 256 × b ≤ 256}
+ ensures {result ≡ (a + b) % 257 × result ≤ 256}
+{(a+b)%257}
+#[total]
+pub fn times(a:u64,b:u64)->u64
+ requires {a ≤ 256 × b ≤ 256}
+ ensures {result ≡ (a * b) % 257 × result ≤ 256}
+{(a*b)%257}
+#[total]
+pub fn minus(a:u64,b:u64)->u64
+ requires {a ≤ 256 × b ≤ 256}
+ ensures {result ≡ (a + 257 - b) % 257 × result ≤ 256}
+{(a+257-b)%257}
+#[total]
+pub fn digit_step(r:u64,d:u64)->u64
+ requires {r ≤ 256 × d ≤ 9}
+ ensures {result ≡ (10 * r + d) % 257 × result ≤ 256}
+{(10*r+d)%257}
+#[total]
+pub fn rawterm(a:u64,b:u64,sign:u64)->u64
+ requires {a ≤ 256 × b ≤ 256 × sign ≤ 1}
+ ensures {result ≤ 65792}
+ ensures {sign ≡ 0 → result ≡ a * b}
+ ensures {sign ≡ 1 → result ≡ a * (257 - b)}
+{if sign==0{a*b}else{a*(257-b)}}
+#[total]
+pub fn signed0(p0:u64,q0:u64)->u64
+ requires {p0 ≤ 256 × q0 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p0 * q0) % 257}
+{(rawterm(p0,q0,0))%257}
+#[total]
+pub fn signed1(p1:u64,p0:u64,q0:u64,q1:u64)->u64
+ requires {p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p1 * q0 + p0 * (257 - q1)) % 257}
+{(rawterm(p1,q0,0)+rawterm(p0,q1,1))%257}
+#[total]
+pub fn signed2(p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64)->u64
+ requires {p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p2 * q0 + p1 * (257 - q1) + p0 * q2) % 257}
+{(rawterm(p2,q0,0)+rawterm(p1,q1,1)+rawterm(p0,q2,0))%257}
+#[total]
+pub fn signed3(p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64)->u64
+ requires {p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p3 * q0 + p2 * (257 - q1) + p1 * q2 + p0 * (257 - q3)) % 257}
+{(rawterm(p3,q0,0)+rawterm(p2,q1,1)+rawterm(p1,q2,0)+rawterm(p0,q3,1))%257}
+#[total]
+pub fn signed4(p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64)->u64
+ requires {p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p4 * q0 + p3 * (257 - q1) + p2 * q2 + p1 * (257 - q3) + p0 * q4) % 257}
+{(rawterm(p4,q0,0)+rawterm(p3,q1,1)+rawterm(p2,q2,0)+rawterm(p1,q3,1)+rawterm(p0,q4,0))%257}
+#[total]
+pub fn signed5(p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64)->u64
+ requires {p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p5 * q0 + p4 * (257 - q1) + p3 * q2 + p2 * (257 - q3) + p1 * q4 + p0 * (257 - q5)) % 257}
+{(rawterm(p5,q0,0)+rawterm(p4,q1,1)+rawterm(p3,q2,0)+rawterm(p2,q3,1)+rawterm(p1,q4,0)+rawterm(p0,q5,1))%257}
+#[total]
+pub fn signed6(p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64)->u64
+ requires {p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p6 * q0 + p5 * (257 - q1) + p4 * q2 + p3 * (257 - q3) + p2 * q4 + p1 * (257 - q5) + p0 * q6) % 257}
+{(rawterm(p6,q0,0)+rawterm(p5,q1,1)+rawterm(p4,q2,0)+rawterm(p3,q3,1)+rawterm(p2,q4,0)+rawterm(p1,q5,1)+rawterm(p0,q6,0))%257}
+#[total]
+pub fn signed7(p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64)->u64
+ requires {p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p7 * q0 + p6 * (257 - q1) + p5 * q2 + p4 * (257 - q3) + p3 * q4 + p2 * (257 - q5) + p1 * q6 + p0 * (257 - q7)) % 257}
+{(rawterm(p7,q0,0)+rawterm(p6,q1,1)+rawterm(p5,q2,0)+rawterm(p4,q3,1)+rawterm(p3,q4,0)+rawterm(p2,q5,1)+rawterm(p1,q6,0)+rawterm(p0,q7,1))%257}
+#[total]
+pub fn signed8(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,p0:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × p0 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * q0 + p7 * (257 - q1) + p6 * q2 + p5 * (257 - q3) + p4 * q4 + p3 * (257 - q5) + p2 * q6 + p1 * (257 - q7) + p0 * q8) % 257}
+{(rawterm(p8,q0,0)+rawterm(p7,q1,1)+rawterm(p6,q2,0)+rawterm(p5,q3,1)+rawterm(p4,q4,0)+rawterm(p3,q5,1)+rawterm(p2,q6,0)+rawterm(p1,q7,1)+rawterm(p0,q8,0))%257}
+#[total]
+pub fn signed9(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,p1:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × p1 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * (257 - q1) + p7 * q2 + p6 * (257 - q3) + p5 * q4 + p4 * (257 - q5) + p3 * q6 + p2 * (257 - q7) + p1 * q8) % 257}
+{(rawterm(p8,q1,1)+rawterm(p7,q2,0)+rawterm(p6,q3,1)+rawterm(p5,q4,0)+rawterm(p4,q5,1)+rawterm(p3,q6,0)+rawterm(p2,q7,1)+rawterm(p1,q8,0))%257}
+#[total]
+pub fn signed10(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,p2:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × p2 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * q2 + p7 * (257 - q3) + p6 * q4 + p5 * (257 - q5) + p4 * q6 + p3 * (257 - q7) + p2 * q8) % 257}
+{(rawterm(p8,q2,0)+rawterm(p7,q3,1)+rawterm(p6,q4,0)+rawterm(p5,q5,1)+rawterm(p4,q6,0)+rawterm(p3,q7,1)+rawterm(p2,q8,0))%257}
+#[total]
+pub fn signed11(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,p3:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × p3 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * (257 - q3) + p7 * q4 + p6 * (257 - q5) + p5 * q6 + p4 * (257 - q7) + p3 * q8) % 257}
+{(rawterm(p8,q3,1)+rawterm(p7,q4,0)+rawterm(p6,q5,1)+rawterm(p5,q6,0)+rawterm(p4,q7,1)+rawterm(p3,q8,0))%257}
+#[total]
+pub fn signed12(p8:u64,p7:u64,p6:u64,p5:u64,p4:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × p4 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * q4 + p7 * (257 - q5) + p6 * q6 + p5 * (257 - q7) + p4 * q8) % 257}
+{(rawterm(p8,q4,0)+rawterm(p7,q5,1)+rawterm(p6,q6,0)+rawterm(p5,q7,1)+rawterm(p4,q8,0))%257}
+#[total]
+pub fn signed13(p8:u64,p7:u64,p6:u64,p5:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × p5 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * (257 - q5) + p7 * q6 + p6 * (257 - q7) + p5 * q8) % 257}
+{(rawterm(p8,q5,1)+rawterm(p7,q6,0)+rawterm(p6,q7,1)+rawterm(p5,q8,0))%257}
+#[total]
+pub fn signed14(p8:u64,p7:u64,p6:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × p6 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * q6 + p7 * (257 - q7) + p6 * q8) % 257}
+{(rawterm(p8,q6,0)+rawterm(p7,q7,1)+rawterm(p6,q8,0))%257}
+#[total]
+pub fn signed15(p8:u64,p7:u64,q7:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × p7 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * (257 - q7) + p7 * q8) % 257}
+{(rawterm(p8,q7,1)+rawterm(p7,q8,0))%257}
+#[total]
+pub fn signed16(p8:u64,q8:u64)->u64
+ requires {p8 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {result ≡ (p8 * q8) % 257}
+{(rawterm(p8,q8,0))%257}
+#[total]
+pub fn project_index(i:u64,parity:u64)->u64
+ requires {i ≤ 8 × parity ≤ 1}
+ ensures {result ≡ 2 * i + parity × result ≤ 17}
+{2*i+parity}
+#[total]
+pub fn project(k:u64,p0:u64,p1:u64,p2:u64,p3:u64,p4:u64,p5:u64,p6:u64,p7:u64,p8:u64,q0:u64,q1:u64,q2:u64,q3:u64,q4:u64,q5:u64,q6:u64,q7:u64,q8:u64)->u64
+ requires {p0 ≤ 256 × p1 ≤ 256 × p2 ≤ 256 × p3 ≤ 256 × p4 ≤ 256 × p5 ≤ 256 × p6 ≤ 256 × p7 ≤ 256 × p8 ≤ 256 × q0 ≤ 256 × q1 ≤ 256 × q2 ≤ 256 × q3 ≤ 256 × q4 ≤ 256 × q5 ≤ 256 × q6 ≤ 256 × q7 ≤ 256 × q8 ≤ 256}
+ ensures {result ≤ 256}
+ ensures {16 < k → result ≡ 0}
+ ensures {k ≡ 0 → result ≡ (p0 * q0) % 257}
+ ensures {k ≡ 1 → result ≡ (p1 * q0 + p0 * (257 - q1)) % 257}
+ ensures {k ≡ 2 → result ≡ (p2 * q0 + p1 * (257 - q1) + p0 * q2) % 257}
+ ensures {k ≡ 3 → result ≡ (p3 * q0 + p2 * (257 - q1) + p1 * q2 + p0 * (257 - q3)) % 257}
+ ensures {k ≡ 4 → result ≡ (p4 * q0 + p3 * (257 - q1) + p2 * q2 + p1 * (257 - q3) + p0 * q4) % 257}
+ ensures {k ≡ 5 → result ≡ (p5 * q0 + p4 * (257 - q1) + p3 * q2 + p2 * (257 - q3) + p1 * q4 + p0 * (257 - q5)) % 257}
+ ensures {k ≡ 6 → result ≡ (p6 * q0 + p5 * (257 - q1) + p4 * q2 + p3 * (257 - q3) + p2 * q4 + p1 * (257 - q5) + p0 * q6) % 257}
+ ensures {k ≡ 7 → result ≡ (p7 * q0 + p6 * (257 - q1) + p5 * q2 + p4 * (257 - q3) + p3 * q4 + p2 * (257 - q5) + p1 * q6 + p0 * (257 - q7)) % 257}
+ ensures {k ≡ 8 → result ≡ (p8 * q0 + p7 * (257 - q1) + p6 * q2 + p5 * (257 - q3) + p4 * q4 + p3 * (257 - q5) + p2 * q6 + p1 * (257 - q7) + p0 * q8) % 257}
+ ensures {k ≡ 9 → result ≡ (p8 * (257 - q1) + p7 * q2 + p6 * (257 - q3) + p5 * q4 + p4 * (257 - q5) + p3 * q6 + p2 * (257 - q7) + p1 * q8) % 257}
+ ensures {k ≡ 10 → result ≡ (p8 * q2 + p7 * (257 - q3) + p6 * q4 + p5 * (257 - q5) + p4 * q6 + p3 * (257 - q7) + p2 * q8) % 257}
+ ensures {k ≡ 11 → result ≡ (p8 * (257 - q3) + p7 * q4 + p6 * (257 - q5) + p5 * q6 + p4 * (257 - q7) + p3 * q8) % 257}
+ ensures {k ≡ 12 → result ≡ (p8 * q4 + p7 * (257 - q5) + p6 * q6 + p5 * (257 - q7) + p4 * q8) % 257}
+ ensures {k ≡ 13 → result ≡ (p8 * (257 - q5) + p7 * q6 + p6 * (257 - q7) + p5 * q8) % 257}
+ ensures {k ≡ 14 → result ≡ (p8 * q6 + p7 * (257 - q7) + p6 * q8) % 257}
+ ensures {k ≡ 15 → result ≡ (p8 * (257 - q7) + p7 * q8) % 257}
+ ensures {k ≡ 16 → result ≡ (p8 * q8) % 257}
+{
+ if k==0{return signed0(p0,q0);}
+ if k==1{return signed1(p1,p0,q0,q1);}
+ if k==2{return signed2(p2,p1,p0,q0,q1,q2);}
+ if k==3{return signed3(p3,p2,p1,p0,q0,q1,q2,q3);}
+ if k==4{return signed4(p4,p3,p2,p1,p0,q0,q1,q2,q3,q4);}
+ if k==5{return signed5(p5,p4,p3,p2,p1,p0,q0,q1,q2,q3,q4,q5);}
+ if k==6{return signed6(p6,p5,p4,p3,p2,p1,p0,q0,q1,q2,q3,q4,q5,q6);}
+ if k==7{return signed7(p7,p6,p5,p4,p3,p2,p1,p0,q0,q1,q2,q3,q4,q5,q6,q7);}
+ if k==8{return signed8(p8,p7,p6,p5,p4,p3,p2,p1,p0,q0,q1,q2,q3,q4,q5,q6,q7,q8);}
+ if k==9{return signed9(p8,p7,p6,p5,p4,p3,p2,p1,q1,q2,q3,q4,q5,q6,q7,q8);}
+ if k==10{return signed10(p8,p7,p6,p5,p4,p3,p2,q2,q3,q4,q5,q6,q7,q8);}
+ if k==11{return signed11(p8,p7,p6,p5,p4,p3,q3,q4,q5,q6,q7,q8);}
+ if k==12{return signed12(p8,p7,p6,p5,p4,q4,q5,q6,q7,q8);}
+ if k==13{return signed13(p8,p7,p6,p5,q5,q6,q7,q8);}
+ if k==14{return signed14(p8,p7,p6,q6,q7,q8);}
+ if k==15{return signed15(p8,p7,q7,q8);}
+ if k==16{return signed16(p8,q8);}
+ 1
+}
+#[total]
+pub fn inverse(q:u64)->u64
+ requires {1 ≤ q × q ≤ 256}
+ ensures {result ≤ 256}
+ ensures {0 < result → (q * result) % 257 ≡ 1}
+{let mut x:u64=1;
+ while x<257 {if times(q,x)==1{return x;}x+=1;}
+ 0
+}
+#[total]
+pub fn coefficient(n:u64,ip0:u64,ip1:u64,ip2:u64,ip3:u64,ip4:u64,ip5:u64,ip6:u64,ip7:u64,ip8:u64,iq0:u64,iq1:u64,iq2:u64,iq3:u64,iq4:u64,iq5:u64,iq6:u64,iq7:u64,iq8:u64)->u64
+ requires {ip0 ≤ 256 × ip1 ≤ 256 × ip2 ≤ 256 × ip3 ≤ 256 × ip4 ≤ 256 × ip5 ≤ 256 × ip6 ≤ 256 × ip7 ≤ 256 × ip8 ≤ 256 × iq0 ≤ 256 × iq1 ≤ 256 × iq2 ≤ 256 × iq3 ≤ 256 × iq4 ≤ 256 × iq5 ≤ 256 × iq6 ≤ 256 × iq7 ≤ 256 × iq8 ≤ 256}
+ ensures {result ≤ 257}
+ ensures {iq0 ≡ 0 → result ≡ 257}
+{if iq0==0{return 257;}
+ let mut k=n;let mut p0=ip0;let mut p1=ip1;let mut p2=ip2;let mut p3=ip3;let mut p4=ip4;let mut p5=ip5;let mut p6=ip6;let mut p7=ip7;let mut p8=ip8;let mut q0=iq0;let mut q1=iq1;let mut q2=iq2;let mut q3=iq3;let mut q4=iq4;let mut q5=iq5;let mut q6=iq6;let mut q7=iq7;let mut q8=iq8;
+ while k>0 {
+ let parity=k%2;
+ let a0=project(project_index(0,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a1=project(project_index(1,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a2=project(project_index(2,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a3=project(project_index(3,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a4=project(project_index(4,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a5=project(project_index(5,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a6=project(project_index(6,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a7=project(project_index(7,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let a8=project(project_index(8,parity),p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b0=project(project_index(0,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b1=project(project_index(1,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b2=project(project_index(2,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b3=project(project_index(3,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b4=project(project_index(4,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b5=project(project_index(5,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b6=project(project_index(6,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b7=project(project_index(7,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ let b8=project(project_index(8,0),q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8);
+ if b0==0{return 257;}
+ p0=a0;p1=a1;p2=a2;p3=a3;p4=a4;p5=a5;p6=a6;p7=a7;p8=a8;q0=b0;q1=b1;q2=b2;q3=b3;q4=b4;q5=b5;q6=b6;q7=b7;q8=b8;
+ k=k/2;
+ }
+ let inv=inverse(q0);if inv==0{return 257;}
+ times(p0,inv)
+}
+unsafe extern "C" { #[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32; }
+#[total]
+fn read16()->u64
+ ensures {result ≤ 65536}
+{let a=getchar() as u64;let b=getchar() as u64;if a<256&&b<256{a*256+b}else{65536}}
+#[total]
+fn read32()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn read_coef()->u64
+ ensures {result ≤ 257}
+{let sg=getchar() as u64;let len=read16();
+ if sg>1||len==0||len>256{return 257;}
+ let mut i:u64=0;let mut r:u64=0;
+ while i<len {let d=getchar() as u64;if d>9{return 257;}r=digit_step(r,d);i+=1;}
+ if sg==1{minus(0,r)}else{r}
+}
+#[total]
+fn emit(a:u64)->u8
+ requires {a ≤ 257}
+{if a==257{let _x=putchar(0);return 0;}
+ let _x=putchar(1);let _a=putchar((a/256) as u32);let _b=putchar((a%256) as u32);0}
+fn main()->u8{let op=getchar();let h=read32();let l=read32();
+ if op==0||op>3||h>=4294967296||l>=4294967296{return emit(257);}
+ let p0=read_coef();let p1=read_coef();let p2=read_coef();let p3=read_coef();let p4=read_coef();let p5=read_coef();let p6=read_coef();let p7=read_coef();let p8=read_coef();let q0=read_coef();let q1=read_coef();let q2=read_coef();let q3=read_coef();let q4=read_coef();let q5=read_coef();let q6=read_coef();let q7=read_coef();let q8=read_coef();
+ if p0>256||p1>256||p2>256||p3>256||p4>256||p5>256||p6>256||p7>256||p8>256||q0>256||q1>256||q2>256||q3>256||q4>256||q5>256||q6>256||q7>256||q8>256||getchar()<256{return emit(257);}
+ let n=h*4294967296+l;
+ if q0==0{return emit(257);}
+ if op==2{return emit(project(n,p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8));}
+ if op==3{return emit(project(n,q0,q1,q2,q3,q4,q5,q6,q7,q8,q0,q1,q2,q3,q4,q5,q6,q7,q8));}
+ emit(coefficient(n,p0,p1,p2,p3,p4,p5,p6,p7,p8,q0,q1,q2,q3,q4,q5,q6,q7,q8))
+}

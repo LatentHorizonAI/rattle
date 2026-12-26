@@ -1,0 +1,33 @@
+{
+  "hashes": {
+    "bostan_mod_native.rt": "e4672efd496089afe14789517c6e4e09ddfdb6df9803ad3c89316b4249000d84",
+    "Invariants.antt": "96b2cbed877b814809154dcd24533633a7dbd0cd9683ece39507485bf7b61309",
+    "bostan_mod_native.elf": "8faa3dcf17132c0593bf31cb39609f5d7363ea0cc5a6afba71dac3459ea7817b",
+    "bostan_mod_native.theorem": "2ff1bad56e9aadea371368ff3392725660c9c110b92a2fe74ee01217b41667ef",
+    "bostan_mod_native.typing": "15bd53e3f96f9a0c659d2f82b8944479146fbe8e4c7df5b0d3957f5355efb942",
+    "initial-qualified.rt": "cc655cc9a9113c00d734122b734746c2929c4362e2f890e6123e3f5c9c288ce6",
+    "initial-qualified.elf": "8faa3dcf17132c0593bf31cb39609f5d7363ea0cc5a6afba71dac3459ea7817b",
+    "oracle.py": "4a72321027792957e5634f0f3aa6c7bd244fc45d8b3666a1fef32910a3e47c95",
+    "frames.json": "0ab68858a0329fd4e537c637672614f134e99bea4e5b62bb0d1f07ac467d11f1",
+    "oracle.json": "bacfd0f7c798da386a451c865b0d442dbbc53dbbd77e643686fb2d3482163a33"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "signed-term": 1,
+    "dispatch-degree-eight": 1,
+    "projection-parity": 1,
+    "support-high": 1,
+    "stall-halving": 1,
+    "inverse": 1
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "prior_degree2_public": "5ed8e18cc344e1c1c358c47fd1fa5247fd4ca80d",
+  "prior_field_public": "68fd8d6c556d6d67c21c77804d1d86d475319911",
+  "prior_field_spec_sha256": "45279b04da64d337d5da4f6e4cb22a0df587a64d43f91ea3c2cf35f82bf7b6ac"
+}
