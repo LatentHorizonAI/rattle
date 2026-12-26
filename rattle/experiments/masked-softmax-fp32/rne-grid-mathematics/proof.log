@@ -1,0 +1,8 @@
+error: expected `[` beginning the cases, found name `[inl` (note: `[inl` was read as one name
+  --> Rne.antt:51:20
+   |
+51 |   | inr e ↦ elim e [inl eq ↦ tie q | inr high ↦ suc q]
+   |                    ^^^^
+      `[` and `]` are name characters; the brackets of lists, systems and `elim` cases need spaces inside, `[ a, b ]`; a tactic's list stands in parentheses)
+
+found 1 error
