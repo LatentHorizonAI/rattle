@@ -1,0 +1,7 @@
+error: this is applied to an argument but has type `Unit {0}`, which is not a function or extension (path) type
+    --> <workspace>/f257-formal-series.gq02a2/zero-denominator-unit/Field.antt:1007:5
+     |
+1007 |     nz (mul_cancel_right_q (at q zero) fzero (at q zero) nz (e ∙ sym (c_zero_mul (at q zero))))
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
