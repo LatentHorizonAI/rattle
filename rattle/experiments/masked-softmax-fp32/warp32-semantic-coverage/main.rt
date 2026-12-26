@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.warp32_semantics.specs.Butterfly use all_partners, lane_agreement, each_leaf_once, disjoint_stages, exact_rational_sum, guarded_full_sum };
+#[total]
+pub fn main() -> u8 { 42 }
