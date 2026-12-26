@@ -1,0 +1,136 @@
+#![dialect(Rattle)]
+// Direct sm75 fixed two-score softmax/VJP text emitter.
+// Register allocation and control schedule match independent assembler reference;
+// arithmetic field constructors generate each 128-bit instruction, not copied text.
+#[total]
+pub fn pack(op:u64,rd:u64,rs:u64,imm:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × imm < 4294967296}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+{op+rd*65536+rs*16777216+imm*4294967296}
+#[total]
+pub fn reg(op:u64,rd:u64,rs1:u64,rs2:u64,neg:u64)->u64
+ requires {op < 65536 × rd < 256 × rs1 < 256 × rs2 < 256 × neg ≤ 1}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs1}
+ ensures {(result / 4294967296) % 256 ≡ rs2}
+ ensures {result / 9223372036854775808 ≡ neg}
+{pack(op,rd,rs1,rs2+neg*2147483648)}
+#[total]
+pub fn cb(op:u64,rd:u64,offset:u64)->u64
+ requires {op < 65536 × rd < 256 × offset < 1024 × offset % 4 ≡ 0}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ 0}
+ ensures {(result / 4294967296) % 256 ≡ 0}
+ ensures {(result / 1099511627776) * 4 ≡ offset}
+{pack(op,rd,0,(offset/4)*256)}
+#[total]
+pub fn upper(control:u64,body:u64)->u64
+ requires {control < 16777216 × body < 1099511627776}
+ ensures {result / 1099511627776 ≡ control}
+ ensures {result % 1099511627776 ≡ body}
+{control*549755813888+body}
+#[total]
+pub fn score_ok(w:u64)->bool
+ requires {w ≤ 4294967295}
+ ensures {result ≡ true → w % 2147483648 ≤ 1107296256}
+ ensures {w % 2147483648 ≤ 1107296256 → result ≡ true}
+{w%2147483648<=1107296256}
+#[total]
+pub fn gradient_ok(w:u64)->bool
+ requires {w ≤ 4294967295}
+ ensures {result ≡ true → w % 2147483648 ≤ 1233125376}
+ ensures {w % 2147483648 ≤ 1233125376 → result ≡ true}
+{w%2147483648<=1233125376}
+#[total]
+pub fn launch_ok(x:u64,y:u64,blocks:u64,threads:u64)->bool
+ ensures {result ≡ true → (blocks ≡ 1 × threads ≡ 1 × 0 < x × 0 < y × x % 16 ≡ 0 × y % 16 ≡ 0 × x ≤ 18446744073709551599 × y ≤ 18446744073709551599 × (x + 16 ≤ y ⊎ y + 16 ≤ x))}
+{if blocks!=1||threads!=1||x==0||y==0||x%16!=0||y%16!=0||x>18446744073709551599||y>18446744073709551599{return false;}x+16<=y||y+16<=x}
+unsafe extern "C" { #[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32; }
+#[total]
+fn put64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+#[total]
+fn emit(lo:u64,hi:u64)->u8{let _a=put64(lo);let _b=put64(hi);0}
+// Each call denotes an instruction form, explicit operands, control and body.
+// The vendor-disassembled schedule is pinned as an encoding oracle, not a new
+// general scheduling proof.
+#[total]
+pub fn fixed2_text()->u8{
+ // MOV stack pointer c[0][0x28], ULDC input address, vector load four FP32.
+ let _i0=emit(cb(0x7a02,1,0x28),upper(0x000fe4,0x0000000f00));
+ let _i1=emit(cb(0x7ab9,4,0x160),upper(0x000fe4,0x0000000a00));
+ let _i2=emit(pack(0x7981,4,255,4),upper(0x000ea2,0x000c1eed00));
+ let _i3=emit(cb(0x7ab9,4,0x168),upper(0x000fe2,0x0000000a00));
+ // max of x0/x1 and subtract m.
+ let _i4=emit(reg(0x7209,0,4,5,0),upper(0x004fca,0x0007800000));
+ let _i5=emit(reg(0x7221,5,5,0,1),upper(0x100fe4,0));
+ let _i6=emit(reg(0x7221,0,4,0,1),upper(0x000fe4,0));
+ // log2(e) multiplication, P0 checks normal exponent input >= -126.
+ let _i7=emit(pack(0x7820,5,5,0x3fb8aa3b),upper(0x000fe4,0x0000400000));
+ let _i8=emit(pack(0x7820,0,0,0x3fb8aa3b),upper(0x000fc6,0x0000400000));
+ let _i9=emit(pack(0x780b,0,5,0xc2fc0000),upper(0x000fc6,0x0003f0e000));
+ // exp2. The assembler-preserved underflow correction is inactive in
+ // approved |x|<=32 domain, but retained byte-exact for schedule parity.
+ let _i10=emit(pack(0x7308,0,0,0),upper(0x000ff2,0x0000000800));
+ let _i11=emit(pack(0x8820,5,5,0x3f000000),upper(0x000fcc,0x0000400000));
+ let _i12=emit(pack(0x7308,3,0,5),upper(0x000e24,0x0000000800));
+ let _i13=emit(reg(0x8220,3,3,3,0),upper(0x001fc8,0x0000400000));
+ // denominator and reciprocal; p0, p1 in R8/R9.
+ let _i14=emit(reg(0x7221,2,0,3,0),upper(0x000fcc,0));
+ let _i15=emit(pack(0x7308,2,0,2),upper(0x000e24,0x0000001000));
+ let _i16=emit(reg(0x7220,8,0,2,0),upper(0x081fe4,0x0000400000));
+ let _i17=emit(reg(0x7220,9,3,2,0),upper(0x000fe4,0x0000400000));
+ // dot p*g, VJP p*(g-dot) in R10/R11, store vector.
+ let _i18=emit(reg(0x7220,3,6,8,0),upper(0x000fe4,0x0000400000));
+ let _i19=emit(reg(0x7220,4,7,9,0),upper(0x000fc8,0x0000400000));
+ let _i20=emit(reg(0x7221,3,3,4,0),upper(0x000fc8,0));
+ let _i21=emit(reg(0x7221,5,6,3,1),upper(0x100fe4,0));
+ let _i22=emit(reg(0x7221,4,7,3,1),upper(0x000fe4,0));
+ let _i23=emit(reg(0x7220,10,8,5,0),upper(0x000fe4,0x0000400000));
+ let _i24=emit(reg(0x7220,11,9,4,0),upper(0x000fd0,0x0000400000));
+ let _i25=emit(pack(0x7986,0,255,8),upper(0x000fe2,0x000c10ed04));
+ let _i26=emit(pack(0x794d,0,0,0),upper(0x000fea,0x0003800000));
+ // Unreachable reference padding: self BRA after EXIT, then four NOPs.
+ let _i27=emit(pack(0x7947,0,0,0xfffffff0),upper(0x000fc0,0x000383ffff));
+ let _i28=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i29=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i30=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));
+ let _i31=emit(pack(0x7918,0,0,0),upper(0x000fc0,0));0
+}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn combine(h:u64,l:u64)->u64
+ requires {h < 4294967296 × l < 4294967296}
+ ensures {result ≡ h * 4294967296 + l}
+{h*4294967296+l}
+#[total]
+fn invalid()->u8{let _x=putchar(0);0}
+fn main()->u8{
+ let mode=getchar();
+ if mode==0{if getchar()<256{return invalid();}return fixed2_text();}
+ if mode==1 {
+ let op=read_word();let rd=read_word();let rs=read_word();let im=read_word();let c=read_word();let b=read_word();
+ if op>=65536||rd>=256||rs>=256||im>=4294967296||c>=16777216||b>=4294967296||getchar()<256{return invalid();}
+ let _q=putchar(1);return emit(pack(op,rd,rs,im),upper(c,b));
+ }
+ if mode==2{
+ let x0=read_word();let x1=read_word();let g0=read_word();let g1=read_word();
+ let ah=read_word();let al=read_word();let bh=read_word();let bl=read_word();let blocks=read_word();let threads=read_word();
+ if x0>=4294967296||x1>=4294967296||g0>=4294967296||g1>=4294967296||ah>=4294967296||al>=4294967296||bh>=4294967296||bl>=4294967296||getchar()<256{return invalid();}
+ let ok=score_ok(x0)&&score_ok(x1)&&gradient_ok(g0)&&gradient_ok(g1)&&launch_ok(combine(ah,al),combine(bh,bl),blocks,threads);
+ let _q=putchar(if ok{1}else{0});return 0;
+ }
+ invalid()
+}

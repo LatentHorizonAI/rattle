@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: Apache-2.0
+// Independent two-element bounded-normal SFU row reference; 1 block,1 thread.
+// xg[0..3]=(x0,x1,g0,g1); out[0..3]=(p0,p1,vjp0,vjp1), each 16 bytes aligned.
+.version 6.4
+.target sm_75
+.address_size 64
+.visible .entry fixed2_softmax_vjp(
+ .param .u64 xg_ptr,
+ .param .u64 out_ptr
+) {
+ .reg .b64 %rd<2>;
+ .reg .f32 %f<16>;
+ ld.param.u64 %rd0,[xg_ptr];
+ ld.param.u64 %rd1,[out_ptr];
+ ld.global.v4.f32 {%f0,%f1,%f2,%f3},[%rd0];
+ max.f32 %f4,%f0,%f1;
+ sub.rn.f32 %f5,%f0,%f4;
+ sub.rn.f32 %f6,%f1,%f4;
+ mul.rn.f32 %f5,%f5,0f3FB8AA3B;
+ mul.rn.f32 %f6,%f6,0f3FB8AA3B;
+ ex2.approx.ftz.f32 %f5,%f5;
+ ex2.approx.f32 %f6,%f6;
+ add.rn.f32 %f7,%f5,%f6;
+ rcp.approx.ftz.f32 %f7,%f7;
+ mul.rn.f32 %f8,%f5,%f7;
+ mul.rn.f32 %f9,%f6,%f7;
+ mul.rn.f32 %f10,%f8,%f2;
+ mul.rn.f32 %f11,%f9,%f3;
+ add.rn.f32 %f12,%f10,%f11;
+ sub.rn.f32 %f13,%f2,%f12;
+ sub.rn.f32 %f14,%f3,%f12;
+ mul.rn.f32 %f13,%f8,%f13;
+ mul.rn.f32 %f14,%f9,%f14;
+ st.global.v4.f32 [%rd1],{%f8,%f9,%f13,%f14};
+ ret;
+}

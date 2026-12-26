@@ -1,0 +1,18 @@
+{
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "theorem_sha256": "36b9ab7cbc1fa091a6d09f8a81bb15dec667721286bf801f0cabcd1ba5b6bd28",
+  "typing_sha256": "b61a5ac2a3ce79b994ca1d2bd0e8b71c48c4b34cce9ed005ce524dfb78fbfcc1",
+  "elf_sha256": "603019af2998ae28f97c52809d68f06753f3cf6f7ab397b6b81f6c026f118662",
+  "text_sha256": "947249d45b0de9de28aea00245bf20158dc0e8ec04284a5f937c08c9939a856b",
+  "byte_differences": [
+    {
+      "offset": 87,
+      "expected": 128,
+      "actual": 0
+    }
+  ],
+  "byte_oracle_rejected": true,
+  "scope": "semantic shift sign incorrect but local encoding contracts admit valid instruction form; exact global sequence oracle catches, no whole semantic proof"
+}

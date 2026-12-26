@@ -1,0 +1,19 @@
+{
+  "parametric_frames": 700,
+  "guard_frames": 714,
+  "invalid_frames": 49,
+  "actual_frames": 1464,
+  "mismatches": 0,
+  "exact_kernel_slots": 32,
+  "exact_kernel_text_bytes": 512,
+  "direct_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+  "reference_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+  "zero_text_scaffold_sha256": "5dbb2c7e562d04bb5e0c53297e9dcc548ad18e7def96843637e5e039aa7d52e5",
+  "direct_cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+  "reference_cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+  "metadata_scaffold_bytes": 2984,
+  "text_offset": 1536,
+  "elf_sha256": "eef36229c35d1ea27a4dfdb70658a7b3085632b4aad7d02608ec9321b8408e6c",
+  "frames_sha256": "36eceb74cf44176d3855d398b5da6d78b643e71130f367c42d7aa88b7620e4b4",
+  "original_oracle_summary_bug": "reference blob name shadowed by guard loop integer, all checks completed and raw trace saved; receipt reconstructed from preserved actual bytes without rerun"
+}

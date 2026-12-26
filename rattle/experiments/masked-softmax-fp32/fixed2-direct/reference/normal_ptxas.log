@@ -1,0 +1,5 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'fixed2_softmax_vjp' for 'sm_75'
+ptxas info    : Function properties for fixed2_softmax_vjp
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, 368 bytes cmem[0]

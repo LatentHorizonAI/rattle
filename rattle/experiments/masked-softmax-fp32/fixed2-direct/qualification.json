@@ -1,0 +1,453 @@
+{
+  "scope": "fixed2 fully valid finite bounded logits |x|<=32 and upstream gradients |g|<=2^20, exactly one thread/CTA, no mask. Actual Rattle direct complete SASS text, vendor metadata-only scaffold, vendor pinned schedule; no complete semantic or pipeline theorem, no GPU yet.",
+  "source_sha256": "afb9caa0fb5c7a0bfb8c71bda58b134cdb6571a5f308ce5586deebc04c00cf88",
+  "theorem": {
+    "rc": 0,
+    "sha256": "5ec9c7d95e68238c9b6d1413609d56b362f159497fe9b8137ac3c9974952a177"
+  },
+  "typing": {
+    "rc": 0,
+    "sha256": "31fea30578189669c63ae10a914f6a7b2022d3bf9456e41d384cfc1e2111a2b8"
+  },
+  "verdict": {
+    "rc": 0,
+    "conditional_stdio": true,
+    "elf_sha256": "eef36229c35d1ea27a4dfdb70658a7b3085632b4aad7d02608ec9321b8408e6c",
+    "sidecar_sha256": "9eb469e61123a5e1cc2e4a1e79e3676e0294f3699e35dab283942a0130978781"
+  },
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "direct_oracle": {
+    "parametric_frames": 700,
+    "guard_frames": 714,
+    "invalid_frames": 49,
+    "actual_frames": 1464,
+    "mismatches": 0,
+    "exact_kernel_slots": 32,
+    "exact_kernel_text_bytes": 512,
+    "direct_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+    "reference_text_sha256": "964f4952a0e96a1834fb29edf353e80d14735092b35f5838199bfdaeb4af4096",
+    "zero_text_scaffold_sha256": "5dbb2c7e562d04bb5e0c53297e9dcc548ad18e7def96843637e5e039aa7d52e5",
+    "direct_cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+    "reference_cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+    "metadata_scaffold_bytes": 2984,
+    "text_offset": 1536,
+    "elf_sha256": "eef36229c35d1ea27a4dfdb70658a7b3085632b4aad7d02608ec9321b8408e6c",
+    "frames_sha256": "36eceb74cf44176d3855d398b5da6d78b643e71130f367c42d7aa88b7620e4b4",
+    "original_oracle_summary_bug": "reference blob name shadowed by guard loop integer, all checks completed and raw trace saved; receipt reconstructed from preserved actual bytes without rerun"
+  },
+  "trace_gzip_sha256": "894e022eb2434ac0eb56ef703091e90964f2203df180a4e38d562d7fd08fb9f5",
+  "independent_metadata_only_packer": {
+    "actual_rc": 0,
+    "cubin_sha256": "c196755fa9da9fcce7728bc8953e014b4bd4b0dddf15f10f18d3e56f21b32f29",
+    "pack_source_sha256": "c26dad10a1ece81db8003a007652422cd485c828a5ee112cb4dc9fe0bacdf3c2"
+  },
+  "model": {
+    "rows": 589,
+    "components": 1178,
+    "interval_checks": 9424,
+    "underflow_correction_active": 0,
+    "subnormal_shift_ftz": 14,
+    "max_abs_probability_error": 2.9259283829130567e-7,
+    "max_abs_vjp_error_scaled": 3.1113167231906814e-7,
+    "max_probability_sum_error": 2.980232238769531e-7,
+    "max_vjp_sum_error_scaled": 3.1113170877653726e-7,
+    "min_shifted_exponent": -92.33248138427734,
+    "rows_sha256": "047ea610dfaca2e0f0cad32781a31703a32db365bf7ec639d3bd70382be97daf",
+    "gzip_sha256": "a7f7ca5f45b254b37a9a940dc9c6a0718fd36be018cceaaa48d25ef622defd70",
+    "scope": "exact finite binary32 RN ops + high precision proxy and conditional SFU interval, empirical CPU model only"
+  },
+  "mutants": {
+    "mutant-constant-offset": {
+      "rc": 1,
+      "log_sha256": "378da73cab2f14f31a79591218429d9cf2a5834c3e2245b55190a0db8e5a6ff2",
+      "named_goals": [
+        "goal returns-clause-unnamed-5, line 30 : ⟦(result / 1099511627776) * 4 ≡ offset⟧ where offset = args.offset, result = pack.result"
+      ]
+    },
+    "mutant-control": {
+      "rc": 1,
+      "log_sha256": "6ecb047daa0f9b89d911741cf065c79f4272bd782ac4cf787988743adac87358",
+      "named_goals": [
+        "goal returns, line 36 : ⟦result / 1099511627776 ≡ control⟧ where control = args.control, result = (args.control * 549755813888) + args.body",
+        "goal returns-clause-unnamed-2, line 36 : ⟦result % 1099511627776 ≡ body⟧ where body = args.body, result = (args.control * 549755813888) + args.body"
+      ]
+    },
+    "mutant-dest-field": {
+      "rc": 1,
+      "log_sha256": "5045860eeeb0653ed8053d99fb036d4b5a1a4b78b6b7d459b6bebce9cade855b",
+      "named_goals": [
+        "goal returns-clause-unnamed-2, line 12 : ⟦(result / 65536) % 256 ≡ rd⟧ where rd = args.rd, result = ((args.op + (args.rd * 16777216)) + (args.rs * 16777216)) + (args.imm * 4294967296)",
+        "goal returns-clause-unnamed-3, line 12 : ⟦(result / 16777216) % 256 ≡ rs⟧ where rs = args.rs, result = ((args.op + (args.rd * 16777216)) + (args.rs * 16777216)) + (args.imm * 4294967296)",
+        "goal returns-clause-unnamed-4, line 12 : ⟦result / 4294967296 ≡ imm⟧ where imm = args.imm, result = ((args.op + (args.rd * 16777216)) + (args.rs * 16777216)) + (args.imm * 4294967296)"
+      ]
+    },
+    "mutant-alias": {
+      "rc": 1,
+      "log_sha256": "19ab51cd9af6f7fc96afb27b028390b364a9a92a055e1cc79924c93fb8b83837",
+      "named_goals": [
+        "goal returns, line 52 : ⟦result ≡ true → (blocks ≡ 1 × threads ≡ 1 × 0 < x × 0 < y × x % 16 ≡ 0 × y % 16 ≡ 0 × x ≤ 18446744073709551599 × y ≤ 18446744073709551599 × (x + 16 ≤ y ⊎ y + 16 ≤ x))⟧ where x = args.x, y = args.y, blocks = args.blocks, threads = args.threads, result = after-if-x-y.value"
+      ]
+    },
+    "mutant-neg-bit": {
+      "rc": 1,
+      "log_sha256": "335bb8f6052f82fa67831d59f6b11a85a8fc6396afdc58dc079dc0381c7ce151",
+      "named_goals": [
+        "goal returns-clause-unnamed-5, line 21 : ⟦result / 9223372036854775808 ≡ neg⟧ where neg = args.neg, result = pack.result"
+      ]
+    },
+    "mutant-score-range": {
+      "rc": 1,
+      "log_sha256": "47e34a8692b28b8bd704128001c9dde1dded7e8f464592517bceb65395687328",
+      "named_goals": [
+        "goal returns, line 42 : ⟦result ≡ true → w % 2147483648 ≤ 1107296256⟧ where w = args.w, result = leb (args.w % 2147483648) 1107296257"
+      ]
+    }
+  },
+  "semantic_mutant": {
+    "theorem_rc": 0,
+    "typing_rc": 0,
+    "verdict_rc": 0,
+    "theorem_sha256": "36b9ab7cbc1fa091a6d09f8a81bb15dec667721286bf801f0cabcd1ba5b6bd28",
+    "typing_sha256": "b61a5ac2a3ce79b994ca1d2bd0e8b71c48c4b34cce9ed005ce524dfb78fbfcc1",
+    "elf_sha256": "603019af2998ae28f97c52809d68f06753f3cf6f7ab397b6b81f6c026f118662",
+    "text_sha256": "947249d45b0de9de28aea00245bf20158dc0e8ec04284a5f937c08c9939a856b",
+    "byte_differences": [
+      {
+        "offset": 87,
+        "expected": 128,
+        "actual": 0
+      }
+    ],
+    "byte_oracle_rejected": true,
+    "scope": "semantic shift sign incorrect but local encoding contracts admit valid instruction form; exact global sequence oracle catches, no whole semantic proof"
+  },
+  "schedule_audit": {
+    "source_model": "public f5011d474455 existing Sm75PipelineHazards subset",
+    "scope": "reference control decoding only, vector128/uniform/predicate/fixed stall SFU gaps; no schedule theorem",
+    "observations": [
+      {
+        "slot": 0,
+        "offset": 0,
+        "op": "0x7a02",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 1,
+        "offset": 16,
+        "op": "0x7ab9",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 2,
+        "offset": 32,
+        "op": "0x7981",
+        "stall": 1,
+        "write_bar": 2,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xea2"
+      },
+      {
+        "slot": 3,
+        "offset": 48,
+        "op": "0x7ab9",
+        "stall": 1,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe2"
+      },
+      {
+        "slot": 4,
+        "offset": 64,
+        "op": "0x7209",
+        "stall": 5,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 4,
+        "control": "0x4fca"
+      },
+      {
+        "slot": 5,
+        "offset": 80,
+        "op": "0x7221",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0x100fe4"
+      },
+      {
+        "slot": 6,
+        "offset": 96,
+        "op": "0x7221",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 7,
+        "offset": 112,
+        "op": "0x7820",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 8,
+        "offset": 128,
+        "op": "0x7820",
+        "stall": 3,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc6"
+      },
+      {
+        "slot": 9,
+        "offset": 144,
+        "op": "0x780b",
+        "stall": 3,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc6"
+      },
+      {
+        "slot": 10,
+        "offset": 160,
+        "op": "0x7308",
+        "stall": 9,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xff2"
+      },
+      {
+        "slot": 11,
+        "offset": 176,
+        "op": "0x8820",
+        "stall": 6,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfcc"
+      },
+      {
+        "slot": 12,
+        "offset": 192,
+        "op": "0x7308",
+        "stall": 2,
+        "write_bar": 0,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xe24"
+      },
+      {
+        "slot": 13,
+        "offset": 208,
+        "op": "0x8220",
+        "stall": 4,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 1,
+        "control": "0x1fc8"
+      },
+      {
+        "slot": 14,
+        "offset": 224,
+        "op": "0x7221",
+        "stall": 6,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfcc"
+      },
+      {
+        "slot": 15,
+        "offset": 240,
+        "op": "0x7308",
+        "stall": 2,
+        "write_bar": 0,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xe24"
+      },
+      {
+        "slot": 16,
+        "offset": 256,
+        "op": "0x7220",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 1,
+        "control": "0x81fe4"
+      },
+      {
+        "slot": 17,
+        "offset": 272,
+        "op": "0x7220",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 18,
+        "offset": 288,
+        "op": "0x7220",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 19,
+        "offset": 304,
+        "op": "0x7220",
+        "stall": 4,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc8"
+      },
+      {
+        "slot": 20,
+        "offset": 320,
+        "op": "0x7221",
+        "stall": 4,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc8"
+      },
+      {
+        "slot": 21,
+        "offset": 336,
+        "op": "0x7221",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0x100fe4"
+      },
+      {
+        "slot": 22,
+        "offset": 352,
+        "op": "0x7221",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 23,
+        "offset": 368,
+        "op": "0x7220",
+        "stall": 2,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe4"
+      },
+      {
+        "slot": 24,
+        "offset": 384,
+        "op": "0x7220",
+        "stall": 8,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfd0"
+      },
+      {
+        "slot": 25,
+        "offset": 400,
+        "op": "0x7986",
+        "stall": 1,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfe2"
+      },
+      {
+        "slot": 26,
+        "offset": 416,
+        "op": "0x794d",
+        "stall": 5,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfea"
+      },
+      {
+        "slot": 27,
+        "offset": 432,
+        "op": "0x7947",
+        "stall": 0,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc0"
+      },
+      {
+        "slot": 28,
+        "offset": 448,
+        "op": "0x7918",
+        "stall": 0,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc0"
+      },
+      {
+        "slot": 29,
+        "offset": 464,
+        "op": "0x7918",
+        "stall": 0,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc0"
+      },
+      {
+        "slot": 30,
+        "offset": 480,
+        "op": "0x7918",
+        "stall": 0,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc0"
+      },
+      {
+        "slot": 31,
+        "offset": 496,
+        "op": "0x7918",
+        "stall": 0,
+        "write_bar": 7,
+        "read_bar": 7,
+        "wait_mask": 0,
+        "control": "0xfc0"
+      }
+    ]
+  },
+  "reset": "vendor tools/download/reference generated before Cloud reset; exact reference cubin/disassembly/tools receipts captured then restored bytes, no repeat download; direct emitter + tests run after reset",
+  "original_gpu_harness": "staged only"
+}

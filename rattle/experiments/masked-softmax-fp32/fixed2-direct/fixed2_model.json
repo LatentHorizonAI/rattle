@@ -1,0 +1,13 @@
+{
+  "rows": 589,
+  "components": 1178,
+  "interval_checks": 9424,
+  "underflow_correction_active": 0,
+  "subnormal_shift_ftz": 14,
+  "max_abs_probability_error": 2.9259283829130567e-07,
+  "max_abs_vjp_error_scaled": 3.1113167231906814e-07,
+  "max_probability_sum_error": 2.980232238769531e-07,
+  "max_vjp_sum_error_scaled": 3.1113170877653726e-07,
+  "min_shifted_exponent": -92.33248138427734,
+  "rows_sha256": "047ea610dfaca2e0f0cad32781a31703a32db365bf7ec639d3bd70382be97daf"
+}
