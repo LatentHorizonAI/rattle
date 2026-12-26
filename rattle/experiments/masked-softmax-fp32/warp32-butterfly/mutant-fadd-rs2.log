@@ -1,0 +1,26 @@
+error: `fadd_lo` has goals that its tactic doesn't prove
+  --> mutant-fadd-rs2.rt:19:1
+   |
+19 | pub fn fadd_lo(rd:u64,rs1:u64,rs2:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { rd : ℕ; rs1 : ℕ; rs2 : ℕ; }
+      requires : ⟦rd < 255 × rs1 < 255 × rs2 < 255⟧ where rd = args.rd, rs1 = args.rs1, rs2 = args.rs2
+      ranges : { rd : args.rd < (2 ^ 64); rs1 : args.rs1 < (2 ^ 64); rs2 : args.rs2 < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 25 : ⟦result / 4294967296 ≡ rs2⟧ where rs2 = args.rs2, result = ((29217 + (args.rd * 65536)) + (args.rs1 * 16777216)) + (args.rs1 * 4294967296)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for
+      -- `Rattle.warp_bounds.contracts.fadd_lo-ensures-unnamed-3 {𝓁} record {} known.this-call known.args.rd known.args.rs1 known.args.rs2 (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 29217 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs1 16777216)) (Prim.Native.Nat.◌*◌ known.args.rs1 4294967296))`
+      -- at `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 29217 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs1 16777216)) (Prim.Native.Nat.◌*◌ known.args.rs1 4294967296)) 4294967296`
+      -- = `1`, `known.args.rs1` = `1`, `known.args.rd` = `0`, `known.args.rs2` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 29217 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs1 16777216)) (Prim.Native.Nat.◌*◌ known.args.rs1 4294967296)) 4294967296`
+      -- = `16806433`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_bounds.crate.needs use fadd_lo-returns-clause-unnamed-3-goal
+      pub fadd_lo-returns-clause-unnamed-3 {𝓁} : fadd_lo-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      fadd_lo-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

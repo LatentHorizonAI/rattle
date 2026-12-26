@@ -1,0 +1,67 @@
+#![dialect(Rattle)]
+// Conditional full-warp SHFL.BFLY and fixed RN FADD encoding subgraph.
+#[total]
+pub fn shuffle_lo(rd:u64,rs:u64,d:u64)->u64
+ requires {rd < 255 × rs < 255 × d < 32}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {(result / 9007199254740992) % 32 ≡ d}
+ ensures {(result / 1099511627776) % 32 ≡ 31}
+ ensures {result % 65536 ≡ 32649}
+{864725213315628937 + rd * 65536 + rs * 16777216 + d * 9007199254740992}
+#[total]
+pub fn shuffle_hi(control:u64)->u64
+ requires {control < 16777216}
+ ensures {result / 1099511627776 ≡ control}
+ ensures {result % 1099511627776 ≡ 917504}
+{control * 1099511627776 + 917504}
+#[total]
+pub fn fadd_lo(rd:u64,rs1:u64,rs2:u64)->u64
+ requires {rd < 255 × rs1 < 255 × rs2 < 255}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs1}
+ ensures {result / 4294967296 ≡ rs2}
+ ensures {result % 65536 ≡ 29217}
+ {29217 + rd * 65536 + rs1 * 16777216 + rs1 * 4294967296}
+#[total]
+pub fn partner(base:u64,offset:u64,d:u64,side:u64)->u64
+ requires {0 < d × d ≤ 16 × offset < d × base + 2 * d ≤ 32 × side ≤ 1}
+ ensures {result < 32}
+ ensures {side ≡ 0 → result ≡ base + offset + d}
+ ensures {side ≡ 1 → result ≡ base + offset}
+ {base + offset + if side==0{d}else{0}}
+#[total]
+pub fn fullguard(mask:u64,lanes:u64)->bool
+ ensures {result ≡ true → mask ≡ 4294967295 × lanes ≡ 32}
+ ensures {mask ≡ 4294967295 × lanes ≡ 32 → result ≡ true}
+ {mask==4294967295&&lanes==32}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read_word()->u64{
+ let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a * 16777216 + b * 65536 + c * 256 + d}else{4294967296}}
+#[total]
+fn out(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+fn main()->u8{
+ let mode=getchar();
+ if mode==0{
+ let rd=read_word();let rs=read_word();let d=read_word();let control=read_word();let mask=read_word();let lanes=read_word();
+ if rd>=255||rs>=255||d>=32||control>=16777216||mask>=4294967296||!fullguard(mask,lanes)||getchar()<256{return 1;}
+ let _x=out(shuffle_lo(rd,rs,d));let _y=out(shuffle_hi(control));return 0;}
+ if mode==1{
+ let b=read_word();let o=read_word();let d=read_word();let s=read_word();
+ if b>=32||o>=16||d==0||d>16||o>=d||b + 2 * d>32||s>1||getchar()<256{return 1;}
+ let _x=putchar(partner(b,o,d,s) as u32);return 0;}
+ if mode==2{
+ let d=read_word();
+ if d!=1&&d!=2&&d!=4&&d!=8&&d!=16{return 1;}
+ if getchar()<256{return 1;}
+ let _x=out(shuffle_lo(7,2,d));let _y=out(shuffle_hi(20004));
+ let _z=out(fadd_lo(7,2,7));let _w=out(8954422696607744);return 0;}
+ 1
+}
+

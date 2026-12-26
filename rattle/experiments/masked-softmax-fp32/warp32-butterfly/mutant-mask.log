@@ -1,0 +1,40 @@
+error: `fullguard` has goals that its tactic doesn't prove
+  --> mutant-mask.rt:34:1
+   |
+34 | pub fn fullguard(mask:u64,lanes:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { mask : ℕ; lanes : ℕ; }
+      ranges : { mask : args.mask < (2 ^ 64); lanes : args.lanes < (2 ^ 64); }
+      after-if-mask-eq4294967294 : { value : Bool; branch :
+      | inl way
+        if-mask-eq4294967294 : { is : args.mask ≡ 4294967294; }
+        if-lanes-eq32 : { is : args.lanes ≡ 32; }
+        value-is : after-if-mask-eq4294967294.value ≡ true
+      | inr way
+        not-then-mask-eq4294967294 : { branch :
+        | inl way
+          if-mask-eq4294967294 : { is : ¬ (args.mask ≡ 4294967294); }
+        | inr way
+          if-mask-eq4294967294 : { is : args.mask ≡ 4294967294; }
+          if-lanes-eq32 : { is : ¬ (args.lanes ≡ 32); }
+        }
+        value-is : after-if-mask-eq4294967294.value ≡ false
+      }
+    goal returns, line 37 : ⟦result ≡ true → mask ≡ 4294967295 × lanes ≡ 32⟧ where mask = args.mask, lanes = args.lanes, result = after-if-mask-eq4294967294.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.mask 4294967295`, at `known.args.mask` = `4294967294`, `known.after-if-mask-eq4294967294.value` = `std.Bool.true`, `known.args.lanes` = `32`
+    goal returns-clause-unnamed-2, line 37 : ⟦mask ≡ 4294967295 × lanes ≡ 32 → result ≡ true⟧ where mask = args.mask, lanes = args.lanes, result = after-if-mask-eq4294967294.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.after-if-mask-eq4294967294.value std.Bool.true`, at `known.after-if-mask-eq4294967294.value` = `std.Bool.false`
+      -- `known.args.mask` = `4294967295`, `known.args.lanes` = `32`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_bounds.crate.needs use fullguard-returns-goal
+      pub fullguard-returns {𝓁} : fullguard-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      fullguard-returns known = grind_qf
+
+found 1 error

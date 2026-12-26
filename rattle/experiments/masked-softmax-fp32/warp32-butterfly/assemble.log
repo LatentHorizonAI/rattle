@@ -1,0 +1,25 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'register_stress' for 'sm_75'
+ptxas info    : Function properties for register_stress
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, 368 bytes cmem[0]
+ptxas info    : Compiling entry function 'pair_16' for 'sm_75'
+ptxas info    : Function properties for pair_16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, 368 bytes cmem[0]
+ptxas info    : Compiling entry function 'pair_8' for 'sm_75'
+ptxas info    : Function properties for pair_8
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, 368 bytes cmem[0]
+ptxas info    : Compiling entry function 'pair_4' for 'sm_75'
+ptxas info    : Function properties for pair_4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, 368 bytes cmem[0]
+ptxas info    : Compiling entry function 'pair_2' for 'sm_75'
+ptxas info    : Function properties for pair_2
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, 368 bytes cmem[0]
+ptxas info    : Compiling entry function 'pair_1' for 'sm_75'
+ptxas info    : Function properties for pair_1
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, 368 bytes cmem[0]

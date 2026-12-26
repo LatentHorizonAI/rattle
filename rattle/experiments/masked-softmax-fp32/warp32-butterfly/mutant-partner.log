@@ -1,0 +1,36 @@
+error: `partner` has goals that its tactic doesn't prove
+  --> mutant-partner.rt:27:1
+   |
+27 | pub fn partner(base:u64,offset:u64,d:u64,side:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { base : ℕ; offset : ℕ; d : ℕ; side : ℕ; }
+      requires : ⟦0 < d × d ≤ 16 × offset < d × base + 2 * d ≤ 32 × side ≤ 1⟧ where base = args.base, offset = args.offset, d = args.d, side = args.side
+      ranges : { base : args.base < (2 ^ 64); offset : args.offset < (2 ^ 64); d : args.d < (2 ^ 64); side : args.side < (2 ^ 64); }
+      if-side-eq1 : { value : ℕ; branch :
+      | inl way
+        if-side-eq1 : { is : args.side ≡ 1; }
+        value-is : if-side-eq1.value ≡ args.d
+      | inr way
+        if-side-eq1 : { is : ¬ (args.side ≡ 1); }
+        value-is : if-side-eq1.value ≡ 0
+      }
+      ranges-if-side-eq1 : { value : if-side-eq1.value < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 32 : ⟦side ≡ 0 → result ≡ base + offset + d⟧ where base = args.base, offset = args.offset, d = args.d, side = args.side, result = (args.base + args.offset) + if-side-eq1.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.args.base known.args.offset) known.if-side-eq1.value) (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.args.base known.args.offset) known.args.d)`
+      -- at `known.args.d` = `1`, `known.args.base` = `0`, `known.args.offset` = `0`, `known.if-side-eq1.value` = `0`, `known.args.side` = `0`
+    goal returns-clause-unnamed-3, line 32 : ⟦side ≡ 1 → result ≡ base + offset⟧ where base = args.base, offset = args.offset, side = args.side, result = (args.base + args.offset) + if-side-eq1.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ known.args.base known.args.offset) known.if-side-eq1.value) (Prim.Native.Nat.◌+◌ known.args.base known.args.offset)`
+      -- at `known.args.base` = `0`, `known.args.offset` = `0`, `known.if-side-eq1.value` = `1`, `known.args.side` = `1`, `known.args.d` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_bounds.crate.needs use partner-returns-clause-unnamed-2-goal
+      pub partner-returns-clause-unnamed-2 {𝓁} : partner-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      partner-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

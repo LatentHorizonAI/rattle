@@ -1,0 +1,84 @@
+{
+  "actual_external_frames": 789,
+  "valid": 774,
+  "mismatches": 0,
+  "assembler_shuffle_witnesses": [
+    {
+      "rd": 7,
+      "rs": 8,
+      "delta": 1,
+      "control": 20008,
+      "lo": "0xc201f0008077f89",
+      "hi": "0x4e2800000e0000"
+    },
+    {
+      "rd": 9,
+      "rs": 9,
+      "delta": 2,
+      "control": 3688,
+      "lo": "0xc401f0009097f89",
+      "hi": "0xe6800000e0000"
+    },
+    {
+      "rd": 13,
+      "rs": 10,
+      "delta": 4,
+      "control": 3752,
+      "lo": "0xc801f000a0d7f89",
+      "hi": "0xea800000e0000"
+    },
+    {
+      "rd": 11,
+      "rs": 11,
+      "delta": 8,
+      "control": 3810,
+      "lo": "0xd001f000b0b7f89",
+      "hi": "0xee200000e0000"
+    },
+    {
+      "rd": 7,
+      "rs": 2,
+      "delta": 16,
+      "control": 20004,
+      "lo": "0xe001f0002077f89",
+      "hi": "0x4e2400000e0000"
+    },
+    {
+      "rd": 7,
+      "rs": 2,
+      "delta": 8,
+      "control": 20004,
+      "lo": "0xd001f0002077f89",
+      "hi": "0x4e2400000e0000"
+    },
+    {
+      "rd": 7,
+      "rs": 2,
+      "delta": 4,
+      "control": 20004,
+      "lo": "0xc801f0002077f89",
+      "hi": "0x4e2400000e0000"
+    },
+    {
+      "rd": 7,
+      "rs": 2,
+      "delta": 2,
+      "control": 20004,
+      "lo": "0xc401f0002077f89",
+      "hi": "0x4e2400000e0000"
+    },
+    {
+      "rd": 7,
+      "rs": 2,
+      "delta": 1,
+      "control": 20004,
+      "lo": "0xc201f0002077f89",
+      "hi": "0x4e2400000e0000"
+    }
+  ],
+  "two_instruction_subgraphs": 5,
+  "numeric_rows": 64,
+  "numeric_additions": 10240,
+  "max_absolute_error": 0.125,
+  "raw_sha256": "ca4f6a734b3b544229e117cfdfdbd80cb178ab3d756efc6ed32aed4ede931558"
+}

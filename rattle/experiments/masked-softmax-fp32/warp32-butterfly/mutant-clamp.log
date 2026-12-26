@@ -1,0 +1,28 @@
+error: `shuffle_lo` has goals that its tactic doesn't prove
+ --> mutant-clamp.rt:4:1
+  |
+4 | pub fn shuffle_lo(rd:u64,rs:u64,d:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { rd : ℕ; rs : ℕ; d : ℕ; }
+      requires : ⟦rd < 255 × rs < 255 × d < 32⟧ where rd = args.rd, rs = args.rs, d = args.d
+      ranges : { rd : args.rd < (2 ^ 64); rs : args.rs < (2 ^ 64); d : args.d < (2 ^ 64); }
+    goal returns-clause-unnamed-4, line 11 : ⟦(result / 1099511627776) % 32 ≡ 31⟧ where result = ((864724113804001161 + (args.rd * 65536)) + (args.rs * 16777216)) + (args.d * 9007199254740992)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for
+      -- `Rattle.warp_bounds.contracts.shuffle_lo-ensures-unnamed-4 {𝓁} record {} known.this-call known.args.rd known.args.rs known.args.d (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 864724113804001161 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs 16777216)) (Prim.Native.Nat.◌*◌ known.args.d 9007199254740992))`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 864724113804001161 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs 16777216)) (Prim.Native.Nat.◌*◌ known.args.d 9007199254740992)) 109…`
+      -- = `30`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 864724113804001161 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs 16777216)) (Prim.Native.Nat.◌*◌ known.args.d 9007199254740992)) 1099511627776`
+      -- = `786462`, `known.args.rd` = `0`, `known.args.rs` = `0`, `known.args.d` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 864724113804001161 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs 16777216)) (Prim.Native.Nat.◌*◌ known.args.d 9007199254740992)) 109…`
+      -- = `24576`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ 864724113804001161 (Prim.Native.Nat.◌*◌ known.args.rd 65536)) (Prim.Native.Nat.◌*◌ known.args.rs 16777216)) (Prim.Native.Nat.◌*◌ known.args.d 9007199254740992)) 1099511627776`
+      -- = `32649`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_bounds.crate.needs use shuffle_lo-returns-clause-unnamed-4-goal
+      pub shuffle_lo-returns-clause-unnamed-4 {𝓁} : shuffle_lo-returns-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      shuffle_lo-returns-clause-unnamed-4 known = grind_qf
+
+found 1 error
