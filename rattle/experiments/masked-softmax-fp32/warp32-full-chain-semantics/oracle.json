@@ -1,0 +1,1 @@
+{"address_checks": 16384, "exact_peer_mutant_text_hashes": 2, "exact_text_sha256": "86f225bb27f34e8b9d07c2ba25631c0f034f22b262a4e9587ac39550bbaaeee6", "exact_vendor_words": 24, "final_output_values": 16384, "guard_invalid": 7, "guard_valid": 3, "native_gpu_execution": false, "rational_fixtures": 512, "stage_leaf_membership_checks": 2621440, "wrong_semantics_controls": 4}
