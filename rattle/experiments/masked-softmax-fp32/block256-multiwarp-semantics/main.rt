@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.block256_phase.specs.Butterfly use cross1, all256_once, block_sum256, block_max256, cross_max, writer_unique, reader_correct, disjoint_slots, epochs_order, reuse_order, all_arrive, conditional_visibility, publication_order, retirement_order, conditional_sum_epoch, conditional_max_epoch, conditional_dot_epoch, no_missing_lane };
+#[total]
+pub fn main() -> u8 { 42 }
