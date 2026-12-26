@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.warpsum_chain.specs.Butterfly use fields5, fields9, fields15, fields16, fields23, decoded_chain, decoded_sum, guarded_decoded_sum, lane_address_bounds, lane_distinct, separated_lane_addresses, decoded_input_address, decoded_load, decoded_shuffle16, decoded_add16, decoded_shuffle8, decoded_add8, decoded_shuffle4, decoded_add4, decoded_shuffle2, decoded_add2, decoded_output_pointer, decoded_shuffle1, decoded_add1, decoded_delta_sequence, decoded_clamps };
+#[total]
+pub fn main() -> u8 { 42 }
