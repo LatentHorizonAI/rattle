@@ -1,0 +1,16 @@
+error: expected type `d / h * (e / g) * (h * g) ≡ ?2 d e g h hd ge`, but this has type `mul_den d e g h * (h * g) ≡ mul_den d e g h * (g * h)`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-cross-denominator/Field.antt:509:7
+    |
+509 |     ∙ ap (λ t. mul_den d e g h * t) (mul_comm h g)
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      here `?2` is the implicit argument {c} of `◌∙◌` (introduced at 508:7)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind`; it opens a truncated hypothesis `h` only if `hlevel` proves that the goal is a proposition, so list a lemma that ends in `IsProp`, or write `∥∥₁_rec (hlevel L) grind_qf h`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-cross-denominator/Field.antt:525:5
+    |
+525 |     grind_qf m
+    |     ^^^^^^^^^^
+      `grind_qf` finds no proof, but the goal may hold: it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `◌∣◌ g e`, `◌∣◌ h d`. By the other facts alone, the goal fails, where it asks for `0 < mul_den d e g h`, at `d / g * (e / g)` = `0`, `e / g` = `1`, `d / g` = `0`, `d` = `2`, `e` = `1`, `g` = `2`, `h` = `1`,
+        `d / h` = `1`, `d / h * (e / g)` = `2`, `h * (d / h)` = `2`, `e % g` = `1`, `g * (d / g)` = `2`, and 4 more terms
+
+found 2 errors
