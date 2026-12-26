@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.round_grid_rne.specs.Rne use actual_half_ulp, actual_global_nearest, actual_rational_half, rounded_error_general, exact_grid, ties_even, signed_scale, payload_fields, normal_carry_fields, overflow_carry_fails, rational_error_numerator };
+#[total]
+pub fn main() -> u8 { 42 }
