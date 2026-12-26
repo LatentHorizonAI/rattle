@@ -1,0 +1,27 @@
+{
+  "writer-shift": {
+    "source_sha256": "d367a06ace166535d8f59ffc003b4568381c8c0035cd615eb5e3c3763753131c",
+    "text_bytes": 1408,
+    "text_sha256": "36a03b3384cf80b301b64ed7b974399f44751c54e4355c7bc05682a8fc12aa0d"
+  },
+  "missing-reuse": {
+    "source_sha256": "e8cc963f791b10d7c3ccf4dd085f610b2a8d07ff7878d2e5c538726f9751c0d5",
+    "text_bytes": 1392,
+    "text_sha256": "dc4c07b2ae6f5b97b9d9a49184e4a89a856c700746c44c62f9a82b91f42b2485"
+  },
+  "wrong-max-op": {
+    "source_sha256": "7a90bb068342623eb9e2b212125f4c7d16164a03073dec311705a48a88012b5b",
+    "text_bytes": 1408,
+    "text_sha256": "0d4cb8059bf9e8d1c8e813df37d504a50a4787be1a99576c5b071492a0694d64"
+  },
+  "wrong-vjp-sign": {
+    "source_sha256": "5b465c95abc1efa60233c97d8581f1bf7c03420c3bc37b68be081dd3add172d5",
+    "text_bytes": 1408,
+    "text_sha256": "6ccfe042c4b3147310600f7c1b7eca810740f8ca51428ead2b2be363a59713de"
+  },
+  "wrong-output-stride": {
+    "source_sha256": "578e78b791ce23d54cfbe6242c478c2bd920dfc4b48091e070e41e72e215aee0",
+    "text_bytes": 1408,
+    "text_sha256": "27fea00ad13be3ba8c17d2232728b57cab3983166d56e92e8d8c959c1064812b"
+  }
+}
