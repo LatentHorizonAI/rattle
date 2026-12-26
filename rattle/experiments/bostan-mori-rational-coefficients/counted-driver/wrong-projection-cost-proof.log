@@ -1,0 +1,16 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutants/wrong-projection-cost/OddCancellation.antt:1095:5
+     |
+1095 |     grind_qf (projection_closed m side,idx_closed m side,mul-suc m (m + side),suc-mul m (suc (m + side)))
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `projection_terms (suc m) side ≡ suc m * (suc m + side)`, at `suc m * (suc m + side)` = `1`, `projection_terms m side` = `0`, `idx m side` = `0`, `m` = `0`, `side` = `0`, `suc m * suc (m + side)` = `1`, `m * (m + side)` = `0`, `m * suc (m + side)` = `0`, `m * side` = `0`, `m * m` = `0`. It knows nothing more about `idx m side`,
+        `projection_terms m side`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutants/wrong-projection-cost/OddCancellation.antt:1185:35
+     |
+1185 | terms_adds_outputs (suc m) side = grind_qf (terms_adds_outputs m side)
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `projection_terms (suc m) side ≡ projection_adds (suc m) side + suc m`, at `projection_terms m side` = `0`, `m` = `0`
+
+found 2 errors
