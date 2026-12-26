@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-signed-subtraction/Field.antt:453:24
+    |
+453 | sum_pos_neg_ge x y h = grind_qf h
+    |                        ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `SignedSum false true false x y (x + y)`, at `x` = `1`, `y` = `1`
+
+found 1 error
