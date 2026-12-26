@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.finite32_mul_math.specs.Rne use lead48_correct, lead_le, finite_units_product, finite_p_bound, rational_product_exact, scaled_global_nearest, scaled_half_ulp, normal_right_grid, normal_left_exact, subnormal_right_grid, subnormal_left_exact, normal_right_bounds, normal_left_bounds, subnormal_right_bounds, subnormal_left_bounds, underflow_fast_zero, native_normal_guards, native_subnormal_guards, top_midpoint, overflow_early, finite_signed_product, signed_zero_fields, signed_inf_fields, normal_carry_exact_units, finite_mul_no_sentinel, normal_q_bounds, subnormal_q_bounds, top_carry_fields, subnormal_carry_fields, zero_model, nearest_bin_external };
+#[total]
+pub fn main() -> u8 { 42 }
