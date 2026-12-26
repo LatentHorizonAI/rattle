@@ -1,0 +1,12 @@
+error: computed as far as they go, the two types differ only where one has `neg (s.values 2 l)` (expected) and the other has `s.values 2 l` (found)
+   --> mutants/peer-vjp-sign-with-local-fields/Butterfly.antt:944:38
+    |
+944 | block_tail_value X Y mem ex rc s l = refl
+    |                                      ^^^^
+      as printed, the two types differ only where one has `s.values 6 l *q (s.values 3 l +q neg (s.values 2 l))` (expected), right after `(tail_block X Y mem ex rc s).out_v l ≡`
+      and the other has `(tail_block X Y mem ex rc s).out_v l` (found)
+      `neg`, `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(tail_block X Y mem ex rc s).out_v l ≡ s.values 6 l *q (s.values 3 l +q neg (s.values 2 l))`
+      but this has type `(tail_block X Y mem ex rc s).out_v l ≡ (tail_block X Y mem ex rc s).out_v l`
+
+found 1 error
