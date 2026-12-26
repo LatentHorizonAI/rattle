@@ -1,0 +1,49 @@
+{
+  "base_theorem": "e2c1ad569fae5f7a3c8efc69bbf7ec82d6c3b5e2ee46a9e7bca294d07c6e8196",
+  "base_typing": "76b0581bcf848050f23e49dad9be45abde14e35cbc1960ceb857518630392503",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "omitted-mean-vjp-term": {
+      "source_sha256": "9658a0666f25a9a740da10ed52c16c535fba0df87f4c79c6cd072da19bf4e325",
+      "theorem_rc": 1
+    },
+    "wrong-common-scale": {
+      "source_sha256": "cbc333b75e70a7542bec631a73671d7abf2c55940d758ee973764dab1d3fab0d",
+      "theorem_rc": 1
+    },
+    "zero-mean-error": {
+      "source_sha256": "76186251a68ead96232798296c6cd26cb4c5892b920099c432370c01102e2070",
+      "theorem_rc": 1
+    },
+    "zero-probability-radius": {
+      "source_sha256": "d84e64fa04cc4e6472c07937d5298f5088eec42d33d052e1870bb819906c0566",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "arithmetic": "Fraction",
+    "cases": 448,
+    "dense_entries": 87936,
+    "discarded_mask_slots": 1792,
+    "eligible_components": 4224,
+    "invalid_controls": 7,
+    "native_runtime": false,
+    "wrong_formula_controls": 4
+  },
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "prior_source": "29cdfbc90ff29712d6c04b56c8d9f0e2ea7b52360d1a115c5fb8d35df735eb71",
+  "radius_theorem": "b4d747b9a177e62c16a852e53f75a101866c6d6e852fdfb213f6bec75cae1576",
+  "radius_typing": "c407b149626af4d75ca976145f7ff1f0e2b3c214145ab5eae65e6b6957318d6b",
+  "source": "dc6d30e1094f27f7cb94dd0f597811b72e8cd75cb342e4ec2ebdb474955fee3a",
+  "theorem": "007b9df7377a3a8bfbd449863c798f84acfdd8efad0ef7964cd1fb6ded6fd465",
+  "typing": "437e48f06f0b57013f7246b02802f864e42edc3e0e2e340a4600c2126d46761e",
+  "verdict_elf": "02beffd5d6947b31a1b07561b51403c0c152bdffea4df4cf9a687a7b03799ff3"
+}
