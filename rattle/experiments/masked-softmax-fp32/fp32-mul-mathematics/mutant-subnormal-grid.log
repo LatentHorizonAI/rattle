@@ -1,0 +1,19 @@
+error: computed as far as they go, the two types differ only where one has `356811923176489970264571492362373784095686656` (expected) and the other has `713623846352979940529142984724747568191373312` (found)
+   --> mutant-subnormal-grid.antt:458:5
+    |
+458 |     ap pow2 eq ∙ pow2_add (E - 2) (151 - E)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `subnormal_grid_units ≡ pow2 (E - 2) * pow2 (151 - E)`, but this has type `pow2 149 ≡ pow2 (E - 2) * pow2 (151 - E)`
+      `pow2 (E - 2)` computes no further: `pow2` matches on `E - 2`; `pow2 (151 - E)` computes no further: `pow2` matches on `151 - E`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-subnormal-grid.antt:462:71
+    |
+462 |     ap (λ t. p * t) (ap pow2 (grind_qf h) ∙ pow2_add (E - 151) 149) ∙ grind_qf
+    |                                                                       ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `p * (pow2 (E - 151) * pow2 149) ≡ p * pow2 (E - 151) * subnormal_grid_units`
+      at `p * (pow2 (E - 151) * 713623846352979940529142984724747568191373312)` = `108470824645652950960429733678161630365088743424`, `p * pow2 (E - 151)` = `152`, `p` = `152`, `E` = `151`, `E - 151`
+      = `0`
+
+found 2 errors
