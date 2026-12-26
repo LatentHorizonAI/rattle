@@ -1,0 +1,92 @@
+{
+  "scope": "finite binary32 quotient exact nonzero-denominator RNE grid, native branch normalization and cross-product relation, native finish and guarded mathematical model admissibility, explicit t128 boundary, conditional reciprocal error budget; not full actual compiled-body semantics, GPU, IEEE flags or SFU",
+  "compiler_seed": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "core_typing": "d6afaec8105f119929ec4d72fa8a321235dc17314cfe454a49a630788871c5a1",
+  "positive_rc": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "main": 42
+  },
+  "native_constant_42": true,
+  "foreign_axioms": [],
+  "artifacts": {
+    "Rne.antt": "4358c47bf091dfdc5e522162a3f0a7584e558c895b9a1957dc9bd4c408cdbc3d",
+    "main.rt": "dea8a08d2f9124544c7579d6e75c28e1944870c4832fc0d2dc40a5352355f1a3",
+    "main.theorem": "5c9c662189434232647cdcbaab722e82c811d5b07a6d5aab546290f3b6f182c3",
+    "main.typing": "8983aa3615996f565d00c6b6a26b4a9790badbaad70285fc44f24b2082bf724d",
+    "main.elf": "a8198e14bb7ab7b41f8e7afe27e8c5c3cb128a4caa2ebedb66a37d080971bc3f",
+    "proof8.log": "2a5a6d4c7e6e9475dd75e6b2cec8c65a18860583e823e98fb2f42337bde6e27a"
+  },
+  "mutants": {
+    "ties-down": {
+      "rc": 1,
+      "source_sha256": "5c4f1650a79c301e7cb29b1d681bb82e75b49bb52278af3e6d854fb964f3b2f8",
+      "original_diagnostic_sha256": "9f54516e7447b120c55085e7221caa00a1fecfabaaf714ec31546f3c7424942b"
+    },
+    "wrong-rb-bias": {
+      "rc": 1,
+      "source_sha256": "a662e1117b4e194898cddfde31c7e2b7cfcec2f6816d0c64c50d98dc650dd2a4",
+      "original_diagnostic_sha256": "86a053db9138433b78cb21bd6d5b7673517e17569504616976a83b54ca158d81"
+    },
+    "premature-t128-zero": {
+      "rc": 1,
+      "source_sha256": "18a49d2d10e9b834bce1984357af79ef92cc894af9d03ce83fe2d19109444637",
+      "original_diagnostic_sha256": "eeb797dbd4a749d55a72ccf7adaff46d90d8e1ea878555ccfa491712f9d2f967"
+    },
+    "wrong-normalization-scale": {
+      "rc": 1,
+      "source_sha256": "42ab3892f43593a875bb9d9520267315ab6e6c35e34da75eb58978b096a60281",
+      "original_diagnostic_sha256": "31d8699aaba7b276466dffd7e7276f2956a4ea46cb6b3af068b828a5070b90fd"
+    },
+    "wrong-normal-grid": {
+      "rc": 1,
+      "source_sha256": "c8707c265d377b6711706ec5b2bf3acf7730b07861ede9ec919df01d2726acb4",
+      "original_diagnostic_sha256": "d14b2fa6c29fdf2a949aa9643cb50d5ada7a2283b318a5e566929428fccbe504"
+    },
+    "omit-rounding-error": {
+      "rc": 1,
+      "source_sha256": "2aa231743262e8dbb7cd06dd2665593edb813d38d873e15850f6477f5d6bbf35",
+      "original_diagnostic_sha256": "de7f5736932208c12366134ed84078f72598390e022cdecbcc6395ff3b386681"
+    },
+    "allow-zero-den": {
+      "rc": 1,
+      "source_sha256": "8c532cbd978f7a4b04f528e482feaac80e2815288828af1ae54ea5449ec2b1f9",
+      "original_diagnostic_sha256": "8c19e90404673469e19d3e457ce1feeb96eebc03ad7e281b03a2cf87857d740e"
+    }
+  },
+  "oracle": {
+    "normalized": 83380,
+    "t128": 198,
+    "t128_tie": 8,
+    "t128_nonzero": 190,
+    "early_underflow": 7027,
+    "pairs": 85532,
+    "exponent_pairs": 65536,
+    "boundaries": 9996,
+    "random": 10000,
+    "finite": 83455,
+    "rejected": 2077,
+    "zeros": 7111,
+    "negative_zero": 3468,
+    "subnormals": 4089,
+    "normals": 61777,
+    "infinity": 10478,
+    "quotient_rounding": 133184,
+    "quotient_ties": 2048
+  },
+  "source_oracle": {
+    "source_sha256": "30c72f36d46e9e5e3f92d6b21eb448496e43aa7a5d1627fcf5cc92111163a5bf",
+    "lead_thresholds": 23,
+    "power_values": 25,
+    "branch_checks": 19,
+    "independent_Fraction_pairs": 2048,
+    "reciprocal_supplied_error_cases": 256,
+    "t128_control": true,
+    "physical_gpu": false
+  },
+  "peer_native_public": "f030d1961c2fc2f5347b9216b44e82ef5d80df9e",
+  "prior_mul_math_public": "5638925ddea1c15135c0b80f3faf70603e2d8d5c"
+}
