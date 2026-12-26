@@ -1,0 +1,1 @@
+{"components": 24576, "max_actual": 0.005860906875710748, "max_new": 0.01577664965207048, "max_new_over_old": 0.9862980680484544, "max_old": 0.15820564207251492, "median_new_over_old": 0.3335699191192213, "negative_controls": 5, "rows": 96, "strict_tightening": 24576, "underflows": 3022, "zero_mass_abstain": 1}
