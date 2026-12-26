@@ -1,0 +1,372 @@
+abbrev pub w0 : Word
+w0 = (10995116374530,4472813301796608)
+pub fields0 : decode w0 ≡ record {op = 31234; dst = 1; src1 = 0; src2 = 0; delta = 0; clamp = 10; sign = 0; imm = 2560; offset = 40; multiplier = 0; control = 4068; body = 3840}
+fields0 = refl
+abbrev pub w1 : Word
+w1 = (358681,3978033069302016)
+pub fields1 : decode w1 ≡ record {op = 31001; dst = 5; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3618; body = 8448}
+fields1 = refl
+abbrev pub w2 : Word
+w2 = (34359769090,4444225999474432)
+pub fields2 : decode w2 ≡ record {op = 30722; dst = 0; src1 = 0; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4042; body = 3840}
+fields2 = refl
+abbrev pub w3 : Word
+w3 = (96757107291685,8954422823354368)
+pub fields3 : decode w3 ≡ record {op = 30245; dst = 2; src1 = 5; src2 = 0; delta = 0; clamp = 24; sign = 0; imm = 22528; offset = 352; multiplier = 0; control = 8144; body = 126746624}
+fields3 = refl
+abbrev pub w4 : Word
+w4 = (33715073,4118770559675136)
+pub fields4 : decode w4 ≡ record {op = 29569; dst = 2; src1 = 2; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3746; body = 2026240}
+fields4 = refl
+abbrev pub w5 : Word
+w5 = (133244614674,292703189579383039)
+pub fields5 : decode w5 ≡ record {op = 30738; dst = 255; src1 = 5; src2 = 31; delta = 0; clamp = 0; sign = 0; imm = 31; offset = 0; multiplier = 255; control = 266212; body = 125878527}
+fields5 = refl
+abbrev pub w6 : Word
+w6 = (8674244633,4442026976216831)
+pub fields6 : decode w6 ≡ record {op = 30745; dst = 6; src1 = 5; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 255; control = 4040; body = 1791}
+fields6 = refl
+abbrev pub w7 : Word
+w7 = (120360171538,4470614405341951)
+pub fields7 : decode w7 ≡ record {op = 30738; dst = 6; src1 = 6; src2 = 28; delta = 0; clamp = 0; sign = 0; imm = 28; offset = 0; multiplier = 255; control = 4066; body = 126804735}
+fields7 = refl
+abbrev pub w8 : Word
+w8 = (1008840401425497993,21994630602948608)
+pub fields8 : decode w8 ≡ record {op = 32649; dst = 7; src1 = 2; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 20004; body = 917504}
+fields8 = refl
+abbrev pub w9 : Word
+w9 = (30098813449,8954422822436864)
+pub fields9 : decode w9 ≡ record {op = 29193; dst = 7; src1 = 2; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields9 = refl
+abbrev pub w10 : Word
+w10 = (936782807471259529,3980232093466624)
+pub fields10 : decode w10 ≡ record {op = 32649; dst = 4; src1 = 7; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields10 = refl
+abbrev pub w11 : Word
+w11 = (17297863177,8954422822436864)
+pub fields11 : decode w11 ≡ record {op = 29193; dst = 8; src1 = 7; src2 = 4; delta = 0; clamp = 0; sign = 0; imm = 4; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields11 = refl
+abbrev pub w12 : Word
+w12 = (900754010469400457,3980232093466624)
+pub fields12 : decode w12 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields12 = refl
+abbrev pub w13 : Word
+w13 = (38789542409,8954422822436864)
+pub fields13 : decode w13 ≡ record {op = 29193; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields13 = refl
+abbrev pub w14 : Word
+w14 = (882739611976368009,3980232093466624)
+pub fields14 : decode w14 ≡ record {op = 32649; dst = 4; src1 = 9; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields14 = refl
+abbrev pub w15 : Word
+w15 = (17331548681,8976413054992384)
+pub fields15 : decode w15 ≡ record {op = 29193; dst = 10; src1 = 9; src2 = 4; delta = 0; clamp = 0; sign = 0; imm = 4; offset = 0; multiplier = 0; control = 8164; body = 125829120}
+fields15 = refl
+abbrev pub w16 : Word
+w16 = (25753319449,4442026976286213)
+pub fields16 : decode w16 ≡ record {op = 30745; dst = 4; src1 = 255; src2 = 5; delta = 0; clamp = 0; sign = 0; imm = 5; offset = 0; multiplier = 5; control = 4040; body = 71173}
+fields16 = refl
+abbrev pub w17 : Word
+w17 = (8657336345,4472813301794559)
+pub fields17 : decode w17 ≡ record {op = 30745; dst = 4; src1 = 4; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 255; control = 4068; body = 1791}
+fields17 = refl
+abbrev pub w18 : Word
+w18 = (873732412738862985,3980232093466624)
+pub fields18 : decode w18 ≡ record {op = 32649; dst = 11; src1 = 10; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields18 = refl
+abbrev pub w19 : Word
+w19 = (47413162505,8954422822436864)
+pub fields19 : decode w19 ≡ record {op = 29193; dst = 11; src1 = 10; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields19 = refl
+abbrev pub w20 : Word
+w20 = (47311782792,4477211348305920)
+pub fields20 : decode w20 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields20 = refl
+abbrev pub w21 : Word
+w21 = (31517,4479410371559424)
+pub fields21 : decode w21 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields21 = refl
+abbrev pub w22 : Word
+w22 = (101153156,3984630139066368)
+pub fields22 : decode w22 ≡ record {op = 31108; dst = 7; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields22 = refl
+abbrev pub w23 : Word
+w23 = (900754010452557705,8483831720837120)
+pub fields23 : decode w23 ≡ record {op = 32649; dst = 8; src1 = 7; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields23 = refl
+abbrev pub w24 : Word
+w24 = (34477732361,8954422822436864)
+pub fields24 : decode w24 ≡ record {op = 29193; dst = 8; src1 = 7; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields24 = refl
+abbrev pub w25 : Word
+w25 = (882739611959918473,3980232093466624)
+pub fields25 : decode w25 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields25 = refl
+abbrev pub w26 : Word
+w26 = (38789542409,8954422822436864)
+pub fields26 : decode w26 ≡ record {op = 29193; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 125829120}
+fields26 = refl
+abbrev pub w27 : Word
+w27 = (873732412722020233,3980232093466624)
+pub fields27 : decode w27 ≡ record {op = 32649; dst = 10; src1 = 9; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields27 = refl
+abbrev pub w28 : Word
+w28 = (43101549065,8947825752670208)
+pub fields28 : decode w28 ≡ record {op = 29193; dst = 13; src1 = 9; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8138; body = 125829120}
+fields28 = refl
+abbrev pub w29 : Word
+w29 = (9223372092723786273,4442026976215040)
+pub fields29 : decode w29 ≡ record {op = 29217; dst = 13; src1 = 2; src2 = 13; delta = 0; clamp = 0; sign = 1; imm = 2147483661; offset = 33554432; multiplier = 0; control = 4040; body = 0}
+fields29 = refl
+abbrev pub w30 : Word
+w30 = (4591606990702999584,4446425026920448)
+pub fields30 : decode w30 ≡ record {op = 30752; dst = 13; src1 = 13; src2 = 59; delta = 29; clamp = 10; sign = 0; imm = 1069066811; offset = 16704168; multiplier = 0; control = 4044; body = 4194304}
+fields30 = refl
+abbrev pub w31 : Word
+w31 = (55835456264,3980232092551168)
+pub fields31 : decode w31 ≡ record {op = 29448; dst = 13; src1 = 0; src2 = 13; delta = 0; clamp = 0; sign = 0; imm = 13; offset = 0; multiplier = 0; control = 3620; body = 2048}
+fields31 = refl
+abbrev pub w32 : Word
+w32 = (1008840401609719689,8483831720837120)
+pub fields32 : decode w32 ≡ record {op = 32649; dst = 2; src1 = 13; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 7716; body = 917504}
+fields32 = refl
+abbrev pub w33 : Word
+w33 = (8808198689,8954422696607744)
+pub fields33 : decode w33 ≡ record {op = 29217; dst = 2; src1 = 13; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields33 = refl
+abbrev pub w34 : Word
+w34 = (936782807387570057,3980232093466624)
+pub fields34 : decode w34 ≡ record {op = 32649; dst = 7; src1 = 2; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields34 = refl
+abbrev pub w35 : Word
+w35 = (30098813473,8976412929163264)
+pub fields35 : decode w35 ≡ record {op = 29217; dst = 7; src1 = 2; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8164; body = 0}
+fields35 = refl
+abbrev pub w36 : Word
+w36 = (31517,4481609394814976)
+pub fields36 : decode w36 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4076; body = 0}
+fields36 = refl
+abbrev pub w37 : Word
+w37 = (900754010452557705,3980232093466624)
+pub fields37 : decode w37 ≡ record {op = 32649; dst = 8; src1 = 7; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields37 = refl
+abbrev pub w38 : Word
+w38 = (34477732385,8954422696607744)
+pub fields38 : decode w38 ≡ record {op = 29217; dst = 8; src1 = 7; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields38 = refl
+abbrev pub w39 : Word
+w39 = (882739611959918473,3980232093466624)
+pub fields39 : decode w39 ≡ record {op = 32649; dst = 9; src1 = 8; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields39 = refl
+abbrev pub w40 : Word
+w40 = (38789542433,8954422696607744)
+pub fields40 : decode w40 ≡ record {op = 29217; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields40 = refl
+abbrev pub w41 : Word
+w41 = (873732412722020233,3980232093466624)
+pub fields41 : decode w41 ≡ record {op = 32649; dst = 10; src1 = 9; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields41 = refl
+abbrev pub w42 : Word
+w42 = (43101418017,8954422696607744)
+pub fields42 : decode w42 ≡ record {op = 29217; dst = 11; src1 = 9; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields42 = refl
+abbrev pub w43 : Word
+w43 = (47311782792,4477211348305920)
+pub fields43 : decode w43 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields43 = refl
+abbrev pub w44 : Word
+w44 = (31517,4479410371559424)
+pub fields44 : decode w44 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields44 = refl
+abbrev pub w45 : Word
+w45 = (100825476,3984630139066368)
+pub fields45 : decode w45 ≡ record {op = 31108; dst = 2; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields45 = refl
+abbrev pub w46 : Word
+w46 = (31517,4479410371559424)
+pub fields46 : decode w46 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields46 = refl
+abbrev pub w47 : Word
+w47 = (900754010369130377,8483831720837120)
+pub fields47 : decode w47 ≡ record {op = 32649; dst = 15; src1 = 2; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields47 = refl
+abbrev pub w48 : Word
+w48 = (64459076129,8954422696607744)
+pub fields48 : decode w48 ≡ record {op = 29217; dst = 15; src1 = 2; src2 = 15; delta = 0; clamp = 0; sign = 0; imm = 15; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields48 = refl
+abbrev pub w49 : Word
+w49 = (882739612077424521,3980232093466624)
+pub fields49 : decode w49 ≡ record {op = 32649; dst = 10; src1 = 15; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields49 = refl
+abbrev pub w50 : Word
+w50 = (43202015777,8954422696607744)
+pub fields50 : decode w50 ≡ record {op = 29217; dst = 10; src1 = 15; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields50 = refl
+abbrev pub w51 : Word
+w51 = (873732412738600841,3980232093466624)
+pub fields51 : decode w51 ≡ record {op = 32649; dst = 7; src1 = 10; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields51 = refl
+abbrev pub w52 : Word
+w52 = (30233031201,8950024650096640)
+pub fields52 : decode w52 ≡ record {op = 29217; dst = 7; src1 = 10; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 8140; body = 0}
+fields52 = refl
+abbrev pub w53 : Word
+w53 = (30065324808,3980232092553216)
+pub fields53 : decode w53 ≡ record {op = 29448; dst = 8; src1 = 0; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 3620; body = 4096}
+fields53 = refl
+abbrev pub w54 : Word
+w54 = (34578395680,8945626607779840)
+pub fields54 : decode w54 ≡ record {op = 29216; dst = 8; src1 = 13; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 8136; body = 4194304}
+fields54 = refl
+abbrev pub w55 : Word
+w55 = (34410689056,4450823073431552)
+pub fields55 : decode w55 ≡ record {op = 29216; dst = 9; src1 = 3; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4048; body = 4194304}
+fields55 = refl
+abbrev pub w56 : Word
+w56 = (1008840401543266185,3980232093466624)
+pub fields56 : decode w56 ≡ record {op = 32649; dst = 12; src1 = 9; src2 = 0; delta = 16; clamp = 31; sign = 0; imm = 234888960; offset = 3670140; multiplier = 0; control = 3620; body = 917504}
+fields56 = refl
+abbrev pub w57 : Word
+w57 = (51691418145,8954422696607744)
+pub fields57 : decode w57 ≡ record {op = 29217; dst = 12; src1 = 9; src2 = 12; delta = 0; clamp = 0; sign = 0; imm = 12; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields57 = refl
+abbrev pub w58 : Word
+w58 = (936782807555604361,3980232093466624)
+pub fields58 : decode w58 ≡ record {op = 32649; dst = 11; src1 = 12; src2 = 0; delta = 8; clamp = 31; sign = 0; imm = 218111744; offset = 3407996; multiplier = 0; control = 3620; body = 917504}
+fields58 = refl
+abbrev pub w59 : Word
+w59 = (47446716961,8954422696607744)
+pub fields59 : decode w59 ≡ record {op = 29217; dst = 11; src1 = 12; src2 = 11; delta = 0; clamp = 0; sign = 0; imm = 11; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields59 = refl
+abbrev pub w60 : Word
+w60 = (900754010519273353,3980232093466624)
+pub fields60 : decode w60 ≡ record {op = 32649; dst = 2; src1 = 11; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 3620; body = 917504}
+fields60 = refl
+abbrev pub w61 : Word
+w61 = (8774644257,8954422696607744)
+pub fields61 : decode w61 ≡ record {op = 29217; dst = 2; src1 = 11; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields61 = refl
+abbrev pub w62 : Word
+w62 = (882739611859517321,3980232093466624)
+pub fields62 : decode w62 ≡ record {op = 32649; dst = 13; src1 = 2; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields62 = refl
+abbrev pub w63 : Word
+w63 = (55869010465,8954422696607744)
+pub fields63 : decode w63 ≡ record {op = 29217; dst = 13; src1 = 2; src2 = 13; delta = 0; clamp = 0; sign = 0; imm = 13; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields63 = refl
+abbrev pub w64 : Word
+w64 = (873732412789129097,3980232093466624)
+pub fields64 : decode w64 ≡ record {op = 32649; dst = 10; src1 = 13; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields64 = refl
+abbrev pub w65 : Word
+w65 = (43168264737,8954422696607744)
+pub fields65 : decode w65 ≡ record {op = 29217; dst = 7; src1 = 13; src2 = 10; delta = 0; clamp = 0; sign = 0; imm = 10; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields65 = refl
+abbrev pub w66 : Word
+w66 = (30131913608,4477211348305920)
+pub fields66 : decode w66 ≡ record {op = 33672; dst = 0; src1 = 4; src2 = 7; delta = 0; clamp = 0; sign = 0; imm = 7; offset = 0; multiplier = 0; control = 4072; body = 2048}
+fields66 = refl
+abbrev pub w67 : Word
+w67 = (31517,4479410371559424)
+pub fields67 : decode w67 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 0}
+fields67 = refl
+abbrev pub w68 : Word
+w68 = (101087620,3984630139066368)
+pub fields68 : decode w68 ≡ record {op = 31108; dst = 6; src1 = 6; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 3624; body = 6144}
+fields68 = refl
+abbrev pub w69 : Word
+w69 = (900754010435846025,8483831720837120)
+pub fields69 : decode w69 ≡ record {op = 32649; dst = 9; src1 = 6; src2 = 0; delta = 4; clamp = 31; sign = 0; imm = 209723136; offset = 3276924; multiplier = 0; control = 7716; body = 917504}
+fields69 = refl
+abbrev pub w70 : Word
+w70 = (38756053537,8954422696607744)
+pub fields70 : decode w70 ≡ record {op = 29217; dst = 10; src1 = 6; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields70 = refl
+abbrev pub w71 : Word
+w71 = (882739611993472905,3980232093466624)
+pub fields71 : decode w71 ≡ record {op = 32649; dst = 9; src1 = 10; src2 = 0; delta = 2; clamp = 31; sign = 0; imm = 205528832; offset = 3211388; multiplier = 0; control = 3620; body = 917504}
+fields71 = refl
+abbrev pub w72 : Word
+w72 = (38823227937,8954422696607744)
+pub fields72 : decode w72 ≡ record {op = 29217; dst = 11; src1 = 10; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 8144; body = 0}
+fields72 = refl
+abbrev pub w73 : Word
+w73 = (873732412755050377,3980232093466624)
+pub fields73 : decode w73 ≡ record {op = 32649; dst = 2; src1 = 11; src2 = 0; delta = 1; clamp = 31; sign = 0; imm = 203431680; offset = 3178620; multiplier = 0; control = 3620; body = 917504}
+fields73 = refl
+abbrev pub w74 : Word
+w74 = (8774644257,8945626603585536)
+pub fields74 : decode w74 ≡ record {op = 29217; dst = 2; src1 = 11; src2 = 2; delta = 0; clamp = 0; sign = 0; imm = 2; offset = 0; multiplier = 0; control = 8136; body = 0}
+fields74 = refl
+abbrev pub w75 : Word
+w75 = (9223372045495661089,4472813301792768)
+pub fields75 : decode w75 ≡ record {op = 29217; dst = 9; src1 = 3; src2 = 2; delta = 0; clamp = 0; sign = 1; imm = 2147483650; offset = 33554432; multiplier = 0; control = 4068; body = 0}
+fields75 = refl
+abbrev pub w76 : Word
+w76 = (98956130547237,4442027102961664)
+pub fields76 : decode w76 ≡ record {op = 30245; dst = 2; src1 = 5; src2 = 0; delta = 0; clamp = 26; sign = 0; imm = 23040; offset = 360; multiplier = 0; control = 4040; body = 126746624}
+fields76 = refl
+abbrev pub w77 : Word
+w77 = (38789542432,4470614282731520)
+pub fields77 : decode w77 ≡ record {op = 29216; dst = 9; src1 = 8; src2 = 9; delta = 0; clamp = 0; sign = 0; imm = 9; offset = 0; multiplier = 0; control = 4066; body = 4194304}
+fields77 = refl
+abbrev pub w78 : Word
+w78 = (31517,4483808418070528)
+pub fields78 : decode w78 ≡ record {op = 31517; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4078; body = 0}
+fields78 = refl
+abbrev pub w79 : Word
+w79 = (34393322374,4470614279645952)
+pub fields79 : decode w79 ≡ record {op = 29574; dst = 0; src1 = 2; src2 = 8; delta = 0; clamp = 0; sign = 0; imm = 8; offset = 0; multiplier = 0; control = 4066; body = 1108736}
+fields79 = refl
+abbrev pub w80 : Word
+w80 = (31053,4479410430279680)
+pub fields80 : decode w80 ≡ record {op = 31053; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4074; body = 58720256}
+fields80 = refl
+abbrev pub w81 : Word
+w81 = (18446744004990105927,4433230942175231)
+pub fields81 : decode w81 ≡ record {op = 31047; dst = 0; src1 = 0; src2 = 240; delta = 31; clamp = 31; sign = 1; imm = 4294967280; offset = 67108860; multiplier = 255; control = 4032; body = 58982399}
+fields81 = refl
+abbrev pub w82 : Word
+w82 = (31000,4433230883192832)
+pub fields82 : decode w82 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields82 = refl
+abbrev pub w83 : Word
+w83 = (31000,4433230883192832)
+pub fields83 : decode w83 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields83 = refl
+abbrev pub w84 : Word
+w84 = (31000,4433230883192832)
+pub fields84 : decode w84 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields84 = refl
+abbrev pub w85 : Word
+w85 = (31000,4433230883192832)
+pub fields85 : decode w85 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields85 = refl
+abbrev pub w86 : Word
+w86 = (31000,4433230883192832)
+pub fields86 : decode w86 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields86 = refl
+abbrev pub w87 : Word
+w87 = (31000,4433230883192832)
+pub fields87 : decode w87 ≡ record {op = 31000; dst = 0; src1 = 0; src2 = 0; delta = 0; clamp = 0; sign = 0; imm = 0; offset = 0; multiplier = 0; control = 4032; body = 0}
+fields87 = refl
+abbrev pub actual_words : List Word
+actual_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ w53 ∷ w54 ∷ w55 ∷ w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ w81 ∷ w82 ∷ w83 ∷ w84 ∷ w85 ∷ w86 ∷ w87 ∷ []
+abbrev pub body_words : List Word
+body_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ w29 ∷ w30 ∷ w31 ∷ w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ w53 ∷ w54 ∷ w55 ∷ w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ []
+abbrev pub load_words : List Word
+load_words = w0 ∷ w1 ∷ w2 ∷ w3 ∷ w4 ∷ w5 ∷ w6 ∷ w7 ∷ []
+abbrev pub max_words : List Word
+max_words = w8 ∷ w9 ∷ w10 ∷ w11 ∷ w12 ∷ w13 ∷ w14 ∷ w15 ∷ w16 ∷ w17 ∷ w18 ∷ w19 ∷ w20 ∷ w21 ∷ w22 ∷ w23 ∷ w24 ∷ w25 ∷ w26 ∷ w27 ∷ w28 ∷ []
+abbrev pub weight_words : List Word
+weight_words = w29 ∷ w30 ∷ w31 ∷ []
+abbrev pub sum_words : List Word
+sum_words = w32 ∷ w33 ∷ w34 ∷ w35 ∷ w36 ∷ w37 ∷ w38 ∷ w39 ∷ w40 ∷ w41 ∷ w42 ∷ w43 ∷ w44 ∷ w45 ∷ w46 ∷ w47 ∷ w48 ∷ w49 ∷ w50 ∷ w51 ∷ w52 ∷ []
+abbrev pub prob_words : List Word
+prob_words = w53 ∷ w54 ∷ w55 ∷ []
+abbrev pub dot_words : List Word
+dot_words = w56 ∷ w57 ∷ w58 ∷ w59 ∷ w60 ∷ w61 ∷ w62 ∷ w63 ∷ w64 ∷ w65 ∷ w66 ∷ w67 ∷ w68 ∷ w69 ∷ w70 ∷ w71 ∷ w72 ∷ w73 ∷ w74 ∷ []
+abbrev pub tail_words : List Word
+tail_words = w75 ∷ w76 ∷ w77 ∷ w78 ∷ w79 ∷ w80 ∷ []
+abbrev pub padding_words : List Word
+padding_words = w81 ∷ w82 ∷ w83 ∷ w84 ∷ w85 ∷ w86 ∷ w87 ∷ []
