@@ -1,0 +1,50 @@
+error: `dot_budget` has goals that its tactic doesn't prove
+  --> <stage>/mutant-dot-radius.rt:58:1
+   |
+58 | pub fn dot_budget(g:u64,e:u64,tree:u64,leaf:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { g : ℕ; e : ℕ; tree : ℕ; leaf : ℕ; }
+      ranges : { g : args.g < (2 ^ 64); e : args.e < (2 ^ 64); tree : args.tree < (2 ^ 64); leaf : args.leaf < (2 ^ 64); }
+      after-if-g-gt17592186044416-2 : { branch :
+      | inl way
+        after-if-g-gt17592186044416-3 : { branch :
+        | inl way
+          if-g-gt17592186044416 : { is : 17592186044416 < args.g; }
+        | inr way
+          if-g-gt17592186044416 : { is : args.g ≤ 17592186044416; }
+          if-tree-gt288230376151711744 : { is : 288230376151711744 < args.tree; }
+        }
+      | inr way
+        if-g-gt17592186044416 : { is : args.g ≤ 17592186044416; }
+        if-tree-gt288230376151711744 : { is : args.tree ≤ 288230376151711744; }
+        if-leaf-gt288230376151711744 : { is : 288230376151711744 < args.leaf; }
+      }
+      -- no longer known: after-if-g-gt17592186044416-2
+      if-g-gt17592186044416 : { is : args.g ≤ 17592186044416; }
+      if-tree-gt288230376151711744 : { is : args.tree ≤ 288230376151711744; }
+      if-leaf-gt288230376151711744 : { is : args.leaf ≤ 288230376151711744; }
+    goal mulg-a-requires, line 64 : ⟦g ≤ 35184372088832 × e ≤ 1099511627776⟧ where g = args.g, e = args.e
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.e 1099511627776`, at `known.args.e` = `1099511627777`, `known.args.g` = `0`, `known.args.leaf` = `0`, `known.args.tree` = `0`
+      mulg-a : { result : ℕ; ensures : { value : ⟦result < 4611686018427387904⟧ where result = mulg-a.result; }; range : mulg-a.result < (2 ^ 64); }
+      if-a-gt288230376151711744 : { is : 288230376151711744 < mulg-a.result; }
+      -- no longer known: if-a-gt288230376151711744
+      if-a-gt288230376151711744 : { is : mulg-a.result ≤ 288230376151711744; }
+      r : { result : ℕ; is : r.result ≡ (mulg-a.result + args.tree) + args.leaf; range : r.result < (2 ^ 64); }
+      if-r-gt288230376151711744 : { is : 288230376151711744 < r.result; }
+      -- no longer known: if-r-gt288230376151711744
+      if-r-gt288230376151711744 : { is : r.result ≤ 288230376151711744; }
+    goal returns-clause-unnamed-3, line 68 : ⟦1099511627776 < e → result ≡ 9223372036854775808⟧ where e = args.e, result = r.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.r.result 9223372036854775808`, at `known.r.result` = `0`, `known.args.e` = `1099511627777`, `known.mulg-a.result` = `0`, `known.args.tree` = `0`, `known.args.leaf` = `0`, `known.args.g` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use dot_budget-mulg-a-requires-goal
+      pub dot_budget-mulg-a-requires {𝓁} : dot_budget-mulg-a-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      dot_budget-mulg-a-requires known = grind_qf
+
+found 1 error

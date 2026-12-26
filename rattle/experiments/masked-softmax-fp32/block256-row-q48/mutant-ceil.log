@@ -1,0 +1,31 @@
+error: `ceildiv` has goals that its tactic doesn't prove
+ --> <stage>/mutant-ceil.rt:5:1
+  |
+5 | pub fn ceildiv(n:u64,d:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { n : ℕ; d : ℕ; }
+      requires : ⟦n < 4611686018427387904 × 0 < d × d ≤ 4294967296⟧ where n = args.n, d = args.d
+      ranges : { n : args.n < (2 ^ 64); d : args.d < (2 ^ 64); }
+      q : { result : ℕ; is : q.result ≡ args.n / args.d; range : q.result < (2 ^ 64); }
+      if-n-eq0 : { branch :
+      | inl way
+        if-n-eq0 : { is : args.n % args.d ≡ 0; }
+      | inr way
+        if-n-eq0 : { is : ¬ (args.n % args.d ≡ 0); }
+      }
+    goal returns-clause-unnamed-3, line 10 : ⟦0 < n % d → result ≡ n / d + 1⟧ where n = args.n, d = args.d, result = q.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.q.result (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌/◌ known.args.n known.args.d) 1)`
+      -- at `Prim.Native.Nat.◌/◌ known.args.n known.args.d` = `0`, `known.args.n` = `1`, `known.args.d` = `2`, `known.q.result` = `0`, `Prim.Native.Nat.◌%◌ known.args.n known.args.d` = `1`, `Prim.Native.Nat.◌*◌ known.args.d (Prim.Native.Nat.◌/◌ known.args.n known.args.d)`
+      -- = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.row_cert.crate.needs use ceildiv-returns-clause-unnamed-3-goal
+      pub ceildiv-returns-clause-unnamed-3 {𝓁} : ceildiv-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ceildiv-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

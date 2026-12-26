@@ -1,0 +1,27 @@
+{
+  "hashes": {
+    "row_cert.rt": "101cb2ada134ab6276df1b827ec851e99b6f52ecedbb8196d54ed9d7165c057d",
+    "row_cert.elf": "24be3a12a087d44cd2efff2b4b4b6e5bd24b34635a12bbc306eec9869fe927ca",
+    "row_cert.theorem": "d00b1ac31999c74c2d8a0f36dba6b6feadfb49dbc84dfa3154e092acbe3a6eb5",
+    "row_cert.typing": "fd83f1152216b15699a7f0c2f1fd5f258c11c05901d90b4f48d15dc6ac4dba75",
+    "certificates.json": "4a6dabdd22c2308772cae26793e5061a12ce88c9c996b6ff4c6dfbe357a2997d",
+    "native_frames.json": "9dbefe3107ad8fa653c7a38d5e23f64105be238cd7f2c561e8fed39849af65da",
+    "boundary-frames.json": "32ab7e5c28341982c8cb5fb21f87daaa2e51d460eefb34b6ee867e0a5435c637",
+    "certificate.json": "c5c83abd9a030dd22bf2e1acfc943cf038426340fde4b2d9c7ed2857ccdeff45"
+  },
+  "toolchain": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "theorem": 0,
+  "typing": 0,
+  "verdict": 0,
+  "mutants": {
+    "ceil": 1,
+    "zero-mass": 1,
+    "gradient-radius": 1,
+    "dot-radius": 1,
+    "claim": 1
+  },
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ]
+}
