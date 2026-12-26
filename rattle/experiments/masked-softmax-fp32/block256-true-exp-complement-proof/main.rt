@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_complement_normalizer.specs.Attention use complement_row_interval, complement_grid_interval, radix16_step, radix_ratio_finish, ratio_nonnegative, ratio_at_most_one, signed_mean_interval, output_gradient_interval, arbitrary_position_interval, complement_at_position, normalizer_guards, normalizer_ratio_bounds, normalizer_radix16_range };
+#[total]
+pub fn main() -> u8 { 42 }
