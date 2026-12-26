@@ -1,0 +1,16 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mutant-normal-grid.antt:448:40
+    |
+448 | normal_right_grid E l he hl = ap pow2 (grind_qf (he,hl)) ∙ pow2_add (E - 2) (l - 23)
+    |                                        ^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `E + l - 24 ≡ E - 2 + (l - 23)`, at `E + l - 24` = `1`, `E - 2` = `0`, `l - 23` = `0`, `E` = `2`, `l` = `23`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> mutant-normal-grid.antt:453:68
+    |
+453 |     ap (λ t. p * t) (ap pow2 e ∙ pow2_add (23 - l) (E + l - 25)) ∙ grind_qf
+    |                                                                    ^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `p * (pow2 (23 - l) * pow2 (E + l - 25)) ≡ p * pow2 (23 - l) * normal_grid_units E l`, at `p * (pow2 (23 - l) * pow2 (E + l - 25))` = `1`
+      `p * pow2 (23 - l) * normal_grid_units E l` = `0`, `E` = `174`, `23 - l` = `23`, `E + l - 25` = `149`, `E + l - 24` = `150`, `l` = `0`, `E - 2` = `172`, `p * pow2 (23 - l) * pow2 (E + l - 25)` = `1`. It knows nothing more about `p * pow2 (23 - l) * normal_grid_units E l`, `pow2 (23 - l)`, `normal_grid_units E l`
+
+found 2 errors
