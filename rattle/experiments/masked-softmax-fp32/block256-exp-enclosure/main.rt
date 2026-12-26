@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_exp_interval.specs.Attention use taylor_enclosure, reciprocal_square_interval, tiny_reciprocal, exp_anchor, prefix_at_least_one, tiny_power_bound, observed_radius };
+#[total]
+pub fn main() -> u8 { 42 }
