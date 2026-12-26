@@ -1,0 +1,13 @@
+error: expected type `4 * diff (scaled q r d) (q * d) ≤ d`, but this has type `2 * diff (scaled q r d) (q * d) ≤ d` — `omega` may prove what is wanted; `omega h` also reads a term `h`
+  --> mutant-quarter-ulp.antt:76:6
+   |
+76 |      subst (λ t. 2 * t ≤ d) (sym eq) h,
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: expected type `4 * diff (scaled q r d) (suc q * d) ≤ d`, but this has type `2 * diff (scaled q r d) (suc q * d) ≤ d` — `omega` may prove what is wanted; `omega h` also reads a term `h`
+  --> mutant-quarter-ulp.antt:83:6
+   |
+83 |      subst (λ t. 2 * t ≤ d) (sym eq) (grind_qf (hr,hd)),
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 2 errors
