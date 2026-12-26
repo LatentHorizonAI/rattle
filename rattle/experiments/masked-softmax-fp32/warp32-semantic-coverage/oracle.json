@@ -1,0 +1,1 @@
+{"commutative_nonassociative_symbolic_lanes": 32, "disjoint_pairs": 160, "exact_output_values": 16384, "exact_rational_cases": 512, "fp32_host_counterexample": {"butterfly": 1.0, "sequential": 0.0}, "native_gpu_execution": false, "partner_cases": 160, "reference_subgraphs": 5, "stage_leaf_membership_checks": 5120, "wrong_controls": 4}
