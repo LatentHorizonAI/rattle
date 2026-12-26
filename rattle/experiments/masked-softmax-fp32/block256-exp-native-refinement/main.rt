@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_native_exp_refinement.specs.Attention use floor_mul48_identity, interval_term_step, interval_square, reciprocal_grid_interval, digit_step, reciprocal_finish, range_ceil_guard, range_floor_upper, interval_tail18, cutoff_q48, cutoff_wrong_zero, endpoint_reversal, native_series18_refine, grid_square_refine, positive_after_squaring, product_upper_guard, term_upper_guard, series_upper_guard, reciprocal_digit_bound, exp_sentinel_reject, reduced_argument_box, native_exp_point_refine };
+#[total]
+pub fn main() -> u8 { 42 }
