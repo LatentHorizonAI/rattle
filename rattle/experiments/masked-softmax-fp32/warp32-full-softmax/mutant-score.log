@@ -1,0 +1,24 @@
+error: `score_ok` has goals that its tactic doesn't prove
+  --> mutant-score.rt:54:1
+   |
+54 | pub fn score_ok(w:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { w : ℕ; }
+      requires : ⟦w < 4294967296⟧ where w = args.w
+      ranges : { w : args.w < (2 ^ 64); }
+    goal returns, line 58 : ⟦result ≡ true → w % 2147483648 ≤ 1107296256⟧ where w = args.w, result = leb (args.w % 2147483648) 1107296257
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ (Prim.Native.Nat.◌%◌ known.args.w 2147483648) 1107296256`
+      -- at `Prim.Native.Nat.◌%◌ known.args.w 2147483648` = `1107296257`, `known.args.w` = `1107296257`, `native.Bool.leb (Prim.Native.Nat.◌%◌ known.args.w 2147483648) 1107296257` = `std.Bool.true`
+      -- `Prim.Native.Nat.◌/◌ known.args.w 2147483648` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.warp_direct.crate.needs use score_ok-returns-goal
+      pub score_ok-returns {𝓁} : score_ok-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      score_ok-returns known = grind_qf
+
+found 1 error

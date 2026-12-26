@@ -1,0 +1,23 @@
+{
+  "native_frames": 2091,
+  "accepted": 994,
+  "rejected": 1097,
+  "zero_mismatch": true,
+  "native_raw_sha256": "d758dae059ca7e044adb32220bdb5ee42a1732be1ae6b5eb97628b4cf9bf32b7",
+  "text_sha256": "0bbe2112de6dfe7a23bcbac7a0bcb0511757ae5d0f8427299ac2f671fe2c1b1b",
+  "cubin_sha256": "173a24ffa7c0a4be7fe283300da58b315b43bd48d370a77f1eaefbaa81d428d9",
+  "scaffold_sha256": "707c4c692cce9dbca4100d06e2391d8848d7dee63b085f1199820c393db30b34",
+  "numeric_rows": 48,
+  "numeric_components": 1536,
+  "proxy_variants": 4,
+  "numeric_raw_sha256": "256d7e538fd6079cc8e3f4b01af0df2980fe904b7f22220817242a25bb5b3f7f",
+  "error_maxima": {
+    "max_abs_p": 1.9737081680126778e-07,
+    "max_abs_vjp": 0.19341221201921144,
+    "max_scaled_vjp": 1.9016555121928544e-07,
+    "sum_p_error": 2.832548797737644e-07,
+    "sum_vjp_abs": 0.2500000596046448,
+    "sum_vjp_scaled": 2.3841863594498136e-07
+  },
+  "scope": "finite-domain CPU exact binary32 elementary ops and high-precision proxy with arbitrary diagnostic \u00b14 EX2 / \u00b12 RCP raw neighbors (not certified bounds or GPU behavior)"
+}
