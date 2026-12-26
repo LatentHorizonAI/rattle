@@ -1,0 +1,12 @@
+error: as printed, the two types first differ where one has `(m + 0)` (expected), right after `range_sum f start`, and the other has `m` (found)
+   --> Butterfly.antt:512:30
+    |
+512 | range_split f start m zero = sym (add-zero (range_sum f start m))
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `ℚ`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `◌+◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `range_sum f start (m + 0) ≡ range_sum f start m +q range_sum f (start + m) 0`, but this has type `range_sum f start m ≡ range_sum f start m +q 𝟘`
+      `range_sum f start m` is stuck on `m`
+
+found 1 error
