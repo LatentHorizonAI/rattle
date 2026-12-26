@@ -1,0 +1,34 @@
+{
+  "vendor_disasm_sha256": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+  "vendor_ptx_sha256": "01e1a469c64dd78d0f808c8038986fe51e242932f54708fc99429f370db9d698",
+  "text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "words": 88,
+  "shuffles": 24,
+  "barriers": [
+    336,
+    576,
+    704,
+    736,
+    1072,
+    1248
+  ],
+  "stores": [
+    320,
+    688,
+    1056
+  ],
+  "loads": [
+    352,
+    720,
+    1088
+  ],
+  "exact_address_checks": 256,
+  "exact_membership_checks": 65536,
+  "disjoint_stage_checks": 2048,
+  "rational_rows": 128,
+  "scalar_reduction_checks": 98304,
+  "abstract_phase_order_pairs": 12288,
+  "wrong_controls": 5,
+  "physical_gpu": false,
+  "native_fp32": false
+}
