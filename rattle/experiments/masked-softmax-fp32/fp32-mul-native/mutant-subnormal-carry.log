@@ -1,0 +1,40 @@
+error: `finish_subnormal` has goals that its tactic doesn't prove
+   --> mutant-subnormal-carry.rt:198:1
+    |
+198 | pub fn finish_subnormal(q:u64,s:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { q : ℕ; s : ℕ; }
+      requires : ⟦q ≤ 8388608 × s < 2⟧ where q = args.q, s = args.s
+      ranges : { q : args.q < (2 ^ 64); s : args.s < (2 ^ 64); }
+      if-q-eq8388608 : { is : args.q ≡ 8388608; }
+      -- no longer known: if-q-eq8388608
+      if-q-eq8388608 : { is : ¬ (args.q ≡ 8388608); }
+      -- no longer known: if-q-eq8388608
+      if-q-eq8388608 : { value : ℕ; branch :
+      | inl way
+        if-q-eq8388608 : { is : args.q ≡ 8388608; }
+        pack : { result : ℕ; ensures : ⟦value : result < 4294967296; result / 2147483648 ≡ s; (result / 8388608) % 256 ≡ e; result % 8388608 ≡ f⟧ where s = args.s, e = 0, f = 0, result = pack.result; range : pack.result < (2 ^ 64); }
+        value-is : if-q-eq8388608.value ≡ pack.result
+      | inr way
+        if-q-eq8388608 : { is : ¬ (args.q ≡ 8388608); }
+        pack-else-q-eq8388608 : { result : ℕ; ensures : ⟦value : result < 4294967296; result / 2147483648 ≡ s; (result / 8388608) % 256 ≡ e; result % 8388608 ≡ f⟧ where s = args.s, e = 0, f = args.q, result = pack-else-q-eq8388608.result; range : pack-else-q-eq8388608.result < (2 ^ 64); }
+        value-is : if-q-eq8388608.value ≡ pack-else-q-eq8388608.result
+      }
+      ranges-if-q-eq8388608 : { value : if-q-eq8388608.value < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 203 : ⟦q ≡ 8388608 → (result / 8388608) % 256 ≡ 1 × result % 8388608 ≡ 0⟧ where q = args.q, result = if-q-eq8388608.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.if-q-eq8388608.value 8388608) 256) 1`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.if-q-eq8388608.value 8388608) 256` = `0`, `Prim.Native.Nat.◌/◌ known.if-q-eq8388608.value 8388608` = `0`, `known.if-q-eq8388608.value`
+      -- = `0`, `known.args.q` = `8388608`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.if-q-eq8388608.value 8388608) 256` = `0`, `Prim.Native.Nat.◌%◌ known.if-q-eq8388608.value 8388608`
+      -- = `0`, `known.args.s` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_mul.crate.needs use finish_subnormal-returns-clause-unnamed-3-goal
+      pub finish_subnormal-returns-clause-unnamed-3 {𝓁} : finish_subnormal-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      finish_subnormal-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

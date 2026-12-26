@@ -1,0 +1,47 @@
+{
+  "scope": "native finite-input IEEE binary32 multiplication integer reference, RN ties-even, gradual underflow, signed output overflow infinity. Nonfinite input rejects. CPU x86 SSE independent hardware comparator, no GPU or arbitrary full IEEE theorem",
+  "local_contracts": 12,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "significand": 1,
+    "product": 1,
+    "tie-even": 1,
+    "sign": 1,
+    "normal-carry": 1,
+    "subnormal-carry": 1
+  },
+  "files": {
+    "f32_mul.rt": "ea4585399e87cc8a0ee3b1de2a3594fe35659f02d5657ab25fb77d255ae38d13",
+    "f32_mul.theorem": "ad39d9cf4516f7fcbab715e5e3406715e46ae0f92ca5b56a942bad3a8c31f858",
+    "f32_mul.typing": "3debc7e9e2eb27a893458aac3350fa81a62dc4a0570f034ed14f406e5ea4c2a8",
+    "f32_mul.elf": "d8e88370d8e0bf53a2d27e1d9b335e5a44adcfa4f9f8cdc42742703077bfe936",
+    "native_frames.json": "687d27fccea15726e49221502ede2fe3fe993b5037536bea426f7291eb2dee89",
+    "hardware_mul.c": "35f7205be8347f4ae9ee0609de48d6592b93a7708fd1e9d26c46a16686c3df7a",
+    "hardware_mul": "c1469810337a78d91c891459866e08c9278d05d498b07aa3f87c8351f8d93b0c",
+    "hardware_mul.disasm.txt": "dc2a474db7ed937a0b712f8772a6878527464f6eeb152c6339bf87ffb3a92587",
+    "hardware_inputs.bin": "39bf804abaa4b87559decc325f487731c1029fec0264ff7056303505629b773f",
+    "hardware_outputs.bin": "ec0af2439f7df7a0e742b56148d4703ec856ae16210e574da3e713d999b4765a"
+  },
+  "prior_grid_math_public_commit": "c503785102fde384902ac5ce2adbdc66047bcd0e",
+  "prior_grid_math_private_commit": "2af60046c9d43844b003237235bd0205e9f5a518",
+  "actual_final_oracle": {
+    "actual_native_frames": 6459,
+    "accepted": 5805,
+    "rejected": 654,
+    "finite_mul_pairs": 4914,
+    "hardware_mulss_pairs": 4914,
+    "mismatches": 0,
+    "output_zero": 866,
+    "output_negative_zero": 423,
+    "output_subnormal": 625,
+    "output_overflow_inf": 435,
+    "native_sha256": "687d27fccea15726e49221502ede2fe3fe993b5037536bea426f7291eb2dee89",
+    "hardware_input_sha256": "39bf804abaa4b87559decc325f487731c1029fec0264ff7056303505629b773f",
+    "hardware_output_sha256": "ec0af2439f7df7a0e742b56148d4703ec856ae16210e574da3e713d999b4765a",
+    "hardware_policy": "CPU x86 SSE binary32 round-to-nearest/ties-even, MXCSR FTZ and DAZ disabled, no fast math; finite input only"
+  },
+  "scope_limits": "12 local contracts do not state total arbitrary binary32 multiplication correctness; exact branch tables exercised dynamically, exact mathematical link from input words to exponent grid and full normalization remains open."
+}

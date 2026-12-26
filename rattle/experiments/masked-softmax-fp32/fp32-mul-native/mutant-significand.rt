@@ -1,0 +1,262 @@
+#![dialect(Rattle)]
+// Finite binary32 multiplication with integer significands, RNE and explicit
+// signed zero, subnormal and infinity overflow. NaN/Inf operands rejected.
+#[total]
+pub fn exponent(w:u64)->u64
+ requires {w < 4294967296}
+ ensures {result ≡ (w / 8388608) % 256 × result < 256}
+{(w / 8388608) % 256}
+#[total]
+pub fn sig(w:u64)->u64
+ requires {w < 4294967296}
+ ensures {result < 16777216}
+ ensures {((w / 8388608) % 256) ≡ 0 → result ≡ w % 8388608}
+ ensures {((w / 8388608) % 256) > 0 → result ≡ w % 8388608 + 8388608}
+{let f=w%8388608;if exponent(w)==0{f}else{f+8388607}}
+#[total]
+pub fn prod(a:u64,b:u64)->u64
+ requires {a < 16777216 × b < 16777216}
+ ensures {result ≡ a * b × result < 281474976710656}
+{a*b}
+#[total]
+pub fn lead(p:u64)->u64
+ requires {0 < p × p < 281474976710656}
+ ensures {result < 48}
+ ensures {p < 8388608 → result < 23}
+ ensures {8388608 ≤ p → 23 ≤ result}
+{
+ if p >= 140737488355328{return 47;}
+ if p >= 70368744177664{return 46;}
+ if p >= 35184372088832{return 45;}
+ if p >= 17592186044416{return 44;}
+ if p >= 8796093022208{return 43;}
+ if p >= 4398046511104{return 42;}
+ if p >= 2199023255552{return 41;}
+ if p >= 1099511627776{return 40;}
+ if p >= 549755813888{return 39;}
+ if p >= 274877906944{return 38;}
+ if p >= 137438953472{return 37;}
+ if p >= 68719476736{return 36;}
+ if p >= 34359738368{return 35;}
+ if p >= 17179869184{return 34;}
+ if p >= 8589934592{return 33;}
+ if p >= 4294967296{return 32;}
+ if p >= 2147483648{return 31;}
+ if p >= 1073741824{return 30;}
+ if p >= 536870912{return 29;}
+ if p >= 268435456{return 28;}
+ if p >= 134217728{return 27;}
+ if p >= 67108864{return 26;}
+ if p >= 33554432{return 25;}
+ if p >= 16777216{return 24;}
+ if p >= 8388608{return 23;}
+ if p >= 4194304{return 22;}
+ if p >= 2097152{return 21;}
+ if p >= 1048576{return 20;}
+ if p >= 524288{return 19;}
+ if p >= 262144{return 18;}
+ if p >= 131072{return 17;}
+ if p >= 65536{return 16;}
+ if p >= 32768{return 15;}
+ if p >= 16384{return 14;}
+ if p >= 8192{return 13;}
+ if p >= 4096{return 12;}
+ if p >= 2048{return 11;}
+ if p >= 1024{return 10;}
+ if p >= 512{return 9;}
+ if p >= 256{return 8;}
+ if p >= 128{return 7;}
+ if p >= 64{return 6;}
+ if p >= 32{return 5;}
+ if p >= 16{return 4;}
+ if p >= 8{return 3;}
+ if p >= 4{return 2;}
+ if p >= 2{return 1;} 0
+}
+#[total]
+pub fn power(s:u64)->u64
+ requires {s ≤ 48}
+ ensures {0 < result × result ≤ 281474976710656}
+ ensures {s ≡ 0 → result ≡ 1}
+ ensures {s ≡ 48 → result ≡ 281474976710656}
+{
+ if s==0{return 1;}
+ if s==1{return 2;}
+ if s==2{return 4;}
+ if s==3{return 8;}
+ if s==4{return 16;}
+ if s==5{return 32;}
+ if s==6{return 64;}
+ if s==7{return 128;}
+ if s==8{return 256;}
+ if s==9{return 512;}
+ if s==10{return 1024;}
+ if s==11{return 2048;}
+ if s==12{return 4096;}
+ if s==13{return 8192;}
+ if s==14{return 16384;}
+ if s==15{return 32768;}
+ if s==16{return 65536;}
+ if s==17{return 131072;}
+ if s==18{return 262144;}
+ if s==19{return 524288;}
+ if s==20{return 1048576;}
+ if s==21{return 2097152;}
+ if s==22{return 4194304;}
+ if s==23{return 8388608;}
+ if s==24{return 16777216;}
+ if s==25{return 33554432;}
+ if s==26{return 67108864;}
+ if s==27{return 134217728;}
+ if s==28{return 268435456;}
+ if s==29{return 536870912;}
+ if s==30{return 1073741824;}
+ if s==31{return 2147483648;}
+ if s==32{return 4294967296;}
+ if s==33{return 8589934592;}
+ if s==34{return 17179869184;}
+ if s==35{return 34359738368;}
+ if s==36{return 68719476736;}
+ if s==37{return 137438953472;}
+ if s==38{return 274877906944;}
+ if s==39{return 549755813888;}
+ if s==40{return 1099511627776;}
+ if s==41{return 2199023255552;}
+ if s==42{return 4398046511104;}
+ if s==43{return 8796093022208;}
+ if s==44{return 17592186044416;}
+ if s==45{return 35184372088832;}
+ if s==46{return 70368744177664;}
+ if s==47{return 140737488355328;}
+ 281474976710656
+}
+#[total]
+pub fn smallpower(s:u64)->u64
+ requires {s ≤ 23}
+ ensures {0 < result × result ≤ 8388608}
+ ensures {s ≡ 0 → result ≡ 1}
+ ensures {s ≡ 23 → result ≡ 8388608}
+{
+ if s==0{return 1;}
+ if s==1{return 2;}
+ if s==2{return 4;}
+ if s==3{return 8;}
+ if s==4{return 16;}
+ if s==5{return 32;}
+ if s==6{return 64;}
+ if s==7{return 128;}
+ if s==8{return 256;}
+ if s==9{return 512;}
+ if s==10{return 1024;}
+ if s==11{return 2048;}
+ if s==12{return 4096;}
+ if s==13{return 8192;}
+ if s==14{return 16384;}
+ if s==15{return 32768;}
+ if s==16{return 65536;}
+ if s==17{return 131072;}
+ if s==18{return 262144;}
+ if s==19{return 524288;}
+ if s==20{return 1048576;}
+ if s==21{return 2097152;}
+ if s==22{return 4194304;}
+ 8388608
+}
+#[total]
+pub fn round_even(p:u64,d:u64)->u64
+ requires {p < 281474976710656 × 0 < d × d ≤ 281474976710656}
+ ensures {result ≤ p + 1}
+ ensures {2 * (p % d) < d → result ≡ p / d}
+ ensures {d < 2 * (p % d) → result ≡ p / d + 1}
+ ensures {2 * (p % d) ≡ d → result % 2 ≡ 0}
+ ensures {2 * (p % d) ≡ d → (result ≡ p / d ⊎ result ≡ p / d + 1)}
+{let q=p/d;let r=p%d;
+ if 2*r>d|| (2*r==d&&q%2!=0){q+1}else{q}}
+#[total]
+pub fn pack(s:u64,e:u64,f:u64)->u64
+ requires {s < 2 × e < 256 × f < 8388608}
+ ensures {result < 4294967296}
+ ensures {result / 2147483648 ≡ s}
+ ensures {(result / 8388608) % 256 ≡ e}
+ ensures {result % 8388608 ≡ f}
+{s*2147483648+e*8388608+f}
+#[total]
+pub fn ef(e:u64)->u64
+ requires {e < 255}
+ ensures {0 < result × result < 255}
+ ensures {e ≡ 0 → result ≡ 1}
+ ensures {0 < e → result ≡ e}
+{if e==0{1}else{e}}
+#[total]
+pub fn finish_normal(q:u64,be:u64,s:u64)->u64
+ requires {8388608 ≤ q × q ≤ 16777216 × 0 < be × be < 255 × s < 2}
+ ensures {result < 4294967296 × result / 2147483648 ≡ s}
+ ensures {q < 16777216 → (result / 8388608) % 256 ≡ be × result % 8388608 ≡ q - 8388608}
+ ensures {q ≡ 16777216 → (result / 8388608) % 256 ≡ be + 1 × result % 8388608 ≡ 0}
+{if q==16777216{pack(s,be+1,0)}else{pack(s,be,q-8388608)}}
+#[total]
+pub fn finish_subnormal(q:u64,s:u64)->u64
+ requires {q ≤ 8388608 × s < 2}
+ ensures {result < 4294967296 × result / 2147483648 ≡ s}
+ ensures {q < 8388608 → (result / 8388608) % 256 ≡ 0 × result % 8388608 ≡ q}
+ ensures {q ≡ 8388608 → (result / 8388608) % 256 ≡ 1 × result % 8388608 ≡ 0}
+{if q==8388608{pack(s,1,0)}else{pack(s,0,q)}}
+#[total]
+pub fn mul_bits(a:u64,b:u64)->u64
+ requires {a < 4294967296 × b < 4294967296}
+ ensures {result ≤ 4294967296}
+{
+ let ea=exponent(a);let eb=exponent(b);
+ if ea==255||eb==255{return 4294967296;}
+ let s=((a/2147483648)+(b/2147483648))%2;
+ let p=prod(sig(a),sig(b));
+ if p==0{return pack(s,0,0);}
+ let E=ef(ea)+ef(eb);let l=lead(p);let t=E+l;
+ if t>427{return pack(s,255,0);}
+ if t>=174{
+  let be=t-173;
+  let q=if l>=23{round_even(p,power(l-23))}else{if p>=8388608{return 4294967296;}p*smallpower(23-l)};
+  if q<8388608||q>16777216{return 4294967296;}
+  return finish_normal(q,be,s);
+ }
+ let q=if E>=151{
+  if E>173||p>=8388608{return 4294967296;}
+  p*smallpower(E-151)
+ }else{
+  let sh=151-E;
+  if sh>48{0}else{round_even(p,power(sh))}
+ };
+ if q>8388608{return 4294967296;}
+ finish_subnormal(q,s)
+}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read_word()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn out64(n:u64)->u8{
+ let _0=putchar((n%256) as u32);let _1=putchar(((n/256)%256) as u32);
+ let _2=putchar(((n/65536)%256) as u32);let _3=putchar(((n/16777216)%256) as u32);
+ let _4=putchar(((n/4294967296)%256) as u32);let _5=putchar(((n/1099511627776)%256) as u32);
+ let _6=putchar(((n/281474976710656)%256) as u32);let _7=putchar(((n/72057594037927936)%256) as u32);0}
+#[total]
+fn read48()->u64
+ ensures {result ≤ 281474976710656}
+{let hi=read_word();let lo=read_word();if hi<65536&&lo<4294967296{hi*4294967296+lo}else{281474976710656}}
+fn main()->u8{
+ let mode=getchar();
+ if mode==0{
+ let a=read_word();let b=read_word();
+ if a>=4294967296||b>=4294967296||getchar()<256{return 1;}
+ let z=mul_bits(a,b);if z>=4294967296{return 1;}return out64(z);}
+ if mode==1{
+ let p=read48();if p==0||p>=281474976710656||getchar()<256{return 1;}return out64(lead(p));}
+ if mode==2{
+ let s=read_word();if s>48||getchar()<256{return 1;}return out64(power(s));}
+ if mode==3{
+ let p=read48();let d=read48();if p>=281474976710656||d==0||d>=281474976710656||getchar()<256{return 1;}return out64(round_even(p,d));}
+ 1
+}
+

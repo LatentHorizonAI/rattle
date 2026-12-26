@@ -1,0 +1,23 @@
+error: `prod` has goals that its tactic doesn't prove
+  --> mutant-product.rt:17:1
+   |
+17 | pub fn prod(a:u64,b:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      requires : ⟦a < 16777216 × b < 16777216⟧ where a = args.a, b = args.b
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); }
+    goal returns, line 20 : ⟦result ≡ a * b × result < 281474976710656⟧ where a = args.a, b = args.b, result = args.a + args.b
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ known.args.a known.args.b) (Prim.Native.Nat.◌*◌ known.args.a known.args.b)`
+      -- at `Prim.Native.Nat.◌*◌ known.args.a known.args.b` = `0`, `known.args.a` = `1`, `known.args.b` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_mul.crate.needs use prod-returns-goal
+      pub prod-returns {𝓁} : prod-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prod-returns known = grind_qf
+
+found 1 error

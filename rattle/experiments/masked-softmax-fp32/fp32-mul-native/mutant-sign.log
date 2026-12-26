@@ -1,0 +1,25 @@
+error: `pack` has goals that its tactic doesn't prove
+   --> mutant-sign.rt:176:1
+    |
+176 | pub fn pack(s:u64,e:u64,f:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { s : ℕ; e : ℕ; f : ℕ; }
+      requires : ⟦s < 2 × e < 256 × f < 8388608⟧ where s = args.s, e = args.e, f = args.f
+      ranges : { s : args.s < (2 ^ 64); e : args.e < (2 ^ 64); f : args.f < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 182 : ⟦result / 2147483648 ≡ s⟧ where s = args.s, result = (((1 - args.s) * 2147483648) + (args.e * 8388608)) + args.f
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.f32_mul.contracts.pack-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.s known.args.e known.args.f (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌-◌ 1 known.args.s) 2147483648) (Prim.Native.Nat.◌*◌ known.args.e 8388608)) known.args.f)`
+      -- at `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌-◌ 1 known.args.s) 2147483648) (Prim.Native.Nat.◌*◌ known.args.e 8388608)) known.args.f) 2147483648`
+      -- = `1`, `Prim.Native.Nat.◌-◌ 1 known.args.s` = `1`, `known.args.s` = `0`, `known.args.e` = `0`, `known.args.f` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌-◌ 1 known.args.s) 2147483648) (Prim.Native.Nat.◌*◌ known.args.e 8388608)) known.args.f) 2147483648`
+      -- = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_mul.crate.needs use pack-returns-clause-unnamed-2-goal
+      pub pack-returns-clause-unnamed-2 {𝓁} : pack-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      pack-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

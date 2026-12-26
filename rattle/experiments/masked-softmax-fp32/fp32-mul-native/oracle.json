@@ -1,0 +1,16 @@
+{
+  "actual_native_frames": 6459,
+  "accepted": 5805,
+  "rejected": 654,
+  "finite_mul_pairs": 4914,
+  "hardware_mulss_pairs": 4914,
+  "mismatches": 0,
+  "output_zero": 866,
+  "output_negative_zero": 423,
+  "output_subnormal": 625,
+  "output_overflow_inf": 435,
+  "native_sha256": "687d27fccea15726e49221502ede2fe3fe993b5037536bea426f7291eb2dee89",
+  "hardware_input_sha256": "39bf804abaa4b87559decc325f487731c1029fec0264ff7056303505629b773f",
+  "hardware_output_sha256": "ec0af2439f7df7a0e742b56148d4703ec856ae16210e574da3e713d999b4765a",
+  "hardware_policy": "CPU x86 SSE binary32 round-to-nearest/ties-even, MXCSR FTZ and DAZ disabled, no fast math; finite input only"
+}
