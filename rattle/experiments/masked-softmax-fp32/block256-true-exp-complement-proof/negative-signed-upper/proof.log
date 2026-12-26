@@ -1,0 +1,10 @@
+error: as printed, the two types first differ where one has `signed_lo l u g` (expected), at the start, and the other has `(elim (≤_dec 𝟘 g) as (λ x. ℚ) [ inl h ↦ g * l | inr h ↦ g * u ])`
+    --> negative-signed-upper/Attention.antt:2307:26
+     |
+2307 |     elim (≤_dec 𝟘 g) as (λ choice.
+     |                          ^^^^^^^^^
+      (found)
+      the `as` motive at the scrutinee gives `(elim (≤_dec 𝟘 g) as (λ x. ℚ) [ inl h ↦ g * l | inr h ↦ g * u ]) ≤ g * p × g * p ≤ (elim (≤_dec 𝟘 g) as (λ x. ℚ) [ inl h ↦ g * u | inr h ↦ g * l ])`
+      but `signed_lo l u g ≤ g * p × g * p ≤ signed_hi l u g` is expected
+
+found 1 error
