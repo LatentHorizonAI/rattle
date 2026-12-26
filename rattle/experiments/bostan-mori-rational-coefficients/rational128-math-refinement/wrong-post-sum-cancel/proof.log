@@ -1,0 +1,17 @@
+error: expected type `add_den d e g ≡ post_den d e g h * h`, but this has type `d / g * e ≡ d / g * (e / h) * h`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-post-sum-cancel/Field.antt:675:5
+    |
+675 |     ap (λ t. (d / g) * t) (exact_division h e he)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (d / g * e) (d / g * e * h)` (expected) and `Path ℕ (d / g * e) (d / g * (e / h) * h)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind`; it opens a truncated hypothesis `h` only if `hlevel` proves that the goal is a proposition, so list a lemma that ends in `IsProp`, or write `∥∥₁_rec (hlevel L) grind_qf h`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-post-sum-cancel/Field.antt:690:5
+    |
+690 |     grind_qf m
+    |     ^^^^^^^^^^
+      `grind_qf` finds no proof, but the goal may hold: it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `◌∣◌ h e`, `◌∣◌ g d`. By the other facts alone, the goal fails, where it asks for `0 < post_den d e g h`, at `d / g * e` = `0`, `d / g` = `2`, `d` = `4`, `e` = `3`, `g` = `2`, `h` = `2`, `e / h` = `2`,
+        `d / g * (e / h)` = `3`, `d % g` = `1`, `g * (d / g)` = `3`, `h * (e / h)` = `3`, `e % h` = `0`
+
+found 2 errors
