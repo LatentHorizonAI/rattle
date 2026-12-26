@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.f257_formal_series.specs.Field use degree_driver_correct, degree_cap_preserved, size_invariant, counted_driver_value, binary_driver_bound, exact_binary_band, exact_terminal, no_earlier_terminal, counted_alt_value, counted_alt_count, degree_unit };
+#[total]
+pub fn main() -> u8 { 42 }
