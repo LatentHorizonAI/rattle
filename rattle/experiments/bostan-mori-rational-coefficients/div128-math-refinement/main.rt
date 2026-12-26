@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.f257_formal_series.specs.Field use div_exists, division_unique, scan_correct, bit_low, bit_high, wide_borrow_matches, wide_extra_requires_subtract, gcd_spec, gcd_unique, gcd_step_reverse, gcd_terminates, native128_gcd_correct, gcd_terminal_counterexample, reduced_ratio, gcd_reduced_coprime, canonical_zero_ratio, zero_divisor_reject };
+#[total]
+pub fn main() -> u8 { 42 }
