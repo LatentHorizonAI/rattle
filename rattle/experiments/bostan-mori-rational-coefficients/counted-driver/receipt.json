@@ -1,0 +1,51 @@
+{
+  "base_theorem": "553260dfba8e4aa6464256d9b7787b1069738c9143bd084ada9b0bfbd380f976",
+  "base_typing": "206e2c6f4c3b84e3f51638efecebdd035b6813aa05e30b1d1d3d431949cf68e4",
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "foreign_axioms_file": false,
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "mutants": {
+    "underestimate-cap": {
+      "source_sha256": "5b9a387092d478090a38300a0a281cc09b00c8c6013865f95f2353d1b948f0fe",
+      "theorem_rc": 1
+    },
+    "wrong-projection-cost": {
+      "source_sha256": "923958c474692a7dfdde0d44c005bd1680884ebf3c002d668e44fe113b20ee3b",
+      "theorem_rc": 1
+    },
+    "wrong-term-count": {
+      "source_sha256": "c367d533f7363ed3a43fc10c7c40c2e8b7e59aeafd2f7b29ffe220266b292398",
+      "theorem_rc": 1
+    },
+    "zero-count-positive": {
+      "source_sha256": "97b6ab1f883626f32f0cf06481aa54c814a03db76e546231b3989a2d15f792c4",
+      "theorem_rc": 1
+    }
+  },
+  "native_constant_smoke": true,
+  "native_exit": 42,
+  "oracle": {
+    "index_cases": 533,
+    "large_additions": 361925,
+    "large_multiplication_terms": 508229,
+    "large_periodic_cases": 21,
+    "large_steps": 24384,
+    "native_runtime": false,
+    "small_additions": 49358,
+    "small_cases": 240,
+    "small_multiplication_terms": 60052,
+    "small_steps": 1210,
+    "terminal_checks": 2129,
+    "wrong_controls": 4
+  },
+  "positive_rc": [
+    0,
+    0,
+    0
+  ],
+  "prior_source": "4266eba81d4d9a021025ec974c9f3afa0b4b6aa018ff04c975341496e77f22f0",
+  "source": "bafdeefdd10861f29a5391498f2bbbf1451d53f22f24ff9b0b5bfbe9ab66bcdf",
+  "theorem": "a4b9d0b640abd83796466b8c75c0d8f66b198ea4674d68c59b15ab9a44a5bfce",
+  "typing": "9b6780b64abca71053cd89b3fd94e7b93c05c6f06a489b7009c663db474055e8",
+  "verdict_elf": "91ecf63b117c24eb1bd03483a9cf7be93b6a0307967e30f43ec137d073adab29"
+}
