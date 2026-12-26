@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.finite32_div_math.specs.Rne use div_global_nearest, div_half_ulp, div_exact, div_tie_even, quotient_rne_error, quotient_lead, normal_div_bounds, subnormal_div_bounds, division_underflow_zero, quotient_top_midpoint, reciprocal_approx_bound, rb_hi_branch, rb_same_down, rb_hi_down, rb_lo_branch, rb_lo_down, native_scale_hi, native_scale_lo, t128_round_zero, t128_round_one, below_t128_zero, premature_underflow_control, native_normal_quotient_bounds, native_subnormal_quotient_bounds, even_shift_half, quotient_recovers_numerator, native_normal_grid_scale, native_overflow_units, normalized_t128_bound, normalized_normal_width, normalized_sub_width, native_finish_no_sentinel, native_t128_not_always_zero, finite_div_common_no_sentinel, unsupported_nonfinite_a, unsupported_nonfinite_b, guarded_div_no_sentinel, guarded_zero_den, quotient_signed_zero_fields };
+#[total]
+pub fn main() -> u8 { 42 }
