@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `𝟘 + abs_probability_radius w S T d D` (expected), right after `Diff q (inv S * w) (em +`
+   --> omit-rcp-budget/Attention.antt:920:5
+    |
+920 |     diff_chain q (inv T * v) (inv S * w) (em + v * er) (abs_probability_radius w S T d D)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `v * er + abs_probability_radius w S T d D` (found)
+      computed as far as they go, the two types first differ where one has `0 // 1 + inv T * (d + inv S * w * D)` (expected) and the other has `v * er + inv T * (d + inv S * w * D)` (found)
+      `inv`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Diff q (inv S * w) (em + 𝟘 + abs_probability_radius w S T d D)`, but this has type `Diff q (inv S * w) (em + v * er + abs_probability_radius w S T d D)`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 1 error
