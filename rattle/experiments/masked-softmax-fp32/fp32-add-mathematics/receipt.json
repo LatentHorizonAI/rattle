@@ -1,0 +1,90 @@
+{
+  "scope": "finite Binary32 add/sub mathematical far exponent gap and exact aligned signed arithmetic, near-grid/overflow contracts; no native compiled-body full equivalence, device execution, IEEE exception flags or deployment",
+  "compiler_seed": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "core_typing": "d6afaec8105f119929ec4d72fa8a321235dc17314cfe454a49a630788871c5a1",
+  "positive_rc": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "main": 42
+  },
+  "native_constant_42": true,
+  "foreign_axioms": [],
+  "artifacts": {
+    "Rne.antt": "81a01a75dc2ab0451d2f31a3494fc5f3a9e60c6ebfc1d4c01fdeeb465c5537f9",
+    "main.rt": "d990978943c1e8c2e0d08c9f50dc3ba061ed87e5bec2311004fb93d9a1c8f845",
+    "main.theorem": "e20003fe63b908c708d0cfd328db69505decfbb04626c2b584106740b4b55823",
+    "main.typing": "0f9bfba3801718285fdaaaccb264859b7dfa8de34d76165785ed4a96478658fd",
+    "main.elf": "ad7ada5652d5b15799388ca44bf54bf4ba328e743de4d5d1e4105176e8523ccf",
+    "proof5.log": "2a5a6d4c7e6e9475dd75e6b2cec8c65a18860583e823e98fb2f42337bde6e27a"
+  },
+  "mutants": {
+    "gap25": {
+      "rc": 1,
+      "source_sha256": "896df89021e02d6ad69ce7677321e34eba7cd3310da683d5436ad34989ae8ad0",
+      "original_diagnostic_sha256": "9728094d061fddb1478585440c9805c8093b7990b8b6f35e37e0760153cd4296"
+    },
+    "full-predecessor-gap": {
+      "rc": 1,
+      "source_sha256": "cb7abd7005c33a9bc92ad568d864abbfba0ceacf9caab0b63a52eea1977cef39",
+      "original_diagnostic_sha256": "3cc7c64f446941275924a4251c6ff99f0132341922b99438aba53b85d48d8716"
+    },
+    "wrong-normal-grid": {
+      "rc": 1,
+      "source_sha256": "ab8e2103ba78e62153d8b4d587203b356dc72051c6496a628a1690313f791060",
+      "original_diagnostic_sha256": "95d9892daeae2d52fd7194dfa8e6bf3910da56e212c33f14b105bd4a7c0363dc"
+    },
+    "wrong-sub-direction": {
+      "rc": 1,
+      "source_sha256": "857d5e39b0a1d1905a984a7a8f32eee0504257a8ba00f35980658cbad561ee38",
+      "original_diagnostic_sha256": "f8b96ca068edb21ff4045dd619ab17a79539b5e3d7cd25db6635c59f8d47b24a"
+    },
+    "wrong-cancel-sign": {
+      "rc": 1,
+      "source_sha256": "5155cbd394737a0e1ca19a0a190a31c1527af6d937b74486b32951b3171a6791",
+      "original_diagnostic_sha256": "f21886443dd5ea685e6a556d7f5442478ba158c7c60138c907e495b8ad45122f"
+    },
+    "wrong-d24-tie": {
+      "rc": 1,
+      "source_sha256": "fa6286656251d0f774763e3eca837443f5361888d7dffbdffe251198ee428ab3",
+      "original_diagnostic_sha256": "11b74299dd028c66e3f50275f5aade72312f6b7ed13ed60b611800312014b0f4"
+    }
+  },
+  "oracle": {
+    "pairs": 88736,
+    "operations": 177472,
+    "optimized_checks": 177472,
+    "finite": 176326,
+    "rejected": 1146,
+    "far_native": 118820,
+    "far_stronger": 136488,
+    "gap24": 4876,
+    "gap25": 4856,
+    "gap26": 4902,
+    "zeros": 2,
+    "negative_zero": 0,
+    "subnormal": 9,
+    "overflow": 2
+  },
+  "source_oracle": {
+    "source_sha256": "5208c33954aff87dd71d273af2529ffb57905815f9d24cb303b5eb8c6a71840d",
+    "lead_rows": 55,
+    "power_rows": 57,
+    "smallpower_rows": 32,
+    "branch_checks": 15,
+    "Fraction_operations": 4096,
+    "cutoffs_tested": [
+      31,
+      25
+    ],
+    "exact_bad_gap24_and_gap25": true,
+    "physical_gpu": false
+  },
+  "peer_native_public": "ee9516ab5c386e26bdabb2ef00ce586502ab8cec",
+  "prior_mul_math_public": "5638925ddea1c15135c0b80f3faf70603e2d8d5c",
+  "actual_cutoff": "d>31",
+  "proven_stronger_cutoff": "d>25",
+  "deployed_stronger_cutoff": false
+}
