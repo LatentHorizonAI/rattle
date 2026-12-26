@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.softmax_sharp_error.specs.Attention use coord_mean_error, coord_no_worse, sharp_final, sharp_no_worse, complement_probability, complement_rcp_probability };
+#[total]
+pub fn main() -> u8 { 42 }
+
