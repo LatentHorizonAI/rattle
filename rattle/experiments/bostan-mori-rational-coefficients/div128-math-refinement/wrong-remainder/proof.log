@@ -1,0 +1,8 @@
+error: expected type `Division (b * r + x) d (step_q b d r x) (step_r b d r x)`, but this has type `Division (b * r + x) d ((b * r + x) / d) ((b * r + x) % d)`
+  --> <workspace>/div128-math-v2.0O6ViY/wrong-remainder/Field.antt:54:104
+   |
+54 |     (next_digit_bound b d r x hd h.1 hx,division_step b p d q r x (step_q b d r x) (step_r b d r x) h (div_exists (b * r + x) d hd))
+   |                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `(b * r + x) / d` (expected) and the other has `(b * r + x) % d` (found)
+
+found 1 error
