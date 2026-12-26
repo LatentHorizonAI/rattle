@@ -1,0 +1,79 @@
+error: `a+b` is not in scope: it was read as one name; if the `+` in it belongs to the operator in scope, write `a + b`
+  --> Field.antt:15:39
+   |
+15 | canonical_add a b = grind_qf (mod-lt (a+b) {m = 257} grind_qf)
+   |                                       ^^^
+
+error: `a*b` is not in scope: it was read as one name; if the `*` in it belongs to the operator in scope, write `a * b`
+  --> Field.antt:17:39
+   |
+17 | canonical_mul a b = grind_qf (mod-lt (a*b) {m = 257} grind_qf)
+   |                                       ^^^
+
+error: `a+257-b` is not in scope: it was read as one name; if the signs in it are the operators in scope, write `a + 257 - b`
+  --> Field.antt:19:39
+   |
+19 | canonical_sub a b = grind_qf (mod-lt (a+257-b) {m = 257} grind_qf)
+   |                                       ^^^^^^^
+
+error: `a+b` is not in scope: it was read as one name; if the `+` in it belongs to the operator in scope, write `a + b`
+  --> Field.antt:26:33
+   |
+26 | add_assocF a b c = mod-add-mod (a+b) 257 c ∙ ap (λ t. t % 257) (add_assoc a b c) ∙ sym (add-mod-mod a (b+c) 257)
+   |                                 ^^^
+
+error: `b+c` is not in scope
+  --> Field.antt:26:104
+   |
+26 | add_assocF a b c = mod-add-mod (a+b) 257 c ∙ ap (λ t. t % 257) (add_assoc a b c) ∙ sym (add-mod-mod a (b+c) 257)
+   |                                                                                                        ^^^
+
+error: `a*b` is not in scope: it was read as one name; if the `*` in it belongs to the operator in scope, write `a * b`
+  --> Field.antt:29:19
+   |
+29 |     let aa : c * (a*b) ≡ a*(b*c) = grind_qf in
+   |                   ^^^
+
+error: `b*c` is not in scope
+  --> Field.antt:29:29
+   |
+29 |     let aa : c * (a*b) ≡ a*(b*c) = grind_qf in
+   |                             ^^^
+
+error: `a*` is not in scope: it was read as one name; if the `*` in it belongs to the operator in scope, write `a *`
+  --> Field.antt:36:14
+   |
+36 |     let aa : a*(b+c) ≡ a*b+a*c = grind_qf in
+   |              ^^
+
+error: `a*b+a*c` is not in scope
+  --> Field.antt:36:24
+   |
+36 |     let aa : a*(b+c) ≡ a*b+a*c = grind_qf in
+   |                        ^^^^^^^
+
+error: `mod-add` is not in scope
+  --> Field.antt:39:7
+   |
+39 |     ∙ mod-add (a*b) (a*c) 257
+   |       ^^^^^^^
+
+error: `a*c` is not in scope
+  --> Field.antt:39:22
+   |
+39 |     ∙ mod-add (a*b) (a*c) 257
+   |                      ^^^
+
+error: `257-a` is not in scope: it was read as one name; if the `-` in it belongs to the operator in scope, write `257 - a`
+  --> Field.antt:48:49
+   |
+48 | additive_inverse a h = grind_qf (add-mod-mod a (257-a) 257)
+   |                                                 ^^^^^
+
+error: `.1` projects from a `×` type or a record, but this has type `1 ≤ (canonical_inverse a lo hi).0`
+   --> Field.antt:588:31
+    |
+588 |     let one = mul_commF i a ∙ inv.1.1.1 in
+    |                               ^^^^^^^
+
+found 13 errors
