@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> mutant-writer-shift.antt:1456:23
+     |
+1456 | writer_geometry t h = grind_qf
+     |                       ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `actual_writer t ≡ write_offset t`, at `t / 32` = `1`, `t` = `32`, `t % 32` = `0`
+
+found 1 error
