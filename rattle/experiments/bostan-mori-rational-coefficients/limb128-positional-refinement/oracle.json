@@ -1,0 +1,1 @@
+{"cases":1120,"radices":["2","3","10","257","65536","4294967296","18446744073709551616"],"limb_add_sub_steps":34860,"schoolbook_products":94885,"overflow":1289,"underflow":929,"zero_cancellation":261,"maxBits":1025,"negative_controls":6}
