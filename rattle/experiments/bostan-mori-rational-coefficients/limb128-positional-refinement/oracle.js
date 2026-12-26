@@ -1,0 +1,11 @@
+console.log(JSON.stringify((function(){
+let seed=0x326a58dfn;const rng=()=>{seed=(1664525n*seed+1013904223n)&0xffffffffn;return seed};const val=(a,b)=>a.reduceRight((v,d)=>v*b+d,0n);const pow=(b,n)=>b**BigInt(n);const digits=(x,b,n)=>Array.from({length:n},()=>{const t=x%b;x/=b;return t});const assert=(p)=>{if(!p)throw Error("assert")};
+let cases=0,steps=0,prods=0,overflow=0,underflow=0,zeros=0,maxBits=0,radices=[2n,3n,10n,257n,65536n,4294967296n,18446744073709551616n];
+function sample(b){return ((rng()<<32n)|rng())%b}
+function add(a,d,b,cin){let c=cin,r=[];for(let i=0;i<a.length;i++){const x=a[i]+d[i]+c,carry=x>=b?1n:0n,y=x-b*carry;assert(y>=0n&&y<b&&x===y+b*carry);r.push(y);c=carry;steps++}return [r,c]}
+function sub(a,d,b,bin){let c=bin,r=[];for(let i=0;i<a.length;i++){const x=a[i],y=d[i]+c,k=x<y?1n:0n,o=x+b*k-y;assert(o>=0n&&o<b&&x+b*k===y+o);r.push(o);c=k;steps++}return[r,c]}
+function multiply(a,d,b){let c=Array(a.length+d.length).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<d.length;j++){c[i+j]+=a[i]*d[j];prods++}let carry=0n,r=[];for(let x of c){let y=x+carry,o=y%b;carry=y/b;r.push(o);assert(y===o+b*carry&&o<b)}assert(carry===0n);return r}
+for(let b of radices)for(let k=0;k<160;k++){let n=k%17;let a=Array.from({length:n},()=>sample(b)),d=Array.from({length:n},()=>sample(b));if(k%8===0)a.fill(b-1n);if(k%11===0)d.fill(0n);if(k%19===0)d=a.slice();let A=val(a,b),D=val(d,b),P=pow(b,n),bit=Number(P.toString(2).length);maxBits=Math.max(maxBits,bit);assert(A<P&&D<P);for(let c of [0n,1n]){let [r,k]=add(a,d,b,c);assert(A+D+c===val(r,b)+P*k);assert((A+D+c>=P)===(k===1n));overflow+=Number(k);let [s,j]=sub(a,d,b,c);assert(A+P*j===D+c+val(s,b));assert((A<D+c)===(j===1n));underflow+=Number(j)}const q=multiply(a,d,b);assert(val(q,b)===A*D&&A*D<P*P);let negative=A<D,mag=negative?D-A:A-D;assert(mag!==0n||!negative);zeros+=Number(mag===0n);cases++}
+assert(val([1n,2n],10n)===21n);assert(val([0n],2n)+2n!==val([1n],2n));assert(val([1n],10n)+10n!==val([3n],10n)+val([9n],10n));assert(val([8n,1n],10n)!==9n*2n+10n);assert(!(0n>0n));assert(99n*99n<10000n&&99n*99n>=1000n);
+return {cases,radices:radices.map(String),limb_add_sub_steps:steps,schoolbook_products:prods,overflow,underflow,zero_cancellation:zeros,maxBits,negative_controls:6};
+})()))
