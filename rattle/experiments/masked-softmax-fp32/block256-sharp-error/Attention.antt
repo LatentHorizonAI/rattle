@@ -1,0 +1,1156 @@
+-- SPDX-License-Identifier: Apache-2.0
+from std.Logic use inl, inr, ◌⊎◌
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌ as ◌+n◌, max as maxn
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from native.Rat use ℚ, 𝟘, 𝟙, ◌+◌, ◌*◌, neg, inv, ◌<◌, ◌≤◌, add-zero, add-neg, add_comm, add_assoc, mul_assoc, mul_comm, mul-add, mul-zero, mul-one, zero-mul, ind₂, ind₃, ℚ_set, sound, computes, ≤_refl, add_mono, total, <_of_<_of_≤, mul-inv_of_pos, inv-pos, mul-pos, mul_nonneg, ≤_trans, ind, ≤_dec, nat, nat-add, nat-suc
+
+abbrev pub sum : List ℚ → ℚ
+sum [] = 𝟘
+sum (x ∷ xs) = x + sum xs
+
+abbrev pub scale : ℚ → List ℚ → List ℚ
+scale k [] = []
+scale k (x ∷ xs) = (k * x) ∷ scale k xs
+
+pub sum_scale : (k : ℚ) (xs : List ℚ) → sum (scale k xs) ≡ k * sum xs
+sum_scale k [] = sym (mul-zero k)
+sum_scale k (x ∷ xs) =
+  ap (λ t. k * x + t) (sum_scale k xs) ∙ sym (mul-add k x (sum xs))
+
+abbrev pub Nonnegative : List ℚ → Type 0
+Nonnegative [] = Unit {0}
+Nonnegative (x ∷ xs) = 𝟘 ≤ x × Nonnegative xs
+
+abbrev pub Positive : List ℚ → Type 0
+Positive [] = Unit {0}
+Positive (x ∷ xs) = 𝟘 < x × Positive xs
+
+pub add_nonnegative : (x y : ℚ) → 𝟘 ≤ x → 𝟘 ≤ y → 𝟘 ≤ x + y
+add_nonnegative x y hx hy =
+  let h = add_mono 𝟘 x y hx in
+  native.Rat.≤_trans 𝟘 y (x + y) hy (subst (λ t. t ≤ x + y) (add_comm 𝟘 y ∙ add-zero y) h)
+
+pub positive_nonnegative : (xs : List ℚ) → Positive xs → Nonnegative xs
+positive_nonnegative [] h = tt
+positive_nonnegative (x ∷ xs) h = (total x 𝟘 h.0, positive_nonnegative xs h.1)
+
+pub sum_nonnegative : (xs : List ℚ) → Nonnegative xs → 𝟘 ≤ sum xs
+sum_nonnegative [] h = ≤_refl 𝟘
+sum_nonnegative (x ∷ xs) h = add_nonnegative x (sum xs) h.0 (sum_nonnegative xs h.1)
+
+pub denominator_positive : (x : ℚ) (xs : List ℚ) → Positive (x ∷ xs) → 𝟘 < sum (x ∷ xs)
+denominator_positive x xs h =
+  <_of_<_of_≤ 𝟘 x (x + sum xs) h.0
+    (subst (λ t. t ≤ x + sum xs) (add_comm 𝟘 x ∙ add-zero x)
+      (subst (λ t. 𝟘 + x ≤ t) (add_comm (sum xs) x)
+        (add_mono 𝟘 (sum xs) x (sum_nonnegative xs (positive_nonnegative xs h.1)))))
+
+abbrev pub normalize : List ℚ → List ℚ
+normalize xs = scale (inv (sum xs)) xs
+
+pub normalize_sum : (x : ℚ) (xs : List ℚ) → Positive (x ∷ xs) → sum (normalize (x ∷ xs)) ≡ 𝟙
+normalize_sum x xs h =
+  sum_scale (inv (sum (x ∷ xs))) (x ∷ xs)
+  ∙ mul_comm (inv (sum (x ∷ xs))) (sum (x ∷ xs))
+  ∙ mul-inv_of_pos (sum (x ∷ xs)) (denominator_positive x xs h)
+
+-- Each observation is already paired with one log-weight tangent / upstream gradient.
+abbrev pub Row : Type 0
+Row = ℚ × ℚ
+abbrev pub weights : List Row → List ℚ
+weights [] = []
+weights ((w,d) ∷ xs) = w ∷ weights xs
+
+abbrev pub weighted : List Row → ℚ
+weighted [] = 𝟘
+weighted ((w,d) ∷ xs) = w * d + weighted xs
+
+abbrev pub centered : ℚ → List Row → List ℚ
+centered c [] = []
+centered c ((w,d) ∷ xs) = (w * (d + neg c)) ∷ centered c xs
+
+pub algebra_center : (w d c : ℚ) → w * (d + neg c) ≡ w * d + neg (c * w)
+unfolding computes
+algebra_center = ind₃ (λ w d c. ℚ_set _ _) λ w d c. sound omega
+
+pub algebra_sum : (a b c : ℚ) → (a + neg b) + c ≡ (a + c) + neg b
+unfolding computes
+algebra_sum = ind₃ (λ a b c. ℚ_set _ _) λ a b c. sound omega
+
+pub neg_dist : (a b : ℚ) → neg (a + b) ≡ neg a + neg b
+unfolding computes
+neg_dist = ind₂ (λ a b. ℚ_set _ _) λ a b. sound omega
+
+pub neg_zero : neg 𝟘 ≡ 𝟘
+unfolding computes
+neg_zero = sound omega
+
+pub center_sum : (c : ℚ) (xs : List Row) → sum (centered c xs) ≡ weighted xs + neg (c * sum (weights xs))
+center_sum c [] =
+  sym (ap (λ t. 𝟘 + neg t) (mul-zero c) ∙
+    (native.Rat.add_comm 𝟘 (neg 𝟘) ∙ add-zero (neg 𝟘)) ∙ neg_zero)
+center_sum c ((w,d) ∷ xs) =
+  ap (λ t. w * (d + neg c) + t) (center_sum c xs)
+  ∙ ap (λ t. t + (weighted xs + neg (c * sum (weights xs)))) (algebra_center w d c)
+  ∙ sym (add_assoc (w * d + neg (c * w)) (weighted xs) (neg (c * sum (weights xs))))
+  ∙ ap (λ t. t + neg (c * sum (weights xs))) (algebra_sum (w * d) (c * w) (weighted xs))
+  ∙ add_assoc (w * d + weighted xs) (neg (c * w)) (neg (c * sum (weights xs)))
+  ∙ ap (λ t. w * d + weighted xs + t) (sym (neg_dist (c * w) (c * sum (weights xs))) ∙ ap neg (sym (mul-add c w (sum (weights xs)))))
+
+abbrev pub vjp : List Row → List ℚ
+vjp xs = centered (weighted xs) xs
+
+pub vjp_zero : (xs : List Row) → sum (weights xs) ≡ 𝟙 → sum (vjp xs) ≡ 𝟘
+vjp_zero xs h =
+  center_sum (weighted xs) xs
+  ∙ ap (λ t. weighted xs + neg ((weighted xs) * t)) h
+  ∙ ap (λ t. weighted xs + neg t) (mul-one (weighted xs))
+  ∙ add-neg (weighted xs)
+
+abbrev pub rescale_rows : ℚ → List Row → List Row
+rescale_rows k [] = []
+rescale_rows k ((w,d) ∷ xs) = ((k * w,d) ∷ rescale_rows k xs)
+
+pub weights_rescale : (k : ℚ) (xs : List Row) → weights (rescale_rows k xs) ≡ scale k (weights xs)
+weights_rescale k [] = refl
+weights_rescale k ((w,d) ∷ xs) = ap (λ t. (k * w) ∷ t) (weights_rescale k xs)
+
+pub weighted_rescale : (k : ℚ) (xs : List Row) → weighted (rescale_rows k xs) ≡ k * weighted xs
+weighted_rescale k [] = sym (mul-zero k)
+weighted_rescale k ((w,d) ∷ xs) =
+  ap (λ t. (k * w) * d + t) (weighted_rescale k xs)
+  ∙ ap (λ t. t + k * weighted xs) (mul_assoc k w d)
+  ∙ sym (mul-add k (w * d) (weighted xs))
+
+abbrev pub normalized_rows : List Row → List Row
+normalized_rows xs = rescale_rows (inv (sum (weights xs))) xs
+
+pub row_normalization : (r : Row) (xs : List Row) → Positive (weights (r ∷ xs)) → sum (weights (normalized_rows (r ∷ xs))) ≡ 𝟙
+row_normalization (w,d) xs h =
+  ap sum (weights_rescale (inv (sum (weights ((w,d) ∷ xs)))) ((w,d) ∷ xs))
+  ∙ normalize_sum w (weights xs) h
+
+pub normalized_vjp_zero : (r : Row) (xs : List Row) → Positive (weights (r ∷ xs)) → sum (vjp (normalized_rows (r ∷ xs))) ≡ 𝟘
+normalized_vjp_zero r xs h = vjp_zero (normalized_rows (r ∷ xs)) (row_normalization r xs h)
+
+abbrev pub shift_rows : ℚ → List Row → List Row
+shift_rows k [] = []
+shift_rows k ((w,d) ∷ xs) = ((w,d + k) ∷ shift_rows k xs)
+
+pub shift_weights : (k : ℚ) (xs : List Row) → weights (shift_rows k xs) ≡ weights xs
+shift_weights k [] = refl
+shift_weights k ((w,d) ∷ xs) = ap (λ t. w ∷ t) (shift_weights k xs)
+
+pub shuffle4 : (a b c d : ℚ) → (a + b) + (c + d) ≡ (a + c) + (b + d)
+shuffle4 a b c d =
+  add_assoc a b (c + d) ∙ ap (λ t. a + t) (sym (add_assoc b c d) ∙ ap (λ t. t + d) (add_comm b c) ∙ add_assoc c b d)
+  ∙ sym (add_assoc a c (b + d))
+
+pub shift_weighted : (k : ℚ) (xs : List Row) → weighted (shift_rows k xs) ≡ weighted xs + k * sum (weights xs)
+shift_weighted k [] = sym (ap (λ t. 𝟘 + t) (mul-zero k) ∙ add-zero 𝟘)
+shift_weighted k ((w,d) ∷ xs) =
+  ap (λ t. w * (d + k) + t) (shift_weighted k xs)
+  ∙ ap (λ t. t + (weighted xs + k * sum (weights xs))) (mul-add w d k)
+  ∙ shuffle4 (w * d) (w * k) (weighted xs) (k * sum (weights xs))
+  ∙ ap (λ t. w * d + weighted xs + t) (ap (λ t. t + k * sum (weights xs)) (mul_comm w k) ∙ sym (mul-add k w (sum (weights xs))))
+
+pub center_shift_algebra : (d c k : ℚ) → (d + k) + neg (c + k) ≡ d + neg c
+unfolding computes
+center_shift_algebra = ind₃ (λ d c k. ℚ_set _ _) λ d c k. sound omega
+
+pub shift_centered : (c k : ℚ) (xs : List Row) → centered (c + k) (shift_rows k xs) ≡ centered c xs
+shift_centered c k [] = refl
+shift_centered c k ((w,d) ∷ xs) =
+  ap (λ t. (w * ((d + k) + neg (c + k))) ∷ t) (shift_centered c k xs)
+  ∙ ap (λ t. (w * t) ∷ centered c xs) (center_shift_algebra d c k)
+
+pub gauge_invariant : (k : ℚ) (xs : List Row) → sum (weights xs) ≡ 𝟙 → vjp (shift_rows k xs) ≡ vjp xs
+gauge_invariant k xs h =
+  ap (λ t. centered t (shift_rows k xs))
+    (shift_weighted k xs ∙ ap (λ t. weighted xs + k * t) h ∙ ap (λ t. weighted xs + t) (mul-one k))
+  ∙ shift_centered (weighted xs) k xs
+
+-- Centered normalized weights equal the two explicitly expanded terms of the quotient derivative.
+abbrev pub quotient_terms : ℚ → ℚ → List Row → List ℚ
+quotient_terms k m [] = []
+quotient_terms k m ((w,d) ∷ xs) = ((k * w) * d + neg (((k * w) * k) * m)) ∷ quotient_terms k m xs
+
+pub quotient_row : (a k m d : ℚ) → a * (d + neg (k * m)) ≡ a * d + neg ((a * k) * m)
+quotient_row a k m d =
+  algebra_center a d (k * m) ∙ ap (λ t. a * d + neg t)
+    (mul_comm (k * m) a ∙ sym (mul_assoc a k m))
+
+pub quotient_expand : (k m : ℚ) (xs : List Row) → centered (k * m) (rescale_rows k xs) ≡ quotient_terms k m xs
+quotient_expand k m [] = refl
+quotient_expand k m ((w,d) ∷ xs) =
+  ap (λ t. ((k * w) * (d + neg (k * m))) ∷ t) (quotient_expand k m xs)
+  ∙ ap (λ t. t ∷ quotient_terms k m xs) (quotient_row (k * w) k m d)
+
+pub normalized_formula : (xs : List Row) → vjp (normalized_rows xs) ≡ quotient_terms (inv (sum (weights xs))) (weighted xs) xs
+normalized_formula xs =
+  ap (λ t. centered t (normalized_rows xs)) (weighted_rescale (inv (sum (weights xs))) xs)
+  ∙ quotient_expand (inv (sum (weights xs))) (weighted xs) xs
+
+-- Exact relative perturbation model: this is not an exp/SFU/rounding contract.
+pub order_from_diff : (x y : ℚ) → 𝟘 ≤ y + neg x → x ≤ y
+order_from_diff x y h =
+    let hh = add_mono 𝟘 (y + neg x) x h in
+    let left = add_comm 𝟘 x ∙ add-zero x in
+    let right = add_assoc y (neg x) x ∙
+      ap (λ t. y + t) (add_comm (neg x) x ∙ add-neg x) ∙ add-zero y in
+    subst (λ t. x ≤ t) right (subst (λ t. t ≤ (y + neg x) + x) left hh)
+
+pub diff_from_order : (x y : ℚ) → x ≤ y → 𝟘 ≤ y + neg x
+diff_from_order x y h = subst (λ t. t ≤ y + neg x) (add-neg x) (add_mono x y (neg x) h)
+
+pub mul_neg_local : (z x : ℚ) → z * neg x ≡ neg (z * x)
+unfolding computes
+mul_neg_local = ind₂ (λ z x. ℚ_set _ _) λ z x. sound omega
+
+pub mul_order_nonneg : (x y z : ℚ) → x ≤ y → 𝟘 ≤ z → z * x ≤ z * y
+mul_order_nonneg x y z h hz =
+    order_from_diff (z * x) (z * y)
+      (subst (λ t. 𝟘 ≤ t) (mul-add z y (neg x) ∙ ap (λ t. z * y + t) (mul_neg_local z x))
+        (mul_nonneg z (y + neg x) hz (diff_from_order x y h)))
+
+pub add_order_both : (a b c d : ℚ) → a ≤ b → c ≤ d → a + c ≤ b + d
+add_order_both a b c d h k =
+    ≤_trans (a + c) (b + c) (b + d) (add_mono a b c h)
+      (subst (λ t. t ≤ b + d) (add_comm c b)
+        (subst (λ t. c + b ≤ t) (add_comm d b) (add_mono c d b k)))
+
+pub pos_nonneg : (x : ℚ) → 𝟘 < x → 𝟘 ≤ x
+pos_nonneg x h = total x 𝟘 h
+
+pub left_inverse_recover : (x y : ℚ) → 𝟘 < x → (inv x * inv y) * x ≡ inv y
+left_inverse_recover x y hx =
+    mul_comm (inv x * inv y) x
+    -- Rearrange back to a product of a checked inverse pair.
+    ∙ sym (mul_assoc x (inv x) (inv y))
+    ∙ ap (λ t. t * inv y) (mul-inv_of_pos x hx)
+    ∙ mul_comm 𝟙 (inv y) ∙ mul-one (inv y)
+
+pub inv_reverses : (x y : ℚ) → 𝟘 < x → 𝟘 < y → x ≤ y → inv y ≤ inv x
+inv_reverses x y hx hy h =
+    let z = inv x * inv y in
+    let pos = mul_nonneg (inv x) (inv y) (pos_nonneg (inv x) (inv-pos x hx)) (pos_nonneg (inv y) (inv-pos y hy)) in
+    let zz = mul_order_nonneg x y z h pos in
+    let left = left_inverse_recover x y hx in
+    let right = ap (λ t. t * y) (mul_comm (inv x) (inv y)) ∙ left_inverse_recover y x hy in
+    subst (λ t. inv y ≤ t) right (subst (λ t. t ≤ z * y) left zz)
+
+pub scale_compose : (a b : ℚ) (xs : List ℚ) → scale a (scale b xs) ≡ scale (a * b) xs
+scale_compose a b [] = refl
+scale_compose a b (x ∷ xs) =
+    ap (λ t. (a * (b * x)) ∷ t) (scale_compose a b xs)
+    ∙ ap (λ t. t ∷ scale (a * b) xs) (sym (mul_assoc a b x))
+
+pub inv_factor : (k s : ℚ) → 𝟘 < k → 𝟘 < s → inv (k * s) * k ≡ inv s
+inv_factor k s hk hs =
+    sym (mul-one (inv (k * s) * k))
+    ∙ ap (λ t. (inv (k * s) * k) * t) (sym (mul-inv_of_pos s hs))
+    ∙ mul_assoc (inv (k * s)) k (s * inv s)
+    ∙ ap (λ t. inv (k * s) * t) (sym (mul_assoc k s (inv s)))
+    ∙ sym (mul_assoc (inv (k * s)) (k * s) (inv s))
+    ∙ ap (λ t. t * inv s) (mul_comm (inv (k * s)) (k * s) ∙ mul-inv_of_pos (k * s) (mul-pos k s hk hs))
+    ∙ mul_comm 𝟙 (inv s) ∙ mul-one (inv s)
+
+-- A common strictly positive scale factor leaves normalized weights unchanged.
+-- This is the exact algebraic max-shift model if exp(z-m)=exp(-m)exp(z).
+pub normalize_scale_invariant : (k x : ℚ) (xs : List ℚ) → 𝟘 < k → Positive (x ∷ xs) →
+    normalize (scale k (x ∷ xs)) ≡ normalize (x ∷ xs)
+normalize_scale_invariant k x xs hk hp =
+    ap (λ t. scale (inv t) (scale k (x ∷ xs))) (sum_scale k (x ∷ xs))
+    ∙ scale_compose (inv (k * sum (x ∷ xs))) k (x ∷ xs)
+    ∙ ap (λ t. scale t (x ∷ xs)) (inv_factor k (sum (x ∷ xs)) hk (denominator_positive x xs hp))
+
+abbrev pub perturbed : List Row → List ℚ
+perturbed [] = []
+perturbed ((w,v) ∷ xs) = v ∷ perturbed xs
+
+abbrev pub Rel : ℚ → ℚ → List Row → Type 0
+Rel a b [] = Unit {0}
+Rel a b ((w,v) ∷ xs) = ((a * w ≤ v) × (v ≤ b * w)) × Rel a b xs
+
+pub relative_mass : (a b : ℚ) (xs : List Row) → Rel a b xs →
+    (a * sum (weights xs) ≤ sum (perturbed xs)) × (sum (perturbed xs) ≤ b * sum (weights xs))
+relative_mass a b [] h =
+    (subst (λ t. t ≤ 𝟘) (sym (mul-zero a)) (≤_refl 𝟘),
+     subst (λ t. 𝟘 ≤ t) (sym (mul-zero b)) (≤_refl 𝟘))
+relative_mass a b ((w,v) ∷ xs) h =
+    let ih = relative_mass a b xs h.1 in
+    (subst (λ t. t ≤ v + sum (perturbed xs)) (sym (mul-add a w (sum (weights xs))))
+      (add_order_both (a * w) v (a * sum (weights xs)) (sum (perturbed xs)) h.0.0 ih.0),
+     subst (λ t. v + sum (perturbed xs) ≤ t) (sym (mul-add b w (sum (weights xs))))
+      (add_order_both v (b * w) (sum (perturbed xs)) (b * sum (weights xs)) h.0.1 ih.1))
+
+-- For S=sum(w), T=sum(v), positive factors and masses, these exact component
+-- endpoints equal (a/b) p and (b/a) p, respectively.
+pub probability_interval : (a b w v S T : ℚ) →
+    𝟘 < a → 𝟘 < b → 𝟘 < S → 𝟘 < T → 𝟘 ≤ w → 𝟘 ≤ v →
+    a * w ≤ v → v ≤ b * w → a * S ≤ T → T ≤ b * S →
+    (inv (b * S) * (a * w) ≤ inv T * v) × (inv T * v ≤ inv (a * S) * (b * w))
+probability_interval a b w v S T ha hb hS hT hw hv lo hi masslo masshi =
+    let al = mul_nonneg a w (pos_nonneg a ha) hw in
+    let bu = mul_nonneg b w (pos_nonneg b hb) hw in
+    let il = inv_reverses T (b * S) hT (mul-pos b S hb hS) masshi in
+    let iu = inv_reverses (a * S) T (mul-pos a S ha hS) hT masslo in
+    let l1 = mul_order_nonneg (a * w) v (inv (b * S)) lo (pos_nonneg (inv (b * S)) (inv-pos (b * S) (mul-pos b S hb hS))) in
+    let l2 = mul_order_nonneg (inv (b * S)) (inv T) v il hv in
+    let l2c = subst (λ t. t ≤ inv T * v) (mul_comm v (inv (b * S)))
+       (subst (λ t. v * inv (b * S) ≤ t) (mul_comm v (inv T)) l2) in
+    let u1 = mul_order_nonneg v (b * w) (inv T) hi (pos_nonneg (inv T) (inv-pos T hT)) in
+    let u2 = mul_order_nonneg (inv T) (inv (a * S)) (b * w) iu bu in
+    let u2c = subst (λ t. t ≤ inv (a * S) * (b * w)) (mul_comm (b * w) (inv T))
+       (subst (λ t. (b * w) * inv T ≤ t) (mul_comm (b * w) (inv (a * S))) u2) in
+    (≤_trans (inv (b * S) * (a * w)) (inv (b * S) * v) (inv T * v) l1 l2c,
+     ≤_trans (inv T * v) (inv T * (b * w)) (inv (a * S) * (b * w)) u1 u2c)
+
+-- Signed rational interval calculus for a conditional VJP error budget.
+abbrev pub Bound : ℚ → ℚ → Type 0
+Bound x r = (neg r ≤ x) × (x ≤ r)
+
+pub neg_neg_local : (x : ℚ) → neg (neg x) ≡ x
+unfolding computes
+neg_neg_local = ind (λ x. ℚ_set _ _) λ a. sound omega
+
+pub neg_reverses : (x y : ℚ) → x ≤ y → neg y ≤ neg x
+neg_reverses x y h =
+    order_from_diff (neg y) (neg x)
+      (subst (λ t. 𝟘 ≤ t) (add_comm y (neg x) ∙ ap (λ t. neg x + t) (sym (neg_neg_local y))) (diff_from_order x y h))
+
+pub bound_negate : (x r : ℚ) → Bound x r → Bound (neg x) r
+bound_negate x r h =
+    (neg_reverses x r h.1, subst (λ t. neg x ≤ t) (neg_neg_local r) (neg_reverses (neg r) x h.0))
+
+pub bound_add : (x y r s : ℚ) → Bound x r → Bound y s → Bound (x + y) (r + s)
+bound_add x y r s h k =
+    (subst (λ t. t ≤ x + y) (sym (neg_dist r s)) (add_order_both (neg r) x (neg s) y h.0 k.0),
+     add_order_both x r y s h.1 k.1)
+
+pub bound_scale_positive : (x r z : ℚ) → 𝟘 ≤ z → Bound x r → Bound (z * x) (z * r)
+bound_scale_positive x r z hz h =
+    (subst (λ t. t ≤ z * x) (mul_neg_local z r) (mul_order_nonneg (neg r) x z h.0 hz),
+     mul_order_nonneg x r z h.1 hz)
+
+pub bound_widen : (x r s : ℚ) → r ≤ s → Bound x r → Bound x s
+bound_widen x r s h b =
+    (≤_trans (neg s) (neg r) x (neg_reverses r s h) b.0, ≤_trans x r s b.1 h)
+
+pub bound_product_nonnegative_x : (x y r s : ℚ) → 𝟘 ≤ x → 𝟘 ≤ s → Bound x r → Bound y s →
+    Bound (x * y) (r * s)
+bound_product_nonnegative_x x y r s hx hs bx by =
+    let narrow = bound_scale_positive y s x hx by in
+    let wide = mul_order_nonneg x r s bx.1 hs in
+    bound_widen (x * y) (x * s) (r * s)
+      (subst (λ t. t ≤ r * s) (mul_comm s x) (subst (λ t. s * x ≤ t) (mul_comm s r) wide)) narrow
+
+pub bound_product : (x y r s : ℚ) → 𝟘 ≤ s → Bound x r → Bound y s → Bound (x * y) (r * s)
+bound_product x y r s hs bx by =
+    elim (≤_dec 𝟘 x) [
+      inl hx ↦ bound_product_nonnegative_x x y r s hx hs bx by
+    | inr hn ↦
+      let hn0 = total 𝟘 x hn in
+      let hx = subst (λ t. t ≤ neg x) neg_zero (neg_reverses x 𝟘 hn0) in
+      let b = bound_product_nonnegative_x (neg x) y r s hx hs (bound_negate x r bx) by in
+      let e = mul_comm (neg x) y ∙ mul_neg_local y x ∙ ap neg (mul_comm y x) in
+      subst (λ t. Bound t (r * s)) (ap neg e ∙ neg_neg_local (x * y)) (bound_negate (neg x * y) (r * s) b)
+    ]
+
+-- A conservative *conditional* component budget for the VJP. A separate
+-- input/accumulation proof must establish e and m; these are not guessed.
+-- Algebraic decomposition has two terms: (p'-p)(g-mean) and -p'(mean'-mean).
+pub vjp_component_decomposition : (p q g m n : ℚ) →
+    q * (g + neg n) + neg (p * (g + neg m)) ≡
+      (q + neg p) * (g + neg m) + neg (q * (n + neg m))
+vjp_component_decomposition p q g m n =
+    let first : q * (g + neg n) ≡ q * (g + neg m) + neg (q * (n + neg m)) =
+      ap (λ t. q * t) (decompose_center g m n)
+      ∙ mul-add q (g + neg m) (neg (n + neg m))
+      ∙ ap (λ t. q * (g + neg m) + t) (mul_neg_local q (n + neg m)) in
+    ap (λ t. t + neg (p * (g + neg m))) first
+    ∙ algebra_sum (q * (g + neg m)) (q * (n + neg m)) (neg (p * (g + neg m)))
+    ∙ ap (λ t. t + neg (q * (n + neg m))) (sym (mul_distribute_right q (neg p) (g + neg m) ∙ ap (λ t. q * (g + neg m) + t) (mul_comm (neg p) (g + neg m) ∙ mul_neg_local (g + neg m) p ∙ ap neg (mul_comm (g + neg m) p))))
+  where
+    decompose_center : (g m n : ℚ) → g + neg n ≡ (g + neg m) + neg (n + neg m)
+    decompose_center g m n =
+      let a = neg_dist n (neg m) ∙ ap (λ t. neg n + t) (neg_neg_local m) in
+      sym (ap (λ t. (g + neg m) + t) a
+        ∙ sym (add_assoc (g + neg m) (neg n) m) ∙ algebra_sum (g + neg m) n m
+        ∙ ap (λ t. t + neg n) (add_assoc g (neg m) m ∙ ap (λ t. g + t) (add_comm (neg m) m ∙ add-neg m) ∙ add-zero g))
+    mul_distribute_right : (a b c : ℚ) → (a + b) * c ≡ a * c + b * c
+    mul_distribute_right a b c =
+      mul_comm (a + b) c ∙ mul-add c a b
+      ∙ ap (λ t. t + c * b) (mul_comm c a) ∙ ap (λ t. a * c + t) (mul_comm c b)
+
+pub vjp_component_budget : (p q g m n G E D : ℚ) →
+    𝟘 ≤ q → 𝟘 ≤ G → 𝟘 ≤ D →
+    Bound g G → Bound m G → Bound (q + neg p) E → Bound (n + neg m) D →
+    Bound (q * (g + neg n) + neg (p * (g + neg m))) (E * (G + G) + q * D)
+vjp_component_budget p q g m n G E D hq hG hD bg bm bp bd =
+    let twice = add_nonnegative G G hG hG in
+    let centered = bound_add g (neg m) G G bg (bound_negate m G bm) in
+    let term1 = bound_product (q + neg p) (g + neg m) E (G + G) twice bp centered in
+    let term2 = bound_negate (q * (n + neg m)) (q * D)
+        (bound_scale_positive (n + neg m) D q hq bd) in
+    subst (λ t. Bound t (E * (G + G) + q * D))
+      (sym (vjp_component_decomposition p q g m n))
+      (bound_add ((q + neg p) * (g + neg m)) (neg (q * (n + neg m))) (E * (G + G)) (q * D) term1 term2)
+
+-- Mean error aggregation over the same finite eligible rows. Each local
+-- absolute probability error has its measured/proven nonnegative radius E.
+abbrev pub ErrorRow : Type 0
+ErrorRow = (ℚ × ℚ) × (ℚ × ℚ)
+
+abbrev pub mass_p : List ErrorRow → ℚ
+mass_p [] = 𝟘
+mass_p (((p,q),(g,e)) ∷ xs) = p + mass_p xs
+
+abbrev pub mean_p : List ErrorRow → ℚ
+mean_p [] = 𝟘
+mean_p (((p,q),(g,e)) ∷ xs) = p * g + mean_p xs
+
+abbrev pub mean_q : List ErrorRow → ℚ
+mean_q [] = 𝟘
+mean_q (((p,q),(g,e)) ∷ xs) = q * g + mean_q xs
+
+abbrev pub error_mass : List ErrorRow → ℚ
+error_mass [] = 𝟘
+error_mass (((p,q),(g,e)) ∷ xs) = e + error_mass xs
+
+abbrev pub Admitted : ℚ → List ErrorRow → Type 0
+Admitted G [] = Unit {0}
+Admitted G (((p,q),(g,e)) ∷ xs) =
+    ((𝟘 ≤ p) × (𝟘 ≤ q) × (𝟘 ≤ e) × Bound g G × Bound (q + neg p) e) × Admitted G xs
+
+pub zero_bound : Bound 𝟘 𝟘
+zero_bound = (subst (λ t. t ≤ 𝟘) (sym neg_zero) (≤_refl 𝟘),≤_refl 𝟘)
+
+pub difference_product : (p q g : ℚ) → (q + neg p) * g ≡ q * g + neg (p * g)
+difference_product p q g =
+    mul_comm (q + neg p) g ∙ mul-add g q (neg p)
+    ∙ ap (λ t. t + g * neg p) (mul_comm g q)
+    ∙ ap (λ t. q * g + t) (mul_neg_local g p ∙ ap neg (mul_comm g p))
+
+pub mean_error_nonnegative : (G : ℚ) (xs : List ErrorRow) → Admitted G xs → 𝟘 ≤ error_mass xs
+mean_error_nonnegative G [] h = ≤_refl 𝟘
+mean_error_nonnegative G (((p,q),(g,e)) ∷ xs) h =
+    let (hp,hq,he,bg,bp) = h.0 in
+    add_nonnegative e (error_mass xs) he (mean_error_nonnegative G xs h.1)
+
+pub mean_p_bound_mass : (G : ℚ) (xs : List ErrorRow) → Admitted G xs → Bound (mean_p xs) (G * mass_p xs)
+mean_p_bound_mass G [] h = subst (λ t. Bound 𝟘 t) (sym (mul-zero G)) zero_bound
+mean_p_bound_mass G (((p,q),(g,e)) ∷ xs) h =
+    let (hp,hq,he,bg,bp) = h.0 in
+    let a = bound_scale_positive g G p hp bg in
+    let b = mean_p_bound_mass G xs h.1 in
+    let ab = bound_add (p * g) (mean_p xs) (p * G) (G * mass_p xs) a b in
+    subst (λ t. Bound (p * g + mean_p xs) t)
+      (ap (λ t. t + G * mass_p xs) (mul_comm p G) ∙ sym (mul-add G p (mass_p xs))) ab
+
+pub mean_p_bounded : (G : ℚ) (xs : List ErrorRow) → Admitted G xs → mass_p xs ≡ 𝟙 → Bound (mean_p xs) G
+mean_p_bounded G xs h mass =
+    subst (λ t. Bound (mean_p xs) t)
+      (ap (λ t. G * t) mass ∙ mul-one G) (mean_p_bound_mass G xs h)
+
+pub mean_error_bound : (G : ℚ) (xs : List ErrorRow) → 𝟘 ≤ G → Admitted G xs →
+    Bound (mean_q xs + neg (mean_p xs)) (G * error_mass xs)
+mean_error_bound G [] hG h =
+    subst (λ t. Bound t (G * 𝟘)) (sym (add-neg 𝟘))
+      (subst (λ t. Bound 𝟘 t) (sym (mul-zero G)) zero_bound)
+mean_error_bound G (((p,q),(g,e)) ∷ xs) hG h =
+    let (hp,hq,he,bg,bp) = h.0 in
+    let a = bound_product (q + neg p) g e G hG bp bg in
+    let b = mean_error_bound G xs hG h.1 in
+    let ab = bound_add ((q + neg p) * g) (mean_q xs + neg (mean_p xs)) (e * G) (G * error_mass xs) a b in
+    let rearrange =
+      ap (λ t. t + (mean_q xs + neg (mean_p xs))) (difference_product p q g)
+      ∙ shuffle4 (q * g) (neg (p * g)) (mean_q xs) (neg (mean_p xs))
+      ∙ ap (λ t. q * g + mean_q xs + t) (sym (neg_dist (p * g) (mean_p xs))) in
+    subst (λ t. Bound (mean_q (((p,q),(g,e)) ∷ xs) + neg (mean_p (((p,q),(g,e)) ∷ xs))) t)
+      (ap (λ t. t + G * error_mass xs) (mul_comm e G) ∙ sym (mul-add G e (error_mass xs)))
+      (subst (λ t. Bound t (e * G + G * error_mass xs)) rearrange ab)
+
+-- Complete conditional error budget for any chosen eligible row having its
+-- own certified error and upstream bounds, using the same row-list masses.
+pub full_vjp_budget : (G : ℚ) (xs : List ErrorRow) (p q g E : ℚ) →
+    𝟘 ≤ G → 𝟘 ≤ q → Admitted G xs → mass_p xs ≡ 𝟙 →
+    Bound g G → Bound (q + neg p) E →
+    Bound (q * (g + neg (mean_q xs)) + neg (p * (g + neg (mean_p xs))))
+      (E * (G + G) + q * (G * error_mass xs))
+full_vjp_budget G xs p q g E hG hq h mass bg bp =
+    let D = G * error_mass xs in
+    vjp_component_budget p q g (mean_p xs) (mean_q xs) G E D hq hG
+      (mul_nonneg G (error_mass xs) hG (mean_error_nonnegative G xs h))
+      bg (mean_p_bounded G xs h mass) bp (mean_error_bound G xs hG h)
+
+
+-- Explicit error radius from an interval containing both probabilities.
+pub envelope_diff : (p q lo hi : ℚ) →
+    lo ≤ p → p ≤ hi → lo ≤ q → q ≤ hi →
+    (𝟘 ≤ hi + neg lo) × Bound (q + neg p) (hi + neg lo)
+envelope_diff p q lo hi lp ph lq qh =
+    let rad = hi + neg lo in
+    let low = add_order_both lo q (neg hi) (neg p) lq (neg_reverses p hi ph) in
+    let high = add_order_both q hi (neg p) (neg lo) qh (neg_reverses lo p lp) in
+    let lo_path = neg_dist hi (neg lo) ∙ ap (λ t. neg hi + t) (neg_neg_local lo) ∙ add_comm (neg hi) lo in
+    (diff_from_order lo hi (≤_trans lo p hi lp ph),
+     (subst (λ t. t ≤ q + neg p) (sym lo_path) low,high))
+
+pub scale_bounds : (a b w : ℚ) → a ≤ 𝟙 → 𝟙 ≤ b → 𝟘 ≤ w →
+    (a * w ≤ w) × (w ≤ b * w)
+scale_bounds a b w ha hb hw =
+    let l = mul_order_nonneg a 𝟙 w ha hw in
+    let u = mul_order_nonneg 𝟙 b w hb hw in
+    (subst (λ t. t ≤ w) (mul_comm w a) (subst (λ t. w * a ≤ t) (mul-one w) l),
+     subst (λ t. w ≤ t) (mul_comm w b) (subst (λ t. t ≤ w * b) (mul-one w) u))
+
+-- The radius is conservative interval width. It vanishes at a=b=1,
+-- and is derived from supplied raw multiplicative bounds, not guessed.
+abbrev pub probability_radius : ℚ → ℚ → ℚ → ℚ → ℚ
+probability_radius a b w S = inv (a * S) * (b * w) + neg (inv (b * S) * (a * w))
+
+pub relative_probability_error : (a b w v S T : ℚ) →
+    𝟘 < a → 𝟘 < b → a ≤ 𝟙 → 𝟙 ≤ b → 𝟘 < S → 𝟘 < T → 𝟘 ≤ w → 𝟘 ≤ v →
+    a * w ≤ v → v ≤ b * w → a * S ≤ T → T ≤ b * S →
+    (𝟘 ≤ probability_radius a b w S) ×
+    Bound (inv T * v + neg (inv S * w)) (probability_radius a b w S)
+relative_probability_error a b w v S T ha hb a1 b1 hS hT hw hv lo hi Slo Shi =
+    let vbound = probability_interval a b w v S T ha hb hS hT hw hv lo hi Slo Shi in
+    let self = scale_bounds a b w a1 b1 hw in
+    let mass_self = scale_bounds a b S a1 b1 (pos_nonneg S hS) in
+    let pbound = probability_interval a b w w S S ha hb hS hS hw hw self.0 self.1 mass_self.0 mass_self.1 in
+    envelope_diff (inv S * w) (inv T * v) (inv (b * S) * (a * w)) (inv (a * S) * (b * w))
+      pbound.0 pbound.1 vbound.0 vbound.1
+
+abbrev pub RawRow : Type 0
+RawRow = Row × ℚ
+
+abbrev pub raw_pairs : List RawRow → List Row
+raw_pairs [] = []
+raw_pairs (((w,v),g) ∷ xs) = (w,v) ∷ raw_pairs xs
+
+abbrev pub RawEligible : ℚ → ℚ → ℚ → List RawRow → Type 0
+RawEligible a b G [] = Unit {0}
+RawEligible a b G (((w,v),g) ∷ xs) =
+    ((𝟘 < w) × (𝟘 < v) × (a * w ≤ v) × (v ≤ b * w) × Bound g G) × RawEligible a b G xs
+
+pub raw_rel : (a b G : ℚ) (xs : List RawRow) → RawEligible a b G xs → Rel a b (raw_pairs xs)
+raw_rel a b G [] h = tt
+raw_rel a b G (((w,v),g) ∷ xs) h =
+    let (hw,hv,lo,hi,bg) = h.0 in
+    ((lo,hi),raw_rel a b G xs h.1)
+
+pub raw_positive : (a b G : ℚ) (xs : List RawRow) → RawEligible a b G xs →
+    Positive (weights (raw_pairs xs)) × Positive (perturbed (raw_pairs xs))
+raw_positive a b G [] h = (tt,tt)
+raw_positive a b G (((w,v),g) ∷ xs) h =
+    let (hw,hv,lo,hi,bg) = h.0 in
+    let ih = raw_positive a b G xs h.1 in
+    ((hw,ih.0),(hv,ih.1))
+
+abbrev pub error_rows_from_raw : ℚ → ℚ → ℚ → ℚ → List RawRow → List ErrorRow
+error_rows_from_raw a b S T [] = []
+error_rows_from_raw a b S T (((w,v),g) ∷ xs) =
+    ((inv S * w,inv T * v),(g,probability_radius a b w S)) ∷ error_rows_from_raw a b S T xs
+
+pub error_rows_mass_p : (a b S T : ℚ) (xs : List RawRow) →
+    mass_p (error_rows_from_raw a b S T xs) ≡ sum (scale (inv S) (weights (raw_pairs xs)))
+error_rows_mass_p a b S T [] = refl
+error_rows_mass_p a b S T (((w,v),g) ∷ xs) =
+    ap (λ t. inv S * w + t) (error_rows_mass_p a b S T xs)
+
+pub error_rows_admitted : (a b G S T : ℚ) (xs : List RawRow) →
+    𝟘 < a → 𝟘 < b → a ≤ 𝟙 → 𝟙 ≤ b → 𝟘 < S → 𝟘 < T →
+    a * S ≤ T → T ≤ b * S → RawEligible a b G xs →
+    Admitted G (error_rows_from_raw a b S T xs)
+error_rows_admitted a b G S T [] ha hb a1 b1 hS hT Slo Shi h = tt
+error_rows_admitted a b G S T (((w,v),g) ∷ xs) ha hb a1 b1 hS hT Slo Shi h =
+    let (hw,hv,lo,hi,bg) = h.0 in
+    let wp = pos_nonneg w hw in
+    let vp = pos_nonneg v hv in
+    let err = relative_probability_error a b w v S T ha hb a1 b1 hS hT wp vp lo hi Slo Shi in
+    ((mul_nonneg (inv S) w (pos_nonneg (inv S) (inv-pos S hS)) wp,
+      mul_nonneg (inv T) v (pos_nonneg (inv T) (inv-pos T hT)) vp,
+      err.0,bg,err.1),
+     error_rows_admitted a b G S T xs ha hb a1 b1 hS hT Slo Shi h.1)
+
+-- Entire eligible row list: masking is represented by selecting the finite
+-- nonempty list before normalization. No all-masked or raw zero values.
+-- This establishes budgets for the first row, or any row placed first in
+-- the input list (no formal permutation theorem here).
+abbrev pub raw_pmass : List RawRow → ℚ
+raw_pmass xs = sum (weights (raw_pairs xs))
+abbrev pub raw_qmass : List RawRow → ℚ
+raw_qmass xs = sum (perturbed (raw_pairs xs))
+abbrev pub make_error_rows : ℚ → ℚ → List RawRow → List ErrorRow
+make_error_rows a b xs = error_rows_from_raw a b (raw_pmass xs) (raw_qmass xs) xs
+
+pub complete_raw_head_budget : (a b G w v g : ℚ) (xs : List RawRow) →
+    𝟘 < a → 𝟘 < b → a ≤ 𝟙 → 𝟙 ≤ b → 𝟘 ≤ G →
+    RawEligible a b G (((w,v),g) ∷ xs) →
+    let all = ((w,v),g) ∷ xs in
+    let S = raw_pmass all in let T = raw_qmass all in
+    let rows = make_error_rows a b all in
+    Bound ((inv T * v) * (g + neg (mean_q rows)) + neg ((inv S * w) * (g + neg (mean_p rows))))
+      (probability_radius a b w S * (G + G) + (inv T * v) * (G * error_mass rows))
+complete_raw_head_budget a b G w v g xs ha hb a1 b1 hG h =
+    let all = ((w,v),g) ∷ xs in
+    let S = raw_pmass all in let T = raw_qmass all in
+    let pos = raw_positive a b G all h in
+    let hS = denominator_positive w (weights (raw_pairs xs)) pos.0 in
+    let hT = denominator_positive v (perturbed (raw_pairs xs)) pos.1 in
+    let mass = relative_mass a b (raw_pairs all) (raw_rel a b G all h) in
+    let rows = make_error_rows a b all in
+    let admit = error_rows_admitted a b G S T all ha hb a1 b1 hS hT mass.0 mass.1 h in
+    let normalized = error_rows_mass_p a b S T all ∙ normalize_sum w (weights (raw_pairs xs)) pos.0 in
+    let (hp,hq,he,bg,bp) = admit.0 in
+    full_vjp_budget G rows (inv S * w) (inv T * v) g (probability_radius a b w S) hG hq admit normalized bg bp
+
+-- Absolute raw-weight errors: eligible raw weights may be zero. Both
+-- totals require a witnessed strictly positive element, not necessarily the same row.
+abbrev pub PositiveWitness : List ℚ → Type 0
+PositiveWitness [] = ⊥
+PositiveWitness (x ∷ xs) = (𝟘 < x) ⊎ PositiveWitness xs
+
+pub add_pos_nonnegative : (x y : ℚ) → 𝟘 < x → 𝟘 ≤ y → 𝟘 < x + y
+add_pos_nonnegative x y hx hy =
+  <_of_<_of_≤ 𝟘 x (x + y) hx
+    (subst (λ t. t ≤ x + y) (add_comm 𝟘 x ∙ add-zero x)
+      (subst (λ t. 𝟘 + x ≤ t) (add_comm y x) (add_mono 𝟘 y x hy)))
+
+pub positive_sum_witness : (xs : List ℚ) → Nonnegative xs → PositiveWitness xs → 𝟘 < sum xs
+positive_sum_witness [] nn p = absurd p
+positive_sum_witness (x ∷ xs) nn p =
+    elim p [
+      inl hx ↦ add_pos_nonnegative x (sum xs) hx (sum_nonnegative xs nn.1)
+    | inr h ↦ subst (λ t. 𝟘 < t) (add_comm (sum xs) x)
+        (add_pos_nonnegative (sum xs) x (positive_sum_witness xs nn.1 h) nn.0)
+    ]
+
+abbrev pub AbsRow : Type 0
+AbsRow = (ℚ × ℚ) × (ℚ × ℚ)
+
+abbrev pub abs_pairs : List AbsRow → List Row
+abs_pairs [] = []
+abs_pairs (((w,v),(g,d)) ∷ xs) = (w,v) ∷ abs_pairs xs
+
+abbrev pub abs_delta : List AbsRow → ℚ
+abs_delta [] = 𝟘
+abs_delta (((w,v),(g,d)) ∷ xs) = d + abs_delta xs
+
+abbrev pub AbsEligible : ℚ → List AbsRow → Type 0
+AbsEligible G [] = Unit {0}
+AbsEligible G (((w,v),(g,d)) ∷ xs) =
+    ((𝟘 ≤ w) × (𝟘 ≤ v) × (𝟘 ≤ d) × Bound g G × Bound (v + neg w) d) × AbsEligible G xs
+
+pub abs_nonnegative : (G : ℚ) (xs : List AbsRow) → AbsEligible G xs →
+    (Nonnegative (weights (abs_pairs xs))) × (Nonnegative (perturbed (abs_pairs xs))) × (𝟘 ≤ abs_delta xs)
+abs_nonnegative G [] h = (tt,tt,≤_refl 𝟘)
+abs_nonnegative G (((w,v),(g,d)) ∷ xs) h =
+    let (hw,hv,hd,bg,bd) = h.0 in
+    let (wp,vp,dp) = abs_nonnegative G xs h.1 in
+    ((hw,wp),(hv,vp),add_nonnegative d (abs_delta xs) hd dp)
+
+pub abs_mass_error : (G : ℚ) (xs : List AbsRow) → AbsEligible G xs →
+    Bound (sum (perturbed (abs_pairs xs)) + neg (sum (weights (abs_pairs xs)))) (abs_delta xs)
+abs_mass_error G [] h = subst (λ t. Bound t 𝟘) (sym (add-neg 𝟘)) zero_bound
+abs_mass_error G (((w,v),(g,d)) ∷ xs) h =
+    let (hw,hv,hd,bg,bd) = h.0 in
+    let S = sum (weights (abs_pairs xs)) in let T = sum (perturbed (abs_pairs xs)) in
+    let e = shuffle4 v (neg w) T (neg S) ∙ ap (λ t. v + T + t) (sym (neg_dist w S)) in
+    subst (λ t. Bound t (d + abs_delta xs)) e
+      (bound_add (v + neg w) (T + neg S) d (abs_delta xs) bd (abs_mass_error G xs h.1))
+
+pub ratio_recover : (w S : ℚ) → 𝟘 < S → (inv S * w) * S ≡ w
+ratio_recover w S hS =
+    ap (λ t. t * S) (mul_comm (inv S) w)
+    ∙ mul_assoc w (inv S) S
+    ∙ ap (λ t. w * t) (mul_comm (inv S) S ∙ mul-inv_of_pos S hS)
+    ∙ mul-one w
+
+pub raw_num_identity : (p w v S T : ℚ) → p * S ≡ w →
+    ((v + neg w) + neg (p * (T + neg S))) ≡ v + neg (p * T)
+raw_num_identity p w v S T h =
+    ap (λ t. v + neg w + neg t)
+      (mul-add p T (neg S) ∙ ap (λ t. p * T + t) (mul_neg_local p S ∙ ap neg h))
+    ∙ ap (λ t. v + neg w + t) (neg_dist (p * T) (neg w) ∙ ap (λ t. neg (p * T) + t) (neg_neg_local w))
+    ∙ ap (λ t. v + neg w + t) (add_comm (neg (p * T)) w)
+    ∙ shuffle4 v (neg w) w (neg (p * T))
+    ∙ sym (add_assoc (v + w) (neg w) (neg (p * T)))
+    -- Reorder the four summands into v + (-w+w) + (-pT).
+    ∙ ap (λ t. t + neg (p * T)) (add_assoc v w (neg w) ∙ ap (λ t. v + t) (add-neg w) ∙ add-zero v)
+
+-- Direct scalar recovery of the exact normalized difference identity.
+pub abs_ratio_identity : (w v S T : ℚ) → 𝟘 < S → 𝟘 < T →
+    inv T * ((v + neg w) + neg ((inv S * w) * (T + neg S))) ≡ inv T * v + neg (inv S * w)
+abs_ratio_identity w v S T hS hT =
+    let p = inv S * w in
+    let pp = raw_num_identity p w v S T (ratio_recover w S hS) in
+    let recover = ap (λ t. inv T * t) (mul_comm p T)
+      ∙ sym (mul_assoc (inv T) T p)
+      ∙ ap (λ t. t * p) (mul_comm (inv T) T ∙ mul-inv_of_pos T hT)
+      ∙ mul_comm 𝟙 p ∙ mul-one p in
+    ap (λ t. inv T * t) pp ∙ mul-add (inv T) v (neg (p * T))
+    ∙ ap (λ t. inv T * v + t) (mul_neg_local (inv T) (p * T) ∙ ap neg recover)
+
+abbrev pub abs_probability_radius : ℚ → ℚ → ℚ → ℚ → ℚ → ℚ
+abs_probability_radius w S T d D = inv T * (d + (inv S * w) * D)
+
+pub abs_probability_error : (w v S T d D : ℚ) →
+    𝟘 < S → 𝟘 < T → 𝟘 ≤ w → 𝟘 ≤ d → 𝟘 ≤ D →
+    Bound (v + neg w) d → Bound (T + neg S) D →
+    (𝟘 ≤ abs_probability_radius w S T d D) ×
+    Bound (inv T * v + neg (inv S * w)) (abs_probability_radius w S T d D)
+abs_probability_error w v S T d D hS hT hw hd hD local mass =
+    let p = inv S * w in
+    let pn = mul_nonneg (inv S) w (pos_nonneg (inv S) (inv-pos S hS)) hw in
+    let tn = pos_nonneg (inv T) (inv-pos T hT) in
+    let t1 = bound_scale_positive (T + neg S) D p pn mass in
+    let t2 = bound_add (v + neg w) (neg (p * (T + neg S))) d (p * D) local
+      (bound_negate (p * (T + neg S)) (p * D) t1) in
+    let t3 = bound_scale_positive ((v + neg w) + neg (p * (T + neg S))) (d + p * D) (inv T) tn t2 in
+    (mul_nonneg (inv T) (d + p * D) tn (add_nonnegative d (p * D) hd (mul_nonneg p D pn hD)),
+     subst (λ t. Bound t (abs_probability_radius w S T d D)) (abs_ratio_identity w v S T hS hT) t3)
+
+abbrev pub abs_pmass : List AbsRow → ℚ
+abs_pmass xs = sum (weights (abs_pairs xs))
+abbrev pub abs_qmass : List AbsRow → ℚ
+abs_qmass xs = sum (perturbed (abs_pairs xs))
+
+abbrev pub abs_error_rows : ℚ → ℚ → ℚ → List AbsRow → List ErrorRow
+abs_error_rows S T D [] = []
+abs_error_rows S T D (((w,v),(g,d)) ∷ xs) =
+    ((inv S * w,inv T * v),(g,abs_probability_radius w S T d D)) ∷ abs_error_rows S T D xs
+
+pub abs_rows_mass : (S T D : ℚ) (xs : List AbsRow) →
+    mass_p (abs_error_rows S T D xs) ≡ sum (scale (inv S) (weights (abs_pairs xs)))
+abs_rows_mass S T D [] = refl
+abs_rows_mass S T D (((w,v),(g,d)) ∷ xs) =
+    ap (λ t. inv S * w + t) (abs_rows_mass S T D xs)
+
+pub abs_rows_admitted : (G S T D : ℚ) (xs : List AbsRow) →
+    𝟘 < S → 𝟘 < T → 𝟘 ≤ D → Bound (T + neg S) D → AbsEligible G xs →
+    Admitted G (abs_error_rows S T D xs)
+abs_rows_admitted G S T D [] hS hT hD mass h = tt
+abs_rows_admitted G S T D (((w,v),(g,d)) ∷ xs) hS hT hD mass h =
+    let (hw,hv,hd,bg,bd) = h.0 in
+    let er = abs_probability_error w v S T d D hS hT hw hd hD bd mass in
+    ((mul_nonneg (inv S) w (pos_nonneg (inv S) (inv-pos S hS)) hw,
+      mul_nonneg (inv T) v (pos_nonneg (inv T) (inv-pos T hT)) hv,er.0,bg,er.1),
+     abs_rows_admitted G S T D xs hS hT hD mass h.1)
+
+-- Both anchors are independently witnessed, even if on different eligible rows.
+-- Neither all-masked nor all-zero totals can satisfy the premises.
+abbrev pub make_abs_rows : List AbsRow → List ErrorRow
+make_abs_rows xs = abs_error_rows (abs_pmass xs) (abs_qmass xs) (abs_delta xs) xs
+
+pub complete_absolute_head_budget : (G w v g d : ℚ) (xs : List AbsRow) →
+    let all = ((w,v),(g,d)) ∷ xs in
+    𝟘 ≤ G → AbsEligible G all →
+    PositiveWitness (weights (abs_pairs all)) → PositiveWitness (perturbed (abs_pairs all)) →
+    let S = abs_pmass all in let T = abs_qmass all in let D = abs_delta all in
+    let rows = make_abs_rows all in
+    Bound ((inv T * v) * (g + neg (mean_q rows)) + neg ((inv S * w) * (g + neg (mean_p rows))))
+      (abs_probability_radius w S T d D * (G + G) + (inv T * v) * (G * error_mass rows))
+complete_absolute_head_budget G w v g d xs hG h ap aq =
+    let all = ((w,v),(g,d)) ∷ xs in
+    let S = abs_pmass all in let T = abs_qmass all in let D = abs_delta all in
+    let (nnw,nnv,nd) = abs_nonnegative G all h in
+    let hS = positive_sum_witness (weights (abs_pairs all)) nnw ap in
+    let hT = positive_sum_witness (perturbed (abs_pairs all)) nnv aq in
+    let mass = abs_mass_error G all h in
+    let rows = make_abs_rows all in
+    let admit = abs_rows_admitted G S T D all hS hT nd mass h in
+    let normalized = abs_rows_mass S T D all ∙ sum_scale (inv S) (weights (abs_pairs all))
+      ∙ mul_comm (inv S) S ∙ mul-inv_of_pos S hS in
+    let (hp,hq,he,bg,bp) = admit.0 in
+    full_vjp_budget G rows (inv S * w) (inv T * v) g (abs_probability_radius w S T d D) hG hq admit normalized bg bp
+
+-- Absolute local summation-error witnesses. This covers any finite binary
+-- reduction tree, including a sequential chain and a balanced tree. It
+-- assumes local additive errors/radii; no actual IEEE-754/SFU bounds.
+pub data SumTree : Type 0 where
+    leaf : ℚ → SumTree
+    branch : SumTree → SumTree → ℚ → ℚ → SumTree
+
+abbrev pub exact_sum_tree : SumTree → ℚ
+exact_sum_tree (leaf x) = x
+exact_sum_tree (branch l r e b) = exact_sum_tree l + exact_sum_tree r
+
+abbrev pub approximate_tree : SumTree → ℚ
+approximate_tree (leaf x) = x
+approximate_tree (branch l r e b) = (approximate_tree l + approximate_tree r) + e
+
+abbrev pub tree_radius : SumTree → ℚ
+tree_radius (leaf x) = 𝟘
+tree_radius (branch l r e b) = (tree_radius l + tree_radius r) + b
+
+abbrev pub TreeAdmitted : SumTree → Type 0
+TreeAdmitted (leaf x) = Unit {0}
+TreeAdmitted (branch l r e b) = Bound e b × TreeAdmitted l × TreeAdmitted r
+
+pub node_error_identity : (a b c d e : ℚ) →
+    ((a + b) + e) + neg (c + d) ≡ ((a + neg c) + (b + neg d)) + e
+node_error_identity a b c d e =
+    ap (λ t. ((a + b) + e) + t) (neg_dist c d)
+    ∙ add_assoc (a + b) e (neg c + neg d)
+    ∙ ap (λ t. (a + b) + t) (add_comm e (neg c + neg d))
+    ∙ sym (add_assoc (a + b) (neg c + neg d) e)
+    ∙ ap (λ t. t + e) (shuffle4 a b (neg c) (neg d))
+
+pub tree_absolute_error : (t : SumTree) → TreeAdmitted t →
+    Bound (approximate_tree t + neg (exact_sum_tree t)) (tree_radius t)
+tree_absolute_error (leaf x) h = subst (λ t. Bound t 𝟘) (sym (add-neg x)) zero_bound
+tree_absolute_error (branch l r e b) h =
+    let (he,hl,hr) = h in
+    let left = tree_absolute_error l hl in let right = tree_absolute_error r hr in
+    let both = bound_add (approximate_tree l + neg (exact_sum_tree l))
+      (approximate_tree r + neg (exact_sum_tree r)) (tree_radius l) (tree_radius r) left right in
+    let combined = bound_add ((approximate_tree l + neg (exact_sum_tree l)) + (approximate_tree r + neg (exact_sum_tree r)))
+      e (tree_radius l + tree_radius r) b both he in
+    subst (λ t. Bound t ((tree_radius l + tree_radius r) + b))
+      (sym (node_error_identity (approximate_tree l) (approximate_tree r) (exact_sum_tree l) (exact_sum_tree r) e)) combined
+
+abbrev pub leaf_count : SumTree → ℕ
+leaf_count (leaf x) = 1
+leaf_count (branch l r e b) = leaf_count l +n leaf_count r
+abbrev pub add_count : SumTree → ℕ
+add_count (leaf x) = zero
+add_count (branch l r e b) = suc (add_count l +n add_count r)
+
+-- n leaves require exactly n-1 additions for every binary topology.
+pub tree_operation_count : (t : SumTree) → suc (add_count t) ≡ leaf_count t
+tree_operation_count (leaf x) = refl
+tree_operation_count (branch l r e b) =
+    grind_qf (tree_operation_count l,tree_operation_count r)
+
+abbrev pub tree_height : SumTree → ℕ
+tree_height (leaf x) = zero
+tree_height (branch l r e b) = suc (maxn (tree_height l) (tree_height r))
+
+-- Depth is a distinct quantity from addition count. Local error radii
+-- may depend on actual partial sums; no depth-relative FP32 theorem here.
+
+
+-- A common supplied local absolute radius B bounds every addition node.
+-- Both sequential and balanced reductions of n leaves therefore share
+-- (n-1)*B as this conservative uniform-local-error budget.
+abbrev pub RadiusCap : ℚ → SumTree → Type 0
+RadiusCap B (leaf x) = Unit {0}
+RadiusCap B (branch l r e b) = (b ≤ B) × RadiusCap B l × RadiusCap B r
+
+pub tree_uniform_budget : (B : ℚ) (t : SumTree) → RadiusCap B t → tree_radius t ≤ B * nat (add_count t)
+tree_uniform_budget B (leaf x) h =
+    subst (λ t. 𝟘 ≤ t) (sym (mul-zero B)) (≤_refl 𝟘)
+tree_uniform_budget B (branch l r e b) h =
+    let (cap,hl,hr) = h in
+    let L = nat (add_count l) in let R = nat (add_count r) in
+    let hlr = add_order_both (tree_radius l) (B * L) (tree_radius r) (B * R)
+        (tree_uniform_budget B l hl) (tree_uniform_budget B r hr) in
+    let hsum = add_order_both (tree_radius l + tree_radius r) (B * L + B * R) b B hlr cap in
+    let identity = sym (mul-add B L R) in
+    let final =
+      add_comm (B * L + B * R) B
+      ∙ ap (λ t. B + t) identity
+      ∙ ap (λ t. B + B * t) (sym (nat-add (add_count l) (add_count r)))
+      ∙ ap (λ t. t + B * nat (add_count l +n add_count r)) (sym (mul-one B))
+      ∙ sym (mul-add B 𝟙 (nat (add_count l +n add_count r)))
+      ∙ ap (λ t. B * t) (sym (nat-suc (add_count l +n add_count r))) in
+    subst (λ t. tree_radius (branch l r e b) ≤ t) final hsum
+
+pub tree_uniform_error : (B : ℚ) (t : SumTree) → RadiusCap B t → TreeAdmitted t →
+    Bound (approximate_tree t + neg (exact_sum_tree t)) (B * nat (add_count t))
+tree_uniform_error B t cap h =
+    bound_widen (approximate_tree t + neg (exact_sum_tree t)) (tree_radius t) (B * nat (add_count t))
+      (tree_uniform_budget B t cap) (tree_absolute_error t h)
+
+-- Chain two local observed-to-reference residuals without double counting.
+abbrev pub Diff : ℚ → ℚ → ℚ → Type 0
+Diff x y e = Bound (x + neg y) e
+
+pub chain_identity : (a b c : ℚ) → (a + neg b) + (b + neg c) ≡ a + neg c
+unfolding computes
+chain_identity = ind₃ (λ a b c. ℚ_set _ _) λ a b c. sound omega
+
+pub diff_chain : (a b c e f : ℚ) → Diff a b e → Diff b c f → Diff a c (e + f)
+diff_chain a b c e f h k =
+    subst (λ t. Bound t (e + f)) (chain_identity a b c)
+      (bound_add (a + neg b) (b + neg c) e f h k)
+
+-- RNE subtraction then log2e scale. K is a supplied |constant| bound;
+-- reference shift uses the same exact max (separate decoded topology proof).
+pub shift_scale : (x m sh arg k K ds da : ℚ) →
+    𝟘 ≤ K → Bound k K → Diff sh (x + neg m) ds → Diff arg (k * sh) da →
+    Diff arg (k * (x + neg m)) (da + ds * K)
+shift_scale x m sh arg k K ds da hK bk bs ba =
+    let h = bound_product (sh + neg (x + neg m)) k ds K hK bs bk in
+    let hh = subst (λ t. Bound t (ds * K)) (difference_product (x + neg m) sh k
+      ∙ ap (λ t. t + neg ((x + neg m) * k)) (mul_comm sh k)
+      ∙ ap (λ t. k * sh + neg t) (mul_comm (x + neg m) k)) h in
+    diff_chain arg (k * sh) (k * (x + neg m)) da (ds * K) ba hh
+
+-- EX2 approximation and input perturbation are separate supplied witnesses.
+-- The exact exp2 relation itself is not assumed to be rational arithmetic.
+pub weight_chain : (v u w es ea : ℚ) → Diff v u es → Diff u w ea → Diff v w (es + ea)
+weight_chain v u w es ea hs ha = diff_chain v u w es ea hs ha
+
+-- Measured/independently certified tree sum residual plus all raw weight errors.
+pub rounded_mass : (G : ℚ) (xs : List AbsRow) (t : SumTree) →
+    AbsEligible G xs → TreeAdmitted t → exact_sum_tree t ≡ abs_qmass xs →
+    Diff (approximate_tree t) (abs_pmass xs) (tree_radius t + abs_delta xs)
+rounded_mass G xs t h ht eq =
+    diff_chain (approximate_tree t) (abs_qmass xs) (abs_pmass xs) (tree_radius t) (abs_delta xs)
+      (subst (λ s. Diff (approximate_tree t) s (tree_radius t)) eq (tree_absolute_error t ht))
+      (abs_mass_error G xs h)
+
+-- RCP error is supplied relative to exact inverse of the actual rounded mass.
+-- q is the actual rounded probability, and its multiplication residual is supplied.
+pub probability_with_rcp : (w v S T d D r er q em : ℚ) →
+    𝟘 < S → 𝟘 < T → 𝟘 ≤ w → 𝟘 ≤ v → 𝟘 ≤ d → 𝟘 ≤ D →
+    Diff v w d → Diff T S D → Diff r (inv T) er → Diff q (v * r) em →
+    Diff q (inv S * w) (em + v * er + abs_probability_radius w S T d D)
+probability_with_rcp w v S T d D r er q em hS hT hw hv hd hD bw bm br bq =
+    let p = abs_probability_error w v S T d D hS hT hw hd hD bw bm in
+    let local = bound_scale_positive (r + neg (inv T)) er v hv br in
+    let e = mul-add v r (neg (inv T)) ∙ ap (λ t. v * r + t)
+      (mul_neg_local v (inv T) ∙ ap neg (mul_comm v (inv T))) in
+    let local2 = subst (λ t. Bound t (v * er)) e local in
+    diff_chain q (inv T * v) (inv S * w) (em + v * er) (abs_probability_radius w S T d D)
+      (diff_chain q (v * r) (inv T * v) em (v * er) bq local2) p.1
+
+-- Dot: a rounded dot witness covers the accumulated term FMUL and tree FADD residuals.
+-- Existing mean_error_bound compares ideal dot with exact sum of actual probabilities.
+pub rounded_dot : (G : ℚ) (xs : List ErrorRow) (n ed : ℚ) →
+    𝟘 ≤ G → Admitted G xs → Diff n (mean_q xs) ed →
+    Diff n (mean_p xs) (ed + G * error_mass xs)
+rounded_dot G xs n ed hG h bn =
+    diff_chain n (mean_q xs) (mean_p xs) ed (G * error_mass xs) bn
+      (mean_error_bound G xs hG h)
+
+-- Final FADD subtract residual (es) and final FMUL residual (em) are distinct.
+-- n is the rounded dot, c rounded center, y rounded final gradient.
+pub rounded_vjp : (p q g m n c y G E D es em : ℚ) →
+    𝟘 ≤ q → 𝟘 ≤ G → 𝟘 ≤ D →
+    Bound g G → Bound m G → Diff q p E → Diff n m D →
+    Diff c (g + neg n) es → Diff y (q * c) em →
+    Diff y (p * (g + neg m)) ((em + q * es) + (E * (G + G) + q * D))
+rounded_vjp p q g m n c y G E D es em hq hG hD bg bm bp bn bc by =
+    let local = bound_scale_positive (c + neg (g + neg n)) es q hq bc in
+    let e = mul-add q c (neg (g + neg n)) ∙ ap (λ t. q * c + t) (mul_neg_local q (g + neg n)) in
+    let local2 = subst (λ t. Bound t (q * es)) e local in
+    diff_chain y (q * (g + neg n)) (p * (g + neg m)) (em + q * es) (E * (G + G) + q * D)
+      (diff_chain y (q * c) (q * (g + neg n)) em (q * es) by local2)
+      (vjp_component_budget p q g m n G E D hq hG hD bg bm bp bn)
+
+-- Rounded log2e constant relative to a supplied rational enclosure point.
+-- Its error is separately accounted, not a claim about transcendental constants.
+pub scale_constant_error : (arg sh0 k k0 ek A ds da K : ℚ) →
+    𝟘 ≤ A → Bound sh0 A → Diff k k0 ek →
+    Diff arg (k * sh0) (da + ds * K) →
+    Diff arg (k0 * sh0) ((da + ds * K) + ek * A)
+scale_constant_error arg sh0 k k0 ek A ds da K hA bs bk h =
+    let b = bound_product (k + neg k0) sh0 ek A hA bk bs in
+    diff_chain arg (k * sh0) (k0 * sh0) (da + ds * K) (ek * A) h
+      (subst (λ t. Bound t (ek * A)) (difference_product k0 k sh0) b)
+
+-- Actual dot leaf terms, with one per-product RNE residual.
+abbrev pub DotLeaf : Type 0
+DotLeaf = (ℚ × ℚ) × (ℚ × ℚ)
+abbrev pub dot_terms : List DotLeaf → List ℚ
+dot_terms [] = []
+dot_terms (((q,g),(z,e)) ∷ xs) = z ∷ dot_terms xs
+abbrev pub dot_exact : List DotLeaf → ℚ
+dot_exact [] = 𝟘
+dot_exact (((q,g),(z,e)) ∷ xs) = q * g + dot_exact xs
+abbrev pub dot_radius : List DotLeaf → ℚ
+dot_radius [] = 𝟘
+dot_radius (((q,g),(z,e)) ∷ xs) = e + dot_radius xs
+abbrev pub DotAdmitted : List DotLeaf → Type 0
+DotAdmitted [] = Unit {0}
+DotAdmitted (((q,g),(z,e)) ∷ xs) = Diff z (q * g) e × DotAdmitted xs
+
+pub product_leaf_budget : (xs : List DotLeaf) → DotAdmitted xs →
+    Diff (sum (dot_terms xs)) (dot_exact xs) (dot_radius xs)
+product_leaf_budget [] h = subst (λ t. Bound t 𝟘) (sym (add-neg 𝟘)) zero_bound
+product_leaf_budget (((q,g),(z,e)) ∷ xs) h =
+    let tail = product_leaf_budget xs h.1 in
+    let a = bound_add (z + neg (q * g)) (sum (dot_terms xs) + neg (dot_exact xs)) e (dot_radius xs) h.0 tail in
+    let eq = shuffle4 z (neg (q * g)) (sum (dot_terms xs)) (neg (dot_exact xs))
+      ∙ ap (λ t. z + sum (dot_terms xs) + t) (sym (neg_dist (q * g) (dot_exact xs))) in
+    subst (λ t. Bound t (e + dot_radius xs)) eq a
+
+pub dot_tree_budget : (xs : List DotLeaf) (t : SumTree) → DotAdmitted xs → TreeAdmitted t →
+    exact_sum_tree t ≡ sum (dot_terms xs) →
+    Diff (approximate_tree t) (dot_exact xs) (tree_radius t + dot_radius xs)
+dot_tree_budget xs t h ht eq =
+    diff_chain (approximate_tree t) (sum (dot_terms xs)) (dot_exact xs) (tree_radius t) (dot_radius xs)
+      (subst (λ s. Diff (approximate_tree t) s (tree_radius t)) eq (tree_absolute_error t ht))
+      (product_leaf_budget xs h)
+
+-- Entire chosen output component: all actual probabilities and errors must be
+-- represented by same eligible row list, and dot leaf provenance is supplied.
+pub final_row_budget : (G : ℚ) (xs : List ErrorRow) (ds : List DotLeaf) (t : SumTree)
+    (p q g c y E es em : ℚ) →
+    𝟘 ≤ G → 𝟘 ≤ q → Admitted G xs → mass_p xs ≡ 𝟙 →
+    Bound g G → Diff q p E →
+    DotAdmitted ds → TreeAdmitted t → exact_sum_tree t ≡ sum (dot_terms ds) → dot_exact ds ≡ mean_q xs →
+    𝟘 ≤ ((tree_radius t + dot_radius ds) + G * error_mass xs) →
+    Diff c (g + neg (approximate_tree t)) es → Diff y (q * c) em →
+    Diff y (p * (g + neg (mean_p xs)))
+      ((em + q * es) + (E * (G + G) + q * ((tree_radius t + dot_radius ds) + G * error_mass xs)))
+final_row_budget G xs ds t p q g c y E es em hG hq hs mass bg bp hd ht eq provenance nonneg bc by =
+    let ed = tree_radius t + dot_radius ds in
+    let b = subst (λ a. Diff (approximate_tree t) a ed) provenance (dot_tree_budget ds t hd ht eq) in
+    let bd = rounded_dot G xs (approximate_tree t) ed hG hs b in
+    rounded_vjp p q g (mean_p xs) (approximate_tree t) c y G E (ed + G * error_mass xs) es em
+      hq hG nonneg bg (mean_p_bounded G xs hs mass) bp bd bc by
+
+
+-- Coordinate-aware radii: each supplied H is a checked |g| upper bound.
+-- The exact absolute values may be used; no assumption of mathematical exp.
+abbrev pub CoordRow : Type 0
+CoordRow = ErrorRow × ℚ
+
+abbrev pub coord_rows : List CoordRow → List ErrorRow
+coord_rows [] = []
+coord_rows ((r,h) ∷ xs) = r ∷ coord_rows xs
+
+abbrev pub weighted_err : List CoordRow → ℚ
+weighted_err [] = 𝟘
+weighted_err ((((_, _),(_,e)),h) ∷ xs) = h * e + weighted_err xs
+
+abbrev pub CoordAdmitted : ℚ → List CoordRow → Type 0
+CoordAdmitted G [] = Unit {0}
+CoordAdmitted G ((((p,q),(g,e)),h) ∷ xs) =
+    (𝟘 ≤ p × 𝟘 ≤ q × 𝟘 ≤ e × 𝟘 ≤ h × h ≤ G × Bound g h × Diff q p e) × CoordAdmitted G xs
+
+pub coord_admitted : (G : ℚ) (xs : List CoordRow) → CoordAdmitted G xs → Admitted G (coord_rows xs)
+coord_admitted G [] ha = tt
+coord_admitted G ((((p,q),(g,e)),h) ∷ xs) ha =
+    let (hp,hq,he,hh,hG,bg,bp) = ha.0 in
+    ((hp,hq,he,bound_widen g h G hG bg,bp),coord_admitted G xs ha.1)
+
+pub coord_nonnegative : (G : ℚ) (xs : List CoordRow) → CoordAdmitted G xs → 𝟘 ≤ weighted_err xs
+coord_nonnegative G [] ha = ≤_refl 𝟘
+coord_nonnegative G ((((p,q),(g,e)),h) ∷ xs) ha =
+    let (hp,hq,he,hh,hG,bg,bp) = ha.0 in
+    add_nonnegative (h * e) (weighted_err xs) (mul_nonneg h e hh he) (coord_nonnegative G xs ha.1)
+
+pub coord_no_worse : (G : ℚ) (xs : List CoordRow) → CoordAdmitted G xs →
+    weighted_err xs ≤ G * error_mass (coord_rows xs)
+coord_no_worse G [] ha = subst (λ t. 𝟘 ≤ t) (sym (mul-zero G)) (≤_refl 𝟘)
+coord_no_worse G ((((p,q),(g,e)),h) ∷ xs) ha =
+    let (hp,hq,he,hh,hG,bg,bp) = ha.0 in
+    let b = mul_order_nonneg h G e hG he in
+    let b2 = subst (λ t. h * e ≤ t) (mul_comm e G) (subst (λ t. t ≤ e * G) (mul_comm e h) b) in
+    let c = add_order_both (h * e) (G * e) (weighted_err xs) (G * error_mass (coord_rows xs)) b2 (coord_no_worse G xs ha.1) in
+    subst (λ t. h * e + weighted_err xs ≤ t) (sym (mul-add G e (error_mass (coord_rows xs)))) c
+
+pub coord_mean_error : (G : ℚ) (xs : List CoordRow) → CoordAdmitted G xs →
+    Diff (mean_q (coord_rows xs)) (mean_p (coord_rows xs)) (weighted_err xs)
+coord_mean_error G [] ha = subst (λ t. Bound t 𝟘) (sym (add-neg 𝟘)) zero_bound
+coord_mean_error G ((((p,q),(g,e)),h) ∷ xs) ha =
+    let (hp,hq,he,hh,hG,bg,bp) = ha.0 in
+    let a = bound_product (q + neg p) g e h hh bp bg in
+    let b = coord_mean_error G xs ha.1 in
+    let rows = coord_rows xs in
+    let c = bound_add ((q + neg p) * g) (mean_q rows + neg (mean_p rows)) (e * h) (weighted_err xs) a b in
+    let eq = ap (λ t. t + (mean_q rows + neg (mean_p rows))) (difference_product p q g)
+      ∙ shuffle4 (q * g) (neg (p * g)) (mean_q rows) (neg (mean_p rows))
+      ∙ ap (λ t. q * g + mean_q rows + t) (sym (neg_dist (p * g) (mean_p rows))) in
+    subst (λ t. Diff (mean_q (((p,q),(g,e)) ∷ rows)) (mean_p (((p,q),(g,e)) ∷ rows)) t)
+      (ap (λ t. t + weighted_err xs) (mul_comm e h)) (subst (λ t. Bound t (e * h + weighted_err xs)) eq c)
+
+-- Sharp centered radius C is supplied and independently checked against
+-- exact ideal mean. Taking C=2G is the prior bound; C=|g-m| is valid.
+pub sharp_vjp_ideal : (p q g m n C E D : ℚ) →
+    𝟘 ≤ q → 𝟘 ≤ C → 𝟘 ≤ D → Bound (g + neg m) C → Diff q p E → Diff n m D →
+    Diff (q * (g + neg n)) (p * (g + neg m)) (E * C + q * D)
+sharp_vjp_ideal p q g m n C E D hq hC hD bc bp bn =
+    let a = bound_product (q + neg p) (g + neg m) E C hC bp bc in
+    let b = bound_negate (q * (n + neg m)) (q * D)
+      (bound_scale_positive (n + neg m) D q hq bn) in
+    subst (λ t. Bound t (E * C + q * D)) (sym (vjp_component_decomposition p q g m n))
+      (bound_add ((q + neg p) * (g + neg m)) (neg (q * (n + neg m))) (E * C) (q * D) a b)
+
+pub sharp_vjp_round : (p q g m n c y C E D es em : ℚ) →
+    𝟘 ≤ q → 𝟘 ≤ C → 𝟘 ≤ D → Bound (g + neg m) C → Diff q p E → Diff n m D →
+    Diff c (g + neg n) es → Diff y (q * c) em →
+    Diff y (p * (g + neg m)) ((em + q * es) + (E * C + q * D))
+sharp_vjp_round p q g m n c y C E D es em hq hC hD bc bp bn bcen by =
+    let local = bound_scale_positive (c + neg (g + neg n)) es q hq bcen in
+    let e = mul-add q c (neg (g + neg n)) ∙ ap (λ t. q * c + t) (mul_neg_local q (g + neg n)) in
+    let local2 = subst (λ t. Bound t (q * es)) e local in
+    diff_chain y (q * (g + neg n)) (p * (g + neg m)) (em + q * es) (E * C + q * D)
+      (diff_chain y (q * c) (q * (g + neg n)) em (q * es) by local2)
+      (sharp_vjp_ideal p q g m n C E D hq hC hD bc bp bn)
+
+pub sharp_final : (G : ℚ) (xs : List CoordRow) (ds : List DotLeaf) (t : SumTree)
+    (p q g c y C E es em : ℚ) →
+    𝟘 ≤ q → 𝟘 ≤ C → CoordAdmitted G xs → Bound (g + neg (mean_p (coord_rows xs))) C → Diff q p E →
+    DotAdmitted ds → TreeAdmitted t → exact_sum_tree t ≡ sum (dot_terms ds) →
+    dot_exact ds ≡ mean_q (coord_rows xs) → 𝟘 ≤ ((tree_radius t + dot_radius ds) + weighted_err xs) →
+    Diff c (g + neg (approximate_tree t)) es → Diff y (q * c) em →
+    Diff y (p * (g + neg (mean_p (coord_rows xs))))
+      ((em + q * es) + (E * C + q * ((tree_radius t + dot_radius ds) + weighted_err xs)))
+sharp_final G xs ds t p q g c y C E es em hq hC hs bc bp hd ht eq provenance nn bcen by =
+    let ed = tree_radius t + dot_radius ds in
+    let b = subst (λ a. Diff (approximate_tree t) a ed) provenance (dot_tree_budget ds t hd ht eq) in
+    let bd = diff_chain (approximate_tree t) (mean_q (coord_rows xs)) (mean_p (coord_rows xs)) ed (weighted_err xs) b
+      (coord_mean_error G xs hs) in
+    sharp_vjp_round p q g (mean_p (coord_rows xs)) (approximate_tree t) c y C E (ed + weighted_err xs) es em hq hC nn bc bp bd bcen by
+
+-- Compare final certificate radii using the same row witnesses and residuals.
+pub sharp_no_worse : (G : ℚ) (xs : List CoordRow) (q E C ed local : ℚ) →
+    CoordAdmitted G xs → 𝟘 ≤ q → 𝟘 ≤ E → C ≤ G + G →
+    local + (E * C + q * (ed + weighted_err xs)) ≤
+      local + (E * (G + G) + q * (ed + G * error_mass (coord_rows xs)))
+sharp_no_worse G xs q E C ed local hs hq he hc =
+    let a = mul_order_nonneg C (G + G) E hc he in
+    let b = add_order_both ed ed (weighted_err xs) (G * error_mass (coord_rows xs)) (≤_refl ed) (coord_no_worse G xs hs) in
+    let c = mul_order_nonneg (ed + weighted_err xs) (ed + G * error_mass (coord_rows xs)) q b hq in
+    add_order_both local local (E * C + q * (ed + weighted_err xs)) (E * (G + G) + q * (ed + G * error_mass (coord_rows xs)))
+      (≤_refl local) (add_order_both (E * C) (E * (G + G)) (q * (ed + weighted_err xs)) (q * (ed + G * error_mass (coord_rows xs))) a c)
+
+-- Complement-aware normalization: the selected weight enters numerator and
+-- denominator. Split total error into the selected residual and all others.
+-- A checked independent complement witness may reduce the radius, never
+-- subtract overlapping error budgets merely by assumption.
+pub complement_identity : (p a b : ℚ) →
+    a + neg (p * (a + b)) ≡ (𝟙 + neg p) * a + neg (p * b)
+unfolding computes
+complement_identity = ind₃ (λ p a b. ℚ_set _ _) λ p a b. sound omega
+
+abbrev pub complement_radius : ℚ → ℚ → ℚ → ℚ → ℚ
+complement_radius p T d O = inv T * ((𝟙 + neg p) * d + p * O)
+
+pub complement_probability : (w v S T d O o : ℚ) →
+    𝟘 < S → 𝟘 < T → 𝟘 ≤ inv S * w → inv S * w ≤ 𝟙 →
+    Diff v w d → Bound o O → T + neg S ≡ (v + neg w) + o →
+    Diff (inv T * v) (inv S * w) (complement_radius (inv S * w) T d O)
+complement_probability w v S T d O o hS hT hp p1 bw bo eq =
+    let p = inv S * w in let a = v + neg w in
+    let h = diff_from_order p 𝟙 p1 in
+    let l = bound_scale_positive a d (𝟙 + neg p) h bw in
+    let r = bound_negate (p * o) (p * O) (bound_scale_positive o O p hp bo) in
+    let b = bound_add ((𝟙 + neg p) * a) (neg (p * o)) ((𝟙 + neg p) * d) (p * O) l r in
+    let b2 = subst (λ t. Bound t ((𝟙 + neg p) * d + p * O)) (sym (ap (λ t. a + neg (p * t)) eq ∙ complement_identity p a o)) b in
+    let b3 = bound_scale_positive (a + neg (p * (T + neg S))) ((𝟙 + neg p) * d + p * O) (inv T)
+      (pos_nonneg (inv T) (inv-pos T hT)) b2 in
+    subst (λ t. Bound t (complement_radius p T d O)) (abs_ratio_identity w v S T hS hT) b3
+
+pub complement_rcp_probability : (w v S T d O o r er q em : ℚ) →
+    𝟘 < S → 𝟘 < T → 𝟘 ≤ inv S * w → inv S * w ≤ 𝟙 → 𝟘 ≤ v →
+    Diff v w d → Bound o O → T + neg S ≡ (v + neg w) + o →
+    Diff r (inv T) er → Diff q (v * r) em →
+    Diff q (inv S * w) (em + v * er + complement_radius (inv S * w) T d O)
+complement_rcp_probability w v S T d O o r er q em hS hT hp p1 hv bw bo eq br bq =
+    let p = complement_probability w v S T d O o hS hT hp p1 bw bo eq in
+    let local = bound_scale_positive (r + neg (inv T)) er v hv br in
+    let e = mul-add v r (neg (inv T)) ∙ ap (λ t. v * r + t)
+      (mul_neg_local v (inv T) ∙ ap neg (mul_comm v (inv T))) in
+    let local2 = subst (λ t. Bound t (v * er)) e local in
+    diff_chain q (inv T * v) (inv S * w) (em + v * er) (complement_radius (inv S * w) T d O)
+      (diff_chain q (v * r) (inv T * v) em (v * er) bq local2) p
