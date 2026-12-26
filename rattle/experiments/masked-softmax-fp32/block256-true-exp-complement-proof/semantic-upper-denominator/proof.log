@@ -1,0 +1,8 @@
+error: expected type `ratio_weight w o ≤ ratio_weight u U`, but this has type `ratio_weight w o ≤ ratio_weight u L`
+    --> semantic-upper-denominator/Attention.antt:2146:6
+     |
+2146 |      complement_ratio_order w u L o (≤_trans 𝟘 l w hl lw) wu hL Lo hw hhi)
+     |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌≤◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+
+found 1 error
