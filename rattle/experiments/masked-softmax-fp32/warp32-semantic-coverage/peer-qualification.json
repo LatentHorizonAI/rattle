@@ -1,0 +1,30 @@
+{
+  "scope": "one warp fixed full participation; two-instruction SHFL.BFLY + FADD subgraph emitter, no complete direct cubin, no GPU execution",
+  "contracts": 5,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "delta": 1,
+    "clamp": 1,
+    "partner": 1,
+    "mask": 1,
+    "fadd-rs2": 1
+  },
+  "files": {
+    "warp_bounds.rt": "c681495ee1fd85827aa455de46e85c10144dd5319f8d0dbe1cd8868f40cfd080",
+    "warp_bounds.theorem": "2e240fcb88cbe8aedad01e205b26616438353f7306de8ee9f73f118bdb971dbf",
+    "warp_bounds.typing": "6e71181a03b38cea220626a154987e6a28d48fd288e1d3a491a26f8f05392a89",
+    "warp_bounds.elf": "c01fdc5940e517e3b8f4c6e9f5233b5a1f5eb9cdbd53794ecab37edf177b8711",
+    "warp_pair.ptx": "1a48058b10f0d274eeffd2398148382ca000b8102a6e20d5aa44c388786a9c50",
+    "warp_pair.cubin": "4b5d96fda5982d286271ca526d0071d23110ea4af2807f9f2a525e0cf066472d",
+    "warp_pair.disasm.txt": "e81c28d0346d1c848543f453eec8b58a7e2b61afc05abeb3d76e134c1c71daf5",
+    "native_frames.json": "ca4f6a734b3b544229e117cfdfdbd80cb178ab3d756efc6ed32aed4ede931558",
+    "numeric_rows.json": "0ea627d4986e9d57faf199b86da9dd8eb5e172097835900cfa52a91ab32700f0"
+  },
+  "ptxas_wheel_sha256": "e4c9a35435c3b0e36c6397c5696334c9ea6650e524736cbd1c5d345ea099bb04",
+  "ptxas_sha256": "1173444a1de6fd2d0f183409c91ef7d05f66a55839dad8d8ab642b2596b79b0b",
+  "nvdisasm_archive_sha256": "44018a76ee5977b603b0a1f3176a8398eaa893008dadf23e82d01733c20b5542",
+  "nvdisasm_sha256": "c203a4fe55c4cdc7d3ccf99affd7ac6ebfcfe6f7d97536641656259ec5203078"
+}
