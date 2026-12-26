@@ -1,0 +1,20 @@
+# Exact finite binary32 addition/subtraction: far-gap proof and near alignment
+
+Extends the prior exact RNE and finite multiplier mathematics (public 5638925ddea1c15135c0b80f3faf70603e2d8d5c) and the actual native add/sub reference (public ee9516ab5c386e26bdabb2ef00ce586502ab8cec, `fp32-add-native`; native source SHA 5208c33954aff87dd71d273af2529ffb57905815f9d24cb303b5eb8c6a71840d). Source-only proof; it does not modify or deploy that native reference.
+
+## Tightening the far-gap boundary
+
+The native source actually returns the larger exponent operand only for d>31. This is conservative. The mathematical proof establishes **d≥26 (d>25)** as a strict sufficient condition for all finite add/sub signs, including subnormal small operand. The larger operand is normal and has canonical 24-bit significand. The nearest distinct finite magnitude is separated by at least half its upward ULP: exactly at a normal power-of-two boundary, the predecessor belongs to the previous grid and can be half the upward spacing away. With d≥26 the smaller operand is strictly less than one quarter of the upward ULP. The proof establishes strict nearest among every distinct canonical finite nonnegative magnitude, and among opposite-sign candidates; the larger operand's sign and magnitude are unchanged, with no tie. It separately specializes to actual native d>31. The stronger cutoff is **not deployed**.
+
+Two concrete checked controls explain why more aggressive shortcuts fail:
+
+- d24, 0x3f800001 + 0x33800000: exact halfway at an odd significand, RNE selects 0x3f800002. Returning the larger operand for d>23 is wrong.
+- d25, 0x3f800000 − 0x337fffff: input is only one common-grid unit away from predecessor 0x3f7fffff, closer than 1.0. Returning the larger operand for d>24 is wrong for subtraction. Independent nearest-format oracle determines the exact predecessor, and formal theorem proves it strictly closer than the anchor.
+
+The proof also covers exact near-alignment multiplication by powers of two (in smaller exponent units) and <2^55 aligned bounded magnitude; signed integer addition/subtraction gives exact rational signed sum, 56-bit magnitude bound; exact cancellation yields positive zero. Normal grid exponent E+l−24, left-shift exact grid identity and right-shift scale factor (linked to previously checked nearest RNE grid); subnormal branch is exact and <2^23, early overflow t>277 has magnitude ≥2^128. Prior signed-zero/normal carry/output field proofs remain included as imported source prefix. Full actual native machine-body refinement, all IEEE exception status flags, NaN/Inf arithmetic semantics beyond rejection, GPU memory model, SFU or physical GPU correctness are not claimed.
+
+## Qualification
+
+Actual theorem/typing/verdict RC0 with pinned 42-library closed logic, one CPU nice19, 4GiB VAS. ELF exits42 constant mov/ret, no foreign axioms and no dynamic native arithmetic/GPU run. Six actual deliberately wrong proof controls rejected: d≥25 shortcut, incorrect full-ULP minimum predecessor gap, wrong normal-grid exponent, reversed subtraction, wrong cancellation sign, wrong d24 tie. Exact source and proof hashes included, failed syntax/proof attempts retained (only private workspace prefix removed).
+
+Independent BigInt nearest-encoding binary search (exact common units), 88,736 pairs, 177,472 add/sub operations, all agree with both actual cutoff31 and hypothetical cutoff25; 176,326 finite and 1,146 rejected nonfinite, 118,820 actual far and 136,488 stronger far cases; 4,876 d24, 4,856 d25 and 4,902 d26 operations. Separate Python Fraction nearest-format oracle 4,096 operations corroborated both cutoffs and explicit signed-zero/cancellation/min-subnormal/overflow and incorrect-cutoff control cases. V8 and Node replay exact. Source oracle verifies exact pinned native source, 55 leading thresholds, 57 power values, 32 smallpower values including defaults, 15 branch strings. This provides independent source mapping, not formal proof of all compiled paths. Numerical results are CPU mathematical references only, not physical GPU or speed results.
