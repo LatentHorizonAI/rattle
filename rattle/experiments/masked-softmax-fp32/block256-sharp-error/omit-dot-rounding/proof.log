@@ -1,0 +1,14 @@
+error: as printed, the two types differ only where one has `weighted_err xs` (expected), right after `Diff y (p * (g + neg (mean_p (coord_rows xs)))) (em + q * es + (E * C + q *`
+    --> omit-dot-rounding/Attention.antt:1103:5
+     |
+1103 |     sharp_vjp_round p q g (mean_p (coord_rows xs)) (approximate_tree t) c y C E (ed + weighted_err xs) es em hq hC nn bc bp bd bcen by
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `(tree_radius t + dot_radius ds + weighted_err xs)` (found)
+      computed as far as they go, the two types differ only where one has `weighted_err xs` (expected) and the other has `(elim t as (λ x. ℚ) [ leaf x ↦ 𝟘 | branch (l → hl) (r → hr) e b' ↦ hl + hr + b' ]) + dot_radius ds + weighted_err xs`
+      (found), in 2 places
+      `neg`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Diff y (p * (g + neg (mean_p (coord_rows xs)))) (em + q * es + (E * C + q * weighted_err xs))`
+      but this has type `Diff y (p * (g + neg (mean_p (coord_rows xs)))) (em + q * es + (E * C + q * (tree_radius t + dot_radius ds + weighted_err xs)))`
+      `weighted_err xs` is stuck on `xs`
+
+found 1 error
