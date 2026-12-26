@@ -1,0 +1,11 @@
+error: as printed, the two types differ only where one has `abs_delta xs` (expected), right after `Diff (approximate_tree t) (abs_pmass xs) (`, and the other has `tree_radius t + abs_delta xs` (found)
+   --> omit-mass-tree/Attention.antt:904:5
+    |
+904 |     diff_chain (approximate_tree t) (abs_qmass xs) (abs_pmass xs) (tree_radius t) (abs_delta xs)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `abs_delta xs` (expected) and the other has `(elim t as (λ x. ℚ) [ leaf x ↦ 𝟘 | branch (l → hl) (r → hr) e b ↦ hl + hr + b ]) + abs_delta xs`
+      (found), in 2 places
+      expected type `Diff (approximate_tree t) (abs_pmass xs) (abs_delta xs)`, but this has type `Diff (approximate_tree t) (abs_pmass xs) (tree_radius t + abs_delta xs)`
+      `approximate_tree t` computes no further: `approximate_tree` matches on `t`; `abs_delta xs` is stuck on `xs`
+
+found 1 error
