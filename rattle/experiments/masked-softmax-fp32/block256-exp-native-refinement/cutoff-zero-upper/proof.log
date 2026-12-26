@@ -1,0 +1,8 @@
+error: expected type `GridBox (inv z) 0 0`, but this has type `GridBox (inv z) 0 1`
+    --> cutoff-zero-upper/Attention.antt:1901:5
+     |
+1901 |     cutoff_one_tick z hz (subst (λ t. t ≤ 𝟙) (mul_comm q (inv z)) c)
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `inv` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+
+found 1 error
