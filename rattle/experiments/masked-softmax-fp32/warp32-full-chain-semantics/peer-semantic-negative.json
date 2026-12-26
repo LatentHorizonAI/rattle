@@ -1,0 +1,18 @@
+{
+  "operand": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 384,
+    "expected_length": 384,
+    "first_differing_byte": 243,
+    "sha256": "9ac0f8b8c86a2865cd2ea41753e6d9e20f139db7bf4830ba10485fc9a8e2db0a",
+    "exact_full_text_oracle": "REJECT"
+  },
+  "missing-stage": {
+    "local_theorem_typing_verdict_rc": 0,
+    "length": 368,
+    "expected_length": 384,
+    "first_differing_byte": 144,
+    "sha256": "555be4da38e8026f24989c5d0a48963d8857332b6f2837d212db9572b8cec5f1",
+    "exact_full_text_oracle": "REJECT"
+  }
+}
