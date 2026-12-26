@@ -1,0 +1,19 @@
+error: as printed, the two types differ only where one has `finite_mul_model a b` (expected), at the start, and the other has `(elim (compareN (Pmul a b) 0) as (λ x. ℕ) [ inl lo ↦ Header (mul_sign a b) 0 0 | inr rest ↦ e…[71 bytes]… ↦ finite_case (Pmul a b) (Etotal a b) (mul_sign a b) ] ])`
+   --> mutant-signed-zero.antt:728:32
+    |
+728 |     elim (compareN p zero) as (λ c. (elim c [ inl lo ↦ Header s zero zero | inr rest ↦ elim rest [ inl eq ↦ Header s zero zero | inr gt ↦ finite_case p E s ] ]) < 4294967296) [
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (found)
+      the `as` motive at the scrutinee gives `(elim (compareN (Pmul a b) 0) as (λ x. ℕ) [ inl lo ↦ Header (mul_sign a b) 0 0 | inr rest ↦ elim rest as (λ x. ℕ) [ inl eq ↦ Header (mul_sign a b) 0 0 | inr gt ↦ finite_case (Pmul a b) (Etotal a b) (mul_sign a b) ] ]) < 4294967296`
+      but `finite_mul_model a b < 4294967296` is expected
+
+error: computed as far as they go, the two types differ only where one has `finite_mul_model a b` (expected) and the other has `elim (compareN (choose_nat (a / 8388608 % 256) 0 (a % 8388608) (a % 8388608 + 8388608) * choose_nat …[204 bytes]…t ↦ finite_case (Pmul a b) (Etotal a b) (mul_sign a b) ] ]`
+   --> mutant-signed-zero.antt:743:20
+    |
+743 | zero_model a b h = zero_model_case (Pmul a b) (Etotal a b) (mul_sign a b) h (compareN (Pmul a b) zero)
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (found)
+      `compareN` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `finite_mul_model a b ≡ Header (mul_sign a b) 0 0`, but this has type `◌≡◌ {A = ℕ} (elim (compareN (Pmul a b) 0) as (λ x. ℕ) [ inl lo ↦ Header (mul_sign a b) 0 0 | inr rest ↦ elim rest as (λ x. ℕ) [ inl eq ↦ Header (mul_sign a b) 0 0 | inr gt ↦ finite_case (Pmul a b) (Etotal a b) (mul_sign a b) ] ]) (Header (mul_sign a b) 0 0)`
+
+found 2 errors
