@@ -1,0 +1,21 @@
+{
+  "actual_native_frames": 5869,
+  "accepted": 5108,
+  "rejected": 761,
+  "finite_nonzero_divisor_pairs": 4817,
+  "hardware_divss_pairs": 4817,
+  "direct_normalized_grid_cases": 196,
+  "rejection_categories": {
+    "zero_divisor": 100,
+    "nonfinite": 647
+  },
+  "mismatches": 0,
+  "output_zero": 488,
+  "output_negative_zero": 212,
+  "output_subnormal": 542,
+  "output_overflow_inf": 635,
+  "native_sha256": "0507af15110dfb52eb5609fa76829b8ebfeabebe7b28ea5fe9163dd127608c00",
+  "hardware_input_sha256": "b12b4a26c1fabc8d231e3e0f1eeab31004b99bcc3c4ffb389ea9406867bf8abc",
+  "hardware_output_sha256": "69687ed94f53b0fe6f869f4776798f6dc0ceffe35332d9576bfb00bb78a73aec",
+  "hardware_policy": "x86 SSE binary32 divss, RNE, MXCSR FTZ/DAZ disabled, finite inputs and nonzero denominator only"
+}

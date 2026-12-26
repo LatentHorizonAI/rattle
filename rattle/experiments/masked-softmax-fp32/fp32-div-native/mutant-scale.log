@@ -1,0 +1,24 @@
+error: `scale` has goals that its tactic doesn't prove
+  --> mutant-scale.rt:81:1
+   |
+81 | pub fn scale(a:u64,d:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { a : ℕ; d : ℕ; }
+      requires : ⟦a < 16777216 × d ≤ 24⟧ where a = args.a, d = args.d
+      ranges : { a : args.a < (2 ^ 64); d : args.d < (2 ^ 64); }
+      power : { result : ℕ; ensures : ⟦value : 0 < result × result ≤ 16777216; s ≡ 0 → result ≡ 1; s ≡ 24 → result ≡ 16777216; s < 23 → result ≤ 4194304⟧ where s = args.d, result = power.result; range : power.result < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 85 : ⟦d ≡ 0 → result ≡ a⟧ where a = args.a, d = args.d, result = (args.a * power.result) + 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.a known.power.result) 1) known.args.a`
+      -- at `Prim.Native.Nat.◌*◌ known.args.a known.power.result` = `0`, `known.args.a` = `0`, `known.power.result` = `1`, `known.args.d` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_div.crate.needs use scale-returns-clause-unnamed-2-goal
+      pub scale-returns-clause-unnamed-2 {𝓁} : scale-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      scale-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error

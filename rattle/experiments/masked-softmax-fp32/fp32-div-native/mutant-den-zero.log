@@ -1,0 +1,39 @@
+error: `div_bits` has goals that its tactic doesn't prove
+   --> mutant-den-zero.rt:152:1
+    |
+152 | pub fn div_bits(a:u64,b:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { a : ℕ; b : ℕ; }
+      requires : ⟦a < 4294967296 × b < 4294967296⟧ where a = args.a, b = args.b
+      ranges : { a : args.a < (2 ^ 64); b : args.b < (2 ^ 64); }
+      exponent-ea : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.a, result = exponent-ea.result; }; range : exponent-ea.result < (2 ^ 64); }
+      exponent-eb : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.b, result = exponent-eb.result; }; range : exponent-eb.result < (2 ^ 64); }
+      after-if-ea-eq255-2 : { branch :
+      | inl way
+        if-ea-eq255 : { is : exponent-ea.result ≡ 255; }
+      | inr way
+        if-ea-eq255 : { is : ¬ (exponent-ea.result ≡ 255); }
+        if-eb-eq255 : { is : exponent-eb.result ≡ 255; }
+      }
+      -- no longer known: after-if-ea-eq255-2
+      if-ea-eq255 : { is : ¬ (exponent-ea.result ≡ 255); }
+      if-eb-eq255 : { is : ¬ (exponent-eb.result ≡ 255); }
+      s : { result : ℕ; is : s.result ≡ ((args.a / 2147483648) + (args.b / 2147483648)) % 2; range : s.result < (2 ^ 64); }
+      sig-A : { result : ℕ; ensures : ⟦value : result < 16777216; ((w / 8388608) % 256) ≡ 0 → result ≡ w % 8388608; ((w / 8388608) % 256) > 0 → result ≡ w % 8388608 + 8388608⟧ where w = args.a, result = sig-A.result; range : sig-A.result < (2 ^ 64); }
+      sig-B : { result : ℕ; ensures : ⟦value : result < 16777216; ((w / 8388608) % 256) ≡ 0 → result ≡ w % 8388608; ((w / 8388608) % 256) > 0 → result ≡ w % 8388608 + 8388608⟧ where w = args.b, result = sig-B.result; range : sig-B.result < (2 ^ 64); }
+      if-B-eq0 : { is : sig-B.result ≡ 0; }
+    goal returns-then-B-eq0-clause-unnamed-4, line 163 : ⟦b % 2147483648 ≡ 0 → result ≡ 4294967296⟧ where b = args.b, result = 0
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ {A = Prim.Native.Nat.ℕ} 0 4294967296`, at `known.args.b` = `0`, `Prim.Native.Nat.◌%◌ known.args.b 2147483648` = `0`, `Prim.Native.Nat.◌/◌ known.args.b 2147483648` = `0`, `known.sig-B.result` = `0`, `known.sig-A.result` = `0`, `known.s.result` = `0`, `known.args.a` = `0`,
+      -- `Prim.Native.Nat.◌/◌ known.args.a 2147483648` = `0`, `Prim.Native.Nat.◌%◌ known.args.a 2147483648` = `0`, `known.exponent-eb.result` = `0`, `known.exponent-ea.result` = `0`, `Prim.Native.Nat.◌/◌ known.args.b 8388608` = `0`, and 9 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_div.crate.needs use div_bits-returns-then-B-eq0-clause-unnamed-4-goal
+      pub div_bits-returns-then-B-eq0-clause-unnamed-4 {𝓁} : div_bits-returns-then-B-eq0-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      div_bits-returns-then-B-eq0-clause-unnamed-4 known = grind_qf
+
+found 1 error

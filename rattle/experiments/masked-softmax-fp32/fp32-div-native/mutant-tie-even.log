@@ -1,0 +1,60 @@
+error: `round_even` has goals that its tactic doesn't prove
+  --> mutant-tie-even.rt:87:1
+   |
+87 | pub fn round_even(p:u64,d:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { p : ℕ; d : ℕ; }
+      requires : ⟦p < 281474976710656 × 0 < d × d ≤ 281474976710656⟧ where p = args.p, d = args.d
+      ranges : { p : args.p < (2 ^ 64); d : args.d < (2 ^ 64); }
+      q : { result : ℕ; is : q.result ≡ args.p / args.d; range : q.result < (2 ^ 64); }
+      r : { result : ℕ; is : r.result ≡ args.p % args.d; range : r.result < (2 ^ 64); }
+      if-r-d : { is : (2 * r.result) ≤ args.d; }
+      -- no longer known: if-r-d
+      after-if-r-d-2 : { branch :
+      | inl way
+        if-r-d : { is : args.d < (2 * r.result); }
+      | inr way
+        if-r-d : { is : (2 * r.result) ≤ args.d; }
+        if-r-d-else-r-d : { is : 2 * r.result ≡ args.d; }
+        if-q-eq0 : { is : q.result % 2 ≡ 0; }
+      }
+      -- no longer known: after-if-r-d-2
+      after-if-r-d : { value : ℕ; branch :
+      | inl way
+        after-if-r-d-2 : { branch :
+        | inl way
+          if-r-d : { is : args.d < (2 * r.result); }
+        | inr way
+          if-r-d : { is : (2 * r.result) ≤ args.d; }
+          if-r-d-else-r-d : { is : 2 * r.result ≡ args.d; }
+          if-q-eq0 : { is : q.result % 2 ≡ 0; }
+        }
+        value-is : after-if-r-d.value ≡ q.result + 1
+      | inr way
+        if-r-d : { is : (2 * r.result) ≤ args.d; }
+        not-then-r-d : { branch :
+        | inl way
+          if-r-d-else-r-d : { is : ¬ (2 * r.result ≡ args.d); }
+        | inr way
+          if-r-d-else-r-d : { is : 2 * r.result ≡ args.d; }
+          if-q-eq0 : { is : ¬ (q.result % 2 ≡ 0); }
+        }
+        value-is : after-if-r-d.value ≡ q.result
+      }
+      ranges-after-if-r-d : { value : after-if-r-d.value < (2 ^ 64); }
+    goal returns-clause-unnamed-4, line 95 : ⟦2 * (p % d) ≡ d → result % 2 ≡ 0⟧ where p = args.p, d = args.d, result = after-if-r-d.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ known.after-if-r-d.value 2) 0`, at `Prim.Native.Nat.◌%◌ known.after-if-r-d.value 2` = `1`
+      -- `known.after-if-r-d.value` = `1`, `known.args.p` = `1`, `known.args.d` = `2`, `Prim.Native.Nat.◌%◌ known.args.p known.args.d` = `1`, `known.r.result` = `1`, `Prim.Native.Nat.◌/◌ known.args.p known.args.d` = `0`, `Prim.Native.Nat.◌*◌ known.args.d (Prim.Native.Nat.◌/◌ known.args.p known.args.d)`
+      -- = `0`, `Prim.Native.Nat.◌/◌ known.after-if-r-d.value 2` = `0`, `known.q.result` = `0`, `Prim.Native.Nat.◌%◌ known.q.result 2` = `0`, `Prim.Native.Nat.◌/◌ known.q.result 2` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_div.crate.needs use round_even-returns-clause-unnamed-4-goal
+      pub round_even-returns-clause-unnamed-4 {𝓁} : round_even-returns-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      round_even-returns-clause-unnamed-4 known = grind_qf
+
+found 1 error

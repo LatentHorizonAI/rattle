@@ -1,0 +1,37 @@
+error: `sig` has goals that its tactic doesn't prove
+ --> mutant-sig.rt:9:1
+  |
+9 | pub fn sig(w:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { w : ℕ; }
+      requires : ⟦w < 4294967296⟧ where w = args.w
+      ranges : { w : args.w < (2 ^ 64); }
+      f : { result : ℕ; is : f.result ≡ args.w % 8388608; range : f.result < (2 ^ 64); }
+      exponent : { result : ℕ; ensures : { value : ⟦result ≡ (w / 8388608) % 256 × result < 256⟧ where w = args.w, result = exponent.result; }; range : exponent.result < (2 ^ 64); }
+      if-exponent-eq0 : { is : ¬ (exponent.result ≡ 0); }
+      -- no longer known: if-exponent-eq0
+      if-exponent-eq0 : { value : ℕ; branch :
+      | inl way
+        if-exponent-eq0 : { is : exponent.result ≡ 0; }
+        value-is : if-exponent-eq0.value ≡ f.result
+      | inr way
+        if-exponent-eq0 : { is : ¬ (exponent.result ≡ 0); }
+        value-is : if-exponent-eq0.value ≡ f.result + 8388607
+      }
+      ranges-if-exponent-eq0 : { value : if-exponent-eq0.value < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 14 : ⟦((w / 8388608) % 256) > 0 → result ≡ w % 8388608 + 8388608⟧ where w = args.w, result = if-exponent-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.if-exponent-eq0.value (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌%◌ known.args.w 8388608) 8388608)`
+      -- at `Prim.Native.Nat.◌%◌ known.args.w 8388608` = `0`, `known.args.w` = `8388608`, `known.if-exponent-eq0.value` = `8388607`, `Prim.Native.Nat.◌/◌ known.args.w 8388608` = `1`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.args.w 8388608) 256`
+      -- = `1`, `known.exponent.result` = `1`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.args.w 8388608) 256` = `0`, `known.f.result` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_div.crate.needs use sig-returns-clause-unnamed-3-goal
+      pub sig-returns-clause-unnamed-3 {𝓁} : sig-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      sig-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

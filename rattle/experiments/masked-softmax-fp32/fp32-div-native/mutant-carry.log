@@ -1,0 +1,35 @@
+error: `finish_normal` has goals that its tactic doesn't prove
+   --> mutant-carry.rt:112:1
+    |
+112 | pub fn finish_normal(q:u64,be:u64,s:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { q : ℕ; be : ℕ; s : ℕ; }
+      requires : ⟦8388608 ≤ q × q ≤ 16777216 × 0 < be × be < 255 × s < 2⟧ where q = args.q, be = args.be, s = args.s
+      ranges : { q : args.q < (2 ^ 64); be : args.be < (2 ^ 64); s : args.s < (2 ^ 64); }
+      if-q-eq16777216 : { is : args.q ≡ 16777216; }
+      -- no longer known: if-q-eq16777216
+      if-q-eq16777216 : { is : ¬ (args.q ≡ 16777216); }
+      -- no longer known: if-q-eq16777216
+      if-q-eq16777216 : { value : ℕ; branch :
+      | inl way
+        if-q-eq16777216 : { is : args.q ≡ 16777216; }
+        pack : { result : ℕ; ensures : ⟦value : result < 4294967296; result / 2147483648 ≡ s; (result / 8388608) % 256 ≡ e; result % 8388608 ≡ f⟧ where s = args.s, e = args.be, f = 0, result = pack.result; range : pack.result < (2 ^ 64); }
+        value-is : if-q-eq16777216.value ≡ pack.result
+      | inr way
+        if-q-eq16777216 : { is : ¬ (args.q ≡ 16777216); }
+        pack-else-q-eq16777216 : { result : ℕ; ensures : ⟦value : result < 4294967296; result / 2147483648 ≡ s; (result / 8388608) % 256 ≡ e; result % 8388608 ≡ f⟧ where s = args.s, e = args.be, f = args.q - 8388608, result = pack-else-q-eq16777216.result; range : pack-else-q-eq16777216.result < (2 ^ 64); }
+        value-is : if-q-eq16777216.value ≡ pack-else-q-eq16777216.result
+      }
+      ranges-if-q-eq16777216 : { value : if-q-eq16777216.value < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 117 : ⟦q ≡ 16777216 → (result / 8388608) % 256 ≡ be + 1 × result % 8388608 ≡ 0⟧ where q = args.q, be = args.be, result = if-q-eq16777216.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.f32_div.crate.needs use finish_normal-returns-clause-unnamed-3-goal
+      pub finish_normal-returns-clause-unnamed-3 {𝓁} : finish_normal-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      finish_normal-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

@@ -1,0 +1,62 @@
+{
+  "scope": "native finite-input IEEE binary32 division with nonzero denominator, integer quotient remainder, RN ties-even, gradual underflow, signed zeros, signed overflow infinity, explicit fail-closed denominator zero/nonfinite guards; independent x86 SSE hardware. No GPU SFU/total IEEE theorem",
+  "local_contracts": 13,
+  "conditional_axioms": [
+    "getchar",
+    "putchar"
+  ],
+  "mutants_rc": {
+    "sig": 1,
+    "scale": 1,
+    "tie-even": 1,
+    "carry": 1,
+    "den-zero": 1,
+    "sign": 1
+  },
+  "semantic_mutant": {
+    "local_theorem_typing_verdict_rc": 0,
+    "frame": "000000000340800000",
+    "correct": "00000001",
+    "wrong": "00000000",
+    "mutant_elf_sha256": "94f407a16f6283729cb7764a6427b21bf6c92c339625b88de4be0f8f823d5a16",
+    "independent_exact_oracle": "REJECT"
+  },
+  "files": {
+    "f32_div.rt": "30c72f36d46e9e5e3f92d6b21eb448496e43aa7a5d1627fcf5cc92111163a5bf",
+    "f32_div.theorem": "7df387006cf29d4ec46cbc9a3170b7fb47b128ec1af3373b1d9f808c5a16acbb",
+    "f32_div.typing": "e529114c1cbd8f788deaeb21fb412dd7d30357d9fcf3f4a23debdeea1b91f1f4",
+    "f32_div.elf": "2870d51fcd2ccd19f61e665e2771b111a39e8ef8d79d288ccd24da08299548a6",
+    "native_frames.json": "0507af15110dfb52eb5609fa76829b8ebfeabebe7b28ea5fe9163dd127608c00",
+    "native_frames.json.gz": "0ab6ace0ab386babfff43f738141acef9df52c10e99f6a01dcf88f89b5e083dc",
+    "hardware_div.c": "6ef55c9c707f523207a3c8a3aab5deb42221bc285d6277a244efe2058f725936",
+    "hardware_div": "7ee516dded5b61248444eaec2664f185afab85822f751356f22f65527897f442",
+    "hardware_div.disasm.txt": "8b49cd64892bc9224eb448b4e5ef5061f3a984d513a194979bfa3696dc1dcc2b",
+    "hardware_inputs.bin": "b12b4a26c1fabc8d231e3e0f1eeab31004b99bcc3c4ffb389ea9406867bf8abc",
+    "hardware_outputs.bin": "69687ed94f53b0fe6f869f4776798f6dc0ceffe35332d9576bfb00bb78a73aec"
+  },
+  "prior_mul_public_commit": "d36e1f6ca448deafac65a97c9b69e632e4811b8f",
+  "prior_grid_math_public_commit": "c503785102fde384902ac5ce2adbdc66047bcd0e",
+  "actual_final_oracle": {
+    "actual_native_frames": 5869,
+    "accepted": 5108,
+    "rejected": 761,
+    "finite_nonzero_divisor_pairs": 4817,
+    "hardware_divss_pairs": 4817,
+    "direct_normalized_grid_cases": 196,
+    "rejection_categories": {
+      "zero_divisor": 100,
+      "nonfinite": 647
+    },
+    "mismatches": 0,
+    "output_zero": 488,
+    "output_negative_zero": 212,
+    "output_subnormal": 542,
+    "output_overflow_inf": 635,
+    "native_sha256": "0507af15110dfb52eb5609fa76829b8ebfeabebe7b28ea5fe9163dd127608c00",
+    "hardware_input_sha256": "b12b4a26c1fabc8d231e3e0f1eeab31004b99bcc3c4ffb389ea9406867bf8abc",
+    "hardware_output_sha256": "69687ed94f53b0fe6f869f4776798f6dc0ceffe35332d9576bfb00bb78a73aec",
+    "hardware_policy": "x86 SSE binary32 divss, RNE, MXCSR FTZ/DAZ disabled, finite inputs and nonzero denominator only"
+  },
+  "strengthened_source_binary_identical": true,
+  "initial_source_sha256": "cbe0923fc872f906b345e7adcb8e31763132f3bcb033bc6a5aab21efd0236f48"
+}

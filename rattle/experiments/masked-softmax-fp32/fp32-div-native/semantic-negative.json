@@ -1,0 +1,8 @@
+{
+  "local_theorem_typing_verdict_rc": 0,
+  "frame": "000000000340800000",
+  "correct": "00000001",
+  "wrong": "00000000",
+  "mutant_elf_sha256": "94f407a16f6283729cb7764a6427b21bf6c92c339625b88de4be0f8f823d5a16",
+  "independent_exact_oracle": "REJECT"
+}
