@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.f257_formal_series.specs.Field use canonical_sum, reduce_canonical, reduce_exact, canonical_signed_unique, signed_reduce_exact, sum_normalized, sum_scale, flip_value, signed_mul_parts, canonical_multiply, canonical_divide, cross_cancel_sum, post_sum_canonical, reduction_fits, equal_den_sum_counterexample, signed_zero_canonical, genuine_add_overflow, naive_mul_overflow };
+#[total]
+pub fn main() -> u8 { 42 }
