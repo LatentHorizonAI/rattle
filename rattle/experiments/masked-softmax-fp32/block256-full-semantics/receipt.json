@@ -1,0 +1,82 @@
+{
+  "scope": "conditional mathematical refinement of exact sm75 88-slot block256 emitted text, register/lane geometry, logical phase/event order, ideal rational scalar output; not native executable GPU semantics, device memory model, scheduler, hardware pointer validity, actual IEEE/SFU or physical execution",
+  "compiler_seed": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "core_typing": "d6afaec8105f119929ec4d72fa8a321235dc17314cfe454a49a630788871c5a1",
+  "positive_rc": {
+    "theorem": 0,
+    "typing": 0,
+    "verdict": 0,
+    "main": 42
+  },
+  "native_constant_42": true,
+  "foreign_axioms": [],
+  "artifacts": {
+    "Butterfly.antt": "5c38b77d61c097af7497f192268c94474b1ef2d4a7460a19677a7fe334f2c607",
+    "main.rt": "fb37dd436d5ba076e5a45f9cb871e7c084eb0f59744d84406112a94dd6cb83c4",
+    "main.theorem": "bd6fa9fc8ae6d102d71a50e4072c6439ed91b9fd29b4adfe8114998ac0857a5e",
+    "main.typing": "c4bd72e3fdfcf7895f3a3e286318ff32c8556c250c41a0756cfd066cf5651c2b",
+    "main.elf": "7a6d4c3e2763640dd0d245b149c07836a8f5078debd19a0541102c90fe26daf0",
+    "proof7.log": "2a5a6d4c7e6e9475dd75e6b2cec8c65a18860583e823e98fb2f42337bde6e27a"
+  },
+  "mutants": {
+    "writer-shift": {
+      "source_sha256": "d367a06ace166535d8f59ffc003b4568381c8c0035cd615eb5e3c3763753131c",
+      "text_bytes": 1408,
+      "text_sha256": "36a03b3384cf80b301b64ed7b974399f44751c54e4355c7bc05682a8fc12aa0d",
+      "rc": 1,
+      "original_diagnostic_sha256": "1c683f92a962cce9512e4cb5dfc37a30c4b893dd5571cc1d1f4404b0bad8de77"
+    },
+    "missing-reuse": {
+      "source_sha256": "e8cc963f791b10d7c3ccf4dd085f610b2a8d07ff7878d2e5c538726f9751c0d5",
+      "text_bytes": 1392,
+      "text_sha256": "dc4c07b2ae6f5b97b9d9a49184e4a89a856c700746c44c62f9a82b91f42b2485",
+      "rc": 1,
+      "original_diagnostic_sha256": "186a494e50992fdb00613a34f906bf2f0fedf286fbfe186e24d1a5f1752331fb"
+    },
+    "wrong-max-op": {
+      "source_sha256": "7a90bb068342623eb9e2b212125f4c7d16164a03073dec311705a48a88012b5b",
+      "text_bytes": 1408,
+      "text_sha256": "0d4cb8059bf9e8d1c8e813df37d504a50a4787be1a99576c5b071492a0694d64",
+      "rc": 1,
+      "original_diagnostic_sha256": "125e27344a9da9ae7b2473b3860ed8ef26c34ad851677a1bfa2857250d8f8722"
+    },
+    "wrong-vjp-sign": {
+      "source_sha256": "5b465c95abc1efa60233c97d8581f1bf7c03420c3bc37b68be081dd3add172d5",
+      "text_bytes": 1408,
+      "text_sha256": "6ccfe042c4b3147310600f7c1b7eca810740f8ca51428ead2b2be363a59713de",
+      "rc": 1,
+      "original_diagnostic_sha256": "1f87189b146c622a2b1f81aefa0007ddda5c4d48c25b425d35ba75abc0bee4fd"
+    },
+    "wrong-output-stride": {
+      "source_sha256": "578e78b791ce23d54cfbe6242c478c2bd920dfc4b48091e070e41e72e215aee0",
+      "text_bytes": 1408,
+      "text_sha256": "27fea00ad13be3ba8c17d2232728b57cab3983166d56e92e8d8c959c1064812b",
+      "rc": 1,
+      "original_diagnostic_sha256": "996d14b9d2744f758d63f9664fbfc9173d831d15c21b6f5b775f9469af0e7cf3"
+    }
+  },
+  "oracle": {
+    "words": 88,
+    "text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+    "field_records": 88,
+    "abstract_rational_rows": 64,
+    "output_checks": 32768,
+    "conventional_reduction_checks": 49152,
+    "shared_and_global_address_checks": 83456,
+    "negative_controls": 5,
+    "valid_host_geometry": 2,
+    "invalid_host_geometry": 6,
+    "physical_gpu": false,
+    "fp32": false
+  },
+  "vendor_direct_public": "658f68c65b9492b86aba0c8e90f0774317302835",
+  "vendor_direct_source_sha256": "0e7972a73e6c7c00728edbbcc40ede6a0fce6898d9424817b995837bc9719f50",
+  "vendor_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "vendor_text_bytes": 1408,
+  "vendor_cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+  "vendor_disasm_sha256": "ed5a664984189635e4d2b7b31e7a5483d023862eb5e7c67aae5a1a79388f6079",
+  "vendor_ptx_sha256": "01e1a469c64dd78d0f808c8038986fe51e242932f54708fc99429f370db9d698",
+  "previous_phase_proof_public": "aa5c936fb00f291bc708c4db2fd9a3e1ed94f3a5"
+}
