@@ -1,0 +1,11 @@
+error: as printed, the two types first differ where one has `prod (solution_exists N D n nz).0 (shift D) n` (expected), right after `(N (suc n) +f`
+    --> <workspace>/f257-formal-series.gq02a2/wrong-residual-sign/Field.antt:1261:9
+     |
+1261 |       ∙ solve_sum (N (suc n)) (prod F (shift D) n) (D zero) nz,
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `negC (prod (solution_exists N D n nz).0 (shift D) n)` (found)
+      expected type `(N (suc n) +f prod (solution_exists N D n nz).0 (shift D) n) *f invC (D 0) *f D 0 +f prod (solution_exists N D n nz).0 (shift D) n ≡ ?2 N D n nz`
+      but this has type `(N (suc n) +f negC (prod (solution_exists N D n nz).0 (shift D) n)) *f invC (D 0) *f D 0 +f prod (solution_exists N D n nz).0 (shift D) n ≡ N (suc n)`
+      here `?2` is the implicit argument {c} of `◌∙◌` (introduced at 1260:9)
+
+found 1 error
