@@ -1,0 +1,25 @@
+error: expected type `c2 op f l ≡ e2 op f (l % 2)`, but this has type `step 2 op (c4 op f) l ≡ expand 2 op (e4 op f) (l % 2)`
+   --> mutant-omitted-delta.antt:681:9
+    |
+681 |         step_canonical 2 l op (c4 op f) (e4 op f) h e c (cross4 op f c)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `f (l % 8)` (expected) and the other has `op (f (l % 8)) (f ((l / 8 * 8 + l % 4 + 4 * (1 - l / 4 % 2)) % 8))` (found)
+
+error: expected type `c2 op f j ≡ c2 op g j`, but this has type `step 2 op (c4 op f) j ≡ step 2 op (c4 op g) j`
+   --> mutant-omitted-delta.antt:764:13
+    |
+764 |             step_ext 2 op (c4 op f) (c4 op g)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `f (j % 8)` (expected) and the other has `op (f (j % 8)) (f ((j / 8 * 8 + j % 4 + 4 * (1 - j / 4 % 2)) % 8))` (found)
+
+error: as printed, the two types differ only where one has `c2 op (partials op f) j` (expected), right after `step 2 op (step 4 op (warp_input loaded w)) j ≡`
+   --> mutant-omitted-delta.antt:971:13
+    |
+971 |             step_ext 2 op (step 4 op (warp_input loaded w)) (c4 op (partials op f))
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `step 2 op (c4 op (partials op f)) j` (found)
+      computed as far as they go, the two types first differ where one has `f (◌+◌ (◌*◌ (◌%◌ j 8) 32) 0)`
+      (expected) and the other has `op (f (◌+◌ (◌*◌ (◌%◌ j 8) 32) 0)) (f (◌+◌ (◌*◌ (◌%◌ j 8) 32) 16))` (found)
+      expected type `step 2 op (step 4 op (warp_input loaded w)) j ≡ c2 op (partials op f) j`, but this has type `step 2 op (step 4 op (warp_input loaded w)) j ≡ step 2 op (c4 op (partials op f)) j`
+
+found 3 errors
