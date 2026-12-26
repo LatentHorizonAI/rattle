@@ -1,0 +1,1 @@
+{"actual_division_bit_replays": 440320, "classification": {"divmod": 3440, "gcd": 1939, "malformed": 42, "zero_divisor": 39}, "euclidean_steps": 56265, "frames": 5460, "max_euclid_steps": 185, "semantic_mutants_rejected": 1, "source_gcd_update_sites": 8, "source_shift_and_borrow_sites": 32, "source_verify_product_columns": 15}
