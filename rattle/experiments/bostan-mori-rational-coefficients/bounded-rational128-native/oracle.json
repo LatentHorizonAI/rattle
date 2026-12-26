@@ -1,0 +1,20 @@
+{
+  "count": 3955,
+  "case_classes": {
+    "edge": 540,
+    "random": 1800,
+    "cross-cancel": 500,
+    "reducible": 500,
+    "exact-cancel": 500,
+    "targeted": 37,
+    "truncated": 69,
+    "malformed": 9
+  },
+  "accepted": 2340,
+  "rejected": 1615,
+  "conservative_fit_rejected": 12,
+  "accepted_zero": 611,
+  "errors": [],
+  "frames_sha256": "47d2a96e8414553e5b3f41d666e98266f859e8f5a409afc1a8236d9ec286562a",
+  "elf_sha256": "7651968fe34f0f7216b132aa146488ca3914ae81af4a717aa2e12e6f0540f880"
+}

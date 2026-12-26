@@ -1,0 +1,150 @@
+{
+  "toolchain": {
+    "rattle": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+    "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+    "core_source": "61204f5e9cfdf60128004d50e661177519c97c805388388b4ea030fd132063b3",
+    "core_contracts": "5e9ac94159a5df15ab6b6bc8b193436bfe4c806e6214f8245978fa18442dc315"
+  },
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "native_conditional_verdict_rc": 0,
+  "mutants": {
+    "zero-sign": 1,
+    "product-high": 1,
+    "product-digit": 1,
+    "exact-remainder": 1,
+    "mul-sign": 1
+  },
+  "runtime": {
+    "count": 3955,
+    "case_classes": {
+      "edge": 540,
+      "random": 1800,
+      "cross-cancel": 500,
+      "reducible": 500,
+      "exact-cancel": 500,
+      "targeted": 37,
+      "truncated": 69,
+      "malformed": 9
+    },
+    "accepted": 2340,
+    "rejected": 1615,
+    "conservative_fit_rejected": 12,
+    "accepted_zero": 611,
+    "errors": [],
+    "frames_sha256": "47d2a96e8414553e5b3f41d666e98266f859e8f5a409afc1a8236d9ec286562a",
+    "elf_sha256": "7651968fe34f0f7216b132aa146488ca3914ae81af4a717aa2e12e6f0540f880"
+  },
+  "artifacts": {
+    "rational128.rt": {
+      "bytes": 66581,
+      "sha256": "22953b0ba0dc1f0d8593d9d63a28f2608e377796959d6f0b1ca71f496a5479a6"
+    },
+    "Lib.antt": {
+      "bytes": 51,
+      "sha256": "31adee7fe11ce58798586b5508951403d192663e6e832139ec6025833bd39700"
+    },
+    "Invariants.antt": {
+      "bytes": 1638,
+      "sha256": "0e8c6e310d559b8384eac752397f46b68cf1a2504794e1240f5eb4ce4216b146"
+    },
+    "rational128.theorem": {
+      "bytes": 1498821,
+      "sha256": "e0b8c51c1f9d01cd7843850be173833b37fbb58366577c2991cc2bb521fabfb6"
+    },
+    "rational128.typing": {
+      "bytes": 1517384,
+      "sha256": "d324800c34b54320e51b073026958cfbd562e5b4ef152b59aa8a66df05378097"
+    },
+    "rational128.rtb": {
+      "bytes": 47126,
+      "sha256": "8bb78c935afda91c5a41161cb6f784cd8b917a2a361f028cda265b06708142a7"
+    },
+    "rational128.rto": {
+      "bytes": 71813,
+      "sha256": "48f1f1954f34387f33c4715fd76d288069dd1768f6720bc77b9dca1768120fd3"
+    },
+    "rational128.elf": {
+      "bytes": 168208,
+      "sha256": "7651968fe34f0f7216b132aa146488ca3914ae81af4a717aa2e12e6f0540f880"
+    },
+    "rational128.elf.axioms": {
+      "bytes": 565,
+      "sha256": "1bd688aae7699baad8178855a43f96a63b12ccefa6f58c8c9887ae8f54beb8be"
+    },
+    "frames.json": {
+      "bytes": 1130916,
+      "sha256": "47d2a96e8414553e5b3f41d666e98266f859e8f5a409afc1a8236d9ec286562a"
+    },
+    "oracle.py": {
+      "bytes": 3932,
+      "sha256": "994620d9253447ac0d80f1bb96bf72708ea775bbb2e8187c16f90649a1696c02"
+    },
+    "oracle.json": {
+      "bytes": 500,
+      "sha256": "37bef3e2d9b99dbf05e6bbc48eb61c9533afe8c5719cdb848789d6a7072ea68f"
+    },
+    "initial-qualified.rt": {
+      "bytes": 54974,
+      "sha256": "b97a457f91ca179dd0337c48c1a8ba5cd00e2f2c42984f7128c53a0e9de25c20"
+    },
+    "initial-qualified.elf": {
+      "bytes": 164032,
+      "sha256": "f6bae278cf313016ba3720b99cc559f5994b699e258b144edec2c3fa1f13c608"
+    },
+    "initial-theorem.log": {
+      "bytes": 284196,
+      "sha256": "1a024bceb7f78494c21ba8f9e77e47fbea2d0fa6c1c879bd70cf255ad99d2d66"
+    },
+    "normalization-tactic-gap.log": {
+      "bytes": 24096,
+      "sha256": "7e30af57714d0ebfe426b9a0196c2f9b620fc737ca1d331d8d0dffc66928c680"
+    },
+    "mutant-exact-remainder.rt": {
+      "bytes": 66522,
+      "sha256": "4483326f96ccb352fc42d969a77d02c22543c02e330242d65dbe4259952ab9d7"
+    },
+    "mutant-mul-sign.rt": {
+      "bytes": 66581,
+      "sha256": "4043ecd6720a5b9ff933488880e7fe66e0ed8c9ad63caa2f057e7516af92c3df"
+    },
+    "mutant-product-digit.rt": {
+      "bytes": 66566,
+      "sha256": "4fb4e3ecacb2152b3fb3c8576d6d44b02ca25875a75d308883d1f189c3204a2e"
+    },
+    "mutant-product-high.rt": {
+      "bytes": 66577,
+      "sha256": "427dc00fa70086c70494fe6dcbbda83d48b9a1d21ff07f328377b34c87f78df5"
+    },
+    "mutant-zero-sign.rt": {
+      "bytes": 66515,
+      "sha256": "8eedbec9985af1c5210980d3322cb15e28d4d0662475193a5d9d9d107747b14a"
+    },
+    "mutant-exact-remainder.log": {
+      "bytes": 9567,
+      "sha256": "43ee96cadeecc7fa9b5eca3d2caa16a4324c57e8d4cb6c850d1e5526e9ffba53"
+    },
+    "mutant-mul-sign.log": {
+      "bytes": 18643,
+      "sha256": "12a4567888a39992bef1a3291e0561cdce7db716a41c7b56ed6ce4912615b325"
+    },
+    "mutant-product-digit.log": {
+      "bytes": 24564,
+      "sha256": "aa886ee9eb54bda1ee2c07b4527a761a3a5ab8c884e715507699733982f51ed2"
+    },
+    "mutant-product-high.log": {
+      "bytes": 24656,
+      "sha256": "3259b452b309c398f230a56d96c209848f1b8dee8b6a02ecc67dcefe2ab63e80"
+    },
+    "mutant-zero-sign.log": {
+      "bytes": 2571,
+      "sha256": "62dcd81901ad3b6d927b8b6b5b9ec8e55b04ad4488f86af8eea87156eece5f09"
+    }
+  },
+  "limitations": [
+    "full outer rational composition and reduced coprimality are not direct whole-body contracts",
+    "conditional native verdict on getchar/putchar, backend/link/libc/host trusted",
+    "conservative intermediate overflow rejection, no arbitrary precision",
+    "no timing/GPU"
+  ]
+}

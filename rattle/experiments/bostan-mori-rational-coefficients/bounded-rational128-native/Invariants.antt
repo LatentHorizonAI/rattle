@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ◌≤◌, ◌<◌, ◌-◌, ◌+◌, ◌*◌
+from Rattle.rational128.crate.given use divide-given, gcd-given
+abbrev pub divide {𝓁} : divide-given {𝓁, _}
+divide = record {
+ loop-i = λ now. (now.i ≤ 128) × (now.n0 ≤ 65535) × (now.n1 ≤ 65535) × (now.n2 ≤ 65535) × (now.n3 ≤ 65535) × (now.n4 ≤ 65535) × (now.n5 ≤ 65535) × (now.n6 ≤ 65535) × (now.n7 ≤ 65535) × (now.q0 ≤ 65535) × (now.q1 ≤ 65535) × (now.q2 ≤ 65535) × (now.q3 ≤ 65535) × (now.q4 ≤ 65535) × (now.q5 ≤ 65535) × (now.q6 ≤ 65535) × (now.q7 ≤ 65535) × (now.r0 ≤ 65535) × (now.r1 ≤ 65535) × (now.r2 ≤ 65535) × (now.r3 ≤ 65535) × (now.r4 ≤ 65535) × (now.r5 ≤ 65535) × (now.r6 ≤ 65535) × (now.r7 ≤ 65535);
+ loop-i-measure = λ now. 128 - now.i
+}
+abbrev pub gcd {𝓁} : gcd-given {𝓁, _}
+gcd = record {
+ loop-fuel = λ now. (now.fuel ≤ 256) × (now.xa0 ≤ 65535) × (now.xa1 ≤ 65535) × (now.xa2 ≤ 65535) × (now.xa3 ≤ 65535) × (now.xa4 ≤ 65535) × (now.xa5 ≤ 65535) × (now.xa6 ≤ 65535) × (now.xa7 ≤ 65535) × (now.yb0 ≤ 65535) × (now.yb1 ≤ 65535) × (now.yb2 ≤ 65535) × (now.yb3 ≤ 65535) × (now.yb4 ≤ 65535) × (now.yb5 ≤ 65535) × (now.yb6 ≤ 65535) × (now.yb7 ≤ 65535);
+ loop-fuel-measure = λ now. now.yb0 + now.yb1 * 65536 + now.yb2 * 4294967296 + now.yb3 * 281474976710656 + now.yb4 * 18446744073709551616 + now.yb5 * 1208925819614629174706176 + now.yb6 * 79228162514264337593543950336 + now.yb7 * 5192296858534827628530496329220096
+}

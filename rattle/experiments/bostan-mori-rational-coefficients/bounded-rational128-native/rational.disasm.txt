@@ -1,0 +1,1061 @@
+
+rational128.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009a70 <rational128::rational>:
+    9a70:	53                   	push   %rbx
+    9a71:	55                   	push   %rbp
+    9a72:	41 54                	push   %r12
+    9a74:	41 55                	push   %r13
+    9a76:	48 81 ec 48 03 00 00 	sub    $0x348,%rsp
+    9a7d:	4c 39 fc             	cmp    %r15,%rsp
+    9a80:	0f 8c ea 90 00 00    	jl     12b70 <_overflow>
+    9a86:	48 89 bc 24 e0 00 00 	mov    %rdi,0xe0(%rsp)
+    9a8d:	00 
+    9a8e:	48 89 b4 24 f0 00 00 	mov    %rsi,0xf0(%rsp)
+    9a95:	00 
+    9a96:	48 89 94 24 e8 00 00 	mov    %rdx,0xe8(%rsp)
+    9a9d:	00 
+    9a9e:	48 8b 84 24 a8 03 00 	mov    0x3a8(%rsp),%rax
+    9aa5:	00 
+    9aa6:	48 89 84 24 f8 00 00 	mov    %rax,0xf8(%rsp)
+    9aad:	00 
+    9aae:	48 8b 84 24 b0 03 00 	mov    0x3b0(%rsp),%rax
+    9ab5:	00 
+    9ab6:	48 89 84 24 00 01 00 	mov    %rax,0x100(%rsp)
+    9abd:	00 
+    9abe:	48 8b 84 24 b8 03 00 	mov    0x3b8(%rsp),%rax
+    9ac5:	00 
+    9ac6:	48 89 84 24 08 01 00 	mov    %rax,0x108(%rsp)
+    9acd:	00 
+    9ace:	48 8b 84 24 c0 03 00 	mov    0x3c0(%rsp),%rax
+    9ad5:	00 
+    9ad6:	48 89 84 24 10 01 00 	mov    %rax,0x110(%rsp)
+    9add:	00 
+    9ade:	48 8b 84 24 c8 03 00 	mov    0x3c8(%rsp),%rax
+    9ae5:	00 
+    9ae6:	48 89 84 24 18 01 00 	mov    %rax,0x118(%rsp)
+    9aed:	00 
+    9aee:	48 8b 84 24 d0 03 00 	mov    0x3d0(%rsp),%rax
+    9af5:	00 
+    9af6:	48 89 84 24 20 01 00 	mov    %rax,0x120(%rsp)
+    9afd:	00 
+    9afe:	48 8b 84 24 d8 03 00 	mov    0x3d8(%rsp),%rax
+    9b05:	00 
+    9b06:	48 89 84 24 28 01 00 	mov    %rax,0x128(%rsp)
+    9b0d:	00 
+    9b0e:	48 8b 84 24 e0 03 00 	mov    0x3e0(%rsp),%rax
+    9b15:	00 
+    9b16:	48 89 84 24 30 01 00 	mov    %rax,0x130(%rsp)
+    9b1d:	00 
+    9b1e:	48 8b 84 24 e8 03 00 	mov    0x3e8(%rsp),%rax
+    9b25:	00 
+    9b26:	48 89 84 24 38 01 00 	mov    %rax,0x138(%rsp)
+    9b2d:	00 
+    9b2e:	48 8b 84 24 f0 03 00 	mov    0x3f0(%rsp),%rax
+    9b35:	00 
+    9b36:	48 89 84 24 40 01 00 	mov    %rax,0x140(%rsp)
+    9b3d:	00 
+    9b3e:	48 8b 84 24 f8 03 00 	mov    0x3f8(%rsp),%rax
+    9b45:	00 
+    9b46:	48 89 84 24 48 01 00 	mov    %rax,0x148(%rsp)
+    9b4d:	00 
+    9b4e:	48 8b 84 24 00 04 00 	mov    0x400(%rsp),%rax
+    9b55:	00 
+    9b56:	48 89 84 24 50 01 00 	mov    %rax,0x150(%rsp)
+    9b5d:	00 
+    9b5e:	48 8b 84 24 08 04 00 	mov    0x408(%rsp),%rax
+    9b65:	00 
+    9b66:	48 89 84 24 58 01 00 	mov    %rax,0x158(%rsp)
+    9b6d:	00 
+    9b6e:	48 8b 84 24 10 04 00 	mov    0x410(%rsp),%rax
+    9b75:	00 
+    9b76:	48 89 84 24 60 01 00 	mov    %rax,0x160(%rsp)
+    9b7d:	00 
+    9b7e:	48 8b 84 24 18 04 00 	mov    0x418(%rsp),%rax
+    9b85:	00 
+    9b86:	48 89 84 24 68 01 00 	mov    %rax,0x168(%rsp)
+    9b8d:	00 
+    9b8e:	48 8b 84 24 20 04 00 	mov    0x420(%rsp),%rax
+    9b95:	00 
+    9b96:	48 89 84 24 70 01 00 	mov    %rax,0x170(%rsp)
+    9b9d:	00 
+    9b9e:	48 8b 84 24 28 04 00 	mov    0x428(%rsp),%rax
+    9ba5:	00 
+    9ba6:	48 89 84 24 78 01 00 	mov    %rax,0x178(%rsp)
+    9bad:	00 
+    9bae:	48 8b 84 24 30 04 00 	mov    0x430(%rsp),%rax
+    9bb5:	00 
+    9bb6:	48 89 84 24 80 01 00 	mov    %rax,0x180(%rsp)
+    9bbd:	00 
+    9bbe:	48 8b 84 24 38 04 00 	mov    0x438(%rsp),%rax
+    9bc5:	00 
+    9bc6:	48 89 84 24 88 01 00 	mov    %rax,0x188(%rsp)
+    9bcd:	00 
+    9bce:	48 8b 84 24 40 04 00 	mov    0x440(%rsp),%rax
+    9bd5:	00 
+    9bd6:	48 89 84 24 90 01 00 	mov    %rax,0x190(%rsp)
+    9bdd:	00 
+    9bde:	48 8b 84 24 48 04 00 	mov    0x448(%rsp),%rax
+    9be5:	00 
+    9be6:	48 89 84 24 98 01 00 	mov    %rax,0x198(%rsp)
+    9bed:	00 
+    9bee:	48 8b 84 24 50 04 00 	mov    0x450(%rsp),%rax
+    9bf5:	00 
+    9bf6:	48 89 84 24 a0 01 00 	mov    %rax,0x1a0(%rsp)
+    9bfd:	00 
+    9bfe:	49 8b db             	mov    %r11,%rbx
+    9c01:	48 8b 94 24 70 03 00 	mov    0x370(%rsp),%rdx
+    9c08:	00 
+    9c09:	48 8b bc 24 78 03 00 	mov    0x378(%rsp),%rdi
+    9c10:	00 
+    9c11:	4c 8b 94 24 80 03 00 	mov    0x380(%rsp),%r10
+    9c18:	00 
+    9c19:	48 8b ac 24 88 03 00 	mov    0x388(%rsp),%rbp
+    9c20:	00 
+    9c21:	4c 8b a4 24 90 03 00 	mov    0x390(%rsp),%r12
+    9c28:	00 
+    9c29:	4c 8b ac 24 98 03 00 	mov    0x398(%rsp),%r13
+    9c30:	00 
+    9c31:	48 8b b4 24 a0 03 00 	mov    0x3a0(%rsp),%rsi
+    9c38:	00 
+    9c39:	4c 89 14 24          	mov    %r10,(%rsp)
+    9c3d:	48 89 6c 24 08       	mov    %rbp,0x8(%rsp)
+    9c42:	4c 89 64 24 10       	mov    %r12,0x10(%rsp)
+    9c47:	4c 89 6c 24 18       	mov    %r13,0x18(%rsp)
+    9c4c:	48 89 74 24 20       	mov    %rsi,0x20(%rsp)
+    9c51:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    9c58:	00 
+    9c59:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    9c5e:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    9c65:	00 
+    9c66:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    9c6b:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    9c72:	00 
+    9c73:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    9c78:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    9c7f:	00 
+    9c80:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    9c85:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    9c8c:	00 
+    9c8d:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    9c92:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    9c99:	00 
+    9c9a:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    9c9f:	4c 8d 9c 24 28 02 00 	lea    0x228(%rsp),%r11
+    9ca6:	00 
+    9ca7:	48 8b f1             	mov    %rcx,%rsi
+    9caa:	49 8b c9             	mov    %r9,%rcx
+    9cad:	4c 8b cf             	mov    %rdi,%r9
+    9cb0:	48 8b bc 24 f0 00 00 	mov    0xf0(%rsp),%rdi
+    9cb7:	00 
+    9cb8:	49 87 d0             	xchg   %rdx,%r8
+    9cbb:	e8 30 0e 00 00       	call   aaf0 <rational128::normalize>
+    9cc0:	48 8b 8c 24 28 02 00 	mov    0x228(%rsp),%rcx
+    9cc7:	00 
+    9cc8:	48 8b 84 24 30 02 00 	mov    0x230(%rsp),%rax
+    9ccf:	00 
+    9cd0:	48 89 84 24 a8 01 00 	mov    %rax,0x1a8(%rsp)
+    9cd7:	00 
+    9cd8:	48 8b 84 24 38 02 00 	mov    0x238(%rsp),%rax
+    9cdf:	00 
+    9ce0:	48 89 84 24 b0 01 00 	mov    %rax,0x1b0(%rsp)
+    9ce7:	00 
+    9ce8:	48 8b 84 24 40 02 00 	mov    0x240(%rsp),%rax
+    9cef:	00 
+    9cf0:	48 89 84 24 b8 01 00 	mov    %rax,0x1b8(%rsp)
+    9cf7:	00 
+    9cf8:	48 8b 84 24 48 02 00 	mov    0x248(%rsp),%rax
+    9cff:	00 
+    9d00:	48 89 84 24 c0 01 00 	mov    %rax,0x1c0(%rsp)
+    9d07:	00 
+    9d08:	48 8b 84 24 50 02 00 	mov    0x250(%rsp),%rax
+    9d0f:	00 
+    9d10:	48 89 84 24 c8 01 00 	mov    %rax,0x1c8(%rsp)
+    9d17:	00 
+    9d18:	48 8b 84 24 58 02 00 	mov    0x258(%rsp),%rax
+    9d1f:	00 
+    9d20:	48 89 84 24 d0 01 00 	mov    %rax,0x1d0(%rsp)
+    9d27:	00 
+    9d28:	48 8b 84 24 60 02 00 	mov    0x260(%rsp),%rax
+    9d2f:	00 
+    9d30:	48 89 84 24 d8 01 00 	mov    %rax,0x1d8(%rsp)
+    9d37:	00 
+    9d38:	48 8b 84 24 68 02 00 	mov    0x268(%rsp),%rax
+    9d3f:	00 
+    9d40:	48 89 84 24 e0 01 00 	mov    %rax,0x1e0(%rsp)
+    9d47:	00 
+    9d48:	48 8b 84 24 70 02 00 	mov    0x270(%rsp),%rax
+    9d4f:	00 
+    9d50:	48 89 84 24 e8 01 00 	mov    %rax,0x1e8(%rsp)
+    9d57:	00 
+    9d58:	48 8b 84 24 78 02 00 	mov    0x278(%rsp),%rax
+    9d5f:	00 
+    9d60:	48 89 84 24 f0 00 00 	mov    %rax,0xf0(%rsp)
+    9d67:	00 
+    9d68:	48 8b 84 24 80 02 00 	mov    0x280(%rsp),%rax
+    9d6f:	00 
+    9d70:	48 89 84 24 f8 00 00 	mov    %rax,0xf8(%rsp)
+    9d77:	00 
+    9d78:	48 8b 84 24 88 02 00 	mov    0x288(%rsp),%rax
+    9d7f:	00 
+    9d80:	48 89 84 24 00 01 00 	mov    %rax,0x100(%rsp)
+    9d87:	00 
+    9d88:	48 8b 84 24 90 02 00 	mov    0x290(%rsp),%rax
+    9d8f:	00 
+    9d90:	48 89 84 24 08 01 00 	mov    %rax,0x108(%rsp)
+    9d97:	00 
+    9d98:	48 8b 84 24 98 02 00 	mov    0x298(%rsp),%rax
+    9d9f:	00 
+    9da0:	48 89 84 24 10 01 00 	mov    %rax,0x110(%rsp)
+    9da7:	00 
+    9da8:	48 8b 84 24 a0 02 00 	mov    0x2a0(%rsp),%rax
+    9daf:	00 
+    9db0:	48 89 84 24 18 01 00 	mov    %rax,0x118(%rsp)
+    9db7:	00 
+    9db8:	48 8b 84 24 a8 02 00 	mov    0x2a8(%rsp),%rax
+    9dbf:	00 
+    9dc0:	48 89 84 24 20 01 00 	mov    %rax,0x120(%rsp)
+    9dc7:	00 
+    9dc8:	48 8b 84 24 b0 02 00 	mov    0x2b0(%rsp),%rax
+    9dcf:	00 
+    9dd0:	48 89 84 24 f0 01 00 	mov    %rax,0x1f0(%rsp)
+    9dd7:	00 
+    9dd8:	48 83 f9 01          	cmp    $0x1,%rcx
+    9ddc:	0f 84 a3 00 00 00    	je     9e85 <rational128::rational+0x415>
+    9de2:	48 c7 03 00 00 00 00 	movq   $0x0,(%rbx)
+    9de9:	48 c7 43 08 00 00 00 	movq   $0x0,0x8(%rbx)
+    9df0:	00 
+    9df1:	48 c7 43 10 00 00 00 	movq   $0x0,0x10(%rbx)
+    9df8:	00 
+    9df9:	48 c7 43 18 00 00 00 	movq   $0x0,0x18(%rbx)
+    9e00:	00 
+    9e01:	48 c7 43 20 00 00 00 	movq   $0x0,0x20(%rbx)
+    9e08:	00 
+    9e09:	48 c7 43 28 00 00 00 	movq   $0x0,0x28(%rbx)
+    9e10:	00 
+    9e11:	48 c7 43 30 00 00 00 	movq   $0x0,0x30(%rbx)
+    9e18:	00 
+    9e19:	48 c7 43 38 00 00 00 	movq   $0x0,0x38(%rbx)
+    9e20:	00 
+    9e21:	48 c7 43 40 00 00 00 	movq   $0x0,0x40(%rbx)
+    9e28:	00 
+    9e29:	48 c7 43 48 00 00 00 	movq   $0x0,0x48(%rbx)
+    9e30:	00 
+    9e31:	48 c7 43 50 00 00 00 	movq   $0x0,0x50(%rbx)
+    9e38:	00 
+    9e39:	48 c7 43 58 00 00 00 	movq   $0x0,0x58(%rbx)
+    9e40:	00 
+    9e41:	48 c7 43 60 00 00 00 	movq   $0x0,0x60(%rbx)
+    9e48:	00 
+    9e49:	48 c7 43 68 00 00 00 	movq   $0x0,0x68(%rbx)
+    9e50:	00 
+    9e51:	48 c7 43 70 00 00 00 	movq   $0x0,0x70(%rbx)
+    9e58:	00 
+    9e59:	48 c7 43 78 00 00 00 	movq   $0x0,0x78(%rbx)
+    9e60:	00 
+    9e61:	48 c7 83 80 00 00 00 	movq   $0x0,0x80(%rbx)
+    9e68:	00 00 00 00 
+    9e6c:	48 c7 83 88 00 00 00 	movq   $0x0,0x88(%rbx)
+    9e73:	00 00 00 00 
+    9e77:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    9e7e:	41 5d                	pop    %r13
+    9e80:	41 5c                	pop    %r12
+    9e82:	5d                   	pop    %rbp
+    9e83:	5b                   	pop    %rbx
+    9e84:	c3                   	ret
+    9e85:	48 83 bc 24 e0 00 00 	cmpq   $0x1,0xe0(%rsp)
+    9e8c:	00 01 
+    9e8e:	0f 85 e7 00 00 00    	jne    9f7b <rational128::rational+0x50b>
+    9e94:	48 c7 03 01 00 00 00 	movq   $0x1,(%rbx)
+    9e9b:	4c 8b 9c 24 a8 01 00 	mov    0x1a8(%rsp),%r11
+    9ea2:	00 
+    9ea3:	4c 89 5b 08          	mov    %r11,0x8(%rbx)
+    9ea7:	4c 8b 9c 24 b0 01 00 	mov    0x1b0(%rsp),%r11
+    9eae:	00 
+    9eaf:	4c 89 5b 10          	mov    %r11,0x10(%rbx)
+    9eb3:	4c 8b 9c 24 b8 01 00 	mov    0x1b8(%rsp),%r11
+    9eba:	00 
+    9ebb:	4c 89 5b 18          	mov    %r11,0x18(%rbx)
+    9ebf:	4c 8b 9c 24 c0 01 00 	mov    0x1c0(%rsp),%r11
+    9ec6:	00 
+    9ec7:	4c 89 5b 20          	mov    %r11,0x20(%rbx)
+    9ecb:	4c 8b 9c 24 c8 01 00 	mov    0x1c8(%rsp),%r11
+    9ed2:	00 
+    9ed3:	4c 89 5b 28          	mov    %r11,0x28(%rbx)
+    9ed7:	4c 8b 9c 24 d0 01 00 	mov    0x1d0(%rsp),%r11
+    9ede:	00 
+    9edf:	4c 89 5b 30          	mov    %r11,0x30(%rbx)
+    9ee3:	4c 8b 9c 24 d8 01 00 	mov    0x1d8(%rsp),%r11
+    9eea:	00 
+    9eeb:	4c 89 5b 38          	mov    %r11,0x38(%rbx)
+    9eef:	4c 8b 9c 24 e0 01 00 	mov    0x1e0(%rsp),%r11
+    9ef6:	00 
+    9ef7:	4c 89 5b 40          	mov    %r11,0x40(%rbx)
+    9efb:	4c 8b 9c 24 e8 01 00 	mov    0x1e8(%rsp),%r11
+    9f02:	00 
+    9f03:	4c 89 5b 48          	mov    %r11,0x48(%rbx)
+    9f07:	4c 8b 9c 24 f0 00 00 	mov    0xf0(%rsp),%r11
+    9f0e:	00 
+    9f0f:	4c 89 5b 50          	mov    %r11,0x50(%rbx)
+    9f13:	4c 8b 9c 24 f8 00 00 	mov    0xf8(%rsp),%r11
+    9f1a:	00 
+    9f1b:	4c 89 5b 58          	mov    %r11,0x58(%rbx)
+    9f1f:	4c 8b 9c 24 00 01 00 	mov    0x100(%rsp),%r11
+    9f26:	00 
+    9f27:	4c 89 5b 60          	mov    %r11,0x60(%rbx)
+    9f2b:	4c 8b 9c 24 08 01 00 	mov    0x108(%rsp),%r11
+    9f32:	00 
+    9f33:	4c 89 5b 68          	mov    %r11,0x68(%rbx)
+    9f37:	4c 8b 9c 24 10 01 00 	mov    0x110(%rsp),%r11
+    9f3e:	00 
+    9f3f:	4c 89 5b 70          	mov    %r11,0x70(%rbx)
+    9f43:	4c 8b 9c 24 18 01 00 	mov    0x118(%rsp),%r11
+    9f4a:	00 
+    9f4b:	4c 89 5b 78          	mov    %r11,0x78(%rbx)
+    9f4f:	4c 8b 9c 24 20 01 00 	mov    0x120(%rsp),%r11
+    9f56:	00 
+    9f57:	4c 89 9b 80 00 00 00 	mov    %r11,0x80(%rbx)
+    9f5e:	4c 8b 9c 24 f0 01 00 	mov    0x1f0(%rsp),%r11
+    9f65:	00 
+    9f66:	4c 89 9b 88 00 00 00 	mov    %r11,0x88(%rbx)
+    9f6d:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    9f74:	41 5d                	pop    %r13
+    9f76:	41 5c                	pop    %r12
+    9f78:	5d                   	pop    %rbp
+    9f79:	5b                   	pop    %rbx
+    9f7a:	c3                   	ret
+    9f7b:	48 8b 84 24 50 01 00 	mov    0x150(%rsp),%rax
+    9f82:	00 
+    9f83:	48 89 04 24          	mov    %rax,(%rsp)
+    9f87:	48 8b 84 24 58 01 00 	mov    0x158(%rsp),%rax
+    9f8e:	00 
+    9f8f:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    9f94:	48 8b 84 24 60 01 00 	mov    0x160(%rsp),%rax
+    9f9b:	00 
+    9f9c:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    9fa1:	48 8b 84 24 68 01 00 	mov    0x168(%rsp),%rax
+    9fa8:	00 
+    9fa9:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    9fae:	48 8b 84 24 70 01 00 	mov    0x170(%rsp),%rax
+    9fb5:	00 
+    9fb6:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    9fbb:	48 8b 84 24 78 01 00 	mov    0x178(%rsp),%rax
+    9fc2:	00 
+    9fc3:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    9fc8:	48 8b 84 24 80 01 00 	mov    0x180(%rsp),%rax
+    9fcf:	00 
+    9fd0:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    9fd5:	48 8b 84 24 88 01 00 	mov    0x188(%rsp),%rax
+    9fdc:	00 
+    9fdd:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    9fe2:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    9fe9:	00 
+    9fea:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    9fef:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    9ff6:	00 
+    9ff7:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    9ffc:	48 8b 84 24 a0 01 00 	mov    0x1a0(%rsp),%rax
+    a003:	00 
+    a004:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    a009:	4c 8d 9c 24 b8 02 00 	lea    0x2b8(%rsp),%r11
+    a010:	00 
+    a011:	48 8b bc 24 e8 00 00 	mov    0xe8(%rsp),%rdi
+    a018:	00 
+    a019:	48 8b b4 24 28 01 00 	mov    0x128(%rsp),%rsi
+    a020:	00 
+    a021:	48 8b 94 24 30 01 00 	mov    0x130(%rsp),%rdx
+    a028:	00 
+    a029:	48 8b 8c 24 38 01 00 	mov    0x138(%rsp),%rcx
+    a030:	00 
+    a031:	4c 8b 84 24 40 01 00 	mov    0x140(%rsp),%r8
+    a038:	00 
+    a039:	4c 8b 8c 24 48 01 00 	mov    0x148(%rsp),%r9
+    a040:	00 
+    a041:	e8 aa 0a 00 00       	call   aaf0 <rational128::normalize>
+    a046:	48 8b 8c 24 b8 02 00 	mov    0x2b8(%rsp),%rcx
+    a04d:	00 
+    a04e:	48 8b b4 24 c0 02 00 	mov    0x2c0(%rsp),%rsi
+    a055:	00 
+    a056:	48 8b 94 24 c8 02 00 	mov    0x2c8(%rsp),%rdx
+    a05d:	00 
+    a05e:	48 8b bc 24 d0 02 00 	mov    0x2d0(%rsp),%rdi
+    a065:	00 
+    a066:	4c 8b 84 24 d8 02 00 	mov    0x2d8(%rsp),%r8
+    a06d:	00 
+    a06e:	4c 8b 8c 24 e0 02 00 	mov    0x2e0(%rsp),%r9
+    a075:	00 
+    a076:	4c 8b 94 24 e8 02 00 	mov    0x2e8(%rsp),%r10
+    a07d:	00 
+    a07e:	4c 8b ac 24 f0 02 00 	mov    0x2f0(%rsp),%r13
+    a085:	00 
+    a086:	4c 8b a4 24 f8 02 00 	mov    0x2f8(%rsp),%r12
+    a08d:	00 
+    a08e:	48 8b ac 24 00 03 00 	mov    0x300(%rsp),%rbp
+    a095:	00 
+    a096:	48 8b 84 24 08 03 00 	mov    0x308(%rsp),%rax
+    a09d:	00 
+    a09e:	48 89 84 24 90 01 00 	mov    %rax,0x190(%rsp)
+    a0a5:	00 
+    a0a6:	48 8b 84 24 10 03 00 	mov    0x310(%rsp),%rax
+    a0ad:	00 
+    a0ae:	48 89 84 24 98 01 00 	mov    %rax,0x198(%rsp)
+    a0b5:	00 
+    a0b6:	48 8b 84 24 18 03 00 	mov    0x318(%rsp),%rax
+    a0bd:	00 
+    a0be:	48 89 84 24 a0 01 00 	mov    %rax,0x1a0(%rsp)
+    a0c5:	00 
+    a0c6:	48 8b 84 24 20 03 00 	mov    0x320(%rsp),%rax
+    a0cd:	00 
+    a0ce:	48 89 84 24 f8 01 00 	mov    %rax,0x1f8(%rsp)
+    a0d5:	00 
+    a0d6:	48 8b 84 24 28 03 00 	mov    0x328(%rsp),%rax
+    a0dd:	00 
+    a0de:	48 89 84 24 00 02 00 	mov    %rax,0x200(%rsp)
+    a0e5:	00 
+    a0e6:	48 8b 84 24 30 03 00 	mov    0x330(%rsp),%rax
+    a0ed:	00 
+    a0ee:	48 89 84 24 08 02 00 	mov    %rax,0x208(%rsp)
+    a0f5:	00 
+    a0f6:	48 8b 84 24 38 03 00 	mov    0x338(%rsp),%rax
+    a0fd:	00 
+    a0fe:	48 89 84 24 10 02 00 	mov    %rax,0x210(%rsp)
+    a105:	00 
+    a106:	48 8b 84 24 40 03 00 	mov    0x340(%rsp),%rax
+    a10d:	00 
+    a10e:	48 89 84 24 18 02 00 	mov    %rax,0x218(%rsp)
+    a115:	00 
+    a116:	48 83 f9 01          	cmp    $0x1,%rcx
+    a11a:	0f 84 a3 00 00 00    	je     a1c3 <rational128::rational+0x753>
+    a120:	48 c7 03 00 00 00 00 	movq   $0x0,(%rbx)
+    a127:	48 c7 43 08 00 00 00 	movq   $0x0,0x8(%rbx)
+    a12e:	00 
+    a12f:	48 c7 43 10 00 00 00 	movq   $0x0,0x10(%rbx)
+    a136:	00 
+    a137:	48 c7 43 18 00 00 00 	movq   $0x0,0x18(%rbx)
+    a13e:	00 
+    a13f:	48 c7 43 20 00 00 00 	movq   $0x0,0x20(%rbx)
+    a146:	00 
+    a147:	48 c7 43 28 00 00 00 	movq   $0x0,0x28(%rbx)
+    a14e:	00 
+    a14f:	48 c7 43 30 00 00 00 	movq   $0x0,0x30(%rbx)
+    a156:	00 
+    a157:	48 c7 43 38 00 00 00 	movq   $0x0,0x38(%rbx)
+    a15e:	00 
+    a15f:	48 c7 43 40 00 00 00 	movq   $0x0,0x40(%rbx)
+    a166:	00 
+    a167:	48 c7 43 48 00 00 00 	movq   $0x0,0x48(%rbx)
+    a16e:	00 
+    a16f:	48 c7 43 50 00 00 00 	movq   $0x0,0x50(%rbx)
+    a176:	00 
+    a177:	48 c7 43 58 00 00 00 	movq   $0x0,0x58(%rbx)
+    a17e:	00 
+    a17f:	48 c7 43 60 00 00 00 	movq   $0x0,0x60(%rbx)
+    a186:	00 
+    a187:	48 c7 43 68 00 00 00 	movq   $0x0,0x68(%rbx)
+    a18e:	00 
+    a18f:	48 c7 43 70 00 00 00 	movq   $0x0,0x70(%rbx)
+    a196:	00 
+    a197:	48 c7 43 78 00 00 00 	movq   $0x0,0x78(%rbx)
+    a19e:	00 
+    a19f:	48 c7 83 80 00 00 00 	movq   $0x0,0x80(%rbx)
+    a1a6:	00 00 00 00 
+    a1aa:	48 c7 83 88 00 00 00 	movq   $0x0,0x88(%rbx)
+    a1b1:	00 00 00 00 
+    a1b5:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    a1bc:	41 5d                	pop    %r13
+    a1be:	41 5c                	pop    %r12
+    a1c0:	5d                   	pop    %rbp
+    a1c1:	5b                   	pop    %rbx
+    a1c2:	c3                   	ret
+    a1c3:	48 83 bc 24 e0 00 00 	cmpq   $0x2,0xe0(%rsp)
+    a1ca:	00 02 
+    a1cc:	0f 85 ed 01 00 00    	jne    a3bf <rational128::rational+0x94f>
+    a1d2:	48 8b 84 24 d0 01 00 	mov    0x1d0(%rsp),%rax
+    a1d9:	00 
+    a1da:	48 89 04 24          	mov    %rax,(%rsp)
+    a1de:	48 8b 84 24 d8 01 00 	mov    0x1d8(%rsp),%rax
+    a1e5:	00 
+    a1e6:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a1eb:	48 8b 84 24 e0 01 00 	mov    0x1e0(%rsp),%rax
+    a1f2:	00 
+    a1f3:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a1f8:	48 8b 84 24 e8 01 00 	mov    0x1e8(%rsp),%rax
+    a1ff:	00 
+    a200:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a205:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a20c:	00 
+    a20d:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    a212:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a219:	00 
+    a21a:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a21f:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a226:	00 
+    a227:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a22c:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a233:	00 
+    a234:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a239:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a240:	00 
+    a241:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a246:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a24d:	00 
+    a24e:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a253:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a25a:	00 
+    a25b:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    a260:	48 8b 84 24 f0 01 00 	mov    0x1f0(%rsp),%rax
+    a267:	00 
+    a268:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    a26d:	48 89 54 24 60       	mov    %rdx,0x60(%rsp)
+    a272:	48 89 7c 24 68       	mov    %rdi,0x68(%rsp)
+    a277:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    a27c:	4c 89 4c 24 78       	mov    %r9,0x78(%rsp)
+    a281:	4c 89 94 24 80 00 00 	mov    %r10,0x80(%rsp)
+    a288:	00 
+    a289:	4c 89 ac 24 88 00 00 	mov    %r13,0x88(%rsp)
+    a290:	00 
+    a291:	4c 89 a4 24 90 00 00 	mov    %r12,0x90(%rsp)
+    a298:	00 
+    a299:	48 89 ac 24 98 00 00 	mov    %rbp,0x98(%rsp)
+    a2a0:	00 
+    a2a1:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    a2a8:	00 
+    a2a9:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    a2b0:	00 
+    a2b1:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    a2b8:	00 
+    a2b9:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    a2c0:	00 
+    a2c1:	48 8b 84 24 a0 01 00 	mov    0x1a0(%rsp),%rax
+    a2c8:	00 
+    a2c9:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    a2d0:	00 
+    a2d1:	48 8b 84 24 f8 01 00 	mov    0x1f8(%rsp),%rax
+    a2d8:	00 
+    a2d9:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    a2e0:	00 
+    a2e1:	48 8b 84 24 00 02 00 	mov    0x200(%rsp),%rax
+    a2e8:	00 
+    a2e9:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    a2f0:	00 
+    a2f1:	48 8b 84 24 08 02 00 	mov    0x208(%rsp),%rax
+    a2f8:	00 
+    a2f9:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    a300:	00 
+    a301:	48 8b 84 24 10 02 00 	mov    0x210(%rsp),%rax
+    a308:	00 
+    a309:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    a310:	00 
+    a311:	48 8b 84 24 18 02 00 	mov    0x218(%rsp),%rax
+    a318:	00 
+    a319:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    a320:	00 
+    a321:	48 89 b4 24 60 01 00 	mov    %rsi,0x160(%rsp)
+    a328:	00 
+    a329:	48 89 94 24 68 01 00 	mov    %rdx,0x168(%rsp)
+    a330:	00 
+    a331:	48 89 bc 24 70 01 00 	mov    %rdi,0x170(%rsp)
+    a338:	00 
+    a339:	4c 89 84 24 78 01 00 	mov    %r8,0x178(%rsp)
+    a340:	00 
+    a341:	4c 89 8c 24 80 01 00 	mov    %r9,0x180(%rsp)
+    a348:	00 
+    a349:	4c 89 94 24 88 01 00 	mov    %r10,0x188(%rsp)
+    a350:	00 
+    a351:	4c 8b db             	mov    %rbx,%r11
+    a354:	48 8b bc 24 a8 01 00 	mov    0x1a8(%rsp),%rdi
+    a35b:	00 
+    a35c:	48 8b 94 24 b0 01 00 	mov    0x1b0(%rsp),%rdx
+    a363:	00 
+    a364:	48 8b 8c 24 b8 01 00 	mov    0x1b8(%rsp),%rcx
+    a36b:	00 
+    a36c:	4c 8b 84 24 c0 01 00 	mov    0x1c0(%rsp),%r8
+    a373:	00 
+    a374:	4c 8b 8c 24 c8 01 00 	mov    0x1c8(%rsp),%r9
+    a37b:	00 
+    a37c:	e8 8f 43 00 00       	call   e710 <rational128::sum>
+    a381:	48 8b b4 24 60 01 00 	mov    0x160(%rsp),%rsi
+    a388:	00 
+    a389:	48 8b 94 24 68 01 00 	mov    0x168(%rsp),%rdx
+    a390:	00 
+    a391:	48 8b bc 24 70 01 00 	mov    0x170(%rsp),%rdi
+    a398:	00 
+    a399:	4c 8b 84 24 78 01 00 	mov    0x178(%rsp),%r8
+    a3a0:	00 
+    a3a1:	4c 8b 8c 24 80 01 00 	mov    0x180(%rsp),%r9
+    a3a8:	00 
+    a3a9:	4c 8b 94 24 88 01 00 	mov    0x188(%rsp),%r10
+    a3b0:	00 
+    a3b1:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    a3b8:	41 5d                	pop    %r13
+    a3ba:	41 5c                	pop    %r12
+    a3bc:	5d                   	pop    %rbp
+    a3bd:	5b                   	pop    %rbx
+    a3be:	c3                   	ret
+    a3bf:	48 83 bc 24 e0 00 00 	cmpq   $0x3,0xe0(%rsp)
+    a3c6:	00 03 
+    a3c8:	0f 85 f8 01 00 00    	jne    a5c6 <rational128::rational+0xb56>
+    a3ce:	b9 01 00 00 00       	mov    $0x1,%ecx
+    a3d3:	48 2b ce             	sub    %rsi,%rcx
+    a3d6:	48 8b 84 24 d0 01 00 	mov    0x1d0(%rsp),%rax
+    a3dd:	00 
+    a3de:	48 89 04 24          	mov    %rax,(%rsp)
+    a3e2:	48 8b 84 24 d8 01 00 	mov    0x1d8(%rsp),%rax
+    a3e9:	00 
+    a3ea:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a3ef:	48 8b 84 24 e0 01 00 	mov    0x1e0(%rsp),%rax
+    a3f6:	00 
+    a3f7:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a3fc:	48 8b 84 24 e8 01 00 	mov    0x1e8(%rsp),%rax
+    a403:	00 
+    a404:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a409:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a410:	00 
+    a411:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    a416:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a41d:	00 
+    a41e:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a423:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a42a:	00 
+    a42b:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a430:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a437:	00 
+    a438:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a43d:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a444:	00 
+    a445:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a44a:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a451:	00 
+    a452:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a457:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a45e:	00 
+    a45f:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    a464:	48 8b 84 24 f0 01 00 	mov    0x1f0(%rsp),%rax
+    a46b:	00 
+    a46c:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    a471:	48 89 54 24 60       	mov    %rdx,0x60(%rsp)
+    a476:	48 89 7c 24 68       	mov    %rdi,0x68(%rsp)
+    a47b:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    a480:	4c 89 4c 24 78       	mov    %r9,0x78(%rsp)
+    a485:	4c 89 94 24 80 00 00 	mov    %r10,0x80(%rsp)
+    a48c:	00 
+    a48d:	4c 89 ac 24 88 00 00 	mov    %r13,0x88(%rsp)
+    a494:	00 
+    a495:	4c 89 a4 24 90 00 00 	mov    %r12,0x90(%rsp)
+    a49c:	00 
+    a49d:	48 89 ac 24 98 00 00 	mov    %rbp,0x98(%rsp)
+    a4a4:	00 
+    a4a5:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    a4ac:	00 
+    a4ad:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    a4b4:	00 
+    a4b5:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    a4bc:	00 
+    a4bd:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    a4c4:	00 
+    a4c5:	48 8b 84 24 a0 01 00 	mov    0x1a0(%rsp),%rax
+    a4cc:	00 
+    a4cd:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    a4d4:	00 
+    a4d5:	48 8b 84 24 f8 01 00 	mov    0x1f8(%rsp),%rax
+    a4dc:	00 
+    a4dd:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    a4e4:	00 
+    a4e5:	48 8b 84 24 00 02 00 	mov    0x200(%rsp),%rax
+    a4ec:	00 
+    a4ed:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    a4f4:	00 
+    a4f5:	48 8b 84 24 08 02 00 	mov    0x208(%rsp),%rax
+    a4fc:	00 
+    a4fd:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    a504:	00 
+    a505:	48 8b 84 24 10 02 00 	mov    0x210(%rsp),%rax
+    a50c:	00 
+    a50d:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    a514:	00 
+    a515:	48 8b 84 24 18 02 00 	mov    0x218(%rsp),%rax
+    a51c:	00 
+    a51d:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    a524:	00 
+    a525:	48 89 b4 24 60 01 00 	mov    %rsi,0x160(%rsp)
+    a52c:	00 
+    a52d:	48 89 94 24 68 01 00 	mov    %rdx,0x168(%rsp)
+    a534:	00 
+    a535:	48 89 bc 24 70 01 00 	mov    %rdi,0x170(%rsp)
+    a53c:	00 
+    a53d:	4c 89 84 24 78 01 00 	mov    %r8,0x178(%rsp)
+    a544:	00 
+    a545:	4c 89 8c 24 80 01 00 	mov    %r9,0x180(%rsp)
+    a54c:	00 
+    a54d:	4c 89 94 24 88 01 00 	mov    %r10,0x188(%rsp)
+    a554:	00 
+    a555:	4c 8b db             	mov    %rbx,%r11
+    a558:	48 8b bc 24 a8 01 00 	mov    0x1a8(%rsp),%rdi
+    a55f:	00 
+    a560:	48 8b f1             	mov    %rcx,%rsi
+    a563:	48 8b 94 24 b0 01 00 	mov    0x1b0(%rsp),%rdx
+    a56a:	00 
+    a56b:	4c 8b 84 24 c0 01 00 	mov    0x1c0(%rsp),%r8
+    a572:	00 
+    a573:	4c 8b 8c 24 c8 01 00 	mov    0x1c8(%rsp),%r9
+    a57a:	00 
+    a57b:	48 8b 8c 24 b8 01 00 	mov    0x1b8(%rsp),%rcx
+    a582:	00 
+    a583:	e8 88 41 00 00       	call   e710 <rational128::sum>
+    a588:	48 8b b4 24 60 01 00 	mov    0x160(%rsp),%rsi
+    a58f:	00 
+    a590:	48 8b 94 24 68 01 00 	mov    0x168(%rsp),%rdx
+    a597:	00 
+    a598:	48 8b bc 24 70 01 00 	mov    0x170(%rsp),%rdi
+    a59f:	00 
+    a5a0:	4c 8b 84 24 78 01 00 	mov    0x178(%rsp),%r8
+    a5a7:	00 
+    a5a8:	4c 8b 8c 24 80 01 00 	mov    0x180(%rsp),%r9
+    a5af:	00 
+    a5b0:	4c 8b 94 24 88 01 00 	mov    0x188(%rsp),%r10
+    a5b7:	00 
+    a5b8:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    a5bf:	41 5d                	pop    %r13
+    a5c1:	41 5c                	pop    %r12
+    a5c3:	5d                   	pop    %rbp
+    a5c4:	5b                   	pop    %rbx
+    a5c5:	c3                   	ret
+    a5c6:	48 83 bc 24 e0 00 00 	cmpq   $0x4,0xe0(%rsp)
+    a5cd:	00 04 
+    a5cf:	0f 85 ed 01 00 00    	jne    a7c2 <rational128::rational+0xd52>
+    a5d5:	48 8b 84 24 d0 01 00 	mov    0x1d0(%rsp),%rax
+    a5dc:	00 
+    a5dd:	48 89 04 24          	mov    %rax,(%rsp)
+    a5e1:	48 8b 84 24 d8 01 00 	mov    0x1d8(%rsp),%rax
+    a5e8:	00 
+    a5e9:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a5ee:	48 8b 84 24 e0 01 00 	mov    0x1e0(%rsp),%rax
+    a5f5:	00 
+    a5f6:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a5fb:	48 8b 84 24 e8 01 00 	mov    0x1e8(%rsp),%rax
+    a602:	00 
+    a603:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a608:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a60f:	00 
+    a610:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    a615:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a61c:	00 
+    a61d:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a622:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a629:	00 
+    a62a:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a62f:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a636:	00 
+    a637:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a63c:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a643:	00 
+    a644:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a649:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a650:	00 
+    a651:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a656:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a65d:	00 
+    a65e:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    a663:	48 8b 84 24 f0 01 00 	mov    0x1f0(%rsp),%rax
+    a66a:	00 
+    a66b:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    a670:	48 89 54 24 60       	mov    %rdx,0x60(%rsp)
+    a675:	48 89 7c 24 68       	mov    %rdi,0x68(%rsp)
+    a67a:	4c 89 44 24 70       	mov    %r8,0x70(%rsp)
+    a67f:	4c 89 4c 24 78       	mov    %r9,0x78(%rsp)
+    a684:	4c 89 94 24 80 00 00 	mov    %r10,0x80(%rsp)
+    a68b:	00 
+    a68c:	4c 89 ac 24 88 00 00 	mov    %r13,0x88(%rsp)
+    a693:	00 
+    a694:	4c 89 a4 24 90 00 00 	mov    %r12,0x90(%rsp)
+    a69b:	00 
+    a69c:	48 89 ac 24 98 00 00 	mov    %rbp,0x98(%rsp)
+    a6a3:	00 
+    a6a4:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    a6ab:	00 
+    a6ac:	48 89 84 24 a0 00 00 	mov    %rax,0xa0(%rsp)
+    a6b3:	00 
+    a6b4:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    a6bb:	00 
+    a6bc:	48 89 84 24 a8 00 00 	mov    %rax,0xa8(%rsp)
+    a6c3:	00 
+    a6c4:	48 8b 84 24 a0 01 00 	mov    0x1a0(%rsp),%rax
+    a6cb:	00 
+    a6cc:	48 89 84 24 b0 00 00 	mov    %rax,0xb0(%rsp)
+    a6d3:	00 
+    a6d4:	48 8b 84 24 f8 01 00 	mov    0x1f8(%rsp),%rax
+    a6db:	00 
+    a6dc:	48 89 84 24 b8 00 00 	mov    %rax,0xb8(%rsp)
+    a6e3:	00 
+    a6e4:	48 8b 84 24 00 02 00 	mov    0x200(%rsp),%rax
+    a6eb:	00 
+    a6ec:	48 89 84 24 c0 00 00 	mov    %rax,0xc0(%rsp)
+    a6f3:	00 
+    a6f4:	48 8b 84 24 08 02 00 	mov    0x208(%rsp),%rax
+    a6fb:	00 
+    a6fc:	48 89 84 24 c8 00 00 	mov    %rax,0xc8(%rsp)
+    a703:	00 
+    a704:	48 8b 84 24 10 02 00 	mov    0x210(%rsp),%rax
+    a70b:	00 
+    a70c:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+    a713:	00 
+    a714:	48 8b 84 24 18 02 00 	mov    0x218(%rsp),%rax
+    a71b:	00 
+    a71c:	48 89 84 24 d8 00 00 	mov    %rax,0xd8(%rsp)
+    a723:	00 
+    a724:	48 89 b4 24 60 01 00 	mov    %rsi,0x160(%rsp)
+    a72b:	00 
+    a72c:	48 89 94 24 68 01 00 	mov    %rdx,0x168(%rsp)
+    a733:	00 
+    a734:	48 89 bc 24 70 01 00 	mov    %rdi,0x170(%rsp)
+    a73b:	00 
+    a73c:	4c 89 84 24 78 01 00 	mov    %r8,0x178(%rsp)
+    a743:	00 
+    a744:	4c 89 8c 24 80 01 00 	mov    %r9,0x180(%rsp)
+    a74b:	00 
+    a74c:	4c 89 94 24 88 01 00 	mov    %r10,0x188(%rsp)
+    a753:	00 
+    a754:	4c 8b db             	mov    %rbx,%r11
+    a757:	48 8b bc 24 a8 01 00 	mov    0x1a8(%rsp),%rdi
+    a75e:	00 
+    a75f:	48 8b 94 24 b0 01 00 	mov    0x1b0(%rsp),%rdx
+    a766:	00 
+    a767:	48 8b 8c 24 b8 01 00 	mov    0x1b8(%rsp),%rcx
+    a76e:	00 
+    a76f:	4c 8b 84 24 c0 01 00 	mov    0x1c0(%rsp),%r8
+    a776:	00 
+    a777:	4c 8b 8c 24 c8 01 00 	mov    0x1c8(%rsp),%r9
+    a77e:	00 
+    a77f:	e8 ac 64 00 00       	call   10c30 <rational128::product>
+    a784:	48 8b b4 24 60 01 00 	mov    0x160(%rsp),%rsi
+    a78b:	00 
+    a78c:	48 8b 94 24 68 01 00 	mov    0x168(%rsp),%rdx
+    a793:	00 
+    a794:	48 8b bc 24 70 01 00 	mov    0x170(%rsp),%rdi
+    a79b:	00 
+    a79c:	4c 8b 84 24 78 01 00 	mov    0x178(%rsp),%r8
+    a7a3:	00 
+    a7a4:	4c 8b 8c 24 80 01 00 	mov    0x180(%rsp),%r9
+    a7ab:	00 
+    a7ac:	4c 8b 94 24 88 01 00 	mov    0x188(%rsp),%r10
+    a7b3:	00 
+    a7b4:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    a7bb:	41 5d                	pop    %r13
+    a7bd:	41 5c                	pop    %r12
+    a7bf:	5d                   	pop    %rbp
+    a7c0:	5b                   	pop    %rbx
+    a7c1:	c3                   	ret
+    a7c2:	48 83 bc 24 e0 00 00 	cmpq   $0x5,0xe0(%rsp)
+    a7c9:	00 05 
+    a7cb:	0f 85 78 02 00 00    	jne    aa49 <rational128::rational+0xfd9>
+    a7d1:	48 85 d2             	test   %rdx,%rdx
+    a7d4:	0f 85 e2 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a7da:	48 85 ff             	test   %rdi,%rdi
+    a7dd:	0f 85 d9 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a7e3:	4d 85 c0             	test   %r8,%r8
+    a7e6:	0f 85 d0 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a7ec:	4d 85 c9             	test   %r9,%r9
+    a7ef:	0f 85 c7 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a7f5:	4d 85 d2             	test   %r10,%r10
+    a7f8:	0f 85 be 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a7fe:	4d 85 ed             	test   %r13,%r13
+    a801:	0f 85 b5 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a807:	4d 85 e4             	test   %r12,%r12
+    a80a:	0f 85 ac 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a810:	48 85 ed             	test   %rbp,%rbp
+    a813:	0f 85 a3 00 00 00    	jne    a8bc <rational128::rational+0xe4c>
+    a819:	48 c7 03 00 00 00 00 	movq   $0x0,(%rbx)
+    a820:	48 c7 43 08 00 00 00 	movq   $0x0,0x8(%rbx)
+    a827:	00 
+    a828:	48 c7 43 10 00 00 00 	movq   $0x0,0x10(%rbx)
+    a82f:	00 
+    a830:	48 c7 43 18 00 00 00 	movq   $0x0,0x18(%rbx)
+    a837:	00 
+    a838:	48 c7 43 20 00 00 00 	movq   $0x0,0x20(%rbx)
+    a83f:	00 
+    a840:	48 c7 43 28 00 00 00 	movq   $0x0,0x28(%rbx)
+    a847:	00 
+    a848:	48 c7 43 30 00 00 00 	movq   $0x0,0x30(%rbx)
+    a84f:	00 
+    a850:	48 c7 43 38 00 00 00 	movq   $0x0,0x38(%rbx)
+    a857:	00 
+    a858:	48 c7 43 40 00 00 00 	movq   $0x0,0x40(%rbx)
+    a85f:	00 
+    a860:	48 c7 43 48 00 00 00 	movq   $0x0,0x48(%rbx)
+    a867:	00 
+    a868:	48 c7 43 50 00 00 00 	movq   $0x0,0x50(%rbx)
+    a86f:	00 
+    a870:	48 c7 43 58 00 00 00 	movq   $0x0,0x58(%rbx)
+    a877:	00 
+    a878:	48 c7 43 60 00 00 00 	movq   $0x0,0x60(%rbx)
+    a87f:	00 
+    a880:	48 c7 43 68 00 00 00 	movq   $0x0,0x68(%rbx)
+    a887:	00 
+    a888:	48 c7 43 70 00 00 00 	movq   $0x0,0x70(%rbx)
+    a88f:	00 
+    a890:	48 c7 43 78 00 00 00 	movq   $0x0,0x78(%rbx)
+    a897:	00 
+    a898:	48 c7 83 80 00 00 00 	movq   $0x0,0x80(%rbx)
+    a89f:	00 00 00 00 
+    a8a3:	48 c7 83 88 00 00 00 	movq   $0x0,0x88(%rbx)
+    a8aa:	00 00 00 00 
+    a8ae:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    a8b5:	41 5d                	pop    %r13
+    a8b7:	41 5c                	pop    %r12
+    a8b9:	5d                   	pop    %rbp
+    a8ba:	5b                   	pop    %rbx
+    a8bb:	c3                   	ret
+    a8bc:	48 8b 84 24 d0 01 00 	mov    0x1d0(%rsp),%rax
+    a8c3:	00 
+    a8c4:	48 89 04 24          	mov    %rax,(%rsp)
+    a8c8:	48 8b 84 24 d8 01 00 	mov    0x1d8(%rsp),%rax
+    a8cf:	00 
+    a8d0:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    a8d5:	48 8b 84 24 e0 01 00 	mov    0x1e0(%rsp),%rax
+    a8dc:	00 
+    a8dd:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    a8e2:	48 8b 84 24 e8 01 00 	mov    0x1e8(%rsp),%rax
+    a8e9:	00 
+    a8ea:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    a8ef:	48 8b 84 24 f0 00 00 	mov    0xf0(%rsp),%rax
+    a8f6:	00 
+    a8f7:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    a8fc:	48 8b 84 24 f8 00 00 	mov    0xf8(%rsp),%rax
+    a903:	00 
+    a904:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    a909:	48 8b 84 24 00 01 00 	mov    0x100(%rsp),%rax
+    a910:	00 
+    a911:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    a916:	48 8b 84 24 08 01 00 	mov    0x108(%rsp),%rax
+    a91d:	00 
+    a91e:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    a923:	48 8b 84 24 10 01 00 	mov    0x110(%rsp),%rax
+    a92a:	00 
+    a92b:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    a930:	48 8b 84 24 18 01 00 	mov    0x118(%rsp),%rax
+    a937:	00 
+    a938:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    a93d:	48 8b 84 24 20 01 00 	mov    0x120(%rsp),%rax
+    a944:	00 
+    a945:	48 89 44 24 50       	mov    %rax,0x50(%rsp)
+    a94a:	48 8b 84 24 f0 01 00 	mov    0x1f0(%rsp),%rax
+    a951:	00 
+    a952:	48 89 44 24 58       	mov    %rax,0x58(%rsp)
+    a957:	48 8b 84 24 90 01 00 	mov    0x190(%rsp),%rax
+    a95e:	00 
+    a95f:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+    a964:	48 8b 84 24 98 01 00 	mov    0x198(%rsp),%rax
+    a96b:	00 
+    a96c:	48 89 44 24 68       	mov    %rax,0x68(%rsp)
+    a971:	48 8b 84 24 a0 01 00 	mov    0x1a0(%rsp),%rax
+    a978:	00 
+    a979:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+    a97e:	48 8b 84 24 f8 01 00 	mov    0x1f8(%rsp),%rax
+    a985:	00 
+    a986:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+    a98b:	48 8b 84 24 00 02 00 	mov    0x200(%rsp),%rax
+    a992:	00 
+    a993:	48 89 84 24 80 00 00 	mov    %rax,0x80(%rsp)
+    a99a:	00 
+    a99b:	48 8b 84 24 08 02 00 	mov    0x208(%rsp),%rax
+    a9a2:	00 
+    a9a3:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+    a9aa:	00 
+    a9ab:	48 8b 84 24 10 02 00 	mov    0x210(%rsp),%rax
+    a9b2:	00 
+    a9b3:	48 89 84 24 90 00 00 	mov    %rax,0x90(%rsp)
+    a9ba:	00 
+    a9bb:	48 8b 84 24 18 02 00 	mov    0x218(%rsp),%rax
+    a9c2:	00 
+    a9c3:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+    a9ca:	00 
+    a9cb:	48 89 94 24 a0 00 00 	mov    %rdx,0xa0(%rsp)
+    a9d2:	00 
+    a9d3:	48 89 bc 24 a8 00 00 	mov    %rdi,0xa8(%rsp)
+    a9da:	00 
+    a9db:	4c 89 84 24 b0 00 00 	mov    %r8,0xb0(%rsp)
+    a9e2:	00 
+    a9e3:	4c 89 8c 24 b8 00 00 	mov    %r9,0xb8(%rsp)
+    a9ea:	00 
+    a9eb:	4c 89 94 24 c0 00 00 	mov    %r10,0xc0(%rsp)
+    a9f2:	00 
+    a9f3:	4c 89 ac 24 c8 00 00 	mov    %r13,0xc8(%rsp)
+    a9fa:	00 
+    a9fb:	4c 89 a4 24 d0 00 00 	mov    %r12,0xd0(%rsp)
+    aa02:	00 
+    aa03:	48 89 ac 24 d8 00 00 	mov    %rbp,0xd8(%rsp)
+    aa0a:	00 
+    aa0b:	4c 8b db             	mov    %rbx,%r11
+    aa0e:	48 8b bc 24 a8 01 00 	mov    0x1a8(%rsp),%rdi
+    aa15:	00 
+    aa16:	48 8b 94 24 b0 01 00 	mov    0x1b0(%rsp),%rdx
+    aa1d:	00 
+    aa1e:	48 8b 8c 24 b8 01 00 	mov    0x1b8(%rsp),%rcx
+    aa25:	00 
+    aa26:	4c 8b 84 24 c0 01 00 	mov    0x1c0(%rsp),%r8
+    aa2d:	00 
+    aa2e:	4c 8b 8c 24 c8 01 00 	mov    0x1c8(%rsp),%r9
+    aa35:	00 
+    aa36:	e8 f5 61 00 00       	call   10c30 <rational128::product>
+    aa3b:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    aa42:	41 5d                	pop    %r13
+    aa44:	41 5c                	pop    %r12
+    aa46:	5d                   	pop    %rbp
+    aa47:	5b                   	pop    %rbx
+    aa48:	c3                   	ret
+    aa49:	48 c7 03 00 00 00 00 	movq   $0x0,(%rbx)
+    aa50:	48 c7 43 08 00 00 00 	movq   $0x0,0x8(%rbx)
+    aa57:	00 
+    aa58:	48 c7 43 10 00 00 00 	movq   $0x0,0x10(%rbx)
+    aa5f:	00 
+    aa60:	48 c7 43 18 00 00 00 	movq   $0x0,0x18(%rbx)
+    aa67:	00 
+    aa68:	48 c7 43 20 00 00 00 	movq   $0x0,0x20(%rbx)
+    aa6f:	00 
+    aa70:	48 c7 43 28 00 00 00 	movq   $0x0,0x28(%rbx)
+    aa77:	00 
+    aa78:	48 c7 43 30 00 00 00 	movq   $0x0,0x30(%rbx)
+    aa7f:	00 
+    aa80:	48 c7 43 38 00 00 00 	movq   $0x0,0x38(%rbx)
+    aa87:	00 
+    aa88:	48 c7 43 40 00 00 00 	movq   $0x0,0x40(%rbx)
+    aa8f:	00 
+    aa90:	48 c7 43 48 00 00 00 	movq   $0x0,0x48(%rbx)
+    aa97:	00 
+    aa98:	48 c7 43 50 00 00 00 	movq   $0x0,0x50(%rbx)
+    aa9f:	00 
+    aaa0:	48 c7 43 58 00 00 00 	movq   $0x0,0x58(%rbx)
+    aaa7:	00 
+    aaa8:	48 c7 43 60 00 00 00 	movq   $0x0,0x60(%rbx)
+    aaaf:	00 
+    aab0:	48 c7 43 68 00 00 00 	movq   $0x0,0x68(%rbx)
+    aab7:	00 
+    aab8:	48 c7 43 70 00 00 00 	movq   $0x0,0x70(%rbx)
+    aabf:	00 
+    aac0:	48 c7 43 78 00 00 00 	movq   $0x0,0x78(%rbx)
+    aac7:	00 
+    aac8:	48 c7 83 80 00 00 00 	movq   $0x0,0x80(%rbx)
+    aacf:	00 00 00 00 
+    aad3:	48 c7 83 88 00 00 00 	movq   $0x0,0x88(%rbx)
+    aada:	00 00 00 00 
+    aade:	48 81 c4 48 03 00 00 	add    $0x348,%rsp
+    aae5:	41 5d                	pop    %r13
+    aae7:	41 5c                	pop    %r12
+    aae9:	5d                   	pop    %rbp
+    aaea:	5b                   	pop    %rbx
+    aaeb:	c3                   	ret

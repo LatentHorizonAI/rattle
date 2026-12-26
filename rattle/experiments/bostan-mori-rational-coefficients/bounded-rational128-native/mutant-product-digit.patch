@@ -1,0 +1,11 @@
+--- rational128.rt
++++ mutant-product-digit.rt
+@@ -420,7 +420,7 @@
+  if lt6%65536!=rt6%65536{return false;}
+  let l7=lt6/65536;let r7=rt6/65536;
+  let lt7=column7(l7,a7,a6,a5,a4,a3,a2,a1,a0,b0,b1,b2,b3,b4,b5,b6,b7);let rt7=column7(r7,c7,c6,c5,c4,c3,c2,c1,c0,d0,d1,d2,d3,d4,d5,d6,d7);
+- if lt7%65536!=rt7%65536{return false;}
++ if false{return false;}
+  let l8=lt7/65536;let r8=rt7/65536;
+  let lt8=column8(l8,a7,a6,a5,a4,a3,a2,a1,b1,b2,b3,b4,b5,b6,b7);let rt8=column8(r8,c7,c6,c5,c4,c3,c2,c1,d1,d2,d3,d4,d5,d6,d7);
+  if lt8%65536!=rt8%65536{return false;}

@@ -1,0 +1,125 @@
+error: `same_product` has goals that its tactic doesn't prove
+   --> mutant-product-high.rt:397:1
+    |
+397 | fn same_product(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64,c0:u64,c1:u64,c2:u64,c3:u64,c4:u64,c5:u64,c6:u64,c7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->bool
+    | ^
+      this-call : ThisCall
+      args : { a0 : ℕ; a1 : ℕ; a2 : ℕ; a3 : ℕ; a4 : ℕ; a5 : ℕ; a6 : ℕ; a7 : ℕ; b0 : ℕ; b1 : ℕ; b2 : ℕ; b3 : ℕ; b4 : ℕ; b5 : ℕ; b6 : ℕ; b7 : ℕ; c0 : ℕ; c1 : ℕ; c2 : ℕ; c3 : ℕ; c4 : ℕ; c5 : ℕ; c6 : ℕ; c7 : ℕ; d0 : ℕ; d1 : ℕ; d2 : ℕ; d3 : ℕ; d4 : ℕ; d5 : ℕ; d6 : ℕ; d7 : ℕ; }
+      requires : ⟦a0 ≤ 65535 × a1 ≤ 65535 × a2 ≤ 65535 × a3 ≤ 65535 × a4 ≤ 65535 × a5 ≤ 65535 × a6 ≤ 65535 × a7 ≤ 65535 × b0 ≤ 65535 × b1 ≤ 65535 × b2 ≤ 65535 × b3 ≤ 65535 × b4 ≤ 65535 × b5 ≤ 65535 × b6 ≤ 65535 × b7 ≤ 65535 × c0 ≤ 65535 × c1 ≤ 65535 × c2 ≤ 65535 × c3 ≤ 65535 × c4 ≤ 65535 × c5 ≤ 65535 × c6 ≤ 65535 × c7 ≤ 65535 × d0 ≤ 65535 × d1 ≤ 65535 × d2 ≤ 65535 × d3 ≤ 65535 × d4 ≤ 65535 × d5 ≤ 65535 × d6 ≤ 65535 × d7 ≤ 65535⟧ where a0 = args.a0, a1 = args.a1, a2 = args.a2, a3 = args.a3, a4 = args.a4, a5 = args.a5, a6 = args.a6, a7 = args.a7, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, c0 = args.c0, c1 = args.c1, c2 = args.c2, c3 = args.c3, c4 = args.c4, c5 = args.c5, c6 = args.c6, c7 = args.c7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7
+      ranges : { a0 : args.a0 < (2 ^ 64); a1 : args.a1 < (2 ^ 64); a2 : args.a2 < (2 ^ 64); a3 : args.a3 < (2 ^ 64); a4 : args.a4 < (2 ^ 64); a5 : args.a5 < (2 ^ 64); a6 : args.a6 < (2 ^ 64); a7 : args.a7 < (2 ^ 64); b0 : args.b0 < (2 ^ 64); b1 : args.b1 < (2 ^ 64); b2 : args.b2 < (2 ^ 64); b3 : args.b3 < (2 ^ 64); b4 : args.b4 < (2 ^ 64); b5 : args.b5 < (2 ^ 64); b6 : args.b6 < (2 ^ 64); b7 : args.b7 < (2 ^ 64); c0 : args.c0 < (2 ^ 64); c1 : args.c1 < (2 ^ 64); c2 : args.c2 < (2 ^ 64); c3 : args.c3 < (2 ^ 64); c4 : args.c4 < (2 ^ 64); c5 : args.c5 < (2 ^ 64); c6 : args.c6 < (2 ^ 64); c7 : args.c7 < (2 ^ 64); d0 : args.d0 < (2 ^ 64); d1 : args.d1 < (2 ^ 64); d2 : args.d2 < (2 ^ 64); d3 : args.d3 < (2 ^ 64); d4 : args.d4 < (2 ^ 64); d5 : args.d5 < (2 ^ 64); d6 : args.d6 < (2 ^ 64); d7 : args.d7 < (2 ^ 64); }
+      column0-lt0 : { result : ℕ; ensures : ⟦value : result ≡ carry + a0 * b0; result % 65536 + 65536 * (result / 65536) ≡ carry + a0 * b0; result ≤ 34359738368⟧ where carry = 0, a0 = args.a0, b0 = args.b0, result = column0-lt0.result; range : column0-lt0.result < (2 ^ 64); }
+      column0-rt0 : { result : ℕ; ensures : ⟦value : result ≡ carry + a0 * b0; result % 65536 + 65536 * (result / 65536) ≡ carry + a0 * b0; result ≤ 34359738368⟧ where carry = 0, a0 = args.c0, b0 = args.d0, result = column0-rt0.result; range : column0-rt0.result < (2 ^ 64); }
+      if-lt0-rt0 : { is : ¬ (column0-lt0.result % 65536 ≡ column0-rt0.result % 65536); }
+      -- no longer known: if-lt0-rt0
+      if-lt0-rt0 : { is : column0-lt0.result % 65536 ≡ column0-rt0.result % 65536; }
+      l1 : { result : ℕ; is : l1.result ≡ column0-lt0.result / 65536; range : l1.result < (2 ^ 64); }
+      r1 : { result : ℕ; is : r1.result ≡ column0-rt0.result / 65536; range : r1.result < (2 ^ 64); }
+      column1-lt1 : { result : ℕ; ensures : ⟦value : result ≡ carry + a1 * b0 + a0 * b1; result % 65536 + 65536 * (result / 65536) ≡ carry + a1 * b0 + a0 * b1; result ≤ 34359738368⟧ where carry = l1.result, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, result = column1-lt1.result; range : column1-lt1.result < (2 ^ 64); }
+      column1-rt1 : { result : ℕ; ensures : ⟦value : result ≡ carry + a1 * b0 + a0 * b1; result % 65536 + 65536 * (result / 65536) ≡ carry + a1 * b0 + a0 * b1; result ≤ 34359738368⟧ where carry = r1.result, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, result = column1-rt1.result; range : column1-rt1.result < (2 ^ 64); }
+      if-lt1-rt1 : { is : ¬ (column1-lt1.result % 65536 ≡ column1-rt1.result % 65536); }
+      -- no longer known: if-lt1-rt1
+      if-lt1-rt1 : { is : column1-lt1.result % 65536 ≡ column1-rt1.result % 65536; }
+      l2 : { result : ℕ; is : l2.result ≡ column1-lt1.result / 65536; range : l2.result < (2 ^ 64); }
+      r2 : { result : ℕ; is : r2.result ≡ column1-rt1.result / 65536; range : r2.result < (2 ^ 64); }
+      column2-lt2 : { result : ℕ; ensures : ⟦value : result ≡ carry + a2 * b0 + a1 * b1 + a0 * b2; result % 65536 + 65536 * (result / 65536) ≡ carry + a2 * b0 + a1 * b1 + a0 * b2; result ≤ 34359738368⟧ where carry = l2.result, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, result = column2-lt2.result; range : column2-lt2.result < (2 ^ 64); }
+      column2-rt2 : { result : ℕ; ensures : ⟦value : result ≡ carry + a2 * b0 + a1 * b1 + a0 * b2; result % 65536 + 65536 * (result / 65536) ≡ carry + a2 * b0 + a1 * b1 + a0 * b2; result ≤ 34359738368⟧ where carry = r2.result, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, result = column2-rt2.result; range : column2-rt2.result < (2 ^ 64); }
+      if-lt2-rt2 : { is : ¬ (column2-lt2.result % 65536 ≡ column2-rt2.result % 65536); }
+      -- no longer known: if-lt2-rt2
+      if-lt2-rt2 : { is : column2-lt2.result % 65536 ≡ column2-rt2.result % 65536; }
+      l3 : { result : ℕ; is : l3.result ≡ column2-lt2.result / 65536; range : l3.result < (2 ^ 64); }
+      r3 : { result : ℕ; is : r3.result ≡ column2-rt2.result / 65536; range : r3.result < (2 ^ 64); }
+      column3-lt3 : { result : ℕ; ensures : ⟦value : result ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3; result % 65536 + 65536 * (result / 65536) ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3; result ≤ 34359738368⟧ where carry = l3.result, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, result = column3-lt3.result; range : column3-lt3.result < (2 ^ 64); }
+      column3-rt3 : { result : ℕ; ensures : ⟦value : result ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3; result % 65536 + 65536 * (result / 65536) ≡ carry + a3 * b0 + a2 * b1 + a1 * b2 + a0 * b3; result ≤ 34359738368⟧ where carry = r3.result, a3 = args.c3, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, result = column3-rt3.result; range : column3-rt3.result < (2 ^ 64); }
+      if-lt3-rt3 : { is : ¬ (column3-lt3.result % 65536 ≡ column3-rt3.result % 65536); }
+      -- no longer known: if-lt3-rt3
+      if-lt3-rt3 : { is : column3-lt3.result % 65536 ≡ column3-rt3.result % 65536; }
+      l4 : { result : ℕ; is : l4.result ≡ column3-lt3.result / 65536; range : l4.result < (2 ^ 64); }
+      r4 : { result : ℕ; is : r4.result ≡ column3-rt3.result / 65536; range : r4.result < (2 ^ 64); }
+      column4-lt4 : { result : ℕ; ensures : ⟦value : result ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4; result % 65536 + 65536 * (result / 65536) ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4; result ≤ 34359738368⟧ where carry = l4.result, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, result = column4-lt4.result; range : column4-lt4.result < (2 ^ 64); }
+      column4-rt4 : { result : ℕ; ensures : ⟦value : result ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4; result % 65536 + 65536 * (result / 65536) ≡ carry + a4 * b0 + a3 * b1 + a2 * b2 + a1 * b3 + a0 * b4; result ≤ 34359738368⟧ where carry = r4.result, a4 = args.c4, a3 = args.c3, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, result = column4-rt4.result; range : column4-rt4.result < (2 ^ 64); }
+      if-lt4-rt4 : { is : ¬ (column4-lt4.result % 65536 ≡ column4-rt4.result % 65536); }
+      -- no longer known: if-lt4-rt4
+      if-lt4-rt4 : { is : column4-lt4.result % 65536 ≡ column4-rt4.result % 65536; }
+      l5 : { result : ℕ; is : l5.result ≡ column4-lt4.result / 65536; range : l5.result < (2 ^ 64); }
+      r5 : { result : ℕ; is : r5.result ≡ column4-rt4.result / 65536; range : r5.result < (2 ^ 64); }
+      column5-lt5 : { result : ℕ; ensures : ⟦value : result ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5; result % 65536 + 65536 * (result / 65536) ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5; result ≤ 34359738368⟧ where carry = l5.result, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, result = column5-lt5.result; range : column5-lt5.result < (2 ^ 64); }
+      column5-rt5 : { result : ℕ; ensures : ⟦value : result ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5; result % 65536 + 65536 * (result / 65536) ≡ carry + a5 * b0 + a4 * b1 + a3 * b2 + a2 * b3 + a1 * b4 + a0 * b5; result ≤ 34359738368⟧ where carry = r5.result, a5 = args.c5, a4 = args.c4, a3 = args.c3, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, result = column5-rt5.result; range : column5-rt5.result < (2 ^ 64); }
+      if-lt5-rt5 : { is : ¬ (column5-lt5.result % 65536 ≡ column5-rt5.result % 65536); }
+      -- no longer known: if-lt5-rt5
+      if-lt5-rt5 : { is : column5-lt5.result % 65536 ≡ column5-rt5.result % 65536; }
+      l6 : { result : ℕ; is : l6.result ≡ column5-lt5.result / 65536; range : l6.result < (2 ^ 64); }
+      r6 : { result : ℕ; is : r6.result ≡ column5-rt5.result / 65536; range : r6.result < (2 ^ 64); }
+      column6-lt6 : { result : ℕ; ensures : ⟦value : result ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6; result % 65536 + 65536 * (result / 65536) ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6; result ≤ 34359738368⟧ where carry = l6.result, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, result = column6-lt6.result; range : column6-lt6.result < (2 ^ 64); }
+      column6-rt6 : { result : ℕ; ensures : ⟦value : result ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6; result % 65536 + 65536 * (result / 65536) ≡ carry + a6 * b0 + a5 * b1 + a4 * b2 + a3 * b3 + a2 * b4 + a1 * b5 + a0 * b6; result ≤ 34359738368⟧ where carry = r6.result, a6 = args.c6, a5 = args.c5, a4 = args.c4, a3 = args.c3, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, result = column6-rt6.result; range : column6-rt6.result < (2 ^ 64); }
+      if-lt6-rt6 : { is : ¬ (column6-lt6.result % 65536 ≡ column6-rt6.result % 65536); }
+      -- no longer known: if-lt6-rt6
+      if-lt6-rt6 : { is : column6-lt6.result % 65536 ≡ column6-rt6.result % 65536; }
+      l7 : { result : ℕ; is : l7.result ≡ column6-lt6.result / 65536; range : l7.result < (2 ^ 64); }
+      r7 : { result : ℕ; is : r7.result ≡ column6-rt6.result / 65536; range : r7.result < (2 ^ 64); }
+      column7-lt7 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7; result ≤ 34359738368⟧ where carry = l7.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, a0 = args.a0, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column7-lt7.result; range : column7-lt7.result < (2 ^ 64); }
+      column7-rt7 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b0 + a6 * b1 + a5 * b2 + a4 * b3 + a3 * b4 + a2 * b5 + a1 * b6 + a0 * b7; result ≤ 34359738368⟧ where carry = r7.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, a4 = args.c4, a3 = args.c3, a2 = args.c2, a1 = args.c1, a0 = args.c0, b0 = args.d0, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column7-rt7.result; range : column7-rt7.result < (2 ^ 64); }
+      if-lt7-rt7 : { is : ¬ (column7-lt7.result % 65536 ≡ column7-rt7.result % 65536); }
+      -- no longer known: if-lt7-rt7
+      if-lt7-rt7 : { is : column7-lt7.result % 65536 ≡ column7-rt7.result % 65536; }
+      l8 : { result : ℕ; is : l8.result ≡ column7-lt7.result / 65536; range : l8.result < (2 ^ 64); }
+      r8 : { result : ℕ; is : r8.result ≡ column7-rt7.result / 65536; range : r8.result < (2 ^ 64); }
+      column8-lt8 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7; result ≤ 34359738368⟧ where carry = l8.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, a1 = args.a1, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column8-lt8.result; range : column8-lt8.result < (2 ^ 64); }
+      column8-rt8 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b1 + a6 * b2 + a5 * b3 + a4 * b4 + a3 * b5 + a2 * b6 + a1 * b7; result ≤ 34359738368⟧ where carry = r8.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, a4 = args.c4, a3 = args.c3, a2 = args.c2, a1 = args.c1, b1 = args.d1, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column8-rt8.result; range : column8-rt8.result < (2 ^ 64); }
+      if-lt8-rt8 : { is : ¬ (column8-lt8.result % 65536 ≡ column8-rt8.result % 65536); }
+      -- no longer known: if-lt8-rt8
+      if-lt8-rt8 : { is : column8-lt8.result % 65536 ≡ column8-rt8.result % 65536; }
+      l9 : { result : ℕ; is : l9.result ≡ column8-lt8.result / 65536; range : l9.result < (2 ^ 64); }
+      r9 : { result : ℕ; is : r9.result ≡ column8-rt8.result / 65536; range : r9.result < (2 ^ 64); }
+      column9-lt9 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7; result ≤ 34359738368⟧ where carry = l9.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, a2 = args.a2, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column9-lt9.result; range : column9-lt9.result < (2 ^ 64); }
+      column9-rt9 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b2 + a6 * b3 + a5 * b4 + a4 * b5 + a3 * b6 + a2 * b7; result ≤ 34359738368⟧ where carry = r9.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, a4 = args.c4, a3 = args.c3, a2 = args.c2, b2 = args.d2, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column9-rt9.result; range : column9-rt9.result < (2 ^ 64); }
+      if-lt9-rt9 : { is : ¬ (column9-lt9.result % 65536 ≡ column9-rt9.result % 65536); }
+      -- no longer known: if-lt9-rt9
+      if-lt9-rt9 : { is : column9-lt9.result % 65536 ≡ column9-rt9.result % 65536; }
+      l10 : { result : ℕ; is : l10.result ≡ column9-lt9.result / 65536; range : l10.result < (2 ^ 64); }
+      r10 : { result : ℕ; is : r10.result ≡ column9-rt9.result / 65536; range : r10.result < (2 ^ 64); }
+      column10-lt10 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7; result ≤ 34359738368⟧ where carry = l10.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, a3 = args.a3, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column10-lt10.result; range : column10-lt10.result < (2 ^ 64); }
+      column10-rt10 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b3 + a6 * b4 + a5 * b5 + a4 * b6 + a3 * b7; result ≤ 34359738368⟧ where carry = r10.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, a4 = args.c4, a3 = args.c3, b3 = args.d3, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column10-rt10.result; range : column10-rt10.result < (2 ^ 64); }
+      if-lt10-rt10 : { is : ¬ (column10-lt10.result % 65536 ≡ column10-rt10.result % 65536); }
+      -- no longer known: if-lt10-rt10
+      if-lt10-rt10 : { is : column10-lt10.result % 65536 ≡ column10-rt10.result % 65536; }
+      l11 : { result : ℕ; is : l11.result ≡ column10-lt10.result / 65536; range : l11.result < (2 ^ 64); }
+      r11 : { result : ℕ; is : r11.result ≡ column10-rt10.result / 65536; range : r11.result < (2 ^ 64); }
+      column11-lt11 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7; result ≤ 34359738368⟧ where carry = l11.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, a4 = args.a4, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column11-lt11.result; range : column11-lt11.result < (2 ^ 64); }
+      column11-rt11 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b4 + a6 * b5 + a5 * b6 + a4 * b7; result ≤ 34359738368⟧ where carry = r11.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, a4 = args.c4, b4 = args.d4, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column11-rt11.result; range : column11-rt11.result < (2 ^ 64); }
+      if-lt11-rt11 : { is : ¬ (column11-lt11.result % 65536 ≡ column11-rt11.result % 65536); }
+      -- no longer known: if-lt11-rt11
+      if-lt11-rt11 : { is : column11-lt11.result % 65536 ≡ column11-rt11.result % 65536; }
+      l12 : { result : ℕ; is : l12.result ≡ column11-lt11.result / 65536; range : l12.result < (2 ^ 64); }
+      r12 : { result : ℕ; is : r12.result ≡ column11-rt11.result / 65536; range : r12.result < (2 ^ 64); }
+      column12-lt12 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b5 + a6 * b6 + a5 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b5 + a6 * b6 + a5 * b7; result ≤ 34359738368⟧ where carry = l12.result, a7 = args.a7, a6 = args.a6, a5 = args.a5, b5 = args.b5, b6 = args.b6, b7 = args.b7, result = column12-lt12.result; range : column12-lt12.result < (2 ^ 64); }
+      column12-rt12 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b5 + a6 * b6 + a5 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b5 + a6 * b6 + a5 * b7; result ≤ 34359738368⟧ where carry = r12.result, a7 = args.c7, a6 = args.c6, a5 = args.c5, b5 = args.d5, b6 = args.d6, b7 = args.d7, result = column12-rt12.result; range : column12-rt12.result < (2 ^ 64); }
+      if-lt12-rt12 : { is : ¬ (column12-lt12.result % 65536 ≡ column12-rt12.result % 65536); }
+      -- no longer known: if-lt12-rt12
+      if-lt12-rt12 : { is : column12-lt12.result % 65536 ≡ column12-rt12.result % 65536; }
+      l13 : { result : ℕ; is : l13.result ≡ column12-lt12.result / 65536; range : l13.result < (2 ^ 64); }
+      r13 : { result : ℕ; is : r13.result ≡ column12-rt12.result / 65536; range : r13.result < (2 ^ 64); }
+      column13-lt13 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b6 + a6 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b6 + a6 * b7; result ≤ 34359738368⟧ where carry = l13.result, a7 = args.a7, a6 = args.a6, b6 = args.b6, b7 = args.b7, result = column13-lt13.result; range : column13-lt13.result < (2 ^ 64); }
+      column13-rt13 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b6 + a6 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b6 + a6 * b7; result ≤ 34359738368⟧ where carry = r13.result, a7 = args.c7, a6 = args.c6, b6 = args.d6, b7 = args.d7, result = column13-rt13.result; range : column13-rt13.result < (2 ^ 64); }
+      if-lt13-rt13 : { is : ¬ (column13-lt13.result % 65536 ≡ column13-rt13.result % 65536); }
+      -- no longer known: if-lt13-rt13
+      if-lt13-rt13 : { is : column13-lt13.result % 65536 ≡ column13-rt13.result % 65536; }
+      l14 : { result : ℕ; is : l14.result ≡ column13-lt13.result / 65536; range : l14.result < (2 ^ 64); }
+      r14 : { result : ℕ; is : r14.result ≡ column13-rt13.result / 65536; range : r14.result < (2 ^ 64); }
+      column14-lt14 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b7; result ≤ 34359738368⟧ where carry = l14.result, a7 = args.a7, b7 = args.b7, result = column14-lt14.result; range : column14-lt14.result < (2 ^ 64); }
+      column14-rt14 : { result : ℕ; ensures : ⟦value : result ≡ carry + a7 * b7; result % 65536 + 65536 * (result / 65536) ≡ carry + a7 * b7; result ≤ 34359738368⟧ where carry = r14.result, a7 = args.c7, b7 = args.d7, result = column14-rt14.result; range : column14-rt14.result < (2 ^ 64); }
+      if-lt14-rt14 : { is : ¬ (column14-lt14.result % 65536 ≡ column14-rt14.result % 65536); }
+      -- no longer known: if-lt14-rt14
+      if-lt14-rt14 : { is : column14-lt14.result % 65536 ≡ column14-rt14.result % 65536; }
+      l15 : { result : ℕ; is : l15.result ≡ column14-lt14.result / 65536; range : l15.result < (2 ^ 64); }
+      r15 : { result : ℕ; is : r15.result ≡ column14-rt14.result / 65536; range : r15.result < (2 ^ 64); }
+    goal returns, line 446 : ⟦result ≡ true → (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096) * (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) ≡ (c0 + c1 * 65536 + c2 * 4294967296 + c3 * 281474976710656 + c4 * 18446744073709551616 + c5 * 1208925819614629174706176 + c6 * 79228162514264337593543950336 + c7 * 5192296858534827628530496329220096) * (d0 + d1 * 65536 + d2 * 4294967296 + d3 * 281474976710656 + d4 * 18446744073709551616 + d5 * 1208925819614629174706176 + d6 * 79228162514264337593543950336 + d7 * 5192296858534827628530496329220096)⟧ where a0 = args.a0, a1 = args.a1, a2 = args.a2, a3 = args.a3, a4 = args.a4, a5 = args.a5, a6 = args.a6, a7 = args.a7, b0 = args.b0, b1 = args.b1, b2 = args.b2, b3 = args.b3, b4 = args.b4, b5 = args.b5, b6 = args.b6, b7 = args.b7, c0 = args.c0, c1 = args.c1, c2 = args.c2, c3 = args.c3, c4 = args.c4, c5 = args.c5, c6 = args.c6, c7 = args.c7, d0 = args.d0, d1 = args.d1, d2 = args.d2, d3 = args.d3, d4 = args.d4, d5 = args.d5, d6 = args.d6, d7 = args.d7, result = true
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.rational128.crate.needs use same_product-returns-goal
+      pub same_product-returns {𝓁} : same_product-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      same_product-returns known = grind_qf
+
+found 1 error

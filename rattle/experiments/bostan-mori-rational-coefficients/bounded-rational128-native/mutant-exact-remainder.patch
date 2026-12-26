@@ -1,0 +1,11 @@
+--- rational128.rt
++++ mutant-exact-remainder.rt
+@@ -391,7 +391,7 @@
+  ensures {result.ok ≤ 1 × result.sg ≤ 1 × result.z0 ≤ 65535 × result.z1 ≤ 65535 × result.z2 ≤ 65535 × result.z3 ≤ 65535 × result.z4 ≤ 65535 × result.z5 ≤ 65535 × result.z6 ≤ 65535 × result.z7 ≤ 65535}
+  ensures {result.ok ≡ 1 × (result.z0 + result.z1 * 65536 + result.z2 * 4294967296 + result.z3 * 281474976710656 + result.z4 * 18446744073709551616 + result.z5 * 1208925819614629174706176 + result.z6 * 79228162514264337593543950336 + result.z7 * 5192296858534827628530496329220096) ≡ 0 → result.sg ≡ 0}
+  ensures {result.ok ≡ 1 → (result.z0 + result.z1 * 65536 + result.z2 * 4294967296 + result.z3 * 281474976710656 + result.z4 * 18446744073709551616 + result.z5 * 1208925819614629174706176 + result.z6 * 79228162514264337593543950336 + result.z7 * 5192296858534827628530496329220096) * (b0 + b1 * 65536 + b2 * 4294967296 + b3 * 281474976710656 + b4 * 18446744073709551616 + b5 * 1208925819614629174706176 + b6 * 79228162514264337593543950336 + b7 * 5192296858534827628530496329220096) ≡ (a0 + a1 * 65536 + a2 * 4294967296 + a3 * 281474976710656 + a4 * 18446744073709551616 + a5 * 1208925819614629174706176 + a6 * 79228162514264337593543950336 + a7 * 5192296858534827628530496329220096)}
+-{let Div {ok,q0:z0,q1:z1,q2:z2,q3:z3,q4:z4,q5:z5,q6:z6,q7:z7,r0,r1,r2,r3,r4,r5,r6,r7}=divide(a0,a1,a2,a3,a4,a5,a6,a7,b0,b1,b2,b3,b4,b5,b6,b7);if ok!=1||!(r0==0&&r1==0&&r2==0&&r3==0&&r4==0&&r5==0&&r6==0&&r7==0){return reject_mag();}make_mag(0,z0,z1,z2,z3,z4,z5,z6,z7)}
++{let Div {ok,q0:z0,q1:z1,q2:z2,q3:z3,q4:z4,q5:z5,q6:z6,q7:z7,r0,r1,r2,r3,r4,r5,r6,r7}=divide(a0,a1,a2,a3,a4,a5,a6,a7,b0,b1,b2,b3,b4,b5,b6,b7);if ok!=1{return reject_mag();}make_mag(0,z0,z1,z2,z3,z4,z5,z6,z7)}
+ 
+ #[total]
+ fn same_product(a0:u64,a1:u64,a2:u64,a3:u64,a4:u64,a5:u64,a6:u64,a7:u64,b0:u64,b1:u64,b2:u64,b3:u64,b4:u64,b5:u64,b6:u64,b7:u64,c0:u64,c1:u64,c2:u64,c3:u64,c4:u64,c5:u64,c6:u64,c7:u64,d0:u64,d1:u64,d2:u64,d3:u64,d4:u64,d5:u64,d6:u64,d7:u64)->bool
