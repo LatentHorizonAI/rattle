@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> <workspace>/div128-math-v2.0O6ViY/wrong-quotient-digit/Field.antt:49:6
+   |
+49 |     (grind_qf (scaled,k.0,mul-add b (q * d) r,mul_assoc b q d,add-mul (b * q) qdigit d),k.1)
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `b * p + x ≡ b * q * d + next`, at `b * q * d` = `0`, `b * p` = `0`, `d` = `1`, `x` = `1`, `p` = `0`, `next` = `0`, `b` = `2`, `q` = `0`, `qdigit * d` = `1`, `(b * q + qdigit) * d` = `1`, `d * qdigit` = `1`, `r` = `0`, and 4 more terms
+
+found 1 error
