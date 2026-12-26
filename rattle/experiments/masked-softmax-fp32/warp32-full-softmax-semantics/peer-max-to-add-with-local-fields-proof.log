@@ -1,0 +1,13 @@
+error: as printed, the two types differ only where one has `s1 max (s.values 2) l` (expected), right after `(max_block X Y mem ex rc s).values 9 l ≡`
+   --> mutants/peer-max-to-add-with-local-fields/Butterfly.antt:935:31
+    |
+935 | block_max X Y mem ex rc s l = refl
+    |                               ^^^^
+      and the other has `(max_block X Y mem ex rc s).values 9 l` (found)
+      computed as far as they go, the first 4096 bytes of the two types are identical
+      `max`, `ℚ` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `(max_block X Y mem ex rc s).values 9 l ≡ s1 max (s.values 2) l`, but this has type `(max_block X Y mem ex rc s).values 9 l ≡ (max_block X Y mem ex rc s).values 9 l`
+      compared part by part, the two types first differ where one has `max (s.values 2 l) (s.values 2 (partner 16 l))` (expected) and the other has `(apply_word shuffleop (decode w5) X Y mem ex rc s).values (decode w6).src1 l +q signed_q (decode w6).sign ((apply_word shuffleop (decode w5) X Y mem ex rc s).values (decode w6).src2 l)`
+      (found): the comparison waits for `max` and `◌+q◌`, which do not unfold here
+
+found 1 error
