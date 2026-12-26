@@ -1,0 +1,15 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutant-wrong-rb-bias.antt:1074:60
+     |
+1074 |     let ex : eb - 1 + (native_t rb ea eb - 129) ≡ rb + k = grind_qf (hae,hea,hbe,heb,ht) in
+     |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `eb - 1 + (native_t rb ea eb - 129) ≡ rb + k`, at `rb + ea + 253 - eb - 129` = `124`, `rb + ea + 253 - eb` = `253`, `eb - 1` = `0`, `ea` = `1`, `eb` = `1`, `rb` = `0`, `n` = `1`, `d` = `1`, `n * B * pow2 rb` = `0`, `A * d` = `0`. It knows nothing more about `n * B * pow2 rb`, `pow2 rb`, `A * d`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> mutant-wrong-rb-bias.antt:1090:62
+     |
+1090 |     let ex : ea + 148 + (129 - native_t rb ea eb) ≡ 24 + k = grind_qf (hae,hea,hbe,heb,ht) in
+     |                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `ea + 148 + (129 - native_t rb ea eb) ≡ 24 + k`, at `129 - (rb + ea + 253 - eb)` = `1`, `rb + ea + 253 - eb` = `128`, `k` = `125`, `eb - 1` = `125`, `ea` = `1`, `eb` = `126`, `rb` = `0`, `n` = `1`, `d` = `1`, `n * B * pow2 rb` = `0`, `A * d` = `0`. It knows nothing more about `n * B * pow2 rb`, `pow2 rb`, `A * d`
+
+found 2 errors
