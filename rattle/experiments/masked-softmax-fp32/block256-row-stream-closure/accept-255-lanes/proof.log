@@ -1,0 +1,11 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+    --> accept-255-lanes/Attention.antt:2926:46
+     |
+2926 |     let (m,e,b,n,local,dom,l,u,ml,mu) = h in grind_qf (b,n)
+     |                                              ^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `bytes ≡ 24609`, at `bytes` = `24513`, `mode` = `1`, `eof` = `1`, `lane_count xs` = `255`, `18014398509481984 +n state_pU (stream_scan state_zero xs) -n state_nL (stream_scan state_zero xs)`
+      = `18014398509481984`, `18014398509481984 +n state_pL (stream_scan state_zero xs) -n state_nU (stream_scan state_zero xs)` = `18014398509481984`
+      `18014398509481984 -n state_G (stream_scan state_zero xs)` = `18014398509481984`, `state_pU (stream_scan state_zero xs)` = `0`, `state_nL (stream_scan state_zero xs)` = `0`, `state_G (stream_scan state_zero xs)` = `0`, `state_pL (stream_scan state_zero xs)` = `0`, `state_nU (stream_scan state_zero xs)` = `0`. It knows nothing more about `lane_count xs`, `stream_scan state_zero xs`,
+        `AllLaneDomain xs`
+
+found 1 error
