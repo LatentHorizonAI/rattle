@@ -1,0 +1,9 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+    --> wrong-digit-scale/Attention.antt:1850:6
+     |
+1850 |     (grind_qf (he,eq),mod-lt (r *n 256) hd,vl.1 (grind_qf vp))
+     |      ^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `(q *n 255 +n r *n 256 /n d) *n d +n r *n 256 %n d ≡ n *n 256`, at `(q *n 255 +n r *n 256 /n d) *n d` = `65535`, `r *n 256 %n d` = `0`
+      `n` = `257`, `d` = `1`, `r` = `0`, `q` = `257`, `q *n d` = `257`, `r *n 256 /n d *n d` = `0`, `d *n (r *n 256 /n d)` = `0`
+
+found 1 error
