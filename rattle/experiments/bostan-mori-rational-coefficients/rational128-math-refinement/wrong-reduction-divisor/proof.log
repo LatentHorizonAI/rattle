@@ -1,0 +1,24 @@
+error: expected type `◌∣◌ c (p / gcd p q)`, but this has type `◌∣◌ c (reduce_num p q)`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-reduction-divisor/Field.antt:356:46
+    |
+356 |      λ c ca cb. gcd_reduced_coprime p q c hd ca cb)
+    |                                              ^^
+      computed as far as they go, the two types are `∥ ((x : ℕ) × Path ℕ (p / gcd_fuel q p q) (c * x)) ∥₁` (expected) and `∥ ((x : ℕ) × Path ℕ (p / q) (c * x)) ∥₁` (found)
+
+error: expected type `p * reduce_den p q ≡ reduce_num p q * q`, but this has type `p * (q / gcd p q) ≡ p / gcd p q * q`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-reduction-divisor/Field.antt:360:24
+    |
+360 | reduce_exact p q hd = (reduced_ratio (gcd p q) p q hd (gcd_spec p q).0 (gcd_spec p q).1).1
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (p * (q / gcd_fuel q p q)) (p / q * q)` (expected) and `Path ℕ (p * (q / gcd_fuel q p q)) (p / gcd_fuel q p q * q)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+error: expected type `reduce_num 0 d ≡ 0`, but this has type `0 / gcd 0 d ≡ 0`
+   --> <workspace>/rational128-math-final.uaPjwN/wrong-reduction-divisor/Field.antt:663:12
+    |
+663 |     (refl,(canonical_zero_ratio d hd).0,(canonical_zero_ratio d hd).1)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (0 / d) 0` (expected) and `Path ℕ (0 / gcd_fuel d 0 d) 0` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+found 3 errors
