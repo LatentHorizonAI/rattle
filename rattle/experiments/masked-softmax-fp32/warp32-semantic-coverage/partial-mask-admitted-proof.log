@@ -1,0 +1,8 @@
+error: expected type `mask ≡ 4294967295 × lanes ≡ 32`, but this has type `FullGuard mask lanes`
+   --> mutants/partial-mask-admitted/Butterfly.antt:550:36
+    |
+550 | guard_requires_full mask lanes h = h
+    |                                    ^
+      computed as far as they go, the two types are `Path ℕ mask 4294967295 × Path ℕ lanes 32` (expected) and `Unit {0} × Path ℕ lanes 32` (found)
+
+found 1 error
