@@ -1,0 +1,25 @@
+error: computed as far as they go, the two types differ only where one has `b` (expected) and the other has `tree_radius l + tree_radius r + b` (found), in 2 places
+   --> mutants/ignore-child-sum-errors/Attention.antt:813:5
+    |
+813 |     subst (λ t. Bound t ((tree_radius l + tree_radius r) + b))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types first differ where one has `approximate_tree (branch l r e b) + neg (exact_sum_tree (branch l r e b))` (expected), right after `Bound (`
+      and the other has `approximate_tree l + approximate_tree r + e + neg (exact_sum_tree l + exact_sum_tree r)` (found)
+      `neg`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `Bound (approximate_tree (branch l r e b) + neg (exact_sum_tree (branch l r e b))) (tree_radius (branch l r e b))`
+      but this has type `Bound (approximate_tree l + approximate_tree r + e + neg (exact_sum_tree l + exact_sum_tree r)) (tree_radius l + tree_radius r + b)`
+      `tree_radius l` computes no further: `tree_radius` matches on `l`; `tree_radius r` computes no further: `tree_radius` matches on `r`
+
+error: computed as far as they go, the two types are `b ≤ B * add_count l // 1 + B * add_count r // 1 + B`
+   --> mutants/ignore-child-sum-errors/Attention.antt:861:57
+    |
+861 |     subst (λ t. tree_radius (branch l r e b) ≤ t) final hsum
+    |                                                         ^^^^
+      (expected) and `tree_radius l + tree_radius r + b ≤ B * add_count l // 1 + B * add_count r // 1 + B` (found)
+      `◌*◌`, `◌+◌`, `◌≤◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `tree_radius (branch l r e b) ≤ B * nat (add_count l) + B * nat (add_count r) + B`
+      but this has type `tree_radius l + tree_radius r + b ≤ B * nat (add_count l) + B * nat (add_count r) + B`
+      `add_count l` computes no further: `add_count` matches on `l`; `add_count r` computes no further: `add_count` matches on `r`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 2 errors
