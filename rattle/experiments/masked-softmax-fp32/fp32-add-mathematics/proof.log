@@ -1,0 +1,25 @@
+error: write the implicit argument {y} of `ap` at 789:37, which no tactic chooses; give that argument by adding `{y = …}` after the arguments that come before it in `ap`'s type (not straight after `ap`)
+   --> Rne.antt:789:46
+    |
+789 |     let eq : pow2 (A - 1) ≡ 2 * k = ap pow2 (grind_qf hA) in
+    |                                              ^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {y} of `ap`)
+
+error: write the implicit argument {y} of `ap` at 799:32, which no tactic chooses; give that argument by adding `{y = …}` after the arguments that come before it in `ap`'s type (not straight after `ap`)
+   --> Rne.antt:799:41
+    |
+799 |     let rel : pow2 A ≡ 2 * d = ap pow2 (grind_qf hA) in
+    |                                         ^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {y} of `ap`)
+
+error: write the implicit argument {y} of `ap` at 859:48, which no tactic chooses; give that argument by adding `{y = …}` after the arguments that come before it in `ap`'s type (not straight after `ap`)
+   --> Rne.antt:859:57
+    |
+859 |     let eq : pow2 (A - 2) ≡ 2 * pow2 (A - 3) = ap pow2 (grind_qf (epos,h)) in
+    |                                                         ^^^^^^^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {y} of `ap`)
+
+found 3 errors
