@@ -1,0 +1,31 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mixed-phase/Field.antt:198:68
+    |
+198 | no_mixed_access n M owner g clock t u a ma mb read write = absurd (grind_qf (read.2,write.2))
+    |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `1`, `g` = `1`, `g % 2` = `1`, `clock u` = `1`, `clock t` = `1`, `mb u` = `true`, `ma t` = `true`, `M u` = `true`, `M t` = `true`, `t` = `0`, `u` = `0`, `g / 2` = `0`, `owner a` = `0`
+      (to paste this, add: from Prim.Native.Nat use ◌/◌)
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mixed-phase/Field.antt:241:13
+    |
+241 |     absurd (grind_qf (rd.2,wr.2))
+    |             ^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `1`, `g` = `1`, `g % 2` = `1`, `c2 u` = `1`, `c1 t` = `1`, `mb u` = `true`, `ma t` = `true`, `M u` = `true`, `M t` = `true`, `t` = `0`, `u` = `0`, `g / 2` = `0`, `owner a` = `0`
+      (to paste this, add: from Prim.Native.Nat use ◌/◌)
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mixed-phase/Field.antt:263:37
+    |
+263 |     let later : g < endg g middle = grind_qf (trace_mono g middle,wr.2,rd.2) in
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `g < endg g middle`, at `endg g middle` = `1`, `middle` = `[]`, `g` = `1`, `n` = `1`, `g % 2` = `1`, `endg g middle % 2` = `1`, `endc g clock middle u` = `1`, `clock t` = `1`, `mb u` = `true`, `ma t` = `true`, `M u` = `true`, `M t` = `true`, and 5 more terms
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> mixed-phase/Field.antt:273:37
+    |
+273 |     let later : g < endg g middle = grind_qf (trace_mono g middle,rd.2,wr.2) in
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `g < endg g middle`, at `endg g middle` = `1`, `middle` = `[]`, `g` = `1`, `n` = `1`, `g % 2` = `1`, `endg g middle % 2` = `1`, `endc g clock middle u` = `1`, `clock t` = `1`, `mb u` = `true`, `ma t` = `true`, `M u` = `true`, `M t` = `true`, and 5 more terms
+
+found 4 errors
