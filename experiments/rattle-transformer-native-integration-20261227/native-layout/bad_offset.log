@@ -1,0 +1,25 @@
+error: `offset` has goals that its tactic doesn't prove
+  --> <stage>/native-layout/bad_offset.rt:17:1
+   |
+17 | pub fn offset(batch:u64,t:u64,head:u64,feature:u64) -> u64
+   | ^
+      this-call : ThisCall
+      args : { batch : ℕ; t : ℕ; head : ℕ; feature : ℕ; }
+      requires : ⟦batch ≤ 1 × t ≤ 7 × head ≤ 1 × feature ≤ 7⟧ where batch = args.batch, t = args.t, head = args.head, feature = args.feature
+      ranges : { batch : args.batch < (2 ^ 64); t : args.t < (2 ^ 64); head : args.head < (2 ^ 64); feature : args.feature < (2 ^ 64); }
+      row : { result : ℕ; ensures : ⟦span : result ≤ 15; exact : result ≡ 8 * batch + t⟧ where batch = args.batch, t = args.t, result = row.result; range : row.result < (2 ^ 64); }
+      column : { result : ℕ; ensures : ⟦span : result ≤ 15; exact : result ≡ 8 * head + feature⟧ where head = args.head, feature = args.feature, result = column.result; range : column.result < (2 ^ 64); }
+    goal returns-clause-exact, line 21 : ⟦result ≡ 16 * (8 * batch + t) + 8 * head + feature⟧ where batch = args.batch, t = args.t, head = args.head, feature = args.feature, result = (15 * row.result) + column.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.full_transformer_layout.contracts.offset-ensures-exact {𝓁} record {} known.this-call known.args.batch known.args.t known.args.head known.args.feature (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ 15 known.row.result) known.column.result)`
+      -- at `known.args.t` = `1`, `known.args.batch` = `0`, `known.args.head` = `0`, `known.args.feature` = `0`, `known.row.result` = `1`, `known.column.result` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.full_transformer_layout.crate.needs use offset-returns-clause-exact-goal
+      pub offset-returns-clause-exact {𝓁} : offset-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      offset-returns-clause-exact known = grind_qf
+
+found 1 error
