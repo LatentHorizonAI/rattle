@@ -1,0 +1,11 @@
+error: as printed, the two types first differ where one has `staged_backward` (expected), at the start, and the other has `join` (found)
+   --> local-dot-only/TileMath.antt:176:5
+    |
+176 |     sym (ap (λ c. A.centered c (join tile0 tile1)) (weighted_join tile0 tile1)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `A.weighted tile0` (expected) and the other has `A.weighted tile0 + A.weighted tile1` (found), in 2 places
+      `◌+◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `staged_backward tile0 tile1 ≡ A.vjp (join tile0 tile1)`, but this has type `join (A.centered (A.weighted tile0 + A.weighted tile1) tile0) (A.centered (A.weighted tile0 + A.weighted tile1) tile1) ≡ A.centered (A.weighted (join tile0 tile1)) (join tile0 tile1)`
+      `join tile0 tile1` is stuck on `tile0`
+
+found 1 error
