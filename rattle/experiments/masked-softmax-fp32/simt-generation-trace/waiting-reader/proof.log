@@ -1,0 +1,15 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> waiting-reader/Field.antt:185:65
+    |
+185 | waiting_read_reject n M owner g clock t a active h ok = absurd (grind_qf (h,ok.1))
+    |                                                                 ^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `1`, `g` = `1`, `clock t` = `2`, `g % 2` = `1`, `active t` = `true`, `M t` = `true`, `t` = `0`, `g / 2` = `0`
+      (to paste this, add: from Prim.Native.Nat use ◌/◌)
+
+error: expected type `clock t ≡ g`, but this has type `clock t ≡ suc g`
+   --> waiting-reader/Field.antt:274:80
+    |
+274 |     (later,later_generation_requires_arrival n M owner g clock t middle rd.0.0 rd.1 valid trace later)
+    |                                                                                ^^^^
+
+found 2 errors
