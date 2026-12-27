@@ -1,0 +1,48 @@
+#![dialect(Rattle)]
+// STAGED only. No theorem or native verdict yet. Exact fixed B2/T8/W16/H2.
+// This is an integer layout certificate, not a proof of graph/SASS/driver FP32.
+#[total]
+pub fn row(batch:u64,t:u64) -> u64
+ requires { batch ≤ 1 × t ≤ 7 }
+ ensures span { result ≤ 15 }
+ ensures exact { result ≡ 8 * batch + t }
+{ 8 * batch + t }
+#[total]
+pub fn column(head:u64,feature:u64) -> u64
+ requires { head ≤ 1 × feature ≤ 7 }
+ ensures span { result ≤ 15 }
+ ensures exact { result ≡ 8 * head + feature }
+{ 8 * head + feature }
+#[total]
+pub fn offset(batch:u64,t:u64,head:u64,feature:u64) -> u64
+ requires { batch ≤ 1 × t ≤ 7 × head ≤ 1 × feature ≤ 7 }
+ ensures span { result ≤ 255 }
+ ensures exact { result ≡ 16 * (8 * batch + t) + 8 * head + feature }
+{ 15 * row(batch,t) + column(head,feature) }
+#[total]
+pub fn prefix_width(query:u64) -> u64
+ requires { query ≤ 7 }
+ ensures bound { 1 ≤ result × result ≤ 8 }
+ ensures exact { result ≡ query + 1 }
+{ query + 1 }
+#[total]
+pub fn prefix_offset(query:u64,key:u64) -> u64
+ requires { query ≤ 7 × key ≤ query }
+ ensures span { result ≤ 63 }
+ ensures no_future { key ≤ query }
+ ensures exact { result ≡ 8 * query + key }
+{ 8 * query + key }
+#[total]
+pub fn guarded_span(n:u64) -> u64
+ requires { 1 ≤ n × n ≤ 1048576 }
+ ensures span { result ≤ 4194560 }
+ ensures exact { result ≡ 4 * (n + 64) }
+{ 4 * (n + 64) }
+#[total]
+pub fn gemm_matrix_span(rows:u64,cols:u64) -> u64
+ requires { 1 ≤ rows × rows ≤ 1024 × 1 ≤ cols × cols ≤ 1024 }
+ ensures span { result ≤ 1048576 }
+ ensures exact { result ≡ rows * cols }
+{ rows * cols }
+
+fn main()->u8{if offset(1,7,1,7)==255 && prefix_offset(7,7)==63{42}else{1}}
