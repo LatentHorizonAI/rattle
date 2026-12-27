@@ -1,0 +1,22 @@
+error: expected type `Complete n M (endcount (λ u. 0) events)`, but this has type `◌≡◌ {A = ℕ} 0 0`
+   --> incomplete-return/Field.antt:222:57
+    |
+222 |     (exactly_once_member n M g tag input events dst run ready.0 ready.1,
+    |                                                         ^^^^^^^
+      computed as far as they go, the two types are `(t : ℕ) → suc t ≤ n × Path Bool (M t) true → Path ℕ (endcount (λ u. 0) events t) 1` (expected) and `◌≡◌ {A = ℕ} 0 0` (found)
+      a function is wanted here: an argument may stand at the wrong place; if this is a clause's whole body, name the function's argument left of the `=`
+
+error: expected type `Complete n M (endcount (λ u. 0) events)`, but this has type `◌≡◌ {A = ℕ} 0 0`
+   --> incomplete-return/Field.antt:223:57
+    |
+223 |      exactly_once_member n M g tag input events src run ready.0 ready.2,
+    |                                                         ^^^^^^^
+      a function is wanted here: an argument may stand at the wrong place; if this is a clause's whole body, name the function's argument left of the `=`
+
+error: a dimension (`0`, `1` or an interval variable) is expected, but this has type `ℕ`
+   --> incomplete-return/Field.antt:224:22
+    |
+224 |      (inv.1 (ready.0 src ready.2)).1)
+    |                      ^^^
+
+found 3 errors
