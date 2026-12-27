@@ -1,0 +1,45 @@
+error: `ex_range` has goals that its tactic doesn't prove
+  --> mutant-range.rt:21:1
+   |
+21 | pub fn ex_range(x:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { x : ℕ; }
+      requires : ⟦x ≤ 4294967295⟧ where x = args.x
+      ranges : { x : args.x < (2 ^ 64); }
+      after-if-x-eq0 : { value : Bool; branch :
+      | inl way
+        after-if-x-eq0-2 : { branch :
+        | inl way
+          if-x-eq0 : { is : args.x ≡ 0; }
+        | inr way
+          if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+          if-x-ge2147483648 : { is : 2147483648 ≤ args.x; }
+          if-x-le3271294977 : { is : args.x ≤ 3271294977; }
+        }
+        value-is : after-if-x-eq0.value ≡ true
+      | inr way
+        if-x-eq0 : { is : ¬ (args.x ≡ 0); }
+        not-then-x-ge2147483648 : { branch :
+        | inl way
+          if-x-ge2147483648 : { is : args.x < 2147483648; }
+        | inr way
+          if-x-ge2147483648 : { is : 2147483648 ≤ args.x; }
+          if-x-le3271294977 : { is : 3271294977 < args.x; }
+        }
+        value-is : after-if-x-eq0.value ≡ false
+      }
+    goal returns, line 26 : ⟦result ≡ true → (x ≡ 0) ⊎ (2147483648 ≤ x × x ≤ 3271294976)⟧ where x = args.x, result = after-if-x-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Logic.◌⊎◌ (std.Path.◌≡◌ known.args.x 0) (Prim.Native.Nat.◌≤◌ 2147483648 known.args.x × Prim.Native.Nat.◌≤◌ known.args.x 3271294976)`
+      -- at `known.args.x` = `3271294977`, `known.after-if-x-eq0.value` = `std.Bool.true`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sfu_admission.crate.needs use ex_range-returns-goal
+      pub ex_range-returns {𝓁} : ex_range-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ex_range-returns known = grind_qf
+
+found 1 error

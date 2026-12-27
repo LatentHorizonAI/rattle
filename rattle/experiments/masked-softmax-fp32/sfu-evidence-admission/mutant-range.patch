@@ -1,0 +1,11 @@
+--- sfu_admission.rt
++++ mutant-range.rt
+@@ -23,7 +23,7 @@
+  ensures {result ≡ true → (x ≡ 0) ⊎ (2147483648 ≤ x × x ≤ 3271294976)}
+  ensures {x ≡ 0 → result ≡ true}
+  ensures {2147483648 ≤ x × x ≤ 3271294976 → result ≡ true}
+-{x==0||x>=2147483648&&x<=3271294976}
++{x==0||x>=2147483648&&x<=3271294977}
+ #[total]
+ pub fn rcp_range(x:u64)->bool
+  requires {x ≤ 4294967295}

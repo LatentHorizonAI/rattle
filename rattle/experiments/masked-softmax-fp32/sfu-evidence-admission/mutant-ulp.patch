@@ -1,0 +1,11 @@
+--- sfu_admission.rt
++++ mutant-ulp.rt
+@@ -16,7 +16,7 @@
+  ensures {result ≤ 2139095039}
+  ensures {a ≤ b → result + a ≡ b}
+  ensures {b ≤ a → result + b ≡ a}
+-{if a<=b{b-a}else{a-b}}
++{if a<=b{0}else{a-b}}
+ #[total]
+ pub fn ex_range(x:u64)->bool
+  requires {x ≤ 4294967295}

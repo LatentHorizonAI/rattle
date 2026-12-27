@@ -1,0 +1,41 @@
+{
+  "synthetic_only": true,
+  "actual_gpu_captures_admitted": 0,
+  "checks": [
+    {
+      "name": "default_registry_rejects",
+      "admitted": false,
+      "reason": "unregistered_capture"
+    },
+    {
+      "name": "synthetic_explicit_registration",
+      "admitted": true,
+      "reason": "separate exact row-trace binding and outward true-exp/Q48 error witness required"
+    },
+    {
+      "name": "capture_modified",
+      "admitted": false,
+      "reason": "unregistered_capture"
+    },
+    {
+      "name": "reference_modified",
+      "admitted": false,
+      "reason": "reference_digest_mismatch"
+    },
+    {
+      "name": "wrong_identity",
+      "admitted": false,
+      "reason": "identity_mismatch"
+    },
+    {
+      "name": "numeric_wrong_zero_anchor",
+      "admitted": false,
+      "reason": "numeric_admission_failure"
+    },
+    {
+      "name": "misaligned_input",
+      "admitted": false,
+      "reason": "record_alignment"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+error: `cls` has goals that its tactic doesn't prove
+ --> mutant-class.rt:4:1
+  |
+4 | pub fn cls(w:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { w : ℕ; }
+      requires : ⟦w ≤ 4294967295⟧ where w = args.w
+      ranges : { w : args.w < (2 ^ 64); }
+      a : { result : ℕ; is : a.result ≡ args.w % 2147483648; range : a.result < (2 ^ 64); }
+      if-a-eq0 : { value : ℕ; branch :
+      | inl way
+        if-a-eq0 : { is : a.result ≡ 0; }
+        value-is : if-a-eq0.value ≡ 0
+      | inr way
+        if-a-eq0 : { is : ¬ (a.result ≡ 0); }
+        if-a-lt8388608 : { value : ℕ; branch :
+        | inl way
+          if-a-lt8388608 : { is : a.result < 8388608; }
+          value-is : if-a-lt8388608.value ≡ 1
+        | inr way
+          if-a-lt8388608 : { is : 8388608 ≤ a.result; }
+          if-a-le2139095039 : { value : ℕ; branch :
+          | inl way
+            if-a-le2139095039 : { is : a.result ≤ 2139095039; }
+            value-is : if-a-le2139095039.value ≡ 1
+          | inr way
+            if-a-le2139095039 : { is : 2139095039 < a.result; }
+            if-a-eq2139095040 : { value : ℕ; branch :
+            | inl way
+              if-a-eq2139095040 : { is : a.result ≡ 2139095040; }
+              value-is : if-a-eq2139095040.value ≡ 3
+            | inr way
+              if-a-eq2139095040 : { is : ¬ (a.result ≡ 2139095040); }
+              value-is : if-a-eq2139095040.value ≡ 4
+            }
+            ranges-if-a-eq2139095040 : { value : if-a-eq2139095040.value < (2 ^ 64); }
+            value-is : if-a-le2139095039.value ≡ if-a-eq2139095040.value
+          }
+          ranges-if-a-le2139095039 : { value : if-a-le2139095039.value < (2 ^ 64); }
+          value-is : if-a-lt8388608.value ≡ if-a-le2139095039.value
+        }
+        ranges-if-a-lt8388608 : { value : if-a-lt8388608.value < (2 ^ 64); }
+        value-is : if-a-eq0.value ≡ if-a-lt8388608.value
+      }
+      ranges-if-a-eq0 : { value : if-a-eq0.value < (2 ^ 64); }
+    goal returns-clause-unnamed-4, line 12 : ⟦8388608 ≤ w % 2147483648 × w % 2147483648 ≤ 2139095039 → result ≡ 2⟧ where w = args.w, result = if-a-eq0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sfu_admission.crate.needs use cls-returns-clause-unnamed-4-goal
+      pub cls-returns-clause-unnamed-4 {𝓁} : cls-returns-clause-unnamed-4-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cls-returns-clause-unnamed-4 known = grind_qf
+
+found 1 error

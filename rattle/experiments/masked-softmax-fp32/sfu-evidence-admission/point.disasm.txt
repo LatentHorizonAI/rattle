@@ -1,0 +1,132 @@
+
+sfu_admission.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009980 <sfu_admission::point>:
+    9980:	53                   	push   %rbx
+    9981:	48 83 ff 03          	cmp    $0x3,%rdi
+    9985:	75 34                	jne    99bb <sfu_admission::point+0x3b>
+    9987:	41 bb 00 00 fc c2    	mov    $0xc2fc0000,%r11d
+    998d:	49 3b f3             	cmp    %r11,%rsi
+    9990:	76 25                	jbe    99b7 <sfu_admission::point+0x37>
+    9992:	41 bb 00 00 16 c3    	mov    $0xc3160000,%r11d
+    9998:	49 3b f3             	cmp    %r11,%rsi
+    999b:	77 1a                	ja     99b7 <sfu_admission::point+0x37>
+    999d:	48 85 d2             	test   %rdx,%rdx
+    99a0:	75 15                	jne    99b7 <sfu_admission::point+0x37>
+    99a2:	48 81 f9 00 00 80 00 	cmp    $0x800000,%rcx
+    99a9:	73 0c                	jae    99b7 <sfu_admission::point+0x37>
+    99ab:	4c 3b c1             	cmp    %rcx,%r8
+    99ae:	75 07                	jne    99b7 <sfu_admission::point+0x37>
+    99b0:	b8 02 00 00 00       	mov    $0x2,%eax
+    99b5:	5b                   	pop    %rbx
+    99b6:	c3                   	ret
+    99b7:	33 c0                	xor    %eax,%eax
+    99b9:	5b                   	pop    %rbx
+    99ba:	c3                   	ret
+    99bb:	48 81 fa 00 00 80 00 	cmp    $0x800000,%rdx
+    99c2:	72 1b                	jb     99df <sfu_admission::point+0x5f>
+    99c4:	48 81 fa ff ff 7f 7f 	cmp    $0x7f7fffff,%rdx
+    99cb:	77 12                	ja     99df <sfu_admission::point+0x5f>
+    99cd:	48 81 f9 00 00 80 00 	cmp    $0x800000,%rcx
+    99d4:	72 09                	jb     99df <sfu_admission::point+0x5f>
+    99d6:	48 81 f9 ff ff 7f 7f 	cmp    $0x7f7fffff,%rcx
+    99dd:	76 04                	jbe    99e3 <sfu_admission::point+0x63>
+    99df:	33 c0                	xor    %eax,%eax
+    99e1:	5b                   	pop    %rbx
+    99e2:	c3                   	ret
+    99e3:	48 83 ff 01          	cmp    $0x1,%rdi
+    99e7:	0f 85 81 00 00 00    	jne    9a6e <sfu_admission::point+0xee>
+    99ed:	48 85 f6             	test   %rsi,%rsi
+    99f0:	74 16                	je     9a08 <sfu_admission::point+0x88>
+    99f2:	41 bb 00 00 00 80    	mov    $0x80000000,%r11d
+    99f8:	49 3b f3             	cmp    %r11,%rsi
+    99fb:	72 1a                	jb     9a17 <sfu_admission::point+0x97>
+    99fd:	41 bb 00 00 fc c2    	mov    $0xc2fc0000,%r11d
+    9a03:	49 3b f3             	cmp    %r11,%rsi
+    9a06:	77 0f                	ja     9a17 <sfu_admission::point+0x97>
+    9a08:	48 81 f9 00 00 80 3f 	cmp    $0x3f800000,%rcx
+    9a0f:	77 06                	ja     9a17 <sfu_admission::point+0x97>
+    9a11:	49 83 f8 02          	cmp    $0x2,%r8
+    9a15:	76 04                	jbe    9a1b <sfu_admission::point+0x9b>
+    9a17:	33 c0                	xor    %eax,%eax
+    9a19:	5b                   	pop    %rbx
+    9a1a:	c3                   	ret
+    9a1b:	48 85 f6             	test   %rsi,%rsi
+    9a1e:	74 0b                	je     9a2b <sfu_admission::point+0xab>
+    9a20:	41 bb 00 00 00 80    	mov    $0x80000000,%r11d
+    9a26:	49 3b f3             	cmp    %r11,%rsi
+    9a29:	75 16                	jne    9a41 <sfu_admission::point+0xc1>
+    9a2b:	48 81 fa 00 00 80 3f 	cmp    $0x3f800000,%rdx
+    9a32:	75 09                	jne    9a3d <sfu_admission::point+0xbd>
+    9a34:	48 81 f9 00 00 80 3f 	cmp    $0x3f800000,%rcx
+    9a3b:	74 04                	je     9a41 <sfu_admission::point+0xc1>
+    9a3d:	33 c0                	xor    %eax,%eax
+    9a3f:	5b                   	pop    %rbx
+    9a40:	c3                   	ret
+    9a41:	4c 8b c9             	mov    %rcx,%r9
+    9a44:	4c 2b ca             	sub    %rdx,%r9
+    9a47:	4c 8b d2             	mov    %rdx,%r10
+    9a4a:	4c 2b d1             	sub    %rcx,%r10
+    9a4d:	48 3b d1             	cmp    %rcx,%rdx
+    9a50:	bb 00 00 00 00       	mov    $0x0,%ebx
+    9a55:	0f 96 c3             	setbe  %bl
+    9a58:	84 db                	test   %bl,%bl
+    9a5a:	4d 0f 44 ca          	cmove  %r10,%r9
+    9a5e:	4d 3b c8             	cmp    %r8,%r9
+    9a61:	75 07                	jne    9a6a <sfu_admission::point+0xea>
+    9a63:	b8 01 00 00 00       	mov    $0x1,%eax
+    9a68:	5b                   	pop    %rbx
+    9a69:	c3                   	ret
+    9a6a:	33 c0                	xor    %eax,%eax
+    9a6c:	5b                   	pop    %rbx
+    9a6d:	c3                   	ret
+    9a6e:	48 83 ff 02          	cmp    $0x2,%rdi
+    9a72:	75 5b                	jne    9acf <sfu_admission::point+0x14f>
+    9a74:	48 81 fe 00 00 80 3f 	cmp    $0x3f800000,%rsi
+    9a7b:	72 21                	jb     9a9e <sfu_admission::point+0x11e>
+    9a7d:	48 81 fe 00 00 80 45 	cmp    $0x45800000,%rsi
+    9a84:	77 18                	ja     9a9e <sfu_admission::point+0x11e>
+    9a86:	48 81 f9 00 00 80 39 	cmp    $0x39800000,%rcx
+    9a8d:	72 0f                	jb     9a9e <sfu_admission::point+0x11e>
+    9a8f:	48 81 f9 00 00 80 3f 	cmp    $0x3f800000,%rcx
+    9a96:	77 06                	ja     9a9e <sfu_admission::point+0x11e>
+    9a98:	49 83 f8 01          	cmp    $0x1,%r8
+    9a9c:	76 04                	jbe    9aa2 <sfu_admission::point+0x122>
+    9a9e:	33 c0                	xor    %eax,%eax
+    9aa0:	5b                   	pop    %rbx
+    9aa1:	c3                   	ret
+    9aa2:	48 8b f1             	mov    %rcx,%rsi
+    9aa5:	48 2b f2             	sub    %rdx,%rsi
+    9aa8:	48 8b fa             	mov    %rdx,%rdi
+    9aab:	48 2b f9             	sub    %rcx,%rdi
+    9aae:	48 3b d1             	cmp    %rcx,%rdx
+    9ab1:	ba 00 00 00 00       	mov    $0x0,%edx
+    9ab6:	0f 96 c2             	setbe  %dl
+    9ab9:	84 d2                	test   %dl,%dl
+    9abb:	48 0f 44 f7          	cmove  %rdi,%rsi
+    9abf:	49 3b f0             	cmp    %r8,%rsi
+    9ac2:	75 07                	jne    9acb <sfu_admission::point+0x14b>
+    9ac4:	b8 01 00 00 00       	mov    $0x1,%eax
+    9ac9:	5b                   	pop    %rbx
+    9aca:	c3                   	ret
+    9acb:	33 c0                	xor    %eax,%eax
+    9acd:	5b                   	pop    %rbx
+    9ace:	c3                   	ret
+    9acf:	33 c0                	xor    %eax,%eax
+    9ad1:	5b                   	pop    %rbx
+    9ad2:	c3                   	ret

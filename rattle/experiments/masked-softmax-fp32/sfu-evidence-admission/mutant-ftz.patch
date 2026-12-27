@@ -1,0 +1,11 @@
+--- sfu_admission.rt
++++ mutant-ftz.rt
+@@ -46,7 +46,7 @@
+  ensures {result ≡ 1 × r ≤ g → u + r ≡ g}
+  ensures {result ≡ 2 → mode ≡ 3 × 3271294976 < x × x ≤ 3272998912 × g ≡ 0 × r < 8388608 × u ≡ r}
+ {
+- if mode==3{if x>3271294976&&x<=3272998912&&g==0&&r<8388608&&u==r{return 2;}return 0;}
++ if mode==3{if x>3271294976&&x<=3272998912&&r<8388608&&u==r{return 2;}return 0;}
+  if g<8388608||g>2139095039||r<8388608||r>2139095039{return 0;}
+  if mode==1{if !ex_range(x)||r>1065353216||u>2{return 0;}
+  if (x==0||x==2147483648)&&(g!=1065353216||r!=1065353216){return 0;}

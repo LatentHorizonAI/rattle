@@ -1,0 +1,6 @@
+range 1
+ulp 1
+ftz 1
+promotion 1
+tag 1
+class 1

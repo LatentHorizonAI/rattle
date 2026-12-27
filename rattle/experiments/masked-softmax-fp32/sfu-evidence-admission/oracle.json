@@ -1,0 +1,101 @@
+{
+  "count": 7667,
+  "classes": {
+    "published-special": {
+      "count": 14,
+      "accepted": 14
+    },
+    "special-mutation": {
+      "count": 42,
+      "accepted": 0
+    },
+    "provenance-mutation": {
+      "count": 224,
+      "accepted": 0
+    },
+    "special-universal": {
+      "count": 14,
+      "accepted": 0
+    },
+    "published-aggregate": {
+      "count": 3,
+      "accepted": 3
+    },
+    "aggregate-mutant": {
+      "count": 12,
+      "accepted": 0
+    },
+    "sample-to-universal": {
+      "count": 3,
+      "accepted": 0
+    },
+    "sample-to-vendor": {
+      "count": 3,
+      "accepted": 0
+    },
+    "vendor-conditional": {
+      "count": 4,
+      "accepted": 3
+    },
+    "vendor-as-universal": {
+      "count": 4,
+      "accepted": 0
+    },
+    "class": {
+      "count": 1812,
+      "accepted": 1812
+    },
+    "wrong-class": {
+      "count": 1812,
+      "accepted": 0
+    },
+    "synthetic-ulp": {
+      "count": 1400,
+      "accepted": 779
+    },
+    "wrong-ulp": {
+      "count": 1400,
+      "accepted": 0
+    },
+    "not-raw-observation": {
+      "count": 70,
+      "accepted": 0
+    },
+    "universal-promotion": {
+      "count": 70,
+      "accepted": 0
+    },
+    "boundary": {
+      "count": 273,
+      "accepted": 14
+    },
+    "rcp-boundary": {
+      "count": 6,
+      "accepted": 4
+    },
+    "cliff": {
+      "count": 200,
+      "accepted": 200
+    },
+    "wrong-ftz": {
+      "count": 200,
+      "accepted": 0
+    },
+    "wrong-target-ftz": {
+      "count": 4,
+      "accepted": 0
+    },
+    "truncated": {
+      "count": 96,
+      "accepted": 0
+    },
+    "trailing": {
+      "count": 1,
+      "accepted": 0
+    }
+  },
+  "mismatches": [],
+  "frame_sha256": "e3307f38450e557546e4ed11747cf6a858c669a21d6c58052118dc461fb03bb3",
+  "elf_sha256": "345c3b48373f2d7f3c1d1c73de2fe65b861e340d41a48a1d391675adec06d41e",
+  "new_gpu_measurements": 0
+}

@@ -1,0 +1,11 @@
+--- sfu_admission.rt
++++ mutant-promotion.rt
+@@ -97,7 +97,7 @@
+  if arch!=75||ftz!=1{return 0;}
+  if scope==1&&tag==0&&mode>=1&&mode<=3{return point(mode,x,g,r,u);}
+  if scope==2&&tag==1&&mode==4&&special(x,g,r,u){return 3;}
+- if scope==2&&tag==1&&mode==5&&metadata(x,g,r,u){return 4;}
++ if (scope==2||scope==4)&&tag==1&&mode==5&&metadata(x,g,r,u){return 4;}
+  if scope==1&&tag==0&&mode==7&&r==0&&u==0&&cls(x)==g{return 6;}
+  if scope==3&&tag==0&&mode==6&&x>=1&&x<=3&&g==0&&r==0&&u==0{return 5;}
+  0

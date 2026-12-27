@@ -1,0 +1,187 @@
+error: `tag_kind` has goals that its tactic doesn't prove
+   --> mutant-tag.rt:106:1
+    |
+106 | fn tag_kind(t0:u64,t1:u64,t2:u64,t3:u64,t4:u64,t5:u64,t6:u64,t7:u64,t8:u64,t9:u64,t10:u64,t11:u64,t12:u64,t13:u64,t14:u64,t15:u64)->u64
+    | ^
+      this-call : ThisCall
+      args : { t0 : ℕ; t1 : ℕ; t2 : ℕ; t3 : ℕ; t4 : ℕ; t5 : ℕ; t6 : ℕ; t7 : ℕ; t8 : ℕ; t9 : ℕ; t10 : ℕ; t11 : ℕ; t12 : ℕ; t13 : ℕ; t14 : ℕ; t15 : ℕ; }
+      requires : ⟦t0 ≤ 4294967295 × t1 ≤ 4294967295 × t2 ≤ 4294967295 × t3 ≤ 4294967295 × t4 ≤ 4294967295 × t5 ≤ 4294967295 × t6 ≤ 4294967295 × t7 ≤ 4294967295 × t8 ≤ 4294967295 × t9 ≤ 4294967295 × t10 ≤ 4294967295 × t11 ≤ 4294967295 × t12 ≤ 4294967295 × t13 ≤ 4294967295 × t14 ≤ 4294967295 × t15 ≤ 4294967295⟧ where t0 = args.t0, t1 = args.t1, t2 = args.t2, t3 = args.t3, t4 = args.t4, t5 = args.t5, t6 = args.t6, t7 = args.t7, t8 = args.t8, t9 = args.t9, t10 = args.t10, t11 = args.t11, t12 = args.t12, t13 = args.t13, t14 = args.t14, t15 = args.t15
+      ranges : { t0 : args.t0 < (2 ^ 64); t1 : args.t1 < (2 ^ 64); t2 : args.t2 < (2 ^ 64); t3 : args.t3 < (2 ^ 64); t4 : args.t4 < (2 ^ 64); t5 : args.t5 < (2 ^ 64); t6 : args.t6 < (2 ^ 64); t7 : args.t7 < (2 ^ 64); t8 : args.t8 < (2 ^ 64); t9 : args.t9 < (2 ^ 64); t10 : args.t10 < (2 ^ 64); t11 : args.t11 < (2 ^ 64); t12 : args.t12 < (2 ^ 64); t13 : args.t13 < (2 ^ 64); t14 : args.t14 < (2 ^ 64); t15 : args.t15 < (2 ^ 64); }
+      after-if-t0-eq0 : { value : ℕ; branch :
+      | inl way
+        if-t0-eq0 : { is : args.t0 ≡ 0; }
+        if-t1-eq0 : { is : args.t1 ≡ 0; }
+        if-t2-eq0 : { is : args.t2 ≡ 0; }
+        if-t3-eq0 : { is : args.t3 ≡ 0; }
+        if-t4-eq0 : { is : args.t4 ≡ 0; }
+        if-t5-eq0 : { is : args.t5 ≡ 0; }
+        if-t6-eq0 : { is : args.t6 ≡ 0; }
+        if-t7-eq0 : { is : args.t7 ≡ 0; }
+        if-t8-eq0 : { is : args.t8 ≡ 0; }
+        if-t9-eq0 : { is : args.t9 ≡ 0; }
+        if-t10-eq0 : { is : args.t10 ≡ 0; }
+        if-t11-eq0 : { is : args.t11 ≡ 0; }
+        if-t12-eq0 : { is : args.t12 ≡ 0; }
+        if-t13-eq0 : { is : args.t13 ≡ 0; }
+        if-t14-eq0 : { is : args.t14 ≡ 0; }
+        if-t15-eq0 : { is : args.t15 ≡ 0; }
+        value-is : after-if-t0-eq0.value ≡ 0
+      | inr way
+        not-then-t0-eq0 : { branch :
+        | inl way
+          if-t0-eq0 : { is : ¬ (args.t0 ≡ 0); }
+        | inr (inl way)
+          if-t0-eq0 : { is : args.t0 ≡ 0; }
+          if-t1-eq0 : { is : ¬ (args.t1 ≡ 0); }
+        | inr (inr (inl way))
+          -- as in the way before, through if-t0-eq0
+          if-t1-eq0 : { is : args.t1 ≡ 0; }
+          if-t2-eq0 : { is : ¬ (args.t2 ≡ 0); }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through if-t1-eq0
+          if-t2-eq0 : { is : args.t2 ≡ 0; }
+          if-t3-eq0 : { is : ¬ (args.t3 ≡ 0); }
+        | inr (inr (inr (inr (inl way))))
+          -- as in the way before, through if-t2-eq0
+          if-t3-eq0 : { is : args.t3 ≡ 0; }
+          if-t4-eq0 : { is : ¬ (args.t4 ≡ 0); }
+        | inr (inr (inr (inr (inr (inl way)))))
+          -- as in the way before, through if-t3-eq0
+          if-t4-eq0 : { is : args.t4 ≡ 0; }
+          if-t5-eq0 : { is : ¬ (args.t5 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inl way))))))
+          -- as in the way before, through if-t4-eq0
+          if-t5-eq0 : { is : args.t5 ≡ 0; }
+          if-t6-eq0 : { is : ¬ (args.t6 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inl way)))))))
+          -- as in the way before, through if-t5-eq0
+          if-t6-eq0 : { is : args.t6 ≡ 0; }
+          if-t7-eq0 : { is : ¬ (args.t7 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))
+          -- as in the way before, through if-t6-eq0
+          if-t7-eq0 : { is : args.t7 ≡ 0; }
+          if-t8-eq0 : { is : ¬ (args.t8 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))
+          -- as in the way before, through if-t7-eq0
+          if-t8-eq0 : { is : args.t8 ≡ 0; }
+          if-t9-eq0 : { is : ¬ (args.t9 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))
+          -- as in the way before, through if-t8-eq0
+          if-t9-eq0 : { is : args.t9 ≡ 0; }
+          if-t10-eq0 : { is : ¬ (args.t10 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))
+          -- as in the way before, through if-t9-eq0
+          if-t10-eq0 : { is : args.t10 ≡ 0; }
+          if-t11-eq0 : { is : ¬ (args.t11 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))
+          -- as in the way before, through if-t10-eq0
+          if-t11-eq0 : { is : args.t11 ≡ 0; }
+          if-t12-eq0 : { is : ¬ (args.t12 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))
+          -- as in the way before, through if-t11-eq0
+          if-t12-eq0 : { is : args.t12 ≡ 0; }
+          if-t13-eq0 : { is : ¬ (args.t13 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))))
+          -- as in the way before, through if-t12-eq0
+          if-t13-eq0 : { is : args.t13 ≡ 0; }
+          if-t14-eq0 : { is : ¬ (args.t14 ≡ 0); }
+        | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr way))))))))))))))
+          -- as in the way before, through if-t13-eq0
+          if-t14-eq0 : { is : args.t14 ≡ 0; }
+          if-t15-eq0 : { is : ¬ (args.t15 ≡ 0); }
+        }
+        after-if-t1-eq2317464596 : { value : ℕ; branch :
+        | inl way
+          if-t1-eq2317464596 : { is : args.t1 ≡ 2317464596; }
+          if-t2-eq1434003065 : { is : args.t2 ≡ 1434003065; }
+          if-t3-eq3041513137 : { is : args.t3 ≡ 3041513137; }
+          if-t4-eq3489550175 : { is : args.t4 ≡ 3489550175; }
+          if-t5-eq3767509683 : { is : args.t5 ≡ 3767509683; }
+          if-t6-eq1191162690 : { is : args.t6 ≡ 1191162690; }
+          if-t7-eq1395346046 : { is : args.t7 ≡ 1395346046; }
+          if-t8-eq2418673799 : { is : args.t8 ≡ 2418673799; }
+          if-t9-eq199733506 : { is : args.t9 ≡ 199733506; }
+          if-t10-eq2455006306 : { is : args.t10 ≡ 2455006306; }
+          if-t11-eq2099072212 : { is : args.t11 ≡ 2099072212; }
+          if-t12-eq2537789729 : { is : args.t12 ≡ 2537789729; }
+          if-t13-eq2171440522 : { is : args.t13 ≡ 2171440522; }
+          if-t14-eq3736165600 : { is : args.t14 ≡ 3736165600; }
+          if-t15-eq2656109262 : { is : args.t15 ≡ 2656109262; }
+          value-is : after-if-t1-eq2317464596.value ≡ 1
+        | inr way
+          not-then-t1-eq2317464596 : { branch :
+          | inl way
+            if-t1-eq2317464596 : { is : ¬ (args.t1 ≡ 2317464596); }
+          | inr (inl way)
+            if-t1-eq2317464596 : { is : args.t1 ≡ 2317464596; }
+            if-t2-eq1434003065 : { is : ¬ (args.t2 ≡ 1434003065); }
+          | inr (inr (inl way))
+            -- as in the way before, through if-t1-eq2317464596
+            if-t2-eq1434003065 : { is : args.t2 ≡ 1434003065; }
+            if-t3-eq3041513137 : { is : ¬ (args.t3 ≡ 3041513137); }
+          | inr (inr (inr (inl way)))
+            -- as in the way before, through if-t2-eq1434003065
+            if-t3-eq3041513137 : { is : args.t3 ≡ 3041513137; }
+            if-t4-eq3489550175 : { is : ¬ (args.t4 ≡ 3489550175); }
+          | inr (inr (inr (inr (inl way))))
+            -- as in the way before, through if-t3-eq3041513137
+            if-t4-eq3489550175 : { is : args.t4 ≡ 3489550175; }
+            if-t5-eq3767509683 : { is : ¬ (args.t5 ≡ 3767509683); }
+          | inr (inr (inr (inr (inr (inl way)))))
+            -- as in the way before, through if-t4-eq3489550175
+            if-t5-eq3767509683 : { is : args.t5 ≡ 3767509683; }
+            if-t6-eq1191162690 : { is : ¬ (args.t6 ≡ 1191162690); }
+          | inr (inr (inr (inr (inr (inr (inl way))))))
+            -- as in the way before, through if-t5-eq3767509683
+            if-t6-eq1191162690 : { is : args.t6 ≡ 1191162690; }
+            if-t7-eq1395346046 : { is : ¬ (args.t7 ≡ 1395346046); }
+          | inr (inr (inr (inr (inr (inr (inr (inl way)))))))
+            -- as in the way before, through if-t6-eq1191162690
+            if-t7-eq1395346046 : { is : args.t7 ≡ 1395346046; }
+            if-t8-eq2418673799 : { is : ¬ (args.t8 ≡ 2418673799); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))
+            -- as in the way before, through if-t7-eq1395346046
+            if-t8-eq2418673799 : { is : args.t8 ≡ 2418673799; }
+            if-t9-eq199733506 : { is : ¬ (args.t9 ≡ 199733506); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))
+            -- as in the way before, through if-t8-eq2418673799
+            if-t9-eq199733506 : { is : args.t9 ≡ 199733506; }
+            if-t10-eq2455006306 : { is : ¬ (args.t10 ≡ 2455006306); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))
+            -- as in the way before, through if-t9-eq199733506
+            if-t10-eq2455006306 : { is : args.t10 ≡ 2455006306; }
+            if-t11-eq2099072212 : { is : ¬ (args.t11 ≡ 2099072212); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))
+            -- as in the way before, through if-t10-eq2455006306
+            if-t11-eq2099072212 : { is : args.t11 ≡ 2099072212; }
+            if-t12-eq2537789729 : { is : ¬ (args.t12 ≡ 2537789729); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))
+            -- as in the way before, through if-t11-eq2099072212
+            if-t12-eq2537789729 : { is : args.t12 ≡ 2537789729; }
+            if-t13-eq2171440522 : { is : ¬ (args.t13 ≡ 2171440522); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))
+            -- as in the way before, through if-t12-eq2537789729
+            if-t13-eq2171440522 : { is : args.t13 ≡ 2171440522; }
+            if-t14-eq3736165600 : { is : ¬ (args.t14 ≡ 3736165600); }
+          | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr way)))))))))))))
+            -- as in the way before, through if-t13-eq2171440522
+            if-t14-eq3736165600 : { is : args.t14 ≡ 3736165600; }
+            if-t15-eq2656109262 : { is : ¬ (args.t15 ≡ 2656109262); }
+          }
+          value-is : after-if-t1-eq2317464596.value ≡ 2
+        }
+        ranges-after-if-t1-eq2317464596 : { value : after-if-t1-eq2317464596.value < (2 ^ 64); }
+        value-is : after-if-t0-eq0.value ≡ after-if-t1-eq2317464596.value
+      }
+      ranges-after-if-t0-eq0 : { value : after-if-t0-eq0.value < (2 ^ 64); }
+    goal returns-clause-unnamed-3, line 111 : ⟦result ≡ 1 → t0 ≡ 1938345191 × t1 ≡ 2317464596 × t2 ≡ 1434003065 × t3 ≡ 3041513137 × t4 ≡ 3489550175 × t5 ≡ 3767509683 × t6 ≡ 1191162690 × t7 ≡ 1395346046 × t8 ≡ 2418673799 × t9 ≡ 199733506 × t10 ≡ 2455006306 × t11 ≡ 2099072212 × t12 ≡ 2537789729 × t13 ≡ 2171440522 × t14 ≡ 3736165600 × t15 ≡ 2656109262⟧ where t0 = args.t0, t1 = args.t1, t2 = args.t2, t3 = args.t3, t4 = args.t4, t5 = args.t5, t6 = args.t6, t7 = args.t7, t8 = args.t8, t9 = args.t9, t10 = args.t10, t11 = args.t11, t12 = args.t12, t13 = args.t13, t14 = args.t14, t15 = args.t15, result = after-if-t0-eq0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sfu_admission.crate.needs use tag_kind-returns-clause-unnamed-3-goal
+      pub tag_kind-returns-clause-unnamed-3 {𝓁} : tag_kind-returns-clause-unnamed-3-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      tag_kind-returns-clause-unnamed-3 known = grind_qf
+
+found 1 error

@@ -1,0 +1,138 @@
+
+sfu_admission.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009530 <sfu_admission::tag_kind>:
+    9530:	53                   	push   %rbx
+    9531:	55                   	push   %rbp
+    9532:	41 54                	push   %r12
+    9534:	41 55                	push   %r13
+    9536:	48 83 ec 38          	sub    $0x38,%rsp
+    953a:	48 8b 84 24 80 00 00 	mov    0x80(%rsp),%rax
+    9541:	00 
+    9542:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    9547:	48 8b 84 24 88 00 00 	mov    0x88(%rsp),%rax
+    954e:	00 
+    954f:	48 89 04 24          	mov    %rax,(%rsp)
+    9553:	48 8b 84 24 90 00 00 	mov    0x90(%rsp),%rax
+    955a:	00 
+    955b:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    9560:	48 8b 84 24 98 00 00 	mov    0x98(%rsp),%rax
+    9567:	00 
+    9568:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    956d:	48 8b 84 24 a0 00 00 	mov    0xa0(%rsp),%rax
+    9574:	00 
+    9575:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    957a:	48 8b 84 24 a8 00 00 	mov    0xa8(%rsp),%rax
+    9581:	00 
+    9582:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    9587:	4c 8b 54 24 60       	mov    0x60(%rsp),%r10
+    958c:	48 8b 5c 24 68       	mov    0x68(%rsp),%rbx
+    9591:	48 8b 6c 24 70       	mov    0x70(%rsp),%rbp
+    9596:	4c 8b 64 24 78       	mov    0x78(%rsp),%r12
+    959b:	48 85 ff             	test   %rdi,%rdi
+    959e:	0f 85 80 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95a4:	48 85 f6             	test   %rsi,%rsi
+    95a7:	0f 85 77 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95ad:	48 85 d2             	test   %rdx,%rdx
+    95b0:	0f 85 6e 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95b6:	48 85 c9             	test   %rcx,%rcx
+    95b9:	0f 85 65 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95bf:	4d 85 c0             	test   %r8,%r8
+    95c2:	0f 85 5c 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95c8:	4d 85 c9             	test   %r9,%r9
+    95cb:	0f 85 53 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95d1:	4d 85 d2             	test   %r10,%r10
+    95d4:	0f 85 4a 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95da:	48 85 db             	test   %rbx,%rbx
+    95dd:	0f 85 41 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95e3:	48 85 ed             	test   %rbp,%rbp
+    95e6:	0f 85 38 00 00 00    	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95ec:	4d 85 e4             	test   %r12,%r12
+    95ef:	75 33                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95f1:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    95f7:	75 2b                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    95f9:	48 83 3c 24 00       	cmpq   $0x0,(%rsp)
+    95fe:	75 24                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    9600:	48 83 7c 24 08 00    	cmpq   $0x0,0x8(%rsp)
+    9606:	75 1c                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    9608:	48 83 7c 24 10 00    	cmpq   $0x0,0x10(%rsp)
+    960e:	75 14                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    9610:	48 83 7c 24 18 00    	cmpq   $0x0,0x18(%rsp)
+    9616:	75 0c                	jne    9624 <sfu_admission::tag_kind+0xf4>
+    9618:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    961e:	0f 84 fe 00 00 00    	je     9722 <sfu_admission::tag_kind+0x1f2>
+    9624:	48 81 ff e7 cc 88 73 	cmp    $0x7388cce7,%rdi
+    962b:	0f 85 dd 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    9631:	41 bb 14 b4 21 8a    	mov    $0x8a21b414,%r11d
+    9637:	49 3b f3             	cmp    %r11,%rsi
+    963a:	0f 85 ce 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    9640:	48 81 fa 79 26 79 55 	cmp    $0x55792679,%rdx
+    9647:	0f 85 c1 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    964d:	41 bb b1 ce 49 b5    	mov    $0xb549ceb1,%r11d
+    9653:	49 3b cb             	cmp    %r11,%rcx
+    9656:	0f 85 b2 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    965c:	41 bb 5f 4f fe cf    	mov    $0xcffe4f5f,%r11d
+    9662:	4d 3b c3             	cmp    %r11,%r8
+    9665:	0f 85 a3 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    966b:	41 bb b3 a2 8f e0    	mov    $0xe08fa2b3,%r11d
+    9671:	4d 3b cb             	cmp    %r11,%r9
+    9674:	0f 85 94 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    967a:	49 81 fa 42 b3 ff 46 	cmp    $0x46ffb342,%r10
+    9681:	0f 85 87 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    9687:	48 81 fb 7e 4a 2b 53 	cmp    $0x532b4a7e,%rbx
+    968e:	0f 85 7a 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    9694:	41 bb 87 08 2a 90    	mov    $0x902a0887,%r11d
+    969a:	49 3b eb             	cmp    %r11,%rbp
+    969d:	0f 85 6b 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    96a3:	49 81 fc 02 b1 e7 0b 	cmp    $0xbe7b102,%r12
+    96aa:	0f 85 5e 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    96b0:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    96b5:	41 bb 62 6c 54 92    	mov    $0x92546c62,%r11d
+    96bb:	49 3b c3             	cmp    %r11,%rax
+    96be:	0f 85 4a 00 00 00    	jne    970e <sfu_admission::tag_kind+0x1de>
+    96c4:	48 81 3c 24 d4 4c 1d 	cmpq   $0x7d1d4cd4,(%rsp)
+    96cb:	7d 
+    96cc:	75 40                	jne    970e <sfu_admission::tag_kind+0x1de>
+    96ce:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    96d3:	41 bb 21 99 43 97    	mov    $0x97439921,%r11d
+    96d9:	49 3b c3             	cmp    %r11,%rax
+    96dc:	75 30                	jne    970e <sfu_admission::tag_kind+0x1de>
+    96de:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    96e3:	41 bb 8a 8d 6d 81    	mov    $0x816d8d8a,%r11d
+    96e9:	49 3b c3             	cmp    %r11,%rax
+    96ec:	75 20                	jne    970e <sfu_admission::tag_kind+0x1de>
+    96ee:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    96f3:	41 bb e0 5c b1 de    	mov    $0xdeb15ce0,%r11d
+    96f9:	49 3b c3             	cmp    %r11,%rax
+    96fc:	75 10                	jne    970e <sfu_admission::tag_kind+0x1de>
+    96fe:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    9703:	41 bb ce 02 51 9e    	mov    $0x9e5102ce,%r11d
+    9709:	49 3b c3             	cmp    %r11,%rax
+    970c:	74 19                	je     9727 <sfu_admission::tag_kind+0x1f7>
+    970e:	41 bd 02 00 00 00    	mov    $0x2,%r13d
+    9714:	49 8b c5             	mov    %r13,%rax
+    9717:	48 83 c4 38          	add    $0x38,%rsp
+    971b:	41 5d                	pop    %r13
+    971d:	41 5c                	pop    %r12
+    971f:	5d                   	pop    %rbp
+    9720:	5b                   	pop    %rbx
+    9721:	c3                   	ret
+    9722:	45 33 ed             	xor    %r13d,%r13d
+    9725:	eb ed                	jmp    9714 <sfu_admission::tag_kind+0x1e4>
+    9727:	41 bd 01 00 00 00    	mov    $0x1,%r13d
+    972d:	eb e5                	jmp    9714 <sfu_admission::tag_kind+0x1e4>

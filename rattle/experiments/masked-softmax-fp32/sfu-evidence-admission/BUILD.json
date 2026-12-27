@@ -1,0 +1,138 @@
+{
+  "toolchain": {
+    "rattle": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+    "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+    "core_source": "61204f5e9cfdf60128004d50e661177519c97c805388388b4ea030fd132063b3",
+    "core_contracts": "5e9ac94159a5df15ab6b6bc8b193436bfe4c806e6214f8245978fa18442dc315"
+  },
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "conditional_verdict_rc": 0,
+  "strengthening_elf_byte_identical": true,
+  "mutants": {
+    "range": 1,
+    "ulp": 1,
+    "ftz": 1,
+    "promotion": 1,
+    "tag": 1,
+    "class": 1
+  },
+  "artifacts": {
+    "sfu_admission.rt": {
+      "bytes": 9523,
+      "sha256": "f904a27acc5b183520f0fd233008250602fa1bd45fc720cb875846d6e584a6bf"
+    },
+    "Lib.antt": {
+      "bytes": 51,
+      "sha256": "31adee7fe11ce58798586b5508951403d192663e6e832139ec6025833bd39700"
+    },
+    "sfu_admission.theorem": {
+      "bytes": 504947,
+      "sha256": "0cdf7087d71b0be3db653e46a3aaa74944e267e216a77335427bd99ec620e934"
+    },
+    "sfu_admission.typing": {
+      "bytes": 517554,
+      "sha256": "8b395bbda85b916ec3ebc96ad78be356fa546098bac0d281411bac870d51920b"
+    },
+    "sfu_admission.rtb": {
+      "bytes": 11378,
+      "sha256": "2ea2eef39153072a8120254e765a733435db4fca9c96114a4a74515b0d10e460"
+    },
+    "sfu_admission.rto": {
+      "bytes": 11941,
+      "sha256": "9dc86642dda7f645d5c4945423486ff933a4848a9aef495189b9e66e0302a391"
+    },
+    "sfu_admission.elf": {
+      "bytes": 134656,
+      "sha256": "345c3b48373f2d7f3c1d1c73de2fe65b861e340d41a48a1d391675adec06d41e"
+    },
+    "sfu_admission.elf.axioms": {
+      "bytes": 569,
+      "sha256": "bbf1bb9bc856d0d2a5ebc770df001577bd3160f37fe653fc01732a6ac599a6db"
+    },
+    "initial-qualified.elf": {
+      "bytes": 134656,
+      "sha256": "345c3b48373f2d7f3c1d1c73de2fe65b861e340d41a48a1d391675adec06d41e"
+    },
+    "initial-qualified.rt": {
+      "bytes": 9197,
+      "sha256": "8dcf3520bf03387dd5fd151345c8e261d89da6de7b9cbe5cfe96362480569e03"
+    },
+    "frames.json": {
+      "bytes": 1912788,
+      "sha256": "e3307f38450e557546e4ed11747cf6a858c669a21d6c58052118dc461fb03bb3"
+    },
+    "grid-audit.json": {
+      "bytes": 6534,
+      "sha256": "959e39fb6d72014703a9de409665e3aa515301f3f041f1e9b86a65223764662f"
+    },
+    "oracle.json": {
+      "bytes": 1878,
+      "sha256": "effeceb2c16b7935ec72bd69b982d9937a2fe8bd7d5300b9039de27e11dcaef9"
+    },
+    "adapter-selftest.json": {
+      "bytes": 955,
+      "sha256": "1ac9be5ebd7696e4bad884c9e38de80ef95f4868ea7f1297718c4f8a9f9af848"
+    },
+    "published-report-data.json": {
+      "bytes": 5974,
+      "sha256": "c2a0d5c013f35a317278525f3704e49b2a4cd84cf9431646154e347e0aa66975"
+    },
+    "mutant-class.rt": {
+      "bytes": 9523,
+      "sha256": "420670764cb226cf93ab9c535e31e5370c235adf7997776fcd7a33bf8d385272"
+    },
+    "mutant-ftz.rt": {
+      "bytes": 9517,
+      "sha256": "3303089498b27e999a1599a103de504382a77dc827ec92a7b90701fd52fea25c"
+    },
+    "mutant-promotion.rt": {
+      "bytes": 9535,
+      "sha256": "ce4a5c68e206623f86064757c312771117515095a0ee75c100d90e5bab1fb8cf"
+    },
+    "mutant-range.rt": {
+      "bytes": 9523,
+      "sha256": "d94987855976ec2647451904d06aab42e5bd94f980525ba048c92a70d4a3e59f"
+    },
+    "mutant-tag.rt": {
+      "bytes": 9507,
+      "sha256": "6e554bcc8ef050e9af36fd8c851bd6ad695020680ee4bd2ee5e1428770e3040e"
+    },
+    "mutant-ulp.rt": {
+      "bytes": 9521,
+      "sha256": "d963335202eef826b47691d8e2cd5687f35d6970413638eec536019dac92555b"
+    },
+    "mutant-class.log": {
+      "bytes": 2785,
+      "sha256": "79187425bcb57d917cbd7868bfc0aa5e0efa5581fa3fc63608aaabc1ab727a44"
+    },
+    "mutant-ftz.log": {
+      "bytes": 2093,
+      "sha256": "330570b47722b9b2ca5ac6e8d7255d7c4763e046b5bed673d1c4c433cc57eed5"
+    },
+    "mutant-promotion.log": {
+      "bytes": 9127,
+      "sha256": "0a5c6914ed47f5375453f3cebc5ae18ab8a9fbeaadd8ec45b7f23bc42612150c"
+    },
+    "mutant-range.log": {
+      "bytes": 2260,
+      "sha256": "65abce0d2d7e0ddb85c07523c97428ae738f138294d3927f35133eb2a45173c7"
+    },
+    "mutant-tag.log": {
+      "bytes": 12237,
+      "sha256": "b1af456125ddfe9ec905ff5055cb6e739e58873af59971138aab5c0863eebd39"
+    },
+    "mutant-ulp.log": {
+      "bytes": 1870,
+      "sha256": "9566d187632288799bb6bf367a8c90696f07fab1c79182d5de8254ebb7d19a3a"
+    }
+  },
+  "actual_native_external_frames": 7667,
+  "mismatches": 0,
+  "admitted": 2829,
+  "rejected": 4838,
+  "new_gpu_measurements": 0,
+  "raw_actual_active_outputs": false,
+  "row_certificate_eligibility": false,
+  "universal_bound": false
+}

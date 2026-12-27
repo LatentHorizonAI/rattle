@@ -1,0 +1,21 @@
+{
+  "commit": "46276aa1a22e14210f774036b9d4e5dbcbab5ab7",
+  "files": [
+    {
+      "path": "experiments/rattle-gpu-fp32-softmax-20261226/step1_silicon_probe.py",
+      "git_blob": "37f98ce48abc188fb1d0bd67f21d815f48c6e9ce",
+      "sha256": "7388cce78a21b41455792679b549ceb1cffe4f5fe08fa2b346ffb342532b4a7e"
+    },
+    {
+      "path": "experiments/rattle-gpu-fp32-softmax-20261226/receipts/step1_silicon_report.json",
+      "git_blob": "6afadba59b1d8a738e9b635f6280a200e3414598",
+      "sha256": "902a08870be7b10292546c627d1d4cd497439921816d8d8adeb15ce09e5102ce"
+    }
+  ],
+  "active_output_raw_arrays_available": false,
+  "probe_cubin_sha256_available": false,
+  "vendor_docs": [
+    "https://docs.nvidia.com/cuda/archive/12.2.0/parallel-thread-execution/index.html",
+    "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+  ]
+}

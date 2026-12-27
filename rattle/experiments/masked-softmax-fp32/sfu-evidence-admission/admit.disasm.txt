@@ -1,0 +1,184 @@
+
+sfu_admission.elf:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+Disassembly of section .rattle.imports:
+
+Disassembly of section .fini:
+
+Disassembly of section .rattle.text:
+
+0000000000009730 <sfu_admission::admit>:
+    9730:	41 54                	push   %r12
+    9732:	41 55                	push   %r13
+    9734:	48 83 ec 28          	sub    $0x28,%rsp
+    9738:	4c 39 fc             	cmp    %r15,%rsp
+    973b:	0f 8c bf 0f 00 00    	jl     a700 <_overflow>
+    9741:	4c 8b 54 24 40       	mov    0x40(%rsp),%r10
+    9746:	4c 8b 6c 24 48       	mov    0x48(%rsp),%r13
+    974b:	4c 8b 64 24 50       	mov    0x50(%rsp),%r12
+    9750:	48 83 fa 4b          	cmp    $0x4b,%rdx
+    9754:	75 06                	jne    975c <sfu_admission::admit+0x2c>
+    9756:	48 83 f9 01          	cmp    $0x1,%rcx
+    975a:	74 0b                	je     9767 <sfu_admission::admit+0x37>
+    975c:	33 c0                	xor    %eax,%eax
+    975e:	48 83 c4 28          	add    $0x28,%rsp
+    9762:	41 5d                	pop    %r13
+    9764:	41 5c                	pop    %r12
+    9766:	c3                   	ret
+    9767:	48 83 fe 01          	cmp    $0x1,%rsi
+    976b:	0f 85 61 00 00 00    	jne    97d2 <sfu_admission::admit+0xa2>
+    9771:	4d 85 c0             	test   %r8,%r8
+    9774:	75 5c                	jne    97d2 <sfu_admission::admit+0xa2>
+    9776:	48 83 ff 01          	cmp    $0x1,%rdi
+    977a:	72 56                	jb     97d2 <sfu_admission::admit+0xa2>
+    977c:	48 83 ff 03          	cmp    $0x3,%rdi
+    9780:	77 50                	ja     97d2 <sfu_admission::admit+0xa2>
+    9782:	48 89 3c 24          	mov    %rdi,(%rsp)
+    9786:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    978b:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+    9790:	4c 89 4c 24 18       	mov    %r9,0x18(%rsp)
+    9795:	4c 89 54 24 20       	mov    %r10,0x20(%rsp)
+    979a:	49 8b f1             	mov    %r9,%rsi
+    979d:	49 8b d2             	mov    %r10,%rdx
+    97a0:	49 8b cd             	mov    %r13,%rcx
+    97a3:	4d 8b c4             	mov    %r12,%r8
+    97a6:	e8 d5 01 00 00       	call   9980 <sfu_admission::point>
+    97ab:	48 8b c8             	mov    %rax,%rcx
+    97ae:	48 8b 3c 24          	mov    (%rsp),%rdi
+    97b2:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    97b7:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
+    97bc:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+    97c1:	4c 8b 54 24 20       	mov    0x20(%rsp),%r10
+    97c6:	48 8b c1             	mov    %rcx,%rax
+    97c9:	48 83 c4 28          	add    $0x28,%rsp
+    97cd:	41 5d                	pop    %r13
+    97cf:	41 5c                	pop    %r12
+    97d1:	c3                   	ret
+    97d2:	48 83 fe 02          	cmp    $0x2,%rsi
+    97d6:	0f 85 62 00 00 00    	jne    983e <sfu_admission::admit+0x10e>
+    97dc:	49 83 f8 01          	cmp    $0x1,%r8
+    97e0:	75 5c                	jne    983e <sfu_admission::admit+0x10e>
+    97e2:	48 83 ff 04          	cmp    $0x4,%rdi
+    97e6:	75 56                	jne    983e <sfu_admission::admit+0x10e>
+    97e8:	48 89 3c 24          	mov    %rdi,(%rsp)
+    97ec:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    97f1:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+    97f6:	4c 89 4c 24 18       	mov    %r9,0x18(%rsp)
+    97fb:	4c 89 54 24 20       	mov    %r10,0x20(%rsp)
+    9800:	49 8b f9             	mov    %r9,%rdi
+    9803:	49 8b f2             	mov    %r10,%rsi
+    9806:	49 8b d5             	mov    %r13,%rdx
+    9809:	49 8b cc             	mov    %r12,%rcx
+    980c:	e8 cf 02 00 00       	call   9ae0 <sfu_admission::special>
+    9811:	48 8b c8             	mov    %rax,%rcx
+    9814:	48 8b 3c 24          	mov    (%rsp),%rdi
+    9818:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    981d:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
+    9822:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+    9827:	4c 8b 54 24 20       	mov    0x20(%rsp),%r10
+    982c:	84 c9                	test   %cl,%cl
+    982e:	74 0e                	je     983e <sfu_admission::admit+0x10e>
+    9830:	b8 03 00 00 00       	mov    $0x3,%eax
+    9835:	48 83 c4 28          	add    $0x28,%rsp
+    9839:	41 5d                	pop    %r13
+    983b:	41 5c                	pop    %r12
+    983d:	c3                   	ret
+    983e:	48 83 fe 02          	cmp    $0x2,%rsi
+    9842:	0f 85 62 00 00 00    	jne    98aa <sfu_admission::admit+0x17a>
+    9848:	49 83 f8 01          	cmp    $0x1,%r8
+    984c:	75 5c                	jne    98aa <sfu_admission::admit+0x17a>
+    984e:	48 83 ff 05          	cmp    $0x5,%rdi
+    9852:	75 56                	jne    98aa <sfu_admission::admit+0x17a>
+    9854:	48 89 3c 24          	mov    %rdi,(%rsp)
+    9858:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    985d:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+    9862:	4c 89 4c 24 18       	mov    %r9,0x18(%rsp)
+    9867:	4c 89 54 24 20       	mov    %r10,0x20(%rsp)
+    986c:	49 8b f9             	mov    %r9,%rdi
+    986f:	49 8b f2             	mov    %r10,%rsi
+    9872:	49 8b d5             	mov    %r13,%rdx
+    9875:	49 8b cc             	mov    %r12,%rcx
+    9878:	e8 a3 05 00 00       	call   9e20 <sfu_admission::metadata>
+    987d:	48 8b c8             	mov    %rax,%rcx
+    9880:	48 8b 3c 24          	mov    (%rsp),%rdi
+    9884:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    9889:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
+    988e:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+    9893:	4c 8b 54 24 20       	mov    0x20(%rsp),%r10
+    9898:	84 c9                	test   %cl,%cl
+    989a:	74 0e                	je     98aa <sfu_admission::admit+0x17a>
+    989c:	b8 04 00 00 00       	mov    $0x4,%eax
+    98a1:	48 83 c4 28          	add    $0x28,%rsp
+    98a5:	41 5d                	pop    %r13
+    98a7:	41 5c                	pop    %r12
+    98a9:	c3                   	ret
+    98aa:	48 83 fe 01          	cmp    $0x1,%rsi
+    98ae:	0f 85 78 00 00 00    	jne    992c <sfu_admission::admit+0x1fc>
+    98b4:	4d 85 c0             	test   %r8,%r8
+    98b7:	0f 85 6f 00 00 00    	jne    992c <sfu_admission::admit+0x1fc>
+    98bd:	48 83 ff 07          	cmp    $0x7,%rdi
+    98c1:	0f 85 65 00 00 00    	jne    992c <sfu_admission::admit+0x1fc>
+    98c7:	4d 85 ed             	test   %r13,%r13
+    98ca:	0f 85 5c 00 00 00    	jne    992c <sfu_admission::admit+0x1fc>
+    98d0:	4d 85 e4             	test   %r12,%r12
+    98d3:	75 57                	jne    992c <sfu_admission::admit+0x1fc>
+    98d5:	41 8b c9             	mov    %r9d,%ecx
+    98d8:	81 e1 ff ff ff 7f    	and    $0x7fffffff,%ecx
+    98de:	48 85 c9             	test   %rcx,%rcx
+    98e1:	75 04                	jne    98e7 <sfu_admission::admit+0x1b7>
+    98e3:	33 d2                	xor    %edx,%edx
+    98e5:	eb 32                	jmp    9919 <sfu_admission::admit+0x1e9>
+    98e7:	48 81 f9 00 00 80 00 	cmp    $0x800000,%rcx
+    98ee:	73 07                	jae    98f7 <sfu_admission::admit+0x1c7>
+    98f0:	ba 01 00 00 00       	mov    $0x1,%edx
+    98f5:	eb 22                	jmp    9919 <sfu_admission::admit+0x1e9>
+    98f7:	48 81 f9 ff ff 7f 7f 	cmp    $0x7f7fffff,%rcx
+    98fe:	77 07                	ja     9907 <sfu_admission::admit+0x1d7>
+    9900:	ba 02 00 00 00       	mov    $0x2,%edx
+    9905:	eb 12                	jmp    9919 <sfu_admission::admit+0x1e9>
+    9907:	48 81 f9 00 00 80 7f 	cmp    $0x7f800000,%rcx
+    990e:	b9 00 00 00 00       	mov    $0x0,%ecx
+    9913:	0f 95 c1             	setne  %cl
+    9916:	8d 51 03             	lea    0x3(%rcx),%edx
+    9919:	49 3b d2             	cmp    %r10,%rdx
+    991c:	75 0e                	jne    992c <sfu_admission::admit+0x1fc>
+    991e:	b8 06 00 00 00       	mov    $0x6,%eax
+    9923:	48 83 c4 28          	add    $0x28,%rsp
+    9927:	41 5d                	pop    %r13
+    9929:	41 5c                	pop    %r12
+    992b:	c3                   	ret
+    992c:	48 83 fe 03          	cmp    $0x3,%rsi
+    9930:	0f 85 34 00 00 00    	jne    996a <sfu_admission::admit+0x23a>
+    9936:	4d 85 c0             	test   %r8,%r8
+    9939:	75 2f                	jne    996a <sfu_admission::admit+0x23a>
+    993b:	48 83 ff 06          	cmp    $0x6,%rdi
+    993f:	75 29                	jne    996a <sfu_admission::admit+0x23a>
+    9941:	49 83 f9 01          	cmp    $0x1,%r9
+    9945:	72 23                	jb     996a <sfu_admission::admit+0x23a>
+    9947:	49 83 f9 03          	cmp    $0x3,%r9
+    994b:	77 1d                	ja     996a <sfu_admission::admit+0x23a>
+    994d:	4d 85 d2             	test   %r10,%r10
+    9950:	75 18                	jne    996a <sfu_admission::admit+0x23a>
+    9952:	4d 85 ed             	test   %r13,%r13
+    9955:	75 13                	jne    996a <sfu_admission::admit+0x23a>
+    9957:	4d 85 e4             	test   %r12,%r12
+    995a:	75 0e                	jne    996a <sfu_admission::admit+0x23a>
+    995c:	b8 05 00 00 00       	mov    $0x5,%eax
+    9961:	48 83 c4 28          	add    $0x28,%rsp
+    9965:	41 5d                	pop    %r13
+    9967:	41 5c                	pop    %r12
+    9969:	c3                   	ret
+    996a:	33 c0                	xor    %eax,%eax
+    996c:	48 83 c4 28          	add    $0x28,%rsp
+    9970:	41 5d                	pop    %r13
+    9972:	41 5c                	pop    %r12
+    9974:	c3                   	ret

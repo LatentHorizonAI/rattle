@@ -1,0 +1,27 @@
+error: `point` has goals that its tactic doesn't prove
+  --> mutant-ftz.rt:34:1
+   |
+34 | pub fn point(mode:u64,x:u64,g:u64,r:u64,u:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { mode : ℕ; x : ℕ; g : ℕ; r : ℕ; u : ℕ; }
+      requires : ⟦mode ≤ 4294967295 × x ≤ 4294967295 × g ≤ 4294967295 × r ≤ 4294967295 × u ≤ 4294967295⟧ where mode = args.mode, x = args.x, g = args.g, r = args.r, u = args.u
+      ranges : { mode : args.mode < (2 ^ 64); x : args.x < (2 ^ 64); g : args.g < (2 ^ 64); r : args.r < (2 ^ 64); u : args.u < (2 ^ 64); }
+      if-mode-eq3 : { is : args.mode ≡ 3; }
+      if-x-gt3271294976 : { is : 3271294976 < args.x; }
+      if-x-le3272998912 : { is : args.x ≤ 3272998912; }
+      if-r-lt8388608 : { is : args.r < 8388608; }
+      if-u-r : { is : args.u ≡ args.r; }
+    goal returns-then-u-r-clause-unnamed-12, line 49 : ⟦result ≡ 2 → mode ≡ 3 × 3271294976 < x × x ≤ 3272998912 × g ≡ 0 × r < 8388608 × u ≡ r⟧ where mode = args.mode, x = args.x, g = args.g, r = args.r, u = args.u, result = 2
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.g 0`, at `known.args.g` = `1`, `known.args.mode` = `3`, `known.args.x` = `3271294977`, `known.args.u` = `0`, `known.args.r` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.sfu_admission.crate.needs use point-returns-then-u-r-clause-unnamed-12-goal
+      pub point-returns-then-u-r-clause-unnamed-12 {𝓁} : point-returns-then-u-r-clause-unnamed-12-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      point-returns-then-u-r-clause-unnamed-12 known = grind_qf
+
+found 1 error

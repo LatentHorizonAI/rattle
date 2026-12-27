@@ -1,0 +1,270 @@
+{
+  "numpy_version": "2.3.5",
+  "source_commit": "46276aa1a22e14210f774036b9d4e5dbcbab5ab7",
+  "actual_raw_active_output_available": false,
+  "counts_and_aggregate_metadata_reconstructed_not_independently_measured": true,
+  "grid_reconstruction": {
+    "ex2": {
+      "records": 524288,
+      "unique_words_reconstructed": 523720,
+      "duplicates_reconstructed": 568,
+      "population_words": 1123811330,
+      "coverage_fraction_reconstructed": 0.0004660212849073163,
+      "upper_bound_coverage_from_count": 0.0004665267078238124,
+      "word_sha256_le": "111212497f4f46ca8406f8d4a1ea2c55e227ba1ae8702e6d26f5d301ab939824",
+      "reported_worst_word_present_in_local_reconstruction": true
+    },
+    "cliff_inclusive": {
+      "records": 131072,
+      "unique_words_reconstructed": 131072,
+      "duplicates_reconstructed": 0,
+      "population_words": 1703937,
+      "coverage_fraction_reconstructed": 0.07692303177875708,
+      "upper_bound_coverage_from_count": 0.07692303177875708,
+      "word_sha256_le": "00077bef6bc43ecc2458fb3ec3c5a5f24bd8f4181fbbace667017c3d46d65a7e"
+    },
+    "rcp": {
+      "records": 524288,
+      "unique_words_reconstructed": 523815,
+      "duplicates_reconstructed": 473,
+      "population_words": 100663297,
+      "coverage_fraction_reconstructed": 0.005203634448810076,
+      "upper_bound_coverage_from_count": 0.0052083332815931905,
+      "word_sha256_le": "923b014fad1a5bc2a64059471bfa869af6315e39cd5995b100a75bbaf3db1b8f",
+      "reported_worst_word_present_in_local_reconstruction": true
+    }
+  },
+  "special_rows_independently_checked": 14,
+  "special_output_words_checked": 42,
+  "nan_payload_not_required_by_reference": true,
+  "specials": [
+    {
+      "input": "0x00000000",
+      "input_class": 0,
+      "reported": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7f800000"
+      ],
+      "independent_expected": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7f800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x80000000",
+      "input_class": 0,
+      "reported": [
+        "0x3f800000",
+        "0xff800000",
+        "0xff800000"
+      ],
+      "independent_expected": [
+        "0x3f800000",
+        "0xff800000",
+        "0xff800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x3f800000",
+      "input_class": 2,
+      "reported": [
+        "0x40000000",
+        "0x3f800000",
+        "0x3f800000"
+      ],
+      "independent_expected": [
+        "0x40000000",
+        "0x3f800000",
+        "0x3f800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0xbf800000",
+      "input_class": 2,
+      "reported": [
+        "0x3f000000",
+        "0xbf800000",
+        "0xbf800000"
+      ],
+      "independent_expected": [
+        "0x3f000000",
+        "0xbf800000",
+        "0xbf800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x00000001",
+      "input_class": 1,
+      "reported": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7f800000"
+      ],
+      "independent_expected": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7f800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x007fffff",
+      "input_class": 1,
+      "reported": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7e800001"
+      ],
+      "independent_expected": [
+        "0x3f800000",
+        "0x7f800000",
+        "0x7e800001"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x00800000",
+      "input_class": 2,
+      "reported": [
+        "0x3f800000",
+        "0x7e800000",
+        "0x7e800000"
+      ],
+      "independent_expected": [
+        "0x3f800000",
+        "0x7e800000",
+        "0x7e800000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x7f7fffff",
+      "input_class": 2,
+      "reported": [
+        "0x7f800000",
+        "0x00000000",
+        "0x00200000"
+      ],
+      "independent_expected": [
+        "0x7f800000",
+        "0x00000000",
+        "0x00200000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x7f800000",
+      "input_class": 3,
+      "reported": [
+        "0x7f800000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "independent_expected": [
+        "0x7f800000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0xff800000",
+      "input_class": 3,
+      "reported": [
+        "0x00000000",
+        "0x80000000",
+        "0x80000000"
+      ],
+      "independent_expected": [
+        "0x00000000",
+        "0x80000000",
+        "0x80000000"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0x7fc00000",
+      "input_class": 4,
+      "reported": [
+        "0x7fffffff",
+        "0x7fffffff",
+        "0x7fffffff"
+      ],
+      "independent_expected": [
+        null,
+        null,
+        null
+      ],
+      "nan_class_only": true,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0xc2fc0000",
+      "input_class": 2,
+      "reported": [
+        "0x00800000",
+        "0xbc020821",
+        "0xbc020821"
+      ],
+      "independent_expected": [
+        "0x00800000",
+        "0xbc020821",
+        "0xbc020821"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0xc2fe0000",
+      "input_class": 2,
+      "reported": [
+        "0x00000000",
+        "0xbc010204",
+        "0xbc010204"
+      ],
+      "independent_expected": [
+        "0x00000000",
+        "0xbc010204",
+        "0xbc010204"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    },
+    {
+      "input": "0xc3150000",
+      "input_class": 2,
+      "reported": [
+        "0x00000000",
+        "0xbbdbeb62",
+        "0xbbdbeb62"
+      ],
+      "independent_expected": [
+        "0x00000000",
+        "0xbbdbeb62",
+        "0xbbdbeb62"
+      ],
+      "nan_class_only": false,
+      "exact_or_class_match": true
+    }
+  ],
+  "ex2_mean_times_count": 313455,
+  "rcp_mean_times_count": 70144,
+  "cliff_boundary_overlap": 1,
+  "fma_4k_note": "probe copies device value into reference for nonfinite input; not 4096 independent FMA references"
+}

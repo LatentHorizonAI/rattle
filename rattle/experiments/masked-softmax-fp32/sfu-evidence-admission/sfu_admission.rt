@@ -1,0 +1,147 @@
+#![dialect(Rattle)]
+// Numeric evidence and provenance admission only: no physical device execution.
+#[total]
+pub fn cls(w:u64)->u64
+ requires {w ≤ 4294967295}
+ ensures {result ≤ 4}
+ ensures {w % 2147483648 ≡ 0 → result ≡ 0}
+ ensures {0 < w % 2147483648 × w % 2147483648 < 8388608 → result ≡ 1}
+ ensures {8388608 ≤ w % 2147483648 × w % 2147483648 ≤ 2139095039 → result ≡ 2}
+ ensures {w % 2147483648 ≡ 2139095040 → result ≡ 3}
+ ensures {2139095040 < w % 2147483648 → result ≡ 4}
+{let a=w%2147483648;if a==0{0}else if a<8388608{1}else if a<=2139095039{2}else if a==2139095040{3}else{4}}
+#[total]
+pub fn ulp_pos(a:u64,b:u64)->u64
+ requires {a ≤ 2139095039 × b ≤ 2139095039}
+ ensures {result ≤ 2139095039}
+ ensures {a ≤ b → result + a ≡ b}
+ ensures {b ≤ a → result + b ≡ a}
+{if a<=b{b-a}else{a-b}}
+#[total]
+pub fn ex_range(x:u64)->bool
+ requires {x ≤ 4294967295}
+ ensures {result ≡ true → (x ≡ 0) ⊎ (2147483648 ≤ x × x ≤ 3271294976)}
+ ensures {x ≡ 0 → result ≡ true}
+ ensures {2147483648 ≤ x × x ≤ 3271294976 → result ≡ true}
+{x==0||x>=2147483648&&x<=3271294976}
+#[total]
+pub fn rcp_range(x:u64)->bool
+ requires {x ≤ 4294967295}
+ ensures {result ≡ true → 1065353216 ≤ x × x ≤ 1166016512}
+ ensures {1065353216 ≤ x × x ≤ 1166016512 → result ≡ true}
+{x>=1065353216&&x<=1166016512}
+#[total]
+pub fn point(mode:u64,x:u64,g:u64,r:u64,u:u64)->u64
+ requires {mode ≤ 4294967295 × x ≤ 4294967295 × g ≤ 4294967295 × r ≤ 4294967295 × u ≤ 4294967295}
+ ensures {result ≤ 2}
+ ensures {result ≡ 1 → 8388608 ≤ g × g ≤ 2139095039 × 8388608 ≤ r × r ≤ 2139095039}
+ ensures {result ≡ 1 × mode ≡ 1 → ((x ≡ 0) ⊎ (2147483648 ≤ x × x ≤ 3271294976)) × u ≤ 2}
+ ensures {result ≡ 1 × mode ≡ 2 → 1065353216 ≤ x × x ≤ 1166016512 × u ≤ 1}
+ ensures {result ≡ 1 × mode ≡ 1 → r ≤ 1065353216}
+ ensures {result ≡ 1 × mode ≡ 2 → 964689920 ≤ r × r ≤ 1065353216}
+ ensures {result ≡ 1 × mode ≡ 1 × x ≡ 0 → g ≡ 1065353216 × r ≡ 1065353216}
+ ensures {result ≡ 1 × mode ≡ 1 × x ≡ 2147483648 → g ≡ 1065353216 × r ≡ 1065353216}
+ ensures {result ≡ 1 → (mode ≡ 1) ⊎ (mode ≡ 2)}
+ ensures {result ≡ 1 × g ≤ r → u + g ≡ r}
+ ensures {result ≡ 1 × r ≤ g → u + r ≡ g}
+ ensures {result ≡ 2 → mode ≡ 3 × 3271294976 < x × x ≤ 3272998912 × g ≡ 0 × r < 8388608 × u ≡ r}
+{
+ if mode==3{if x>3271294976&&x<=3272998912&&g==0&&r<8388608&&u==r{return 2;}return 0;}
+ if g<8388608||g>2139095039||r<8388608||r>2139095039{return 0;}
+ if mode==1{if !ex_range(x)||r>1065353216||u>2{return 0;}
+ if (x==0||x==2147483648)&&(g!=1065353216||r!=1065353216){return 0;}
+ if ulp_pos(g,r)==u{return 1;}return 0;}
+ if mode==2{if !rcp_range(x)||r<964689920||r>1065353216||u>1{return 0;}
+ if ulp_pos(g,r)==u{return 1;}return 0;}0
+}
+#[total]
+pub fn special(x:u64,e:u64,a:u64,r:u64)->bool
+ requires {x ≤ 4294967295 × e ≤ 4294967295 × a ≤ 4294967295 × r ≤ 4294967295}
+ ensures {result ≡ true → (x ≡ 0 × e ≡ 1065353216 × a ≡ 2139095040 × r ≡ 2139095040) ⊎ (x ≡ 2147483648 × e ≡ 1065353216 × a ≡ 4286578688 × r ≡ 4286578688) ⊎ (x ≡ 1065353216 × e ≡ 1073741824 × a ≡ 1065353216 × r ≡ 1065353216) ⊎ (x ≡ 3212836864 × e ≡ 1056964608 × a ≡ 3212836864 × r ≡ 3212836864) ⊎ (x ≡ 1 × e ≡ 1065353216 × a ≡ 2139095040 × r ≡ 2139095040) ⊎ (x ≡ 8388607 × e ≡ 1065353216 × a ≡ 2139095040 × r ≡ 2122317825) ⊎ (x ≡ 8388608 × e ≡ 1065353216 × a ≡ 2122317824 × r ≡ 2122317824) ⊎ (x ≡ 2139095039 × e ≡ 2139095040 × a ≡ 0 × r ≡ 2097152) ⊎ (x ≡ 2139095040 × e ≡ 2139095040 × a ≡ 0 × r ≡ 0) ⊎ (x ≡ 4286578688 × e ≡ 0 × a ≡ 2147483648 × r ≡ 2147483648) ⊎ (x ≡ 2143289344 × e ≡ 2147483647 × a ≡ 2147483647 × r ≡ 2147483647) ⊎ (x ≡ 3271294976 × e ≡ 8388608 × a ≡ 3154249761 × r ≡ 3154249761) ⊎ (x ≡ 3271426048 × e ≡ 0 × a ≡ 3154182660 × r ≡ 3154182660) ⊎ (x ≡ 3272933376 × e ≡ 0 × a ≡ 3151752034 × r ≡ 3151752034)}
+{
+ if x==0{return e==1065353216&&a==2139095040&&r==2139095040;}
+ if x==2147483648{return e==1065353216&&a==4286578688&&r==4286578688;}
+ if x==1065353216{return e==1073741824&&a==1065353216&&r==1065353216;}
+ if x==3212836864{return e==1056964608&&a==3212836864&&r==3212836864;}
+ if x==1{return e==1065353216&&a==2139095040&&r==2139095040;}
+ if x==8388607{return e==1065353216&&a==2139095040&&r==2122317825;}
+ if x==8388608{return e==1065353216&&a==2122317824&&r==2122317824;}
+ if x==2139095039{return e==2139095040&&a==0&&r==2097152;}
+ if x==2139095040{return e==2139095040&&a==0&&r==0;}
+ if x==4286578688{return e==0&&a==2147483648&&r==2147483648;}
+ if x==2143289344{return e==2147483647&&a==2147483647&&r==2147483647;}
+ if x==3271294976{return e==8388608&&a==3154249761&&r==3154249761;}
+ if x==3271426048{return e==0&&a==3154182660&&r==3154182660;}
+ if x==3272933376{return e==0&&a==3151752034&&r==3151752034;}
+ false
+}
+#[total]
+pub fn metadata(domain:u64,count:u64,max_or_flush:u64,raw:u64)->bool
+ requires {domain ≤ 4294967295 × count ≤ 4294967295 × max_or_flush ≤ 4294967295 × raw ≤ 4294967295}
+ ensures {result ≡ true → raw ≡ 0}
+ ensures {result ≡ true → count ≤ 524288}
+{raw==0&&((domain==1&&count==524288&&max_or_flush==2)||(domain==2&&count==524288&&max_or_flush==1)||(domain==3&&count==131072&&max_or_flush==131071))}
+#[total]
+pub fn admit(mode:u64,scope:u64,arch:u64,ftz:u64,tag:u64,x:u64,g:u64,r:u64,u:u64)->u64
+ requires {mode ≤ 4294967295 × scope ≤ 4294967295 × arch ≤ 4294967295 × ftz ≤ 4294967295 × tag ≤ 4294967295 × x ≤ 4294967295 × g ≤ 4294967295 × r ≤ 4294967295 × u ≤ 4294967295}
+ ensures {result ≤ 6}
+ ensures {scope ≡ 4 → result ≡ 0}
+ ensures {0 < result → arch ≡ 75 × ftz ≡ 1}
+ ensures {result ≡ 1 → scope ≡ 1 × tag ≡ 0}
+ ensures {result ≡ 2 → scope ≡ 1 × tag ≡ 0 × mode ≡ 3}
+ ensures {result ≡ 3 → scope ≡ 2 × tag ≡ 1 × mode ≡ 4}
+ ensures {result ≡ 4 → scope ≡ 2 × tag ≡ 1 × mode ≡ 5 × u ≡ 0}
+ ensures {result ≡ 5 → scope ≡ 3 × tag ≡ 0 × mode ≡ 6}
+ ensures {result ≡ 6 → scope ≡ 1 × tag ≡ 0 × mode ≡ 7}
+{
+ if arch!=75||ftz!=1{return 0;}
+ if scope==1&&tag==0&&mode>=1&&mode<=3{return point(mode,x,g,r,u);}
+ if scope==2&&tag==1&&mode==4&&special(x,g,r,u){return 3;}
+ if scope==2&&tag==1&&mode==5&&metadata(x,g,r,u){return 4;}
+ if scope==1&&tag==0&&mode==7&&r==0&&u==0&&cls(x)==g{return 6;}
+ if scope==3&&tag==0&&mode==6&&x>=1&&x<=3&&g==0&&r==0&&u==0{return 5;}
+ 0
+}
+#[total]
+fn tag_kind(t0:u64,t1:u64,t2:u64,t3:u64,t4:u64,t5:u64,t6:u64,t7:u64,t8:u64,t9:u64,t10:u64,t11:u64,t12:u64,t13:u64,t14:u64,t15:u64)->u64
+ requires {t0 ≤ 4294967295 × t1 ≤ 4294967295 × t2 ≤ 4294967295 × t3 ≤ 4294967295 × t4 ≤ 4294967295 × t5 ≤ 4294967295 × t6 ≤ 4294967295 × t7 ≤ 4294967295 × t8 ≤ 4294967295 × t9 ≤ 4294967295 × t10 ≤ 4294967295 × t11 ≤ 4294967295 × t12 ≤ 4294967295 × t13 ≤ 4294967295 × t14 ≤ 4294967295 × t15 ≤ 4294967295}
+ ensures {result ≤ 2}
+ ensures {result ≡ 0 → t0 ≡ 0 × t1 ≡ 0 × t2 ≡ 0 × t3 ≡ 0 × t4 ≡ 0 × t5 ≡ 0 × t6 ≡ 0 × t7 ≡ 0 × t8 ≡ 0 × t9 ≡ 0 × t10 ≡ 0 × t11 ≡ 0 × t12 ≡ 0 × t13 ≡ 0 × t14 ≡ 0 × t15 ≡ 0}
+ ensures {result ≡ 1 → t0 ≡ 1938345191 × t1 ≡ 2317464596 × t2 ≡ 1434003065 × t3 ≡ 3041513137 × t4 ≡ 3489550175 × t5 ≡ 3767509683 × t6 ≡ 1191162690 × t7 ≡ 1395346046 × t8 ≡ 2418673799 × t9 ≡ 199733506 × t10 ≡ 2455006306 × t11 ≡ 2099072212 × t12 ≡ 2537789729 × t13 ≡ 2171440522 × t14 ≡ 3736165600 × t15 ≡ 2656109262}
+{if t0==0&&t1==0&&t2==0&&t3==0&&t4==0&&t5==0&&t6==0&&t7==0&&t8==0&&t9==0&&t10==0&&t11==0&&t12==0&&t13==0&&t14==0&&t15==0{0}else if t0==1938345191&&t1==2317464596&&t2==1434003065&&t3==3041513137&&t4==3489550175&&t5==3767509683&&t6==1191162690&&t7==1395346046&&t8==2418673799&&t9==199733506&&t10==2455006306&&t11==2099072212&&t12==2537789729&&t13==2171440522&&t14==3736165600&&t15==2656109262{1}else{2}}
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read32()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+fn main()->u8 {
+let mode=read32();
+let scope=read32();
+let arch=read32();
+let ftz=read32();
+let x=read32();
+let g=read32();
+let r=read32();
+let u=read32();
+let t0=read32();
+let t1=read32();
+let t2=read32();
+let t3=read32();
+let t4=read32();
+let t5=read32();
+let t6=read32();
+let t7=read32();
+let t8=read32();
+let t9=read32();
+let t10=read32();
+let t11=read32();
+let t12=read32();
+let t13=read32();
+let t14=read32();
+let t15=read32();
+ if mode>4294967295||scope>4294967295||arch>4294967295||ftz>4294967295||x>4294967295||g>4294967295||r>4294967295||u>4294967295||t0>4294967295||t1>4294967295||t2>4294967295||t3>4294967295||t4>4294967295||t5>4294967295||t6>4294967295||t7>4294967295||t8>4294967295||t9>4294967295||t10>4294967295||t11>4294967295||t12>4294967295||t13>4294967295||t14>4294967295||t15>4294967295||getchar()<256{let _a=putchar(0);return 0;}
+ let tag=tag_kind(t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15);
+ let status=admit(mode,scope,arch,ftz,tag,x,g,r,u);
+ let _a=putchar(status as u32);0
+}
+
