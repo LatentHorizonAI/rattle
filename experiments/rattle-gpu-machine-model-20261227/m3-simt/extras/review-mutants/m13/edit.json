@@ -1,0 +1,15 @@
+{
+ "id": "m13",
+ "target": "split_warp_needs_disjointness",
+ "what": "refute the TRUE theorem (disjointness restored) with the same overlapping witness; the witness must then be shown disjoint, by refl",
+ "edits": [
+  [
+   "(R : ℕ → ℕ → ℕ) → (l : ℕ) →\n     wexec s (λ k. A k || B k) R l",
+   "(R : ℕ → ℕ → ℕ) →\n     ((l : ℕ) → (A l && B l) ≡ false) → (l : ℕ) →\n     wexec s (λ k. A k || B k) R l"
+  ],
+  [
+   "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) 0)",
+   "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) (λ l2. refl) 0)"
+  ]
+ ]
+}

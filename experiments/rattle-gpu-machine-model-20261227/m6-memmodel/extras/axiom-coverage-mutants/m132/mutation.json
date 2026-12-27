@@ -1,0 +1,14 @@
+{
+ "id": "m132",
+ "module": "ScplSubsumed",
+ "theorem": "le-zero-plus",
+ "original_statement": "pub le-zero-plus : (x : ℕ) → 1 ≤ x → 1 ≤ 0 + x",
+ "mutated_statement": "pub le-zero-plus : (x : ℕ) → 0 ≤ x → 1 ≤ 0 + x",
+ "edit": {
+  "old": "1 ≤ x → 1 ≤ 0 + x",
+  "new": "0 ≤ x → 1 ≤ 0 + x"
+ },
+ "why_wrong": "x = 0",
+ "file": "m132/mutant.antt",
+ "check_module": "M132"
+}

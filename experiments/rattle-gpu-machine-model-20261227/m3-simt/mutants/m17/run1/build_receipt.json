@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_simt",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798335266.089304,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/simt.rt": "09d12f5d19875d4921655e3eb1a0bf8a1357f830ef54abeb6c03a1099cbedceb"
+  },
+  "specs": {
+    "Lib.antt": "74a36e1dbc490e68f1119a83f2b9fdad7a2965c0e99b1703c547704e075c6416",
+    "GpuSimt.antt": "86a05e97d0f8e0d7d337fd64098722cdb911286db0b7094c9d7f2c6282f60a77"
+  },
+  "proofs": {
+    "Lib.antt": "5bf8ba1696007b8ee387c12ce716dd55e4320c136ce7a87cfdc744c0f290d2c7"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 7.825,
+      "stdout_tail": "",
+      "stderr_tail": "error: as printed, the two types first differ where one has `6` (expected), right after `demo_iter known.args.lane known.demo_step_impl-s7.result`, and the other has `7` (found)\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/Lib.antt:39:43\n   |\n39 |   known.demo_step_impl-s8.ensures.exact \u2219 ap (\u03bb v. demo_iter known.args.lane v 7)\n   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      expected type `demo_iter known.args.lane known.demo_step_impl-s7.result 6 \u2261 ?0 this_target known`\n      but this has type `demo_iter known.args.lane known.demo_step_impl-s7.result 7 \u2261 demo_exec known.args.lane known.args.x`\n      here `?0` is the implicit argument {c} of `\u25cc\u2219\u25cc` (introduced at 39:3)\n      (to paste this, add: from Rattle.gpu_mm_simt.specs.GpuSimt use demo_exec; from std.Path use \u25cc\u2261\u25cc)\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798335274.4418132
+}

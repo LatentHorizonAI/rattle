@@ -1,0 +1,10 @@
+v01 REJECTED 1 error: computed as far as they go, the two types differ only where one has `bit_or` (expected) and the other has `bit_and` (found) cx= {'input': [0, 1], 'mutant_body_value': 1, 'model_value': 0, 'proved_library_value': 0}
+v02 REJECTED 1 error: computed as far as they go, the two types differ only where one has `(4294967295 - known.args.cnd)` (expected) and the other has `known.args.cnd` (found) cx= {'input': [1, 0], 'mutant_body_value': 1, 'model_value': 0, 'proved_library_value': 0}
+v03 REJECTED 1 error: record `Rattle.gpu_mm_simt.crate.needs.gpu_mm_simt_any_active-known-2` has no field `if-mask-ne0` cx= {'input': [1], 'mutant_body_value': 0, 'model_value': 1, 'proved_library_value': 1}
+v04 REJECTED 1 error: computed as far as they go, the two types first differ where one has `(bit_and known.args.active known.args.cnd)` (expected) and the other has `known.args.active` (found) cx= {'input': [2147483648, 2147483648], 'mutant_body_value': 0, 'model_value': 2147483648, 'proved_library_value': 2147483648}
+v05 REJECTED 1 error: `demo_body_impl` has goals that its tactic doesn't prove cx= {'input': [1, 0], 'mutant_body_value': 1515870809, 'model_value': 1515870810, 'proved_library_value': 1515870810}
+v06 REJECTED 1 error: computed as far as they go, the two types differ only where one has `4294967295 - known.args.cnd` (expected) and the other has `bit_and known.args.active (4294967295 - known.args.cnd)` (found) cx= {'input': [0, 0], 'mutant_body_value': 4294967295, 'model_value': 0, 'proved_library_value': 0}
+v07 REJECTED 1 error: `demo_init_impl` has goals that its tactic doesn't prove cx= {'input': [1, 0], 'mutant_body_value': 4, 'model_value': 1515870810, 'proved_library_value': 1515870810}
+v08 REJECTED 1 error: computed as far as they go, the two types differ only where one has `bit_xor` (expected) and the other has `bit_or` (found) cx= {'input': [1, 1], 'mutant_body_value': 0, 'model_value': 1, 'proved_library_value': 1}
+v09 REJECTED 1 error: `demo_step_impl` has goals that its tactic doesn't prove cx= {'input': [4, 0], 'mutant_body_value': 4, 'model_value': 7, 'proved_library_value': 7}
+EXIT=0

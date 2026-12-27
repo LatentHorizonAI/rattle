@@ -1,0 +1,188 @@
+{
+ "schema": "cc-gpu-machine-model.native_sensitivity.v1",
+ "module": "m5-atomics",
+ "note": "stand-in C libraries, not the proved library; shows test_native.py detects single subtle bugs",
+ "random_cases_per_export": 20000,
+ "variants": [
+  {
+   "variant": "correct",
+   "c_source": "work/sens/correct.c",
+   "expected_flagged_export": null,
+   "test_exit_code": 0,
+   "mismatches_per_export": {
+    "add": 0,
+    "min": 0,
+    "max": 0,
+    "exch": 0,
+    "inc": 0,
+    "dec": 0,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 0
+   },
+   "schedule_mismatches": 0,
+   "flagged_exports": [],
+   "first_mismatch": {},
+   "as_expected": true
+  },
+  {
+   "variant": "add_saturating",
+   "c_source": "work/sens/add_saturating.c",
+   "expected_flagged_export": "add",
+   "test_exit_code": 1,
+   "mismatches_per_export": {
+    "add": 10768,
+    "min": 0,
+    "max": 0,
+    "exch": 0,
+    "inc": 0,
+    "dec": 0,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 0
+   },
+   "schedule_mismatches": 1997,
+   "flagged_exports": [
+    "add"
+   ],
+   "first_mismatch": {
+    "add": [
+     1,
+     4294967295,
+     4294967295,
+     0
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "variant": "max_signed_compare",
+   "c_source": "work/sens/max_signed_compare.c",
+   "expected_flagged_export": "max",
+   "test_exit_code": 1,
+   "mismatches_per_export": {
+    "add": 0,
+    "min": 0,
+    "max": 11465,
+    "exch": 0,
+    "inc": 0,
+    "dec": 0,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 0
+   },
+   "schedule_mismatches": 0,
+   "flagged_exports": [
+    "max"
+   ],
+   "first_mismatch": {
+    "max": [
+     0,
+     2147483648,
+     0,
+     2147483648
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "variant": "cas_low16_compare",
+   "c_source": "work/sens/cas_low16_compare.c",
+   "expected_flagged_export": "cas",
+   "test_exit_code": 1,
+   "mismatches_per_export": {
+    "add": 0,
+    "min": 0,
+    "max": 0,
+    "exch": 0,
+    "inc": 0,
+    "dec": 0,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 1224
+   },
+   "schedule_mismatches": 0,
+   "flagged_exports": [
+    "cas"
+   ],
+   "first_mismatch": {
+    "cas": [
+     0,
+     65536,
+     1,
+     1,
+     0
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "variant": "inc_strict_bound",
+   "c_source": "work/sens/inc_strict_bound.c",
+   "expected_flagged_export": "inc",
+   "test_exit_code": 1,
+   "mismatches_per_export": {
+    "add": 0,
+    "min": 0,
+    "max": 0,
+    "exch": 0,
+    "inc": 1779,
+    "dec": 0,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 0
+   },
+   "schedule_mismatches": 388,
+   "flagged_exports": [
+    "inc"
+   ],
+   "first_mismatch": {
+    "inc": [
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "variant": "dec_bound_off_by_one",
+   "c_source": "work/sens/dec_bound_off_by_one.c",
+   "expected_flagged_export": "dec",
+   "test_exit_code": 1,
+   "mismatches_per_export": {
+    "add": 0,
+    "min": 0,
+    "max": 0,
+    "exch": 0,
+    "inc": 0,
+    "dec": 1776,
+    "and": 0,
+    "or": 0,
+    "xor": 0,
+    "cas": 0
+   },
+   "schedule_mismatches": 322,
+   "flagged_exports": [
+    "dec"
+   ],
+   "first_mismatch": {
+    "dec": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "as_expected": true
+  }
+ ],
+ "all_as_expected": true,
+ "finished_at_utc": "2026-12-27T01:30:44Z"
+}

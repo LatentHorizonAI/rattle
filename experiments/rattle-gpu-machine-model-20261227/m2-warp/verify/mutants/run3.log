@@ -1,0 +1,2 @@
+v09 REJECTED expected REJECTED 1 error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `bit_and known.args.active known.args.pred` = 1, `known.if-active-gt1.value` = 0. It read 9 hypoth
+k02 ACCEPTED expected ACCEPTED 0 

@@ -1,0 +1,672 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- GpuGrid: module M1 of the cc-gpu-machine-model suite (2026-12-27).
+--
+-- The CUDA / PTX execution hierarchy -- grid, CTA (thread block), warp, lane -- as the PTX ISA
+-- (special registers %tid, %ntid, %ctaid, %nctaid, %laneid, %warpid) and the CUDA C++ Programming
+-- Guide ("Thread Hierarchy", "SIMT Architecture") define it, and as Turing sm_75 (GTX 1650 /
+-- GTX 1660 SUPER) implements it: warps of 32 threads formed from consecutive linear thread ids.
+--
+-- A specification-level model over the native natural numbers. It is not NVIDIA's hardware design
+-- (which is proprietary) and models no timing, scheduling or memory. All theorems are general
+-- (for every extent), proved without axioms or holes.
+--
+-- Contents
+--   1. three-component extents: linearisation, decode, bijection (linear3_*)
+--   2. threads in a CTA and CTAs in a grid (thread_*, cta_*)
+--   3. global linear id g = c * T + t (global_*), the whole launch (launch_*)
+--   4. warps and lanes (warp_of, lane_of, warps_per_cta, same_warp)
+--   5. launch lane masks (lane_mask, active_lanes, popcount32)
+--   6. grid-stride loops (stride_*)
+--   7. 2D tile mapping (tile_*)
+--   8. sm_75 launch limits (sm75_*)
+--   9. arithmetic facts used by the proved oracle in gpu_mm_grid.rt
+from Prim.Native.Nat use ℕ, zero, suc, min, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌^◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, ltb, eqb-eq-true_iff, eqb-eq-false_iff, ltb-eq-true_iff
+from native.Bits use
+    test_bit, test_bit_def, test_bit-two-pow-sub-one, test_bit_of_lt-two-pow, two-pow-pos,
+    two-pow-le-two-pow, two-pow-lt-two-pow
+from native.Nat use
+    div-add-mod', mod-add-div, mod-lt, mod-eq_of_lt, div-eq_of_lt, add-mul-div_left,
+    add-mul-mod_self_left, mul-add-div, mul-add-div_right, mul-add-mod_self_right, div-lt_self,
+    div-div-eq-div-mul, div-lt_iff_lt-mul, le-div_iff_mul-le, mul-le-mul_left, mul-le-mul_right, mul-le-mul
+from std.Bool use Bool, true, false, ◌&&◌
+from std.Logic use inl, inr, ◌↔◌, ◌⊎◌, ◌≢◌
+from std.Path use ap, refl, sym, subst, ◌∙◌, ◌≡◌
+
+-- ===========================================================================
+-- 1. Three-component extents (blockDim / gridDim) and their linearisation
+-- ===========================================================================
+-- CUDA Programming Guide, Thread Hierarchy: for a block of size (Dx, Dy, Dz) the thread of index
+-- (x, y, z) has the ID x + y Dx + z Dx Dy.  Here: linear3 x y z dx dy = x + dx * (y + dy * z).
+abbrev pub linear3 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+linear3 x y z dx dy = x + dx * (y + dy * z)
+
+abbrev pub volume3 : ℕ → ℕ → ℕ → ℕ
+volume3 dx dy dz = dx * dy * dz
+
+-- decode i = (i % dx, (i / dx) % dy, i / (dx * dy))
+abbrev pub coord_x : ℕ → ℕ → ℕ
+coord_x i dx = i % dx
+
+abbrev pub coord_y : ℕ → ℕ → ℕ → ℕ
+coord_y i dx dy = (i / dx) % dy
+
+abbrev pub coord_z : ℕ → ℕ → ℕ → ℕ
+coord_z i dx dy = i / (dx * dy)
+
+pub linear3_lt : (x y z dx dy dz : ℕ) → x < dx → y < dy → z < dz →
+    linear3 x y z dx dy < volume3 dx dy dz
+linear3_lt x y z dx dy dz hx hy hz =
+  let a : dy * suc z ≤ dy * dz = mul-le-mul_left dy hz in
+  let b : suc (y + dy * z) ≤ dy * dz = omega in
+  let c : dx * suc (y + dy * z) ≤ dx * (dy * dz) = mul-le-mul_left dx b in
+  omega
+
+pub linear3_decode_encode : (x y z dx dy : ℕ) → x < dx → y < dy →
+    (coord_x (linear3 x y z dx dy) dx ≡ x)
+    × (coord_y (linear3 x y z dx dy) dx dy ≡ y)
+    × (coord_z (linear3 x y z dx dy) dx dy ≡ z)
+linear3_decode_encode x y z dx dy hx hy =
+  let px : zero < dx = omega in
+  let py : zero < dy = omega in
+  let q0 : (x + dx * (y + dy * z)) / dx ≡ x / dx + (y + dy * z) = add-mul-div_left x (y + dy * z) px in
+  let q1 : x / dx ≡ zero = div-eq_of_lt hx in
+  let q : (x + dx * (y + dy * z)) / dx ≡ y + dy * z = omega in
+  let ex : (x + dx * (y + dy * z)) % dx ≡ x = add-mul-mod_self_left x dx (y + dy * z) ∙ mod-eq_of_lt hx in
+  let ey : ((x + dx * (y + dy * z)) / dx) % dy ≡ y =
+    ap (λ v. v % dy) q ∙ (add-mul-mod_self_left y dy z ∙ mod-eq_of_lt hy) in
+  let r0 : (y + dy * z) / dy ≡ y / dy + z = add-mul-div_left y z py in
+  let r1 : y / dy ≡ zero = div-eq_of_lt hy in
+  let r : (y + dy * z) / dy ≡ z = omega in
+  let ez : (x + dx * (y + dy * z)) / (dx * dy) ≡ z =
+    sym (div-div-eq-div-mul (x + dx * (y + dy * z)) dx dy) ∙ (ap (λ v. v / dy) q ∙ r) in
+  (ex, ey, ez)
+
+pub linear3_encode_decode : (i dx dy : ℕ) →
+    linear3 (coord_x i dx) (coord_y i dx dy) (coord_z i dx dy) dx dy ≡ i
+linear3_encode_decode i dx dy =
+  let e0 : i / dx / dy ≡ i / (dx * dy) = div-div-eq-div-mul i dx dy in
+  let e1 : (i / dx) % dy + dy * (i / dx / dy) ≡ i / dx = mod-add-div (i / dx) dy in
+  let e2 : (i / dx) % dy + dy * (i / (dx * dy)) ≡ i / dx =
+    subst (λ v. (i / dx) % dy + dy * v ≡ i / dx) e0 e1 in
+  let e3 : dx * ((i / dx) % dy + dy * (i / (dx * dy))) ≡ dx * (i / dx) = ap (λ v. dx * v) e2 in
+  let e4 : i % dx + dx * (i / dx) ≡ i = mod-add-div i dx in
+  omega
+
+pub volume3_pos_x : (dx dy dz i : ℕ) → i < volume3 dx dy dz → zero < dx
+volume3_pos_x zero dy dz i h = absurd omega
+volume3_pos_x (suc dx) dy dz i h = omega
+
+pub volume3_pos_y : (dx dy dz i : ℕ) → i < volume3 dx dy dz → zero < dy
+volume3_pos_y dx zero dz i h = absurd omega
+volume3_pos_y dx (suc dy) dz i h = omega
+
+pub linear3_decode_lt : (i dx dy dz : ℕ) → i < volume3 dx dy dz →
+    (coord_x i dx < dx) × (coord_y i dx dy < dy) × (coord_z i dx dy < dz)
+linear3_decode_lt i dx dy dz hi =
+  let px : zero < dx = volume3_pos_x dx dy dz i hi in
+  let py : zero < dy = volume3_pos_y dx dy dz i hi in
+  let pxy : suc zero * suc zero ≤ dx * dy = mul-le-mul px py in
+  let pp : zero < dx * dy = omega in
+  let h2 : i < dz * (dx * dy) = omega in
+  let hz : i / (dx * dy) < dz = (div-lt_iff_lt-mul pp).1 h2 in
+  (mod-lt i px, mod-lt (i / dx) py, hz)
+
+pub linear3_injective : (x1 y1 z1 x2 y2 z2 dx dy : ℕ) → x1 < dx → y1 < dy → x2 < dx → y2 < dy →
+    linear3 x1 y1 z1 dx dy ≡ linear3 x2 y2 z2 dx dy → (x1 ≡ x2) × (y1 ≡ y2) × (z1 ≡ z2)
+linear3_injective x1 y1 z1 x2 y2 z2 dx dy hx1 hy1 hx2 hy2 e =
+  let d1 = linear3_decode_encode x1 y1 z1 dx dy hx1 hy1 in
+  let d2 = linear3_decode_encode x2 y2 z2 dx dy hx2 hy2 in
+  ( sym d1.0 ∙ (ap (λ i. coord_x i dx) e ∙ d2.0)
+  , sym d1.1 ∙ (ap (λ i. coord_y i dx dy) e ∙ d2.1)
+  , sym d1.2 ∙ (ap (λ i. coord_z i dx dy) e ∙ d2.2) )
+
+-- ===========================================================================
+-- 2. Threads in a CTA (%tid < %ntid) and CTAs in a grid (%ctaid < %nctaid)
+-- ===========================================================================
+-- t = tx + ntx * (ty + nty * tz), T = ntx * nty * ntz
+abbrev pub thread_linear : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+thread_linear tx ty tz ntx nty = linear3 tx ty tz ntx nty
+
+abbrev pub cta_threads : ℕ → ℕ → ℕ → ℕ
+cta_threads ntx nty ntz = volume3 ntx nty ntz
+
+abbrev pub thread_x : ℕ → ℕ → ℕ
+thread_x t ntx = coord_x t ntx
+
+abbrev pub thread_y : ℕ → ℕ → ℕ → ℕ
+thread_y t ntx nty = coord_y t ntx nty
+
+abbrev pub thread_z : ℕ → ℕ → ℕ → ℕ
+thread_z t ntx nty = coord_z t ntx nty
+
+pub thread_linear_lt : (tx ty tz ntx nty ntz : ℕ) → tx < ntx → ty < nty → tz < ntz →
+    thread_linear tx ty tz ntx nty < cta_threads ntx nty ntz
+thread_linear_lt tx ty tz ntx nty ntz = linear3_lt tx ty tz ntx nty ntz
+
+pub thread_decode_encode : (tx ty tz ntx nty ntz : ℕ) → tx < ntx → ty < nty → tz < ntz →
+    (thread_linear tx ty tz ntx nty < cta_threads ntx nty ntz)
+    × (thread_x (thread_linear tx ty tz ntx nty) ntx ≡ tx)
+    × (thread_y (thread_linear tx ty tz ntx nty) ntx nty ≡ ty)
+    × (thread_z (thread_linear tx ty tz ntx nty) ntx nty ≡ tz)
+thread_decode_encode tx ty tz ntx nty ntz hx hy hz =
+  let d = linear3_decode_encode tx ty tz ntx nty hx hy in
+  (linear3_lt tx ty tz ntx nty ntz hx hy hz, d.0, d.1, d.2)
+
+pub thread_encode_decode : (t ntx nty ntz : ℕ) → t < cta_threads ntx nty ntz →
+    (thread_x t ntx < ntx) × (thread_y t ntx nty < nty) × (thread_z t ntx nty < ntz)
+    × (thread_linear (thread_x t ntx) (thread_y t ntx nty) (thread_z t ntx nty) ntx nty ≡ t)
+thread_encode_decode t ntx nty ntz h =
+  let r = linear3_decode_lt t ntx nty ntz h in
+  (r.0, r.1, r.2, linear3_encode_decode t ntx nty)
+
+pub thread_linear_injective : (tx1 ty1 tz1 tx2 ty2 tz2 ntx nty : ℕ) →
+    tx1 < ntx → ty1 < nty → tx2 < ntx → ty2 < nty →
+    thread_linear tx1 ty1 tz1 ntx nty ≡ thread_linear tx2 ty2 tz2 ntx nty →
+    (tx1 ≡ tx2) × (ty1 ≡ ty2) × (tz1 ≡ tz2)
+thread_linear_injective tx1 ty1 tz1 tx2 ty2 tz2 ntx nty =
+  linear3_injective tx1 ty1 tz1 tx2 ty2 tz2 ntx nty
+
+-- c = cx + ncx * (cy + ncy * cz), G = ncx * ncy * ncz
+abbrev pub cta_linear : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
+cta_linear cx cy cz ncx ncy = linear3 cx cy cz ncx ncy
+
+abbrev pub grid_ctas : ℕ → ℕ → ℕ → ℕ
+grid_ctas ncx ncy ncz = volume3 ncx ncy ncz
+
+abbrev pub cta_x : ℕ → ℕ → ℕ
+cta_x c ncx = coord_x c ncx
+
+abbrev pub cta_y : ℕ → ℕ → ℕ → ℕ
+cta_y c ncx ncy = coord_y c ncx ncy
+
+abbrev pub cta_z : ℕ → ℕ → ℕ → ℕ
+cta_z c ncx ncy = coord_z c ncx ncy
+
+pub cta_linear_lt : (cx cy cz ncx ncy ncz : ℕ) → cx < ncx → cy < ncy → cz < ncz →
+    cta_linear cx cy cz ncx ncy < grid_ctas ncx ncy ncz
+cta_linear_lt cx cy cz ncx ncy ncz = linear3_lt cx cy cz ncx ncy ncz
+
+pub cta_decode_encode : (cx cy cz ncx ncy ncz : ℕ) → cx < ncx → cy < ncy → cz < ncz →
+    (cta_linear cx cy cz ncx ncy < grid_ctas ncx ncy ncz)
+    × (cta_x (cta_linear cx cy cz ncx ncy) ncx ≡ cx)
+    × (cta_y (cta_linear cx cy cz ncx ncy) ncx ncy ≡ cy)
+    × (cta_z (cta_linear cx cy cz ncx ncy) ncx ncy ≡ cz)
+cta_decode_encode cx cy cz ncx ncy ncz hx hy hz =
+  let d = linear3_decode_encode cx cy cz ncx ncy hx hy in
+  (linear3_lt cx cy cz ncx ncy ncz hx hy hz, d.0, d.1, d.2)
+
+pub cta_encode_decode : (c ncx ncy ncz : ℕ) → c < grid_ctas ncx ncy ncz →
+    (cta_x c ncx < ncx) × (cta_y c ncx ncy < ncy) × (cta_z c ncx ncy < ncz)
+    × (cta_linear (cta_x c ncx) (cta_y c ncx ncy) (cta_z c ncx ncy) ncx ncy ≡ c)
+cta_encode_decode c ncx ncy ncz h =
+  let r = linear3_decode_lt c ncx ncy ncz h in
+  (r.0, r.1, r.2, linear3_encode_decode c ncx ncy)
+
+-- ===========================================================================
+-- 3. The global linear id g = c * T + t, and the whole launch
+-- ===========================================================================
+abbrev pub global_id : ℕ → ℕ → ℕ → ℕ
+global_id c t nt = c * nt + t
+
+abbrev pub global_cta : ℕ → ℕ → ℕ
+global_cta g nt = g / nt
+
+abbrev pub global_tid : ℕ → ℕ → ℕ
+global_tid g nt = g % nt
+
+pub prod_pos_right : (a b i : ℕ) → i < a * b → zero < b
+prod_pos_right a zero i h = absurd omega
+prod_pos_right a (suc b) i h = omega
+
+pub global_id_lt : (c t nc nt : ℕ) → c < nc → t < nt → global_id c t nt < nc * nt
+global_id_lt c t nc nt hc ht =
+  let a : suc c * nt ≤ nc * nt = mul-le-mul_right nt hc in
+  omega
+
+pub global_split_join : (c t nt : ℕ) → t < nt →
+    (global_cta (global_id c t nt) nt ≡ c) × (global_tid (global_id c t nt) nt ≡ t)
+global_split_join c t nt ht =
+  let p : zero < nt = omega in
+  let q1 : t / nt ≡ zero = div-eq_of_lt ht in
+  let q : c + t / nt ≡ c = omega in
+  (mul-add-div_right p c t ∙ q, mul-add-mod_self_right c nt t ∙ mod-eq_of_lt ht)
+
+pub global_decode_encode : (c t nc nt : ℕ) → c < nc → t < nt →
+    (global_id c t nt < nc * nt)
+    × (global_cta (global_id c t nt) nt ≡ c) × (global_tid (global_id c t nt) nt ≡ t)
+global_decode_encode c t nc nt hc ht =
+  let d = global_split_join c t nt ht in
+  (global_id_lt c t nc nt hc ht, d.0, d.1)
+
+pub global_encode_decode : (g nc nt : ℕ) → g < nc * nt →
+    (global_cta g nt < nc) × (global_tid g nt < nt)
+    × (global_id (global_cta g nt) (global_tid g nt) nt ≡ g)
+global_encode_decode g nc nt hg =
+  let p : zero < nt = prod_pos_right nc nt g hg in
+  ((div-lt_iff_lt-mul p).1 hg, mod-lt g p, div-add-mod' g nt)
+
+pub global_id_injective : (c1 t1 c2 t2 nt : ℕ) → t1 < nt → t2 < nt →
+    global_id c1 t1 nt ≡ global_id c2 t2 nt → (c1 ≡ c2) × (t1 ≡ t2)
+global_id_injective c1 t1 c2 t2 nt h1 h2 e =
+  let d1 = global_split_join c1 t1 nt h1 in
+  let d2 = global_split_join c2 t2 nt h2 in
+  (sym d1.0 ∙ (ap (λ g. global_cta g nt) e ∙ d2.0), sym d1.1 ∙ (ap (λ g. global_tid g nt) e ∙ d2.1))
+
+-- Every launched thread (CTA (cx, cy, cz), thread (tx, ty, tz)) gets a global id below G * T ...
+pub launch_decode_encode : (cx cy cz ncx ncy ncz tx ty tz ntx nty ntz : ℕ) →
+    cx < ncx → cy < ncy → cz < ncz → tx < ntx → ty < nty → tz < ntz →
+    (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)
+       < grid_ctas ncx ncy ncz * cta_threads ntx nty ntz)
+    × (cta_x (global_cta (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ncx ≡ cx)
+    × (cta_y (global_cta (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ncx ncy ≡ cy)
+    × (cta_z (global_cta (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ncx ncy ≡ cz)
+    × (thread_x (global_tid (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ntx ≡ tx)
+    × (thread_y (global_tid (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ntx nty ≡ ty)
+    × (thread_z (global_tid (global_id (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty) (cta_threads ntx nty ntz)) (cta_threads ntx nty ntz)) ntx nty ≡ tz)
+launch_decode_encode cx cy cz ncx ncy ncz tx ty tz ntx nty ntz hcx hcy hcz htx hty htz =
+  let cd = cta_decode_encode cx cy cz ncx ncy ncz hcx hcy hcz in
+  let td = thread_decode_encode tx ty tz ntx nty ntz htx hty htz in
+  let gd = global_decode_encode (cta_linear cx cy cz ncx ncy) (thread_linear tx ty tz ntx nty)
+             (grid_ctas ncx ncy ncz) (cta_threads ntx nty ntz) cd.0 td.0 in
+  ( gd.0
+  , ap (λ c. cta_x c ncx) gd.1 ∙ cd.1
+  , ap (λ c. cta_y c ncx ncy) gd.1 ∙ cd.2
+  , ap (λ c. cta_z c ncx ncy) gd.1 ∙ cd.3
+  , ap (λ t. thread_x t ntx) gd.2 ∙ td.1
+  , ap (λ t. thread_y t ntx nty) gd.2 ∙ td.2
+  , ap (λ t. thread_z t ntx nty) gd.2 ∙ td.3 )
+
+-- ... and every global id below G * T names exactly that thread.
+pub launch_encode_decode : (g ncx ncy ncz ntx nty ntz : ℕ) →
+    g < grid_ctas ncx ncy ncz * cta_threads ntx nty ntz →
+    (cta_x (global_cta g (cta_threads ntx nty ntz)) ncx < ncx)
+    × (cta_y (global_cta g (cta_threads ntx nty ntz)) ncx ncy < ncy)
+    × (cta_z (global_cta g (cta_threads ntx nty ntz)) ncx ncy < ncz)
+    × (thread_x (global_tid g (cta_threads ntx nty ntz)) ntx < ntx)
+    × (thread_y (global_tid g (cta_threads ntx nty ntz)) ntx nty < nty)
+    × (thread_z (global_tid g (cta_threads ntx nty ntz)) ntx nty < ntz)
+    × (global_id
+         (cta_linear (cta_x (global_cta g (cta_threads ntx nty ntz)) ncx)
+                     (cta_y (global_cta g (cta_threads ntx nty ntz)) ncx ncy)
+                     (cta_z (global_cta g (cta_threads ntx nty ntz)) ncx ncy) ncx ncy)
+         (thread_linear (thread_x (global_tid g (cta_threads ntx nty ntz)) ntx)
+                        (thread_y (global_tid g (cta_threads ntx nty ntz)) ntx nty)
+                        (thread_z (global_tid g (cta_threads ntx nty ntz)) ntx nty) ntx nty)
+         (cta_threads ntx nty ntz) ≡ g)
+launch_encode_decode g ncx ncy ncz ntx nty ntz h =
+  let gd = global_encode_decode g (grid_ctas ncx ncy ncz) (cta_threads ntx nty ntz) h in
+  let cd = cta_encode_decode (global_cta g (cta_threads ntx nty ntz)) ncx ncy ncz gd.0 in
+  let td = thread_encode_decode (global_tid g (cta_threads ntx nty ntz)) ntx nty ntz gd.1 in
+  ( cd.0, cd.1, cd.2, td.0, td.1, td.2
+  , ap (λ c. global_id c (thread_linear (thread_x (global_tid g (cta_threads ntx nty ntz)) ntx)
+                                        (thread_y (global_tid g (cta_threads ntx nty ntz)) ntx nty)
+                                        (thread_z (global_tid g (cta_threads ntx nty ntz)) ntx nty) ntx nty)
+                         (cta_threads ntx nty ntz)) cd.3
+    ∙ (ap (λ t. global_id (global_cta g (cta_threads ntx nty ntz)) t (cta_threads ntx nty ntz)) td.3 ∙ gd.2) )
+
+-- ===========================================================================
+-- 4. Warps and lanes: warps are formed from consecutive linear thread ids
+-- ===========================================================================
+-- CUDA Programming Guide, SIMT Architecture: "The way a block is partitioned into warps is always
+-- the same; each warp contains threads of consecutive, increasing thread IDs with the first warp
+-- containing thread 0." Warp size 32 (all compute capabilities, sm_75 included).
+abbrev pub warp_of : ℕ → ℕ
+warp_of t = t / 32
+
+abbrev pub lane_of : ℕ → ℕ
+lane_of t = t % 32
+
+abbrev pub warps_per_cta : ℕ → ℕ
+warps_per_cta nt = (nt + 31) / 32
+
+pub warp_lane_split : (t : ℕ) → (32 * warp_of t + lane_of t ≡ t) × (lane_of t < 32)
+warp_lane_split t = (omega, omega)
+
+pub warp_lt_warps_per_cta : (t nt : ℕ) → t < nt → warp_of t < warps_per_cta nt
+warp_lt_warps_per_cta t nt h = omega
+
+pub warp_lane_compose : (w l : ℕ) → l < 32 → (warp_of (32 * w + l) ≡ w) × (lane_of (32 * w + l) ≡ l)
+warp_lane_compose w l h = (omega, omega)
+
+pub warps_per_cta_ceiling : (nt : ℕ) → (nt ≤ 32 * warps_per_cta nt) × (32 * warps_per_cta nt < nt + 32)
+warps_per_cta_ceiling nt = (omega, omega)
+
+-- Two threads share a warp when one 32-aligned block of consecutive linear ids holds both.
+abbrev pub same_warp : ℕ → ℕ → Type 0
+same_warp t1 t2 = (w : ℕ) × (32 * w ≤ t1) × (t1 < 32 * w + 32) × (32 * w ≤ t2) × (t2 < 32 * w + 32)
+
+pub same_warp_iff : (t1 t2 : ℕ) → same_warp t1 t2 ↔ (warp_of t1 ≡ warp_of t2)
+same_warp_iff t1 t2 =
+  ( λ s. let a : t1 / 32 ≡ s.0 = omega in let b : t2 / 32 ≡ s.0 = omega in a ∙ sym b
+  , λ e. (t1 / 32, omega, omega, omega, omega) )
+
+-- ===========================================================================
+-- 5. Launch lane masks: bit l of warp w's mask is set iff thread 32 w + l exists
+-- ===========================================================================
+-- bit l of x is (x / 2^l) % 2
+abbrev pub bit : ℕ → ℕ → ℕ
+bit l x = (x / 2 ^ l) % 2
+
+-- lanes of warp w that hold a thread of a CTA with nt threads
+abbrev pub active_lanes : ℕ → ℕ → ℕ
+active_lanes nt w = min 32 (nt - 32 * w)
+
+-- the mask that __activemask() / %lanemask-style code sees at launch: 2^(active lanes) - 1
+abbrev pub lane_mask : ℕ → ℕ → ℕ
+lane_mask nt w = 2 ^ active_lanes nt w - 1
+
+pub bit_lt_two : (l x : ℕ) → bit l x < 2
+bit_lt_two l x = omega
+
+pub bit_ones : (m l : ℕ) → (bit l (2 ^ m - 1) ≡ 1) ↔ (l < m)
+bit_ones m l =
+  let e : eqb (bit l (2 ^ m - 1)) 1 ≡ ltb l m =
+    sym (test_bit_def (2 ^ m - 1) l) ∙ test_bit-two-pow-sub-one m l in
+  ( λ h. (ltb-eq-true_iff l m).0 (sym e ∙ (eqb-eq-true_iff (bit l (2 ^ m - 1)) 1).1 h)
+  , λ h. (eqb-eq-true_iff (bit l (2 ^ m - 1)) 1).0 (e ∙ (ltb-eq-true_iff l m).1 h) )
+
+pub lane_mask_bit : (nt w l : ℕ) → l < 32 → (bit l (lane_mask nt w) ≡ 1) ↔ (32 * w + l < nt)
+lane_mask_bit nt w l hl =
+  ( λ h. let lt : l < active_lanes nt w = (bit_ones (active_lanes nt w) l).0 h in omega
+  , λ h. let lt : l < active_lanes nt w = omega in (bit_ones (active_lanes nt w) l).1 lt )
+
+pub lane_mask_bit_clear : (nt w l : ℕ) → l < 32 → nt ≤ 32 * w + l → bit l (lane_mask nt w) ≡ 0
+lane_mask_bit_clear nt w l hl h =
+  let ne : bit l (lane_mask nt w) ≢ 1 =
+    λ e. let c : 32 * w + l < nt = (lane_mask_bit nt w l hl).0 e in omega in
+  omega
+
+pub lane_mask_lt : (nt w : ℕ) → lane_mask nt w < 4294967296
+lane_mask_lt nt w =
+  let le32 : active_lanes nt w ≤ 32 = omega in
+  let a : 2 ^ active_lanes nt w ≤ 2 ^ 32 = two-pow-le-two-pow (active_lanes nt w) 32 le32 in
+  let b : zero < 2 ^ active_lanes nt w = two-pow-pos (active_lanes nt w) in
+  omega
+
+pub lane_mask_high_bits : (nt w l : ℕ) → 32 ≤ l → bit l (lane_mask nt w) ≡ 0
+lane_mask_high_bits nt w l hl =
+  let lt : lane_mask nt w < 2 ^ 32 = lane_mask_lt nt w in
+  let f : test_bit (lane_mask nt w) l ≡ false = test_bit_of_lt-two-pow 32 (lane_mask nt w) l lt hl in
+  let g : eqb (bit l (lane_mask nt w)) 1 ≡ false = sym (test_bit_def (lane_mask nt w) l) ∙ f in
+  let ne : bit l (lane_mask nt w) ≢ 1 = (eqb-eq-false_iff (bit l (lane_mask nt w)) 1).0 g in
+  omega
+
+pub lane_mask_full : (nt w : ℕ) → 32 * w + 32 ≤ nt → lane_mask nt w ≡ 4294967295
+lane_mask_full nt w h =
+  let e : active_lanes nt w ≡ 32 = omega in
+  ap (λ m. 2 ^ m - 1) e
+
+pub lane_mask_beyond : (nt w : ℕ) → warps_per_cta nt ≤ w → lane_mask nt w ≡ 0
+lane_mask_beyond nt w h =
+  let e : active_lanes nt w ≡ 0 = omega in
+  ap (λ m. 2 ^ m - 1) e
+
+pub lane_mask_partial : (nt w : ℕ) → w ≡ nt / 32 → lane_mask nt w ≡ 2 ^ (nt % 32) - 1
+lane_mask_partial nt w h =
+  let e : active_lanes nt w ≡ nt % 32 = omega in
+  ap (λ m. 2 ^ m - 1) e
+
+pub lane_mask_last : (nt : ℕ) → 1 ≤ nt →
+    lane_mask nt (warps_per_cta nt - 1) ≡ 2 ^ (nt - 32 * (warps_per_cta nt - 1)) - 1
+lane_mask_last nt h =
+  let e : active_lanes nt (warps_per_cta nt - 1) ≡ nt - 32 * (warps_per_cta nt - 1) = omega in
+  ap (λ m. 2 ^ m - 1) e
+
+-- number of set bits among bits 0 .. n-1
+pub popcount_upto : ℕ → ℕ → ℕ
+popcount_upto zero x = 0
+popcount_upto (suc n) x = popcount_upto n x + bit n x
+
+abbrev pub popcount32 : ℕ → ℕ
+popcount32 x = popcount_upto 32 x
+
+pub popcount_ones : (n m : ℕ) → popcount_upto n (2 ^ m - 1) ≡ min n m
+unfolding popcount_upto
+popcount_ones zero m = omega
+popcount_ones (suc n) m =
+  let ih : popcount_upto n (2 ^ m - 1) ≡ min n m = popcount_ones n m in
+  let cases : (n < m) ⊎ (m ≤ n) = omega in
+  elim cases
+    [ inl lt ↦ let one : bit n (2 ^ m - 1) ≡ 1 = (bit_ones m n).1 lt in omega
+    | inr ge ↦
+        let ne : bit n (2 ^ m - 1) ≢ 1 = λ e. let c : n < m = (bit_ones m n).0 e in omega in
+        omega ]
+
+pub lane_mask_popcount : (nt w : ℕ) → popcount32 (lane_mask nt w) ≡ active_lanes nt w
+lane_mask_popcount nt w =
+  let e : min 32 (active_lanes nt w) ≡ active_lanes nt w = omega in
+  popcount_ones 32 (active_lanes nt w) ∙ e
+
+pub last_warp_popcount : (nt : ℕ) → 1 ≤ nt →
+    popcount32 (lane_mask nt (warps_per_cta nt - 1)) ≡ nt - 32 * (warps_per_cta nt - 1)
+last_warp_popcount nt h =
+  let e : active_lanes nt (warps_per_cta nt - 1) ≡ nt - 32 * (warps_per_cta nt - 1) = omega in
+  lane_mask_popcount nt (warps_per_cta nt - 1) ∙ e
+
+-- the warps' active lanes add up to the CTA: sum over w < W of active_lanes nt w
+pub active_upto : ℕ → ℕ → ℕ
+active_upto nt zero = 0
+active_upto nt (suc n) = active_upto nt n + active_lanes nt n
+
+pub active_upto_eq : (nt n : ℕ) → active_upto nt n ≡ min (32 * n) nt
+unfolding active_upto
+active_upto_eq nt zero = omega
+active_upto_eq nt (suc n) = omega (active_upto_eq nt n)
+
+pub warps_partition_cta : (nt : ℕ) → active_upto nt (warps_per_cta nt) ≡ nt
+warps_partition_cta nt =
+  let e : min (32 * warps_per_cta nt) nt ≡ nt = omega in
+  active_upto_eq nt (warps_per_cta nt) ∙ e
+
+pub thread_in_own_mask : (t nt : ℕ) → t < nt → bit (lane_of t) (lane_mask nt (warp_of t)) ≡ 1
+thread_in_own_mask t nt h =
+  let hl : lane_of t < 32 = omega in
+  let hw : 32 * warp_of t + lane_of t < nt = omega in
+  (lane_mask_bit nt (warp_of t) (lane_of t) hl).1 hw
+
+pub mask_bit_names_thread : (nt w l : ℕ) → l < 32 → bit l (lane_mask nt w) ≡ 1 →
+    (32 * w + l < nt) × (warp_of (32 * w + l) ≡ w) × (lane_of (32 * w + l) ≡ l)
+mask_bit_names_thread nt w l hl h = ((lane_mask_bit nt w l hl).0 h, omega, omega)
+
+-- ===========================================================================
+-- 6. Grid-stride loops: for (k = g; k < n; k += P) with P = G * T threads
+-- ===========================================================================
+abbrev pub stride_owner : ℕ → ℕ → ℕ
+stride_owner k p = k % p
+
+abbrev pub stride_iter : ℕ → ℕ → ℕ
+stride_iter k p = k / p
+
+abbrev pub stride_index : ℕ → ℕ → ℕ → ℕ
+stride_index g j p = g + j * p
+
+-- trip count of thread g: the number of j with g + j * p < n
+abbrev pub stride_trips : ℕ → ℕ → ℕ → ℕ
+stride_trips n p g = (n - g + p - 1) / p
+
+pub stride_unique : (p g1 j1 g2 j2 : ℕ) → g1 < p → g2 < p →
+    stride_index g1 j1 p ≡ stride_index g2 j2 p → (g1 ≡ g2) × (j1 ≡ j2)
+stride_unique p g1 j1 g2 j2 h1 h2 e =
+  let e2 : global_id j1 g1 p ≡ global_id j2 g2 p = omega in
+  let d = global_id_injective j1 g1 j2 g2 p h1 h2 e2 in
+  (d.1, d.0)
+
+-- every index k < n is visited by exactly one pair (thread g < P, iteration j): k = g + j * P
+pub grid_stride_cover : (n p k : ℕ) → zero < p → k < n →
+    ((g : ℕ) × (j : ℕ) × (g < p) × (k ≡ stride_index g j p))
+    × ((g1 j1 g2 j2 : ℕ) → g1 < p → g2 < p → k ≡ stride_index g1 j1 p → k ≡ stride_index g2 j2 p
+        → (g1 ≡ g2) × (j1 ≡ j2))
+grid_stride_cover n p k hp hk =
+  ( (stride_owner k p, stride_iter k p, mod-lt k hp, omega)
+  , λ g1 j1 g2 j2 h1 h2 e1 e2. stride_unique p g1 j1 g2 j2 h1 h2 (sym e1 ∙ e2) )
+
+pub stride_canonical : (g j p : ℕ) → g < p →
+    (stride_owner (stride_index g j p) p ≡ g) × (stride_iter (stride_index g j p) p ≡ j)
+stride_canonical g j p h =
+  let e : stride_index g j p ≡ global_id j g p = omega in
+  let d = global_split_join j g p h in
+  (ap (λ v. v % p) e ∙ d.1, ap (λ v. v / p) e ∙ d.0)
+
+pub stride_trips_spec : (n p g j : ℕ) → zero < p → (j < stride_trips n p g) ↔ (stride_index g j p < n)
+stride_trips_spec n p g j hp =
+  ( λ h. let a : suc j * p ≤ n - g + p - 1 = (le-div_iff_mul-le hp).0 h in omega
+  , λ h. let a : suc j * p ≤ n - g + p - 1 = omega in (le-div_iff_mul-le hp).1 a )
+
+-- the trip count computed piecewise, as the oracle does: 0 if g >= n, else ceil((n - g) / p)
+pub stride_trips_none : (n p g : ℕ) → zero < p → n ≤ g → stride_trips n p g ≡ 0
+stride_trips_none n p g hp h =
+  let e : n - g + p - 1 ≡ p - 1 = omega in
+  let z : (p - 1) / p ≡ zero = div-eq_of_lt (omega) in
+  ap (λ v. v / p) e ∙ z
+
+pub ceil_div_exact : (r p : ℕ) → zero < p → r % p ≡ 0 → (r + p - 1) / p ≡ r / p
+ceil_div_exact r p hp h0 =
+  let d : r % p + p * (r / p) ≡ r = mod-add-div r p in
+  let e : r + p - 1 ≡ p * (r / p) + (p - 1) = omega in
+  let f : (p * (r / p) + (p - 1)) / p ≡ r / p + (p - 1) / p = mul-add-div hp (r / p) (p - 1) in
+  let z : (p - 1) / p ≡ zero = div-eq_of_lt (omega) in
+  let q : r / p + (p - 1) / p ≡ r / p = omega in
+  ap (λ v. v / p) e ∙ (f ∙ q)
+
+pub ceil_div_inexact : (r p : ℕ) → zero < p → r % p ≢ 0 → (r + p - 1) / p ≡ r / p + 1
+ceil_div_inexact r p hp hn =
+  let d : r % p + p * (r / p) ≡ r = mod-add-div r p in
+  let lt : r % p < p = mod-lt r hp in
+  let e : r + p - 1 ≡ p * (r / p + 1) + (r % p - 1) = omega in
+  let f : (p * (r / p + 1) + (r % p - 1)) / p ≡ (r / p + 1) + (r % p - 1) / p =
+    mul-add-div hp (r / p + 1) (r % p - 1) in
+  let z : (r % p - 1) / p ≡ zero = div-eq_of_lt (omega) in
+  let q : (r / p + 1) + (r % p - 1) / p ≡ r / p + 1 = omega in
+  ap (λ v. v / p) e ∙ (f ∙ q)
+
+pub ceil_div_inexact_lt : (r p : ℕ) → zero < p → r % p ≢ 0 → r / p < r
+ceil_div_inexact_lt r p hp hn =
+  let d : r % p + p * (r / p) ≡ r = mod-add-div r p in
+  let lt : r % p < p = mod-lt r hp in
+  let rpos : zero < r = omega in
+  div-lt_self rpos (omega)
+
+-- ===========================================================================
+-- 7. 2D tile mapping: row = nty * cy + ty, col = ntx * cx + tx
+-- ===========================================================================
+abbrev pub tile_coord : ℕ → ℕ → ℕ → ℕ
+tile_coord nb cb x = nb * cb + x
+
+pub tile_coord_injective : (nb c1 x1 c2 x2 : ℕ) → x1 < nb → x2 < nb →
+    tile_coord nb c1 x1 ≡ tile_coord nb c2 x2 → (c1 ≡ c2) × (x1 ≡ x2)
+tile_coord_injective nb c1 x1 c2 x2 h1 h2 e =
+  let e2 : global_id c1 x1 nb ≡ global_id c2 x2 nb = omega in
+  global_id_injective c1 x1 c2 x2 nb h1 h2 e2
+
+pub tile_map_injective : (ntx nty cx1 cy1 tx1 ty1 cx2 cy2 tx2 ty2 : ℕ) →
+    tx1 < ntx → tx2 < ntx → ty1 < nty → ty2 < nty →
+    tile_coord nty cy1 ty1 ≡ tile_coord nty cy2 ty2 →
+    tile_coord ntx cx1 tx1 ≡ tile_coord ntx cx2 tx2 →
+    (cx1 ≡ cx2) × (tx1 ≡ tx2) × (cy1 ≡ cy2) × (ty1 ≡ ty2)
+tile_map_injective ntx nty cx1 cy1 tx1 ty1 cx2 cy2 tx2 ty2 hx1 hx2 hy1 hy2 er ec =
+  let r = tile_coord_injective nty cy1 ty1 cy2 ty2 hy1 hy2 er in
+  let c = tile_coord_injective ntx cx1 tx1 cx2 tx2 hx1 hx2 ec in
+  (c.0, c.1, r.0, r.1)
+
+-- and every matrix element (row, col) below (ncy * nty, ncx * ntx) is reached: with injectivity,
+-- the tile map is a bijection between the launch's (cy, ty, cx, tx) box and the matrix
+pub tile_map_cover : (ntx nty ncx ncy row col : ℕ) → row < ncy * nty → col < ncx * ntx →
+    (row / nty < ncy) × (row % nty < nty) × (col / ntx < ncx) × (col % ntx < ntx)
+    × (tile_coord nty (row / nty) (row % nty) ≡ row) × (tile_coord ntx (col / ntx) (col % ntx) ≡ col)
+tile_map_cover ntx nty ncx ncy row col hr hc =
+  let r = global_encode_decode row ncy nty hr in
+  let c = global_encode_decode col ncx ntx hc in
+  let er : tile_coord nty (row / nty) (row % nty) ≡ row = omega in
+  let ec : tile_coord ntx (col / ntx) (col % ntx) ≡ col = omega in
+  (r.0, r.1, c.0, c.1, er, ec)
+
+-- ===========================================================================
+-- 8. sm_75 launch limits (CUDA Programming Guide, compute capability 7.5)
+-- ===========================================================================
+-- threads per block <= 1024; block dims <= 1024 x 1024 x 64; grid dims <= (2^31 - 1) x 65535 x 65535
+abbrev pub sm75_block_ok : ℕ → ℕ → ℕ → Bool
+sm75_block_ok ntx nty ntz =
+  leb 1 ntx && leb ntx 1024 && leb 1 nty && leb nty 1024 && leb 1 ntz && leb ntz 64
+    && leb (ntx * nty * ntz) 1024
+
+abbrev pub sm75_grid_ok : ℕ → ℕ → ℕ → Bool
+sm75_grid_ok ncx ncy ncz =
+  leb 1 ncx && leb ncx 2147483647 && leb 1 ncy && leb ncy 65535 && leb 1 ncz && leb ncz 65535
+
+pub sm75_block_warps : (ntx nty ntz : ℕ) → sm75_block_ok ntx nty ntz ≡ true →
+    (1 ≤ cta_threads ntx nty ntz) × (cta_threads ntx nty ntz ≤ 1024)
+    × (warps_per_cta (cta_threads ntx nty ntz) ≤ 32)
+sm75_block_warps ntx nty ntz h =
+  let hx : 1 ≤ ntx = grind in
+  let hy : 1 ≤ nty = grind in
+  let hz : 1 ≤ ntz = grind in
+  let hp : ntx * nty * ntz ≤ 1024 = grind in
+  let m : 1 * 1 * 1 ≤ ntx * nty * ntz = mul-le-mul (mul-le-mul hx hy) hz in
+  (omega, hp, omega)
+
+pub sm75_launch_threads_le : (ncx ncy ncz ntx nty ntz : ℕ) →
+    sm75_grid_ok ncx ncy ncz ≡ true → sm75_block_ok ntx nty ntz ≡ true →
+    grid_ctas ncx ncy ncz * cta_threads ntx nty ntz ≤ 2147483647 * 65535 * 65535 * 1024
+sm75_launch_threads_le ncx ncy ncz ntx nty ntz hg hb =
+  let hx : ncx ≤ 2147483647 = grind in
+  let hy : ncy ≤ 65535 = grind in
+  let hz : ncz ≤ 65535 = grind in
+  let ht : ntx * nty * ntz ≤ 1024 = grind in
+  let g : ncx * ncy * ncz ≤ 2147483647 * 65535 * 65535 = mul-le-mul (mul-le-mul hx hy) hz in
+  mul-le-mul g ht
+
+-- a valid sm_75 launch can hold more threads than a u64 counts: global linear ids need more
+-- than 64 bits, so the oracle's u64 global id must (and does) guard its range
+pub sm75_launch_exceeds_u64 :
+    (sm75_grid_ok 2147483647 65535 65535 ≡ true) × (sm75_block_ok 1024 1 1 ≡ true)
+    × (18446744073709551615 < grid_ctas 2147483647 65535 65535 * cta_threads 1024 1 1)
+sm75_launch_exceeds_u64 = (refl, refl, omega)
+
+-- ===========================================================================
+-- 9. Arithmetic facts used by the proved oracle (gpu_mm_grid.rt)
+-- ===========================================================================
+pub u32_mul_le : (a b : ℕ) → a < 4294967296 → b < 4294967296 → a * b ≤ 18446744065119617025
+u32_mul_le a b ha hb =
+  let ha2 : a ≤ 4294967295 = omega in
+  let hb2 : b ≤ 4294967295 = omega in
+  let m : a * b ≤ 4294967295 * 4294967295 = mul-le-mul ha2 hb2 in
+  omega
+
+pub mul_fits_iff : (a c m : ℕ) → zero < c → (a ≤ m / c) ↔ (a * c ≤ m)
+mul_fits_iff a c m hc = le-div_iff_mul-le hc
+
+pub in_volume_iff : (i a b c : ℕ) → zero < a → zero < b → (i / a / b < c) ↔ (i < a * b * c)
+in_volume_iff i a b c ha hb =
+  let pab : suc zero * suc zero ≤ a * b = mul-le-mul ha hb in
+  let p : zero < a * b = omega in
+  let e : i / a / b ≡ i / (a * b) = div-div-eq-div-mul i a b in
+  let f = div-lt_iff_lt-mul {k = a * b} {x = i} {y = c} p in
+  ( λ h. let h1 : i / (a * b) < c = subst (λ v. v < c) e h in
+         let h2 : i < c * (a * b) = f.0 h1 in omega
+  , λ h. let h2 : i < c * (a * b) = omega in
+         let h1 : i / (a * b) < c = f.1 h2 in subst (λ v. v < c) (sym e) h1 )
+
+pub fits_after_iff : (c t nt m : ℕ) → zero < nt → t ≤ m → (c ≤ (m - t) / nt) ↔ (c * nt + t ≤ m)
+fits_after_iff c t nt m hp ht =
+  let f = le-div_iff_mul-le {k = nt} {x = c} {y = m - t} hp in
+  (λ h. let a : c * nt ≤ m - t = f.0 h in omega, λ h. let a : c * nt ≤ m - t = omega in f.1 a)
+
+pub linear3_steps : (x y z dx dy dz : ℕ) → x < dx → y < dy → z < dz →
+    (y + dy * z < dy * dz) × (dx * (y + dy * z) + dx ≤ dx * dy * dz)
+linear3_steps x y z dx dy dz hx hy hz =
+  let a : dy * suc z ≤ dy * dz = mul-le-mul_left dy hz in
+  let b : suc (y + dy * z) ≤ dy * dz = omega in
+  let c : dx * suc (y + dy * z) ≤ dx * (dy * dz) = mul-le-mul_left dx b in
+  (omega, omega)
+
+pub div_div_volume : (i a b : ℕ) → i / a / b ≡ i / (a * b)
+div_div_volume i a b = div-div-eq-div-mul i a b
+
+pub pow2_below_32 : (r : ℕ) → r < 32 →
+    (zero < 2 ^ r) × (2 ^ r < 4294967296) × (1 * 2 ^ r % 2 ^ 32 ≡ 2 ^ r)
+pow2_below_32 r h =
+  let a : zero < 2 ^ r = two-pow-pos r in
+  let b : 2 ^ r < 2 ^ 32 = two-pow-lt-two-pow r 32 h in
+  let c : 1 * 2 ^ r % 2 ^ 32 ≡ 2 ^ r = omega (mod-eq_of_lt b) in
+  (a, omega, c)

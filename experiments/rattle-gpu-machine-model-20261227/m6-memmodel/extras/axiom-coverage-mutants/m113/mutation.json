@@ -1,0 +1,14 @@
+{
+ "id": "m113",
+ "module": "ScplSubsumed",
+ "theorem": "bool-ext",
+ "original_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ y",
+ "mutated_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ not y",
+ "edit": {
+  "old": "→ x ≡ y",
+  "new": "→ x ≡ not y"
+ },
+ "why_wrong": "x = y = true",
+ "file": "m113/mutant.antt",
+ "check_module": "M113"
+}

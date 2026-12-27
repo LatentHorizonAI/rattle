@@ -1,0 +1,14 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt:60:25: TypeMismatch: in `occ_map_cons_nil`: as printed, the two types differ only where one has `1` (expected), right after `occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) []) ≡`
+  and the other has `occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) [])` (found)
+  computed as far as they go, the two types are `Path ℕ 0 1` (expected) and `Path ℕ 0 0` (found)
+  expected type `occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) []) ≡ 1`
+  but this has type `occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) []) ≡ occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) [])`
+src/Census.antt:88:5: DependsOnUnadmitted: 1 declaration that depends on `occ_map_cons_nil`, which was rejected, was not checked: seqs01_exactly_once
+src/Census.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 138 declaration(s) admitted, 2 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1048 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 138 declaration(s) admitted, 2 not, in 6.53 s
+
+exit=1

@@ -1,0 +1,10 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared/cache
+src/Lib.antt:287:83: TypeMismatch: in `split_warp_independent`: expected type `A l2 && B l2 ≡ false`, but this has type `A l2 && B l2 ≡ A l2 && B l2`
+  computed as far as they go, the two types are `Path Bool (A l2 && B l2) false` (expected) and `Path Bool (A l2 && B l2) (A l2 && B l2)` (found)
+  `A l2 && B l2` computes no further: `◌&&◌` matches on `A l2`
+src/Lib.antt:294:5: DependsOnUnadmitted: 1 declaration that depends on `split_warp_independent`, which was rejected, was not checked: split_warp_order_irrelevant
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 168 declaration(s) admitted, 2 rejected, 0 with holes; 168 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 168 declaration(s) admitted, 2 not, with 23 module(s) of its dependencies (23 loaded from the cache (elaboration taken from it)); 2409 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 168 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 13 of the unchanged module(s) not opened: this run's kernel saw none of their 902 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 168 declaration(s) admitted, 2 not, in 0.38 s

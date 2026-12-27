@@ -1,0 +1,687 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- GpuAtomics (module M5 of the cc-gpu-machine-model suite): PTX atomic read-modify-write operations
+--   atom.{add,min,max,exch,cas,inc,dec,and,or,xor}.u32
+-- on ONE 32-bit memory word, as specified by the PTX ISA (programming-model level, sm_75 target).
+-- A word is a native natural number below 2^32 = 4294967296; only atom.add can overflow and it wraps
+-- modulo 2^32.  Every atomic returns the old value (PTX: d = old) and stores atom_new op old.
+-- All atomics on the word are totally ordered (atomicity): a schedule is the list of thread ids in that
+-- order, and executing it is a left fold of the per-operation functions.
+-- This is a specification-level model, not NVIDIA's hardware design.  It does not model scopes
+-- (.cta/.gpu/.sys), memory-ordering semantics (.relaxed/.acquire/.release), other memory locations,
+-- 64-bit, signed or floating-point variants, or performance.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌<◌, ◌≤◌, max, min, bit_and, bit_or, bit_xor
+from native.Bool use eqb, leb, ltb
+from native.Nat use ℕ_set, mod-lt, mod-eq_of_lt, mod_self, mod-add-mod, min-eq_left, zero-mod, zero-add, add-mod_right, add-mul-mod_self_left
+from native.Bits use bit_and_comm, bit_or_comm, bit_xor_comm, bit_and_assoc, bit_or_assoc, bit_xor_assoc, bit_and_self, bit_or_self, bit_xor_cancel_right, bit_and-le_left, bit_or-lt-two-pow, bit_xor-lt-two-pow
+from native.List use length, take, replicate, get_elem?, length-replicate, take-replicate, length-map, map-take
+from std.Bool use Bool, cond, false, true, ◌||◌, ◌&&◌
+from std.List use List, [], ◌∷◌, ◌++◌, map, foldr, Perm
+use std.List.Perm
+from std.Logic use inl, inr, ◌⊎◌, ◌≢◌
+from std.Option use some, some-injective
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+
+-- ===== 1. The operations (PTX operand b, and for cas the pair b = compare, c = new value) =====
+pub data AtomOp : Type 0 where
+  aadd : ℕ → AtomOp
+  amin : ℕ → AtomOp
+  amax : ℕ → AtomOp
+  aexch : ℕ → AtomOp
+  acas : ℕ → ℕ → AtomOp
+  ainc : ℕ → AtomOp
+  adec : ℕ → AtomOp
+  aand : ℕ → AtomOp
+  aor : ℕ → AtomOp
+  axor : ℕ → AtomOp
+
+-- New value stored by each atomic, from the PTX ISA description of atom (d = old in every case):
+--   add: old + b (mod 2^32)      min/max: min(old, b), max(old, b)      exch: b
+--   cas: (old == b) then c else old
+--   inc: (old >= b) then 0 else old + 1
+--   dec: ((old == 0) or (old > b)) then b else old - 1
+--   and/or/xor: bitwise
+abbrev pub add_new : ℕ → ℕ → ℕ
+add_new old b = (old + b) % 4294967296
+
+abbrev pub min_new : ℕ → ℕ → ℕ
+min_new old b = min old b
+
+abbrev pub max_new : ℕ → ℕ → ℕ
+max_new old b = max old b
+
+abbrev pub exch_new : ℕ → ℕ → ℕ
+exch_new old b = b
+
+abbrev pub cas_new : ℕ → ℕ → ℕ → ℕ
+cas_new old c n = cond (eqb old c) n old
+
+abbrev pub inc_new : ℕ → ℕ → ℕ
+inc_new old b = cond (leb b old) 0 (old + 1)
+
+abbrev pub dec_new : ℕ → ℕ → ℕ
+dec_new old b = cond (eqb old 0 || ltb b old) b (old - 1)
+
+abbrev pub and_new : ℕ → ℕ → ℕ
+and_new old b = bit_and old b
+
+abbrev pub or_new : ℕ → ℕ → ℕ
+or_new old b = bit_or old b
+
+abbrev pub xor_new : ℕ → ℕ → ℕ
+xor_new old b = bit_xor old b
+
+abbrev pub atom_new : AtomOp → ℕ → ℕ
+atom_new (aadd b) old = add_new old b
+atom_new (amin b) old = min_new old b
+atom_new (amax b) old = max_new old b
+atom_new (aexch b) old = exch_new old b
+atom_new (acas c n) old = cas_new old c n
+atom_new (ainc b) old = inc_new old b
+atom_new (adec b) old = dec_new old b
+atom_new (aand b) old = and_new old b
+atom_new (aor b) old = or_new old b
+atom_new (axor b) old = xor_new old b
+
+-- The atomic RMW as a function from the old value to (returned value, new value).
+abbrev pub atom : AtomOp → ℕ → ℕ × ℕ
+atom op old = (old, atom_new op old)
+
+-- ===== 2. Totally ordered execution on the word =====
+-- exec: the final value after a totally ordered list of atomics; rets: what each one returned, in order.
+abbrev pub exec : ℕ → List AtomOp → ℕ
+exec m [] = m
+exec m (op ∷ ops) = atom_new op (exec m ops)
+
+abbrev pub rets : ℕ → List AtomOp → List ℕ
+rets m [] = []
+rets m (op ∷ ops) = (atom op m).0 ∷ rets (atom op m).1 ops
+
+-- A kernel gives each thread id its operation (prog); a schedule s is the order of the threads on the word.
+abbrev pub final : (ℕ → AtomOp) → ℕ → List ℕ → ℕ
+final prog init s = exec init (map prog s)
+
+abbrev pub returned : (ℕ → AtomOp) → ℕ → List ℕ → List ℕ
+returned prog init s = rets init (map prog s)
+
+pub atom_returns_old : (op : AtomOp) (m : ℕ) → (atom op m).0 ≡ m
+atom_returns_old op m = refl
+
+-- The k-th executed atomic returns the value left by the first k (the order is total and each op is indivisible).
+pub rets_at : (m : ℕ) (ops : List AtomOp) (k : ℕ) → k < length ops
+    → get_elem? (rets m ops) k ≡ some (exec m (take k ops))
+rets_at m [] k h = absurd omega
+rets_at m (op ∷ ops) zero h = refl
+rets_at m (op ∷ ops) (suc k) h = rets_at (atom_new op m) ops k omega
+
+-- Operands that are 32-bit words.
+abbrev pub op_words : AtomOp → Type 0
+op_words (aadd b) = b < 4294967296
+op_words (amin b) = b < 4294967296
+op_words (amax b) = b < 4294967296
+op_words (aexch b) = b < 4294967296
+op_words (acas c n) = (c < 4294967296) × (n < 4294967296)
+op_words (ainc b) = b < 4294967296
+op_words (adec b) = b < 4294967296
+op_words (aand b) = b < 4294967296
+op_words (aor b) = b < 4294967296
+op_words (axor b) = b < 4294967296
+
+-- The memory word stays a 32-bit word under every atomic with word operands.
+pub word_closed : (op : AtomOp) (m : ℕ) → m < 4294967296 → op_words op → atom_new op m < 4294967296
+word_closed (aadd b) m h hb = omega
+word_closed (amin b) m h hb = omega
+word_closed (amax b) m h hb = omega
+word_closed (aexch b) m h hb = hb
+word_closed (acas c n) m h hb = grind
+word_closed (ainc b) m h hb = grind
+word_closed (adec b) m h hb = grind
+word_closed (aand b) m h hb = omega (bit_and-le_left m b)
+word_closed (aor b) m h hb = bit_or-lt-two-pow 32 m b h hb
+word_closed (axor b) m h hb = bit_xor-lt-two-pow 32 m b h hb
+
+pub final_word : (prog : ℕ → AtomOp) → ((t : ℕ) → op_words (prog t)) → (init : ℕ) (s : List ℕ)
+    → init < 4294967296 → final prog init s < 4294967296
+final_word prog hw init [] h = h
+final_word prog hw init (t ∷ s) h = final_word prog hw (atom_new (prog t) init) s (word_closed (prog t) init h (hw t))
+
+-- ===== 3. Order independence =====
+-- Two atomics commute on the word when both orders leave the same value.
+abbrev pub Commute : AtomOp → AtomOp → Type 0
+Commute a b = (m : ℕ) → atom_new b (atom_new a m) ≡ atom_new a (atom_new b m)
+
+abbrev pub fold_effect : (ℕ → AtomOp) → ℕ → List ℕ → ℕ
+fold_effect prog init s = foldr (λ t acc. atom_new (prog t) acc) init s
+
+pub fold_effect_shift : (prog : ℕ → AtomOp) → ((t u : ℕ) → Commute (prog t) (prog u))
+    → (t m : ℕ) (s : List ℕ) → fold_effect prog (atom_new (prog t) m) s ≡ atom_new (prog t) (fold_effect prog m s)
+fold_effect_shift prog hc t m [] = refl
+fold_effect_shift prog hc t m (u ∷ s) =
+    ap (atom_new (prog u)) (fold_effect_shift prog hc t m s) ∙ hc t u (fold_effect prog m s)
+
+pub final_is_fold : (prog : ℕ → AtomOp) → ((t u : ℕ) → Commute (prog t) (prog u))
+    → (m : ℕ) (s : List ℕ) → final prog m s ≡ fold_effect prog m s
+final_is_fold prog hc m [] = refl
+final_is_fold prog hc m (t ∷ s) =
+    final_is_fold prog hc (atom_new (prog t) m) s ∙ fold_effect_shift prog hc t m s
+
+-- Generic theorem: if every pair of the kernel's atomics commutes, every permutation of the schedule
+-- gives the same final value (std.List Perm, proved through Perm.foldr-eq).
+pub commuting_order_independent : (prog : ℕ → AtomOp) → ((t u : ℕ) → Commute (prog t) (prog u))
+    → (init : ℕ) {s s' : List ℕ} → Perm s s' → final prog init s ≡ final prog init s'
+commuting_order_independent prog hc init {s} {s'} p =
+    final_is_fold prog hc init s
+    ∙ Perm.foldr-eq ℕ_set (λ t acc. atom_new (prog t) acc) (λ a b x. hc b a x) p init
+    ∙ sym (final_is_fold prog hc init s')
+
+pub add_commute : (a b : ℕ) → Commute (aadd a) (aadd b)
+add_commute a b m = omega
+
+pub max_commute : (a b : ℕ) → Commute (amax a) (amax b)
+max_commute a b m = omega
+
+pub min_commute : (a b : ℕ) → Commute (amin a) (amin b)
+min_commute a b m = omega
+
+pub and_commute : (a b : ℕ) → Commute (aand a) (aand b)
+and_commute a b m = bit_and_assoc m a b ∙ ap (bit_and m) (bit_and_comm a b) ∙ sym (bit_and_assoc m b a)
+
+pub or_commute : (a b : ℕ) → Commute (aor a) (aor b)
+or_commute a b m = bit_or_assoc m a b ∙ ap (bit_or m) (bit_or_comm a b) ∙ sym (bit_or_assoc m b a)
+
+pub xor_commute : (a b : ℕ) → Commute (axor a) (axor b)
+xor_commute a b m = bit_xor_assoc m a b ∙ ap (bit_xor m) (bit_xor_comm a b) ∙ sym (bit_xor_assoc m b a)
+
+-- Theorem 3: order independence of atom.max, atom.min, atom.and, atom.or, atom.xor.
+pub max_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. amax (v t)) init s ≡ final (λ t. amax (v t)) init s'
+max_order_independent v init p =
+    commuting_order_independent (λ t. amax (v t)) (λ t u. max_commute (v t) (v u)) init p
+
+pub min_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. amin (v t)) init s ≡ final (λ t. amin (v t)) init s'
+min_order_independent v init p =
+    commuting_order_independent (λ t. amin (v t)) (λ t u. min_commute (v t) (v u)) init p
+
+pub and_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. aand (v t)) init s ≡ final (λ t. aand (v t)) init s'
+and_order_independent v init p =
+    commuting_order_independent (λ t. aand (v t)) (λ t u. and_commute (v t) (v u)) init p
+
+pub or_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. aor (v t)) init s ≡ final (λ t. aor (v t)) init s'
+or_order_independent v init p =
+    commuting_order_independent (λ t. aor (v t)) (λ t u. or_commute (v t) (v u)) init p
+
+pub xor_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. axor (v t)) init s ≡ final (λ t. axor (v t)) init s'
+xor_order_independent v init p =
+    commuting_order_independent (λ t. axor (v t)) (λ t u. xor_commute (v t) (v u)) init p
+
+-- Theorem 3 (laws): commutative and associative; max, min, and, or idempotent; xor cancels.
+pub max_laws : (a b c : ℕ)
+    → (max_new a b ≡ max_new b a) × (max_new (max_new a b) c ≡ max_new a (max_new b c)) × (max_new a a ≡ a)
+max_laws a b c = (omega, omega, omega)
+
+pub min_laws : (a b c : ℕ)
+    → (min_new a b ≡ min_new b a) × (min_new (min_new a b) c ≡ min_new a (min_new b c)) × (min_new a a ≡ a)
+min_laws a b c = (omega, omega, omega)
+
+pub and_laws : (a b c : ℕ)
+    → (and_new a b ≡ and_new b a) × (and_new (and_new a b) c ≡ and_new a (and_new b c)) × (and_new a a ≡ a)
+and_laws a b c = (bit_and_comm a b, bit_and_assoc a b c, bit_and_self a)
+
+pub or_laws : (a b c : ℕ)
+    → (or_new a b ≡ or_new b a) × (or_new (or_new a b) c ≡ or_new a (or_new b c)) × (or_new a a ≡ a)
+or_laws a b c = (bit_or_comm a b, bit_or_assoc a b c, bit_or_self a)
+
+pub xor_laws : (a b c : ℕ)
+    → (xor_new a b ≡ xor_new b a) × (xor_new (xor_new a b) c ≡ xor_new a (xor_new b c)) × (xor_new (xor_new a b) b ≡ a)
+xor_laws a b c = (bit_xor_comm a b, bit_xor_assoc a b c, bit_xor_cancel_right a b)
+
+-- Repeating the same max (min) atomic changes nothing; repeating the same xor restores the word.
+pub max_atom_idempotent : (m v : ℕ) → exec m (amax v ∷ amax v ∷ []) ≡ exec m (amax v ∷ [])
+max_atom_idempotent m v = omega
+
+pub min_atom_idempotent : (m v : ℕ) → exec m (amin v ∷ amin v ∷ []) ≡ exec m (amin v ∷ [])
+min_atom_idempotent m v = omega
+
+pub xor_atom_twice_cancels : (m v : ℕ) → exec m (axor v ∷ axor v ∷ []) ≡ m
+xor_atom_twice_cancels m v = bit_xor_cancel_right m v
+
+-- Closed form for max: the final value is the maximum of init and every operand.
+pub max_final_closed : (v : ℕ → ℕ) (init : ℕ) (s : List ℕ)
+    → final (λ t. amax (v t)) init s ≡ max init (foldr max 0 (map v s))
+max_final_closed v init [] = omega
+max_final_closed v init (t ∷ s) = max_final_closed v (max init (v t)) s ∙ omega
+
+-- ===== 4. atom.add =====
+abbrev pub sum : List ℕ → ℕ
+sum vs = foldr (λ a acc. a + acc) 0 vs
+
+pub sum_perm : {vs ws : List ℕ} → Perm vs ws → sum vs ≡ sum ws
+sum_perm p = Perm.foldr-eq ℕ_set (λ a acc. a + acc) (λ a b x. omega) p 0
+
+pub add_list_closed : (init : ℕ) (vs : List ℕ) → init < 4294967296
+    → exec init (map aadd vs) ≡ (init + sum vs) % 4294967296
+add_list_closed init [] h = omega
+add_list_closed init (v ∷ vs) h = add_list_closed ((init + v) % 4294967296) vs omega ∙ omega
+
+-- Theorem 1: for any list of increments the final value is (init + sum) mod 2^32, and the same for any permutation.
+pub add_order_independent : (init : ℕ) {vs ws : List ℕ} → init < 4294967296 → Perm vs ws
+    → (exec init (map aadd vs) ≡ (init + sum vs) % 4294967296)
+      × (exec init (map aadd vs) ≡ exec init (map aadd ws))
+add_order_independent init {vs} {ws} h p =
+    ( add_list_closed init vs h
+    , add_list_closed init vs h ∙ ap (λ x. (init + x) % 4294967296) (sum_perm p) ∙ sym (add_list_closed init ws h) )
+
+pub add_final_closed : (v : ℕ → ℕ) (init : ℕ) (s : List ℕ) → init < 4294967296
+    → final (λ t. aadd (v t)) init s ≡ (init + sum (map v s)) % 4294967296
+add_final_closed v init [] h = omega
+add_final_closed v init (t ∷ s) h = add_final_closed v ((init + v t) % 4294967296) s omega ∙ omega
+
+pub add_schedule_order_independent : (v : ℕ → ℕ) (init : ℕ) {s s' : List ℕ} → Perm s s'
+    → final (λ t. aadd (v t)) init s ≡ final (λ t. aadd (v t)) init s'
+add_schedule_order_independent v init p =
+    commuting_order_independent (λ t. aadd (v t)) (λ t u. add_commute (v t) (v u)) init p
+
+-- ===== 5. Tickets: n threads each doing atom.add 1 =====
+pub map_const : (op : AtomOp) (s : List ℕ) → map (λ t. op) s ≡ replicate (length s) op
+unfolding replicate
+map_const op [] = refl
+map_const op (t ∷ s) = ap (λ r. op ∷ r) (map_const op s)
+
+pub exec_add_ones : (m k : ℕ) → m < 4294967296 → exec m (replicate k (aadd 1)) ≡ (m + k) % 4294967296
+unfolding replicate
+exec_add_ones m zero h = omega
+exec_add_ones m (suc k) h = exec_add_ones ((m + 1) % 4294967296) k omega ∙ omega
+
+-- Theorem 2a: in any schedule, the k-th executed atom.add 1 returns (init + k) mod 2^32.
+pub ticket_value : (init : ℕ) (s : List ℕ) (k : ℕ) → init < 4294967296 → k < length s
+    → get_elem? (returned (λ t. aadd 1) init s) k ≡ some ((init + k) % 4294967296)
+ticket_value init s k h hk =
+    ap (λ ops. get_elem? (rets init ops) k) (map_const (aadd 1) s)
+    ∙ rets_at init (replicate (length s) (aadd 1)) k (omega (length-replicate (length s) (aadd 1)))
+    ∙ ap (λ ops. some (exec init ops)) (take-replicate k (length s) (aadd 1))
+    ∙ ap (λ n. some (exec init (replicate n (aadd 1)))) (min-eq_left {n = k} {m = length s} omega)
+    ∙ ap some (exec_add_ones init k h)
+
+-- Theorem 2b: with at most 2^32 threads the returned tickets are pairwise distinct.
+pub tickets_unique : (init : ℕ) (s : List ℕ) (j k : ℕ) → init < 4294967296 → length s ≤ 4294967296
+    → j < k → k < length s
+    → get_elem? (returned (λ t. aadd 1) init s) j ≢ get_elem? (returned (λ t. aadd 1) init s) k
+tickets_unique init s j k h hn hjk hk e =
+  let e2 : some ((init + j) % 4294967296) ≡ some ((init + k) % 4294967296) =
+      sym (ticket_value init s j h omega) ∙ e ∙ ticket_value init s k h hk in
+  let e3 : (init + j) % 4294967296 ≡ (init + k) % 4294967296 = some-injective _ _ e2 in
+  omega
+
+-- ===== 6. atom.cas =====
+pub cond_same : (b : Bool) (x : ℕ) → cond b x x ≡ x
+cond_same true x = refl
+cond_same false x = refl
+
+pub cas_losers : (c n : ℕ) (s : List ℕ) → rets n (map (λ u. acas c n) s) ≡ replicate (length s) n
+unfolding replicate
+cas_losers c n [] = refl
+cas_losers c n (u ∷ s) =
+    ap (λ m. n ∷ rets m (map (λ u. acas c n) s)) (cond_same (eqb n c) n) ∙ ap (λ r. n ∷ r) (cas_losers c n s)
+
+-- Any number of threads doing cas(compare c, new n) on a word holding c: the first returns c, all others n.
+pub cas_first_wins : (c n t : ℕ) (s : List ℕ)
+    → returned (λ u. acas c n) c (t ∷ s) ≡ c ∷ replicate (length s) n
+cas_first_wins c n t s =
+  let w : cas_new c c n ≡ n = grind in
+  ap (λ m. c ∷ rets m (map (λ u. acas c n) s)) w ∙ ap (λ r. c ∷ r) (cas_losers c n s)
+
+abbrev pub count_of : ℕ → List ℕ → ℕ
+count_of x [] = 0
+count_of x (y ∷ ys) = cond (eqb y x) 1 0 + count_of x ys
+
+pub count_replicate_other : (x y m : ℕ) → x ≢ y → count_of x (replicate m y) ≡ 0
+unfolding replicate
+count_replicate_other x y zero h = refl
+count_replicate_other x y (suc m) h =
+  let e : eqb y x ≡ false = grind in
+  ap (λ b. cond b 1 0 + count_of x (replicate m y)) e ∙ omega (count_replicate_other x y m h)
+
+pub count_replicate_same : (x m : ℕ) → count_of x (replicate m x) ≡ m
+unfolding replicate
+count_replicate_same x zero = refl
+count_replicate_same x (suc m) =
+  let e : eqb x x ≡ true = grind in
+  ap (λ b. cond b 1 0 + count_of x (replicate m x)) e ∙ omega (count_replicate_same x m)
+
+-- Theorem 5: n >= 1 threads doing atom.cas(0, 1) on a word holding 0, in any order: exactly one returns 0
+-- and every other returns 1; the word ends at 1.
+pub cas_single_winner : (t : ℕ) (s : List ℕ)
+    → (returned (λ u. acas 0 1) 0 (t ∷ s) ≡ 0 ∷ replicate (length s) 1)
+      × (count_of 0 (returned (λ u. acas 0 1) 0 (t ∷ s)) ≡ 1)
+      × (count_of 1 (returned (λ u. acas 0 1) 0 (t ∷ s)) ≡ length s)
+      × (final (λ u. acas 0 1) 0 (t ∷ s) ≡ 1)
+cas_single_winner t s =
+  let r : returned (λ u. acas 0 1) 0 (t ∷ s) ≡ 0 ∷ replicate (length s) 1 = cas_first_wins 0 1 t s in
+  ( r
+  , ap (count_of 0) r ∙ ap (λ k. 1 + k) (count_replicate_other 0 1 (length s) (λ e. absurd omega)) ∙ refl
+  , ap (count_of 1) r ∙ omega (count_replicate_same 1 (length s))
+  , cas_final 1 0 1 s refl )
+  where
+    cas_final : (m c n : ℕ) (s : List ℕ) → m ≡ n → exec m (map (λ u. acas c n) s) ≡ n
+    cas_final m c n [] e = e
+    cas_final m c n (u ∷ s) e = cas_final (cas_new m c n) c n s (grind)
+
+-- ===== 7. atom.exch =====
+-- Theorem 4a: the final value is the last value exchanged.
+pub exch_last_wins : (v : ℕ → ℕ) (init : ℕ) (s : List ℕ) (t : ℕ)
+    → final (λ u. aexch (v u)) init (s ++ [ t ]) ≡ v t
+exch_last_wins v init [] t = refl
+exch_last_wins v init (u ∷ s) t = exch_last_wins v (v u) s t
+
+-- Theorem 4b: a concrete witness, two orders of the same two exchanges give 2 and 1.
+pub exch_order_dependent :
+    (Perm {A = ℕ} (0 ∷ 1 ∷ []) (1 ∷ 0 ∷ []))
+    × (final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡ 2)
+    × (final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡ 1)
+exch_order_dependent = (Perm.swap 1 0 [], refl, refl)
+
+pub exch_not_order_independent :
+    ¬ ((v : ℕ → ℕ) (init : ℕ) (s s' : List ℕ) → Perm s s'
+        → final (λ u. aexch (v u)) init s ≡ final (λ u. aexch (v u)) init s')
+exch_not_order_independent h =
+  let e : ◌≡◌ {A = ℕ} 2 1 = h (λ u. u + 1) 0 (0 ∷ 1 ∷ []) (1 ∷ 0 ∷ []) (Perm.swap 1 0 []) in
+  omega
+
+-- ===== 8. Why atomics: a non-atomic ld / add / st, interleaved =====
+-- Two threads each run  ld.u32 r, [a];  add.u32 r, r, 1;  st.u32 [a], r.
+-- State: memory word, then per thread its program counter (0 ld, 1 add, 2 st, 3 done) and register.
+pub data NState : Type 0 where
+  nstate : ℕ → ℕ → ℕ → ℕ → ℕ → NState
+
+abbrev pub n_mem : NState → ℕ
+n_mem (nstate m p0 r0 p1 r1) = m
+
+abbrev pub ni_mem : ℕ → ℕ → ℕ → ℕ
+ni_mem m pc r = cond (eqb pc 2) r m
+
+abbrev pub ni_reg : ℕ → ℕ → ℕ → ℕ
+ni_reg m pc r = cond (eqb pc 0) m (cond (eqb pc 1) ((r + 1) % 4294967296) r)
+
+abbrev pub ni_pc : ℕ → ℕ
+ni_pc pc = cond (ltb pc 3) (pc + 1) pc
+
+abbrev pub nstep : NState → ℕ → NState
+nstep (nstate m p0 r0 p1 r1) t =
+    cond (eqb t 0)
+      (nstate (ni_mem m p0 r0) (ni_pc p0) (ni_reg m p0 r0) p1 r1)
+      (nstate (ni_mem m p1 r1) p0 r0 (ni_pc p1) (ni_reg m p1 r1))
+
+abbrev pub nrun : NState → List ℕ → NState
+nrun st [] = st
+nrun st (t ∷ ts) = nrun (nstep st t) ts
+
+abbrev pub nonatomic_final : ℕ → List ℕ → ℕ
+nonatomic_final init sched = n_mem (nrun (nstate init 0 0 0 0) sched)
+
+-- Theorem 6: the interleaving ld0 ld1 add0 add1 st0 st1 ends at init + 1, the serial order at init + 2.
+pub lost_update : (init : ℕ)
+    → (nonatomic_final init (0 ∷ 1 ∷ 0 ∷ 1 ∷ 0 ∷ 1 ∷ []) ≡ (init + 1) % 4294967296)
+      × (nonatomic_final init (0 ∷ 0 ∷ 0 ∷ 1 ∷ 1 ∷ 1 ∷ []) ≡ (init + 2) % 4294967296)
+      × ((init + 1) % 4294967296 ≢ (init + 2) % 4294967296)
+lost_update init =
+  let serial : nonatomic_final init (0 ∷ 0 ∷ 0 ∷ 1 ∷ 1 ∷ 1 ∷ []) ≡ ((init + 1) % 4294967296 + 1) % 4294967296 = refl in
+  (refl, serial ∙ omega, λ e. omega)
+
+pub lost_update_small : (init : ℕ) → init + 2 < 4294967296
+    → (nonatomic_final init (0 ∷ 1 ∷ 0 ∷ 1 ∷ 0 ∷ 1 ∷ []) ≡ init + 1)
+      × (final (λ t. aadd 1) init (0 ∷ 1 ∷ []) ≡ init + 2)
+      × (final (λ t. aadd 1) init (1 ∷ 0 ∷ []) ≡ init + 2)
+lost_update_small init h = ((lost_update init).0 ∙ omega, omega, omega)
+
+-- With atom.add instead, every schedule of the increments ends at init + (number of threads).
+pub atomic_adds_never_lose : (init : ℕ) (s : List ℕ) → init < 4294967296
+    → final (λ t. aadd 1) init s ≡ (init + length s) % 4294967296
+atomic_adds_never_lose init s h =
+    ap (exec init) (map_const (aadd 1) s) ∙ exec_add_ones init (length s) h
+
+-- ===== 9. atom.inc and atom.dec: modular counters with period b + 1 =====
+pub inc_lemma : (r b : ℕ) → r < b + 1 → inc_new r b ≡ (r + 1) % (b + 1)
+inc_lemma r b h =
+  let cases : (r < b) ⊎ (r ≡ b) = omega in
+  elim cases
+    [ inl lt ↦ grind (mod-eq_of_lt {n = r + 1} {m = b + 1} omega)
+    | inr eq ↦ grind (mod_self (b + 1)) ]
+
+pub inc_step_mod : (k b : ℕ) → inc_new (k % (b + 1)) b ≡ (k + 1) % (b + 1)
+inc_step_mod k b = inc_lemma (k % (b + 1)) b (mod-lt k {m = b + 1} omega) ∙ mod-add-mod k (b + 1) 1
+
+-- Theorem 7: repeated atom.inc with bound b counts modulo b + 1 (cycles through 0..b).
+pub inc_wraps : (b j k : ℕ) → exec (j % (b + 1)) (replicate k (ainc b)) ≡ (j + k) % (b + 1)
+unfolding replicate
+inc_wraps b j zero = grind
+inc_wraps b j (suc k) =
+    ap (λ x. exec x (replicate k (ainc b))) (inc_step_mod j b) ∙ inc_wraps b (j + 1) k ∙ grind
+
+-- From 0, the k-th atom.inc returns k mod (b + 1).
+pub inc_cycle : (b n k : ℕ) → k < n
+    → get_elem? (rets 0 (replicate n (ainc b))) k ≡ some (k % (b + 1))
+inc_cycle b n k hk =
+    rets_at 0 (replicate n (ainc b)) k (omega (length-replicate n (ainc b)))
+    ∙ ap (λ ops. some (exec 0 ops)) (take-replicate k n (ainc b))
+    ∙ ap (λ n'. some (exec 0 (replicate n' (ainc b)))) (min-eq_left {n = k} {m = n} omega)
+    ∙ ap (λ x. some (exec x (replicate k (ainc b)))) (sym (zero-mod (b + 1)))
+    ∙ ap some (inc_wraps b 0 k)
+    ∙ ap (λ x. some (x % (b + 1))) (zero-add k)
+
+pub inc_period : (m b : ℕ) → m ≤ b → exec m (replicate (b + 1) (ainc b)) ≡ m
+inc_period m b h =
+    ap (λ x. exec x (replicate (b + 1) (ainc b))) (sym (mod-eq_of_lt {n = m} {m = b + 1} omega))
+    ∙ inc_wraps b m (b + 1)
+    ∙ add-mod_right m (b + 1)
+    ∙ mod-eq_of_lt {n = m} {m = b + 1} omega
+
+-- inc and dec undo each other on 0..b.
+pub dec_inc_inverse : (m b : ℕ) → m ≤ b → (dec_new (inc_new m b) b ≡ m) × (inc_new (dec_new m b) b ≡ m)
+dec_inc_inverse m b h = (grind, grind)
+
+-- The bound is tight: with more than 2^32 threads tickets 0 and 2^32 collide.
+pub tickets_wrap_beyond_2_32 : (init : ℕ) (s : List ℕ) → init < 4294967296 → 4294967296 < length s
+    → get_elem? (returned (λ t. aadd 1) init s) 0 ≡ get_elem? (returned (λ t. aadd 1) init s) 4294967296
+tickets_wrap_beyond_2_32 init s h hn =
+  let same : (init + 0) % 4294967296 ≡ (init + 4294967296) % 4294967296 = omega in
+  ticket_value init s 0 h omega ∙ ap some same ∙ sym (ticket_value init s 4294967296 h hn)
+
+pub cas_exactly_one_winner : (c n t : ℕ) (s : List ℕ) → n ≢ c
+    → (count_of c (returned (λ u. acas c n) c (t ∷ s)) ≡ 1)
+      × (count_of n (returned (λ u. acas c n) c (t ∷ s)) ≡ length s)
+cas_exactly_one_winner c n t s hne =
+  let r : returned (λ u. acas c n) c (t ∷ s) ≡ c ∷ replicate (length s) n = cas_first_wins c n t s in
+  let e1 : eqb c c ≡ true = grind in
+  let e2 : eqb c n ≡ false = grind in
+  ( ap (count_of c) r ∙ ap (λ b. cond b 1 0 + count_of c (replicate (length s) n)) e1
+      ∙ omega (count_replicate_other c n (length s) (λ e. hne (sym e)))
+  , ap (count_of n) r ∙ ap (λ b. cond b 1 0 + count_of n (replicate (length s) n)) e2
+      ∙ omega (count_replicate_same n (length s)) )
+
+-- Order independence is per class: mixing and with or is order dependent.
+pub mixed_and_or_order_dependent :
+    (exec 0 (aand 0 ∷ aor 1 ∷ []) ≡ 1) × (exec 0 (aor 1 ∷ aand 0 ∷ []) ≡ 0)
+mixed_and_or_order_dependent = (refl, refl)
+
+-- With b = 2^32 - 1, inc is the wrapping increment and dec the wrapping decrement.
+pub inc_full_range_is_wrapping_increment : (m : ℕ) → m < 4294967296 → inc_new m 4294967295 ≡ add_new m 1
+inc_full_range_is_wrapping_increment m h = grind
+
+pub dec_full_range_is_wrapping_decrement : (m : ℕ) → m < 4294967296
+    → dec_new m 4294967295 ≡ add_new m 4294967295
+dec_full_range_is_wrapping_decrement m h = grind
+
+pub dec_lemma : (r b : ℕ) → r < b + 1 → dec_new r b ≡ (r + b) % (b + 1)
+dec_lemma r b h =
+  let cases : (r ≡ 0) ⊎ ((0 < r) × (r ≤ b)) = omega in
+  elim cases
+    [ inl z ↦
+        let d : dec_new r b ≡ b = grind in
+        let e : r + b ≡ b = omega in
+        d ∙ sym (ap (λ x. x % (b + 1)) e ∙ mod-eq_of_lt {n = b} {m = b + 1} omega)
+    | inr p ↦
+        let d : dec_new r b ≡ r - 1 = grind in
+        let e : r + b ≡ (r - 1) + (b + 1) = omega in
+        d ∙ sym (ap (λ x. x % (b + 1)) e ∙ add-mod_right (r - 1) (b + 1) ∙ mod-eq_of_lt {n = r - 1} {m = b + 1} omega) ]
+
+pub dec_step_mod : (k b : ℕ) → dec_new (k % (b + 1)) b ≡ (k + b) % (b + 1)
+dec_step_mod k b = dec_lemma (k % (b + 1)) b (mod-lt k {m = b + 1} omega) ∙ mod-add-mod k (b + 1) b
+
+-- Repeated atom.dec with bound b counts down modulo b + 1.
+pub dec_wraps : (b j k : ℕ) → exec (j % (b + 1)) (replicate k (adec b)) ≡ (j + k * b) % (b + 1)
+unfolding replicate
+dec_wraps b j zero = grind
+dec_wraps b j (suc k) =
+  let e : j + b + k * b ≡ j + suc k * b = omega in
+  ap (λ x. exec x (replicate k (adec b))) (dec_step_mod j b) ∙ dec_wraps b (j + b) k ∙ ap (λ x. x % (b + 1)) e
+
+pub dec_period : (m b : ℕ) → m ≤ b → exec m (replicate (b + 1) (adec b)) ≡ m
+dec_period m b h =
+    ap (λ x. exec x (replicate (b + 1) (adec b))) (sym (mod-eq_of_lt {n = m} {m = b + 1} omega))
+    ∙ dec_wraps b m (b + 1)
+    ∙ add-mul-mod_self_left m (b + 1) b
+    ∙ mod-eq_of_lt {n = m} {m = b + 1} omega
+
+-- Census of all interleavings of the two non-atomic increments (every schedule of length 6 over threads 0, 1).
+abbrev pub seqs01 : ℕ → List (List ℕ)
+seqs01 zero = [] ∷ []
+seqs01 (suc n) = map (λ l. 0 ∷ l) (seqs01 n) ++ map (λ l. 1 ∷ l) (seqs01 n)
+
+abbrev pub complete3 : List ℕ → Bool
+complete3 l = eqb (count_of 0 l) 3 && eqb (count_of 1 l) 3
+
+abbrev pub census : (List ℕ → Bool) → List (List ℕ) → ℕ
+census keep [] = 0
+census keep (l ∷ ls) = cond (keep l) 1 0 + census keep ls
+
+pub interleavings_census :
+    (census complete3 (seqs01 6) ≡ 20)
+    × (census (λ l. complete3 l && eqb (nonatomic_final 0 l) 2) (seqs01 6) ≡ 2)
+    × (census (λ l. complete3 l && eqb (nonatomic_final 0 l) 1) (seqs01 6) ≡ 18)
+interleavings_census = (refl, refl, refl)
+
+-- ===== 10. Structure =====
+pub exec_append : (m : ℕ) (xs ys : List AtomOp) → exec m (xs ++ ys) ≡ exec (exec m xs) ys
+exec_append m [] ys = refl
+exec_append m (op ∷ xs) ys = exec_append (atom_new op m) xs ys
+
+-- Every returned value is a 32-bit word.
+pub returned_words : (prog : ℕ → AtomOp) → ((t : ℕ) → op_words (prog t)) → (init : ℕ) (s : List ℕ) (k : ℕ)
+    → init < 4294967296 → k < length s
+    → (w : ℕ) × (get_elem? (returned prog init s) k ≡ some w) × (w < 4294967296)
+returned_words prog hw init s k h hk =
+  ( final prog init (take k s)
+  , rets_at init (map prog s) k (omega (length-map s prog)) ∙ ap (λ ops. some (exec init ops)) (sym (map-take prog k s))
+  , final_word prog hw init (take k s) h )
+
+-- atom.add returns the exclusive prefix sum of the increments in the serialization order.
+pub add_returns_prefix_sum : (v : ℕ → ℕ) (init : ℕ) (s : List ℕ) (k : ℕ) → init < 4294967296 → k < length s
+    → get_elem? (returned (λ t. aadd (v t)) init s) k ≡ some ((init + sum (map v (take k s))) % 4294967296)
+add_returns_prefix_sum v init s k h hk =
+    rets_at init (map (λ t. aadd (v t)) s) k (omega (length-map s (λ t. aadd (v t))))
+    ∙ ap (λ ops. some (exec init ops)) (sym (map-take (λ t. aadd (v t)) k s))
+    ∙ ap some (add_final_closed v init (take k s) h)
+
+-- The same machine on offsets from init (no wrap); lift maps an offset state to a real one.
+abbrev pub oi_reg : ℕ → ℕ → ℕ → ℕ
+oi_reg m pc r = cond (eqb pc 0) m (cond (eqb pc 1) (r + 1) r)
+
+abbrev pub ostep : NState → ℕ → NState
+ostep (nstate m p0 r0 p1 r1) t =
+    cond (eqb t 0)
+      (nstate (ni_mem m p0 r0) (ni_pc p0) (oi_reg m p0 r0) p1 r1)
+      (nstate (ni_mem m p1 r1) p0 r0 (ni_pc p1) (oi_reg m p1 r1))
+
+abbrev pub orun : NState → List ℕ → NState
+orun st [] = st
+orun st (t ∷ ts) = orun (ostep st t) ts
+
+abbrev pub liftr : ℕ → ℕ → ℕ → ℕ
+liftr init pc r = cond (eqb pc 0) 0 ((init + r) % 4294967296)
+
+abbrev pub lift : ℕ → NState → NState
+lift init (nstate m p0 r0 p1 r1) = nstate ((init + m) % 4294967296) p0 (liftr init p0 r0) p1 (liftr init p1 r1)
+
+pub lift_thread : (init m pc r : ℕ)
+    → (ni_mem ((init + m) % 4294967296) pc (liftr init pc r) ≡ (init + ni_mem m pc r) % 4294967296)
+      × (ni_reg ((init + m) % 4294967296) pc (liftr init pc r) ≡ liftr init (ni_pc pc) (oi_reg m pc r))
+lift_thread init m pc r =
+  let cases : (pc ≡ 0) ⊎ (pc ≡ 1) ⊎ (pc ≡ 2) ⊎ (3 ≤ pc) = omega in
+  elim cases
+    [ inl e0 ↦ (grind, grind)
+    | inr c1 ↦ elim c1
+        [ inl e1 ↦ (grind, grind)
+        | inr c2 ↦ elim c2
+            [ inl e2 ↦ (grind, grind)
+            | inr g3 ↦ (grind, grind) ] ] ]
+
+pub sim_step : (init : ℕ) (st : NState) (t : ℕ) → nstep (lift init st) t ≡ lift init (ostep st t)
+sim_step init (nstate m p0 r0 p1 r1) t =
+  let a0 : ni_mem ((init + m) % 4294967296) p0 (liftr init p0 r0) ≡ (init + ni_mem m p0 r0) % 4294967296 = (lift_thread init m p0 r0).0 in
+  let b0 : ni_reg ((init + m) % 4294967296) p0 (liftr init p0 r0) ≡ liftr init (ni_pc p0) (oi_reg m p0 r0) = (lift_thread init m p0 r0).1 in
+  let a1 : ni_mem ((init + m) % 4294967296) p1 (liftr init p1 r1) ≡ (init + ni_mem m p1 r1) % 4294967296 = (lift_thread init m p1 r1).0 in
+  let b1 : ni_reg ((init + m) % 4294967296) p1 (liftr init p1 r1) ≡ liftr init (ni_pc p1) (oi_reg m p1 r1) = (lift_thread init m p1 r1).1 in
+  grind_qf only (a0, b0, a1, b1)
+
+pub sim_run : (init : ℕ) (st : NState) (sched : List ℕ) → nrun (lift init st) sched ≡ lift init (orun st sched)
+sim_run init st [] = refl
+sim_run init st (t ∷ ts) = ap (λ x. nrun x ts) (sim_step init st t) ∙ sim_run init (ostep st t) ts
+
+abbrev pub offset_final : List ℕ → ℕ
+offset_final sched = n_mem (orun (nstate 0 0 0 0 0) sched)
+
+pub lift_mem : (init : ℕ) (st : NState) → n_mem (lift init st) ≡ (init + n_mem st) % 4294967296
+lift_mem init (nstate m p0 r0 p1 r1) = refl
+
+-- Every interleaving of the real machine ends at (init + offset) mod 2^32, for every 32-bit init.
+pub nonatomic_is_offset : (init : ℕ) (sched : List ℕ) → init < 4294967296
+    → nonatomic_final init sched ≡ (init + offset_final sched) % 4294967296
+nonatomic_is_offset init sched h =
+  let e : init ≡ (init + 0) % 4294967296 = omega in
+  let start : nstate init 0 0 0 0 ≡ lift init (nstate 0 0 0 0 0) = ap (λ x. nstate x 0 0 0 0) e in
+  ap (λ st. n_mem (nrun st sched)) start
+  ∙ ap n_mem (sim_run init (nstate 0 0 0 0 0) sched)
+  ∙ lift_mem init (orun (nstate 0 0 0 0 0) sched)
+
+-- Of the 20 complete interleavings, exactly 2 (the serial ones) keep both updates and 18 lose one.
+pub lost_update_census : (init : ℕ) → init < 4294967296
+    → (census complete3 (seqs01 6) ≡ 20)
+      × (census (λ l. complete3 l && eqb (offset_final l) 2) (seqs01 6) ≡ 2)
+      × (census (λ l. complete3 l && eqb (offset_final l) 1) (seqs01 6) ≡ 18)
+      × (offset_final (0 ∷ 0 ∷ 0 ∷ 1 ∷ 1 ∷ 1 ∷ []) ≡ 2)
+      × (offset_final (1 ∷ 1 ∷ 1 ∷ 0 ∷ 0 ∷ 0 ∷ []) ≡ 2)
+      × ((l : List ℕ) → nonatomic_final init l ≡ (init + offset_final l) % 4294967296)
+lost_update_census init h = (refl, refl, refl, refl, refl, λ l. nonatomic_is_offset init l h)
+
+-- A non-atomic check-then-set (ld r; if r == 0 then st 1) admits two winners; atom.cas never does.
+abbrev pub ci_mem : ℕ → ℕ → ℕ → ℕ
+ci_mem m pc r = cond (eqb pc 1) (cond (eqb r 0) 1 m) m
+
+abbrev pub ci_reg : ℕ → ℕ → ℕ → ℕ
+ci_reg m pc r = cond (eqb pc 0) m r
+
+abbrev pub ci_pc : ℕ → ℕ
+ci_pc pc = cond (ltb pc 2) (pc + 1) pc
+
+abbrev pub cstep : NState → ℕ → NState
+cstep (nstate m p0 r0 p1 r1) t =
+    cond (eqb t 0)
+      (nstate (ci_mem m p0 r0) (ci_pc p0) (ci_reg m p0 r0) p1 r1)
+      (nstate (ci_mem m p1 r1) p0 r0 (ci_pc p1) (ci_reg m p1 r1))
+
+abbrev pub crun : NState → List ℕ → NState
+crun st [] = st
+crun st (t ∷ ts) = crun (cstep st t) ts
+
+abbrev pub cwinners : NState → ℕ
+cwinners (nstate m p0 r0 p1 r1) = cond (eqb r0 0) 1 0 + cond (eqb r1 0) 1 0
+
+pub nonatomic_cas_two_winners :
+    (cwinners (crun (nstate 0 0 1 0 1) (0 ∷ 1 ∷ 0 ∷ 1 ∷ [])) ≡ 2)
+    × (cwinners (crun (nstate 0 0 1 0 1) (0 ∷ 0 ∷ 1 ∷ 1 ∷ [])) ≡ 1)
+    × (count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ [])) ≡ 1)
+    × (count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ [])) ≡ 1)
+nonatomic_cas_two_winners = (refl, refl, refl, refl)

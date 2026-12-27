@@ -1,0 +1,41 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_warp",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798335791.806374,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12/gpu_mm_warp.rt": "f0e2b400f02a1957720dc4a3afad13266f186df387ebe5c2258dc31b0518028f"
+  },
+  "specs": {
+    "Lib.antt": "06a8944542239e40603a3befe708b37176ccc18665eea740bdf8e943274bb9b3",
+    "GpuWarp.antt": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  "proofs": {
+    "Lib.antt": "c3cdcbfcb8b40a9f4a0e25f3bf987c7c68e32bd6d257fa112f41227367e225f4",
+    "Invariants.antt": "fa4c1b53913ae37f11a75b4f0c04c8bbe5d3c7984fca6ba3e98d748c08ea8629"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 8.702,
+      "stdout_tail": "",
+      "stderr_tail": "error: as printed, the two types differ only where one has `known.args.active` (expected), right after `bit_and known.args.active known.args.pred \u2261`, and the other has `known.args.pred` (found)\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12/Lib.antt:60:21\n   |\n60 |      inl way \u21a6 inl (way.if-active-pred.is, way.value-is)\n   |                     ^^^^^^^^^^^^^^^^^^^^^\n      computed as far as they go, the two types differ only where one has `known.args.active` (expected) and the other has `known.args.pred` (found)\n      expected type `bit_and known.args.active known.args.pred \u2261 known.args.active`, but this has type `bit_and known.args.active known.args.pred \u2261 known.args.pred`\n      the `_` at 59:17 was given its value when the text at 59:23\u201359:42 was checked; the `_` at 59:19 was given its value when the text at 59:3\u201361:59 was checked\n      one side (found) is shown computed, as a hole's goal is\n      (to paste this, add: from Prim.Native.Nat use bit_and)\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798335801.0279496
+}

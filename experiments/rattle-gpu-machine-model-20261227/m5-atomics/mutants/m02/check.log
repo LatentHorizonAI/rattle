@@ -1,0 +1,21 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m02/antt/cache-fresh-1798334787191340875
+src/Lib.antt:136:31: NoProofFound: in `word_closed`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `atom_new (ainc b) m < 4294967296`, at `atom_new (ainc b) m` = `4294967296`, `b` = `4294967295`, `m` = `4294967295`, `compare (suc b) m` = `gt`, `ltb b m` = `false`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:142:5: DependsOnUnadmitted: 2 declarations that depend on `word_closed`, which was rejected, were not checked: final_word, returned_words (via final_word)
+src/Lib.antt:451:16: NoProofFound: in `inc_lemma`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `inc_new r b ≡ (r + 1) % (b + 1)`, at `(r + 1) % (b + 1)` = `0`, `inc_new r b` = `1`, `compare (suc b) r` = `gt`, `ltb b r` = `false`, `r` = `0`, `b` = `0`, `(b + 1) / (b + 1)` = `1`, `(b + 1) * ((b + 1) / (b + 1))` = `1`, `(r + 1) / (b + 1)` = `1`, `(b + 1) * ((r + 1) / (b + 1))` = `1`, `(b + 1) % (b + 1)` = `0`,
+    `b * ((b + 1) / (b + 1))` = `0`, `b * ((r + 1) / (b + 1))` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt, ◌/◌)
+src/Lib.antt:453:5: DependsOnUnadmitted: 4 declarations that depend on `inc_lemma`, which was rejected, were not checked: inc_step_mod, inc_wraps (via inc_step_mod), inc_cycle (via inc_wraps) and 1 more
+src/Lib.antt:483:33: NoProofFound: in `dec_inc_inverse`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `inc_new (dec_new m b) b ≡ m`, at `inc_new (dec_new m b) b` = `1`, `compare m 0` = `Prim.Native.Nat.eq`, `eqb m 0` = `true`, `compare (suc b) m` = `gt`, `ltb b m` = `false`, `eqb m 0 || ltb b m` = `true`, `compare (suc b) (dec_new m b)` = `gt`, `ltb b (dec_new m b)` = `false`, `m` = `0`, `b` = `0`, `m - 1` = `0`, `dec_new m b` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:511:44: NoProofFound: in `inc_full_range_is_wrapping_increment`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `inc_new m 4294967295 ≡ add_new m 1`, at `(m + 1) % 4294967296` = `0`, `inc_new m 4294967295` = `4294967296`, `m` = `4294967295`, `compare 4294967296 m` = `gt`, `ltb 4294967295 m` = `false`, `(m + 1) / 4294967296` = `1`
+  (to paste this, add: from Prim.Native.Nat use compare, gt, ◌/◌)
+src/Lib.antt:13:27: warning: `leb` is brought in here and nothing in this file uses it: take it off the `use` line
+src/Lib.antt: 109 declaration(s) admitted, 10 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 109 declaration(s) admitted, 10 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 987 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 109 declaration(s) admitted, 10 not, in 8.80 s
+ANTT_CHECK_RC=1

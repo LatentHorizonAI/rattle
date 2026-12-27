@@ -1,0 +1,16 @@
+{
+  "id": "m20",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "dropped hypothesis n <= E in the deadlock theorem (a smaller expected count can release)",
+  "old": "pub divergent_barrier_deadlock : (n e g t0 : \u2115) (beh : \u2115 \u2192 Behav) \u2192 n \u2264 e \u2192 t0 < n \u2192 beh t0 \u2261 Exits \u2192 (s : List \u2115) \u2192",
+  "new": "pub divergent_barrier_deadlock : (n e g t0 : \u2115) (beh : \u2115 \u2192 Behav) \u2192 (e \u2261 e) \u2192 t0 < n \u2192 beh t0 \u2261 Exits \u2192 (s : List \u2115) \u2192",
+  "mutated_sha256": "05d523a270084ab0ebb14ce49dc29b1f214bc066698174bba79560edb99b0c0c",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m20/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m20/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.22,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:296:35: TypeMismatch: in `divergent_barrier_deadlock`: expected type `n \u2264 e`, but this has type `e \u2261 e`",
+  "verdict": "REJECTED"
+}

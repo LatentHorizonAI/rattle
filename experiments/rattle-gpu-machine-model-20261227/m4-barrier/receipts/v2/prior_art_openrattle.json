@@ -1,0 +1,99 @@
+{
+ "schema": "m4-barrier.prior_art_openrattle.v1",
+ "repo": "/var/tmp/rattle-cdylib-verdict-20261225/repo",
+ "ref": "remotes/private/experiments/native-windows/open-rattle",
+ "ref_commit": "13837a816b9d107a19c2b327c6b1ceaf9e76f594",
+ "last_commit_touching_ptx_model": "79ea90ad8740bdb5b8b9a73c5829fa1ede5b275b 2026-12-21 Merge pull request #992 from PrivacyOnion/vibe/ptx-model-barriers-atomics",
+ "files": [
+  {
+   "path": "ptx-model/README.md",
+   "blob": "d4bcf16759c4f011f3ea7bba91f91e5a29cae83d",
+   "lines": 97
+  },
+  {
+   "path": "ptx-model/PTXModel/Barrier.lean",
+   "blob": "1308aff92d50fbfad321ba1de1e6e5829bcf231c",
+   "lines": 540,
+   "theorems": [
+    "ctaConflicts_symm",
+    "ctaConflicts_irrefl"
+   ],
+   "defs": [
+    "getCtaReg",
+    "setCtaReg",
+    "getCtaU32",
+    "getCtaF32",
+    "getCtaBool",
+    "loadAtomCell",
+    "storeAtomCell",
+    "loadAtomU32",
+    "storeAtomU32",
+    "CtaAccessKind.isRead",
+    "CtaAccessKind.isAtomic",
+    "ctaInstructionAt",
+    "initialCtaRegs",
+    "mkCtaThreads",
+    "stepCta",
+    "runThreadPhase",
+    "runThreadsPhase",
+    "allThreadsHalted",
+    "allThreadsAtBarrier",
+    "classifyPhaseThreads",
+    "releaseBarrier",
+    "runCtaPhasesLoop",
+    "runCtaPhased",
+    "ctaConflicts",
+    "findCtaConflictWith",
+    "findPhaseDataRace",
+    "checkPhaseRaceFree",
+    "isPowerOfTwo",
+    "reduceSumCtaCode",
+    "racyReduceSumCtaCode",
+    "divergentBarrierCode",
+    "mismatchedBarrierCode",
+    "atomicAddCtaCode",
+    "mixedAtomicConflictCode"
+   ],
+   "guards": 0
+  },
+  {
+   "path": "ptx-model/PTXModel/BarrierTests.lean",
+   "blob": "37f5168349e0875cd568509f50c6d81879bed4ed",
+   "lines": 126,
+   "theorems": [],
+   "defs": [
+    "ctaNegZero",
+    "ctaTwoPow24"
+   ],
+   "guards": 19
+  },
+  {
+   "path": "ptx-model/PTXModel/RaceCheck.lean",
+   "blob": "61733f56b55c23f31c0c62ba7138c5fdb6b13a68",
+   "lines": 174,
+   "theorems": [
+    "conflicts_symm",
+    "conflicts_irrefl"
+   ],
+   "defs": [
+    "conflicts",
+    "findConflictWith",
+    "findDataRace",
+    "raceFree",
+    "allWritesInRange",
+    "oobWriteCount",
+    "noWriteByThreadsAtOrAbove",
+    "multiBlockA",
+    "multiBlockB",
+    "multiBlockOut",
+    "multiBlockMem",
+    "multiBlockExpected",
+    "emptyOut",
+    "emptyMem",
+    "racyStoreCode",
+    "negZero"
+   ],
+   "guards": 25
+  }
+ ]
+}

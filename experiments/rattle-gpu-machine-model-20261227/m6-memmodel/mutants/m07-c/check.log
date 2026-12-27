@@ -1,0 +1,158 @@
+ANTT_CACHE_DIR=mutants/m07-c/antt/cache
+src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:990:5: DependsOnUnadmitted: 8 declarations that depend on `mp-codes`, which was rejected, were not checked: mp-verdicts, mp-weak-verdict (via mp-verdicts), mp-weak-allowed (via mp-weak-verdict) and 5 more
+src/Lib.antt:1025:15: TypeMismatch: in `mp-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1040:20: TypeMismatch: in `mp-rel-acq-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1045:5: DependsOnUnadmitted: 6 declarations that depend on `mp-rel-acq-codes`, which was rejected, were not checked: mp-rel-acq-verdicts, mp-rel-acq-weak-verdict (via mp-rel-acq-verdicts), mp-rel-acq-weak-forbidden (via mp-rel-acq-weak-verdict) and 3 more
+src/Lib.antt:1080:23: TypeMismatch: in `mp-rel-acq-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMPra)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tMPra)) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tMPra)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tMPra)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tMPra)) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1095:16: TypeMismatch: in `mp-far-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1100:5: DependsOnUnadmitted: 6 declarations that depend on `mp-far-codes`, which was rejected, were not checked: mp-far-verdicts, mp-far-weak-verdict (via mp-far-verdicts), mp-far-weak-forbidden (via mp-far-weak-verdict) and 3 more
+src/Lib.antt:1135:19: TypeMismatch: in `mp-far-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMPfar)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tMPfar)) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tMPfar)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tMPfar)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tMPfar)) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1150:16: TypeMismatch: in `mp-fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMPfsc) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tMPfsc) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tMPfsc) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tMPfsc) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tMPfsc) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1155:5: DependsOnUnadmitted: 6 declarations that depend on `mp-fsc-codes`, which was rejected, were not checked: mp-fsc-verdicts, mp-fsc-weak-verdict (via mp-fsc-verdicts), mp-fsc-weak-forbidden (via mp-fsc-weak-verdict) and 3 more
+src/Lib.antt:1190:19: TypeMismatch: in `mp-fsc-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMPfsc)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tMPfsc)) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tMPfsc)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tMPfsc)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tMPfsc)) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1205:12: TypeMismatch: in `sb-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tSB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tSB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tSB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tSB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1210:5: DependsOnUnadmitted: 6 declarations that depend on `sb-codes`, which was rejected, were not checked: sb-verdicts, sb-weak-verdict (via sb-verdicts), sb-weak-allowed (via sb-weak-verdict) and 3 more
+src/Lib.antt:1248:17: TypeMismatch: in `sb-ra-not-sc`: expected type `verdict (upRA tSB) 0 ≡ true`, but this has type `verdict (upRA tSB) 0 ≡ verdict (upRA tSB) 0`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/Lib.antt:1250:5: DependsOnUnadmitted: 1 declaration that depends on `sb-ra-not-sc`, which was rejected, was not checked: sb-ra-allows-non-sc
+src/Lib.antt:1266:16: TypeMismatch: in `sb-fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1271:5: DependsOnUnadmitted: 6 declarations that depend on `sb-fsc-codes`, which was rejected, were not checked: sb-fsc-verdicts, sb-fsc-weak-verdict (via sb-fsc-verdicts), sb-fsc-weak-forbidden (via sb-fsc-weak-verdict) and 3 more
+src/Lib.antt:1306:19: TypeMismatch: in `sb-fsc-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tSBfsc)) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tSBfsc)) (1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tSBfsc)) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tSBfsc)) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tSBfsc)) (1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1321:16: TypeMismatch: in `sb-far-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSBfar) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tSBfar) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tSBfar) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tSBfar) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tSBfar) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1326:5: DependsOnUnadmitted: 6 declarations that depend on `sb-far-codes`, which was rejected, were not checked: sb-far-verdicts, sb-far-weak-verdict (via sb-far-verdicts), sb-far-weak-allowed (via sb-far-weak-verdict) and 3 more
+src/Lib.antt:1364:21: TypeMismatch: in `sb-far-ra-not-sc`: expected type `verdict (upRA tSBfar) 0 ≡ true`, but this has type `verdict (upRA tSBfar) 0 ≡ verdict (upRA tSBfar) 0`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/Lib.antt:1366:5: DependsOnUnadmitted: 1 declaration that depends on `sb-far-ra-not-sc`, which was rejected, was not checked: sb-far-ra-allows-non-sc
+src/Lib.antt:1382:12: TypeMismatch: in `lb-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tLB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tLB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tLB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tLB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tLB) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1387:5: DependsOnUnadmitted: 6 declarations that depend on `lb-codes`, which was rejected, were not checked: lb-verdicts, lb-weak-verdict (via lb-verdicts), lb-weak-allowed (via lb-weak-verdict) and 3 more
+src/Lib.antt:1422:15: TypeMismatch: in `lb-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tLB)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tLB)) (0 ∷ 1 ∷ 2 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tLB)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tLB)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ codesMatch (allowedL (upRA tLB)) (0 ∷ 1 ∷ 2 ∷ []) 4`
+src/Lib.antt:1437:20: TypeMismatch: in `lb-acq-rel-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tLBar) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tLBar) (0 ∷ 1 ∷ 2 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tLBar) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tLBar) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ codesMatch (allowedL tLBar) (0 ∷ 1 ∷ 2 ∷ []) 4`
+src/Lib.antt:1442:5: DependsOnUnadmitted: 6 declarations that depend on `lb-acq-rel-codes`, which was rejected, were not checked: lb-acq-rel-verdicts, lb-acq-rel-weak-verdict (via lb-acq-rel-verdicts), lb-acq-rel-weak-forbidden (via lb-acq-rel-weak-verdict) and 3 more
+src/Lib.antt:1477:23: TypeMismatch: in `lb-acq-rel-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tLBar)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tLBar)) (0 ∷ 1 ∷ 2 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tLBar)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tLBar)) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡ codesMatch (allowedL (upRA tLBar)) (0 ∷ 1 ∷ 2 ∷ []) 4`
+src/Lib.antt:1492:14: TypeMismatch: in `corr-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tCoRR) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tCoRR) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tCoRR) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tCoRR) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tCoRR) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1497:5: DependsOnUnadmitted: 6 declarations that depend on `corr-codes`, which was rejected, were not checked: corr-verdicts, corr-weak-verdict (via corr-verdicts), corr-weak-forbidden (via corr-weak-verdict) and 3 more
+src/Lib.antt:1532:17: TypeMismatch: in `corr-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tCoRR)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL (upRA tCoRR)) (0 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tCoRR)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tCoRR)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL (upRA tCoRR)) (0 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1547:14: TypeMismatch: in `w2p2-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL t2p2W) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL t2p2W) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL t2p2W) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL t2p2W) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL t2p2W) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/Lib.antt:1552:5: DependsOnUnadmitted: 6 declarations that depend on `w2p2-codes`, which was rejected, were not checked: w2p2-verdicts, w2p2-weak-verdict (via w2p2-verdicts), w2p2-weak-allowed (via w2p2-weak-verdict) and 3 more
+src/Lib.antt:1590:19: TypeMismatch: in `w2p2-ra-not-sc`: expected type `verdict (upRA t2p2W) 3 ≡ true`, but this has type `verdict (upRA t2p2W) 3 ≡ verdict (upRA t2p2W) 3`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/Lib.antt:1592:5: DependsOnUnadmitted: 1 declaration that depends on `w2p2-ra-not-sc`, which was rejected, was not checked: w2p2-ra-allows-non-sc
+src/Lib.antt:1608:14: TypeMismatch: in `iriw-codes`: as printed, the two types differ only where one has `true` (expected), right after `… ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡`
+  and the other has `codesMatch (allowedL tIRIW) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tIRIW) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ true`
+  but this has type `codesMatch (allowedL tIRIW) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ codesMatch (allowedL tIRIW) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16`
+src/Lib.antt:1613:5: DependsOnUnadmitted: 6 declarations that depend on `iriw-codes`, which was rejected, were not checked: iriw-verdicts, iriw-weak-verdict (via iriw-verdicts), iriw-weak-allowed (via iriw-weak-verdict) and 3 more
+src/Lib.antt:1651:19: TypeMismatch: in `iriw-ra-not-sc`: expected type `verdict (upRA tIRIW) 5 ≡ true`, but this has type `verdict (upRA tIRIW) 5 ≡ verdict (upRA tIRIW) 5`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/Lib.antt:1653:5: DependsOnUnadmitted: 1 declaration that depends on `iriw-ra-not-sc`, which was rejected, was not checked: iriw-ra-allows-non-sc
+src/Lib.antt:1669:18: TypeMismatch: in `iriw-fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `… ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡`
+  and the other has `codesMatch (allowedL tIRIWfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tIRIWfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ true`
+  but this has type `codesMatch (allowedL tIRIWfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ codesMatch (allowedL tIRIWfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16`
+src/Lib.antt:1674:5: DependsOnUnadmitted: 6 declarations that depend on `iriw-fsc-codes`, which was rejected, were not checked: iriw-fsc-verdicts, iriw-fsc-weak-verdict (via iriw-fsc-verdicts), iriw-fsc-weak-forbidden (via iriw-fsc-weak-verdict) and 3 more
+src/Lib.antt:1709:21: TypeMismatch: in `iriw-fsc-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `… ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡`
+  and the other has `codesMatch (allowedL (upRA tIRIWfsc)) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL (upRA tIRIWfsc)) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ true`
+  but this has type `codesMatch (allowedL (upRA tIRIWfsc)) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16 ≡ codesMatch (allowedL (upRA tIRIWfsc)) (0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ 12 ∷ 13 ∷ 14 ∷ 15 ∷ []) 16`
+src/Lib.antt:1724:21: TypeMismatch: in `wrc-rel-acq-codes`: as printed, the two types differ only where one has `true` (expected), right after `… (allowedL tWRCra) (0 ∷ 1 ∷ 2 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ []) 8 ≡`
+  and the other has `codesMatch (allowedL tWRCra) (0 ∷ 1 ∷ 2 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ []) 8` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tWRCra) (0 ∷ 1 ∷ 2 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ []) 8 ≡ true`
+  but this has type `codesMatch (allowedL tWRCra) (0 ∷ 1 ∷ 2 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ []) 8 ≡ codesMatch (allowedL tWRCra) (0 ∷ 1 ∷ 2 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ []) 8`
+src/Lib.antt:1729:5: DependsOnUnadmitted: 6 declarations that depend on `wrc-rel-acq-codes`, which was rejected, were not checked: wrc-rel-acq-verdicts, wrc-rel-acq-weak-verdict (via wrc-rel-acq-verdicts), wrc-rel-acq-weak-forbidden (via wrc-rel-acq-weak-verdict) and 3 more
+src/Lib.antt:1764:24: TypeMismatch: in `wrc-rel-acq-ra-is-sc`: expected type `false ≡ true`, but this has type `false ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  both types are shown computed, as a hole's goal is
+src/Lib.antt:1779:13: TypeMismatch: in `wrc-codes`: expected type `false ≡ true`, but this has type `false ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  both types are shown computed, as a hole's goal is
+src/Lib.antt:1784:5: DependsOnUnadmitted: 6 declarations that depend on `wrc-codes`, which was rejected, were not checked: wrc-verdicts, wrc-weak-verdict (via wrc-verdicts), wrc-weak-allowed (via wrc-weak-verdict) and 3 more
+src/Lib.antt:1819:16: TypeMismatch: in `wrc-ra-is-sc`: expected type `false ≡ true`, but this has type `false ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  both types are shown computed, as a hole's goal is
+ANTT_CHECK_RC=1
+
+antt: ANTT_CACHE_DIR is a relative path ("mutants/m07-c/antt/cache"), so it is ignored; no cache directory — the cache is off
+src/Lib.antt: 340 declaration(s) admitted, 126 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 340 declaration(s) admitted, 126 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 349 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 340 declaration(s) admitted, 126 not, in 13.30 s

@@ -1,0 +1,16 @@
+{
+  "id": "m08",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "race witness claims the two schedules agree on thread 1's register",
+  "old": "  \u00d7 ((run 2 racy_prog sched_b (init zero_mem zero_regs)).regs 1 0 \u2261 0)",
+  "new": "  \u00d7 ((run 2 racy_prog sched_b (init zero_mem zero_regs)).regs 1 0 \u2261 1)",
+  "mutated_sha256": "268e0eb2ec90658cf401f1ab1edb38f2295f1e20d09d2b9a1b47a0d8d6e9816b",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m08/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m08/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.33,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:785:5: TypeMismatch: in `race_witness`: as printed, the two types differ only where one has `1` (expected), right after `(run 2 racy_prog sched_b (init zero_mem zero_regs)).regs 1 0 \u2261`",
+  "verdict": "REJECTED"
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_warp",
+  "upto": "verdict",
+  "status": "passed",
+  "started_at_unix": 1798335454.7358825,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/gpu_mm_warp.rt": "67f1576542979bb3998ebe500f913835bab49136f7dd9e1a5be4cb42e5c64128"
+  },
+  "specs": {
+    "Lib.antt": "06a8944542239e40603a3befe708b37176ccc18665eea740bdf8e943274bb9b3",
+    "GpuWarp.antt": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  "proofs": {
+    "Lib.antt": "1e29a7517a52fd11b0880e7920452bebe2002cb50b537bcd773887448b20a1ca",
+    "Invariants.antt": "fa4c1b53913ae37f11a75b4f0c04c8bbe5d3c7984fca6ba3e98d748c08ea8629"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "bodies",
+      "returncode": 0,
+      "elapsed_s": 0.224,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "object",
+      "returncode": 0,
+      "elapsed_s": 0.229,
+      "stdout_tail": "",
+      "stderr_tail": "note: this code is specialized, so no theorem covers it\n"
+    },
+    {
+      "stage": "imports",
+      "returncode": 0,
+      "elapsed_s": 0.197,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "shared-image",
+      "returncode": 0,
+      "elapsed_s": 0.057,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "theorem",
+      "returncode": 0,
+      "elapsed_s": 8.988,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "typing",
+      "returncode": 0,
+      "elapsed_s": 3.191,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "verdict",
+      "returncode": 0,
+      "elapsed_s": 3.949,
+      "stdout_tail": "",
+      "stderr_tail": "angle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_popc(x: u32) -> u32\n        ensures exact { result \u2261 popc x }\n    {\n        let mut count: u32 = 0;\n        let mut i: u32 = 0;\n        while i < 32 {\n            count = count + (x >> i) % 2;\n            i = i + 1;\n        }\n        count\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_any, as symbol `gpu_mm_warp_any`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_any(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_any active pred) 1 0 }\n    {\n        if (active & pred) != 0 { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_all, as symbol `gpu_mm_warp_all`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_all(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_all active pred) 1 0 }\n    {\n        if (active & pred) == active { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_uni, as symbol `gpu_mm_warp_uni`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_uni(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_uni active pred) 1 0 }\n    {\n        let bal = active & pred;\n        if bal == 0 { 1 } else if bal == active { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_cuda_c, as symbol `gpu_mm_warp_cuda_c`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_cuda_c(mode: u32, width: u32) -> u32\n        ensures exact { result \u2261 cuda_c (mode % 4) width }\n    {\n        let s = if width < 32 { 32 - width } else { 0 };\n        if mode % 4 == 0 { s * 256 } else { s * 256 + 31 }\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "finished_at_unix": 1798335472.104657,
+  "unproved_option_used": false,
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/runs/final/gpu_mm_warp_proved.so",
+  "library_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+  "library_bytes": 131968,
+  "axioms_file_present": true,
+  "axioms_file_text": "this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold\n\nproved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport gpu_mm_warp::gpu_mm_warp_shfl_src, as symbol `gpu_mm_warp_shfl_src`\n    // Its type is `fn(u32, u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_shfl_src(mode: u32, lane: u32, b: u32, c: u32) -> u32\n        ensures exact { result \u2261 shfl_pack (mode % 4) (lane % 32) b c }\n    {\n        let m = mode % 4;\n        let l = lane % 32;\n        let bv = b % 32;\n        let cv = c % 32;\n        let seg = (c / 256) % 32;\n        let j = raw_j_fn(m, l, bv, seg);\n        let p = raw_p_fn(m, l, bv, cv, seg);\n        if p { j | 32 } else { l }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_ballot, as symbol `gpu_mm_warp_ballot`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_ballot(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 ballot active pred }\n    {\n        active & pred\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_popc, as symbol `gpu_mm_warp_popc`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_popc(x: u32) -> u32\n        ensures exact { result \u2261 popc x }\n    {\n        let mut count: u32 = 0;\n        let mut i: u32 = 0;\n        while i < 32 {\n            count = count + (x >> i) % 2;\n            i = i + 1;\n        }\n        count\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_any, as symbol `gpu_mm_warp_any`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_any(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_any active pred) 1 0 }\n    {\n        if (active & pred) != 0 { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_all, as symbol `gpu_mm_warp_all`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_all(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_all active pred) 1 0 }\n    {\n        if (active & pred) == active { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_uni, as symbol `gpu_mm_warp_uni`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_uni(active: u32, pred: u32) -> u32\n        ensures exact { result \u2261 cond (vote_uni active pred) 1 0 }\n    {\n        let bal = active & pred;\n        if bal == 0 { 1 } else if bal == active { 1 } else { 0 }\n    }\n\nexport gpu_mm_warp::gpu_mm_warp_cuda_c, as symbol `gpu_mm_warp_cuda_c`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_warp_cuda_c(mode: u32, width: u32) -> u32\n        ensures exact { result \u2261 cuda_c (mode % 4) width }\n    {\n        let s = if width < 32 { 32 - width } else { 0 };\n        if mode % 4 == 0 { s * 256 } else { s * 256 + 31 }\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also "
+}

@@ -1,0 +1,98 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from native.List use lengths
+from Rattle.gpu_mm_warp.crate.needs use
+    gpu_mm_warp_shfl_src-returns-clause-exact-goal, gpu_mm_warp_ballot-returns-clause-exact-goal,
+    gpu_mm_warp_cuda_c-returns-clause-exact-goal, gpu_mm_warp_any-returns-clause-exact-goal,
+    gpu_mm_warp_all-returns-clause-exact-goal, gpu_mm_warp_uni-returns-clause-exact-goal,
+    raw_j_fn-returns-goal, raw_p_fn-returns-goal, gpu_mm_warp_popc-loop-i-init-goal,
+    gpu_mm_warp_popc-loop-i-preserved-goal, gpu_mm_warp_popc-returns-clause-exact-goal
+from Rattle.gpu_mm_warp.specs.GpuWarp use
+    ballot_word, vote_any_word, vote_all_word, vote_uni_word, cuda_c_word, raw_j_word, raw_p_word,
+    pack_parts, popc_upto, popc_upto_zero, popc_upto_step, popc_def
+from Prim.Native.Nat use bit_or, ◌+◌, ◌%◌, ◌/◌, ◌^◌, ◌≤◌
+from std.Bool use cond
+from std.Logic use inl, inr
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+
+pub from native.List use lengths as default_tactic
+
+pub gpu_mm_warp_ballot-returns-clause-exact {𝓁} : gpu_mm_warp_ballot-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_ballot-returns-clause-exact known = sym (ballot_word _ _ known.ranges.active)
+
+pub raw_j_fn-returns {𝓁} : raw_j_fn-returns-goal {𝓁}
+raw_j_fn-returns known =
+  raw_j_word _ _ _ _ _ (elim known.if-m-eq0.branch [
+     inl way ↦ inl (way.if-m-eq0.is, elim way.if-bv-l.branch [
+          inl w ↦ inl (w.if-bv-l.is, way.value-is ∙ w.value-is)
+        | inr w ↦ inr (w.if-bv-l.is, way.value-is ∙ w.value-is) ])
+   | inr way ↦ inr (way.if-m-eq0.is, elim way.if-m-eq1.branch [
+          inl w ↦ inl (w.if-m-eq1.is, way.value-is ∙ w.value-is)
+        | inr w ↦ inr (w.if-m-eq1.is, elim w.if-m-eq2.branch [
+              inl u ↦ inl (u.if-m-eq2.is, way.value-is ∙ w.value-is ∙ u.value-is)
+            | inr u ↦ inr (u.if-m-eq2.is, way.value-is ∙ w.value-is ∙ u.value-is) ]) ]) ])
+
+pub raw_p_fn-returns {𝓁} : raw_p_fn-returns-goal {𝓁}
+raw_p_fn-returns known =
+  raw_p_word _ _ _ _ _ _ _ known.maxl.is (elim known.if-m-eq0.branch [
+     inl way ↦ inl (way.if-m-eq0.is, elim way.if-bv-l.branch [
+          inl w ↦ inl (w.if-bv-l.is, way.value-is ∙ w.value-is)
+        | inr w ↦ inr (w.if-bv-l.is, way.value-is ∙ w.value-is) ])
+   | inr way ↦ inr (way.if-m-eq0.is, (way.raw_j_fn.result, way.raw_j_fn.ensures.value, way.value-is)) ])
+
+pub gpu_mm_warp_shfl_src-returns-clause-exact {𝓁} : gpu_mm_warp_shfl_src-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_shfl_src-returns-clause-exact known =
+  let pp = pack_parts _ _ _ _ _ _ _ _ _ _ _ known.m.is known.l.is known.bv.is known.cv.is known.seg.is
+             known.raw_j_fn-j.ensures.value known.raw_p_fn-p.ensures.value in
+  elim known.if-p.branch [
+    inl way ↦ way.value-is ∙ sym (ap (λ t. cond t (bit_or known.raw_j_fn-j.result 32) known.l.result) way.if-p.is) ∙ pp
+  | inr way ↦ way.value-is ∙ sym (ap (λ t. cond t (bit_or known.raw_j_fn-j.result 32) known.l.result) way.if-p.is) ∙ pp ]
+
+pub gpu_mm_warp_any-returns-clause-exact {𝓁} : gpu_mm_warp_any-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_any-returns-clause-exact known =
+  vote_any_word _ _ _ known.ranges.active (elim known.if-active-gt0.branch [
+     inl way ↦ inl (λ z. omega (z, way.if-active-gt0.is), way.value-is)
+   | inr way ↦ inr (omega (way.if-active-gt0.is), way.value-is) ])
+
+pub gpu_mm_warp_all-returns-clause-exact {𝓁} : gpu_mm_warp_all-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_all-returns-clause-exact known =
+  vote_all_word _ _ _ known.ranges.active (elim known.if-active-active.branch [
+     inl way ↦ inl (way.if-active-active.is, way.value-is)
+   | inr way ↦ inr (way.if-active-active.is, way.value-is) ])
+
+pub gpu_mm_warp_uni-returns-clause-exact {𝓁} : gpu_mm_warp_uni-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_uni-returns-clause-exact known =
+  vote_uni_word _ _ _ _ known.ranges.active known.bal.is (elim known.if-bal-eq0.branch [
+     inl way ↦ inl (way.if-bal-eq0.is, way.value-is)
+   | inr way ↦ inr (way.if-bal-eq0.is, elim way.if-bal-active.branch [
+         inl w ↦ inl (w.if-bal-active.is, way.value-is ∙ w.value-is)
+       | inr w ↦ inr (w.if-bal-active.is, way.value-is ∙ w.value-is) ]) ])
+
+pub gpu_mm_warp_cuda_c-returns-clause-exact {𝓁} : gpu_mm_warp_cuda_c-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_cuda_c-returns-clause-exact known =
+  cuda_c_word _ _ _ _
+    (elim known.if-width-lt32.branch [
+       inl way ↦ inl (way.if-width-lt32.is, way.s-is ∙ way.s.is)
+     | inr way ↦ inr (way.if-width-lt32.is, way.s-is) ])
+    (elim known.if-mode-eq0.branch [
+       inl way ↦ inl (way.if-mode-eq0.is, way.value-is)
+     | inr way ↦ inr (way.if-mode-eq0.is, way.value-is) ])
+
+pub gpu_mm_warp_popc-loop-i-init {𝓁} : gpu_mm_warp_popc-loop-i-init-goal {𝓁}
+gpu_mm_warp_popc-loop-i-init known = (omega, sym (popc_upto_zero known.args.x), omega)
+
+pub gpu_mm_warp_popc-loop-i-preserved {𝓁} : gpu_mm_warp_popc-loop-i-preserved-goal {𝓁}
+gpu_mm_warp_popc-loop-i-preserved known =
+  let inv = known.loop-i.invariant in
+  let st : popc_upto known.args.x known.i.result
+           ≡ popc_upto known.args.x known.loop-i.i + known.args.x / 2 ^ known.loop-i.i % 2 =
+    ap (popc_upto known.args.x) known.i.is ∙ popc_upto_step known.args.x known.loop-i.i in
+  (omega (known.i.is, known.loop-i-test.is),
+   known.count.is ∙ ap (λ z. z + known.args.x / 2 ^ known.loop-i.i % 2) inv.1 ∙ sym st,
+   omega (known.count.is, known.i.is, inv.2))
+
+pub gpu_mm_warp_popc-returns-clause-exact {𝓁} : gpu_mm_warp_popc-returns-clause-exact-goal {𝓁}
+gpu_mm_warp_popc-returns-clause-exact known =
+  let inv = known.loop-i.invariant in
+  let e32 : known.loop-i.i ≡ 32 = omega (inv.0, known.loop-i-test.is) in
+  inv.1 ∙ ap (popc_upto known.args.x) e32 ∙ sym (popc_def known.args.x)

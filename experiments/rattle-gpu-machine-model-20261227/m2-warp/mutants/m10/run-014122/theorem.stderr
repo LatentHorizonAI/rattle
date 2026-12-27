@@ -1,0 +1,15 @@
+error: as printed, the two types first differ where one has `bit_or known.raw_j_fn-j.result 16` (expected), at the start, and the other has `cond true (bit_or known.raw_j_fn-j.result 32) known.l.result`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m10/Lib.antt:48:30
+   |
+48 |     inl way ↦ way.value-is ∙ sym (ap (λ t. cond t (bit_or known.raw_j_fn-j.result 32) known.l.result) way.if-p.is) ∙ pp
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      (found)
+      the slip may lie here, or in `way.value-is`, which decided the implicit argument {b} of `◌∙◌` (a path library's `sym` turns a path round)
+      `bit_or` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `bit_or known.raw_j_fn-j.result 16 ≡ ?1 this_target known way`
+      but this has type `cond true (bit_or known.raw_j_fn-j.result 32) known.l.result ≡ shfl_pack (known.args.mode % 4) (known.args.lane % 32) known.args.b known.args.c`
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 48:15); the `_` at 45:41 was given its value when the text at 46:14–46:44 was checked; the `_` at 45:33 was given its value when the text at 45:56–45:66 was checked; the `_` at 45:23 was given its value when the text at 45:45–45:55 was checked; and 3 more `_`
+      (to paste this, add: from Rattle.gpu_mm_warp.specs.GpuWarp use shfl_pack; from std.Bool use true)
+
+found 1 error

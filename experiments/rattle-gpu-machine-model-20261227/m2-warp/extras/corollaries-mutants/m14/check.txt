@@ -1,0 +1,17 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946
+command: cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m14 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src
+src/GpuWarp.antt:10:67: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `bit_xor-lt-two-pow`, `bit_and-le_right`, `◌≢◌` and 1 more: take them off those lines (`antt check src/GpuWarp.antt` says where)
+src/GpuWarp.antt: 191 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 619 kernel item(s) admitted on trust, not checked again)
+src/Corollaries.antt:96:50: TypeMismatch: in `shfl_bfly_closed_mod`: expected type `b % 32 < 2 ^ k`, but this has type `b % 32 ≤ 2 ^ k`
+  computed as far as they go, the two types are `suc (b % 32) ≤ 2 ^ k` (expected) and `b % 32 ≤ 2 ^ k` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  (to paste this, add: from Prim.Native.Nat use suc)
+src/Corollaries.antt:93:5: note: the two sides may simply be different. (in `shfl_bfly_closed_mod`)
+  If they should be equal, what stands between them may be `◌%◌` (`Prim.Native.Nat.◌%◌`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Corollaries.antt: 15 declaration(s) admitted, 1 rejected, 0 with holes; 15 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 206 declaration(s) admitted, 1 not, with 49 module(s) of its dependencies (49 loaded from the cache (elaboration taken from it)); 2288 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 15 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 41 of the unchanged module(s) not opened: this run's kernel saw none of their 3954 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 9 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 206 declaration(s) admitted, 1 not, in 0.32 s
+ANTT_CHECK_RC=1

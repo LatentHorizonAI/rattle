@@ -1,0 +1,25 @@
+[theorem] rc=1 elapsed=7.918s
+
+error: computed as far as they go, the two types differ only where one has `bit_and` (expected) and the other has `bit_or` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m15/Lib.antt:25:3
+   |
+25 |   sym (reconverge_word_hw known.args.a known.args.b known.ranges.a known.ranges.b)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `gpu_mm_simt_reconverge-ensures-exact {𝓁} record {} known.this-call known.args.a known.args.b (bit_and known.args.a known.args.b)`
+      but this has type `bit_or known.args.a known.args.b ≡ reconverge_word known.args.a known.args.b`
+      (to paste this, add: from Rattle.gpu_mm_simt.contracts use gpu_mm_simt_reconverge-ensures-exact; from Rattle.gpu_mm_simt.specs.GpuSimt use reconverge_word; from RattleGenerated.Prelude use bit_and, bit_or; from std.Path use ◌≡◌)
+
+found 1 error
+
+
+
+error: computed as far as they go, the two types differ only where one has `bit_and` (expected) and the other has `bit_or` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m15/Lib.antt:25:3
+   |
+25 |   sym (reconverge_word_hw known.args.a known.args.b known.ranges.a known.ranges.b)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `gpu_mm_simt_reconverge-ensures-exact {𝓁} record {} known.this-call known.args.a known.args.b (bit_and known.args.a known.args.b)`
+      but this has type `bit_or known.args.a known.args.b ≡ reconverge_word known.args.a known.args.b`
+      (to paste this, add: from Rattle.gpu_mm_simt.contracts use gpu_mm_simt_reconverge-ensures-exact; from Rattle.gpu_mm_simt.specs.GpuSimt use reconverge_word; from RattleGenerated.Prelude use bit_and, bit_or; from std.Path use ◌≡◌)
+
+found 1 error

@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: Apache-2.0
+//! gpu_mm_simt: the C-ABI oracle of module M3 (SIMT divergence and reconvergence).
+//! Each export's `ensures` gives its result as a function of the AnTT theory GpuSimt.antt,
+//! where those functions are defined from the model's lane sets (taken / not taken / union /
+//! loop continuation / any lane) on a 32-lane warp.
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.gpu_mm_simt.specs.GpuSimt use taken_word, not_taken_word, reconverge_word, loop_continue_word, any_active_word };
+ghost { from Rattle.gpu_mm_simt.specs.GpuSimt use demo_exec, demo_r1_init, demo_body_r1, demo_iter };
+
+/// Lanes that take a branch: active lanes whose condition bit is set.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_taken(active: u32, cnd: u32) -> u32
+    ensures exact { result ≡ taken_word active cnd }
+{
+    active & cnd
+}
+
+/// Lanes that take the other side: active lanes whose condition bit is clear.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_not_taken(active: u32, cnd: u32) -> u32
+    ensures exact { result ≡ not_taken_word active cnd }
+{
+    active & !cnd
+}
+
+/// The reconverged set after both sides of a branch: the union.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_reconverge(a: u32, b: u32) -> u32
+    ensures exact { result ≡ reconverge_word a b }
+{
+    a | b
+}
+
+/// Lanes that run the next loop iteration: active lanes whose loop condition holds.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_loop_continue(active: u32, cnd: u32) -> u32
+    ensures exact { result ≡ loop_continue_word active cnd }
+{
+    active & cnd
+}
+
+/// 1 if some lane of the mask is active, else 0.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_any_active(mask: u32) -> u32
+    ensures exact { result ≡ any_active_word mask }
+{
+    if mask != 0 { 1 } else { 0 }
+}
+
+// ---- the demo program (GpuSimt.demo_prog), one lane at a time
+// The program, for lane `lane` with input register r0 = x (all other registers 0):
+//   if ((lane & 1) == 0) r1 = x + lane; else r1 = x ^ 0x5A5A5A5A;
+//   while[fuel 8] (r2 < (lane & 7)) { if ((r1 & 1) == 1) r1 = r1 * 3 + 1; else r1 = r1 - r2; r2 = r2 + 1; }
+// with 32-bit wrapping arithmetic; the export returns r1.
+
+/// r1 after the first branch.
+#[total]
+fn demo_init_impl(lane: u32, x: u32) -> u32
+    ensures exact { result ≡ demo_r1_init lane x }
+{
+    if lane & 1 == 0 {
+        (((x as u64) + (lane as u64)) % 4294967296) as u32
+    } else {
+        x ^ 1515870810
+    }
+}
+
+/// r1 after one loop body run with counter k.
+#[total]
+fn demo_body_impl(r1: u32, k: u32) -> u32
+    ensures exact { result ≡ demo_body_r1 r1 k }
+{
+    if r1 & 1 == 1 {
+        ((((r1 as u64) * 3) % 4294967296 + 1) % 4294967296) as u32
+    } else {
+        (((r1 as u64) + 4294967295 - (k as u64)) % 4294967296) as u32
+    }
+}
+
+/// Loop step k: the body runs only while k < (lane & 7).
+#[total]
+fn demo_step_impl(lane: u32, r1: u32, k: u32) -> u32
+    ensures exact { result ≡ demo_iter lane r1 k }
+{
+    if k < (lane & 7) { demo_body_impl(r1, k) } else { r1 }
+}
+
+/// The demo program's result r1 for one lane: equal to `exec demo_prog lane (demo_init x)` at r1.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_simt_demo(lane: u32, x: u32) -> u32
+    ensures exact { result ≡ demo_exec lane x }
+{
+    let s0 = demo_init_impl(lane, x);
+    let s1 = demo_step_impl(lane, s0, 0);
+    let s2 = demo_step_impl(lane, s1, 1);
+    let s3 = demo_step_impl(lane, s2, 2);
+    let s4 = demo_step_impl(lane, s3, 3);
+    let s5 = demo_step_impl(lane, s4, 4);
+    let s6 = demo_step_impl(lane, s5, 5);
+    let s7 = demo_step_impl(lane, s6, 6);
+    let s8 = demo_step_impl(lane, s7, 7);
+    s8
+}
+
+// The cdylib verdict driver requires a Program/main claim; it does nothing.
+#[total]
+pub fn main() {}

@@ -1,0 +1,8 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m08/antt1/cache
+src/Lib.antt:525:110: Scope: `ha` is not in scope (in `taken_not_taken_cover`)
+src/Lib.antt:581:5: DependsOnUnadmitted: 1 declaration that depends on `taken_not_taken_cover`, which was rejected, was not checked: reconverge_taken_not_taken
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 161 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 161 declaration(s) admitted, 2 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 934 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 161 declaration(s) admitted, 2 not, in 5.94 s

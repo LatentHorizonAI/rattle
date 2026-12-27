@@ -1,0 +1,137 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Review fix for m5-atomics (2026-12-27): the census enumerator seqs01 lists every schedule exactly once.
+-- interleavings_census and lost_update_census (GpuAtomics.antt) count over seqs01 6 by evaluation.
+-- seqs01_exactly_once: for every n and every list l, the number of times l occurs in seqs01 n is 1 if l has
+-- length n and every entry is a thread id 0 or 1, and 0 otherwise. So a census over seqs01 6 counts each
+-- two-thread schedule of length 6 once, and its 20 complete interleavings are 20 different schedules,
+-- all that exist. list_eqb_sound and list_eqb_refl show that occ counts real equality of lists.
+-- The theory is imported unchanged: src/GpuAtomics.antt is a byte copy of ../../GpuAtomics.antt.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌
+from native.Bool use eqb, eqb-eq-true_iff, eqb-eq-false_iff
+from native.List use length
+from std.Bool use Bool, cond, false, true, ◌&&◌, ◌||◌, false≢true, and-eq-true_iff
+from std.List use List, [], ◌∷◌, ◌++◌, map
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+from gpumodel.GpuAtomics use seqs01, cond_same
+
+-- Boolean equality of two lists of numbers.
+abbrev pub list_eqb : List ℕ → List ℕ → Bool
+list_eqb [] [] = true
+list_eqb [] (y ∷ ys) = false
+list_eqb (x ∷ xs) [] = false
+list_eqb (x ∷ xs) (y ∷ ys) = eqb x y && list_eqb xs ys
+
+-- occ l ms: how many members of ms equal l.
+abbrev pub occ : List ℕ → List (List ℕ) → ℕ
+occ l [] = 0
+occ l (m ∷ ms) = cond (list_eqb m l) 1 0 + occ l ms
+
+-- Every entry is a thread id 0 or 1; is01 n l: and l has length n.
+abbrev pub all01 : List ℕ → Bool
+all01 [] = true
+all01 (x ∷ xs) = (eqb x 0 || eqb x 1) && all01 xs
+
+abbrev pub is01 : ℕ → List ℕ → Bool
+is01 n l = eqb (length l) n && all01 l
+
+-- list_eqb is equality of lists.
+pub list_eqb_refl : (a : List ℕ) → list_eqb a a ≡ true
+list_eqb_refl [] = refl
+list_eqb_refl (x ∷ xs) =
+  let e : eqb x x ≡ true = (eqb-eq-true_iff x x).1 refl in
+  ap (λ b. b && list_eqb xs xs) e ∙ list_eqb_refl xs
+
+pub list_eqb_sound : (a b : List ℕ) → list_eqb a b ≡ true → a ≡ b
+list_eqb_sound [] [] e = refl
+list_eqb_sound [] (y ∷ ys) e = absurd (false≢true e)
+list_eqb_sound (x ∷ xs) [] e = absurd (false≢true e)
+list_eqb_sound (x ∷ xs) (y ∷ ys) e =
+  let parts = (and-eq-true_iff (eqb x y) (list_eqb xs ys)).0 e in
+  let p : x ≡ y = (eqb-eq-true_iff x y).0 parts.0 in
+  let q : xs ≡ ys = list_eqb_sound xs ys parts.1 in
+  ap (λ h. h ∷ xs) p ∙ ap (λ r. y ∷ r) q
+
+-- Counting over an append and over a list whose members all start with c.
+pub occ_append : (l : List ℕ) (xs ys : List (List ℕ)) → occ l (xs ++ ys) ≡ occ l xs + occ l ys
+occ_append l [] ys = omega
+occ_append l (m ∷ ms) ys = omega (occ_append l ms ys)
+
+pub occ_map_cons_nil : (c : ℕ) (S : List (List ℕ)) → occ [] (map (λ m. c ∷ m) S) ≡ 0
+occ_map_cons_nil c [] = refl
+occ_map_cons_nil c (m ∷ ms) = omega (occ_map_cons_nil c ms)
+
+pub cond_and_step : (b1 b2 : Bool) (A C : ℕ) → A ≡ cond b1 C 0
+    → cond (b1 && b2) 1 0 + A ≡ cond b1 (cond b2 1 0 + C) 0
+cond_and_step true b2 A C e = ap (λ z. cond b2 1 0 + z) e
+cond_and_step false b2 A C e = omega
+
+pub occ_map_cons_cons : (c x : ℕ) (xs : List ℕ) (S : List (List ℕ))
+    → occ (x ∷ xs) (map (λ m. c ∷ m) S) ≡ cond (eqb c x) (occ xs S) 0
+occ_map_cons_cons c x xs [] = sym (cond_same (eqb c x) 0)
+occ_map_cons_cons c x xs (m ∷ ms) =
+    cond_and_step (eqb c x) (list_eqb m xs) (occ (x ∷ xs) (map (λ m. c ∷ m) ms)) (occ xs ms)
+      (occ_map_cons_cons c x xs ms)
+
+-- Small facts about the tests.
+pub eqb_suc : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a b
+eqb_suc a b = go (eqb a b) refl
+  where
+    go : (c : Bool) → eqb a b ≡ c → eqb (suc a) (suc b) ≡ c
+    go true e = (eqb-eq-true_iff (suc a) (suc b)).1 (ap suc ((eqb-eq-true_iff a b).0 e))
+    go false e = (eqb-eq-false_iff (suc a) (suc b)).1 (λ q. (eqb-eq-false_iff a b).0 e (omega))
+
+pub and_false : (b : Bool) → b || false ≡ false
+and_false true = refl
+and_false false = refl
+
+-- seqs01 n lists every 0/1 schedule of length n exactly once, and nothing else.
+pub seqs01_exactly_once : (n : ℕ) (l : List ℕ) → occ l (seqs01 n) ≡ cond (is01 n l) 1 0
+seqs01_exactly_once zero [] = refl
+seqs01_exactly_once zero (x ∷ xs) =
+  let e : eqb (suc (length xs)) 0 ≡ false = (eqb-eq-false_iff (suc (length xs)) 0).1 (λ q. omega) in
+  sym (ap (λ b. cond (b && all01 (x ∷ xs)) 1 0) e)
+seqs01_exactly_once (suc n) [] =
+  let e : eqb 0 (suc n) ≡ false = (eqb-eq-false_iff 0 (suc n)).1 (λ q. omega) in
+  let h1 : occ [] (seqs01 (suc n)) ≡ occ [] (map (λ m. 0 ∷ m) (seqs01 n)) + occ [] (map (λ m. 1 ∷ m) (seqs01 n))
+         = occ_append [] (map (λ m. 0 ∷ m) (seqs01 n)) (map (λ m. 1 ∷ m) (seqs01 n)) in
+  let h2 : occ [] (map (λ m. 0 ∷ m) (seqs01 n)) ≡ 0 = occ_map_cons_nil 0 (seqs01 n) in
+  let h3 : occ [] (map (λ m. 1 ∷ m) (seqs01 n)) ≡ 0 = occ_map_cons_nil 1 (seqs01 n) in
+  let h4 : occ [] (seqs01 (suc n)) ≡ 0 = omega in
+  h4 ∙ sym (ap (λ b. cond (b && true) 1 0) e)
+seqs01_exactly_once (suc n) (zero ∷ xs) =
+  let h1 : occ (zero ∷ xs) (seqs01 (suc n))
+           ≡ occ (zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) + occ (zero ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n))
+         = occ_append (zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) (map (λ m. 1 ∷ m) (seqs01 n)) in
+  let h2 : occ (zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) ≡ occ xs (seqs01 n) = occ_map_cons_cons 0 zero xs (seqs01 n) in
+  let h3 : occ (zero ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n)) ≡ 0 = occ_map_cons_cons 1 zero xs (seqs01 n) in
+  let h4 : occ xs (seqs01 n) ≡ cond (eqb (length xs) n && all01 xs) 1 0 = seqs01_exactly_once n xs in
+  let h5 : occ (zero ∷ xs) (seqs01 (suc n)) ≡ cond (eqb (length xs) n && all01 xs) 1 0 = omega in
+  h5 ∙ ap (λ b. cond (b && all01 xs) 1 0) (sym (eqb_suc (length xs) n))
+seqs01_exactly_once (suc n) (suc zero ∷ xs) =
+  let h1 : occ (suc zero ∷ xs) (seqs01 (suc n))
+           ≡ occ (suc zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) + occ (suc zero ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n))
+         = occ_append (suc zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) (map (λ m. 1 ∷ m) (seqs01 n)) in
+  let h2 : occ (suc zero ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) ≡ 0 = occ_map_cons_cons 0 (suc zero) xs (seqs01 n) in
+  let h3 : occ (suc zero ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n)) ≡ occ xs (seqs01 n) = occ_map_cons_cons 1 (suc zero) xs (seqs01 n) in
+  let h4 : occ xs (seqs01 n) ≡ cond (eqb (length xs) n && all01 xs) 1 0 = seqs01_exactly_once n xs in
+  let h5 : occ (suc zero ∷ xs) (seqs01 (suc n)) ≡ cond (eqb (length xs) n && all01 xs) 1 0 = omega in
+  h5 ∙ ap (λ b. cond (b && all01 xs) 1 0) (sym (eqb_suc (length xs) n))
+seqs01_exactly_once (suc n) (suc (suc y) ∷ xs) =
+  let e0 : eqb 0 (suc (suc y)) ≡ false = (eqb-eq-false_iff 0 (suc (suc y))).1 (λ q. omega) in
+  let e1 : eqb 1 (suc (suc y)) ≡ false = (eqb-eq-false_iff 1 (suc (suc y))).1 (λ q. omega) in
+  let f0 : eqb (suc (suc y)) 0 ≡ false = (eqb-eq-false_iff (suc (suc y)) 0).1 (λ q. omega) in
+  let f1 : eqb (suc (suc y)) 1 ≡ false = (eqb-eq-false_iff (suc (suc y)) 1).1 (λ q. omega) in
+  let h1 : occ (suc (suc y) ∷ xs) (seqs01 (suc n))
+           ≡ occ (suc (suc y) ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) + occ (suc (suc y) ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n))
+         = occ_append (suc (suc y) ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) (map (λ m. 1 ∷ m) (seqs01 n)) in
+  let h2 : occ (suc (suc y) ∷ xs) (map (λ m. 0 ∷ m) (seqs01 n)) ≡ 0 =
+      occ_map_cons_cons 0 (suc (suc y)) xs (seqs01 n) ∙ ap (λ b. cond b (occ xs (seqs01 n)) 0) e0 in
+  let h3 : occ (suc (suc y) ∷ xs) (map (λ m. 1 ∷ m) (seqs01 n)) ≡ 0 =
+      occ_map_cons_cons 1 (suc (suc y)) xs (seqs01 n) ∙ ap (λ b. cond b (occ xs (seqs01 n)) 0) e1 in
+  let h5 : occ (suc (suc y) ∷ xs) (seqs01 (suc n)) ≡ 0 = omega in
+  let g : (eqb (suc (suc y)) 0 || eqb (suc (suc y)) 1) ≡ false =
+      ap (λ b. b || eqb (suc (suc y)) 1) f0 ∙ f1 in
+  let r : cond (is01 (suc n) (suc (suc y) ∷ xs)) 1 0 ≡ 0 =
+      ap (λ b. cond (eqb (suc (length xs)) (suc n) && (b && all01 xs)) 1 0) g
+      ∙ ap (λ b. cond b 1 0) (and_false (eqb (suc (length xs)) (suc n))) in
+  h5 ∙ sym r

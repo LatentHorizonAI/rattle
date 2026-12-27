@@ -1,0 +1,14 @@
+{
+ "id": "m118",
+ "module": "ScplSubsumed",
+ "theorem": "xor-e",
+ "original_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ true → (x ≡ true) ⊎ (y ≡ true)",
+ "mutated_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ false → (x ≡ true) ⊎ (y ≡ true)",
+ "edit": {
+  "old": "xorB x y ≡ true →",
+  "new": "xorB x y ≡ false →"
+ },
+ "why_wrong": "x = y = false",
+ "file": "m118/mutant.antt",
+ "check_module": "M118"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m152",
+ "module": "ScplSubsumed",
+ "theorem": "countb-pos",
+ "original_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < k → p z ≡ true → 1 ≤ countb k p",
+ "mutated_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < suc k → p z ≡ true → 1 ≤ countb k p",
+ "edit": {
+  "old": "z < k →",
+  "new": "z < suc k →"
+ },
+ "why_wrong": "z = k is not counted",
+ "file": "m152/mutant.antt",
+ "check_module": "M152"
+}

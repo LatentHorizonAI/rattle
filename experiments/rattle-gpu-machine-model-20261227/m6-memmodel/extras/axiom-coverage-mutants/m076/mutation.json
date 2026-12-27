@@ -1,0 +1,14 @@
+{
+ "id": "m076",
+ "module": "AxiomCoverage",
+ "theorem": "sra-coherence-alone-forbids",
+ "original_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+ "mutated_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 2 → ⊥",
+ "edit": {
+  "old": "AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+  "new": "AllowedSel (onlySel 3) pSra oSra 2 → ⊥"
+ },
+ "why_wrong": "Coherence alone allows that code",
+ "file": "m076/mutant.antt",
+ "check_module": "M076"
+}

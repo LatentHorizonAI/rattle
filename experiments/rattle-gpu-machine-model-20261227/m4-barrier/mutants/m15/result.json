@@ -1,0 +1,16 @@
+{
+  "id": "m15",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_valid_id bound off by one (17 barriers)",
+  "old": "if id < 16 { 1 } else { 0 }",
+  "new": "if id < 17 { 1 } else { 0 }",
+  "mutated_sha256": "58aa8adcb4ef73c02bfae586a1bd24b894524616b88ee89f799af572a3942646",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m15 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m15/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.44,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_valid_id` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

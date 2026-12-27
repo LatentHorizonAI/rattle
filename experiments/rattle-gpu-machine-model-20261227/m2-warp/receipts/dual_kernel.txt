@@ -1,0 +1,14 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/antt_dual/cache-fresh-1798335526789200362
+src/Lib.antt:10:67: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `bit_xor-lt-two-pow`, `bit_and-le_right`, `◌≢◌` and 1 more: take them off those lines (`antt check src/Lib.antt` says where)
+src/Lib.antt: 191 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s), 191 declaration(s) admitted, 0 not, with 49 module(s) of its dependencies (49 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1080 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 191 declaration(s) admitted, 0 not, in 9.45 s
+ANTT_CHECK_RC=0
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/antt_dual/cache-fresh-1798335526789200362": 50 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/antt_dual/cache-fresh-1798335526789200362/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/antt_dual/cache-fresh-1798335526789200362": 50 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/antt_dual/cache-fresh-1798335526789200362/records"
+checked: 6242 items
+native extensions enabled: nat; items that took an answer from native code: 1364
+passed
+ANTT_CORE_DUAL_RC=0

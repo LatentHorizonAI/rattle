@@ -1,0 +1,16 @@
+{
+  "id": "m03",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "RaceFree ignores read/write conflicts (only write/write); the weakened Theorem 3 is false (race_witness)",
+  "old": "RaceFree n prog = (t u a : \u2115) \u2192 t < n \u2192 u < n \u2192 writes (prog t) a \u2261 true \u2192 touches (prog u) a \u2261 true \u2192 t \u2261 u",
+  "new": "RaceFree n prog = (t u a : \u2115) \u2192 t < n \u2192 u < n \u2192 writes (prog t) a \u2261 true \u2192 writes (prog u) a \u2261 true \u2192 t \u2261 u",
+  "mutated_sha256": "6a1dbdc1af5fd8715a8e3ea4ff725c14387eb9032698cf144f0d37a89c9f0614",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m03/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m03/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 5.53,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:618:84: TypeMismatch: in `load_value`: expected type `writes (prog t) a \u2261 true`, but this has type `touches (prog t) a \u2261 true`",
+  "verdict": "REJECTED"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m026",
+ "module": "AxiomCoverage",
+ "theorem": "sra-sane",
+ "original_statement": "pub sra-sane : saneAll tSra ≡ true",
+ "mutated_statement": "pub sra-sane : allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ true",
+ "edit": {
+  "old": "saneAll tSra ≡ true",
+  "new": "allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is sane",
+ "file": "m026/mutant.antt",
+ "check_module": "M026"
+}

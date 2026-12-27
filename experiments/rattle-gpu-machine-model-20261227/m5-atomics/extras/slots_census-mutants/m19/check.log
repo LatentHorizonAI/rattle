@@ -1,0 +1,39 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt:42:3: TypeMismatch: in `list_eqb_refl`: expected type `list_eqb (x ∷ xs) (x ∷ xs) ≡ true`, but this has type `eqb x x && list_eqb xs xs ≡ true`
+  computed as far as they go, the two types are `Path Bool (is_eq (compare x x) || list_eqb xs xs) true` (expected) and `Path Bool (is_eq (compare x x) && list_eqb xs xs) true` (found)
+  `list_eqb xs xs` computes no further: `list_eqb` matches on `xs`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Census.antt:38:5: note: the two sides may simply be different. (in `list_eqb_refl`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Census.antt:49:62: TypeMismatch: in `list_eqb_sound`: expected type `So (eqb x y && list_eqb xs ys)`, but this has type `list_eqb (x ∷ xs) (y ∷ ys) ≡ true`
+  computed as far as they go, the two types are `Path Bool (is_eq (compare x y) && list_eqb xs ys) true` (expected) and `Path Bool (is_eq (compare x y) || list_eqb xs ys) true` (found)
+  `list_eqb xs ys` computes no further: `list_eqb` matches on `xs`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq; from std.Bool use So)
+src/Census.antt:44:5: note: the two sides may simply be different. (in `list_eqb_sound`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Census.antt:72:5: TypeMismatch: in `occ_map_cons_cons`: computed as far as they go, the two types differ only where one has `is_eq (compare c x) || list_eqb m xs`
+  (expected) and the other has `is_eq (compare c x) && list_eqb m xs` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  expected type `occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') (m ∷ ms)) ≡ cond (eqb c x) (occ xs (m ∷ ms)) 0`
+  but this has type `cond {A = ℕ} (eqb c x && list_eqb m xs) 1 0 + occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') ms) ≡ cond (eqb c x) (cond {A = ℕ} (list_eqb m xs) 1 0 + occ xs ms) 0`
+  `list_eqb m xs` computes no further: `list_eqb` matches on `m`; `occ xs ms` computes no further: `occ` matches on `ms`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Census.antt:68:5: note: the two sides may simply be different. (in `occ_map_cons_cons`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Census.antt:88:5: DependsOnUnadmitted: 1 declaration that depends on `occ_map_cons_cons`, which was rejected, was not checked: seqs01_exactly_once
+src/Census.antt: 9 declaration(s) admitted, 4 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 136 declaration(s) admitted, 4 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1049 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 136 declaration(s) admitted, 4 not, in 6.46 s
+
+exit=1

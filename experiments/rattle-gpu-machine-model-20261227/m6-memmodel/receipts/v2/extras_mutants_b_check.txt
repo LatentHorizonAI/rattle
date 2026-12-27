@@ -1,0 +1,41 @@
+command: /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 --no-cache src
+src/GpuMemoryModel.antt: 466 declaration(s) admitted, 0 rejected, 0 with holes
+src/AxiomCoverage.antt: 92 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/M233.antt:78:62: TypeMismatch: in `judgeSel-sound`: expected type `s.kScpl ≡ true`, but this has type `allOn.kScpl ≡ true`
+  computed as far as they go, the two types are `Path Bool s.kScpl true` (expected) and `Path Bool true true` (found)
+src/M233.antt:78:101: TypeMismatch: expected type `s.kCausFr ≡ true`, but this has type `allOn.kCausFr ≡ true` (in `judgeSel-sound`)
+src/M233.antt:78:140: TypeMismatch: expected type `s.kCausRf ≡ true`, but this has type `allOn.kCausRf ≡ true` (in `judgeSel-sound`)
+src/M233.antt:78:175: TypeMismatch: expected type `s.kCoh ≡ true`, but this has type `allOn.kCoh ≡ true` (in `judgeSel-sound`)
+src/M233.antt:78:208: TypeMismatch: expected type `s.kFsc ≡ true`, but this has type `allOn.kFsc ≡ true` (in `judgeSel-sound`)
+src/M233.antt:197:5: DependsOnUnadmitted: 5 declarations that depend on `judgeSel-sound`, which was rejected, were not checked: verdictSel-sound, sra-no-coherence-allows (via verdictSel-sound), w2fsc-no-coherence-allows (via verdictSel-sound) and 2 more
+src/M233.antt: 86 declaration(s) admitted, 6 rejected, 0 with holes
+src/M234.antt:107:115: TypeMismatch: in `judgeSel-sound`: computed as far as they go, the two types differ only where one has `(not s.kScpl || allb (nE es) (λ a. not (getB (getRow (rows (λ a' b. mget (sq (nE es) (sq (nE es) (…[1743 bytes]…getB (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b))))))`
+  (expected) and the other has `allb (nE es) (λ a. allb (nE es) (λ b. not (getB (getRow (rows (λ a' b'. mget (clo (nE es) 4 (baseM es c)) a' b' || anyb (nE es) (λ z. mget (rfM es c) a' z && mget (clo (nE es) 4 (baseM es c)) z b')) (nE es) 0 (nE es)) a) b && getB (getRow (rows (λ a' b'. isR es a' && (isW es b' && anyb (nE es) (λ w. mget (rfM es c) w a' && mget (coM…[1118 bytes]…| getB
+    (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b))))`
+  (found)
+  expected type `impB s.kScpl (irrB (nE es) (clo (nE es) 4 (scplM es c))) && (impB s.kCausFr (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (frM es c)) && (impB s.kCausRf (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (rfM es c)) && (impB s.kCoh (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (coM es c)) && impB s.kFsc
+    (fscB (nE es) es (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (sM es c))))) ≡ true`
+  but this has type `judgeSel (dropSel 0) es c ≡ true`
+  `nE es` computes no further: `nE` matches on `es`; `nE es` is stuck on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use anyb, getB, getRow, isR, isW, rows, scoF, sq)
+src/M234.antt:197:5: DependsOnUnadmitted: 5 declarations that depend on `judgeSel-sound`, which was rejected, were not checked: verdictSel-sound, sra-no-coherence-allows (via verdictSel-sound), w2fsc-no-coherence-allows (via verdictSel-sound) and 2 more
+src/M234.antt: 86 declaration(s) admitted, 6 rejected, 0 with holes
+src/M235.antt:141:31: TypeMismatch: in `judgeSel-complete`: computed as far as they go, the two types differ only where one has `allb (nE es) (λ a. not (getB (getRow (rows (λ a' b. mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) a' b || anyb (nE es) (λ z. mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) a' z && mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) z b)) (nE es) 0 (nE es)) a) a)) && (allb (nE es) (λ a. allb (nE es) (λ b. not…[1416 bytes]… getB (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b)))))`
+  (expected) and the other has `(not s.kScpl || allb (nE es) (λ a. not (getB (getRow (rows (λ a' b. mget (sq (nE es) (sq (nE es) (…[1743 bytes]…getB (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b))))))`
+  (found)
+  expected type `judgeSel allOn es c ≡ true`, but this has type `impB s.kScpl (irrB (nE es) (clo (nE es) 4 (scplM es c))) && (impB s.kCausFr (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (frM es c)) && (impB s.kCausRf (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (rfM es c)) && (impB s.kCoh (noCycB (nE es) (causOf (nE es) (rfM es c) (clo (nE
+    es) 4 (baseM es c))) (coM es c)) && impB s.kFsc (fscB (nE es) es (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c))) (sM es c))))) ≡ true`
+  `nE es` computes no further: `nE` matches on `es`; `nE es` is stuck on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use anyb, getB, getRow, rows, scoF, sq)
+src/M235.antt:193:5: DependsOnUnadmitted: 4 declarations that depend on `judgeSel-complete`, which was rejected, were not checked: verdictSel-complete, sra-coherence-alone-forbids (via verdictSel-complete), w2fsc-coherence-alone-forbids (via verdictSel-complete) and 1 more
+src/M235.antt: 87 declaration(s) admitted, 5 rejected, 0 with holes
+src/M236.antt:141:169: TypeMismatch: in `judgeSel-complete`: expected type `(dropSel 3).kScpl ≡ true`, but this has type `s.kScpl ≡ true`
+  computed as far as they go, the two types are `Path Bool true true` (expected) and `Path Bool s.kScpl true` (found)
+src/M236.antt:193:5: DependsOnUnadmitted: 4 declarations that depend on `judgeSel-complete`, which was rejected, were not checked: verdictSel-complete, sra-coherence-alone-forbids (via verdictSel-complete), w2fsc-coherence-alone-forbids (via verdictSel-complete) and 1 more
+src/M236.antt: 87 declaration(s) admitted, 5 rejected, 0 with holes
+src/ScplSubsumed.antt:28:19: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `Test`, `inThr`, `sameThr` and 1 more: take them off those lines (`antt check src/ScplSubsumed.antt` says where)
+src/ScplSubsumed.antt: 75 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 8 module(s) (4 with errors), 979 declaration(s) admitted, 22 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1214 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 8 module(s), 4 with errors, 979 declaration(s) admitted, 22 not, in 27.24 s
+ANTT_CHECK_RC=1

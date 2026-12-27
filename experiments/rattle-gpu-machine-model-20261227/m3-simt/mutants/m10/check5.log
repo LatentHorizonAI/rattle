@@ -1,0 +1,13 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared/cache
+src/Lib.antt:183:3: TypeMismatch: in `loop_refines`: as printed, the two types first differ where one has `(suc f)` (expected), right after `loop_warp`, and the other has `f` (found)
+  computed as far as they go, the two types differ only where one has `active` (expected) and the other has `(λ l'. active l' && not (is_eq (compare (eval e l' (R l')) 0)))` (found)
+  expected type `loop_warp (suc f) e bw active R l ≡ cond (active l) (loop_thread (suc f) e (bt l) l (R l)) (R l)`
+  but this has type `loop_warp f e bw (taken_set active e R) (bw (taken_set active e R) R) l ≡ cond (active l) (cond (nz (eval e l (R l))) (loop_thread f e (bt l) l (bt l (R l))) (R l)) (R l)`
+  `eval e l (R l)` computes no further: `eval` matches on `e`; `loop_thread f e (bt l) l (bt l (R l))` computes no further: `loop_thread` matches on `f`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:190:5: DependsOnUnadmitted: 22 declarations that depend on `loop_refines`, which was rejected, were not checked: simt_refines_threads, simt_refines_threads_warp (via simt_refines_threads), simt_refines_threads_sched and 19 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 151 declaration(s) admitted, 23 rejected, 0 with holes; 151 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 151 declaration(s) admitted, 23 not, with 49 module(s) of its dependencies (49 loaded from the cache (elaboration taken from it)); 4571 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 151 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 18 of the unchanged module(s) not opened: this run's kernel saw none of their 1052 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 151 declaration(s) admitted, 23 not, in 0.66 s

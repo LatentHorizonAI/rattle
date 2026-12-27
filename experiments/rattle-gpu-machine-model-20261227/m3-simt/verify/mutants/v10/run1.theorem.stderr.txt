@@ -1,0 +1,8 @@
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.mask` = 1, `known.if-mask-gt1.value` = 0. It read 8 hypotheses about numbers, 7 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v10/Lib.antt:35:57
+   |
+35 |     | inr way ↦ way.value-is ∙ sym (ap any_active_word (omega (way.if-mask-gt1.is)) ∙ any_active_zero) ]
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+
+found 1 error

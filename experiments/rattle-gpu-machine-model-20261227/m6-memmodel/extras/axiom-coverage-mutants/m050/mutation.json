@@ -1,0 +1,14 @@
+{
+ "id": "m050",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-weak-verdict",
+ "original_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ false",
+ "mutated_statement": "pub rfsc-weak-verdict : verdict tRfsc 1 ≡ false",
+ "edit": {
+  "old": "verdict tRfsc 3 ≡ false",
+  "new": "verdict tRfsc 1 ≡ false"
+ },
+ "why_wrong": "code 1 is allowed (an SC code)",
+ "file": "m050/mutant.antt",
+ "check_module": "M050"
+}

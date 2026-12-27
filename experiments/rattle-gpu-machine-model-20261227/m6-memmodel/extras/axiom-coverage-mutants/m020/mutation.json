@@ -1,0 +1,14 @@
+{
+ "id": "m020",
+ "module": "AxiomCoverage",
+ "theorem": "sra-weak-forbidden",
+ "original_statement": "pub sra-weak-forbidden : Allowed tSra 3 → ⊥",
+ "mutated_statement": "pub sra-weak-forbidden : Allowed (mkT [ [ ST rlx 0 2, ST rlx 1 1 ], [ LD rlx 1, ST rlx 0 1 ] ] oSra) 3 → ⊥",
+ "edit": {
+  "old": "Allowed tSra 3 → ⊥",
+  "new": "Allowed (mkT [ [ ST rlx 0 2, ST rlx 1 1 ], [ LD rlx 1, ST rlx 0 1 ] ] oSra) 3 → ⊥"
+ },
+ "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+ "file": "m020/mutant.antt",
+ "check_module": "M020"
+}

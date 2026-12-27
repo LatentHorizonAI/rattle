@@ -1,0 +1,43 @@
+error: `gpu_mm_atomics_inc` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m12/atomics.rt:65:1
+   |
+65 | pub extern "C" fn gpu_mm_atomics_inc(old: u32, b: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; b : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); b : args.b < (2 ^ 32); }
+      if-old-b : { is : args.old ≤ args.b; }
+    goal overflow_add-result, line 69 : (args.old + 1) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.old 1) (Prim.Native.Nat.◌^◌ 2 32)`, at `known.args.old` = `4294967295`
+      -- `known.args.b` = `4294967295`
+      -- no longer known: if-old-b
+      if-old-b : { value : ℕ; branch :
+      | inl way
+        if-old-b : { is : args.b < args.old; }
+        value-is : if-old-b.value ≡ 0
+      | inr way
+        if-old-b : { is : args.old ≤ args.b; }
+        value-is : if-old-b.value ≡ args.old + 1
+      }
+      ranges-if-old-b : { value : if-old-b.value < (2 ^ 32); }
+    goal returns-clause-exact, line 69 : ⟦result ≡ inc_new old b⟧ where old = args.old, b = args.b, result = if-old-b.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_inc-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-b.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.inc_new known.args.old known.args.b` = `0`, `known.if-old-b.value` = `1`, `native.Bool.leb known.args.b known.args.old` = `std.Bool.true`, `known.args.b`
+      -- = `0`, `known.args.old` = `0`
+    goal returns-clause-model, line 69 : ⟦result ≡ atom_new (ainc b) old⟧ where old = args.old, b = args.b, result = if-old-b.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_inc-ensures-model {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-b.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.atom_new (Rattle.gpu_mm_atomics.specs.GpuAtomics.ainc known.args.b) known.args.old` = `0`, `known.if-old-b.value` = `1`
+      -- `native.Bool.leb known.args.b known.args.old` = `std.Bool.true`, `known.args.b` = `0`, `known.args.old` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_inc-overflow_add-result-goal
+      pub gpu_mm_atomics_inc-overflow_add-result {𝓁} : gpu_mm_atomics_inc-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_inc-overflow_add-result known = grind_qf
+
+found 1 error

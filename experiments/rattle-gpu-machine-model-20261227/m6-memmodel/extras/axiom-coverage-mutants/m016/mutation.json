@@ -1,0 +1,14 @@
+{
+ "id": "m016",
+ "module": "AxiomCoverage",
+ "theorem": "sra-closed",
+ "original_statement": "pub sra-closed : closedAll tSra ≡ true",
+ "mutated_statement": "pub sra-closed : allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ true",
+ "edit": {
+  "old": "closedAll tSra ≡ true",
+  "new": "allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is certified",
+ "file": "m016/mutant.antt",
+ "check_module": "M016"
+}

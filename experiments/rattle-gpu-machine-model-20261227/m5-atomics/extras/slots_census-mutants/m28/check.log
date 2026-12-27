@@ -1,0 +1,15 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt:77:15: TypeMismatch: expected type `eqb (suc a) b ≡ eqb a b`, but this has type `eqb (suc a) (suc b) ≡ eqb a b` (in `eqb_suc`)
+src/Census.antt:76:5: note: the two sides may simply be different. (in `eqb_suc`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Census.antt:88:5: DependsOnUnadmitted: 1 declaration that depends on `eqb_suc`, which was rejected, was not checked: seqs01_exactly_once
+src/Census.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 138 declaration(s) admitted, 2 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1048 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 138 declaration(s) admitted, 2 not, in 6.49 s
+
+exit=1

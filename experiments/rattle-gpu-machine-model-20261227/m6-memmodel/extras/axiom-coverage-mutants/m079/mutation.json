@@ -1,0 +1,14 @@
+{
+ "id": "m079",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-coherence-alone-forbids",
+ "original_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+ "mutated_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 1) pW2fsc oW2fsc 3 → ⊥",
+ "edit": {
+  "old": "AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+  "new": "AllowedSel (onlySel 1) pW2fsc oW2fsc 3 → ⊥"
+ },
+ "why_wrong": "Causality-fr alone allows code 3",
+ "file": "m079/mutant.antt",
+ "check_module": "M079"
+}

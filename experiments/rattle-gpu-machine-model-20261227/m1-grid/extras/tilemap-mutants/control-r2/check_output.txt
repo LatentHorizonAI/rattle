@@ -1,0 +1,8 @@
+cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/control-r2 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/cache-shared-r2 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src
+src/GpuGrid.antt: 100 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/TileMap.antt: 2 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 102 declaration(s) admitted, 0 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 871 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 102 declaration(s) admitted, 0 not, in 3.76 s
+
+RC=0

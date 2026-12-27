@@ -1,0 +1,1344 @@
+command: GATE_TIMEOUT=5400 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 --no-cache src
+src/GpuMemoryModel.antt: 466 declaration(s) admitted, 0 rejected, 0 with holes
+src/AxiomCoverage.antt: 92 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/M001.antt:18:61: TypeMismatch: in `sel-all-iff`: as printed, the two types differ only where one has `true` (expected), right after `(dropSel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh› ≡`
+  and the other has `(dropSel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh›` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `(dropSel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh› ≡ true`
+  but this has type `(dropSel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh› ≡ (dropSel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh›`
+src/M001.antt:2:29: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 191 more: take them off those lines (`antt check src/M001.antt` says where)
+src/M001.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M002.antt:18:89: TypeMismatch: in `sel-all-iff`: computed as far as they go, the two types first differ where one has `(a : ℕ)` (expected) and the other has `Path Bool false true` (found)
+  expected type `AxScPerLoc (scplM es c)`, but this has type `(onlySel 3).‹private gpumodel.AxiomCoverage.Sel.kScpl› ≡ true → AxScPerLoc (scplM es c)`
+src/M002.antt:18:99: TypeMismatch: in `sel-all-iff`: expected type `AxCausalityFr (rfM es c) (baseM es c) (frM es c)`, but this has type `(onlySel 3).‹private gpumodel.AxiomCoverage.Sel.kCausFr› ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c)`
+src/M002.antt:18:109: TypeMismatch: in `sel-all-iff`: expected type `AxCausalityRf (rfM es c) (baseM es c)`, but this has type `(onlySel 3).‹private gpumodel.AxiomCoverage.Sel.kCausRf› ≡ true → AxCausalityRf (rfM es c) (baseM es c)`
+src/M002.antt:18:119: TypeMismatch: in `sel-all-iff`: expected type `AxCoherence (rfM es c) (baseM es c) (coM es c)`, but this has type `(onlySel 3).‹private gpumodel.AxiomCoverage.Sel.kCoh› ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c)`
+src/M002.antt:18:129: TypeMismatch: in `sel-all-iff`: expected type `AxFenceSc es (rfM es c) (baseM es c) (sM es c)`, but this has type `(onlySel 3).‹private gpumodel.AxiomCoverage.Sel.kFsc› ≡ true → AxFenceSc es (rfM es c) (baseM es c) (sM es c)`
+src/M002.antt:2:29: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 191 more: take them off those lines (`antt check src/M002.antt` says where)
+src/M002.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M003.antt:46:16: Scope: in `judgeSel-sound`: the field `kScpl` of record `Sel` is private to the record's module and the modules below it; to be named from here it wants `pub` in the record's declaration (`pub kScpl : …`)
+src/M003.antt:3:31: warning: 151 names that this file's `use` lines bring in are used by nothing in it: `false`, `cond`, `false≢true` and 148 more: take them off those lines (`antt check src/M003.antt` says where)
+src/M003.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M004.antt:46:16: Scope: in `judgeSel-sound`: the field `kScpl` of record `Sel` is private to the record's module and the modules below it; to be named from here it wants `pub` in the record's declaration (`pub kScpl : …`)
+src/M004.antt:3:31: warning: 151 names that this file's `use` lines bring in are used by nothing in it: `false`, `cond`, `false≢true` and 148 more: take them off those lines (`antt check src/M004.antt` says where)
+src/M004.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M005.antt:18:44: Scope: in `judgeSel-complete`: the field `kScpl` of record `Sel` is private to the record's module and the modules below it; to be named from here it wants `pub` in the record's declaration (`pub kScpl : …`)
+src/M005.antt:2:29: warning: 162 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `false`, `cond` and 159 more: take them off those lines (`antt check src/M005.antt` says where)
+src/M005.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M006.antt:18:44: Scope: in `judgeSel-complete`: the field `kScpl` of record `Sel` is private to the record's module and the modules below it; to be named from here it wants `pub` in the record's declaration (`pub kScpl : …`)
+src/M006.antt:2:29: warning: 162 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `false`, `cond` and 159 more: take them off those lines (`antt check src/M006.antt` says where)
+src/M006.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M007.antt:18:33: TypeMismatch: in `verdictSel-complete`: expected type `verdictSel allOn p o k ≡ true`, but this has type `memN k (collect (opts (evsOf p)) (keepSel s p o)) ≡ true`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M007.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 177 more: take them off those lines (`antt check src/M007.antt` says where)
+src/M007.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M008.antt:18:33: TypeMismatch: in `verdictSel-complete`: expected type `verdict (mkT p o) k ≡ true`, but this has type `memN k (collect (opts (evsOf p)) (keepSel s p o)) ≡ true`
+  computed as far as they go, the two types first differ where one has `(mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›` (expected) and the other has `p` (found)
+src/M008.antt:17:5: note: the two sides may simply be different. (in `verdictSel-complete`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M008.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 178 more: take them off those lines (`antt check src/M008.antt` says where)
+src/M008.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M009.antt:18:33: TypeMismatch: in `verdictSel-sound`: expected type `Allowed (mkT p o) k`, but this has type `AllowedSel s p o k`
+  computed as far as they go, the two types first differ where one has `(mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›` (expected) and the other has `p` (found)
+src/M009.antt:17:5: note: the two sides may simply be different. (in `verdictSel-sound`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M009.antt:2:29: warning: 177 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 174 more: take them off those lines (`antt check src/M009.antt` says where)
+src/M009.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M010.antt:18:85: TypeMismatch: in `verdictSel-sound`: expected type `memN k (collect (opts (evsOf p)) (keepSel s p o)) ≡ true`, but this has type `verdictSel (dropSel 3) p o k ≡ true`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M010.antt:2:29: warning: 177 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 174 more: take them off those lines (`antt check src/M010.antt` says where)
+src/M010.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M011.antt:21:9: TypeMismatch: in `allowed-to-sel`: expected type `Consistent (evsOf p) a.0`, but this has type `AxSel s (evsOf p) a.0`
+  computed as far as they go, the two types first differ where one has `(a' : ℕ) → gpumodel.GpuMemoryModel.TC (λ a'' b. (elim (elim a'' as (λ i. List {0} Bool) [ Prim.Native.Nat.zero ↦ gpumodel.GpuMemoryModel.row (λ b'. ◌||◌ (mget (polocM (evsOf p)) 0 b') (◌||◌ (mget (rfM (evsOf p) a.0) 0 b') (◌||◌ (mget (coM (evsOf p) a.0) 0 b') (mget (frM (evsOf p) a.0) 0 b')))) 0 (nE
+    (evsOf p)) | Prim.…[1176 bytes]… x | Prim.Native.Nat.suc j' ↦ hxs j' ] ]) b) a' a' → ⊥`
+  (expected) and the other has `Path Bool s.‹private gpumodel.AxiomCoverage.Sel.kScpl› true → (a' : ℕ) → gpumodel.GpuMemor…[1484 bytes]… x | Prim.Native.Nat.suc j' ↦ hxs j' ] ]) b) a' a' → ⊥`
+  (found)
+src/M011.antt:2:29: warning: 192 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 189 more: take them off those lines (`antt check src/M011.antt` says where)
+src/M011.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M012.antt:19:34: TypeMismatch: in `allowed-to-sel`: computed as far as they go, the two types first differ where one has `(elim p as (λ x. List {0} (List {0} Ins)) [ [] ↦ [] | ◌∷◌ th (ths → hths) ↦ ◌∷◌ (…[137 bytes]…ST s' l v ↦ ST rel l v | FN s' ↦ FN s' ]) his ]) hths ])`
+  (expected) and the other has `p` (found)
+  expected type `InProd (opts (evsOf (upProg p))) a.0`, but this has type `InProd (opts (evsOf (mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›)) a.0`
+  `upProg p` computes no further: `upProg` matches on `p`; `upProg p` is stuck on `p`
+src/M012.antt:19:39: TypeMismatch: in `allowed-to-sel`: expected type `wfB (evsOf (upProg p)) a.0 ≡ true`, but this has type `wfB (evsOf (mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›) a.0 ≡ true`
+src/M012.antt:19:44: TypeMismatch: expected type `outcome (mkT (upProg p) o) a.0 ≡ k`, but this has type `outcome (mkT p o) a.0 ≡ k` (in `allowed-to-sel`)
+src/M012.antt:19:55: TypeMismatch: expected type `AxScPerLoc (scplM (evsOf (upProg p)) a.0)`, but this has type `AxScPerLoc (scplM (evsOf p) a.0)` (in `allowed-to-sel`)
+src/M012.antt:19:65: TypeMismatch: in `allowed-to-sel`: as printed, the two types first differ where one has `(upProg p)` (expected), right after `AxCausalityFr (rfM (evsOf`, and the other has `p`
+  (found)
+  expected type `AxCausalityFr (rfM (evsOf (upProg p)) a.0) (baseM (evsOf (upProg p)) a.0) (frM (evsOf (upProg p)) a.0)`
+  but this has type `AxCausalityFr (rfM (evsOf p) a.0) (baseM (evsOf p) a.0) (frM (evsOf p) a.0)`
+src/M012.antt:19:75: TypeMismatch: in `allowed-to-sel`: as printed, the two types first differ where one has `(upProg p)` (expected), right after `AxCausalityRf (rfM (evsOf`, and the other has `p`
+  (found)
+  expected type `AxCausalityRf (rfM (evsOf (upProg p)) a.0) (baseM (evsOf (upProg p)) a.0)`, but this has type `AxCausalityRf (rfM (evsOf p) a.0) (baseM (evsOf p) a.0)`
+src/M012.antt:19:85: TypeMismatch: in `allowed-to-sel`: as printed, the two types first differ where one has `(upProg p)` (expected), right after `AxCoherence (rfM (evsOf`, and the other has `p`
+  (found)
+  expected type `AxCoherence (rfM (evsOf (upProg p)) a.0) (baseM (evsOf (upProg p)) a.0) (coM (evsOf (upProg p)) a.0)`
+  but this has type `AxCoherence (rfM (evsOf p) a.0) (baseM (evsOf p) a.0) (coM (evsOf p) a.0)`
+src/M012.antt:19:95: TypeMismatch: in `allowed-to-sel`: as printed, the two types first differ where one has `(upProg p)` (expected), right after `AxFenceSc (evsOf`, and the other has `p` (found)
+  expected type `AxFenceSc (evsOf (upProg p)) (rfM (evsOf (upProg p)) a.0) (baseM (evsOf (upProg p)) a.0) (sM (evsOf (upProg p)) a.0)`
+  but this has type `AxFenceSc (evsOf p) (rfM (evsOf p) a.0) (baseM (evsOf p) a.0) (sM (evsOf p) a.0)`
+src/M012.antt:18:5: note: the two sides may simply be different. (in `allowed-to-sel`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M012.antt:2:29: warning: 192 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 189 more: take them off those lines (`antt check src/M012.antt` says where)
+src/M012.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M013.antt:18:13: TypeMismatch: in `sra-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M013.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M013.antt` says where)
+src/M013.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M014.antt:18:13: TypeMismatch: in `sra-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSra) (0 ∷ 1 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tSra) (0 ∷ 1 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tSra) (0 ∷ 1 ∷ []) 4 ≡ true`, but this has type `codesMatch (allowedL tSra) (0 ∷ 1 ∷ []) 4 ≡ codesMatch (allowedL tSra) (0 ∷ 1 ∷ []) 4`
+src/M014.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M014.antt` says where)
+src/M014.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M015.antt:18:14: TypeMismatch: in `sra-closed`: expected type `closedAll tSra ≡ false`, but this has type `closedAll tSra ≡ closedAll tSra`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M015.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M015.antt` says where)
+src/M015.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M016.antt:19:14: TypeMismatch: in `sra-closed`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡`
+  and the other has `allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c))`
+src/M016.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M016.antt` says where)
+src/M016.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M017.antt:18:20: TypeMismatch: in `sra-weak-verdict`: expected type `verdict tSra 3 ≡ true`, but this has type `verdict tSra 3 ≡ verdict tSra 3`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M017.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M017.antt` says where)
+src/M017.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M018.antt:18:20: TypeMismatch: in `sra-weak-verdict`: expected type `verdict tSra 2 ≡ false`, but this has type `verdict tSra 2 ≡ verdict tSra 2`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M018.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M018.antt` says where)
+src/M018.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M019.antt:18:83: TypeMismatch: in `sra-weak-forbidden`: computed as far as they go, the two types differ only where one has `3` (expected) and the other has `2` (found)
+  expected type `Allowed tSra 3`, but this has type `Allowed tSra 2`
+src/M019.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M019.antt` says where)
+src/M019.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M020.antt:18:83: TypeMismatch: in `sra-weak-forbidden`: expected type `Allowed tSra 3`, but this has type `Allowed (mkT ((ST rlx 0 2 ∷ ST rlx 1 1 ∷ []) ∷ (LD rlx 1 ∷ ST rlx 0 1 ∷ []) ∷ []) oSra) 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M020.antt:2:26: warning: 188 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 185 more: take them off those lines (`antt check src/M020.antt` says where)
+src/M020.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M021.antt:18:14: TypeMismatch: in `sra-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (scCodes tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (scCodes tSra) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M021.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M021.antt` says where)
+src/M021.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M022.antt:18:14: TypeMismatch: in `sra-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tSra) (1 ∷ 2 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tSra) (1 ∷ 2 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tSra) (1 ∷ 2 ∷ []) 4 ≡ true`, but this has type `codesMatch (scCodes tSra) (1 ∷ 2 ∷ []) 4 ≡ codesMatch (scCodes tSra) (1 ∷ 2 ∷ []) 4`
+src/M022.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M022.antt` says where)
+src/M022.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M023.antt:18:18: TypeMismatch: in `sra-sc-allowed`: as printed, the two types differ only where one has `0 ∷ 1 ∷ 2 ∷ 3 ∷ []` (expected), right after `(k : ℕ) → memN k (`
+  and the other has `scCodes tSra` (found)
+  computed as far as they go, the two types first differ where one has `0` (expected) and the other has `1` (found)
+  expected type `(k : ℕ) → memN k (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) ≡ true → Allowed tSra k`, but this has type `(k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k`
+src/M023.antt:17:5: note: the two sides may simply be different. (in `sra-sc-allowed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M023.antt:2:29: warning: 188 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 185 more: take them off those lines (`antt check src/M023.antt` says where)
+src/M023.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M024.antt:18:18: TypeMismatch: in `sra-sc-allowed`: as printed, the two types differ only where one has `false` (expected), right after `(k : ℕ) → memN k (scCodes tSra) ≡`
+  and the other has `true` (found)
+  expected type `(k : ℕ) → memN k (scCodes tSra) ≡ false → Allowed tSra k`, but this has type `(k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k`
+src/M024.antt:2:29: warning: 187 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 184 more: take them off those lines (`antt check src/M024.antt` says where)
+src/M024.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M025.antt:18:12: TypeMismatch: in `sra-sane`: expected type `saneAll tSra ≡ false`, but this has type `saneAll tSra ≡ saneAll tSra`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M025.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M025.antt` says where)
+src/M025.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M026.antt:19:12: TypeMismatch: in `sra-sane`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡`
+  and the other has `allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c))`
+src/M026.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M026.antt` says where)
+src/M026.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M027.antt:18:18: TypeMismatch: in `sra-candidates`: expected type `nWF tSra ≡ 3`, but this has type `nWF tSra ≡ nWF tSra`
+  computed as far as they go, the two types are `Path ℕ 4 3` (expected) and `Path ℕ 4 4` (found)
+src/M027.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M027.antt` says where)
+src/M027.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M028.antt:18:18: TypeMismatch: in `sra-candidates`: expected type `nWF tSra ≡ 8`, but this has type `nWF tSra ≡ nWF tSra`
+  computed as far as they go, the two types are `Path ℕ 4 8` (expected) and `Path ℕ 4 4` (found)
+src/M028.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M028.antt` says where)
+src/M028.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M029.antt:18:15: TypeMismatch: in `w2fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M029.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M029.antt` says where)
+src/M029.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M030.antt:18:15: TypeMismatch: in `w2fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ []) 4 ≡ true`, but this has type `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ []) 4 ≡ codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ []) 4`
+src/M030.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M030.antt` says where)
+src/M030.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M031.antt:18:16: TypeMismatch: in `w2fsc-closed`: expected type `closedAll tW2fsc ≡ false`, but this has type `closedAll tW2fsc ≡ closedAll tW2fsc`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M031.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M031.antt` says where)
+src/M031.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M032.antt:19:16: TypeMismatch: in `w2fsc-closed`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡`
+  and the other has `allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c))`
+src/M032.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M032.antt` says where)
+src/M032.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M033.antt:18:22: TypeMismatch: in `w2fsc-weak-verdict`: expected type `verdict tW2fsc 3 ≡ true`, but this has type `verdict tW2fsc 3 ≡ verdict tW2fsc 3`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M033.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M033.antt` says where)
+src/M033.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M034.antt:18:22: TypeMismatch: in `w2fsc-weak-verdict`: expected type `verdict tW2fsc 0 ≡ false`, but this has type `verdict tW2fsc 0 ≡ verdict tW2fsc 0`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M034.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M034.antt` says where)
+src/M034.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M035.antt:18:89: TypeMismatch: in `w2fsc-weak-forbidden`: computed as far as they go, the two types differ only where one has `3` (expected) and the other has `0` (found)
+  expected type `Allowed tW2fsc 3`, but this has type `Allowed tW2fsc 0`
+src/M035.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M035.antt` says where)
+src/M035.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M036.antt:19:89: TypeMismatch: in `w2fsc-weak-forbidden`: expected type `Allowed tW2fsc 3`, but this has type `Allowed t2p2W 3`
+  computed as far as they go, the two types first differ where one has `4` (expected) and the other has `3` (found)
+src/M036.antt:18:5: note: the two sides may simply be different. (in `w2fsc-weak-forbidden`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M036.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M036.antt` says where)
+src/M036.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M037.antt:18:16: TypeMismatch: in `w2fsc-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (scCodes tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (scCodes tW2fsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M037.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M037.antt` says where)
+src/M037.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M038.antt:18:16: TypeMismatch: in `w2fsc-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tW2fsc) (0 ∷ 2 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tW2fsc) (0 ∷ 2 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tW2fsc) (0 ∷ 2 ∷ []) 4 ≡ true`, but this has type `codesMatch (scCodes tW2fsc) (0 ∷ 2 ∷ []) 4 ≡ codesMatch (scCodes tW2fsc) (0 ∷ 2 ∷ []) 4`
+src/M038.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M038.antt` says where)
+src/M038.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M039.antt:18:20: TypeMismatch: in `w2fsc-sc-allowed`: as printed, the two types differ only where one has `0 ∷ 1 ∷ 2 ∷ 3 ∷ []` (expected), right after `(k : ℕ) → memN k (`
+  and the other has `scCodes tW2fsc` (found)
+  computed as far as they go, the two types first differ where one has `0` (expected) and the other has `2` (found)
+  expected type `(k : ℕ) → memN k (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) ≡ true → Allowed tW2fsc k`, but this has type `(k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k`
+src/M039.antt:17:5: note: the two sides may simply be different. (in `w2fsc-sc-allowed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M039.antt:2:29: warning: 188 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 185 more: take them off those lines (`antt check src/M039.antt` says where)
+src/M039.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M040.antt:18:20: TypeMismatch: in `w2fsc-sc-allowed`: as printed, the two types differ only where one has `false` (expected), right after `(k : ℕ) → memN k (scCodes tW2fsc) ≡`
+  and the other has `true` (found)
+  computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  expected type `(k : ℕ) → memN k (scCodes tW2fsc) ≡ false → Allowed tW2fsc k`, but this has type `(k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k`
+src/M040.antt:2:29: warning: 187 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 184 more: take them off those lines (`antt check src/M040.antt` says where)
+src/M040.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M041.antt:18:14: TypeMismatch: in `w2fsc-sane`: expected type `saneAll tW2fsc ≡ false`, but this has type `saneAll tW2fsc ≡ saneAll tW2fsc`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M041.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M041.antt` says where)
+src/M041.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M042.antt:19:14: TypeMismatch: in `w2fsc-sane`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡`
+  and the other has `allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c))`
+src/M042.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M042.antt` says where)
+src/M042.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M043.antt:18:20: TypeMismatch: in `w2fsc-candidates`: expected type `nWF tW2fsc ≡ 7`, but this has type `nWF tW2fsc ≡ nWF tW2fsc`
+  computed as far as they go, the two types are `Path ℕ 8 7` (expected) and `Path ℕ 8 8` (found)
+src/M043.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M043.antt` says where)
+src/M043.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M044.antt:18:20: TypeMismatch: in `w2fsc-candidates`: expected type `nWF tW2fsc ≡ 4`, but this has type `nWF tW2fsc ≡ nWF tW2fsc`
+  computed as far as they go, the two types are `Path ℕ 8 4` (expected) and `Path ℕ 8 8` (found)
+src/M044.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M044.antt` says where)
+src/M044.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M045.antt:18:14: TypeMismatch: in `rfsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M045.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M045.antt` says where)
+src/M045.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M046.antt:18:14: TypeMismatch: in `rfsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ []) 4 ≡`
+  and the other has `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ []) 4 ≡ true`, but this has type `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ []) 4 ≡ codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ []) 4`
+src/M046.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M046.antt` says where)
+src/M046.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M047.antt:18:15: TypeMismatch: in `rfsc-closed`: expected type `closedAll tRfsc ≡ false`, but this has type `closedAll tRfsc ≡ closedAll tRfsc`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M047.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M047.antt` says where)
+src/M047.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M048.antt:19:15: TypeMismatch: in `rfsc-closed`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡`
+  and the other has `allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c))`
+src/M048.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M048.antt` says where)
+src/M048.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M049.antt:18:21: TypeMismatch: in `rfsc-weak-verdict`: expected type `verdict tRfsc 3 ≡ true`, but this has type `verdict tRfsc 3 ≡ verdict tRfsc 3`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M049.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M049.antt` says where)
+src/M049.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M050.antt:18:21: TypeMismatch: in `rfsc-weak-verdict`: expected type `verdict tRfsc 1 ≡ false`, but this has type `verdict tRfsc 1 ≡ verdict tRfsc 1`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M050.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M050.antt` says where)
+src/M050.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M051.antt:18:86: TypeMismatch: in `rfsc-weak-forbidden`: computed as far as they go, the two types differ only where one has `3` (expected) and the other has `1` (found)
+  expected type `Allowed tRfsc 3`, but this has type `Allowed tRfsc 1`
+src/M051.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M051.antt` says where)
+src/M051.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M052.antt:18:86: TypeMismatch: in `rfsc-weak-forbidden`: as printed, the two types differ only where one has `tRfsc` (expected), right after `Allowed`, and the other has `(mkT ((ST rlx 0 1 ∷ FN far ∷ ST rlx 1 1 ∷ []) ∷ (ST rlx 1 2 ∷ FN far ∷ LD rlx 0 ∷ []) ∷ []) oRfsc)`
+  (found)
+  computed as far as they go, the two types first differ where one has `(elim c' as (λ x3. Type 0) [ [] ↦ ⊥ | ◌∷◌ x3 c'' ↦ ◌⊎◌ {0, 0} (Path (ℕ × ℕ) x3 (3, 6)) (◌⊎◌ {0, 0} (Path (ℕ × ℕ) x3 (6, 3)) ⊥) × InProd [] c'' ])`
+  (expected) and the other has `InProd [] c'` (found), both beneath the binder `c'`
+  expected type `Allowed tRfsc 3`, but this has type `Allowed (mkT ((ST rlx 0 1 ∷ FN far ∷ ST rlx 1 1 ∷ []) ∷ (ST rlx 1 2 ∷ FN far ∷ LD rlx 0 ∷ []) ∷ []) oRfsc) 3`
+  (to paste this, add: from std.Logic use ◌⊎◌)
+src/M052.antt:2:26: warning: 186 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 183 more: take them off those lines (`antt check src/M052.antt` says where)
+src/M052.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M053.antt:18:15: TypeMismatch: in `rfsc-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ true`
+  but this has type `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡ codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4`
+src/M053.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M053.antt` says where)
+src/M053.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M054.antt:18:15: TypeMismatch: in `rfsc-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ []) 4 ≡`
+  and the other has `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ []) 4` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ []) 4 ≡ true`, but this has type `codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ []) 4 ≡ codesMatch (scCodes tRfsc) (0 ∷ 1 ∷ []) 4`
+src/M054.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M054.antt` says where)
+src/M054.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M055.antt:18:19: TypeMismatch: in `rfsc-sc-allowed`: as printed, the two types differ only where one has `0 ∷ 1 ∷ 2 ∷ 3 ∷ []` (expected), right after `(k : ℕ) → memN k (`
+  and the other has `scCodes tRfsc` (found)
+  computed as far as they go, the two types first differ where one has `0` (expected) and the other has `1` (found)
+  expected type `(k : ℕ) → memN k (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) ≡ true → Allowed tRfsc k`, but this has type `(k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k`
+src/M055.antt:17:5: note: the two sides may simply be different. (in `rfsc-sc-allowed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M055.antt:2:29: warning: 188 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 185 more: take them off those lines (`antt check src/M055.antt` says where)
+src/M055.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M056.antt:18:19: TypeMismatch: in `rfsc-sc-allowed`: as printed, the two types differ only where one has `false` (expected), right after `(k : ℕ) → memN k (scCodes tRfsc) ≡`
+  and the other has `true` (found)
+  computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  expected type `(k : ℕ) → memN k (scCodes tRfsc) ≡ false → Allowed tRfsc k`, but this has type `(k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k`
+src/M056.antt:2:29: warning: 187 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 184 more: take them off those lines (`antt check src/M056.antt` says where)
+src/M056.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M057.antt:18:13: TypeMismatch: in `rfsc-sane`: expected type `saneAll tRfsc ≡ false`, but this has type `saneAll tRfsc ≡ saneAll tRfsc`
+  computed as far as they go, the two types are `Path Bool true false` (expected) and `Path Bool true true` (found)
+src/M057.antt:2:26: warning: 197 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 194 more: take them off those lines (`antt check src/M057.antt` says where)
+src/M057.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M058.antt:19:13: TypeMismatch: in `rfsc-sane`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡`
+  and the other has `allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c))` (found)
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+  expected type `allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ true`
+  but this has type `allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c))`
+src/M058.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M058.antt` says where)
+src/M058.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M059.antt:18:19: TypeMismatch: in `rfsc-candidates`: expected type `nWF tRfsc ≡ 7`, but this has type `nWF tRfsc ≡ nWF tRfsc`
+  computed as far as they go, the two types are `Path ℕ 8 7` (expected) and `Path ℕ 8 8` (found)
+src/M059.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M059.antt` says where)
+src/M059.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M060.antt:18:19: TypeMismatch: in `rfsc-candidates`: expected type `nWF tRfsc ≡ 4`, but this has type `nWF tRfsc ≡ nWF tRfsc`
+  computed as far as they go, the two types are `Path ℕ 8 4` (expected) and `Path ℕ 8 8` (found)
+src/M060.antt:2:26: warning: 198 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 195 more: take them off those lines (`antt check src/M060.antt` says where)
+src/M060.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M061.antt:18:20: TypeMismatch: in `sra-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pSra oSra 3 ≡`
+  and the other has `dropProfile pSra oSra 3` (found)
+  expected type `dropProfile pSra oSra 3 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pSra oSra 3 ≡ dropProfile pSra oSra 3`
+src/M061.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M061.antt` says where)
+src/M061.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M062.antt:18:20: TypeMismatch: in `sra-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pSra oSra 3 ≡`
+  and the other has `dropProfile pSra oSra 3` (found)
+  expected type `dropProfile pSra oSra 3 ≡ false ∷ true ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pSra oSra 3 ≡ dropProfile pSra oSra 3`
+src/M062.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M062.antt` says where)
+src/M062.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M063.antt:18:20: TypeMismatch: in `sra-only-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `true ∷ true ∷ true ∷ true ∷ true ∷ []` (expected), right after `onlyProfile pSra oSra 3 ≡`
+  and the other has `onlyProfile pSra oSra 3` (found)
+  expected type `onlyProfile pSra oSra 3 ≡ true ∷ true ∷ true ∷ true ∷ true ∷ []`, but this has type `onlyProfile pSra oSra 3 ≡ onlyProfile pSra oSra 3`
+src/M063.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M063.antt` says where)
+src/M063.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M064.antt:18:20: TypeMismatch: in `sra-only-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `true ∷ false ∷ true ∷ false ∷ true ∷ []` (expected), right after `onlyProfile pSra oSra 3 ≡`
+  and the other has `onlyProfile pSra oSra 3` (found)
+  expected type `onlyProfile pSra oSra 3 ≡ true ∷ false ∷ true ∷ false ∷ true ∷ []`, but this has type `onlyProfile pSra oSra 3 ≡ onlyProfile pSra oSra 3`
+src/M064.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M064.antt` says where)
+src/M064.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M065.antt:18:22: TypeMismatch: in `w2fsc-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pW2fsc oW2fsc 3 ≡`
+  and the other has `dropProfile pW2fsc oW2fsc 3` (found)
+  expected type `dropProfile pW2fsc oW2fsc 3 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pW2fsc oW2fsc 3 ≡ dropProfile pW2fsc oW2fsc 3`
+src/M065.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M065.antt` says where)
+src/M065.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M066.antt:18:22: TypeMismatch: in `w2fsc-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ true ∷ true ∷ false ∷ []` (expected), right after `dropProfile pW2fsc oW2fsc 3 ≡`
+  and the other has `dropProfile pW2fsc oW2fsc 3` (found)
+  expected type `dropProfile pW2fsc oW2fsc 3 ≡ false ∷ false ∷ true ∷ true ∷ false ∷ []`, but this has type `dropProfile pW2fsc oW2fsc 3 ≡ dropProfile pW2fsc oW2fsc 3`
+src/M066.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M066.antt` says where)
+src/M066.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M067.antt:18:22: TypeMismatch: in `w2fsc-only-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `true ∷ true ∷ true ∷ true ∷ true ∷ []` (expected), right after `onlyProfile pW2fsc oW2fsc 3 ≡`
+  and the other has `onlyProfile pW2fsc oW2fsc 3` (found)
+  expected type `onlyProfile pW2fsc oW2fsc 3 ≡ true ∷ true ∷ true ∷ true ∷ true ∷ []`, but this has type `onlyProfile pW2fsc oW2fsc 3 ≡ onlyProfile pW2fsc oW2fsc 3`
+src/M067.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M067.antt` says where)
+src/M067.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M068.antt:18:22: TypeMismatch: in `w2fsc-only-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ true ∷ false ∷ true ∷ []` (expected), right after `onlyProfile pW2fsc oW2fsc 3 ≡`
+  and the other has `onlyProfile pW2fsc oW2fsc 3` (found)
+  expected type `onlyProfile pW2fsc oW2fsc 3 ≡ false ∷ true ∷ true ∷ false ∷ true ∷ []`, but this has type `onlyProfile pW2fsc oW2fsc 3 ≡ onlyProfile pW2fsc oW2fsc 3`
+src/M068.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M068.antt` says where)
+src/M068.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M069.antt:18:21: TypeMismatch: in `rfsc-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pRfsc oRfsc 3 ≡`
+  and the other has `dropProfile pRfsc oRfsc 3` (found)
+  expected type `dropProfile pRfsc oRfsc 3 ≡ false ∷ false ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pRfsc oRfsc 3 ≡ dropProfile pRfsc oRfsc 3`
+src/M069.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M069.antt` says where)
+src/M069.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M070.antt:18:21: TypeMismatch: in `rfsc-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pRfsc oRfsc 3 ≡`
+  and the other has `dropProfile pRfsc oRfsc 3` (found)
+  expected type `dropProfile pRfsc oRfsc 3 ≡ false ∷ true ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pRfsc oRfsc 3 ≡ dropProfile pRfsc oRfsc 3`
+src/M070.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M070.antt` says where)
+src/M070.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M071.antt:18:21: TypeMismatch: in `rfsc-only-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `true ∷ true ∷ true ∷ false ∷ true ∷ []` (expected), right after `onlyProfile pRfsc oRfsc 3 ≡`
+  and the other has `onlyProfile pRfsc oRfsc 3` (found)
+  expected type `onlyProfile pRfsc oRfsc 3 ≡ true ∷ true ∷ true ∷ false ∷ true ∷ []`, but this has type `onlyProfile pRfsc oRfsc 3 ≡ onlyProfile pRfsc oRfsc 3`
+src/M071.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M071.antt` says where)
+src/M071.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M072.antt:18:21: TypeMismatch: in `rfsc-only-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `true ∷ false ∷ true ∷ true ∷ true ∷ []` (expected), right after `onlyProfile pRfsc oRfsc 3 ≡`
+  and the other has `onlyProfile pRfsc oRfsc 3` (found)
+  expected type `onlyProfile pRfsc oRfsc 3 ≡ true ∷ false ∷ true ∷ true ∷ true ∷ []`, but this has type `onlyProfile pRfsc oRfsc 3 ≡ onlyProfile pRfsc oRfsc 3`
+src/M072.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M072.antt` says where)
+src/M072.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M073.antt:18:27: TypeMismatch: in `sra-no-coherence-allows`: expected type `AllowedSel (dropSel 1) pSra oSra 3`, but this has type `AllowedSel (dropSel 3) pSra oSra 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M073.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M073.antt` says where)
+src/M073.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M074.antt:18:27: TypeMismatch: in `sra-no-coherence-allows`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `AllowedSel allOn pSra oSra 3`, but this has type `AllowedSel (dropSel 3) pSra oSra 3`
+src/M074.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M074.antt` says where)
+src/M074.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M075.antt:18:104: TypeMismatch: in `sra-coherence-alone-forbids`: expected type `AllowedSel (onlySel 3) pSra oSra 3`, but this has type `AllowedSel (onlySel 1) pSra oSra 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M075.antt:2:26: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 187 more: take them off those lines (`antt check src/M075.antt` says where)
+src/M075.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M076.antt:18:104: TypeMismatch: in `sra-coherence-alone-forbids`: computed as far as they go, the two types differ only where one has `3` (expected) and the other has `2` (found)
+  expected type `AllowedSel (onlySel 3) pSra oSra 3`, but this has type `AllowedSel (onlySel 3) pSra oSra 2`
+src/M076.antt:2:26: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 187 more: take them off those lines (`antt check src/M076.antt` says where)
+src/M076.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M077.antt:18:29: TypeMismatch: in `w2fsc-no-coherence-allows`: expected type `AllowedSel (dropSel 1) pW2fsc oW2fsc 3`, but this has type `AllowedSel (dropSel 3) pW2fsc oW2fsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M077.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M077.antt` says where)
+src/M077.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M078.antt:18:29: TypeMismatch: in `w2fsc-no-coherence-allows`: expected type `AllowedSel (dropSel 4) pW2fsc oW2fsc 3`, but this has type `AllowedSel (dropSel 3) pW2fsc oW2fsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M078.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M078.antt` says where)
+src/M078.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M079.antt:18:110: TypeMismatch: in `w2fsc-coherence-alone-forbids`: expected type `AllowedSel (onlySel 3) pW2fsc oW2fsc 3`, but this has type `AllowedSel (onlySel 1) pW2fsc oW2fsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M079.antt:2:26: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 187 more: take them off those lines (`antt check src/M079.antt` says where)
+src/M079.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M080.antt:18:110: TypeMismatch: in `w2fsc-coherence-alone-forbids`: computed as far as they go, the two types differ only where one has `3` (expected) and the other has `1` (found)
+  expected type `AllowedSel (onlySel 3) pW2fsc oW2fsc 3`, but this has type `AllowedSel (onlySel 3) pW2fsc oW2fsc 1`
+src/M080.antt:2:26: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 187 more: take them off those lines (`antt check src/M080.antt` says where)
+src/M080.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M081.antt:18:28: TypeMismatch: in `rfsc-no-coherence-allows`: expected type `AllowedSel (dropSel 0) pRfsc oRfsc 3`, but this has type `AllowedSel (dropSel 3) pRfsc oRfsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M081.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M081.antt` says where)
+src/M081.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M082.antt:18:28: TypeMismatch: in `rfsc-no-coherence-allows`: expected type `AllowedSel (dropSel 4) pRfsc oRfsc 3`, but this has type `AllowedSel (dropSel 3) pRfsc oRfsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M082.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M082.antt` says where)
+src/M082.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M083.antt:18:31: TypeMismatch: in `rfsc-no-causality-fr-allows`: expected type `AllowedSel (dropSel 2) pRfsc oRfsc 3`, but this has type `AllowedSel (dropSel 1) pRfsc oRfsc 3`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M083.antt:2:26: warning: 195 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 192 more: take them off those lines (`antt check src/M083.antt` says where)
+src/M083.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M084.antt:18:31: TypeMismatch: in `rfsc-no-causality-fr-allows`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `AllowedSel allOn pRfsc oRfsc 3`, but this has type `AllowedSel (dropSel 1) pRfsc oRfsc 3`
+src/M084.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M084.antt` says where)
+src/M084.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M085.antt:18:26: TypeMismatch: in `sel-monotone`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  expected type `verdictSel s p o k ≡ false`, but this has type `verdictSel s p o k ≡ true`
+src/M085.antt:2:29: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `true` and 187 more: take them off those lines (`antt check src/M085.antt` says where)
+src/M085.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M086.antt:18:78: TypeMismatch: in `sel-monotone`: expected type `Allowed (mkT p o) k`, but this has type `AllowedSel s p o k`
+  computed as far as they go, the two types first differ where one has `(mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›` (expected) and the other has `p` (found)
+src/M086.antt:17:5: note: the two sides may simply be different. (in `sel-monotone`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M086.antt:2:29: warning: 190 names that this file's `use` lines bring in are used by nothing in it: `◌<◌`, `Bool`, `false` and 187 more: take them off those lines (`antt check src/M086.antt` says where)
+src/M086.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M087.antt:18:23: TypeMismatch: in `catalogue-programs`: expected type `tMPra ≡ mkT pMPfar oMPra`, but this has type `tMPra ≡ tMPra`
+  computed as far as they go, the two types first differ where one has `FN far ∷ ST rlx 1 1 ∷ []` (expected) and the other has `ST rel 1 1 ∷ []` (found)
+src/M087.antt:2:26: warning: 176 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 173 more: take them off those lines (`antt check src/M087.antt` says where)
+src/M087.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M088.antt:18:47: TypeMismatch: in `catalogue-programs`: expected type `tLBar ≡ mkT pLBar oSBfsc`, but this has type `tLBar ≡ tLBar`
+  computed as far as they go, the two types first differ where one has `2` (expected) and the other has `0` (found)
+src/M088.antt:2:26: warning: 176 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 173 more: take them off those lines (`antt check src/M088.antt` says where)
+src/M088.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M089.antt:18:27: TypeMismatch: in `mp-rel-acq-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pMPra oMPra 1 ≡`
+  and the other has `dropProfile pMPra oMPra 1` (found)
+  expected type `dropProfile pMPra oMPra 1 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pMPra oMPra 1 ≡ dropProfile pMPra oMPra 1`
+src/M089.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M089.antt` says where)
+src/M089.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M090.antt:18:27: TypeMismatch: in `mp-rel-acq-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pMPra oMPra 1 ≡`
+  and the other has `dropProfile pMPra oMPra 1` (found)
+  expected type `dropProfile pMPra oMPra 1 ≡ false ∷ true ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pMPra oMPra 1 ≡ dropProfile pMPra oMPra 1`
+src/M090.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M090.antt` says where)
+src/M090.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M091.antt:18:23: TypeMismatch: in `mp-far-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pMPfar oMPfar 1 ≡`
+  and the other has `dropProfile pMPfar oMPfar 1` (found)
+  expected type `dropProfile pMPfar oMPfar 1 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pMPfar oMPfar 1 ≡ dropProfile pMPfar oMPfar 1`
+src/M091.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M091.antt` says where)
+src/M091.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M092.antt:18:23: TypeMismatch: in `mp-far-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pMPfar oMPfar 1 ≡`
+  and the other has `dropProfile pMPfar oMPfar 1` (found)
+  expected type `dropProfile pMPfar oMPfar 1 ≡ false ∷ true ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pMPfar oMPfar 1 ≡ dropProfile pMPfar oMPfar 1`
+src/M092.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M092.antt` says where)
+src/M092.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M093.antt:18:23: TypeMismatch: in `mp-fsc-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pMPfsc oMPfsc 1 ≡`
+  and the other has `dropProfile pMPfsc oMPfsc 1` (found)
+  expected type `dropProfile pMPfsc oMPfsc 1 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pMPfsc oMPfsc 1 ≡ dropProfile pMPfsc oMPfsc 1`
+src/M093.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M093.antt` says where)
+src/M093.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M094.antt:18:23: TypeMismatch: in `mp-fsc-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pMPfsc oMPfsc 1 ≡`
+  and the other has `dropProfile pMPfsc oMPfsc 1` (found)
+  expected type `dropProfile pMPfsc oMPfsc 1 ≡ false ∷ true ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pMPfsc oMPfsc 1 ≡ dropProfile pMPfsc oMPfsc 1`
+src/M094.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M094.antt` says where)
+src/M094.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M095.antt:18:23: TypeMismatch: in `sb-fsc-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pSBfsc oSBfsc 0 ≡`
+  and the other has `dropProfile pSBfsc oSBfsc 0` (found)
+  expected type `dropProfile pSBfsc oSBfsc 0 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pSBfsc oSBfsc 0 ≡ dropProfile pSBfsc oSBfsc 0`
+src/M095.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M095.antt` says where)
+src/M095.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M096.antt:18:23: TypeMismatch: in `sb-fsc-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ false ∷ true ∷ []` (expected), right after `dropProfile pSBfsc oSBfsc 0 ≡`
+  and the other has `dropProfile pSBfsc oSBfsc 0` (found)
+  expected type `dropProfile pSBfsc oSBfsc 0 ≡ false ∷ true ∷ false ∷ false ∷ true ∷ []`, but this has type `dropProfile pSBfsc oSBfsc 0 ≡ dropProfile pSBfsc oSBfsc 0`
+src/M096.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M096.antt` says where)
+src/M096.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M097.antt:18:27: TypeMismatch: in `lb-acq-rel-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pLBar oLBar 3 ≡`
+  and the other has `dropProfile pLBar oLBar 3` (found)
+  expected type `dropProfile pLBar oLBar 3 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pLBar oLBar 3 ≡ dropProfile pLBar oLBar 3`
+src/M097.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M097.antt` says where)
+src/M097.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M098.antt:18:27: TypeMismatch: in `lb-acq-rel-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ true ∷ true ∷ false ∷ []` (expected), right after `dropProfile pLBar oLBar 3 ≡`
+  and the other has `dropProfile pLBar oLBar 3` (found)
+  expected type `dropProfile pLBar oLBar 3 ≡ false ∷ false ∷ true ∷ true ∷ false ∷ []`, but this has type `dropProfile pLBar oLBar 3 ≡ dropProfile pLBar oLBar 3`
+src/M098.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M098.antt` says where)
+src/M098.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M099.antt:18:21: TypeMismatch: in `corr-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `true ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pCoRR oCoRR 1 ≡`
+  and the other has `dropProfile pCoRR oCoRR 1` (found)
+  expected type `dropProfile pCoRR oCoRR 1 ≡ true ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pCoRR oCoRR 1 ≡ dropProfile pCoRR oCoRR 1`
+src/M099.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M099.antt` says where)
+src/M099.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M100.antt:18:21: TypeMismatch: in `corr-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pCoRR oCoRR 1 ≡`
+  and the other has `dropProfile pCoRR oCoRR 1` (found)
+  expected type `dropProfile pCoRR oCoRR 1 ≡ false ∷ true ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pCoRR oCoRR 1 ≡ dropProfile pCoRR oCoRR 1`
+src/M100.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M100.antt` says where)
+src/M100.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M101.antt:18:25: TypeMismatch: in `iriw-fsc-drop-profile`: as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []`
+  (expected), right after `dropProfile pIRIWfsc oIRIWfsc 5 ≡`, and the other has `dropProfile pIRIWfsc oIRIWfsc 5` (found)
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 5374150 steps; found: computing it took more than 200000 steps)
+  expected type `dropProfile pIRIWfsc oIRIWfsc 5 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pIRIWfsc oIRIWfsc 5 ≡ dropProfile pIRIWfsc oIRIWfsc 5`
+src/M101.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M101.antt` says where)
+src/M101.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M102.antt:18:25: TypeMismatch: in `iriw-fsc-drop-profile`: as printed, the two types differ only where one has `false ∷ true ∷ false ∷ false ∷ true ∷ []`
+  (expected), right after `dropProfile pIRIWfsc oIRIWfsc 5 ≡`, and the other has `dropProfile pIRIWfsc oIRIWfsc 5` (found)
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 5374200 steps; found: computing it took more than 200000 steps)
+  expected type `dropProfile pIRIWfsc oIRIWfsc 5 ≡ false ∷ true ∷ false ∷ false ∷ true ∷ []`, but this has type `dropProfile pIRIWfsc oIRIWfsc 5 ≡ dropProfile pIRIWfsc oIRIWfsc 5`
+src/M102.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M102.antt` says where)
+src/M102.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M103.antt:18:28: TypeMismatch: in `wrc-rel-acq-drop-profile`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types differ only where one has `false ∷ false ∷ false ∷ false ∷ false ∷ []` (expected), right after `dropProfile pWRCra oWRCra 3 ≡`
+  and the other has `dropProfile pWRCra oWRCra 3` (found)
+  expected type `dropProfile pWRCra oWRCra 3 ≡ false ∷ false ∷ false ∷ false ∷ false ∷ []`, but this has type `dropProfile pWRCra oWRCra 3 ≡ dropProfile pWRCra oWRCra 3`
+src/M103.antt:2:26: warning: 194 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 191 more: take them off those lines (`antt check src/M103.antt` says where)
+src/M103.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M104.antt:18:28: TypeMismatch: in `wrc-rel-acq-drop-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ false ∷ true ∷ false ∷ []` (expected), right after `dropProfile pWRCra oWRCra 3 ≡`
+  and the other has `dropProfile pWRCra oWRCra 3` (found)
+  expected type `dropProfile pWRCra oWRCra 3 ≡ false ∷ true ∷ false ∷ true ∷ false ∷ []`, but this has type `dropProfile pWRCra oWRCra 3 ≡ dropProfile pWRCra oWRCra 3`
+src/M104.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M104.antt` says where)
+src/M104.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M105.antt:18:21: TypeMismatch: in `corr-only-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `true ∷ false ∷ true ∷ true ∷ true ∷ []` (expected), right after `onlyProfile pCoRR oCoRR 1 ≡`
+  and the other has `onlyProfile pCoRR oCoRR 1` (found)
+  expected type `onlyProfile pCoRR oCoRR 1 ≡ true ∷ false ∷ true ∷ true ∷ true ∷ []`, but this has type `onlyProfile pCoRR oCoRR 1 ≡ onlyProfile pCoRR oCoRR 1`
+src/M105.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M105.antt` says where)
+src/M105.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M106.antt:18:21: TypeMismatch: in `corr-only-profile`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types differ only where one has `false ∷ true ∷ true ∷ true ∷ true ∷ []` (expected), right after `onlyProfile pCoRR oCoRR 1 ≡`
+  and the other has `onlyProfile pCoRR oCoRR 1` (found)
+  expected type `onlyProfile pCoRR oCoRR 1 ≡ false ∷ true ∷ true ∷ true ∷ true ∷ []`, but this has type `onlyProfile pCoRR oCoRR 1 ≡ onlyProfile pCoRR oCoRR 1`
+src/M106.antt:2:26: warning: 193 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `◌<◌`, `Bool` and 190 more: take them off those lines (`antt check src/M106.antt` says where)
+src/M106.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/ScplSubsumed.antt:28:19: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `Test`, `inThr`, `sameThr` and 1 more: take them off those lines (`antt check src/ScplSubsumed.antt` says where)
+src/ScplSubsumed.antt: 75 declaration(s) admitted, 0 rejected, 0 with holes
+src/M107.antt:19:31: TypeMismatch: in `rw-kind`: expected type `false ≡ true`, but this has type `kindR kR ≡ true`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool true true` (found)
+src/M107.antt:2:26: warning: 179 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 176 more: take them off those lines (`antt check src/M107.antt` says where)
+src/M107.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M108.antt:19:31: TypeMismatch: in `rw-kind`: expected type `false ≡ true`, but this has type `kindW kR ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M108.antt:2:26: warning: 178 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 175 more: take them off those lines (`antt check src/M108.antt` says where)
+src/M108.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M109.antt:19:35: TypeMismatch: in `rw-excl`: computed as far as they go, the two types differ only where one has `kindW` (expected) and the other has `kindR` (found)
+  expected type `kindW (ev es a).‹private gpumodel.GpuMemoryModel.Ev.kind› ≡ true`, but this has type `isR es a ≡ true`
+  the `_` at 19:30 was given its value when the text at 19:32–19:34 was checked
+  `ev es a` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M109.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M109.antt` says where)
+src/M109.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M110.antt:19:32: TypeMismatch: in `rw-excl`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `kindR (ev es a).‹private gpumodel.GpuMemoryModel.Ev.kind› ≡ true`, but this has type `isR es a ≡ false`
+  the `_` at 19:30 was given its value when the text at 19:32–19:34 was checked
+  `ev es a` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M110.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M110.antt` says where)
+src/M110.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M111.antt:20:22: TypeMismatch: expected type `false ≡ true`, but this has type `false ≡ false` (in `bool-false`)
+src/M111.antt:2:26: warning: 183 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 180 more: take them off those lines (`antt check src/M111.antt` says where)
+src/M111.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M112.antt:19:31: TypeMismatch: expected type `true ≡ false`, but this has type `true ≡ true` (in `bool-false`)
+src/M112.antt:2:26: warning: 183 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 180 more: take them off those lines (`antt check src/M112.antt` says where)
+src/M112.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M113.antt:22:28: TypeMismatch: in `bool-ext`: expected type `false ≡ not false`, but this has type `false ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M113.antt:2:26: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 178 more: take them off those lines (`antt check src/M113.antt` says where)
+src/M113.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M114.antt:21:47: TypeMismatch: expected type `false ≡ true`, but this has type `true ≡ true` (in `bool-ext`)
+src/M114.antt:2:26: warning: 182 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 179 more: take them off those lines (`antt check src/M114.antt` says where)
+src/M114.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M115.antt:19:14: TypeMismatch: in `eq-dec`: expected type `a ≡ b ⊎ a ≡ suc b`, but this has type `a ≡ b ⊎ (a ≡ b → ⊥)`
+  computed as far as they go, the two types are `Path ℕ a b ⊎ Path ℕ a (suc b)` (expected) and `Path ℕ a b ⊎ (Path ℕ a b → ⊥)` (found)
+src/M115.antt:2:29: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 170 more: take them off those lines (`antt check src/M115.antt` says where)
+src/M115.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M116.antt:19:14: TypeMismatch: in `eq-dec`: expected type `a ≡ b × (a ≡ b → ⊥)`, but this has type `a ≡ b ⊎ (a ≡ b → ⊥)`
+  computed as far as they go, the two types are `Path ℕ a b × (Path ℕ a b → ⊥)` (expected) and `Path ℕ a b ⊎ (Path ℕ a b → ⊥)` (found)
+src/M116.antt:2:29: warning: 174 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 171 more: take them off those lines (`antt check src/M116.antt` says where)
+src/M116.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M117.antt:21:22: ConstructorOfWrongType: `inr`, a constructor of `◌⊎◌`, is checked against `false ≡ true × true ≡ true`, which is not a data type (in `xor-e`)
+src/M117.antt:2:26: warning: 179 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 176 more: take them off those lines (`antt check src/M117.antt` says where)
+src/M117.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M118.antt:22:42: TypeMismatch: in `xor-e`: expected type `false ≡ true`, but this has type `xorB false false ≡ false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/M118.antt:2:26: warning: 178 names that this file's `use` lines bring in are used by nothing in it: `ℕ`, `zero`, `suc` and 175 more: take them off those lines (`antt check src/M118.antt` says where)
+src/M118.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M119.antt:19:18: TypeMismatch: expected type `eqb b (suc a) ≡ true`, but this has type `eqb b a ≡ true` (in `eqb-sym`)
+src/M119.antt:18:5: note: the two sides may simply be different. (in `eqb-sym`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M119.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 178 more: take them off those lines (`antt check src/M119.antt` says where)
+src/M119.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M120.antt:19:71: TypeMismatch: expected type `eqb a b ≡ true`, but this has type `eqb a b ≡ false` (in `eqb-sym`)
+src/M120.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M120.antt` says where)
+src/M120.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M121.antt:19:26: TypeMismatch: expected type `eqb a (suc d) ≡ true`, but this has type `eqb a d ≡ true` (in `eqb-trans`)
+src/M121.antt:18:5: note: the two sides may simply be different. (in `eqb-trans`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M121.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 178 more: take them off those lines (`antt check src/M121.antt` says where)
+src/M121.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M122.antt:19:103: TypeMismatch: expected type `eqb b d ≡ true`, but this has type `eqb b d ≡ false` (in `eqb-trans`)
+src/M122.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M122.antt` says where)
+src/M122.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M123.antt:19:19: TypeMismatch: in `sl-sym`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types first differ where one has `sameLoc es y x` (expected), at the start, and the other has `eqb (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc›`
+  (found)
+  expected type `sameLoc es y x ≡ false`, but this has type `eqb (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc› ≡ true`
+  the `_` at 19:29 and 19:27 were given their values when the text at 19:31–19:32 was checked
+  `ev es y` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M123.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M123.antt` says where)
+src/M123.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M124.antt:19:31: TypeMismatch: in `sl-sym`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types first differ where one has `eqb (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc›`
+  (expected), at the start, and the other has `sameLoc es x y` (found)
+  expected type `eqb (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc› ≡ true`, but this has type `sameLoc es x y ≡ false`
+  the `_` at 19:27 and 19:29 were given their values when the text at 19:31–19:32 was checked
+  `ev es x` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M124.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M124.antt` says where)
+src/M124.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M125.antt:19:27: TypeMismatch: in `sl-trans`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  as printed, the two types first differ where one has `sameLoc es x z` (expected), at the start, and the other has `eqb (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es z).‹private gpumodel.GpuMemoryModel.Ev.loc›`
+  (found)
+  expected type `sameLoc es x z ≡ false`, but this has type `eqb (ev es x).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es z).‹private gpumodel.GpuMemoryModel.Ev.loc› ≡ true`
+  the `_` at 19:37 was given its value when the text at 19:43–19:45 was checked; the `_` at 19:41 was given its value when the text at 19:46–19:48 was checked
+  `ev es x` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M125.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M125.antt` says where)
+src/M125.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M126.antt:19:46: TypeMismatch: in `sl-trans`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  as printed, the two types first differ where one has `eqb (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es z).‹private gpumodel.GpuMemoryModel.Ev.loc›`
+  (expected), at the start, and the other has `sameLoc es y z` (found)
+  expected type `eqb (ev es y).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es z).‹private gpumodel.GpuMemoryModel.Ev.loc› ≡ true`, but this has type `sameLoc es y z ≡ false`
+  the `_` at 19:39 was given its value when the text at 19:43–19:45 was checked; the `_` at 19:41 was given its value when the text at 19:46–19:48 was checked
+  `ev es y` computes no further: `ev` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M126.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M126.antt` says where)
+src/M126.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M127.antt:19:17: TacticRefused: in `le-one-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M127.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M127.antt` says where)
+src/M127.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M128.antt:19:17: TacticRefused: in `le-one-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M128.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M128.antt` says where)
+src/M128.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M129.antt:19:17: TacticRefused: in `le-plus-r`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M129.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M129.antt` says where)
+src/M129.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M130.antt:19:17: TacticRefused: in `le-plus-r`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M130.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M130.antt` says where)
+src/M130.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M131.antt:19:20: TacticRefused: in `le-zero-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M131.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M131.antt` says where)
+src/M131.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M132.antt:19:20: TacticRefused: in `le-zero-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M132.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M132.antt` says where)
+src/M132.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M133.antt:19:22: TacticRefused: in `from-zero-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M133.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M133.antt` says where)
+src/M133.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M134.antt:19:22: TacticRefused: in `from-zero-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 2. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M134.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M134.antt` says where)
+src/M134.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M135.antt:19:21: TacticRefused: in `from-one-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M135.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M135.antt` says where)
+src/M135.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M136.antt:19:21: TacticRefused: in `from-one-plus`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M136.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌<◌` and 182 more: take them off those lines (`antt check src/M136.antt` says where)
+src/M136.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M137.antt:19:29: TacticRefused: in `not-pos-zero`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 1. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+src/M137.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 182 more: take them off those lines (`antt check src/M137.antt` says where)
+src/M137.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M138.antt:19:29: TacticRefused: in `not-pos-zero`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `x` = 0. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+src/M138.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 182 more: take them off those lines (`antt check src/M138.antt` says where)
+src/M138.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M139.antt:19:21: TacticRefused: in `lt-tr`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `r` = 2, `p` = 0, `q` = 1. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M139.antt:2:29: warning: 186 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 183 more: take them off those lines (`antt check src/M139.antt` says where)
+src/M139.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M140.antt:19:21: TacticRefused: in `lt-tr`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `p` = 0, `r` = 0, `q` = 1. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/M140.antt:2:29: warning: 186 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 183 more: take them off those lines (`antt check src/M140.antt` says where)
+src/M140.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M141.antt:19:21: TacticRefused: in `lt-irr`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `p` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+src/M141.antt:2:29: warning: 186 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 183 more: take them off those lines (`antt check src/M141.antt` says where)
+src/M141.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M142.antt:19:21: TacticRefused: in `lt-irr`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `p` = 0. It read 1 hypothesis about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+src/M142.antt:2:29: warning: 185 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌≤◌` and 182 more: take them off those lines (`antt check src/M142.antt` says where)
+src/M142.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M143.antt:19:51: TypeMismatch: expected type `i1 && (i3 && (eqb t1 t3 && ltb p3 p1)) ≡ true`, but this has type `i1 && (i3 && (eqb t1 t3 && ltb p1 p3)) ≡ true` (in `po-shape-trans`)
+src/M143.antt:18:5: note: the two sides may simply be different. (in `po-shape-trans`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M143.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M143.antt` says where)
+src/M143.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M144.antt:24:87: TypeMismatch: expected type `i2 && (i3 && (eqb t2 t3 && ltb p2 p3)) ≡ true`, but this has type `i2 && (i3 && (eqb t2 t3 && ltb p3 p2)) ≡ true` (in `po-shape-trans`)
+src/M144.antt:18:5: note: the two sides may simply be different. (in `po-shape-trans`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M144.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M144.antt` says where)
+src/M144.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M145.antt:19:179: TypeMismatch: expected type `i1 && (i2 && (eqb t1 t2 && ltb p1 p1)) ≡ true`, but this has type `i1 && (i2 && (eqb t1 t2 && ltb p1 (suc p1))) ≡ true` (in `po-shape-irr`)
+src/M145.antt:18:5: note: the two sides may simply be different. (in `po-shape-irr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M145.antt:2:29: warning: 177 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 174 more: take them off those lines (`antt check src/M145.antt` says where)
+src/M145.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M146.antt:19:179: TypeMismatch: expected type `i1 && (i2 && (eqb t1 t2 && ltb p1 p1)) ≡ true`, but this has type `i1 && (i2 && (eqb t1 t2 && ltb p1 p1)) ≡ false` (in `po-shape-irr`)
+src/M146.antt:2:29: warning: 178 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 175 more: take them off those lines (`antt check src/M146.antt` says where)
+src/M146.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M147.antt:19:37: NoProofFound: in `po-trans`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `ev es z`, `ev es x`, `ev es y`, so these may not break the goal: the goal fails, where it asks for `poF es z x ≡ true`, at `poF es z x` = `false`, `(ev es z).‹private gpumodel.GpuMemoryModel.Ev.sem›` = `rlx`, `isInit es z` = `false`, `not (isInit es z)` = `true`, `(ev es z).‹private gpumodel.GpuMemoryModel.Ev.kind›` = `kW`, `isR es z` = `false`, `isW es z` =
+    `true`, `isF es z` = `false`, `isW es z || isF es z` = `true`, `isR es z || (isW es z || isF es z)` = `true`, `inThr es z` = `true`, `(ev es z).‹private gpumodel.GpuMemoryModel.Ev.pos›` = `3`, and 41 more terms
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev, isF, rlx)
+src/M147.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M147.antt` says where)
+src/M147.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M148.antt:19:37: NoProofFound: in `po-trans`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `ev es x`, `ev es z`, `ev es y`, so these may not break the goal: the goal fails, where it asks for `poF es x z ≡ true`, at `poF es x z` = `false`, `(ev es z).‹private gpumodel.GpuMemoryModel.Ev.sem›` = `rlx`, `isInit es z` = `false`, `not (isInit es z)` = `true`, `(ev es z).‹private gpumodel.GpuMemoryModel.Ev.kind›` = `kW`, `isR es z` = `false`, `isW es z` =
+    `true`, `isF es z` = `false`, `isW es z || isF es z` = `true`, `isR es z || (isW es z || isF es z)` = `true`, `inThr es z` = `true`, `(ev es x).‹private gpumodel.GpuMemoryModel.Ev.sem›` = `rlx`, and 42 more terms
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev, isF, rlx)
+src/M148.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M148.antt` says where)
+src/M148.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M149.antt:19:27: NoProofFound: in `po-irr`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `⊥`, at `(ev es x).‹private gpumodel.GpuMemoryModel.Ev.sem›` = `ini`, `isInit es x` = `true`, `not (isInit es x)` = `false`, `(ev es x).‹private gpumodel.GpuMemoryModel.Ev.kind›` = `kN`, `isR es x` = `false`, `isW es x` = `false`, `isF es x` = `false`, `isW es x || isF es x` = `false`, `isR es x || (isW es x || isF es x)` =
+    `false`, `inThr es x` = `false`, `compare (ev es x).‹private gpumodel.GpuMemoryModel.Ev.tid› (ev es x).‹private gpumodel.GpuMemoryModel.Ev.tid›`
+  = `eq`, `sameThr es x x` = `true`, and 5 more terms
+  (to paste this, add: from Prim.Native.Nat use compare, eq; from gpumodel.GpuMemoryModel use ev, ini, isF)
+src/M149.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M149.antt` says where)
+src/M149.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M150.antt:19:27: NoProofFound: in `po-irr`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `⊥`, at `(ev es x).‹private gpumodel.GpuMemoryModel.Ev.kind›` = `kW`, `isR es x` = `false`, `isW es x` = `true`, `isAcc es x` = `true`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev)
+src/M150.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M150.antt` says where)
+src/M150.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M151.antt:20:62: TypeMismatch: in `countb-pos`: expected type `2 ≤ countb (suc m) p`, but this has type `1 ≤ cond {A = ℕ} (p m) 1 0 + countb m p`
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  `cond {A = ℕ} (p m) 1 0` computes no further: `cond` matches on `p m`; `countb m p` computes no further: `countb` matches on `m`
+src/M151.antt:20:36: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `countb-pos`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M151.antt:3:44: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `not`, `◌&&◌`, `◌||◌` and 165 more: take them off those lines (`antt check src/M151.antt` says where)
+src/M151.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M152.antt:19:34: TacticRefused: in `countb-pos`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `z` = 0. It read 1 hypothesis about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `p z ≡ true` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule; to give `omega` a list here, put the call in parentheses,
+    `(omega …)`
+src/M152.antt:3:44: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `not`, `◌&&◌`, `◌||◌` and 165 more: take them off those lines (`antt check src/M152.antt` says where)
+src/M152.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M153.antt:19:55: TypeMismatch: expected type `countb k p ≡ 0`, but this has type `countb k p ≡ 1` — `countb k p` computes no further: `countb` matches on `k` (in `countb-zero-e`)
+src/M153.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M153.antt` says where)
+src/M153.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M154.antt:19:75: TypeMismatch: expected type `z < k`, but this has type `z < suc k` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `countb-zero-e`)
+src/M154.antt:2:29: warning: 179 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌≤◌` and 176 more: take them off those lines (`antt check src/M154.antt` says where)
+src/M154.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M155.antt:19:46: TypeMismatch: in `countb-one-ex`: expected type `◌≡◌ {A = ℕ} 0 1`, but this has type `countb 0 p ≡ 0`
+  computed as far as they go, the two types are `Path ℕ 0 1` (expected) and `Path ℕ 0 0` (found)
+src/M155.antt:2:50: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `◌≤◌`, `not`, `◌&&◌` and 170 more: take them off those lines (`antt check src/M155.antt` says where)
+src/M155.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M156.antt:20:52: TypeMismatch: expected type `(x : ℕ) × x < m × p x ≡ true`, but this has type `(x : ℕ) × x < m × p x ≡ false` (in `countb-one-ex`)
+src/M156.antt:2:50: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `◌≤◌`, `not`, `◌&&◌` and 170 more: take them off those lines (`antt check src/M156.antt` says where)
+src/M156.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M157.antt:20:61: TypeMismatch: in `countb-one-uniq`: expected type `cond {A = ℕ} (p m) 1 0 + countb m p ≡ 1`, but this has type `countb (suc m) p ≡ 2`
+  computed as far as they go, the two types are `Path ℕ (cond {A = ℕ} (p m) 1 0 + countb m p) 1` (expected) and `Path ℕ (cond {A = ℕ} (p m) 1 0 + countb m p) 2` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  `cond {A = ℕ} (p m) 1 0` computes no further: `cond` matches on `p m`; `countb m p` computes no further: `countb` matches on `m`
+src/M157.antt:2:50: warning: 166 names that this file's `use` lines bring in are used by nothing in it: `◌≤◌`, `not`, `◌&&◌` and 163 more: take them off those lines (`antt check src/M157.antt` says where)
+src/M157.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M158.antt:27:90: TypeMismatch: expected type `p y ≡ true`, but this has type `p y ≡ false` (in `countb-one-uniq`)
+src/M158.antt:2:50: warning: 166 names that this file's `use` lines bring in are used by nothing in it: `◌≤◌`, `not`, `◌&&◌` and 163 more: take them off those lines (`antt check src/M158.antt` says where)
+src/M158.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M159.antt:19:42: TypeMismatch: expected type `J y x`, but this has type `J x y` (in `tc-inv`)
+src/M159.antt:19:10: note: the pattern `J` binds a new variable, hiding the definition `J`: only a constructor can be matched (in `tc-inv`)
+src/M159.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M159.antt` says where)
+src/M159.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M160.antt:19:42: TypeMismatch: expected type `J x y`, but this has type `J y x` (in `tc-inv`)
+src/M160.antt:19:10: note: the pattern `J` binds a new variable, hiding the definition `J`: only a constructor can be matched (in `tc-inv`)
+src/M160.antt:2:29: warning: 181 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 178 more: take them off those lines (`antt check src/M160.antt` says where)
+src/M160.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M161.antt:25:21: TypeMismatch: in `srcIx-is`: expected type `cond true m (srcIx rfm r m) ≡ s`, but this has type `m ≡ m`
+  computed as far as they go, the two types are `Path ℕ m s` (expected) and `Path ℕ m m` (found)
+src/M161.antt:2:40: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `◌+◌`, `◌≤◌`, `not` and 165 more: take them off those lines (`antt check src/M161.antt` says where)
+src/M161.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M162.antt:20:64: TypeMismatch: expected type `srcIx rfm r m ≡ s`, but this has type `srcIx rfm r m ≡ suc s` — `srcIx rfm r m` computes no further: `srcIx` matches on `m` (in `srcIx-is`)
+src/M162.antt:2:40: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `◌+◌`, `◌≤◌`, `not` and 165 more: take them off those lines (`antt check src/M162.antt` says where)
+src/M162.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M163.antt:20:41: TypeMismatch: expected type `isW es z ≡ true`, but this has type `isW es x ≡ true` (in `q-trans`)
+src/M163.antt:20:46: TypeMismatch: expected type `isR es x ≡ true`, but this has type `isR es z ≡ true` (in `q-trans`)
+src/M163.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M163.antt` says where)
+src/M163.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M164.antt:19:61: TypeMismatch: expected type `isW es y ≡ true`, but this has type `isW es z ≡ true` (in `q-trans`)
+src/M164.antt:2:29: warning: 180 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 177 more: take them off those lines (`antt check src/M164.antt` says where)
+src/M164.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M165.antt:19:35: TypeMismatch: expected type `isR es x ≡ true`, but this has type `isR es (suc x) ≡ true` (in `q-irr`)
+src/M165.antt:2:29: warning: 179 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 176 more: take them off those lines (`antt check src/M165.antt` says where)
+src/M165.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M166.antt:19:39: TypeMismatch: expected type `isW es x ≡ true`, but this has type `isW es (suc x) ≡ true` (in `q-irr`)
+src/M166.antt:2:29: warning: 179 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 176 more: take them off those lines (`antt check src/M166.antt` says where)
+src/M166.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M167.antt:19:53: TypeMismatch: expected type `mget cm (ancOf es rfm n z) (ancOf es rfm n x) ≡ true`, but this has type `mget cm (ancOf es rfm n x) (ancOf es rfm n z) ≡ true` (in `j-trans`)
+src/M167.antt:2:29: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 170 more: take them off those lines (`antt check src/M167.antt` says where)
+src/M167.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M168.antt:19:53: TypeMismatch: expected type `mget cm (ancOf es rfm n x) (ancOf es rfm n z) ≡ true`, but this has type `mget cm (ancOf es rfm n z) (ancOf es rfm n x) ≡ true` (in `j-trans`)
+src/M168.antt:2:29: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 170 more: take them off those lines (`antt check src/M168.antt` says where)
+src/M168.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M169.antt:19:56: TypeMismatch: expected type `mget cm (ancOf es rfm n x) (ancOf es rfm n x) ≡ false`, but this has type `mget cm (ancOf es rfm n x) (ancOf es rfm n x) ≡ true` (in `j-irr`)
+src/M169.antt:2:29: warning: 176 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 173 more: take them off those lines (`antt check src/M169.antt` says where)
+src/M169.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M170.antt:19:56: TypeMismatch: expected type `mget cm (ancOf es rfm n x) (ancOf es rfm n x) ≡ true`, but this has type `mget cm (ancOf es rfm n x) (ancOf es rfm n (suc x)) ≡ true` (in `j-irr`)
+src/M170.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 172 more: take them off those lines (`antt check src/M170.antt` says where)
+src/M170.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M171.antt:19:19: TypeMismatch: expected type `isW es r ≡ true`, but this has type `isW es w ≡ true` (in `rf-W`)
+src/M171.antt:2:29: warning: 172 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 169 more: take them off those lines (`antt check src/M171.antt` says where)
+src/M171.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M172.antt:19:19: TypeMismatch: in `rf-W`: computed as far as they go, the two types differ only where one has `kindR` (expected) and the other has `kindW` (found)
+  expected type `isR es w ≡ true`, but this has type `isW es w ≡ true`
+src/M172.antt:2:29: warning: 172 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 169 more: take them off those lines (`antt check src/M172.antt` says where)
+src/M172.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M173.antt:19:19: TypeMismatch: expected type `isR es w ≡ true`, but this has type `isR es r ≡ true` (in `rf-R`)
+src/M173.antt:2:29: warning: 171 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 168 more: take them off those lines (`antt check src/M173.antt` says where)
+src/M173.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M174.antt:19:19: TypeMismatch: in `rf-R`: computed as far as they go, the two types differ only where one has `kindW` (expected) and the other has `kindR` (found)
+  expected type `isW es r ≡ true`, but this has type `isR es r ≡ true`
+src/M174.antt:2:29: warning: 171 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 168 more: take them off those lines (`antt check src/M174.antt` says where)
+src/M174.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M175.antt:19:21: TypeMismatch: expected type `sameLoc es w r ≡ false`, but this has type `sameLoc es w r ≡ true` (in `rf-loc`)
+src/M175.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M175.antt` says where)
+src/M175.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M176.antt:19:21: TypeMismatch: in `rf-loc`: expected type `isW es r ≡ true`, but this has type `sameLoc es w r ≡ true`
+  computed as far as they go, the two types differ only where one has `kindW (ev es r).‹private gpumodel.GpuMemoryModel.Ev.kind›`
+  (expected) and the other has `is_eq (compare (ev es w).‹private gpumodel.GpuMemoryModel.Ev.loc› (ev es r).‹private gpumodel.GpuMemoryModel.Ev.loc›)` (found)
+  (to paste this, add: from Prim.Native.Nat use compare; from gpumodel.GpuMemoryModel use ev; from native.Bool use is_eq)
+src/M176.antt:18:5: note: the two sides may simply be different. (in `rf-loc`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M176.antt:2:29: warning: 171 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 168 more: take them off those lines (`antt check src/M176.antt` says where)
+src/M176.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M177.antt:19:20: TypeMismatch: in `co-W1`: computed as far as they go, the two types differ only where one has `kindR` (expected) and the other has `kindW` (found)
+  expected type `isR es x ≡ true`, but this has type `isW es x ≡ true`
+src/M177.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M177.antt` says where)
+src/M177.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M178.antt:19:20: TypeMismatch: in `co-W1`: expected type `isInit es x ≡ true`, but this has type `isW es x ≡ true`
+  computed as far as they go, the two types first differ where one has `semIni` (expected) and the other has `kindW` (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use semIni)
+src/M178.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M178.antt` says where)
+src/M178.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M179.antt:19:20: TypeMismatch: in `co-W2`: computed as far as they go, the two types differ only where one has `kindR` (expected) and the other has `kindW` (found)
+  expected type `isR es y ≡ true`, but this has type `isW es y ≡ true`
+src/M179.antt:2:29: warning: 169 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 166 more: take them off those lines (`antt check src/M179.antt` says where)
+src/M179.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M180.antt:19:20: TypeMismatch: in `co-W2`: expected type `isInit es y ≡ true`, but this has type `isW es y ≡ true`
+  computed as far as they go, the two types first differ where one has `semIni` (expected) and the other has `kindW` (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use semIni)
+src/M180.antt:2:29: warning: 169 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 166 more: take them off those lines (`antt check src/M180.antt` says where)
+src/M180.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M181.antt:19:313: TypeMismatch: in `co-irr`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `mget (tab (nE es) (coF es c)) x x ≡ true`, but this has type `mget (coM es c) x x ≡ false`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use tab)
+src/M181.antt:2:29: warning: 167 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 164 more: take them off those lines (`antt check src/M181.antt` says where)
+src/M181.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M182.antt:19:313: TypeMismatch: in `co-irr`: computed as far as they go, the two types differ only where one has `x` (expected) and the other has `suc x` (found)
+  expected type `mget (tab (nE es) (coF es c)) x x ≡ true`, but this has type `mget (coM es c) x (suc x) ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use tab)
+src/M182.antt:2:29: warning: 166 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 163 more: take them off those lines (`antt check src/M182.antt` says where)
+src/M182.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M183.antt:19:32: TypeMismatch: in `co-trans`: expected type `mget (coM es c) z x ≡ true`, but this has type `mget (coM es c) x z ≡ true`
+  computed as far as they go, the two types are `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) z) x) true`
+  (expected) and `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) x) z) true` (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M183.antt:2:29: warning: 167 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 164 more: take them off those lines (`antt check src/M183.antt` says where)
+src/M183.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M184.antt:19:504: TypeMismatch: in `co-trans`: expected type `tr1 es c && transB (nE es) (sM es c) ≡ true`, but this has type `saneC es c ≡ true`
+  computed as far as they go, the two types are `Path Bool (allb (nE es) (λ a2. allb (nE es) (λ b2. allb (nE es) (λ d. not (getB (getRow (rows (co…[342 bytes]…B (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) d)))) true`
+  (expected) and `Path Bool (allb (nE es) (λ r. not (kindR (ev es r).‹private gpumodel.GpuMemoryModel.Ev.kind›) |…[1569 bytes]…(getRow (rows (scoF es c) (nE es) 0 (nE es)) a) a)))))) true`
+  (found)
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev, getB, getRow, rows, scoF)
+src/M184.antt:18:5: note: the two sides may simply be different. (in `co-trans`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M184.antt:2:29: warning: 167 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 164 more: take them off those lines (`antt check src/M184.antt` says where)
+src/M184.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M185.antt:19:18: TypeMismatch: in `sane-1`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  expected type `sA1 es c ≡ false`, but this has type `sA1 es c ≡ true`
+src/M185.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M185.antt` says where)
+src/M185.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M186.antt:19:73: TypeMismatch: in `sane-1`: expected type `sA1 es c && (sA2 es c && (sA3 es c && sA45 es c)) ≡ true`, but this has type `wfB es c ≡ true`
+  computed as far as they go, the two types are `Path Bool (allb (nE es) (λ r. not (kindR (ev es r).‹private gpumodel.GpuMemoryModel.Ev.kind›) |…[1569 bytes]…(getRow (rows (scoF es c) (nE es) 0 (nE es)) x) x)))))) true`
+  (expected) and `Path Bool (allb (nE es) (λ a. allb (nE es) (λ b. allb (nE es) (λ d. not (getB (getRow (rows (coF …[336 bytes]…B (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) d)))) true`
+  (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev, getB, getRow, rows, scoF)
+src/M186.antt:18:5: note: the two sides may simply be different. (in `sane-1`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M186.antt:2:29: warning: 176 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 173 more: take them off those lines (`antt check src/M186.antt` says where)
+src/M186.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M187.antt:19:18: TypeMismatch: in `sane-2`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `true` (found)
+  expected type `sA2 es c ≡ false`, but this has type `sA2 es c ≡ true`
+src/M187.antt:2:29: warning: 174 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 171 more: take them off those lines (`antt check src/M187.antt` says where)
+src/M187.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M188.antt:19:115: TypeMismatch: in `sane-2`: expected type `sA1 es c && (sA2 es c && (sA3 es c && sA45 es c)) ≡ true`, but this has type `wfB es c ≡ true`
+  computed as far as they go, the two types are `Path Bool (allb (nE es) (λ r. not (kindR (ev es r).‹private gpumodel.GpuMemoryModel.Ev.kind›) |…[1569 bytes]…(getRow (rows (scoF es c) (nE es) 0 (nE es)) x) x)))))) true`
+  (expected) and `Path Bool (allb (nE es) (λ a. allb (nE es) (λ b. allb (nE es) (λ d. not (getB (getRow (rows (coF …[336 bytes]…B (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) d)))) true`
+  (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use ev, getB, getRow, rows, scoF)
+src/M188.antt:18:5: note: the two sides may simply be different. (in `sane-2`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M188.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M188.antt` says where)
+src/M188.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M189.antt:19:28: TypeMismatch: in `one-src`: computed as far as they go, the two types differ only where one has `2` (expected) and the other has `1` (found)
+  expected type `countb (nE es) (λ w. mget (rfM es c) w r) ≡ 2`, but this has type `countb (nE es) (λ w. mget (rfM es c) w r) ≡ 1`
+  `nE es` computes no further: `nE` matches on `es`
+src/M189.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M189.antt` says where)
+src/M189.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M190.antt:19:277: TypeMismatch: in `one-src`: computed as far as they go, the two types differ only where one has `kindR` (expected) and the other has `kindW` (found)
+  expected type `isR es r ≡ true`, but this has type `isW es r ≡ true`
+src/M190.antt:2:29: warning: 169 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 166 more: take them off those lines (`antt check src/M190.antt` says where)
+src/M190.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M191.antt:19:26: TypeMismatch: in `src-ex`: expected type `(x : ℕ) × x < nE es × mget (rfM es c) r x ≡ true`, but this has type `(x : ℕ) × x < nE es × mget (rfM es c) x r ≡ true`
+  computed as far as they go, the two types are `(x : ℕ) × suc x ≤ nE es × Path Bool (getB (getRow (rows (rfF es c) (nE es) 0 (nE es)) r) x) true`
+  (expected) and `(x : ℕ) × suc x ≤ nE es × Path Bool (getB (getRow (rows (rfF es c) (nE es) 0 (nE es)) x) r) true` (found)
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M191.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M191.antt` says where)
+src/M191.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M192.antt:19:97: TypeMismatch: in `src-ex`: computed as far as they go, the two types differ only where one has `kindR` (expected) and the other has `kindW` (found)
+  expected type `isR es r ≡ true`, but this has type `isW es r ≡ true`
+src/M192.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M192.antt` says where)
+src/M192.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M193.antt:19:38: TypeMismatch: expected type `w ≡ suc y`, but this has type `w ≡ y` (in `src-uniq`)
+src/M193.antt:2:29: warning: 172 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌≤◌` and 169 more: take them off those lines (`antt check src/M193.antt` says where)
+src/M193.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M194.antt:19:189: TypeMismatch: in `src-uniq`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `mget (tab (nE es) (rfF es c)) y r ≡ true`, but this has type `mget (rfM es c) y r ≡ false`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use tab)
+src/M194.antt:2:29: warning: 172 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 169 more: take them off those lines (`antt check src/M194.antt` says where)
+src/M194.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M195.antt:19:29: TypeMismatch: in `anc-R`: computed as far as they go, the two types differ only where one has `r` (expected) and the other has `w` (found)
+  expected type `ancC es c r ≡ r`, but this has type `cond (isR es r) (srcIx (rfM es c) r (nE es)) r ≡ w`
+  `nE es` computes no further: `nE` matches on `es`
+src/M195.antt:2:29: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 165 more: take them off those lines (`antt check src/M195.antt` says where)
+src/M195.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M196.antt:19:155: TypeMismatch: in `anc-R`: computed as far as they go, the two types differ only where one has `true` (expected) and the other has `false` (found)
+  expected type `mget (rfM es c) w r ≡ true`, but this has type `mget (rfM es c) w r ≡ false`
+src/M196.antt:2:29: warning: 167 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 164 more: take them off those lines (`antt check src/M196.antt` says where)
+src/M196.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M197.antt:19:113: TypeMismatch: in `anc-W`: computed as far as they go, the two types differ only where one has `kindW` (expected) and the other has `kindR` (found)
+  expected type `isW es w ≡ true`, but this has type `isR es w ≡ true`
+src/M197.antt:2:29: warning: 174 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 171 more: take them off those lines (`antt check src/M197.antt` says where)
+src/M197.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M198.antt:19:19: TypeMismatch: in `anc-W`: computed as far as they go, the two types differ only where one has `suc w` (expected) and the other has `w` (found)
+  expected type `ancC es c w ≡ suc w`, but this has type `cond (isR es w) (srcIx (rfM es c) w (nE es)) w ≡ cond false (srcIx (rfM es c) w (nE es)) w`
+  `nE es` computes no further: `nE` matches on `es`
+src/M198.antt:2:29: warning: 172 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 169 more: take them off those lines (`antt check src/M198.antt` says where)
+src/M198.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M199.antt:19:37: TypeMismatch: in `tot`: as printed, the two types differ only where one has `true × mget (coM es c) v u ≡ true` (expected), right after `mget (coM es c) u v ≡`
+  and the other has `true ⊎ mget (coM es c) v u ≡ true` (found)
+  computed as far as they go, the two types are `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) u) v) true × Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) v) u) true`
+  (expected) and `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) u) v) true ⊎ Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) v) u) true` (found)
+  expected type `mget (coM es c) u v ≡ true × mget (coM es c) v u ≡ true`, but this has type `mget (coM es c) u v ≡ true ⊎ mget (coM es c) v u ≡ true`
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M199.antt:2:29: warning: 163 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 160 more: take them off those lines (`antt check src/M199.antt` says where)
+src/M199.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M200.antt:19:702: TypeMismatch: expected type `sameLoc es u v ≡ true`, but this has type `sameLoc es u v ≡ false` (in `tot`)
+src/M200.antt:2:29: warning: 161 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 158 more: take them off those lines (`antt check src/M200.antt` says where)
+src/M200.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M201.antt:19:83: TypeMismatch: in `tri`: expected type `mget (coM es c) u v ≡ true`, but this has type `mget (coM es c) u v ≡ true ⊎ mget (coM es c) v u ≡ true`
+  computed as far as they go, the two types are `mget (coM es c) u v ≡ true`
+  (expected) and `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) u) v) true ⊎ Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) v) u) true` (found)
+  an equation is to be proved here, and this proves none: a path library's `refl` proves `a ≡ a`, and its chain of `≡⟨ ⟩` ends in `∎`
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M201.antt:19:40: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `tri`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M201.antt:2:29: warning: 171 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 168 more: take them off those lines (`antt check src/M201.antt` says where)
+src/M201.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M202.antt:19:111: TypeMismatch: expected type `sameLoc es u v ≡ true`, but this has type `sameLoc es u v ≡ false` (in `tri`)
+src/M202.antt:19:40: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `tri`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M202.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M202.antt` says where)
+src/M202.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M203.antt:19:28: TypeMismatch: in `po-base`: computed as far as they go, the two types are `Path Bool (getB (getRow (rows (λ i b. mget (poM es) i b || mget (swM es c) i b) (nE es) 0 (nE es)) y) x) true`
+  (expected) and `Path Bool (getB (getRow (rows (λ i b2. mget (poM es) i b2 || mget (swM es c) i b2) (nE es) 0 (nE es)) x) y) true` (found)
+  expected type `mget (baseM es c) y x ≡ true`, but this has type `mget (tab (nE es) (λ a2 b2. mget (poM es) a2 b2 || mget (swM es c) a2 b2)) x y ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows, tab)
+src/M203.antt:2:29: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 170 more: take them off those lines (`antt check src/M203.antt` says where)
+src/M203.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M204.antt:19:191: TypeMismatch: expected type `poF es x y ≡ true`, but this has type `poF es y x ≡ true` (in `po-base`)
+src/M204.antt:18:5: note: the two sides may simply be different. (in `po-base`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M204.antt:2:29: warning: 173 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 170 more: take them off those lines (`antt check src/M204.antt` says where)
+src/M204.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M205.antt:19:42: TypeMismatch: in `fr-i`: as printed, the two types first differ where one has `frM` (expected), right after `mget (`, and the other has `tab` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical apart from the names of bound variables
+  expected type `mget (frM es c) w r ≡ true`, but this has type `mget (tab (nE es) (λ x y. isR es x && (isW es y && anyb (nE es) (λ v. mget (rfM es c) v x && mget (coM es c) v y)))) r w ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use tab)
+src/M205.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M205.antt` says where)
+src/M205.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M206.antt:19:474: TypeMismatch: in `fr-i`: expected type `mget (coM es c) s w ≡ true`, but this has type `mget (coM es c) w s ≡ true`
+  computed as far as they go, the two types are `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) s) w) true`
+  (expected) and `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) w) s) true` (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M206.antt:2:29: warning: 170 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 167 more: take them off those lines (`antt check src/M206.antt` says where)
+src/M206.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M207.antt:19:31: TypeMismatch: in `co-anc`: expected type `mget (coM es c) (ancC es c y) (ancC es c x) ≡ true`, but this has type `mget (coM es c) (ancC es c x) (ancC es c y) ≡ true`
+  computed as far as they go, the first 4096 bytes of the two types are identical
+src/M207.antt:2:29: warning: 178 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 175 more: take them off those lines (`antt check src/M207.antt` says where)
+src/M207.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M208.antt:19:142: TypeMismatch: in `co-anc`: computed as far as they go, the two types differ only where one has `u` (expected) and the other has `v` (found)
+  expected type `mget (coM es c) u u ≡ true`, but this has type `mget (coM es c) u v ≡ true`
+src/M208.antt:2:29: warning: 178 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 175 more: take them off those lines (`antt check src/M208.antt` says where)
+src/M208.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M209.antt:19:27: TypeMismatch: in `e-rf`: expected type `ancOf es (rfM es c) (nE es) y ≡ ancOf es (rfM es c) (nE es) x`, but this has type `ancC es c x ≡ ancC es c y`
+  computed as far as they go, the two types first differ where one has `y` (expected) and the other has `x` (found)
+  `nE es` computes no further: `nE` matches on `es`
+src/M209.antt:19:147: TypeMismatch: expected type `isW es y ≡ true`, but this has type `isW es x ≡ true` (in `e-rf`)
+src/M209.antt:19:164: TypeMismatch: expected type `isR es x ≡ true`, but this has type `isR es y ≡ true` (in `e-rf`)
+src/M209.antt:2:29: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 165 more: take them off those lines (`antt check src/M209.antt` says where)
+src/M209.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M210.antt:19:55: TypeMismatch: expected type `mget (rfM es c) x y ≡ true`, but this has type `mget (rfM es c) y x ≡ true` (in `e-rf`)
+src/M210.antt:19:161: TypeMismatch: expected type `mget (rfM es c) x y ≡ true`, but this has type `mget (rfM es c) y x ≡ true` (in `e-rf`)
+src/M210.antt:19:178: TypeMismatch: expected type `mget (rfM es c) x y ≡ true`, but this has type `mget (rfM es c) y x ≡ true` (in `e-rf`)
+src/M210.antt:2:29: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 165 more: take them off those lines (`antt check src/M210.antt` says where)
+src/M210.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M211.antt:19:24: TypeMismatch: in `e-co`: as printed, the two types first differ where one has `ancOf es (rfM es c) (nE es) y` (expected), right after `mget (coM es c) (`
+  and the other has `ancC es c x` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical
+  expected type `mget (coM es c) (ancOf es (rfM es c) (nE es) y) (ancOf es (rfM es c) (nE es) x) ≡ true`, but this has type `mget (coM es c) (ancC es c x) (ancC es c y) ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+src/M211.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M211.antt` says where)
+src/M211.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M212.antt:19:74: TypeMismatch: in `e-co`: expected type `mget (coM es c) x y ≡ true`, but this has type `mget (coM es c) y x ≡ true`
+  computed as far as they go, the two types are `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) x) y) true`
+  (expected) and `Path Bool (getB (getRow (rows (coF es c) (nE es) 0 (nE es)) y) x) true` (found)
+  (to paste this, add: from gpumodel.GpuMemoryModel use getB, getRow, rows)
+src/M212.antt:2:29: warning: 175 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 172 more: take them off those lines (`antt check src/M212.antt` says where)
+src/M212.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M213.antt:19:22: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `e-fr`)
+src/M213.antt:18:5: note: the two sides may simply be different. (in `e-fr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M213.antt:2:29: warning: 163 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 160 more: take them off those lines (`antt check src/M213.antt` says where)
+src/M213.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M214.antt:22:131: TypeMismatch: in `e-fr`: as printed, the two types first differ where one has `tab` (expected), right after `mget (`, and the other has `frM` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical apart from the names of bound variables
+  expected type `mget (tab (nE es) (λ a2 b2. isR es a2 && (isW es b2 && anyb (nE es) (λ v. mget (rfM es c) v a2 && mget (coM es c) v b2)))) x y ≡ true`
+  but this has type `mget (frM es c) y x ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+  (to paste this, add: from gpumodel.GpuMemoryModel use tab)
+src/M214.antt:2:29: warning: 163 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 160 more: take them off those lines (`antt check src/M214.antt` says where)
+src/M214.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M215.antt:19:194: TypeMismatch: in `case-ww`: as printed, the two types first differ where one has `ancOf es (rfM es c) (nE es) y` (expected), right after `mget (coM es c) (`
+  and the other has `ancC es c x` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical
+  expected type `mget (coM es c) (ancOf es (rfM es c) (nE es) y) (ancOf es (rfM es c) (nE es) x) ≡ true`, but this has type `mget (coM es c) (ancC es c x) (ancC es c y) ≡ true`
+  `nE es` computes no further: `nE` matches on `es`
+src/M215.antt:19:53: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `case-ww`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M215.antt:2:29: warning: 162 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 159 more: take them off those lines (`antt check src/M215.antt` says where)
+src/M215.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M216.antt:19:320: TypeMismatch: in `case-ww`: expected type `mget (frM es c) y x ≡ true`, but this has type `mget (coM es c) y x ≡ true`
+  computed as far as they go, the two types differ only where one has `λ i b. isR es i && (isW es b && anyb (nE es) (λ w. mget (rfM es c) w i && mget (coM es c) w b))`
+  (expected) and the other has `coF es c` (found)
+src/M216.antt:19:53: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `case-ww`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M216.antt:18:5: note: the two sides may simply be different. (in `case-ww`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M216.antt:2:29: warning: 162 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 159 more: take them off those lines (`antt check src/M216.antt` says where)
+src/M216.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M217.antt:19:47: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `case-wr`)
+src/M217.antt:18:5: note: the two sides may simply be different. (in `case-wr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M217.antt:2:29: warning: 154 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 151 more: take them off those lines (`antt check src/M217.antt` says where)
+src/M217.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M218.antt:22:400: TypeMismatch: in `case-wr`: expected type `mget (coM es c) y x ≡ true`, but this has type `mget (frM es c) y x ≡ true`
+  computed as far as they go, the two types differ only where one has `coF es c` (expected) and the other has `λ i b. isR es i && (isW es b && anyb (nE es) (λ w'. mget (rfM es c) w' i && mget (coM es c) w' b))`
+  (found)
+src/M218.antt:22:18: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `case-wr`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M218.antt:18:5: note: the two sides may simply be different. (in `case-wr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M218.antt:2:29: warning: 154 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 151 more: take them off those lines (`antt check src/M218.antt` says where)
+src/M218.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M219.antt:19:51: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `case-rw`)
+src/M219.antt:18:5: note: the two sides may simply be different. (in `case-rw`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M219.antt:2:29: warning: 156 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 153 more: take them off those lines (`antt check src/M219.antt` says where)
+src/M219.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M220.antt:22:419: TypeMismatch: in `case-rw`: expected type `mget (frM es c) y w.0 ≡ true`, but this has type `mget (coM es c) y w.0 ≡ true`
+  computed as far as they go, the two types differ only where one has `λ i b. isR es i && (isW es b && anyb (nE es) (λ w'. mget (rfM es c) w' i && mget (coM es c) w' b))`
+  (expected) and the other has `coF es c` (found)
+src/M220.antt:22:18: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `case-rw`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M220.antt:18:5: note: the two sides may simply be different. (in `case-rw`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M220.antt:2:29: warning: 156 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 153 more: take them off those lines (`antt check src/M220.antt` says where)
+src/M220.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M221.antt:19:47: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `case-rr`)
+src/M221.antt:18:5: note: the two sides may simply be different. (in `case-rr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M221.antt:2:29: warning: 156 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 153 more: take them off those lines (`antt check src/M221.antt` says where)
+src/M221.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M222.antt:22:531: TypeMismatch: in `case-rr`: expected type `mget (coM es c) y w.0 ≡ true`, but this has type `mget (frM es c) y w.0 ≡ true`
+  computed as far as they go, the two types differ only where one has `coF es c` (expected) and the other has `λ i b. isR es i && (isW es b && anyb (nE es) (λ w'. mget (rfM es c) w' i && mget (coM es c) w' b))`
+  (found)
+src/M222.antt:22:21: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `case-rr`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M222.antt:18:5: note: the two sides may simply be different. (in `case-rr`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M222.antt:2:29: warning: 156 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 153 more: take them off those lines (`antt check src/M222.antt` says where)
+src/M222.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M223.antt:19:43: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `e-poloc`)
+src/M223.antt:18:5: note: the two sides may simply be different. (in `e-poloc`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M223.antt:2:29: warning: 152 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 149 more: take them off those lines (`antt check src/M223.antt` says where)
+src/M223.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M224.antt:38:48: TypeMismatch: in `e-poloc`: expected type `AxCoherence (rfM es c) (baseM es c) (coM es c)`, but this has type `AxCoherence (rfM es c) (baseM es c) (frM es c)`
+  computed as far as they go, the two types differ only where one has `coF es c` (expected) and the other has `λ i b'. isR es i && (isW es b' && anyb (nE es) (λ w. mget (rfM es c) w i && mget (coM es c) w b'))`
+  (found)
+src/M224.antt:18:5: note: the two sides may simply be different. (in `e-poloc`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M224.antt:2:29: warning: 153 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 150 more: take them off those lines (`antt check src/M224.antt` says where)
+src/M224.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M225.antt:19:154: TypeMismatch: computed as far as they go, the first 4096 bytes of the two types are identical: expected type `JC es c y x`, but this has type `JC es c x y` (in `edge`)
+src/M225.antt:19:40: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `edge`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M225.antt:18:5: note: the two sides may simply be different. (in `edge`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M225.antt:2:29: warning: 160 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 157 more: take them off those lines (`antt check src/M225.antt` says where)
+src/M225.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M226.antt:19:178: TypeMismatch: in `edge`: expected type `AxCoherence (rfM es c) (baseM es c) (coM es c)`, but this has type `AxCoherence (rfM es c) (baseM es c) (frM es c)`
+  computed as far as they go, the two types differ only where one has `coF es c` (expected) and the other has `λ i b'. isR es i && (isW es b' && anyb (nE es) (λ w. mget (rfM es c) w i && mget (coM es c) w b'))`
+  (found)
+src/M226.antt:19:40: note: this `elim` is on a term, not a variable, so no pattern takes the term's place in the cases' goals. (in `edge`)
+  If a goal depends on it, pass the term and `refl` to a helper written by clauses, `go e refl`, and rewrite by the equation that each clause then has
+  or state the motive, `elim e as (λ x. …) [ … ]`
+src/M226.antt:18:5: note: the two sides may simply be different. (in `edge`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M226.antt:2:29: warning: 160 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 157 more: take them off those lines (`antt check src/M226.antt` says where)
+src/M226.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M227.antt:19:159: TypeMismatch: in `scpl-subsumed`: expected type `AxCoherence (rfM es c) (baseM es c) (coM es c)`, but this has type `AxCoherence (rfM es c) (baseM es c) (frM es c)`
+  computed as far as they go, the two types differ only where one has `coF es c` (expected) and the other has `λ i b'. isR es i && (isW es b' && anyb (nE es) (λ w. mget (rfM es c) w i && mget (coM es c) w b'))`
+  (found)
+src/M227.antt:18:5: note: the two sides may simply be different. (in `scpl-subsumed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M227.antt:2:29: warning: 163 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 160 more: take them off those lines (`antt check src/M227.antt` says where)
+src/M227.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M228.antt:19:226: TypeMismatch: in `scpl-subsumed`: expected type `TC (mget (scplM es c)) (?0 es c hs hw hfr hrf hco a p) (?1 es c hs hw hfr hrf hco a p)`
+  but this has type `TC (mget (baseM es c)) a a`
+  here `?0` is the implicit argument {a} of `tc-inv` (introduced at 19:100), `?1` is the implicit argument {b} of `tc-inv` (introduced at 19:100)
+src/M228.antt:18:5: note: the two sides may simply be different. (in `scpl-subsumed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/M228.antt:2:29: warning: 163 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 160 more: take them off those lines (`antt check src/M228.antt` says where)
+src/M228.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M229.antt:22:9: TypeMismatch: in `drop-scpl-allowed`: expected type `AxSel (dropSel 0) (evsOf p) a.0`, but this has type `AxSel (dropSel 3) (evsOf p) a.0`
+  computed as far as they go, the two types first differ where one has `false` (expected) and the other has `true` (found)
+src/M229.antt:2:29: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 165 more: take them off those lines (`antt check src/M229.antt` says where)
+src/M229.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M230.antt:19:48: TypeMismatch: in `drop-scpl-allowed`: computed as far as they go, the two types differ only where one has `suc k` (expected) and the other has `k` (found)
+  expected type `outcome (mkT p o) a.0 ≡ suc k`, but this has type `outcome (mkT p o) a.0 ≡ k`
+  (to paste this, add: from gpumodel.GpuMemoryModel use outcome)
+src/M230.antt:2:29: warning: 167 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 164 more: take them off those lines (`antt check src/M230.antt` says where)
+src/M230.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M231.antt:19:33: TypeMismatch: in `drop-scpl-verdict`: expected type `verdictSel (dropSel 3) p o k ≡ verdict (mkT p o) k`, but this has type `verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k`
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+src/M231.antt:2:29: warning: 169 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌+◌` and 166 more: take them off those lines (`antt check src/M231.antt` says where)
+src/M231.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+src/M232.antt:19:33: TypeMismatch: in `drop-scpl-verdict`: expected type `verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) (suc k)`, but this has type `verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k`
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+src/M232.antt:2:29: warning: 168 names that this file's `use` lines bring in are used by nothing in it: `zero`, `◌+◌`, `◌<◌` and 165 more: take them off those lines (`antt check src/M232.antt` says where)
+src/M232.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 236 module(s) (232 with errors), 633 declaration(s) admitted, 232 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 764 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 236 module(s), 232 with errors, 633 declaration(s) admitted, 232 not, in 86.33 s
+ANTT_CHECK_RC=1

@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget, ◌-◌, ◌+◌, ◌≤◌, ◌≡◌
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.gpu_mm_warp.crate.given use gpu_mm_warp_popc-given
+from Rattle.gpu_mm_warp.specs.GpuWarp use popc_upto
+
+abbrev pub gpu_mm_warp_popc {𝓁} : gpu_mm_warp_popc-given {𝓁, _}
+gpu_mm_warp_popc = record {
+    loop-i = λ s. (s.i ≤ 32) × (s.count ≡ popc_upto s.x s.i) × (s.count ≤ s.i);
+    loop-i-measure = λ s. 32 - s.i;
+}

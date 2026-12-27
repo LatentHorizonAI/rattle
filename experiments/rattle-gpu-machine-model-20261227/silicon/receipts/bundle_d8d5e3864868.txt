@@ -1,0 +1,21 @@
+M7 GPU bundle receipt (written 2026-12-27T02:16:40Z by cc-opus55-gpu-mm-si)
+SUPERSEDED by bundle_6decd4178f42 -- was: current bundle: /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/bundle/m7_silicon_bundle_d8d5e3864868.tar.gz
+bytes: 57088
+sha256: d8d5e386486826b079df9dfd592e1b7e67a40d774060f59fc98b993f4f3d44f6
+contents (MANIFEST.sha256 inside the tar, verified with sha256sum -c on the GPU host):
+37890824326c57106d6adfd8350751c9b5e70375ce5c6e7e53f55c9482969732  run_gpu.py
+53bbaf8096f88e204de0461c96739f016b411f6e1a0a37023a1182e2849ee44a  silicon_ref.py
+8d47cabcc898f24b0c72391d154d1a96d2a2302841db2756f1b89e0f729a67b7  kernels.py
+8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3  litmus_catalogue.json
+5e65ce4dcb40d53d9cb1e3d74f10fecd84fb92d9c7fbd288b87bff9da2539ae7  check_results.py
+98173a67734cf8c1e03e9e26603e4d4574799d25a5411a3f5d6e73a81a6eefcc  ptx_interp.py
+each file above == the file of the same name in /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon at bundle time:
+  37890824326c57106d6adfd8350751c9b5e70375ce5c6e7e53f55c9482969732  run_gpu.py
+  53bbaf8096f88e204de0461c96739f016b411f6e1a0a37023a1182e2849ee44a  silicon_ref.py
+  8d47cabcc898f24b0c72391d154d1a96d2a2302841db2756f1b89e0f729a67b7  kernels.py
+  8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3  litmus_catalogue.json
+  5e65ce4dcb40d53d9cb1e3d74f10fecd84fb92d9c7fbd288b87bff9da2539ae7  check_results.py
+  98173a67734cf8c1e03e9e26603e4d4574799d25a5411a3f5d6e73a81a6eefcc  ptx_interp.py
+shared/litmus_catalogue.json sha256: 8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3
+superseded (do not use): bundle/m7_silicon_bundle_c936f88975f6.tar.gz (built before the final check_results.py provenance patch)
+install on the GPU host: mkdir -p /tmp/cc-gpu-mm-silicon && cd /tmp/cc-gpu-mm-silicon && curl -fsSL -o bundle.tgz '<URL from SG file_export(server=geth, path=/mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/bundle/m7_silicon_bundle_d8d5e3864868.tar.gz)>' && echo 'd8d5e386486826b079df9dfd592e1b7e67a40d774060f59fc98b993f4f3d44f6  bundle.tgz' | sha256sum -c - && mkdir -p b && tar xzf bundle.tgz -C b && cd b && sha256sum -c MANIFEST.sha256

@@ -1,0 +1,22 @@
+OK  taken(0xF0F0F0F0,0xFF00FF00) 4026593280 4026593280
+OK  not_taken(0xF0F0F0F0,0xFF00FF00) 15728880 15728880
+OK  reconverge(0xF000F000,0x00F000F0) 4042322160 4042322160
+OK  reconverge(0x3,0x6) overlapping 7 7
+OK  loop_continue(0xF,0x5) 5 5
+OK  not_taken(0,0) no active lane 0 0
+OK  not_taken(0x80000001,0x1) 2147483648 2147483648
+OK  taken(0xFFFFFFFF,0x80000000) lane 31 2147483648 2147483648
+OK  any_active(0) 0 0
+OK  any_active(1) 1 1
+OK  any_active(0x80000000) 1 1
+OK  demo(0,0) 0 0
+OK  demo(1,0) 1515870810 1515870810
+OK  demo(1,1) 252645138 252645138
+OK  demo(2,5) 21 21
+OK  demo(3,0x5A5A5A5A) sub wraps 4294967294 4294967294
+OK  demo(4,2) 13 13
+OK  demo(6,0xFFFFFFFF) add wraps 125 125
+OK  demo(7,0) 2273806150 2273806150
+OK  demo(32,0) lane >= 32 32 32
+OK  demo(0xFFFFFFFF,1) 2526451374 2526451374
+spot_checks 21 mismatches 0

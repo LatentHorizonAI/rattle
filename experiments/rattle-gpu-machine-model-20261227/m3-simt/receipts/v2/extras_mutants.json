@@ -1,0 +1,417 @@
+{
+ "schema": "cc-gpu-machine-model.extras-mutants.v1",
+ "module": "m3-simt",
+ "base_project": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review",
+ "total": 17,
+ "rejected": 17,
+ "rejected_with_target_refused": 17,
+ "mutants": [
+  {
+   "id": "m01",
+   "target": "uniform_else_then_side_noop",
+   "what": "wrong side: claims the ELSE side (not-taken set) is a no-op in a uniform-else branch; the proof is adapted to that side, with grind asked for the per-lane emptiness",
+   "edits": [
+    {
+     "old": "  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+     "new": "  wexec s (not_taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (not_taken_set active e R) R2 l (grind (h l)))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m01 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:27:71: NoProofFound: in `uniform_else_then_side_noop`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.",
+   "refused_declarations": [
+    "uniform_else_then_side_noop"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m01/check.txt",
+   "elapsed_s": 7.53
+  },
+  {
+   "id": "m02",
+   "target": "uniform_else_then_side_noop",
+   "what": "dropped uniformity hypothesis; the per-lane emptiness of the taken set is asked of grind",
+   "edits": [
+    {
+     "old": "  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →\n  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+     "new": "  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l grind)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m02 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:26:66: NoProofFound: in `uniform_else_then_side_noop`: change the statement, or bring in a hypothesis that rules out the values shown; to give `grind` a list here, put the call in parentheses, `(grind …)`",
+   "refused_declarations": [
+    "uniform_else_then_side_noop"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m02/check.txt",
+   "elapsed_s": 0.26
+  },
+  {
+   "id": "m03",
+   "target": "uniform_else_then_side_noop",
+   "what": "the dropped-hypothesis statement at a concrete instance where every lane takes `then` (condition 1, then = r0 := 1, all lanes, registers 0), closed by refl: lane 0's r0 computes to 1, not 0",
+   "edits": [
+    {
+     "old": "pub uniform_else_then_side_noop : (e : Expr) (s : Stmt) (active : ℕ → Bool) (R R2 : ℕ → ℕ → ℕ) →\n  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →\n  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+     "new": "pub uniform_else_then_side_noop :\n  wexec (Assign 0 (Const 1)) (taken_set (λ k. true) (Const 1) (λ k r. 0)) (λ k r. 0) 0 0 ≡ 0\nuniform_else_then_side_noop = refl"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m03 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:25:31: TypeMismatch: in `uniform_else_then_side_noop`: expected type `◌≡◌ {A = ℕ} 1 0`, but this has type `◌≡◌ {A = ℕ} 1 1`",
+   "refused_declarations": [
+    "uniform_else_then_side_noop"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m03/check.txt",
+   "elapsed_s": 0.38
+  },
+  {
+   "id": "m04",
+   "target": "issue_busy",
+   "what": "off-by-one lane bound l < 33 (lane 32 is not a hardware lane and is not counted by issue); the proof passes the bound on through omega",
+   "edits": [
+    {
+     "old": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+     "new": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 33 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l (omega hl) hp)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m04 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:44:69: TacticRefused: in `issue_busy`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `l` = 32. It read 2 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "issue_busy"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m04/check.txt",
+   "elapsed_s": 0.26
+  },
+  {
+   "id": "m05",
+   "target": "issue_busy",
+   "what": "wrong value: a busy lane set issues 0 instructions; omega is given the true fact (issue = 1)",
+   "edits": [
+    {
+     "old": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+     "new": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 0\nissue_busy p l hl hp = omega (ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m05 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:44:47: CannotInfer: in `issue_busy`: give it as `ap {B = …}`, or put the numeral under a typed `let`",
+   "refused_declarations": [
+    "issue_busy"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m05/check.txt",
+   "elapsed_s": 0.25
+  },
+  {
+   "id": "m06",
+   "target": "branch_cost_splits",
+   "what": "no shared branch issue: the whole-warp cost claimed equal to the two halves' costs, same omega proof",
+   "edits": [
+    {
+     "old": "  cost (If e s t) active R + issue (taken_set active e R) + issue (not_taken_set active e R)\n  ≡ issue active + cost (If e s t) (taken_set active e R) R\n",
+     "new": "  cost (If e s t) active R\n  ≡ cost (If e s t) (taken_set active e R) R\n"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m06 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:89:3: TacticRefused: in `branch_cost_splits`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cost (If e s t) active R` = 1, `issue active` = 1, and 0 for every other atom. It read 8 hypotheses about numbers. It passed over 7 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "branch_cost_splits"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m06/check.txt",
+   "elapsed_s": 0.28
+  },
+  {
+   "id": "m07",
+   "target": "branch_cost_splits",
+   "what": "the taken half's branch issue left out of the left side, same omega proof",
+   "edits": [
+    {
+     "old": "  cost (If e s t) active R + issue (taken_set active e R) + issue (not_taken_set active e R)\n  ≡ issue active",
+     "new": "  cost (If e s t) active R + issue (not_taken_set active e R)\n  ≡ issue active"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m07 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:89:3: TacticRefused: in `branch_cost_splits`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cost (If e s t) (taken_set active e R) R` = 1, `issue (taken_set active e R)` = 1, and 0 for every other atom. It read 8 hypotheses about numbers. It passed over 7 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "branch_cost_splits"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m07/check.txt",
+   "elapsed_s": 0.27
+  },
+  {
+   "id": "m08",
+   "target": "divergent_branch_cost_both_sides",
+   "what": "divergent cost claimed equal to the sum of the two uniform halves (the shared issue, +1, left out)",
+   "edits": [
+    {
+     "old": "  × (cost (If e s t) active R + 1\n     ≡ cost (If e s t) (taken_set active e R) R",
+     "new": "  × (cost (If e s t) active R\n     ≡ cost (If e s t) (taken_set active e R) R"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m08 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:107:20: TacticRefused: in `divergent_branch_cost_both_sides`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cost (If e s t) active R` = 1, `cost (If e s t) (taken_set active e R) R` = 2, `cost (If e s t) (not_taken_set active e R) (wexec (If e s t) (taken_set active e R) R)`",
+   "refused_declarations": [
+    "divergent_branch_cost_both_sides"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m08/check.txt",
+   "elapsed_s": 0.33
+  },
+  {
+   "id": "m09",
+   "target": "divergent_branch_cost_both_sides",
+   "what": "dropped hypothesis that some lane below 32 takes `else` (the branch may then be uniform); the proof keeps everything else and loses the fact issue(not_taken) = 1",
+   "edits": [
+    {
+     "old": "  l1 < 32 → taken_set active e R l1 ≡ true → l2 < 32 → not_taken_set active e R l2 ≡ true →\n",
+     "new": "  l1 < 32 → taken_set active e R l1 ≡ true →\n"
+    },
+    {
+     "old": "divergent_branch_cost_both_sides e s t active R l1 l2 h1 t1 h2 t2 =",
+     "new": "divergent_branch_cost_both_sides e s t active R l1 l2 h1 t1 ="
+    },
+    {
+     "old": "  let iN : issue (not_taken_set active e R) ≡ 1 = issue_busy (not_taken_set active e R) l2 h2 t2 in\n",
+     "new": ""
+    },
+    {
+     "old": "  (omega (iA, d0), omega (iA, iT, iN, sp))",
+     "new": "  (omega (iA, d0), omega (iA, iT, sp))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m09 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:106:20: TacticRefused: in `divergent_branch_cost_both_sides`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cost (If e s t) active R` = 1, `cost (If e s t) (taken_set active e R) R` = 1, `cost (If e s t) (not_taken_set active e R) (wexec (If e s t) (taken_set active e R) R)`",
+   "refused_declarations": [
+    "divergent_branch_cost_both_sides"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m09/check.txt",
+   "elapsed_s": 0.39
+  },
+  {
+   "id": "m10",
+   "target": "divergent_branch_cost_both_sides",
+   "what": "off-by-one bound l1 < 33 on the taken lane (lane 32 is free in the cost model); the bound is passed to issue_busy through omega",
+   "edits": [
+    {
+     "old": "  l1 < 32 → taken_set active e R l1 ≡ true → l2 < 32",
+     "new": "  l1 < 33 → taken_set active e R l1 ≡ true → l2 < 32"
+    },
+    {
+     "old": "issue_busy active l1 h1 (taken_within active e R l1 t1)",
+     "new": "issue_busy active l1 (omega h1) (taken_within active e R l1 t1)"
+    },
+    {
+     "old": "issue_busy (taken_set active e R) l1 h1 t1",
+     "new": "issue_busy (taken_set active e R) l1 (omega h1) t1"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m10 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:102:53: TacticRefused: in `divergent_branch_cost_both_sides`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `l1` = 32. It read 3 hypotheses about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 7 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "divergent_branch_cost_both_sides"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m10/check.txt",
+   "elapsed_s": 0.25
+  },
+  {
+   "id": "m11",
+   "target": "uniform_branch_then_needs_uniformity",
+   "what": "refute the TRUE theorem (uniformity hypothesis restored) with the same witness; the witness must then be shown uniform, by refl",
+   "edits": [
+    {
+     "old": "(R : ℕ → ℕ → ℕ) → (l : ℕ) →\n     wexec (If e s t) active R l",
+     "new": "(R : ℕ → ℕ → ℕ) →\n     ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) → (l : ℕ) →\n     wexec (If e s t) active R l"
+    },
+    {
+     "old": "(H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) 0)",
+     "new": "(H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) (λ l2 a. refl) 0)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m11 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:121:114: TypeMismatch: in `uniform_branch_then_needs_uniformity`: computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false`",
+   "refused_declarations": [
+    "uniform_branch_then_needs_uniformity"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m11/check.txt",
+   "elapsed_s": 0.23
+  },
+  {
+   "id": "m12",
+   "target": "uniform_branch_then_needs_uniformity",
+   "what": "a witness on which the equation holds (condition 1: every lane takes `then`); the claimed difference 0 vs 1 is checked by evaluation",
+   "edits": [
+    {
+     "old": "(H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) 0)",
+     "new": "(H (Const 1) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) 0)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m12 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:120:29: TypeMismatch: in `uniform_branch_then_needs_uniformity`: computed as far as they go, the two types are `Path ℕ 0 1` (expected) and `Path ℕ 1 1` (found)",
+   "refused_declarations": [
+    "uniform_branch_then_needs_uniformity"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m12/check.txt",
+   "elapsed_s": 0.36
+  },
+  {
+   "id": "m13",
+   "target": "split_warp_needs_disjointness",
+   "what": "refute the TRUE theorem (disjointness restored) with the same overlapping witness; the witness must then be shown disjoint, by refl",
+   "edits": [
+    {
+     "old": "(R : ℕ → ℕ → ℕ) → (l : ℕ) →\n     wexec s (λ k. A k || B k) R l",
+     "new": "(R : ℕ → ℕ → ℕ) →\n     ((l : ℕ) → (A l && B l) ≡ false) → (l : ℕ) →\n     wexec s (λ k. A k || B k) R l"
+    },
+    {
+     "old": "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) 0)",
+     "new": "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) (λ l2. refl) 0)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m13 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:132:99: TypeMismatch: in `split_warp_needs_disjointness`: expected type `true && true ≡ false`, but this has type `true && true ≡ true && true`",
+   "refused_declarations": [
+    "split_warp_needs_disjointness"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m13/check.txt",
+   "elapsed_s": 0.27
+  },
+  {
+   "id": "m14",
+   "target": "split_warp_needs_disjointness",
+   "what": "a disjoint witness (B empty), on which the equation holds; the claimed difference 1 vs 2 is checked by evaluation",
+   "edits": [
+    {
+     "old": "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) 0)",
+     "new": "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. false) (λ k r. 0) 0)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m14 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:131:5: TypeMismatch: in `split_warp_needs_disjointness`: expected type `◌≡◌ {A = ℕ} 1 2`, but this has type `◌≡◌ {A = ℕ} 1 1`",
+   "refused_declarations": [
+    "split_warp_needs_disjointness"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m14/check.txt",
+   "elapsed_s": 0.26
+  },
+  {
+   "id": "m15",
+   "target": "cover_needs_bound",
+   "what": "refute the TRUE theorem (bound a < 2^32 restored) with the same witness a = 2^32; the bound for the witness is asked of omega",
+   "edits": [
+    {
+     "old": "pub cover_needs_bound : ((a c : ℕ) → bit_or (taken_word a c) (not_taken_word a c) ≡ a) → ⊥",
+     "new": "pub cover_needs_bound : ((a c : ℕ) → a < 4294967296 → bit_or (taken_word a c) (not_taken_word a c) ≡ a) → ⊥"
+    },
+    {
+     "old": "≡ 4294967296 = H 4294967296 0 in",
+     "new": "≡ 4294967296 = H 4294967296 0 omega in"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m15 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:138:104: TacticRefused: in `cover_needs_bound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails: it has no unknown, and computes to `4294967297 ≤ 4294967296`. It read 0 hypotheses about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "cover_needs_bound"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m15/check.txt",
+   "elapsed_s": 0.31
+  },
+  {
+   "id": "m16",
+   "target": "cover_needs_bound",
+   "what": "an in-range witness a = 2^32 - 1, on which the equation can hold; omega must find a contradiction",
+   "edits": [
+    {
+     "old": "  let p : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) ≡ 4294967296 = H 4294967296 0 in\n  let b : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) < 4294967296 =\n    bit_or-lt-two-pow 32 (taken_word 4294967296 0) (not_taken_word 4294967296 0)\n      (taken_word_lt 4294967296 0) (not_taken_word_lt 4294967296 0) in",
+     "new": "  let p : bit_or (taken_word 4294967295 0) (not_taken_word 4294967295 0) ≡ 4294967295 = H 4294967295 0 in\n  let b : bit_or (taken_word 4294967295 0) (not_taken_word 4294967295 0) < 4294967296 =\n    bit_or-lt-two-pow 32 (taken_word 4294967295 0) (not_taken_word 4294967295 0)\n      (taken_word_lt 4294967295 0) (not_taken_word_lt 4294967295 0) in"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m16 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:142:11: TacticRefused: in `cover_needs_bound`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `bit_or (taken_word 4294967295 0) (not_taken_word 4294967295 0)`",
+   "refused_declarations": [
+    "cover_needs_bound"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m16/check.txt",
+   "elapsed_s": 0.31
+  },
+  {
+   "id": "m17",
+   "target": "issue_busy",
+   "what": "m05 again with the true fact under a typed let, so that omega reads it (m05's own refusal is a CannotInfer on the untyped fact, a weak control): a busy lane set issues 0 instructions",
+   "edits": [
+    {
+     "old": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+     "new": "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 0\nissue_busy p l hl hp =\n  let f : issue p ≡ 1 = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp) in\n  omega f"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m17 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/cache-shared /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src (inside one tools/gate.sh antt slot)",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "target_refused": true,
+   "first_error_line": "src/SimtReview.antt:46:3: TacticRefused: in `issue_busy`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `issue p` = 1. It read 3 hypotheses about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refused_declarations": [
+    "issue_busy"
+   ],
+   "SimtReview_summary": "src/SimtReview.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes",
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review-mutants/m17/check.txt",
+   "elapsed_s": 0.46
+  }
+ ],
+ "finished_at": "2026-12-27T05:16:12Z"
+}

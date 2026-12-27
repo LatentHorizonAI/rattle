@@ -1,0 +1,14 @@
+{
+ "id": "m056",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-sc-allowed",
+ "original_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k",
+ "mutated_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ false → Allowed tRfsc k",
+ "edit": {
+  "old": "memN k (scCodes tRfsc) ≡ true",
+  "new": "memN k (scCodes tRfsc) ≡ false"
+ },
+ "why_wrong": "code 3 is not SC and not allowed",
+ "file": "m056/mutant.antt",
+ "check_module": "M056"
+}

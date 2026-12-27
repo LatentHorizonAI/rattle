@@ -1,0 +1,16 @@
+{
+  "id": "m11",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_arrive keeps the generation when the barrier releases",
+  "old": "(((generation as u64) + 1) % 4294967296) * 4294967296",
+  "new": "((generation as u64) % 4294967296) * 4294967296",
+  "mutated_sha256": "28322947fc463f302d8884fc6f6b546606d40bf60f42303059aeefd18aeb8cec",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m11 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m11/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.29,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

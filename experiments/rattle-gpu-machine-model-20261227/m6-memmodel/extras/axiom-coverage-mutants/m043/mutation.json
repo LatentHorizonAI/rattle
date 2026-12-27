@@ -1,0 +1,14 @@
+{
+ "id": "m043",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-candidates",
+ "original_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 8",
+ "mutated_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 7",
+ "edit": {
+  "old": "nWF tW2fsc ≡ 8",
+  "new": "nWF tW2fsc ≡ 7"
+ },
+ "why_wrong": "off by one",
+ "file": "m043/mutant.antt",
+ "check_module": "M043"
+}

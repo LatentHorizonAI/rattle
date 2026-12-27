@@ -1,0 +1,87 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_memmodel",
+  "upto": "verdict",
+  "status": "passed",
+  "started_at_unix": 1798339219.3446178,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/memmodel.rt": "526cdaf66d22ca7e0bc6de3419daf7a7b5d1a46fe913973dfb4b9a621958a06f"
+  },
+  "specs": {
+    "Lib.antt": "6606c6345f8330c88edaaa6504125554e91a4d76ed42e3f3df943e799a87adc5",
+    "GpuMemoryModel.antt": "b519010522448dc9c2c303d3dfbeb6de93628773bbd2bdb89519ebad1f61ac4a"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "bodies",
+      "returncode": 0,
+      "elapsed_s": 133.708,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "object",
+      "returncode": 0,
+      "elapsed_s": 0.235,
+      "stdout_tail": "",
+      "stderr_tail": "note: this code is specialized, so no theorem covers it\n"
+    },
+    {
+      "stage": "imports",
+      "returncode": 0,
+      "elapsed_s": 0.208,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "shared-image",
+      "returncode": 0,
+      "elapsed_s": 0.04,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "theorem",
+      "returncode": 0,
+      "elapsed_s": 16.113,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "typing",
+      "returncode": 0,
+      "elapsed_s": 3.019,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "verdict",
+      "returncode": 0,
+      "elapsed_s": 3.685,
+      "stdout_tail": "",
+      "stderr_tail": "ts (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_outcome_count, as symbol `gpu_mm_memmodel_outcome_count`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_outcome_count(test_id: u32) -> u32\n        ensures exact { result \u2261 tcount test_id }\n    {\n        count_of(test_id)\n    }\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_weak_code, as symbol `gpu_mm_memmodel_weak_code`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_weak_code(test_id: u32) -> u32\n        ensures exact { result \u2261 tweak test_id }\n    {\n        if test_id == 1 {\n            1\n        } else if test_id == 2 {\n            1\n        } else if test_id == 3 {\n            1\n        } else if test_id == 4 {\n            1\n        } else if test_id == 5 {\n            0\n        } else if test_id == 6 {\n            0\n        } else if test_id == 7 {\n            0\n        } else if test_id == 8 {\n            3\n        } else if test_id == 9 {\n            3\n        } else if test_id == 10 {\n            1\n        } else if test_id == 11 {\n            3\n        } else if test_id == 12 {\n            5\n        } else if test_id == 13 {\n            5\n        } else if test_id == 14 {\n            3\n        } else if test_id == 15 {\n            3\n        } else {\n            4294967295\n        }\n    }\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_allowed, as symbol `gpu_mm_memmodel_allowed`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_allowed(test_id: u32, code: u32) -> u32\n        ensures exact { result \u2261 vtable test_id code }\n    {\n        let n = count_of(test_id);\n        if code < n {\n            (mask_of(test_id) >> code) % 2\n        } else {\n            2\n        }\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "finished_at_unix": 1798339376.9087818,
+  "unproved_option_used": false,
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/rebuild/gpu_mm_memmodel_proved.so",
+  "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+  "library_bytes": 130544,
+  "axioms_file_present": true,
+  "axioms_file_text": "this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold\n\nproved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_outcome_count, as symbol `gpu_mm_memmodel_outcome_count`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_outcome_count(test_id: u32) -> u32\n        ensures exact { result \u2261 tcount test_id }\n    {\n        count_of(test_id)\n    }\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_weak_code, as symbol `gpu_mm_memmodel_weak_code`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_weak_code(test_id: u32) -> u32\n        ensures exact { result \u2261 tweak test_id }\n    {\n        if test_id == 1 {\n            1\n        } else if test_id == 2 {\n            1\n        } else if test_id == 3 {\n            1\n        } else if test_id == 4 {\n            1\n        } else if test_id == 5 {\n            0\n        } else if test_id == 6 {\n            0\n        } else if test_id == 7 {\n            0\n        } else if test_id == 8 {\n            3\n        } else if test_id == 9 {\n            3\n        } else if test_id == 10 {\n            1\n        } else if test_id == 11 {\n            3\n        } else if test_id == 12 {\n            5\n        } else if test_id == 13 {\n            5\n        } else if test_id == 14 {\n            3\n        } else if test_id == 15 {\n            3\n        } else {\n            4294967295\n        }\n    }\n\nexport gpu_mm_memmodel::gpu_mm_memmodel_allowed, as symbol `gpu_mm_memmodel_allowed`\n    // Its type is `fn(u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_memmodel_allowed(test_id: u32, code: u32) -> u32\n        ensures exact { result \u2261 vtable test_id code }\n    {\n        let n = count_of(test_id);\n        if code < n {\n            (mask_of(test_id) >> code) % 2\n        } else {\n            2\n        }\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+}

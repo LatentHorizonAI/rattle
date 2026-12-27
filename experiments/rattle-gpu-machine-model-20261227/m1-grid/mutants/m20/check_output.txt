@@ -1,0 +1,14 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/antt-shared/cache
+src/Lib.antt:541:3: TypeMismatch: in `ceil_div_inexact`: expected type `(r + p - 1) / p ≡ r / p`, but this has type `(r + p - 1) / p ≡ r / p + 1`
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:532:5: note: the two sides may simply be different. (in `ceil_div_inexact`)
+  If they should be equal, what stands between them may be `◌/◌` (`Prim.Native.Nat.◌/◌`) or `◌+◌` (`Prim.Native.Nat.◌+◌`).
+  Then: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 99 declaration(s) admitted, 1 rejected, 0 with holes; 98 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 99 declaration(s) admitted, 1 not, with 23 module(s) of its dependencies (23 loaded from the cache (elaboration taken from it)); 2855 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 98 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 9 of the unchanged module(s) not opened: this run's kernel saw none of their 456 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 2 kernel item(s) of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 99 declaration(s) admitted, 1 not, in 0.37 s

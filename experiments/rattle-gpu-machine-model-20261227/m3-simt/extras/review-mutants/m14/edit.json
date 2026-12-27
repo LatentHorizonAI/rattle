@@ -1,0 +1,11 @@
+{
+ "id": "m14",
+ "target": "split_warp_needs_disjointness",
+ "what": "a disjoint witness (B empty), on which the equation holds; the claimed difference 1 vs 2 is checked by evaluation",
+ "edits": [
+  [
+   "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) 0)",
+   "(H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. false) (λ k r. 0) 0)"
+  ]
+ ]
+}

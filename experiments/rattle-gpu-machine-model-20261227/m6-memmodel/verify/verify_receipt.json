@@ -1,0 +1,121 @@
+{
+ "verifier": "cc-opus55-gpu-mm-v6",
+ "module": "m6-memmodel",
+ "rebuild": {
+  "command": "python3 tools/build_crate.py m6-memmodel m6-memmodel/verify/rebuild",
+  "status": "passed",
+  "upto": "verdict",
+  "forbidden_token_scan": [],
+  "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+  "builder_library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+  "equal": true,
+  "steps": [
+   [
+    "bodies",
+    0
+   ],
+   [
+    "object",
+    0
+   ],
+   [
+    "imports",
+    0
+   ],
+   [
+    "shared-image",
+    0
+   ],
+   [
+    "theorem",
+    0
+   ],
+   [
+    "typing",
+    0
+   ],
+   [
+    "verdict",
+    0
+   ]
+  ],
+  "theory_sha256": "b519010522448dc9c2c303d3dfbeb6de93628773bbd2bdb89519ebad1f61ac4a"
+ },
+ "dual_kernel": {
+  "command": "tools/antt_check.sh --fresh --dual m6-memmodel/verify/antt m6-memmodel/GpuMemoryModel.antt",
+  "ANTT_CHECK_RC=0": true,
+  "ANTT_CORE_DUAL_RC=0": true,
+  "declarations_line": "src/Lib.antt: 466 declaration(s) admitted, 0 rejected, 0 with holes",
+  "items_line": "checked: 4823 items",
+  "native_line": "native extensions enabled: nat; items that took an answer from native code: 847"
+ },
+ "native_test": {
+  "command": "python3 -I m6-memmodel/test_native.py runs/final/gpu_mm_memmodel_proved.so verify/native_test_final.json",
+  "cases": 242492,
+  "mismatches": 0,
+  "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+  "per_test_equal_to_builder_receipt": true
+ },
+ "own_reference": {
+  "script": "verify/my_ref.py",
+  "sha256": "4b01948d0f03c461da5c3eab13423d0a2c7653f03131632c89ce88b6d0c559bc",
+  "disagreements": [],
+  "note": "literal PTX reading: sw over any rf, fixpoint base causality, reflexive Coherence/Fence-SC, rule-wise Causality, DFS acyclicity"
+ },
+ "axiom_coverage": "verify/axiom_usage.py + builder-formulation run: Coherence violated by 0 catalogue candidates; dropping SC-per-location, Coherence or Fence-SC changes no verdict row; only Causality (fr part: 6 tests, rf part: LB+acq+rel) is ever the sole violated axiom",
+ "mutants": {
+  "total": 6,
+  "rejected": 6,
+  "items": [
+   {
+    "id": "v01",
+    "description": "allowed: out-of-range / unknown sentinel 0 instead of 2",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v02",
+    "description": "allowed: bit k read as (mask / (k+1)) % 2 instead of (mask >> k) % 2 (same for k = 0, 1)",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v03",
+    "description": "weak_code: unknown-id sentinel 0 instead of 4294967295",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: `gpu_mm_memmodel_weak_code` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v04",
+    "description": "outcome_count: WRC+rel+acq (id 14) reports 4 outcome codes instead of 8",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: `gpu_mm_memmodel_outcome_count` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v05",
+    "description": "allowed: whole shifted mask returned, the % 2 bit mask dropped",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v06",
+    "description": "consistent lie in table and oracle: tmask 14 and mask_of(14) both 255 (WRC+rel+acq weak code 3 'allowed'); only the theory's table theorem can catch it",
+    "status": "REJECTED",
+    "exit_code": 1,
+    "first_error_line": "error: expected type `false ≡ true`, but this has type `false ≡ false`"
+   }
+  ]
+ },
+ "theory_experiment_w01": {
+  "edit": "Coherence replaced by a duplicate of Causality-fr in AxiomsM and in the checker (consistent deletion of the Coherence axiom)",
+  "command": "tools/antt_check.sh mutants/w01/antt mutants/w01/GpuMemoryModel.antt (cwd verify)",
+  "result": "src/Lib.antt: 466 declaration(s) admitted, 0 rejected, 0 with holes",
+  "exit": true,
+  "meaning": "SURVIVED: no theorem of the module pins the Coherence axiom"
+ }
+}

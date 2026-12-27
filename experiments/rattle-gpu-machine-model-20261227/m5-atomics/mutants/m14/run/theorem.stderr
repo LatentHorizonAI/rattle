@@ -1,0 +1,31 @@
+error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m14/atomics.rt:14:1
+   |
+14 | pub extern "C" fn gpu_mm_atomics_add(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+      wide : { result : ℕ; is : wide.result ≡ args.old + args.v; range : wide.result < (2 ^ 64); }
+    goal returns-clause-exact, line 19 : ⟦result ≡ add_new old v⟧ where old = args.old, v = args.v, result = (wide.result + 1) % 4294967296
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_add-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.v (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296)`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.args.old known.args.v) 4294967296` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296` = `1`
+      -- `known.args.old` = `0`, `known.args.v` = `0`, `known.wide.result` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.old known.args.v) 4294967296` = `0`
+    goal returns-clause-model, line 19 : ⟦result ≡ atom_new (aadd v) old⟧ where old = args.old, v = args.v, result = (wide.result + 1) % 4294967296
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_add-ensures-model {𝓁} record {} known.this-call known.args.old known.args.v (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296)`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.args.old known.args.v) 4294967296` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296` = `1`
+      -- `known.args.old` = `0`, `known.args.v` = `0`, `known.wide.result` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.wide.result 1) 4294967296` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.old known.args.v) 4294967296` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_add-returns-clause-exact-goal
+      pub gpu_mm_atomics_add-returns-clause-exact {𝓁} : gpu_mm_atomics_add-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_add-returns-clause-exact known = grind_qf
+
+found 1 error

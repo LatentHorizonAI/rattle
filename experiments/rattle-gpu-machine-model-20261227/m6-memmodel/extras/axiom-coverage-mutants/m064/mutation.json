@@ -1,0 +1,14 @@
+{
+ "id": "m064",
+ "module": "AxiomCoverage",
+ "theorem": "sra-only-profile",
+ "original_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, false, true ]",
+ "mutated_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, false, true, false, true ]",
+ "edit": {
+  "old": "[ true, true, true, false, true ]",
+  "new": "[ true, false, true, false, true ]"
+ },
+ "why_wrong": "wrong entry for another single axiom",
+ "file": "m064/mutant.antt",
+ "check_module": "M064"
+}

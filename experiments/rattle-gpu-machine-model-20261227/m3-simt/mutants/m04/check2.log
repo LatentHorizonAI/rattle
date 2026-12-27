@@ -1,0 +1,44 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m04/antt2/cache
+src/Lib.antt:202:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `wexec (While f e s) active R l`
+  (expected), at the start, and the other has `loop_warp f e (wexec s) active R l` (found)
+  computed as far as they go, the two types differ only where one has `cond (not (is_eq (compare (eval e l (R l)) 0))) (loop_thread f e (λ x. exec s l x) l (exec s l (R l))) (R l)`
+  (expected) and the other has `loop_thread f e (λ regs. exec s l regs) l (R l)` (found)
+  expected type `wexec (While f e s) active R l ≡ cond (active l) (exec (While f e s) l (R l)) (R l)`
+  but this has type `loop_warp f e (wexec s) active R l ≡ cond (active l) (loop_thread f e (exec s l) l (R l)) (R l)`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:189:5: note: the two sides may simply be different. (in `simt_refines_threads`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:205:5: DependsOnUnadmitted: 12 declarations that depend on `simt_refines_threads`, which was rejected, were not checked: simt_refines_threads_warp, wexec_is_then_first, inactive_untouched and 9 more
+src/Lib.antt:227:3: TypeMismatch: in `simt_refines_threads_sched`: as printed, the two types first differ where one has `wexec_sched sch (While f e s) active R l`
+  (expected), at the start, and the other has `loop_warp f e (wexec_sched sch s) active R l` (found)
+  computed as far as they go, the two types differ only where one has `cond (not (is_eq (compare (eval e l (R l)) 0))) (loop_thread f e (λ x. exec s l x) l (exec s l (R l))) (R l)`
+  (expected) and the other has `loop_thread f e (λ regs. exec s l regs) l (R l)` (found)
+  expected type `wexec_sched sch (While f e s) active R l ≡ cond (active l) (exec (While f e s) l (R l)) (R l)`
+  but this has type `loop_warp f e (wexec_sched sch s) active R l ≡ cond (active l) (loop_thread f e (exec s l) l (R l)) (R l)`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:210:5: note: the two sides may simply be different. (in `simt_refines_threads_sched`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:231:5: DependsOnUnadmitted: 3 declarations that depend on `simt_refines_threads_sched`, which was rejected, were not checked: branch_order_irrelevant, schedule_irrelevant, inactive_untouched_sched
+src/Lib.antt:835:3: TypeMismatch: in `demo_exec_closed`: as printed, the two types differ only where one has `demo_exec lane x` (expected), at the start, and the other has `loop_thread 8 demo_cond (exec demo_body lane) lane (exec demo_if lane (demo_init x)) 1`
+  (found)
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+  expected type `demo_exec lane x ≡ dloop 8 lane (demo_r1_init lane x) 0`, but this has type `loop_thread 8 demo_cond (exec demo_body lane) lane (exec demo_if lane (demo_init x)) 1 ≡ dloop 8 lane (demo_r1_init lane x) 0`
+src/Lib.antt:831:5: note: the two sides may simply be different. (in `demo_exec_closed`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`) or `◌+◌` (`Prim.Native.Nat.◌+◌`) or `◌%◌` (`Prim.Native.Nat.◌%◌`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+src/Lib.antt:840:5: DependsOnUnadmitted: 1 declaration that depends on `demo_exec_closed`, which was rejected, was not checked: demo_exec_unrolled
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 144 declaration(s) admitted, 19 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 144 declaration(s) admitted, 19 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 933 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 144 declaration(s) admitted, 19 not, in 5.30 s

@@ -1,0 +1,18 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537
+command (inside one gate slot, /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/tools/run_extras_all_in_one_slot.sh): cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src
+src/GpuWarp.antt:10:67: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `bit_xor-lt-two-pow`, `bit_and-le_right`, `◌≢◌` and 1 more: take them off those lines (`antt check src/GpuWarp.antt` says where)
+src/GpuWarp.antt: 191 declaration(s) admitted, 0 rejected, 0 with holes
+src/Corollaries.antt: 16 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 207 declaration(s) admitted, 0 not, with 49 module(s) of its dependencies (49 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1110 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 207 declaration(s) admitted, 0 not, in 8.30 s
+ANTT_CHECK_RC=0
+command (same gate slot): /mnt/geth-vol1/gram-upgrade.4WrPYF/corebuild/release/antt-core --kernel both --allow-native-ext nat --hashes /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537": 52 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537": 52 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries/cache-fresh-1798348799940772537/records"
+checked: 6290 items
+native extensions enabled: nat; items that took an answer from native code: 1396
+passed
+ANTT_CORE_DUAL_RC=0

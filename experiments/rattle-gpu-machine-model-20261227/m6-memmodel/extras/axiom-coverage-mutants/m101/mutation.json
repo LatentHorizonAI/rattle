@@ -1,0 +1,14 @@
+{
+ "id": "m101",
+ "module": "AxiomCoverage",
+ "theorem": "iriw-fsc-drop-profile",
+ "original_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for the decisive axiom",
+ "file": "m101/mutant.antt",
+ "check_module": "M101"
+}

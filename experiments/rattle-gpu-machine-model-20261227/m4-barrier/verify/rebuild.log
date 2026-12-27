@@ -1,0 +1,11 @@
+Sun Dec 27 02:37:16 AM UTC 2026
+[bodies] rc=0 elapsed=60.539s
+[object] rc=0 elapsed=0.249s
+[imports] rc=0 elapsed=0.22s
+[shared-image] rc=0 elapsed=0.039s
+[theorem] rc=0 elapsed=7.544s
+[typing] rc=0 elapsed=12.824s
+[verdict] rc=0 elapsed=3.582s
+{"status": "passed", "crate": "gpu_mm_barrier", "upto": "verdict", "library_sha256": "52a879ac99c051c0b0c8a4a9124fdf2ed58941ada60a41fca7c23e9222fdc4c4", "forbidden_hits": 0}
+BUILD_RC=0
+Sun Dec 27 02:38:42 AM UTC 2026

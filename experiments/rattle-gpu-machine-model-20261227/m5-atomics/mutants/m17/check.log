@@ -1,0 +1,26 @@
+[theorem] rc=1 elapsed=7.104s
+
+error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m17/atomics.rt:14:1
+   |
+14 | pub extern "C" fn gpu_mm_atomics_add(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+      wide : { result : ℕ; is : wide.result ≡ args.old + args.v; range : wide.result < (2 ^ 64); }
+    goal returns-clause-model, line 19 : ⟦result ≡ atom_new (amax v) old⟧ where old = args.old, v = args.v, result = wide.result % 4294967296
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_add-ensures-model {𝓁} record {} known.this-call known.args.old known.args.v (Prim.Native.Nat.◌%◌ known.wide.result 4294967296)`
+      -- at `Prim.Native.Nat.max known.args.old known.args.v` = `1`, `Prim.Native.Nat.◌%◌ known.wide.result 4294967296` = `2`, `known.args.old` = `1`, `known.args.v` = `1`, `known.wide.result` = `2`, `Prim.Native.Nat.◌/◌ known.wide.result 4294967296` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_add-returns-clause-model-goal
+      pub gpu_mm_atomics_add-returns-clause-model {𝓁} : gpu_mm_atomics_add-returns-clause-model-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_add-returns-clause-model known = grind_qf
+
+found 1 error
+

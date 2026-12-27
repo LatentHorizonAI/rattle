@@ -1,0 +1,36 @@
+error: `gpu_mm_grid_global_id` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m13/gpu_mm_grid.rt:108:1
+    |
+108 | pub extern "C" fn gpu_mm_grid_global_id(c: u64, t: u64, nt: u64) -> u64
+    | ^
+      this-call : ThisCall
+      args : { c : ℕ; t : ℕ; nt : ℕ; }
+      ranges : { c : args.c < (2 ^ 64); t : args.t < (2 ^ 64); nt : args.nt < (2 ^ 64); }
+    goal overflow_sub-t, line 113 : args.t ≤ 18446744073709551614
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.t 18446744073709551614`, at `known.args.t` = `18446744073709551615`, `known.args.c` = `0`, `known.args.nt` = `0`
+    goal nonzero_div-t, line 113 : 0 < args.nt
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.nt`, at `known.args.nt` = `0`, `known.args.c` = `0`, `known.args.t` = `0`
+      if-c-t : { is : ((18446744073709551614 - args.t) / args.nt) < args.c; }
+      -- no longer known: if-c-t
+      if-c-t : { is : args.c ≤ ((18446744073709551614 - args.t) / args.nt); }
+    goal returns-clause-exact, line 116 : ⟦result ≡ cond (ltb t nt && leb (global_id c t nt) 18446744073709551614) (global_id c t nt) 18446744073709551615⟧ where c = args.c, t = args.t, nt = args.nt, result = (args.c * args.nt) + args.t
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_global_id-ensures-exact {𝓁} record {} known.this-call known.args.c known.args.t known.args.nt (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.c known.args.nt) known.args.t)`
+      -- at `std.Bool.cond (std.Bool.◌&&◌ (native.Bool.ltb known.args.t known.args.nt) (native.Bool.leb (Rattle.gpu_mm_grid.specs.GpuGrid.global_id known.args.c known.args.t known.args.nt) 18446744073709551614)) (Rattle.gpu_mm_grid.specs.GpuGrid.global_id known.args.c known.args.t known.args.nt) 184467440737…`
+      -- = `18446744073709551615`, `known.args.c` = `1`, `known.args.nt` = `1`, `Prim.Native.Nat.◌*◌ known.args.c known.args.nt` = `1`, `known.args.t` = `18446744073709551612`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.t) known.args.nt`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.args.t known.args.nt` = `std.Bool.false`, `Prim.Native.Nat.compare (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.c known.args.nt) known.args.t) 18446744073709551614`
+      -- = `Prim.Native.Nat.lt`, `native.Bool.leb (Rattle.gpu_mm_grid.specs.GpuGrid.global_id known.args.c known.args.t known.args.nt) 18446744073709551614` = `std.Bool.true`
+      -- `Prim.Native.Nat.◌-◌ 18446744073709551614 known.args.t` = `2`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌-◌ 18446744073709551614 known.args.t) known.args.nt` = `2`
+      -- `Prim.Native.Nat.◌*◌ known.args.nt (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌-◌ 18446744073709551614 known.args.t) known.args.nt)` = `2`, and 2 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_global_id-overflow_sub-t-goal
+      pub gpu_mm_grid_global_id-overflow_sub-t {𝓁} : gpu_mm_grid_global_id-overflow_sub-t-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_global_id-overflow_sub-t known = grind_qf
+
+found 1 error

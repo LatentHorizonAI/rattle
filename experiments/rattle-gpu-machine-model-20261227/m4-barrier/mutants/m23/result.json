@@ -1,0 +1,16 @@
+{
+  "id": "m23",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "progress claimed without n >= 1 (with no thread the barrier never releases); false for n = 0",
+  "old": "pub barrier_progress : (n : \u2115) (p1 p2 : \u2115 \u2192 List Op) (m0 : \u2115 \u2192 \u2115) (r0 : \u2115 \u2192 \u2115 \u2192 \u2115) (g0 : \u2115) \u2192 1 \u2264 n \u2192",
+  "new": "pub barrier_progress : (n : \u2115) (p1 p2 : \u2115 \u2192 List Op) (m0 : \u2115 \u2192 \u2115) (r0 : \u2115 \u2192 \u2115 \u2192 \u2115) (g0 : \u2115) \u2192 (n \u2261 n) \u2192",
+  "mutated_sha256": "ec65fc54977dc798220df9cba6ce4fc4699323158c10ef60e02b21424ad40acb",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m23/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m23/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.21,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:1445:87: TypeMismatch: in `barrier_progress`: expected type `1 \u2264 n`, but this has type `n \u2261 n`",
+  "verdict": "REJECTED"
+}

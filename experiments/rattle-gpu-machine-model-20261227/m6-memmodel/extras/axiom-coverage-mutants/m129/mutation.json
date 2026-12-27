@@ -1,0 +1,14 @@
+{
+ "id": "m129",
+ "module": "ScplSubsumed",
+ "theorem": "le-plus-r",
+ "original_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ x → 1 ≤ 1 + x",
+ "mutated_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ x → 3 ≤ 1 + x",
+ "edit": {
+  "old": "→ 1 ≤ 1 + x",
+  "new": "→ 3 ≤ 1 + x"
+ },
+ "why_wrong": "x = 1",
+ "file": "m129/mutant.antt",
+ "check_module": "M129"
+}

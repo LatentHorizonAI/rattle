@@ -1,0 +1,9 @@
+v01 REJECTED 1 error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove
+v02 REJECTED 1 error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove
+v03 REJECTED 1 error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove
+v04 REJECTED 1 error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove
+v05 REJECTED 1 error: `gpu_mm_barrier_blocks` has goals that its tactic doesn't prove
+v06 REJECTED 1 error: `gpu_mm_barrier_pair_race` has goals that its tactic doesn't prove
+v07 REJECTED 1 error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove
+{"total": 7, "rejected": 7}
+RC=0

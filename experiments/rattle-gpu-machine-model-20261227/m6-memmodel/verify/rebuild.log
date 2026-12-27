@@ -1,0 +1,9 @@
+[bodies] rc=0 elapsed=133.708s
+[object] rc=0 elapsed=0.235s
+[imports] rc=0 elapsed=0.208s
+[shared-image] rc=0 elapsed=0.04s
+[theorem] rc=0 elapsed=16.113s
+[typing] rc=0 elapsed=3.019s
+[verdict] rc=0 elapsed=3.685s
+{"status": "passed", "crate": "gpu_mm_memmodel", "upto": "verdict", "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad", "forbidden_hits": 0}
+BUILD_RC=0

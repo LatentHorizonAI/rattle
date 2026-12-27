@@ -1,0 +1,57 @@
+from RattleGenerated.Prelude use ThisTarget, inl, inr
+mod proofs ⦃this_target : ThisTarget⦄ where
+from native.List use lengths
+from std.Path use sym, ap, ◌∙◌, ◌≡◌
+from Prim.Native.Nat use ℕ
+from native.Bits use bit_and-le_right
+from Rattle.gpu_mm_simt.specs.GpuSimt use
+    taken_word_hw, not_taken_word_hw, reconverge_word_hw, loop_continue_word_hw,
+    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled
+from Rattle.gpu_mm_simt.crate.needs use
+    gpu_mm_simt_taken-returns-clause-exact-goal, gpu_mm_simt_not_taken-returns-clause-exact-goal,
+    gpu_mm_simt_reconverge-returns-clause-exact-goal, gpu_mm_simt_loop_continue-returns-clause-exact-goal,
+    gpu_mm_simt_any_active-returns-clause-exact-goal, gpu_mm_simt_demo-returns-clause-exact-goal
+
+pub from native.List use lengths as default_tactic
+
+pub gpu_mm_simt_taken-returns-clause-exact {𝓁} : gpu_mm_simt_taken-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_taken-returns-clause-exact known =
+  sym (taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+
+pub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_not_taken-returns-clause-exact known =
+  sym (not_taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+
+pub gpu_mm_simt_reconverge-returns-clause-exact {𝓁} : gpu_mm_simt_reconverge-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_reconverge-returns-clause-exact known =
+  sym (reconverge_word_hw known.args.a known.args.b known.ranges.a known.ranges.b)
+
+pub gpu_mm_simt_loop_continue-returns-clause-exact {𝓁} : gpu_mm_simt_loop_continue-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_loop_continue-returns-clause-exact known =
+  sym (loop_continue_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+
+pub gpu_mm_simt_any_active-returns-clause-exact {𝓁} : gpu_mm_simt_any_active-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_any_active-returns-clause-exact known =
+  elim known.if-mask-ne0.branch
+    [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+    | inr way ↦ way.value-is ∙ sym (ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]
+
+-- adapted proof (mutant m17a): the body's 8th step runs with counter 6, the model's with 7, so
+-- the chain needs step 6 to equal step 7 on the value after seven steps; grind is asked for
+-- it, with the bound (lane & 7) <= 7
+last_step_attempt : (lane V : ℕ) → demo_iter lane V 6 ≡ demo_iter lane V 7
+last_step_attempt lane V = grind (bit_and-le_right lane 7)
+
+pub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_demo-returns-clause-exact known =
+  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 6)
+  (known.demo_step_impl-s7.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 6)
+  (known.demo_step_impl-s6.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 5)
+  (known.demo_step_impl-s5.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 4)
+  (known.demo_step_impl-s4.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 3)
+  (known.demo_step_impl-s3.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 2)
+  (known.demo_step_impl-s2.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 1)
+  (known.demo_step_impl-s1.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 0)
+   known.demo_init_impl-s0.ensures.exact)))))))
+  ∙ last_step_attempt known.args.lane _
+  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)

@@ -1,0 +1,38 @@
+src/GpuSimt.antt: 174 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 519 kernel item(s) admitted on trust, not checked again)
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/T1.antt:13:36: TypeMismatch: in `not_taken_bit_attempt`: expected type `true && false ≡ true && not false`, but this has type `true && false ≡ true && false`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/T1.antt:18:27: NoProofFound: in `not_taken_bit_grind`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `x && y ≡ x && not y`, at `x && not y` = `true`, `x && y` = `false`, `x` = `true`, `y` = `false`, `not y` = `true`
+src/T1.antt:23:37: TypeMismatch: in `reconverge_bit_attempt`: expected type `false && true ≡ false || true`, but this has type `false && true ≡ false && true`
+  computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+src/T1.antt:40:1: DependsOnUnadmitted: 1 declaration that depends on `not_taken_bit_attempt`, which was rejected, was not checked: m11a_shape
+src/T1.antt:48:29: TacticRefused: in `m12a_inl`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v` = 0, `any_active_word mask` = 1. These values may be no real counterexample: `omega` takes `any_active_word mask` for a number of its own, and may not know how it depends on `mask`. It read 5 hypotheses about numbers. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/T1.antt:47:1: note: where a refusal may wait on definitions that do not unfold, antt runs the declaration again with them unfolded, to see whether that is all it needs. (in `m12a_inl`)
+  Here it could not.
+  What this refusal may wait on and this module may not unfold by name: `any_active_word` (`gpumodel.GpuSimt.any_active_word`).
+  (outside its own module and the modules below it, a line can name a definition only if it is marked `unfoldable` where it is declared, and so is every `pub` line that passes it on.
+  Mark it so, or use a lemma that its module proves.
+  A library may open such definitions by another name: a list `pub unfolding K = …`, or an `unfoldable` definition whose own line names them, as `computes` of `native.Int`.)
+src/T1.antt:51:25: TacticRefused: in `m12a_inr`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v` = 1, `any_active_word mask` = 0. These values may be no real counterexample: `omega` takes `any_active_word mask` for a number of its own, and may not know how it depends on `mask`. It read 4 hypotheses about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/T1.antt:50:1: note: where a refusal may wait on definitions that do not unfold, antt runs the declaration again with them unfolded, to see whether that is all it needs. (in `m12a_inr`)
+  Here it could not.
+  What this refusal may wait on and this module may not unfold by name: `any_active_word` (`gpumodel.GpuSimt.any_active_word`).
+  (outside its own module and the modules below it, a line can name a definition only if it is marked `unfoldable` where it is declared, and so is every `pub` line that passes it on.
+  Mark it so, or use a lemma that its module proves.
+  A library may open such definitions by another name: a list `pub unfolding K = …`, or an `unfoldable` definition whose own line names them, as `computes` of `native.Int`.)
+src/T1.antt:54:31: NoProofFound: in `last_step_attempt`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `bit_and lane 7`, `bit_and V 1`, so these may not break the goal: the goal fails, where it asks for `demo_iter lane V 6 ≡ demo_iter lane V 7`, at `demo_iter lane V 6` = `4294967290`, `demo_iter lane V 7` = `0`, `bit_and lane 7` = `7`, `compare 7 (bit_and lane 7)` = `eq`, `ltb 6 (bit_and lane 7)` = `true`, `compare (bit_and V 1) 1` = `lt`, `eqb (bit_and V 1) 1` = `false`,
+    `(V * 3 % 4294967296 + 1) % 4294967296` = `1`, `V + 4294967296 - 6` = `4294967290`, `(V + 4294967296 - 6) % 4294967296` = `4294967290`, `demo_body_r1 V 6` = `4294967290`, `compare 8 (bit_and lane 7)` = `gt`, and 14 more terms
+  (to paste this, add: from Prim.Native.Nat use compare, eq, gt, lt, ◌%◌, ◌*◌, ◌+◌, ◌-◌; from gpumodel.GpuSimt use demo_body_r1; from native.Bool use eqb, ltb)
+src/T1.antt:57:29: NoProofFound: in `last_step_attempt2`: list a lemma about the terms that it did not look into — `grind` found no proof.
+  It did not look into `bit_and lane 7`, `bit_and V 1`, so these may not break the goal: the goal fails, where it asks for `demo_iter lane V 6 ≡ demo_iter lane V 7`, at `demo_iter lane V 6` = `4294967290`, `demo_iter lane V 7` = `0`, `bit_and lane 7` = `7`, `compare 7 (bit_and lane 7)` = `eq`, `ltb 6 (bit_and lane 7)` = `true`, `compare (bit_and V 1) 1` = `lt`, `eqb (bit_and V 1) 1` = `false`,
+    `(V * 3 % 4294967296 + 1) % 4294967296` = `1`, `V + 4294967296 - 6` = `4294967290`, `(V + 4294967296 - 6) % 4294967296` = `4294967290`, `demo_body_r1 V 6` = `4294967290`, `compare 8 (bit_and lane 7)` = `gt`, and 14 more terms
+  (to paste this, add: from Prim.Native.Nat use compare, eq, gt, lt, ◌%◌, ◌*◌, ◌+◌, ◌-◌; from gpumodel.GpuSimt use demo_body_r1; from native.Bool use eqb, ltb)
+src/T1.antt:3:34: warning: `◌≤◌` is brought in here and nothing in this file uses it: take it off the `use` line
+src/T1.antt: 2 declaration(s) admitted, 8 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 1 unchanged, loaded from the cache (elaboration taken from it)), 176 declaration(s) admitted, 8 not, with 49 module(s) of its dependencies (49 loaded from the cache (elaboration taken from it)); 2188 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 40 of the unchanged module(s) not opened: this run's kernel saw none of their 3954 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 2 kernel item(s) of this library or of what it reaches, and the items admitted on trust had no check in it; 9 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 176 declaration(s) admitted, 8 not, in 0.41 s
+RC=1

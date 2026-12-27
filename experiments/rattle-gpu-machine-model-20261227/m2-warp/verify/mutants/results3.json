@@ -1,0 +1,26 @@
+[
+ {
+  "id": "v09",
+  "expected": "REJECTED",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v09 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v09/run --upto theorem",
+  "exit_code": 1,
+  "verdict": "REJECTED",
+  "elapsed_s": 8.5,
+  "first_error": "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `bit_and known.args.active known.args.pred` = 1, `known.if-active-gt1.value` = 0. It read 9 hypotheses about numbers, 8 of them from the fields of hypotheses that are records. 4 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+  "errors": [
+   "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `bit_and known.args.active known.args.pred` = 1, `known.if-active-gt1.value` = 0. It read 9 hypotheses about numbers, 8 of them from the fields of hypotheses that are records. 4 of them have no atom",
+   "55 |    | inr way ↦ inr (omega (way.if-active-gt1.is), way.value-is) ])",
+   "found 1 error"
+  ]
+ },
+ {
+  "id": "k02",
+  "expected": "ACCEPTED",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/k02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/k02/run --upto theorem",
+  "exit_code": 0,
+  "verdict": "ACCEPTED",
+  "elapsed_s": 9.2,
+  "first_error": "",
+  "errors": []
+ }
+]

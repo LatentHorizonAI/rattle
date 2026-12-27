@@ -1,0 +1,128 @@
+{
+ "schema": "m4-barrier.native_case_split.v1",
+ "receipt": "receipts/native_test.json",
+ "receipt_sha256": "1ed8534bb18285f3e63deb5e60cfcbdde1c1f0658c97b4dfb6f26037c56638cf",
+ "script": "test_native.py",
+ "script_sha256": "0e1dd31a87d4ba1184c9ac70c9ccec913e42937d11064b281221a47809070a0c",
+ "library_sha256": "52a879ac99c051c0b0c8a4a9124fdf2ed58941ada60a41fca7c23e9222fdc4c4",
+ "split": {
+  "calls_so": {
+   "arrive_single_step": {
+    "cases": 219600,
+    "mismatches": 0,
+    "exports_called": [
+     "arrive"
+    ]
+   },
+   "arrive_sequences": {
+    "cases": 800336,
+    "mismatches": 0,
+    "exports_called": [
+     "arrive",
+     "blocks",
+     "released"
+    ]
+   },
+   "released": {
+    "cases": 290000,
+    "mismatches": 0,
+    "exports_called": [
+     "released"
+    ]
+   },
+   "valid_count": {
+    "cases": 2432384,
+    "mismatches": 0,
+    "exports_called": [
+     "valid_count"
+    ]
+   },
+   "valid_id": {
+    "cases": 24122,
+    "mismatches": 0,
+    "exports_called": [
+     "valid_id"
+    ]
+   },
+   "blocks": {
+    "cases": 138400,
+    "mismatches": 0,
+    "exports_called": [
+     "blocks"
+    ]
+   },
+   "pair_race": {
+    "cases": 100900,
+    "mismatches": 0,
+    "exports_called": [
+     "pair_race"
+    ]
+   },
+   "named_barriers": {
+    "cases": 600000,
+    "mismatches": 0,
+    "exports_called": [
+     "arrive"
+    ]
+   },
+   "pair_race_dynamic": {
+    "cases": 162,
+    "mismatches": 0,
+    "exports_called": [
+     "pair_race"
+    ]
+   },
+   "divergent_barrier": {
+    "cases": 6000,
+    "mismatches": 0,
+    "exports_called": [
+     "arrive"
+    ]
+   },
+   "barrier_separation": {
+    "cases": 3000,
+    "mismatches": 0,
+    "exports_called": [
+     "arrive"
+    ]
+   }
+  },
+  "simulator_only": {
+   "drf_phase_determinism": {
+    "cases": 60000,
+    "mismatches": 0,
+    "exports_called": []
+   },
+   "phases_compose": {
+    "cases": 8000,
+    "mismatches": 0,
+    "exports_called": []
+   },
+   "race_witness": {
+    "cases": 1,
+    "mismatches": 0,
+    "exports_called": []
+   },
+   "barrier_phases_machine": {
+    "cases": 15000,
+    "mismatches": 0,
+    "exports_called": []
+   },
+   "exchange_demo": {
+    "cases": 1,
+    "mismatches": 0,
+    "exports_called": []
+   }
+  }
+ },
+ "cases_calling_so": 4614904,
+ "cases_simulator_only": 83002,
+ "total_cases": 4697906,
+ "sums_match": true,
+ "mismatches_total": 0,
+ "notes": [
+  "named_barriers keeps the 16 barrier states in the Python harness and calls the single-barrier gpu_mm_barrier_arrive export for each arrival; the oracle has no barrier-id input.",
+  "pair_race_dynamic calls gpu_mm_barrier_pair_race to pick the phases, then compares two schedules with the Python phase simulator.",
+  "racy_phases_informational has no case count and is not part of total_cases."
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "by": "cc-opus55-gpu-mm-fs",
+ "checker": {
+  "v1": {
+   "file": "check_results_v1.py",
+   "note": "byte-identical copy of the checker that produced run 1 report v1 (== run_meta scripts sha)",
+   "sha256": "c916fab20cc58d2ded627d113316bbf1c79298dfc9de3750e57ce444e3e812a2"
+  },
+  "v2": {
+   "derived_by": "v2_tools/patch_check_results.py",
+   "file": "check_results.py",
+   "patch_sha256": "35066c4b733b64e2c4b759a29b06fb49106a763f2589db533561815cc172a7df",
+   "sha256": "18f32a12d470689f21a47fa49b3be9aba896b11264bd702b89590d9a83bdafcb",
+   "version": "m7-check-2"
+  }
+ },
+ "oracles": {
+  "m1_grid": {
+   "bound": true,
+   "library_sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+   "missing_required_symbols": [],
+   "optional_symbols": null,
+   "sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a"
+  },
+  "m2_warp": {
+   "bound": true,
+   "library_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+   "missing_required_symbols": [],
+   "optional_symbols": null,
+   "sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb"
+  },
+  "m5_atomics": {
+   "bound": true,
+   "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+   "missing_required_symbols": [],
+   "optional_symbols": {
+    "gpu_mm_atomics_max_s32": "absent",
+    "gpu_mm_atomics_min_s32": "absent"
+   },
+   "sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5"
+  },
+  "m6_memmodel": {
+   "bound": true,
+   "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+   "missing_required_symbols": [],
+   "optional_symbols": null,
+   "sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad"
+  }
+ },
+ "run1": {
+  "new_rows": [
+   [
+    "T4",
+    "oracle",
+    "m5 gpu_mm_atomics_cas: every contender's CAS folded through the oracle (winner first, from 0) reproduces each word's final value and every returned old value (192 words in 3 launches)",
+    "PASS"
+   ],
+   [
+    "T4",
+    "oracle",
+    "m5 .s32 atom.max/min vs the oracle",
+    "NOT_CHECKED"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+rel+acq: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+rel+acq: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+F.ar: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+F.ar: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+F.sc: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 MP+F.sc: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB+F.sc: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB+F.sc: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB+F.ar: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 SB+F.ar: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 LB: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 LB: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 LB+acq+rel: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 LB+acq+rel: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 CoRR: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 CoRR: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 2+2W: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 2+2W: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 IRIW: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 IRIW: no soft-barrier timeouts (every testing thread saw all 4 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 IRIW+F.sc: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 IRIW+F.sc: no soft-barrier timeouts (every testing thread saw all 4 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 WRC+rel+acq: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 WRC+rel+acq: no soft-barrier timeouts (every testing thread saw all 3 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 WRC: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histograms",
+    "PASS"
+   ],
+   [
+    "T5",
+    "check",
+    "T5 WRC: no soft-barrier timeouts (every testing thread saw all 3 roles of its instance arrive within 4096 polls)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m1_grid: the loaded .so is the library its build receipt certifies (sha256 == library_sha256, status passed, unproved_option_used false)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m1_grid: exports every required symbol (gpu_mm_grid_lane, gpu_mm_grid_thread_linear, gpu_mm_grid_warp)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m2_warp: the loaded .so is the library its build receipt certifies (sha256 == library_sha256, status passed, unproved_option_used false)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m2_warp: exports every required symbol (gpu_mm_warp_ballot, gpu_mm_warp_shfl_src)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m5_atomics: the loaded .so is the library its build receipt certifies (sha256 == library_sha256, status passed, unproved_option_used false)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m5_atomics: exports every required symbol (gpu_mm_atomics_add, gpu_mm_atomics_cas, gpu_mm_atomics_max, gpu_mm_atomics_min)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m6_memmodel: the loaded .so is the library its build receipt certifies (sha256 == library_sha256, status passed, unproved_option_used false)",
+    "PASS"
+   ],
+   [
+    "provenance",
+    "check",
+    "oracle m6_memmodel: exports every required symbol (gpu_mm_memmodel_allowed)",
+    "PASS"
+   ]
+  ],
+  "new_rows_by_test_and_status": {
+   "T4 NOT_CHECKED": 1,
+   "T4 PASS": 1,
+   "T5 PASS": 30,
+   "provenance PASS": 8
+  },
+  "report_v1": {
+   "checked_utc": "2026-12-27T02:30:38Z",
+   "file": "results/20261227T022848Z_cuda_a36477304b98_9f6d86.check_report.json",
+   "sha256": "aed00b44239650c16accd59118b4453740ca6b8735e8555f8a83485df4ee474b",
+   "verdict": "PASS"
+  },
+  "report_v2": {
+   "checked_utc": "2026-12-27T04:17:46Z",
+   "checker_superseded": {
+    "check_results.py": {
+     "geth_now": "18f32a12d470689f21a47fa49b3be9aba896b11264bd702b89590d9a83bdafcb",
+     "run": "c916fab20cc58d2ded627d113316bbf1c79298dfc9de3750e57ce444e3e812a2",
+     "run_copy_preserved_as": "check_results_v1.py"
+    }
+   },
+   "file": "results/20261227T022848Z_cuda_a36477304b98_9f6d86.check_report_v2.json",
+   "oracle_binding": {
+    "m1_grid": "PASS",
+    "m2_warp": "PASS",
+    "m5_atomics": "PASS",
+    "m6_memmodel": "PASS"
+   },
+   "oracles_not_checked": [
+    "m5 .s32 atom.max/min vs the oracle"
+   ],
+   "sha256": "f4831998e278bb1c0e46e394b981678eee87911e1a540f29256b20e81219494e",
+   "stdout": "results/check_stdout_v2.txt",
+   "stdout_sha256": "ef6497a13ffe294726383a77ca330c1458290a44115caa3b38b09bb8d380207c",
+   "verdict": "PASS",
+   "warnings": []
+  },
+  "rows_v1": 277,
+  "rows_v2": 317,
+  "run_id": "20261227T022848Z_cuda_a36477304b98_9f6d86",
+  "transfer": "results/20261227T022848Z_cuda_a36477304b98_9f6d86.transfer.tar.xz",
+  "transfer_sha256": "89a147fc9275dbb92c4feed383ab2fecd851279ef816ab4512358d63c97963b1",
+  "v1_rows_missing_in_v2": [],
+  "v1_rows_with_changed_status": []
+ },
+ "run2_unaffected": {
+  "note": "check_t5v2.py imports its own byte-identical copy of check_results v1; this update does not change it",
+  "report": "silicon-review/t5v2/results/20261227T033917Z_t5v2_cuda_a36477304b98_736d23.check_report.json",
+  "report_sha256": "f20342815cef9cc4b14e84c2b011343cc2977fa67fbd24e526db67c2d11323a7",
+  "run_id": "20261227T033917Z_t5v2_cuda_a36477304b98_736d23",
+  "t5v2_check_results_copy_sha256": "c916fab20cc58d2ded627d113316bbf1c79298dfc9de3750e57ce444e3e812a2",
+  "transfer_sha256": "d347f849e9450449429c3b3dde6b6f692857ed0890030ba93d274766d7a2a328",
+  "verdict": "PASS"
+ },
+ "schema": "cc-gpu-machine-model.silicon.v2.recheck_receipt",
+ "scope": "One device, one driver, sampled executions: conformance evidence for the model, never a proof.",
+ "selftest": {
+  "cases": 65,
+  "checker_sha256_used": "18f32a12d470689f21a47fa49b3be9aba896b11264bd702b89590d9a83bdafcb",
+  "not_ok": 0,
+  "ok": true,
+  "receipt": "receipts/v2/selftest_20261227T041116Z.json",
+  "receipt_sha256": "b3d2e0565f380344c2a9155323f486c1042c23e2a2611d5f16c9333c6af3414b",
+  "total_seconds": 346.4,
+  "v1": {
+   "file": "selftest_v1.py",
+   "sha256": "c3ef8f4ea6dc7dbf3a6acf53ede956d6b5f3278d0733db68ff4ad847c6a624aa"
+  },
+  "v2": {
+   "derived_by": "v2_tools/patch_selftest.py",
+   "file": "selftest.py",
+   "sha256": "21f491f4a20932af83f72a3dc8331ddccaeb09d08ffdcee977775883292a60a7"
+  }
+ },
+ "utc": "2026-12-27T04:19:26Z"
+}

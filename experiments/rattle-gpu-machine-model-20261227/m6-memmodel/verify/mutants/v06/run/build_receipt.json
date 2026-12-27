@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_memmodel",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798341379.6625698,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06/memmodel.rt": "02753a2ca79de25ca48f80f1f385ba1dccaa37983140ca609baf6413587ba057"
+  },
+  "specs": {
+    "Lib.antt": "6606c6345f8330c88edaaa6504125554e91a4d76ed42e3f3df943e799a87adc5",
+    "GpuMemoryModel.antt": "3b2b1b01c3af48317498814331027b33979434c1d254b0ae9ffa8d57307eb608"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 15.565,
+      "stdout_tail": "",
+      "stderr_tail": "error: expected type `false \u2261 true`, but this has type `false \u2261 false`\n    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06/GpuMemoryModel.antt:1768:65\n     |\n1768 | wrc-rel-acq-table = row-gen 14 8 tWRCra [ 0, 1, 2, 4, 5, 6, 7 ] refl wrc-rel-acq-verdicts\n     |                                                                 ^^^^\n      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)\n      both types are shown computed, as a hole's goal is\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798341395.7500656
+}

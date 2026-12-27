@@ -1,0 +1,14 @@
+{
+ "id": "m037",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-sc-set",
+ "original_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2, 3 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 0, 1, 2, 3 ] 4"
+ },
+ "why_wrong": "no interleaving gives code 3",
+ "file": "m037/mutant.antt",
+ "check_module": "M037"
+}

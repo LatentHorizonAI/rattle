@@ -1,0 +1,14 @@
+{
+ "id": "m051",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-weak-forbidden",
+ "original_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 3 → ⊥",
+ "mutated_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 1 → ⊥",
+ "edit": {
+  "old": "Allowed tRfsc 3 → ⊥",
+  "new": "Allowed tRfsc 1 → ⊥"
+ },
+ "why_wrong": "code 1 is allowed",
+ "file": "m051/mutant.antt",
+ "check_module": "M051"
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "cc-gpu-machine-model.native-test-sensitivity.v1",
+  "module": "M1 grid (gpu_mm_grid)",
+  "purpose": "show that test_native.py detects wrong exports: it is run against an unproved C stand-in (sensitivity/wrong_oracle.c) with 5 deliberate bugs",
+  "wrong_library": "sensitivity/wrong_oracle.so",
+  "wrong_library_sha256": "4b5bc472969b5ac13991b1ba775967d0c2d671667044cda85b49e903fb6b0f94",
+  "wrong_source_sha256": "91b0446fe23cd009df1f68d86a6dc09cb74da542e7b8a2f18cbdbc1beb32d194",
+  "random_cases_per_group": 100000,
+  "seed": 20261227,
+  "total_cases": 3769331,
+  "total_mismatches": 94383,
+  "every_broken_export_detected_and_no_false_alarm": true,
+  "per_export": {
+    "gpu_mm_grid_thread_linear": {
+      "deliberately_broken": true,
+      "bug": "no T <= 2^64-1 guard (wraps)",
+      "cases": 275616,
+      "mismatches": 39311,
+      "first_example": {
+        "args": [
+          578775741,
+          15,
+          1373050507,
+          2252120959,
+          63,
+          2399750070
+        ],
+        "got": 10345936245822475385,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_cta_linear": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 275616,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_x": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_y": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_z": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_global_id": {
+      "deliberately_broken": true,
+      "bug": "no t < T check",
+      "cases": 214375,
+      "mismatches": 34751,
+      "first_example": {
+        "args": [
+          0,
+          0,
+          0
+        ],
+        "got": 0,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_warp": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 174221,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_lane": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 174221,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_warps_per_cta": {
+      "deliberately_broken": true,
+      "bug": "(T+31)/32 wraps near 2^64",
+      "cases": 102101,
+      "mismatches": 3511,
+      "first_example": {
+        "args": [
+          18446744073709551615
+        ],
+        "got": 0,
+        "want": 576460752303423488
+      }
+    },
+    "gpu_mm_grid_active_lanes": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 176263,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_lane_mask": {
+      "deliberately_broken": true,
+      "bug": "partial warp one lane too wide",
+      "cases": 176263,
+      "mismatches": 15753,
+      "first_example": {
+        "args": [
+          0,
+          0
+        ],
+        "got": 1,
+        "want": 0
+      }
+    },
+    "gpu_mm_grid_stride_owner": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 915900,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_stride_iter": {
+      "deliberately_broken": true,
+      "bug": "no k <= 2^64-2 guard",
+      "cases": 915900,
+      "mismatches": 1057,
+      "first_example": {
+        "args": [
+          18446744073709551615,
+          2724194661
+        ],
+        "got": 6771448581,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_sm75_block_ok": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 25625,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_sm75_grid_ok": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 11331,
+      "mismatches": 0,
+      "first_example": null
+    }
+  }
+}

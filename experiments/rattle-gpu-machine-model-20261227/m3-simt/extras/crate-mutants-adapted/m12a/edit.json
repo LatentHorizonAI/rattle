@@ -1,0 +1,18 @@
+{
+ "id": "m12a",
+ "builder_mutant": "m12",
+ "export": "gpu_mm_simt_any_active",
+ "what": "gpu_mm_simt_any_active inverted (if mask != 0 { 0 } else { 1 }); Lib.antt hands omega each branch's value and the model's value (as verifier mutant v10 did), so omega refuses the false equation with a counterexample",
+ "simt.rt": [
+  {
+   "old": "    if mask != 0 { 1 } else { 0 }\n",
+   "new": "    if mask != 0 { 0 } else { 1 }\n"
+  }
+ ],
+ "Lib.antt": [
+  {
+   "old": "    [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)\n    | inr way ↦ way.value-is ∙ sym (ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]\n",
+   "new": "    [ inl way ↦ omega (way.value-is, any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)\n    | inr way ↦ omega (way.value-is, ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]\n"
+  }
+ ]
+}

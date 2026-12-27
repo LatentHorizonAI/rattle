@@ -1,0 +1,45 @@
+[theorem] rc=1 elapsed=7.481s
+
+error: `gpu_mm_atomics_and` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v05/atomics.rt:85:1
+   |
+85 | pub extern "C" fn gpu_mm_atomics_and(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+    goal returns-clause-exact, line 89 : ⟦result ≡ and_new old v⟧ where old = args.old, v = args.v, result = bit_and args.old (bit_or args.v 1)
+    goal returns-clause-model, line 89 : ⟦result ≡ atom_new (aand v) old⟧ where old = args.old, v = args.v, result = bit_and args.old (bit_or args.v 1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_and-returns-clause-exact-goal
+      pub gpu_mm_atomics_and-returns-clause-exact {𝓁} : gpu_mm_atomics_and-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_and-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+----- theorem.stderr -----
+error: `gpu_mm_atomics_and` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v05/atomics.rt:85:1
+   |
+85 | pub extern "C" fn gpu_mm_atomics_and(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+    goal returns-clause-exact, line 89 : ⟦result ≡ and_new old v⟧ where old = args.old, v = args.v, result = bit_and args.old (bit_or args.v 1)
+    goal returns-clause-model, line 89 : ⟦result ≡ atom_new (aand v) old⟧ where old = args.old, v = args.v, result = bit_and args.old (bit_or args.v 1)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_and-returns-clause-exact-goal
+      pub gpu_mm_atomics_and-returns-clause-exact {𝓁} : gpu_mm_atomics_and-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_and-returns-clause-exact known = grind_qf
+
+found 1 error

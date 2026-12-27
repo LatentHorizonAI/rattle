@@ -1,0 +1,1212 @@
+-- GpuWarp.antt: M2 of the cc-gpu-machine-model suite (Turing sm_75, PTX/SIMT programming model).
+-- Warp collectives: shfl.sync source decoding (shared/SHFL_SPEC.md), CUDA width segments, vote,
+-- ballot, popc and match, and the warp reductions and scans built from shfl.sync.
+-- A specification-level model of the PTX ISA text, not NVIDIA's hardware design.
+-- Conventions: lanes 0..31; 32-bit words are native ℕ taken % 4294967296; bit l of x is
+-- (x / 2^l) % 2 (test_bit x l); mode codes up = 0, down = 1, bfly = 2, idx = 3.
+-- Finite facts (lanes, b, widths) are proved by computation (all_below ... ≡ true by refl).
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌, bit_and, bit_or, bit_xor
+from native.Bool use leb, ltb, eqb, all_below, of_all_below, eq_of_all_below, eqb-eq-true_iff, eqb-eq-false_iff, leb-eq-true_iff, leb-eq-false_iff, ltb-eq-true_iff, ltb-eq-false_iff
+from native.Bits use test_bit-two-pow-sub-one, bit_or-lt-two-pow, bit_xor-lt-two-pow, bit_and-le_left, bit_and-le_right, two-pow-le-two-pow, two-pow-pos, test_bit, test_bit_def, zero-test_bit, one-test_bit, test_bit-cond, test_bit-mul-two-pow-add_of_lt, test_bit-mul-two-pow-add_of_le, test_bit-mod-two-pow, test_bit-bit_and, eq_of_test_bit-eq
+from native.Nat use pow-suc
+from native.Nat use add-mul
+from std.Bool use Bool, cond, false, true, not, beq, not-not, ◌&&◌, ◌||◌, false≢true, true≢false
+from std.Path use refl, sym, ap, fun_ext, ◌≡◌, ◌∙◌
+from std.Logic use inl, inr, ◌⊎◌, ◌≢◌, ◌↔◌
+from std.List use List, [], ◌∷◌, ◌++◌
+
+pub and_split : (x y : Bool) → (x && y) ≡ true → (x ≡ true) × (y ≡ true)
+and_split true y e = (refl, e)
+and_split false y e = absurd (false≢true e)
+
+pub not_true : (x : Bool) → not x ≡ true → x ≡ false
+not_true true e = absurd (false≢true e)
+not_true false e = refl
+
+pub cond_cases : (p : Bool) (x y : ℕ) → ((p ≡ true) × (cond p x y ≡ x)) ⊎ ((p ≡ false) × (cond p x y ≡ y))
+cond_cases true x y = inl (refl, refl)
+cond_cases false x y = inr (refl, refl)
+
+unfoldable pub not5 : ℕ → ℕ
+not5 x = bit_xor x 31
+
+unfoldable pub max_lane : ℕ → ℕ → ℕ → ℕ
+max_lane lane seg cv = bit_or (bit_and lane seg) (bit_and cv (not5 seg))
+
+unfoldable pub min_lane : ℕ → ℕ → ℕ
+min_lane lane seg = bit_and lane seg
+
+unfoldable pub raw_j : ℕ → ℕ → ℕ → ℕ → ℕ
+raw_j mode lane bv seg =
+  cond (eqb mode 0) (lane - bv)
+    (cond (eqb mode 1) (lane + bv)
+      (cond (eqb mode 2) (bit_xor lane bv)
+        (bit_or (min_lane lane seg) (bit_and bv (not5 seg)))))
+
+unfoldable pub raw_p : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+raw_p mode lane bv cv seg =
+  cond (eqb mode 0) (leb (max_lane lane seg cv) (lane - bv))
+    (leb (raw_j mode lane bv seg) (max_lane lane seg cv))
+
+unfoldable pub shfl_pval : ℕ → ℕ → ℕ → ℕ → Bool
+shfl_pval mode lane b c = raw_p mode lane (b % 32) (c % 32) (c / 256 % 32)
+
+unfoldable pub shfl_j : ℕ → ℕ → ℕ → ℕ → ℕ
+shfl_j mode lane b c = cond (shfl_pval mode lane b c) (raw_j mode lane (b % 32) (c / 256 % 32)) lane
+
+unfoldable pub shfl_src : ℕ → ℕ → ℕ → ℕ → ℕ × Bool
+shfl_src mode lane b c = (shfl_j mode lane b c, shfl_pval mode lane b c)
+
+unfoldable pub cuda_c : ℕ → ℕ → ℕ
+cuda_c mode w = (32 - w) * 256 + cond (eqb mode 0) 0 31
+
+pub max_lane_lt : (lane seg cv : ℕ) → lane < 32 → cv < 32 → max_lane lane seg cv < 32
+unfolding max_lane
+max_lane_lt lane seg cv hl hc =
+  bit_or-lt-two-pow 5 (bit_and lane seg) (bit_and cv (not5 seg))
+    (omega (bit_and-le_left lane seg)) (omega (bit_and-le_left cv (not5 seg)))
+
+pub raw_j_mode0 : (mode lane bv seg : ℕ) → eqb mode 0 ≡ true → raw_j mode lane bv seg ≡ lane - bv
+unfolding raw_j
+raw_j_mode0 mode lane bv seg e = rw e refl
+
+pub raw_j_lt : (mode lane bv cv seg : ℕ) → lane < 32 → cv < 32 → raw_p mode lane bv cv seg ≡ true → raw_j mode lane bv seg < 32
+unfolding raw_p
+raw_j_lt mode lane bv cv seg hl hc hp = go (eqb mode 0) refl
+  where
+    go : (z : Bool) → eqb mode 0 ≡ z → raw_j mode lane bv seg < 32
+    go true e = rw (raw_j_mode0 mode lane bv seg e) omega
+    go false e =
+      let hp2 : leb (raw_j mode lane bv seg) (max_lane lane seg cv) ≡ true = rw e at hp in
+      omega ((leb-eq-true_iff _ _).0 hp2, max_lane_lt lane seg cv hl hc)
+
+-- Theorem 1: the source of every lane is a real lane, and without pval it is the lane itself.
+pub shfl_src_lane_lt : (mode lane b c : ℕ) → lane < 32 →
+    (shfl_j mode lane b c < 32) × (shfl_pval mode lane b c ≡ false → shfl_j mode lane b c ≡ lane)
+unfolding shfl_j
+shfl_src_lane_lt mode lane b c h =
+  elim (cond_cases (shfl_pval mode lane b c) (raw_j mode lane (b % 32) (c / 256 % 32)) lane) [
+    inl t ↦ (rw t.1 (raw_j_lt mode lane (b % 32) (c % 32) (c / 256 % 32) h omega (unfold shfl_pval in t.0)),
+             λ f. absurd (true≢false (sym t.0 ∙ f)))
+  | inr t ↦ (rw t.1 h, λ f. t.1) ]
+
+-- only b % 32 is read
+pub shfl_j_bmod : (mode lane b c : ℕ) → shfl_j mode lane b c ≡ shfl_j mode lane (b % 32) c
+unfolding shfl_j shfl_pval
+shfl_j_bmod mode lane b c =
+  let e : b % 32 ≡ b % 32 % 32 = omega in
+  ap (λ x. cond (raw_p mode lane x (c % 32) (c / 256 % 32)) (raw_j mode lane x (c / 256 % 32)) lane) e
+
+pub shfl_pval_bmod : (mode lane b c : ℕ) → shfl_pval mode lane b c ≡ shfl_pval mode lane (b % 32) c
+unfolding shfl_pval
+shfl_pval_bmod mode lane b c =
+  let e : b % 32 ≡ b % 32 % 32 = omega in
+  ap (λ x. raw_p mode lane x (c % 32) (c / 256 % 32)) e
+
+-- finite facts by computation: two and three nested ranges
+pub of_all_below2 : (n1 n2 : ℕ) (p : ℕ → ℕ → Bool) →
+    all_below n1 (λ a. all_below n2 (λ b. p a b)) ≡ true →
+    (a b : ℕ) → a < n1 → b < n2 → p a b ≡ true
+of_all_below2 n1 n2 p e a b ha hb =
+  of_all_below n2 (λ b. p a b) (of_all_below n1 (λ a. all_below n2 (λ b. p a b)) e a ha) b hb
+
+pub of_all_below3 : (n1 n2 n3 : ℕ) (p : ℕ → ℕ → ℕ → Bool) →
+    all_below n1 (λ a. all_below n2 (λ b. all_below n3 (λ c. p a b c))) ≡ true →
+    (a b c : ℕ) → a < n1 → b < n2 → c < n3 → p a b c ≡ true
+of_all_below3 n1 n2 n3 p e a b c ha hb hc =
+  of_all_below n3 (λ c. p a b c)
+    (of_all_below n2 (λ b. all_below n3 (λ c. p a b c))
+      (of_all_below n1 (λ a. all_below n2 (λ b. all_below n3 (λ c. p a b c))) e a ha) b hb) c hc
+
+pub eqb_true : (m n : ℕ) → eqb m n ≡ true → m ≡ n
+eqb_true m n e = (eqb-eq-true_iff m n).0 e
+
+-- Theorem 2 (segment containment), by computation over w = 2 ^ k (k ≤ 5), lane < 32, b < 32.
+seg_ok_p : ℕ → ℕ → ℕ → ℕ → Bool
+seg_ok_p mode k l x = eqb (shfl_j mode l x (cuda_c mode (2 ^ k)) / 2 ^ k) (l / 2 ^ k)
+
+seg_up_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. seg_ok_p 0 k l x))) ≡ true
+unfolding seg_ok_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_up_ok = refl
+
+seg_down_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. seg_ok_p 1 k l x))) ≡ true
+unfolding seg_ok_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_down_ok = refl
+
+seg_idx_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. seg_ok_p 3 k l x))) ≡ true
+unfolding seg_ok_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_idx_ok = refl
+
+-- bfly: only b < w (a larger b may reach an earlier segment)
+seg_bfly_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cond (ltb x (2 ^ k)) (seg_ok_p 2 k l x) true))) ≡ true
+unfolding seg_ok_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_bfly_ok = refl
+
+seg_of_p : (mode k l x : ℕ) → seg_ok_p mode k l x ≡ true →
+    shfl_j mode l x (cuda_c mode (2 ^ k)) / 2 ^ k ≡ l / 2 ^ k
+unfolding seg_ok_p
+seg_of_p mode k l x e = eqb_true _ _ e
+
+pub shfl_segment_up : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+    shfl_j 0 lane b (cuda_c 0 (2 ^ k)) / 2 ^ k ≡ lane / 2 ^ k
+shfl_segment_up k lane b hk hl =
+  rw (shfl_j_bmod 0 lane b (cuda_c 0 (2 ^ k)))
+    (seg_of_p 0 k lane (b % 32) (of_all_below3 6 32 32 (λ k l x. seg_ok_p 0 k l x) seg_up_ok k lane (b % 32) omega hl omega))
+
+pub shfl_segment_down : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+    shfl_j 1 lane b (cuda_c 1 (2 ^ k)) / 2 ^ k ≡ lane / 2 ^ k
+shfl_segment_down k lane b hk hl =
+  rw (shfl_j_bmod 1 lane b (cuda_c 1 (2 ^ k)))
+    (seg_of_p 1 k lane (b % 32) (of_all_below3 6 32 32 (λ k l x. seg_ok_p 1 k l x) seg_down_ok k lane (b % 32) omega hl omega))
+
+pub shfl_segment_idx : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+    shfl_j 3 lane b (cuda_c 3 (2 ^ k)) / 2 ^ k ≡ lane / 2 ^ k
+shfl_segment_idx k lane b hk hl =
+  rw (shfl_j_bmod 3 lane b (cuda_c 3 (2 ^ k)))
+    (seg_of_p 3 k lane (b % 32) (of_all_below3 6 32 32 (λ k l x. seg_ok_p 3 k l x) seg_idx_ok k lane (b % 32) omega hl omega))
+
+pub cond_true_sel : (c x y : Bool) → c ≡ true → cond c x y ≡ true → x ≡ true
+cond_true_sel true x y e r = r
+cond_true_sel false x y e r = absurd (false≢true e)
+
+pub cond_false_sel : (c x y : Bool) → c ≡ false → cond c x y ≡ true → y ≡ true
+cond_false_sel true x y e r = absurd (true≢false e)
+cond_false_sel false x y e r = r
+
+pub shfl_segment_bfly : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 2 ^ k →
+    shfl_j 2 lane b (cuda_c 2 (2 ^ k)) / 2 ^ k ≡ lane / 2 ^ k
+shfl_segment_bfly k lane b hk hl hb =
+  let w32 : 2 ^ k ≤ 32 = two-pow-le-two-pow k 5 hk in
+  seg_of_p 2 k lane b
+    (cond_true_sel (ltb b (2 ^ k)) (seg_ok_p 2 k lane b) true ((ltb-eq-true_iff b (2 ^ k)).1 hb)
+      (of_all_below3 6 32 32 (λ k l x. cond (ltb x (2 ^ k)) (seg_ok_p 2 k l x) true) seg_bfly_ok k lane b omega hl omega))
+
+-- Theorem 2, all four modes: with CUDA's c for width w = 2 ^ k, the source lane is in the lane's own
+-- segment of w lanes (for bfly, when b < w).
+pub shfl_segment : (k mode lane b : ℕ) → k ≤ 5 → mode < 4 → lane < 32 → (mode ≡ 2 → b < 2 ^ k) →
+    shfl_j mode lane b (cuda_c mode (2 ^ k)) / 2 ^ k ≡ lane / 2 ^ k
+shfl_segment k mode lane b hk hm hl hb =
+  let cases : (mode ≡ 0) ⊎ ((mode ≡ 1) ⊎ ((mode ≡ 2) ⊎ (mode ≡ 3))) = omega in
+  elim cases [
+    inl e ↦ rw e (shfl_segment_up k lane b hk hl)
+  | inr r ↦ elim r [
+      inl e ↦ rw e (shfl_segment_down k lane b hk hl)
+    | inr r2 ↦ elim r2 [
+        inl e ↦ rw e (shfl_segment_bfly k lane b hk hl (hb e))
+      | inr e ↦ rw e (shfl_segment_idx k lane b hk hl) ] ] ]
+
+-- Theorem 3: closed forms. Segmented (w = 2 ^ k, CUDA's c) by computation, then full width (k = 5).
+cf_up_p : ℕ → ℕ → ℕ → Bool
+cf_up_p k l x = cond (leb x (l % 2 ^ k))
+  (eqb (shfl_j 0 l x (cuda_c 0 (2 ^ k))) (l - x) && shfl_pval 0 l x (cuda_c 0 (2 ^ k)))
+  (eqb (shfl_j 0 l x (cuda_c 0 (2 ^ k))) l && not (shfl_pval 0 l x (cuda_c 0 (2 ^ k))))
+
+cf_up_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡ true
+unfolding cf_up_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+cf_up_ok = refl
+
+cf_down_p : ℕ → ℕ → ℕ → Bool
+cf_down_p k l x = cond (ltb (l % 2 ^ k + x) (2 ^ k))
+  (eqb (shfl_j 1 l x (cuda_c 1 (2 ^ k))) (l + x) && shfl_pval 1 l x (cuda_c 1 (2 ^ k)))
+  (eqb (shfl_j 1 l x (cuda_c 1 (2 ^ k))) l && not (shfl_pval 1 l x (cuda_c 1 (2 ^ k))))
+
+cf_down_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_down_p k l x))) ≡ true
+unfolding cf_down_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+cf_down_ok = refl
+
+cf_bfly_p : ℕ → ℕ → ℕ → Bool
+cf_bfly_p k l x = cond (ltb x (2 ^ k))
+  (eqb (shfl_j 2 l x (cuda_c 2 (2 ^ k))) (bit_xor l x) && shfl_pval 2 l x (cuda_c 2 (2 ^ k)))
+  true
+
+cf_bfly_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_bfly_p k l x))) ≡ true
+unfolding cf_bfly_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+cf_bfly_ok = refl
+
+cf_idx_p : ℕ → ℕ → ℕ → Bool
+cf_idx_p k l x =
+  eqb (shfl_j 3 l x (cuda_c 3 (2 ^ k))) (l / 2 ^ k * 2 ^ k + x % 2 ^ k) && shfl_pval 3 l x (cuda_c 3 (2 ^ k))
+
+cf_idx_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_idx_p k l x))) ≡ true
+unfolding cf_idx_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+cf_idx_ok = refl
+
+pub shfl_up_closed : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 32 →
+  (b ≤ lane % 2 ^ k → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane - b) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ true)) ×
+  (lane % 2 ^ k < b → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ false))
+unfolding cf_up_p
+shfl_up_closed k lane b hk hl hb =
+  let r : cf_up_p k lane b ≡ true = of_all_below3 6 32 32 (λ k l x. cf_up_p k l x) cf_up_ok k lane b omega hl hb in
+  (λ h. let s = and_split _ _ (cond_true_sel _ _ _ ((leb-eq-true_iff b (lane % 2 ^ k)).1 h) r) in
+        (eqb_true _ _ s.0, s.1),
+   λ h. let s = and_split _ _ (cond_false_sel _ _ _ ((leb-eq-false_iff b (lane % 2 ^ k)).1 h) r) in
+        (eqb_true _ _ s.0, not_true _ s.1))
+
+pub shfl_down_closed : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 32 →
+  (lane % 2 ^ k + b < 2 ^ k → (shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b) × (shfl_pval 1 lane b (cuda_c 1 (2 ^ k)) ≡ true)) ×
+  (2 ^ k ≤ lane % 2 ^ k + b → (shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 (2 ^ k)) ≡ false))
+unfolding cf_down_p
+shfl_down_closed k lane b hk hl hb =
+  let r : cf_down_p k lane b ≡ true = of_all_below3 6 32 32 (λ k l x. cf_down_p k l x) cf_down_ok k lane b omega hl hb in
+  (λ h. let s = and_split _ _ (cond_true_sel _ _ _ ((ltb-eq-true_iff (lane % 2 ^ k + b) (2 ^ k)).1 h) r) in
+        (eqb_true _ _ s.0, s.1),
+   λ h. let s = and_split _ _ (cond_false_sel _ _ _ ((ltb-eq-false_iff (lane % 2 ^ k + b) (2 ^ k)).1 h) r) in
+        (eqb_true _ _ s.0, not_true _ s.1))
+
+pub shfl_bfly_closed : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 2 ^ k →
+  (shfl_j 2 lane b (cuda_c 2 (2 ^ k)) ≡ bit_xor lane b) × (shfl_pval 2 lane b (cuda_c 2 (2 ^ k)) ≡ true)
+unfolding cf_bfly_p
+shfl_bfly_closed k lane b hk hl hb =
+  let w32 : 2 ^ k ≤ 32 = two-pow-le-two-pow k 5 hk in
+  let r : cf_bfly_p k lane b ≡ true = of_all_below3 6 32 32 (λ k l x. cf_bfly_p k l x) cf_bfly_ok k lane b omega hl omega in
+  let s = and_split _ _ (cond_true_sel _ _ _ ((ltb-eq-true_iff b (2 ^ k)).1 hb) r) in
+  (eqb_true _ _ s.0, s.1)
+
+pub shfl_idx_closed : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 32 →
+  (shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 2 ^ k) × (shfl_pval 3 lane b (cuda_c 3 (2 ^ k)) ≡ true)
+unfolding cf_idx_p
+shfl_idx_closed k lane b hk hl hb =
+  let s = and_split _ _ (of_all_below3 6 32 32 (λ k l x. cf_idx_p k l x) cf_idx_ok k lane b omega hl hb) in
+  (eqb_true _ _ s.0, s.1)
+
+-- CUDA's c at full width: 0 for up, 31 for the other modes
+pub cuda_c_full : (cuda_c 0 32 ≡ 0) × (cuda_c 1 32 ≡ 31) × (cuda_c 2 32 ≡ 31) × (cuda_c 3 32 ≡ 31)
+unfolding cuda_c
+cuda_c_full = (refl, refl, refl, refl)
+
+-- Full width (w = 32): idx broadcasts lane b % 32 to every lane.
+pub shfl_idx_full : (lane b : ℕ) → lane < 32 →
+  (shfl_j 3 lane b (cuda_c 3 32) ≡ b % 32) × (shfl_pval 3 lane b (cuda_c 3 32) ≡ true)
+shfl_idx_full lane b hl =
+  let s = shfl_idx_closed 5 lane (b % 32) omega hl omega in
+  let e1 : lane / 32 * 32 + b % 32 % 32 ≡ b % 32 = omega in
+  (shfl_j_bmod 3 lane b (cuda_c 3 32) ∙ s.0 ∙ e1, shfl_pval_bmod 3 lane b (cuda_c 3 32) ∙ s.1)
+
+-- Full width: bfly reads lane xor b.
+pub shfl_bfly_full : (lane b : ℕ) → lane < 32 → b < 32 →
+  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane b) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ true)
+shfl_bfly_full lane b hl hb = shfl_bfly_closed 5 lane b omega hl hb
+
+-- Full width: down reads lane + b when that is a lane, else its own lane with pval false.
+pub shfl_down_full : (lane b : ℕ) → lane < 32 → b < 32 →
+  (lane + b ≤ 31 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane + b) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ true)) ×
+  (31 < lane + b → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ false))
+shfl_down_full lane b hl hb =
+  let s = shfl_down_closed 5 lane b omega hl hb in
+  let m : lane % 32 ≡ lane = omega in
+  (λ h. s.0 (omega), λ h. s.1 (omega))
+
+-- Full width: up reads lane - b when b ≤ lane, else its own lane with pval false.
+pub shfl_up_full : (lane b : ℕ) → lane < 32 → b < 32 →
+  (b ≤ lane → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane - b) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ true)) ×
+  (lane < b → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ false))
+shfl_up_full lane b hl hb =
+  let s = shfl_up_closed 5 lane b omega hl hb in
+  let m : lane % 32 ≡ lane = omega in
+  (λ h. s.0 (omega), λ h. s.1 (omega))
+
+-- bfly is an involution on lanes for every width w = 2 ^ k and b < w, so it permutes the lanes.
+bfly_inv_p : ℕ → ℕ → ℕ → Bool
+bfly_inv_p k l x = cond (ltb x (2 ^ k))
+  (eqb (shfl_j 2 (shfl_j 2 l x (cuda_c 2 (2 ^ k))) x (cuda_c 2 (2 ^ k))) l) true
+
+bfly_inv_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. bfly_inv_p k l x))) ≡ true
+unfolding bfly_inv_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+bfly_inv_ok = refl
+
+pub shfl_bfly_involution : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b < 2 ^ k →
+  shfl_j 2 (shfl_j 2 lane b (cuda_c 2 (2 ^ k))) b (cuda_c 2 (2 ^ k)) ≡ lane
+unfolding bfly_inv_p
+shfl_bfly_involution k lane b hk hl hb =
+  let w32 : 2 ^ k ≤ 32 = two-pow-le-two-pow k 5 hk in
+  eqb_true _ _ (cond_true_sel _ _ _ ((ltb-eq-true_iff b (2 ^ k)).1 hb)
+    (of_all_below3 6 32 32 (λ k l x. bfly_inv_p k l x) bfly_inv_ok k lane b omega hl omega))
+
+pub shfl_bfly_injective : (k l1 l2 b : ℕ) → k ≤ 5 → l1 < 32 → l2 < 32 → b < 2 ^ k →
+  shfl_j 2 l1 b (cuda_c 2 (2 ^ k)) ≡ shfl_j 2 l2 b (cuda_c 2 (2 ^ k)) → l1 ≡ l2
+shfl_bfly_injective k l1 l2 b hk h1 h2 hb e =
+  sym (shfl_bfly_involution k l1 b hk h1 hb)
+  ∙ ap (λ j. shfl_j 2 j b (cuda_c 2 (2 ^ k))) e
+  ∙ shfl_bfly_involution k l2 b hk h2 hb
+
+-- With b ≥ w a bfly source may leave the segment, but only toward lower lanes (never a later segment).
+bfly_low_p : ℕ → ℕ → ℕ → Bool
+bfly_low_p k l x = leb (shfl_j 2 l x (cuda_c 2 (2 ^ k)) / 2 ^ k) (l / 2 ^ k)
+
+bfly_low_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. bfly_low_p k l x))) ≡ true
+unfolding bfly_low_p shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+bfly_low_ok = refl
+
+pub shfl_bfly_no_later_segment : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+  shfl_j 2 lane b (cuda_c 2 (2 ^ k)) / 2 ^ k ≤ lane / 2 ^ k
+unfolding bfly_low_p
+shfl_bfly_no_later_segment k lane b hk hl =
+  rw (shfl_j_bmod 2 lane b (cuda_c 2 (2 ^ k)))
+    ((leb-eq-true_iff _ _).0 (of_all_below3 6 32 32 (λ k l x. bfly_low_p k l x) bfly_low_ok k lane (b % 32) omega hl omega))
+
+-- ---------------------------------------------------------------------------------------------
+-- Warp reductions and scans. A lane value function v : ℕ → ℕ is symbolic; registers are 32-bit,
+-- so each step takes its sum % 2^32. A symbolic run tracks, for every lane, the coefficient of
+-- each v k in its value (a linear combination); the final coefficients are computed.
+
+-- the lane value that shfl.sync delivers: d = a[j]
+unfoldable pub shfl : ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ
+shfl mode v lane b c = v (shfl_j mode lane b c)
+
+-- Σ_{k<n} v k
+unfoldable pub lane_sum : (ℕ → ℕ) → ℕ → ℕ
+lane_sum v zero = 0
+lane_sum v (suc n) = lane_sum v n + v n
+
+-- Σ_{k<n, f k} v k
+unfoldable pub fsum : (ℕ → Bool) → (ℕ → ℕ) → ℕ → ℕ
+fsum f v zero = 0
+fsum f v (suc n) = fsum f v n + cond (f n) (v n) 0
+
+-- Σ_{k<n} c k * v k
+unfoldable pub lin : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ
+lin c v zero = 0
+lin c v (suc n) = lin c v n + c n * v n
+
+pub lin_add : (c d v : ℕ → ℕ) (n : ℕ) → lin (λ k. c k + d k) v n ≡ lin c v n + lin d v n
+unfolding lin
+lin_add c d v zero = refl
+lin_add c d v (suc n) = omega (lin_add c d v n, add-mul (c n) (d n) (v n))
+
+pub lin_ext : (c d v : ℕ → ℕ) (n : ℕ) → ((k : ℕ) → k < n → c k ≡ d k) → lin c v n ≡ lin d v n
+unfolding lin
+lin_ext c d v zero h = refl
+lin_ext c d v (suc n) h = omega (lin_ext c d v n (λ k hk. h k omega), ap (λ z. z * v n) (h n omega))
+
+pub cond_mul : (b : Bool) (x : ℕ) → cond b 1 0 * x ≡ cond b x 0
+cond_mul true x = omega
+cond_mul false x = omega
+
+pub lin_ind : (f : ℕ → Bool) (v : ℕ → ℕ) (n : ℕ) → lin (λ k. cond (f k) 1 0) v n ≡ fsum f v n
+unfolding lin fsum
+lin_ind f v zero = refl
+lin_ind f v (suc n) = omega (lin_ind f v n, cond_mul (f n) (v n))
+
+pub lin_one : (v : ℕ → ℕ) (n : ℕ) → lin (λ k. 1) v n ≡ lane_sum v n
+unfolding lin lane_sum
+lin_one v zero = refl
+lin_one v (suc n) = omega (lin_one v n)
+
+pub lin_unit_low : (l : ℕ) (v : ℕ → ℕ) (n : ℕ) → n ≤ l → lin (λ k. cond (eqb k l) 1 0) v n ≡ 0
+unfolding lin
+lin_unit_low l v zero h = refl
+lin_unit_low l v (suc n) h =
+  let e : eqb n l ≡ false = (eqb-eq-false_iff n l).1 (λ q. omega) in
+  rw e (omega (lin_unit_low l v n omega))
+
+pub lin_unit : (l : ℕ) (v : ℕ → ℕ) (n : ℕ) → l < n → lin (λ k. cond (eqb k l) 1 0) v n ≡ v l
+unfolding lin
+lin_unit l v zero h = absurd omega
+lin_unit l v (suc n) h =
+  let cases : (l < n) ⊎ (l ≡ n) = omega in
+  elim cases [
+    inl lt ↦ rw ((eqb-eq-false_iff n l).1 (λ q. omega)) (omega (lin_unit l v n lt))
+  | inr eq ↦ rw ((eqb-eq-true_iff n l).1 (sym eq)) (omega (lin_unit_low l v n omega, ap v eq)) ]
+
+-- one SIMT step: every lane l does x l := (x l + (g l ? x (s l) : 0)) mod 2^32
+unfoldable pub step : (ℕ → Bool) → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ
+step g s x l = (x l + cond (g l) (x (s l)) 0) % 4294967296
+
+-- the same step on coefficient tables C l k (the weight of v k in lane l)
+unfoldable pub cstep : (ℕ → Bool) → (ℕ → ℕ) → (ℕ → ℕ → ℕ) → ℕ → ℕ → ℕ
+cstep g s C l k = C l k + cond (g l) (C (s l) k) 0
+
+pub step_sound : (g : ℕ → Bool) (s : ℕ → ℕ) (x : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (v : ℕ → ℕ) →
+   ((l : ℕ) → l < 32 → s l < 32) →
+   ((l : ℕ) → l < 32 → x l % 4294967296 ≡ lin (C l) v 32 % 4294967296) →
+   (l : ℕ) → l < 32 → step g s x l % 4294967296 ≡ lin (cstep g s C l) v 32 % 4294967296
+unfolding step cstep
+step_sound g s x C v hs hx l hl = go (g l) refl
+  where
+    go : (z : Bool) → g l ≡ z → step g s x l % 4294967296 ≡ lin (cstep g s C l) v 32 % 4294967296
+    go true e = rw e (omega (hx l hl, hx (s l) (hs l hl), lin_add (C l) (C (s l)) v 32))
+    go false e = rw e (omega (hx l hl, lin_ext (λ k. C l k + 0) (C l) v 32 (λ k hk. omega)))
+
+pub step_mod : (g : ℕ → Bool) (s : ℕ → ℕ) (x : ℕ → ℕ) (l : ℕ) → step g s x l % 4294967296 ≡ step g s x l
+unfolding step
+step_mod g s x l = omega
+
+pub unit_coef_ok : (v : ℕ → ℕ) (l : ℕ) → l < 32 →
+    v l % 4294967296 ≡ lin (λ k. cond (eqb k l) 1 0) v 32 % 4294967296
+unit_coef_ok v l hl = ap (λ z. z % 4294967296) (sym (lin_unit l v 32 hl))
+
+-- source-lane functions of the three programs (full width, CUDA's c)
+unfoldable pub bfly_src : ℕ → ℕ → ℕ
+bfly_src b l = shfl_j 2 l b (cuda_c 2 32)
+
+unfoldable pub down_src : ℕ → ℕ → ℕ
+down_src b l = shfl_j 1 l b (cuda_c 1 32)
+
+unfoldable pub up_src : ℕ → ℕ → ℕ
+up_src b l = shfl_j 0 l b (cuda_c 0 32)
+
+unfoldable pub up_gate : ℕ → ℕ → Bool
+up_gate b l = shfl_pval 0 l b (cuda_c 0 32)
+
+unfoldable pub always : ℕ → Bool
+always l = true
+
+pub bfly_src_lt : (b l : ℕ) → l < 32 → bfly_src b l < 32
+unfolding bfly_src
+bfly_src_lt b l h = (shfl_src_lane_lt 2 l b (cuda_c 2 32) h).0
+
+pub down_src_lt : (b l : ℕ) → l < 32 → down_src b l < 32
+unfolding down_src
+down_src_lt b l h = (shfl_src_lane_lt 1 l b (cuda_c 1 32) h).0
+
+pub up_src_lt : (b l : ℕ) → l < 32 → up_src b l < 32
+unfolding up_src
+up_src_lt b l h = (shfl_src_lane_lt 0 l b (cuda_c 0 32) h).0
+
+-- Theorem 4. Butterfly all-reduce, CUDA: for (b = 16; b > 0; b /= 2) x += __shfl_xor_sync(FULL, x, b);
+unfoldable pub xor_step : ℕ → (ℕ → ℕ) → ℕ → ℕ
+xor_step b x l = (x l + shfl 2 x l b (cuda_c 2 32)) % 4294967296
+
+unfoldable pub xor_allreduce : (ℕ → ℕ) → ℕ → ℕ
+xor_allreduce v = xor_step 1 (xor_step 2 (xor_step 4 (xor_step 8 (xor_step 16 v))))
+
+unfoldable pub xor_coef : ℕ → ℕ → ℕ
+xor_coef = cstep always (bfly_src 1) (cstep always (bfly_src 2) (cstep always (bfly_src 4)
+  (cstep always (bfly_src 8) (cstep always (bfly_src 16) (λ l k. cond (eqb k l) 1 0)))))
+
+xor_coef_ok : all_below 32 (λ l. all_below 32 (λ k. eqb (xor_coef l k) 1)) ≡ true
+unfolding xor_coef cstep always bfly_src shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+xor_coef_ok = refl
+
+xor_allreduce_is : (v : ℕ → ℕ) (l : ℕ) → xor_allreduce v l ≡
+  step always (bfly_src 1) (step always (bfly_src 2) (step always (bfly_src 4)
+    (step always (bfly_src 8) (step always (bfly_src 16) v)))) l
+unfolding xor_allreduce xor_step shfl step always bfly_src
+xor_allreduce_is v l = refl
+
+pub xor_allreduce_sum : (v : ℕ → ℕ) (l : ℕ) → l < 32 → xor_allreduce v l ≡ lane_sum v 32 % 4294967296
+unfolding xor_coef
+xor_allreduce_sum v l hl =
+  let x1 = step always (bfly_src 16) v in
+  let x2 = step always (bfly_src 8) x1 in
+  let x3 = step always (bfly_src 4) x2 in
+  let x4 = step always (bfly_src 2) x3 in
+  let c1 = cstep always (bfly_src 16) (λ l k. cond (eqb k l) 1 0) in
+  let c2 = cstep always (bfly_src 8) c1 in
+  let c3 = cstep always (bfly_src 4) c2 in
+  let c4 = cstep always (bfly_src 2) c3 in
+  let h1 = step_sound always (bfly_src 16) v (λ l k. cond (eqb k l) 1 0) v (bfly_src_lt 16) (unit_coef_ok v) in
+  let h2 = step_sound always (bfly_src 8) x1 c1 v (bfly_src_lt 8) h1 in
+  let h3 = step_sound always (bfly_src 4) x2 c2 v (bfly_src_lt 4) h2 in
+  let h4 = step_sound always (bfly_src 2) x3 c3 v (bfly_src_lt 2) h3 in
+  let h5 = step_sound always (bfly_src 1) x4 c4 v (bfly_src_lt 1) h4 l hl in
+  let fin : lin (xor_coef l) v 32 ≡ lin (λ k. 1) v 32 =
+    lin_ext (xor_coef l) (λ k. 1) v 32 (λ k hk. eqb_true _ _ (of_all_below2 32 32 (λ l k. eqb (xor_coef l k) 1) xor_coef_ok l k hl hk)) in
+  xor_allreduce_is v l ∙ sym (step_mod always (bfly_src 1) x4 l) ∙ h5
+    ∙ ap (λ z. z % 4294967296) (fin ∙ lin_one v 32)
+
+-- Theorem 5. Tree reduction, CUDA: for (b = 16; b > 0; b /= 2) x += __shfl_down_sync(FULL, x, b);
+-- A lane whose source lane + b is out of range gets pval false and reads its own x (so adds x to x).
+unfoldable pub down_step : ℕ → (ℕ → ℕ) → ℕ → ℕ
+down_step b x l = (x l + shfl 1 x l b (cuda_c 1 32)) % 4294967296
+
+unfoldable pub down_reduce : (ℕ → ℕ) → ℕ → ℕ
+down_reduce v = down_step 1 (down_step 2 (down_step 4 (down_step 8 (down_step 16 v))))
+
+-- the weight of v k in lane l after the five steps (a computed table)
+unfoldable pub down_coef : ℕ → ℕ → ℕ
+down_coef = cstep always (down_src 1) (cstep always (down_src 2) (cstep always (down_src 4)
+  (cstep always (down_src 8) (cstep always (down_src 16) (λ l k. cond (eqb k l) 1 0)))))
+
+down_reduce_is : (v : ℕ → ℕ) (l : ℕ) → down_reduce v l ≡
+  step always (down_src 1) (step always (down_src 2) (step always (down_src 4)
+    (step always (down_src 8) (step always (down_src 16) v)))) l
+unfolding down_reduce down_step shfl step always down_src
+down_reduce_is v l = refl
+
+-- every lane l < 32 ends holding Σ_k down_coef l k * v k (mod 2^32)
+pub down_reduce_lanes : (v : ℕ → ℕ) (l : ℕ) → l < 32 → down_reduce v l ≡ lin (down_coef l) v 32 % 4294967296
+unfolding down_coef
+down_reduce_lanes v l hl =
+  let x1 = step always (down_src 16) v in
+  let x2 = step always (down_src 8) x1 in
+  let x3 = step always (down_src 4) x2 in
+  let x4 = step always (down_src 2) x3 in
+  let c1 = cstep always (down_src 16) (λ l k. cond (eqb k l) 1 0) in
+  let c2 = cstep always (down_src 8) c1 in
+  let c3 = cstep always (down_src 4) c2 in
+  let c4 = cstep always (down_src 2) c3 in
+  let h1 = step_sound always (down_src 16) v (λ l k. cond (eqb k l) 1 0) v (down_src_lt 16) (unit_coef_ok v) in
+  let h2 = step_sound always (down_src 8) x1 c1 v (down_src_lt 8) h1 in
+  let h3 = step_sound always (down_src 4) x2 c2 v (down_src_lt 4) h2 in
+  let h4 = step_sound always (down_src 2) x3 c3 v (down_src_lt 2) h3 in
+  let h5 = step_sound always (down_src 1) x4 c4 v (down_src_lt 1) h4 l hl in
+  down_reduce_is v l ∙ sym (step_mod always (down_src 1) x4 l) ∙ h5
+
+down_coef0_ok : all_below 32 (λ k. eqb (down_coef 0 k) 1) ≡ true
+unfolding down_coef cstep always down_src shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+down_coef0_ok = refl
+
+-- lane 0 holds the whole warp's sum
+pub down_reduce_lane0 : (v : ℕ → ℕ) → down_reduce v 0 ≡ lane_sum v 32 % 4294967296
+down_reduce_lane0 v =
+  let fin : lin (down_coef 0) v 32 ≡ lin (λ k. 1) v 32 =
+    lin_ext (down_coef 0) (λ k. 1) v 32 (λ k hk. eqb_true _ _ (of_all_below 32 (λ k. eqb (down_coef 0 k) 1) down_coef0_ok k hk)) in
+  down_reduce_lanes v 0 omega ∙ ap (λ z. z % 4294967296) (fin ∙ lin_one v 32)
+
+-- what the other lanes hold: only lanes k ≥ l contribute to lane l, with total weight 32
+down_coef_shape_ok : all_below 32 (λ l. all_below 32 (λ k. cond (ltb k l) (eqb (down_coef l k) 0) true)
+    && eqb (lin (down_coef l) (λ k. 1) 32) 32) ≡ true
+unfolding down_coef cstep always down_src shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c lin
+down_coef_shape_ok = refl
+
+pub down_coef_shape : (l : ℕ) → l < 32 →
+  ((k : ℕ) → k < l → down_coef l k ≡ 0) × (lin (down_coef l) (λ k. 1) 32 ≡ 32)
+down_coef_shape l hl =
+  let s = and_split _ _ (of_all_below 32 (λ l. all_below 32 (λ k. cond (ltb k l) (eqb (down_coef l k) 0) true)
+            && eqb (lin (down_coef l) (λ k. 1) 32) 32) down_coef_shape_ok l hl) in
+  (λ k hk. eqb_true _ _ (cond_true_sel _ _ _ ((ltb-eq-true_iff k l).1 hk)
+      (of_all_below 32 (λ k. cond (ltb k l) (eqb (down_coef l k) 0) true) s.0 k omega)),
+   eqb_true _ _ s.1)
+
+-- Theorem 6. Kogge-Stone inclusive scan, CUDA:
+--   for (b = 1; b < 32; b *= 2) { y = __shfl_up_sync(FULL, x, b); if (pval) x += y; }
+unfoldable pub up_step : ℕ → (ℕ → ℕ) → ℕ → ℕ
+up_step b x l = (x l + cond (shfl_pval 0 l b (cuda_c 0 32)) (shfl 0 x l b (cuda_c 0 32)) 0) % 4294967296
+
+unfoldable pub ks_scan : (ℕ → ℕ) → ℕ → ℕ
+ks_scan v = up_step 16 (up_step 8 (up_step 4 (up_step 2 (up_step 1 v))))
+
+unfoldable pub ks_coef : ℕ → ℕ → ℕ
+ks_coef = cstep (up_gate 16) (up_src 16) (cstep (up_gate 8) (up_src 8) (cstep (up_gate 4) (up_src 4)
+  (cstep (up_gate 2) (up_src 2) (cstep (up_gate 1) (up_src 1) (λ l k. cond (eqb k l) 1 0)))))
+
+ks_coef_ok : all_below 32 (λ l. all_below 32 (λ k. eqb (ks_coef l k) (cond (leb k l) 1 0))) ≡ true
+unfolding ks_coef cstep up_gate up_src shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+ks_coef_ok = refl
+
+ks_scan_is : (v : ℕ → ℕ) (l : ℕ) → ks_scan v l ≡
+  step (up_gate 16) (up_src 16) (step (up_gate 8) (up_src 8) (step (up_gate 4) (up_src 4)
+    (step (up_gate 2) (up_src 2) (step (up_gate 1) (up_src 1) v)))) l
+unfolding ks_scan up_step shfl step up_gate up_src
+ks_scan_is v l = refl
+
+pub fsum_prefix_low : (l : ℕ) (v : ℕ → ℕ) (n : ℕ) → n ≤ suc l → fsum (λ k. leb k l) v n ≡ lane_sum v n
+unfolding fsum lane_sum
+fsum_prefix_low l v zero h = refl
+fsum_prefix_low l v (suc n) h =
+  rw ((leb-eq-true_iff n l).1 (omega)) (omega (fsum_prefix_low l v n omega))
+
+pub lane_sum_suc : (v : ℕ → ℕ) (n : ℕ) → lane_sum v (suc n) ≡ lane_sum v n + v n
+unfolding lane_sum
+lane_sum_suc v n = refl
+
+pub fsum_prefix : (l : ℕ) (v : ℕ → ℕ) (n : ℕ) → l < n → fsum (λ k. leb k l) v n ≡ lane_sum v (suc l)
+unfolding fsum
+fsum_prefix l v zero h = absurd omega
+fsum_prefix l v (suc n) h =
+  let cases : (l < n) ⊎ (l ≡ n) = omega in
+  elim cases [
+    inl lt ↦ rw ((leb-eq-false_iff n l).1 lt) (omega (fsum_prefix l v n lt))
+  | inr eq ↦
+      let f2 : lane_sum v (suc l) ≡ lane_sum v (suc n) = ap (λ m. lane_sum v (suc m)) eq in
+      let f3 : lane_sum v (suc n) ≡ lane_sum v n + v n = lane_sum_suc v n in
+      rw ((leb-eq-true_iff n l).1 (omega)) (omega (fsum_prefix_low l v n omega, f2, f3)) ]
+
+pub ks_scan_prefix : (v : ℕ → ℕ) (l : ℕ) → l < 32 → ks_scan v l ≡ lane_sum v (suc l) % 4294967296
+unfolding ks_coef
+ks_scan_prefix v l hl =
+  let x1 = step (up_gate 1) (up_src 1) v in
+  let x2 = step (up_gate 2) (up_src 2) x1 in
+  let x3 = step (up_gate 4) (up_src 4) x2 in
+  let x4 = step (up_gate 8) (up_src 8) x3 in
+  let c1 = cstep (up_gate 1) (up_src 1) (λ l k. cond (eqb k l) 1 0) in
+  let c2 = cstep (up_gate 2) (up_src 2) c1 in
+  let c3 = cstep (up_gate 4) (up_src 4) c2 in
+  let c4 = cstep (up_gate 8) (up_src 8) c3 in
+  let h1 = step_sound (up_gate 1) (up_src 1) v (λ l k. cond (eqb k l) 1 0) v (up_src_lt 1) (unit_coef_ok v) in
+  let h2 = step_sound (up_gate 2) (up_src 2) x1 c1 v (up_src_lt 2) h1 in
+  let h3 = step_sound (up_gate 4) (up_src 4) x2 c2 v (up_src_lt 4) h2 in
+  let h4 = step_sound (up_gate 8) (up_src 8) x3 c3 v (up_src_lt 8) h3 in
+  let h5 = step_sound (up_gate 16) (up_src 16) x4 c4 v (up_src_lt 16) h4 l hl in
+  let fin : lin (ks_coef l) v 32 ≡ lin (λ k. cond (leb k l) 1 0) v 32 =
+    lin_ext (ks_coef l) (λ k. cond (leb k l) 1 0) v 32
+      (λ k hk. eqb_true _ _ (of_all_below2 32 32 (λ l k. eqb (ks_coef l k) (cond (leb k l) 1 0)) ks_coef_ok l k hl hk)) in
+  ks_scan_is v l ∙ sym (step_mod (up_gate 16) (up_src 16) x4 l) ∙ h5
+    ∙ ap (λ z. z % 4294967296) (fin ∙ lin_ind (λ k. leb k l) v 32 ∙ fsum_prefix l v 32 hl)
+
+-- ---------------------------------------------------------------------------------------------
+-- Votes, ballot, popc and match over the 32 lanes. A 32-bit word x gives lane l the flag test_bit x l
+-- (bit l, (x / 2^l) % 2 = 1). `active` is the set of active lanes in membermask.
+
+pub cond_tf : (b : Bool) → cond b true false ≡ b
+cond_tf true = refl
+cond_tf false = refl
+
+pub cond_ff : (b : Bool) → cond b false false ≡ false
+cond_ff true = refl
+cond_ff false = refl
+
+pub cond_le : (b : Bool) (x : ℕ) → cond b x 0 ≤ x
+cond_le true x = omega
+cond_le false x = omega
+
+-- the word whose bit i is f i, for i < n
+unfoldable pub mask_upto : (ℕ → Bool) → ℕ → ℕ
+mask_upto f zero = 0
+mask_upto f (suc n) = cond (f n) 1 0 * 2 ^ n + mask_upto f n
+
+pub mask_upto_lt : (f : ℕ → Bool) (n : ℕ) → mask_upto f n < 2 ^ n
+unfolding mask_upto
+mask_upto_lt f zero = omega
+mask_upto_lt f (suc n) = omega (mask_upto_lt f n, cond_mul (f n) (2 ^ n), cond_le (f n) (2 ^ n), pow-suc 2 n)
+
+mask_high : (f : ℕ → Bool) (n i : ℕ) → n ≤ i → cond (f n) (eqb (i - n) 0) false ≡ (ltb i (suc n) && f i)
+mask_high f n i h =
+  let c2 : (i ≡ n) ⊎ (n < i) = omega in
+  elim c2 [
+    inl e ↦ rw ((eqb-eq-true_iff (i - n) 0).1 omega, (ltb-eq-true_iff i (suc n)).1 omega) (cond_tf (f n) ∙ ap f (sym e))
+  | inr g ↦ rw ((eqb-eq-false_iff (i - n) 0).1 (λ q. omega), (ltb-eq-false_iff i (suc n)).1 omega) (cond_ff (f n)) ]
+
+pub test_bit_mask : (f : ℕ → Bool) (n i : ℕ) → test_bit (mask_upto f n) i ≡ (ltb i n && f i)
+unfolding mask_upto
+test_bit_mask f zero i = zero-test_bit i ∙ sym (ap (λ z. z && f i) ((ltb-eq-false_iff i 0).1 omega))
+test_bit_mask f (suc n) i =
+  let cases : (i < n) ⊎ (n ≤ i) = omega in
+  elim cases [
+    inl h ↦ test_bit-mul-two-pow-add_of_lt n (cond (f n) 1 0) (mask_upto f n) i h ∙ test_bit_mask f n i
+             ∙ ap (λ z. z && f i) ((ltb-eq-true_iff i n).1 h ∙ sym ((ltb-eq-true_iff i (suc n)).1 omega))
+  | inr h ↦ test_bit-mul-two-pow-add_of_le n (cond (f n) 1 0) (mask_upto f n) i (mask_upto_lt f n) h
+             ∙ test_bit-cond (f n) 1 0 (i - n) ∙ rw (one-test_bit (i - n), zero-test_bit (i - n)) (mask_high f n i h) ]
+
+-- vote.ballot.sync.b32 (CUDA __ballot_sync): bit l is set iff lane l < 32 is active and its predicate is true
+unfoldable pub ballot : ℕ → ℕ → ℕ
+ballot active pred = mask_upto (λ l. test_bit active l && test_bit pred l) 32
+
+pub ballot_bit : (a p l : ℕ) → test_bit (ballot a p) l ≡ (ltb l 32 && (test_bit a l && test_bit p l))
+unfolding ballot
+ballot_bit a p l = test_bit_mask (λ l. test_bit a l && test_bit p l) 32 l
+
+-- Theorem 7a: as words, ballot active pred = (active & pred) mod 2^32
+pub ballot_and : (a p : ℕ) → ballot a p ≡ bit_and a p % 4294967296
+ballot_and a p = eq_of_test_bit-eq (ballot a p) (bit_and a p % 4294967296) (λ i.
+   ballot_bit a p i ∙ sym (test_bit-mod-two-pow 32 (bit_and a p) i ∙ ap (λ z. ltb i 32 && z) (test_bit-bit_and a p i)))
+
+pub ballot_word : (a p : ℕ) → a < 4294967296 → ballot a p ≡ bit_and a p
+ballot_word a p h = ballot_and a p ∙ omega (bit_and-le_left a p)
+
+-- some i < n has f i
+unfoldable pub any_upto : (ℕ → Bool) → ℕ → Bool
+any_upto f zero = false
+any_upto f (suc n) = f n || any_upto f n
+
+-- the number of i < n with f i
+unfoldable pub count_upto : (ℕ → Bool) → ℕ → ℕ
+count_upto f zero = 0
+count_upto f (suc n) = count_upto f n + cond (f n) 1 0
+
+-- a mask is 0 iff no bit is set
+pub mask_zero_iff : (f : ℕ → Bool) (n : ℕ) → eqb (mask_upto f n) 0 ≡ not (any_upto f n)
+unfolding mask_upto any_upto
+mask_zero_iff f zero = refl
+mask_zero_iff f (suc n) = go (f n) refl (mask_zero_iff f n)
+  where
+    go : (z : Bool) → f n ≡ z → eqb (mask_upto f n) 0 ≡ not (any_upto f n) →
+         eqb (mask_upto f (suc n)) 0 ≡ not (any_upto f (suc n))
+    go true e ih = rw e ((eqb-eq-false_iff (1 * 2 ^ n + mask_upto f n) 0).1 (λ q. omega (two-pow-pos n)))
+    go false e ih =
+      let z0 : 0 * 2 ^ n + mask_upto f n ≡ mask_upto f n = omega in
+      rw e (ap (λ m. eqb m 0) z0 ∙ ih)
+
+pub bool_ext : (a b : Bool) → (a ≡ true → b ≡ true) → (b ≡ true → a ≡ true) → a ≡ b
+bool_ext true true f g = refl
+bool_ext true false f g = absurd (false≢true (f refl))
+bool_ext false true f g = absurd (false≢true (g refl))
+bool_ext false false f g = refl
+
+pub eqb_comm : (x y : ℕ) → eqb x y ≡ eqb y x
+eqb_comm x y = bool_ext (eqb x y) (eqb y x)
+  (λ e. (eqb-eq-true_iff y x).1 (sym ((eqb-eq-true_iff x y).0 e)))
+  (λ e. (eqb-eq-true_iff x y).1 (sym ((eqb-eq-true_iff y x).0 e)))
+
+pub eqb_shift : (a x y : ℕ) → eqb (a + x) (a + y) ≡ eqb x y
+eqb_shift a x y = bool_ext (eqb (a + x) (a + y)) (eqb x y)
+  (λ e. (eqb-eq-true_iff x y).1 (omega ((eqb-eq-true_iff (a + x) (a + y)).0 e)))
+  (λ e. (eqb-eq-true_iff (a + x) (a + y)).1 (omega ((eqb-eq-true_iff x y).0 e)))
+
+-- two masks are equal iff no bit differs
+pub mask_eq_iff : (f g : ℕ → Bool) (n : ℕ) →
+    eqb (mask_upto f n) (mask_upto g n) ≡ not (any_upto (λ i. not (beq (f i) (g i))) n)
+unfolding mask_upto any_upto
+mask_eq_iff f g zero = refl
+mask_eq_iff f g (suc n) = go (f n) (g n) refl refl (mask_eq_iff f g n) (mask_upto_lt f n) (mask_upto_lt g n)
+  where
+    go : (x y : Bool) → f n ≡ x → g n ≡ y →
+         eqb (mask_upto f n) (mask_upto g n) ≡ not (any_upto (λ i. not (beq (f i) (g i))) n) →
+         mask_upto f n < 2 ^ n → mask_upto g n < 2 ^ n →
+         eqb (mask_upto f (suc n)) (mask_upto g (suc n)) ≡ not (any_upto (λ i. not (beq (f i) (g i))) (suc n))
+    go true true ef eg ih lf lg = rw (ef, eg) (eqb_shift (1 * 2 ^ n) (mask_upto f n) (mask_upto g n) ∙ ih)
+    go true false ef eg ih lf lg =
+      rw (ef, eg) ((eqb-eq-false_iff (1 * 2 ^ n + mask_upto f n) (0 * 2 ^ n + mask_upto g n)).1 (λ q. omega))
+    go false true ef eg ih lf lg =
+      rw (ef, eg) ((eqb-eq-false_iff (0 * 2 ^ n + mask_upto f n) (1 * 2 ^ n + mask_upto g n)).1 (λ q. omega))
+    go false false ef eg ih lf lg = rw (ef, eg) (eqb_shift (0 * 2 ^ n) (mask_upto f n) (mask_upto g n) ∙ ih)
+
+-- a word's own low 32 bits as a mask
+pub mask_self : (x n : ℕ) → mask_upto (test_bit x) n ≡ x % 2 ^ n
+mask_self x n = eq_of_test_bit-eq (mask_upto (test_bit x) n) (x % 2 ^ n) (λ i.
+  test_bit_mask (test_bit x) n i ∙ sym (test_bit-mod-two-pow n x i))
+
+pub differ_and : (x y : Bool) → not (beq (x && y) x) ≡ (x && not y)
+differ_and true true = refl
+differ_and true false = refl
+differ_and false true = refl
+differ_and false false = refl
+
+-- vote.any / vote.all / vote.uni over the active lanes
+unfoldable pub vote_any : ℕ → ℕ → Bool
+vote_any a p = any_upto (λ l. test_bit a l && test_bit p l) 32
+
+unfoldable pub vote_all : ℕ → ℕ → Bool
+vote_all a p = not (any_upto (λ l. test_bit a l && not (test_bit p l)) 32)
+
+unfoldable pub vote_uni : ℕ → ℕ → Bool
+vote_uni a p = not (vote_any a p) || vote_all a p
+
+-- Theorem 7b: any iff ballot ≠ 0
+pub vote_any_ballot : (a p : ℕ) → vote_any a p ≡ not (eqb (ballot a p) 0)
+unfolding vote_any ballot
+vote_any_ballot a p =
+  sym (ap not (mask_zero_iff (λ l. test_bit a l && test_bit p l) 32)
+       ∙ not-not (any_upto (λ l. test_bit a l && test_bit p l) 32))
+
+-- Theorem 7c: all iff ballot = active (the active lanes of the word: a mod 2^32)
+pub vote_all_ballot : (a p : ℕ) → vote_all a p ≡ eqb (ballot a p) (a % 4294967296)
+unfolding vote_all ballot
+vote_all_ballot a p =
+  let m : a % 4294967296 ≡ mask_upto (test_bit a) 32 = sym (mask_self a 32) in
+  let d : (λ i. not (beq (test_bit a i && test_bit p i) (test_bit a i))) ≡ (λ i. test_bit a i && not (test_bit p i)) =
+    fun_ext (λ i. differ_and (test_bit a i) (test_bit p i)) in
+  sym (ap (λ y. eqb (mask_upto (λ l. test_bit a l && test_bit p l) 32) y) m
+       ∙ mask_eq_iff (λ l. test_bit a l && test_bit p l) (test_bit a) 32
+       ∙ ap (λ h. not (any_upto h 32)) d)
+
+-- Theorem 7d: uni iff ballot = 0 or ballot = active
+pub vote_uni_ballot : (a p : ℕ) → vote_uni a p ≡ (eqb (ballot a p) 0 || eqb (ballot a p) (a % 4294967296))
+unfolding vote_uni
+vote_uni_ballot a p =
+  ap (λ t. not t || vote_all a p) (vote_any_ballot a p)
+  ∙ ap (λ t. t || vote_all a p) (not-not (eqb (ballot a p) 0))
+  ∙ ap (λ t. eqb (ballot a p) 0 || t) (vote_all_ballot a p)
+
+-- popc.b32: Σ_{k<32} (x / 2^k) % 2
+unfoldable pub popc_upto : ℕ → ℕ → ℕ
+popc_upto x zero = 0
+popc_upto x (suc n) = popc_upto x n + x / 2 ^ n % 2
+
+unfoldable pub popc : ℕ → ℕ
+popc x = popc_upto x 32
+
+pub bit01 : (m : ℕ) → m < 2 → m ≡ cond (eqb m 1) 1 0
+bit01 m h =
+  let c : (m ≡ 0) ⊎ (m ≡ 1) = omega in
+  elim c [ inl e ↦ rw e refl | inr e ↦ rw e refl ]
+
+pub bit_as_cond : (x n : ℕ) → x / 2 ^ n % 2 ≡ cond (test_bit x n) 1 0
+bit_as_cond x n = bit01 (x / 2 ^ n % 2) omega ∙ ap (λ t. cond t 1 0) (sym (test_bit_def x n))
+
+pub popc_count : (x n : ℕ) → popc_upto x n ≡ count_upto (test_bit x) n
+unfolding popc_upto count_upto
+popc_count x zero = refl
+popc_count x (suc n) = omega (popc_count x n, bit_as_cond x n)
+
+pub count_ext : (f g : ℕ → Bool) (n : ℕ) → ((i : ℕ) → i < n → f i ≡ g i) → count_upto f n ≡ count_upto g n
+unfolding count_upto
+count_ext f g zero h = refl
+count_ext f g (suc n) h = omega (count_ext f g n (λ i hi. h i omega), ap {B = ℕ} (λ t. cond t 1 0) (h n omega))
+
+pub count_le : (f : ℕ → Bool) (n : ℕ) → count_upto f n ≤ n
+unfolding count_upto
+count_le f zero = omega
+count_le f (suc n) = omega (count_le f n, cond_le (f n) 1)
+
+-- Theorem 7e: popc(ballot) is the number of active lanes whose predicate is true, and popc ≤ 32
+pub popc_ballot : (a p : ℕ) → popc (ballot a p) ≡ count_upto (λ l. test_bit a l && test_bit p l) 32
+unfolding popc
+popc_ballot a p = popc_count (ballot a p) 32
+  ∙ count_ext (test_bit (ballot a p)) (λ l. test_bit a l && test_bit p l) 32
+      (λ i h. ballot_bit a p i ∙ ap (λ t. t && (test_bit a i && test_bit p i)) ((ltb-eq-true_iff i 32).1 h))
+
+pub popc_le : (x : ℕ) → popc x ≤ 32
+unfolding popc
+popc_le x = omega (popc_count x 32, count_le (test_bit x) 32)
+
+pub any_false : (f : ℕ → Bool) (n : ℕ) → ((i : ℕ) → i < n → f i ≡ false) → any_upto f n ≡ false
+unfolding any_upto
+any_false f zero h = refl
+any_false f (suc n) h = rw (h n omega, any_false f n (λ i hi. h i omega)) refl
+
+pub any_true : (f : ℕ → Bool) (n i : ℕ) → i < n → f i ≡ true → any_upto f n ≡ true
+unfolding any_upto
+any_true f zero i h e = absurd omega
+any_true f (suc n) i h e =
+  let c : (i < n) ⊎ (i ≡ n) = omega in
+  elim c [
+    inl lt ↦ ap (λ t. f n || t) (any_true f n i lt e) ∙ or_true_r (f n)
+  | inr eq ↦ ap (λ t. t || any_upto f n) (ap f (sym eq) ∙ e) ]
+  where
+    or_true_r : (b : Bool) → (b || true) ≡ true
+    or_true_r true = refl
+    or_true_r false = refl
+
+-- match.any.sync.b32: the mask of active lanes k whose value equals lane l's value
+unfoldable pub match_any : (ℕ → ℕ) → ℕ → ℕ → ℕ
+match_any v active l = mask_upto (λ k. test_bit active k && eqb (v k) (v l)) 32
+
+-- match.all.sync.b32: the active mask if every active lane holds lane l's value, else 0
+unfoldable pub match_all : (ℕ → ℕ) → ℕ → ℕ → ℕ
+match_all v active l = cond (any_upto (λ k. test_bit active k && not (eqb (v k) (v l))) 32) 0 (active % 4294967296)
+
+pub match_any_bit : (v : ℕ → ℕ) (a l k : ℕ) →
+    test_bit (match_any v a l) k ≡ (ltb k 32 && (test_bit a k && eqb (v k) (v l)))
+unfolding match_any
+match_any_bit v a l k = test_bit_mask (λ k. test_bit a k && eqb (v k) (v l)) 32 k
+
+-- Theorem 8a: an active lane is in its own match set
+pub match_any_self : (v : ℕ → ℕ) (a l : ℕ) → l < 32 → test_bit a l ≡ true → test_bit (match_any v a l) l ≡ true
+match_any_self v a l h e =
+  rw (match_any_bit v a l l, (ltb-eq-true_iff l 32).1 h, e, (eqb-eq-true_iff (v l) (v l)).1 refl) refl
+
+-- Theorem 8b: for active lanes k and l, k is in match(l) iff l is in match(k)
+pub match_any_symm : (v : ℕ → ℕ) (a l k : ℕ) → l < 32 → k < 32 → test_bit a l ≡ true → test_bit a k ≡ true →
+    test_bit (match_any v a l) k ≡ test_bit (match_any v a k) l
+match_any_symm v a l k hl hk el ek =
+  rw (match_any_bit v a l k, match_any_bit v a k l, (ltb-eq-true_iff l 32).1 hl, (ltb-eq-true_iff k 32).1 hk, el, ek)
+    (eqb_comm (v k) (v l))
+
+-- Theorem 8c: matching is transitive
+pub match_any_trans : (v : ℕ → ℕ) (a l k m : ℕ) → test_bit (match_any v a l) k ≡ true →
+    test_bit (match_any v a k) m ≡ true → test_bit (match_any v a l) m ≡ true
+match_any_trans v a l k m hk hm =
+  let s1 = and_split _ _ (sym (match_any_bit v a l k) ∙ hk) in
+  let s2 = and_split _ _ s1.1 in
+  let t1 = and_split _ _ (sym (match_any_bit v a k m) ∙ hm) in
+  let t2 = and_split _ _ t1.1 in
+  let vk : v k ≡ v l = eqb_true _ _ s2.1 in
+  let vm : v m ≡ v k = eqb_true _ _ t2.1 in
+  rw (match_any_bit v a l m, t1.0, t2.0, (eqb-eq-true_iff (v m) (v l)).1 (vm ∙ vk)) refl
+
+pub cond_not : (b : Bool) (x y : ℕ) → cond (not b) x y ≡ cond b y x
+cond_not true x y = refl
+cond_not false x y = refl
+
+-- Theorem 8d: match.all is the active mask exactly when match.any(l) is the whole active mask, else 0
+pub match_all_any : (v : ℕ → ℕ) (a l : ℕ) →
+    match_all v a l ≡ cond (eqb (match_any v a l) (a % 4294967296)) (a % 4294967296) 0
+unfolding match_all match_any
+match_all_any v a l =
+  let m : a % 4294967296 ≡ mask_upto (test_bit a) 32 = sym (mask_self a 32) in
+  let d : (λ i. not (beq (test_bit a i && eqb (v i) (v l)) (test_bit a i))) ≡ (λ i. test_bit a i && not (eqb (v i) (v l))) =
+    fun_ext (λ i. differ_and (test_bit a i) (eqb (v i) (v l))) in
+  let q : eqb (mask_upto (λ k. test_bit a k && eqb (v k) (v l)) 32) (a % 4294967296)
+          ≡ not (any_upto (λ k. test_bit a k && not (eqb (v k) (v l))) 32) =
+    ap (λ y. eqb (mask_upto (λ k. test_bit a k && eqb (v k) (v l)) 32) y) m
+    ∙ mask_eq_iff (λ k. test_bit a k && eqb (v k) (v l)) (test_bit a) 32
+    ∙ ap (λ h. not (any_upto h 32)) d in
+  sym (ap (λ t. cond t (a % 4294967296) 0) q ∙ cond_not (any_upto (λ k. test_bit a k && not (eqb (v k) (v l))) 32) (a % 4294967296) 0)
+
+pub match_all_agree : (v : ℕ → ℕ) (a l : ℕ) → ((k : ℕ) → k < 32 → test_bit a k ≡ true → v k ≡ v l) →
+    match_all v a l ≡ a % 4294967296
+unfolding match_all
+match_all_agree v a l h =
+  rw (any_false (λ k. test_bit a k && not (eqb (v k) (v l))) 32 (λ k hk. go k (test_bit a k) refl hk)) refl
+  where
+    go : (k : ℕ) → (z : Bool) → test_bit a k ≡ z → k < 32 → (test_bit a k && not (eqb (v k) (v l))) ≡ false
+    go k true e hk = rw (e, (eqb-eq-true_iff (v k) (v l)).1 (h k hk e)) refl
+    go k false e hk = rw e refl
+
+pub match_all_differ : (v : ℕ → ℕ) (a l k : ℕ) → k < 32 → test_bit a k ≡ true → (v k ≡ v l → ⊥) →
+    match_all v a l ≡ 0
+unfolding match_all
+match_all_differ v a l k hk ek ne =
+  rw (any_true (λ k. test_bit a k && not (eqb (v k) (v l))) 32 k hk (rw (ek, (eqb-eq-false_iff (v k) (v l)).1 ne) refl)) refl
+
+-- ---------------------------------------------------------------------------------------------
+-- What the C-ABI oracle returns (gpu_mm_warp_*), stated over the model above.
+
+-- the packed source result j | (pval << 5); since j < 32 the or is a sum
+unfoldable pub shfl_pack : ℕ → ℕ → ℕ → ℕ → ℕ
+shfl_pack mode lane b c = shfl_j mode lane b c + cond (shfl_pval mode lane b c) 32 0
+
+pub shfl_pack_decode : (mode lane b c : ℕ) → lane < 32 →
+   (shfl_pack mode lane b c % 32 ≡ shfl_j mode lane b c) × (shfl_pack mode lane b c / 32 ≡ cond (shfl_pval mode lane b c) 1 0)
+unfolding shfl_pack
+shfl_pack_decode mode lane b c h =
+  let lt = (shfl_src_lane_lt mode lane b c h).0 in
+  elim (cond_cases (shfl_pval mode lane b c) 32 0) [
+    inl t ↦ rw (t.1, t.0) (omega, omega)
+  | inr t ↦ rw (t.1, t.0) (omega, omega) ]
+
+-- j | 32 = j + 32 for a lane j
+pub or32 : (j : ℕ) → j < 32 → bit_or j 32 ≡ j + 32
+or32 j h = eq_of_all_below 32 (λ j. bit_or j 32) (λ j. j + 32) refl j h
+
+pub popc_upto_step : (x i : ℕ) → popc_upto x (i + 1) ≡ popc_upto x i + x / 2 ^ i % 2
+unfolding popc_upto
+popc_upto_step x i =
+  let e : i + 1 ≡ suc i = omega in
+  ap (popc_upto x) e
+
+-- the export's packed result from its decoded parts
+pub pack_true : (mode lane b c : ℕ) → lane < 32 → shfl_pval mode lane b c ≡ true →
+    shfl_pack mode lane b c ≡ bit_or (raw_j mode lane (b % 32) (c / 256 % 32)) 32
+unfolding shfl_pack shfl_j
+pack_true mode lane b c h e =
+  let lt : raw_j mode lane (b % 32) (c / 256 % 32) < 32 =
+    raw_j_lt mode lane (b % 32) (c % 32) (c / 256 % 32) h omega (unfold shfl_pval in e) in
+  rw e (sym (or32 (raw_j mode lane (b % 32) (c / 256 % 32)) lt))
+
+pub pack_false : (mode lane b c : ℕ) → shfl_pval mode lane b c ≡ false → shfl_pack mode lane b c ≡ lane
+unfolding shfl_pack shfl_j
+pack_false mode lane b c e = rw e omega
+
+pub pack_parts : (mode lane b c m l bv cv seg j : ℕ) (p : Bool) →
+    m ≡ mode % 4 → l ≡ lane % 32 → bv ≡ b % 32 → cv ≡ c % 32 → seg ≡ c / 256 % 32 →
+    j ≡ raw_j m l bv seg → p ≡ raw_p m l bv cv seg →
+    cond p (bit_or j 32) l ≡ shfl_pack (mode % 4) (lane % 32) b c
+pack_parts mode lane b c m l bv cv seg j p em el eb ec es ej ep =
+  let pv : p ≡ shfl_pval (mode % 4) (lane % 32) b c =
+    ep ∙ rw (em, el, eb, ec, es) (unfold shfl_pval in refl) in
+  elim (cond_cases p (bit_or j 32) l) [
+    inl t ↦ t.1 ∙ ap (λ z. bit_or z 32) (ej ∙ rw (em, el, eb, es) refl)
+            ∙ sym (pack_true (mode % 4) (lane % 32) b c omega (sym pv ∙ t.0))
+  | inr t ↦ t.1 ∙ el ∙ sym (pack_false (mode % 4) (lane % 32) b c (sym pv ∙ t.0)) ]
+
+-- vote results of 32-bit words from (active & pred)
+pub vote_any_word : (a p r : ℕ) → a < 4294967296 →
+    (((bit_and a p ≡ 0) → ⊥) × (r ≡ 1)) ⊎ ((bit_and a p ≡ 0) × (r ≡ 0)) → r ≡ cond (vote_any a p) 1 0
+vote_any_word a p r ha br =
+  let e : vote_any a p ≡ not (eqb (bit_and a p) 0) = vote_any_ballot a p ∙ ap (λ t. not (eqb t 0)) (ballot_word a p ha) in
+  rw e (elim br [
+    inl t ↦ rw ((eqb-eq-false_iff (bit_and a p) 0).1 t.0) t.1
+  | inr t ↦ rw ((eqb-eq-true_iff (bit_and a p) 0).1 t.0) t.1 ])
+
+pub vote_all_word : (a p r : ℕ) → a < 4294967296 →
+    ((bit_and a p ≡ a) × (r ≡ 1)) ⊎ (((bit_and a p ≡ a) → ⊥) × (r ≡ 0)) → r ≡ cond (vote_all a p) 1 0
+vote_all_word a p r ha br =
+  let m : a % 4294967296 ≡ a = omega in
+  let e : vote_all a p ≡ eqb (bit_and a p) a = vote_all_ballot a p ∙ ap (λ t. eqb t (a % 4294967296)) (ballot_word a p ha) ∙ ap (λ t. eqb (bit_and a p) t) m in
+  rw e (elim br [
+    inl t ↦ rw ((eqb-eq-true_iff (bit_and a p) a).1 t.0) t.1
+  | inr t ↦ rw ((eqb-eq-false_iff (bit_and a p) a).1 t.0) t.1 ])
+
+pub vote_uni_word : (a p bal r : ℕ) → a < 4294967296 → bal ≡ bit_and a p →
+    ((bal ≡ 0) × (r ≡ 1)) ⊎ (((bal ≡ 0) → ⊥) × (((bal ≡ a) × (r ≡ 1)) ⊎ (((bal ≡ a) → ⊥) × (r ≡ 0)))) →
+    r ≡ cond (vote_uni a p) 1 0
+vote_uni_word a p bal r ha eb br =
+  let m : a % 4294967296 ≡ a = omega in
+  let e : vote_uni a p ≡ (eqb bal 0 || eqb bal a) =
+    vote_uni_ballot a p ∙ ap (λ t. eqb t 0 || eqb t (a % 4294967296)) (ballot_word a p ha ∙ sym eb)
+    ∙ ap (λ t. eqb bal 0 || eqb bal t) m in
+  rw e (elim br [
+    inl t ↦ rw ((eqb-eq-true_iff bal 0).1 t.0) t.1
+  | inr t ↦ rw ((eqb-eq-false_iff bal 0).1 t.0) (elim t.1 [
+        inl u ↦ rw ((eqb-eq-true_iff bal a).1 u.0) u.1
+      | inr u ↦ rw ((eqb-eq-false_iff bal a).1 u.0) u.1 ]) ])
+
+pub cuda_c_word : (mode width s r : ℕ) →
+    (((width < 32) × (s ≡ 32 - width)) ⊎ ((32 ≤ width) × (s ≡ 0))) →
+    (((mode % 4 ≡ 0) × (r ≡ s * 256)) ⊎ (((mode % 4 ≡ 0) → ⊥) × (r ≡ s * 256 + 31))) →
+    r ≡ cuda_c (mode % 4) width
+unfolding cuda_c
+cuda_c_word mode width s r bs br =
+  let es : s ≡ 32 - width = elim bs [ inl t ↦ t.1 | inr t ↦ omega (t.1) ] in
+  elim br [
+    inl t ↦ rw ((eqb-eq-true_iff (mode % 4) 0).1 t.0) (omega (t.1, es))
+  | inr t ↦ rw ((eqb-eq-false_iff (mode % 4) 0).1 t.0) (omega (t.1, es)) ]
+
+pub raw_j_word : (m l bv seg r : ℕ) →
+  ((m ≡ 0) × (((bv ≤ l) × (r ≡ l - bv)) ⊎ ((l < bv) × (r ≡ 0)))) ⊎
+  (((m ≡ 0) → ⊥) × (((m ≡ 1) × (r ≡ l + bv)) ⊎ (((m ≡ 1) → ⊥) × (((m ≡ 2) × (r ≡ bit_xor l bv)) ⊎
+     (((m ≡ 2) → ⊥) × (r ≡ bit_or (bit_and l seg) (bit_and bv (bit_xor seg 31))))))))
+  → r ≡ raw_j m l bv seg
+unfolding raw_j min_lane not5
+raw_j_word m l bv seg r br = elim br [
+    inl t ↦ rw ((eqb-eq-true_iff m 0).1 t.0) (elim t.1 [ inl u ↦ u.1 | inr u ↦ omega (u.1) ])
+  | inr t ↦ rw ((eqb-eq-false_iff m 0).1 t.0) (elim t.1 [
+        inl u ↦ rw ((eqb-eq-true_iff m 1).1 u.0) u.1
+      | inr u ↦ rw ((eqb-eq-false_iff m 1).1 u.0) (elim u.1 [
+            inl w ↦ rw ((eqb-eq-true_iff m 2).1 w.0) w.1
+          | inr w ↦ rw ((eqb-eq-false_iff m 2).1 w.0) w.1 ]) ]) ]
+
+pub raw_p_word : (m l bv cv seg mx : ℕ) (r : Bool) → mx ≡ bit_or (bit_and l seg) (bit_and cv (bit_xor seg 31)) →
+  ((m ≡ 0) × (((bv ≤ l) × (r ≡ leb mx (l - bv))) ⊎ ((l < bv) × (r ≡ false)))) ⊎
+  (((m ≡ 0) → ⊥) × ((j : ℕ) × (j ≡ raw_j m l bv seg) × (r ≡ leb j mx)))
+  → r ≡ raw_p m l bv cv seg
+unfolding raw_p max_lane min_lane not5
+raw_p_word m l bv cv seg mx r em br = elim br [
+    inl t ↦ rw ((eqb-eq-true_iff m 0).1 t.0, sym em) (elim t.1 [
+        inl u ↦ u.1 ∙ bool_ext (leb mx (l - bv)) (leb (bv + mx) l)
+                  (λ e. (leb-eq-true_iff (bv + mx) l).1 (omega ((leb-eq-true_iff mx (l - bv)).0 e)))
+                  (λ e. (leb-eq-true_iff mx (l - bv)).1 (omega ((leb-eq-true_iff (bv + mx) l).0 e)))
+      | inr u ↦ u.1 ∙ sym ((leb-eq-false_iff (bv + mx) l).1 (omega)) ])
+  | inr t ↦ rw ((eqb-eq-false_iff m 0).1 t.0, sym em) (t.1.2 ∙ ap (λ z. leb z mx) t.1.1) ]
+
+pub popc_upto_zero : (x : ℕ) → popc_upto x 0 ≡ 0
+unfolding popc_upto
+popc_upto_zero x = refl
+
+pub popc_def : (x : ℕ) → popc x ≡ popc_upto x 32
+unfolding popc
+popc_def x = refl
+
+-- ---------------------------------------------------------------------------------------------
+-- Theorem 9 (segmented collectives for every CUDA width w = 2 ^ k, k ≤ 5, with CUDA's c).
+
+-- run the steps of a list of offsets; gate and source depend on the offset
+unfoldable pub run : (ℕ → ℕ → Bool) → (ℕ → ℕ → ℕ) → List ℕ → (ℕ → ℕ) → ℕ → ℕ
+run g s [] x = x
+run g s (b ∷ bs) x = run g s bs (step (g b) (s b) x)
+
+unfoldable pub crun : (ℕ → ℕ → Bool) → (ℕ → ℕ → ℕ) → List ℕ → (ℕ → ℕ → ℕ) → ℕ → ℕ → ℕ
+crun g s [] C = C
+crun g s (b ∷ bs) C = crun g s bs (cstep (g b) (s b) C)
+
+pub run_sound : (g : ℕ → ℕ → Bool) (s : ℕ → ℕ → ℕ) (bs : List ℕ) (x : ℕ → ℕ) (C : ℕ → ℕ → ℕ) (v : ℕ → ℕ) →
+   ((b l : ℕ) → l < 32 → s b l < 32) →
+   ((l : ℕ) → l < 32 → x l % 4294967296 ≡ lin (C l) v 32 % 4294967296) →
+   (l : ℕ) → l < 32 → run g s bs x l % 4294967296 ≡ lin (crun g s bs C l) v 32 % 4294967296
+unfolding run crun
+run_sound g s [] x C v hs hx = hx
+run_sound g s (b ∷ bs) x C v hs hx =
+  run_sound g s bs (step (g b) (s b) x) (cstep (g b) (s b) C) v hs (step_sound (g b) (s b) x C v (hs b) hx)
+
+-- offsets w/2, ..., 2, 1 and 1, 2, ..., w/2 for w = 2 ^ k
+unfoldable pub halves : ℕ → List ℕ
+halves zero = []
+halves (suc k) = 2 ^ k ∷ halves k
+
+unfoldable pub doubles : ℕ → List ℕ
+doubles zero = []
+doubles (suc k) = doubles k ++ (2 ^ k ∷ [])
+
+unfoldable pub all_gate : ℕ → ℕ → Bool
+all_gate b l = true
+
+-- width-w butterfly all-reduce: for (b = w/2; b > 0; b /= 2) x += __shfl_xor_sync(FULL, x, b, w)
+unfoldable pub seg_xor_allreduce : ℕ → (ℕ → ℕ) → ℕ → ℕ
+seg_xor_allreduce k v = run all_gate (λ b l. shfl_j 2 l b (cuda_c 2 (2 ^ k))) (halves k) v
+
+-- width-w tree reduction: for (b = w/2; b > 0; b /= 2) x += __shfl_down_sync(FULL, x, b, w)
+unfoldable pub seg_down_reduce : ℕ → (ℕ → ℕ) → ℕ → ℕ
+seg_down_reduce k v = run all_gate (λ b l. shfl_j 1 l b (cuda_c 1 (2 ^ k))) (halves k) v
+
+-- width-w Kogge-Stone scan: for (b = 1; b < w; b *= 2) { y = __shfl_up_sync(FULL, x, b, w); if (pval) x += y; }
+unfoldable pub seg_scan : ℕ → (ℕ → ℕ) → ℕ → ℕ
+seg_scan k v = run (λ b l. shfl_pval 0 l b (cuda_c 0 (2 ^ k))) (λ b l. shfl_j 0 l b (cuda_c 0 (2 ^ k))) (doubles k) v
+
+seg_xor_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ q.
+  eqb (crun all_gate (λ b l. shfl_j 2 l b (cuda_c 2 (2 ^ k))) (halves k) (λ l k. cond (eqb k l) 1 0) l q)
+      (cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0)))) ≡ true
+unfolding crun cstep all_gate halves shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_xor_ok = refl
+
+seg_lead_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ q.
+  cond (eqb (l % 2 ^ k) 0)
+    (eqb (crun all_gate (λ b l. shfl_j 1 l b (cuda_c 1 (2 ^ k))) (halves k) (λ l k. cond (eqb k l) 1 0) l q)
+         (cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0)) true))) ≡ true
+unfolding crun cstep all_gate halves shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_lead_ok = refl
+
+seg_scan_ok : all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ q.
+  eqb (crun (λ b l. shfl_pval 0 l b (cuda_c 0 (2 ^ k))) (λ b l. shfl_j 0 l b (cuda_c 0 (2 ^ k))) (doubles k) (λ l k. cond (eqb k l) 1 0) l q)
+      (cond (eqb (q / 2 ^ k) (l / 2 ^ k) && leb q l) 1 0)))) ≡ true
+unfolding crun cstep doubles shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+seg_scan_ok = refl
+
+pub seg_xor_allreduce_sum : (k : ℕ) (v : ℕ → ℕ) (l : ℕ) → k ≤ 5 → l < 32 →
+  seg_xor_allreduce k v l % 4294967296 ≡ fsum (λ q. eqb (q / 2 ^ k) (l / 2 ^ k)) v 32 % 4294967296
+unfolding seg_xor_allreduce
+seg_xor_allreduce_sum k v l hk hl =
+  let s : (b l : ℕ) → l < 32 → shfl_j 2 l b (cuda_c 2 (2 ^ k)) < 32 = λ b l h. (shfl_src_lane_lt 2 l b (cuda_c 2 (2 ^ k)) h).0 in
+  let h = run_sound all_gate (λ b l. shfl_j 2 l b (cuda_c 2 (2 ^ k))) (halves k) v (λ l k. cond (eqb k l) 1 0) v s (unit_coef_ok v) l hl in
+  let fin = lin_ext _ (λ q. cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0) v 32 (λ q hq. eqb_true _ _
+      (of_all_below3 6 32 32 (λ k l q. eqb (crun all_gate (λ b l. shfl_j 2 l b (cuda_c 2 (2 ^ k))) (halves k) (λ l k. cond (eqb k l) 1 0) l q)
+         (cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0)) seg_xor_ok k l q omega hl hq)) in
+  h ∙ ap (λ z. z % 4294967296) (fin ∙ lin_ind (λ q. eqb (q / 2 ^ k) (l / 2 ^ k)) v 32)
+
+pub seg_down_reduce_leader : (k : ℕ) (v : ℕ → ℕ) (l : ℕ) → k ≤ 5 → l < 32 → l % 2 ^ k ≡ 0 →
+  seg_down_reduce k v l % 4294967296 ≡ fsum (λ q. eqb (q / 2 ^ k) (l / 2 ^ k)) v 32 % 4294967296
+unfolding seg_down_reduce
+seg_down_reduce_leader k v l hk hl h0 =
+  let s : (b l : ℕ) → l < 32 → shfl_j 1 l b (cuda_c 1 (2 ^ k)) < 32 = λ b l h. (shfl_src_lane_lt 1 l b (cuda_c 1 (2 ^ k)) h).0 in
+  let h = run_sound all_gate (λ b l. shfl_j 1 l b (cuda_c 1 (2 ^ k))) (halves k) v (λ l k. cond (eqb k l) 1 0) v s (unit_coef_ok v) l hl in
+  let lead : eqb (l % 2 ^ k) 0 ≡ true = (eqb-eq-true_iff (l % 2 ^ k) 0).1 h0 in
+  let fin = lin_ext _ (λ q. cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0) v 32 (λ q hq. eqb_true _ _
+      (cond_true_sel _ _ _ lead
+        (of_all_below3 6 32 32 (λ k l q. cond (eqb (l % 2 ^ k) 0)
+          (eqb (crun all_gate (λ b l. shfl_j 1 l b (cuda_c 1 (2 ^ k))) (halves k) (λ l k. cond (eqb k l) 1 0) l q)
+               (cond (eqb (q / 2 ^ k) (l / 2 ^ k)) 1 0)) true) seg_lead_ok k l q omega hl hq))) in
+  h ∙ ap (λ z. z % 4294967296) (fin ∙ lin_ind (λ q. eqb (q / 2 ^ k) (l / 2 ^ k)) v 32)
+
+pub seg_scan_prefix : (k : ℕ) (v : ℕ → ℕ) (l : ℕ) → k ≤ 5 → l < 32 →
+  seg_scan k v l % 4294967296 ≡ fsum (λ q. eqb (q / 2 ^ k) (l / 2 ^ k) && leb q l) v 32 % 4294967296
+unfolding seg_scan
+seg_scan_prefix k v l hk hl =
+  let s : (b l : ℕ) → l < 32 → shfl_j 0 l b (cuda_c 0 (2 ^ k)) < 32 = λ b l h. (shfl_src_lane_lt 0 l b (cuda_c 0 (2 ^ k)) h).0 in
+  let h = run_sound (λ b l. shfl_pval 0 l b (cuda_c 0 (2 ^ k))) (λ b l. shfl_j 0 l b (cuda_c 0 (2 ^ k))) (doubles k) v (λ l k. cond (eqb k l) 1 0) v s (unit_coef_ok v) l hl in
+  let fin = lin_ext _ (λ q. cond (eqb (q / 2 ^ k) (l / 2 ^ k) && leb q l) 1 0) v 32 (λ q hq. eqb_true _ _
+      (of_all_below3 6 32 32 (λ k l q. eqb (crun (λ b l. shfl_pval 0 l b (cuda_c 0 (2 ^ k))) (λ b l. shfl_j 0 l b (cuda_c 0 (2 ^ k))) (doubles k) (λ l k. cond (eqb k l) 1 0) l q)
+         (cond (eqb (q / 2 ^ k) (l / 2 ^ k) && leb q l) 1 0)) seg_scan_ok k l q omega hl hq)) in
+  h ∙ ap (λ z. z % 4294967296) (fin ∙ lin_ind (λ q. eqb (q / 2 ^ k) (l / 2 ^ k) && leb q l) v 32)
+
+-- Down-reduction gated by pval (if (pval) x += y): every lane l ends with the suffix sum Σ_{l ≤ q < 32} v q.
+unfoldable pub down_gated_reduce : (ℕ → ℕ) → ℕ → ℕ
+down_gated_reduce v = run (λ b l. shfl_pval 1 l b (cuda_c 1 32)) (λ b l. shfl_j 1 l b (cuda_c 1 32)) (halves 5) v
+
+down_gated_ok : all_below 32 (λ l. all_below 32 (λ q.
+  eqb (crun (λ b l. shfl_pval 1 l b (cuda_c 1 32)) (λ b l. shfl_j 1 l b (cuda_c 1 32)) (halves 5) (λ l k. cond (eqb k l) 1 0) l q)
+      (cond (leb l q) 1 0))) ≡ true
+unfolding crun cstep halves shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+down_gated_ok = refl
+
+pub down_gated_suffix : (v : ℕ → ℕ) (l : ℕ) → l < 32 →
+  down_gated_reduce v l % 4294967296 ≡ fsum (λ q. leb l q) v 32 % 4294967296
+unfolding down_gated_reduce
+down_gated_suffix v l hl =
+  let s : (b l : ℕ) → l < 32 → shfl_j 1 l b (cuda_c 1 32) < 32 = λ b l h. (shfl_src_lane_lt 1 l b (cuda_c 1 32) h).0 in
+  let h = run_sound (λ b l. shfl_pval 1 l b (cuda_c 1 32)) (λ b l. shfl_j 1 l b (cuda_c 1 32)) (halves 5) v (λ l k. cond (eqb k l) 1 0) v s (unit_coef_ok v) l hl in
+  let fin = lin_ext _ (λ q. cond (leb l q) 1 0) v 32 (λ q hq. eqb_true _ _
+      (of_all_below2 32 32 (λ l q. eqb (crun (λ b l. shfl_pval 1 l b (cuda_c 1 32)) (λ b l. shfl_j 1 l b (cuda_c 1 32)) (halves 5) (λ l k. cond (eqb k l) 1 0) l q)
+         (cond (leb l q) 1 0)) down_gated_ok l q hl hq)) in
+  h ∙ ap (λ z. z % 4294967296) (fin ∙ lin_ind (λ q. leb l q) v 32)
+
+pub fsum_ext : (f g : ℕ → Bool) (v : ℕ → ℕ) (n : ℕ) → ((i : ℕ) → i < n → f i ≡ g i) → fsum f v n ≡ fsum g v n
+unfolding fsum
+fsum_ext f g v zero h = refl
+fsum_ext f g v (suc n) h = ap (λ t. fsum f v n + cond t (v n) 0) (h n omega) ∙ ap (λ z. z + cond (g n) (v n) 0) (fsum_ext f g v n (λ i hi. h i omega))
+
+pub fsum_all : (v : ℕ → ℕ) (n : ℕ) → fsum (λ q. true) v n ≡ lane_sum v n
+unfolding fsum lane_sum
+fsum_all v zero = refl
+fsum_all v (suc n) = ap (λ z. z + v n) (fsum_all v n)
+
+pub down_gated_lane0 : (v : ℕ → ℕ) → down_gated_reduce v 0 % 4294967296 ≡ lane_sum v 32 % 4294967296
+down_gated_lane0 v =
+  down_gated_suffix v 0 omega
+  ∙ ap (λ z. z % 4294967296) (fsum_ext (λ q. leb 0 q) (λ q. true) v 32 (λ i hi. (leb-eq-true_iff 0 i).1 omega) ∙ fsum_all v 32)
+
+-- PTX: d is undefined if source lane j is inactive or not in membermask, or the executing lane is
+-- not in membermask. The reductions and scans above run a full warp: every shfl there is defined.
+unfoldable pub shfl_defined : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+shfl_defined active mm mode lane b c =
+  test_bit mm lane && (test_bit active (shfl_j mode lane b c) && test_bit mm (shfl_j mode lane b c))
+
+pub shfl_full_warp_defined : (mode lane b c : ℕ) → lane < 32 → shfl_defined 4294967295 4294967295 mode lane b c ≡ true
+unfolding shfl_defined
+shfl_full_warp_defined mode lane b c h =
+  let jl = (shfl_src_lane_lt mode lane b c h).0 in
+  let t1 : test_bit 4294967295 lane ≡ true = test_bit-two-pow-sub-one 32 lane ∙ (ltb-eq-true_iff lane 32).1 h in
+  let t2 : test_bit 4294967295 (shfl_j mode lane b c) ≡ true =
+    test_bit-two-pow-sub-one 32 (shfl_j mode lane b c) ∙ (ltb-eq-true_iff (shfl_j mode lane b c) 32).1 jl in
+  rw (t1, t2) refl

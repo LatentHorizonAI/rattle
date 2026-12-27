@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_simt",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339419.0854106,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v09/simt.rt": "1a75a35e69cdb6422b75aaba66afbe91b537842a48cdb3aabb57c240e17f4283"
+  },
+  "specs": {
+    "Lib.antt": "74a36e1dbc490e68f1119a83f2b9fdad7a2965c0e99b1703c547704e075c6416",
+    "GpuSimt.antt": "964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49"
+  },
+  "proofs": {
+    "Lib.antt": "5bf8ba1696007b8ee387c12ce716dd55e4320c136ce7a87cfdc744c0f290d2c7"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 7.439,
+      "stdout_tail": "",
+      "stderr_tail": "error: `demo_step_impl` has goals that its tactic doesn't prove\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v09/simt.rt:94:1\n   |\n94 | fn demo_step_impl(lane: u32, r1: u32, k: u32) -> u32\n   | ^\n      this-call : ThisCall\n      args : { lane : \u2115; r1 : \u2115; k : \u2115; }\n      ranges : { lane : args.lane < (2 ^ 32); r1 : args.r1 < (2 ^ 32); k : args.k < (2 ^ 32); }\n      if-k-lane : { value : \u2115; branch :\n      | inl way\n        if-k-lane : { is : args.k < (bit_and args.lane 3); }\n        demo_body_impl : { result : \u2115; ensures : \u27e6exact : result \u2261 demo_body_r1 r1 k\u27e7 where r1 = args.r1, k = args.k, result = demo_body_impl.result; range : demo_body_impl.result < (2 ^ 32); }\n        value-is : if-k-lane.value \u2261 demo_body_impl.result\n      | inr way\n        if-k-lane : { is : (bit_and args.lane 3) \u2264 args.k; }\n        value-is : if-k-lane.value \u2261 args.r1\n      }\n      ranges-if-k-lane : { value : if-k-lane.value < (2 ^ 32); }\n    goal returns-clause-exact, line 97 : \u27e6result \u2261 demo_iter lane r1 k\u27e7 where lane = args.lane, r1 = args.r1, k = args.k, result = if-k-lane.value\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_simt.crate.needs use demo_step_impl-returns-clause-exact-goal\n      pub demo_step_impl-returns-clause-exact {\ud835\udcc1} : demo_step_impl-returns-clause-exact-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      demo_step_impl-returns-clause-exact known = grind_qf\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339427.1410067
+}

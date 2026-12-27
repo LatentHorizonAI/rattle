@@ -1,0 +1,14 @@
+{
+ "id": "m001",
+ "module": "AxiomCoverage",
+ "theorem": "sel-all-iff",
+ "original_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+ "mutated_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel (dropSel 3) es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+ "edit": {
+  "old": "(AxSel allOn es c → Consistent es c)",
+  "new": "(AxSel (dropSel 3) es c → Consistent es c)"
+ },
+ "why_wrong": "the four axioms without Coherence do not give Consistent (S+rel+acq weak candidate)",
+ "file": "m001/mutant.antt",
+ "check_module": "M001"
+}

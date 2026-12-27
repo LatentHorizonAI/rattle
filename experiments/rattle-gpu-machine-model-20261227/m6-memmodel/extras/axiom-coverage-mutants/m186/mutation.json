@@ -1,0 +1,14 @@
+{
+ "id": "m186",
+ "module": "ScplSubsumed",
+ "theorem": "sane-1",
+ "original_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA1 es c ≡ true",
+ "mutated_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → sA1 es c ≡ true",
+ "edit": {
+  "old": "saneC es c ≡ true →",
+  "new": "wfB es c ≡ true →"
+ },
+ "why_wrong": "transitivity does not give one source per read",
+ "file": "m186/mutant.antt",
+ "check_module": "M186"
+}

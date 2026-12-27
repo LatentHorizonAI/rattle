@@ -1,0 +1,1 @@
+AnTT caches of the mutant checks under mutants/mNN/anttK/cache*/ were overwritten in place with empty files on 2026-12-27T01:38:31Z to keep the folder under its 200 MB cap (no file was removed). They are regenerable: rerun mutants.py. The check logs (mutants/mNN/checkK.log) are kept.

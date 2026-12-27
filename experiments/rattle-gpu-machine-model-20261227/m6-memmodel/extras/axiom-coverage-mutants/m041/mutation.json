@@ -1,0 +1,14 @@
+{
+ "id": "m041",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-sane",
+ "original_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ true",
+ "mutated_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ false",
+ "edit": {
+  "old": "saneAll tW2fsc ≡ true",
+  "new": "saneAll tW2fsc ≡ false"
+ },
+ "why_wrong": "every candidate is sane",
+ "file": "m041/mutant.antt",
+ "check_module": "M041"
+}

@@ -1,0 +1,111 @@
+[theorem] rc=1 elapsed=7.388s
+
+error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v02/atomics.rt:75:1
+   |
+75 | pub extern "C" fn gpu_mm_atomics_dec(old: u32, b: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; b : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); b : args.b < (2 ^ 32); }
+      if-old-eq0 : { is : ¬ (args.old ≡ 0); }
+      if-old-b : { is : args.old ≤ args.b; }
+      -- no longer known: if-old-eq0, if-old-b
+      if-old-eq0 : { value : ℕ; branch :
+      | inl way
+        if-old-eq0 : { is : args.old ≡ 0; }
+        value-is : if-old-eq0.value ≡ 0
+      | inr way
+        if-old-eq0 : { is : ¬ (args.old ≡ 0); }
+        if-old-b : { value : ℕ; branch :
+        | inl way
+          if-old-b : { is : args.b < args.old; }
+          value-is : if-old-b.value ≡ args.b
+        | inr way
+          if-old-b : { is : args.old ≤ args.b; }
+          value-is : if-old-b.value ≡ args.old - 1
+        }
+        ranges-if-old-b : { value : if-old-b.value < (2 ^ 32); }
+        value-is : if-old-eq0.value ≡ if-old-b.value
+      }
+      ranges-if-old-eq0 : { value : if-old-eq0.value < (2 ^ 32); }
+    goal returns-clause-exact, line 79 : ⟦result ≡ dec_new old b⟧ where old = args.old, b = args.b, result = if-old-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_dec-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-eq0.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.dec_new known.args.old known.args.b` = `1`, `known.if-old-eq0.value` = `0`, `Prim.Native.Nat.compare known.args.old 0` = `Prim.Native.Nat.eq`
+      -- `native.Bool.eqb known.args.old 0` = `std.Bool.true`, `known.args.b` = `1`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.b) known.args.old` = `Prim.Native.Nat.gt`
+      -- `native.Bool.ltb known.args.b known.args.old` = `std.Bool.false`, `std.Bool.◌||◌ (native.Bool.eqb known.args.old 0) (native.Bool.ltb known.args.b known.args.old)` = `std.Bool.true`
+      -- `known.args.old` = `0`, `Prim.Native.Nat.◌-◌ known.args.old 1` = `0`
+    goal returns-clause-model, line 79 : ⟦result ≡ atom_new (adec b) old⟧ where old = args.old, b = args.b, result = if-old-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_dec-ensures-model {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-eq0.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.atom_new (Rattle.gpu_mm_atomics.specs.GpuAtomics.adec known.args.b) known.args.old` = `1`, `known.if-old-eq0.value` = `0`
+      -- `Prim.Native.Nat.compare known.args.old 0` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.old 0` = `std.Bool.true`, `known.args.b` = `1`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.b) known.args.old`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.args.b known.args.old` = `std.Bool.false`, `std.Bool.◌||◌ (native.Bool.eqb known.args.old 0) (native.Bool.ltb known.args.b known.args.old)`
+      -- = `std.Bool.true`, `known.args.old` = `0`, `Prim.Native.Nat.◌-◌ known.args.old 1` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_dec-returns-clause-exact-goal
+      pub gpu_mm_atomics_dec-returns-clause-exact {𝓁} : gpu_mm_atomics_dec-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_dec-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+----- theorem.stderr -----
+error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v02/atomics.rt:75:1
+   |
+75 | pub extern "C" fn gpu_mm_atomics_dec(old: u32, b: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; b : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); b : args.b < (2 ^ 32); }
+      if-old-eq0 : { is : ¬ (args.old ≡ 0); }
+      if-old-b : { is : args.old ≤ args.b; }
+      -- no longer known: if-old-eq0, if-old-b
+      if-old-eq0 : { value : ℕ; branch :
+      | inl way
+        if-old-eq0 : { is : args.old ≡ 0; }
+        value-is : if-old-eq0.value ≡ 0
+      | inr way
+        if-old-eq0 : { is : ¬ (args.old ≡ 0); }
+        if-old-b : { value : ℕ; branch :
+        | inl way
+          if-old-b : { is : args.b < args.old; }
+          value-is : if-old-b.value ≡ args.b
+        | inr way
+          if-old-b : { is : args.old ≤ args.b; }
+          value-is : if-old-b.value ≡ args.old - 1
+        }
+        ranges-if-old-b : { value : if-old-b.value < (2 ^ 32); }
+        value-is : if-old-eq0.value ≡ if-old-b.value
+      }
+      ranges-if-old-eq0 : { value : if-old-eq0.value < (2 ^ 32); }
+    goal returns-clause-exact, line 79 : ⟦result ≡ dec_new old b⟧ where old = args.old, b = args.b, result = if-old-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_dec-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-eq0.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.dec_new known.args.old known.args.b` = `1`, `known.if-old-eq0.value` = `0`, `Prim.Native.Nat.compare known.args.old 0` = `Prim.Native.Nat.eq`
+      -- `native.Bool.eqb known.args.old 0` = `std.Bool.true`, `known.args.b` = `1`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.b) known.args.old` = `Prim.Native.Nat.gt`
+      -- `native.Bool.ltb known.args.b known.args.old` = `std.Bool.false`, `std.Bool.◌||◌ (native.Bool.eqb known.args.old 0) (native.Bool.ltb known.args.b known.args.old)` = `std.Bool.true`
+      -- `known.args.old` = `0`, `Prim.Native.Nat.◌-◌ known.args.old 1` = `0`
+    goal returns-clause-model, line 79 : ⟦result ≡ atom_new (adec b) old⟧ where old = args.old, b = args.b, result = if-old-eq0.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_dec-ensures-model {𝓁} record {} known.this-call known.args.old known.args.b known.if-old-eq0.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.atom_new (Rattle.gpu_mm_atomics.specs.GpuAtomics.adec known.args.b) known.args.old` = `1`, `known.if-old-eq0.value` = `0`
+      -- `Prim.Native.Nat.compare known.args.old 0` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.old 0` = `std.Bool.true`, `known.args.b` = `1`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.b) known.args.old`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.args.b known.args.old` = `std.Bool.false`, `std.Bool.◌||◌ (native.Bool.eqb known.args.old 0) (native.Bool.ltb known.args.b known.args.old)`
+      -- = `std.Bool.true`, `known.args.old` = `0`, `Prim.Native.Nat.◌-◌ known.args.old 1` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_dec-returns-clause-exact-goal
+      pub gpu_mm_atomics_dec-returns-clause-exact {𝓁} : gpu_mm_atomics_dec-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_dec-returns-clause-exact known = grind_qf
+
+found 1 error

@@ -1,0 +1,27 @@
+[theorem] rc=1 elapsed=7.428s
+
+error: as printed, the two types first differ where one has `6` (expected), right after `demo_iter known.args.lane known.demo_step_impl-s7.result`, and the other has `7` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/Lib.antt:39:43
+   |
+39 |   known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 7)
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `demo_iter known.args.lane known.demo_step_impl-s7.result 6 ≡ ?0 this_target known`
+      but this has type `demo_iter known.args.lane known.demo_step_impl-s7.result 7 ≡ demo_exec known.args.lane known.args.x`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 39:3)
+      (to paste this, add: from Rattle.gpu_mm_simt.specs.GpuSimt use demo_exec; from std.Path use ◌≡◌)
+
+found 1 error
+
+
+
+error: as printed, the two types first differ where one has `6` (expected), right after `demo_iter known.args.lane known.demo_step_impl-s7.result`, and the other has `7` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/Lib.antt:39:43
+   |
+39 |   known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 7)
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `demo_iter known.args.lane known.demo_step_impl-s7.result 6 ≡ ?0 this_target known`
+      but this has type `demo_iter known.args.lane known.demo_step_impl-s7.result 7 ≡ demo_exec known.args.lane known.args.x`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 39:3)
+      (to paste this, add: from Rattle.gpu_mm_simt.specs.GpuSimt use demo_exec; from std.Path use ◌≡◌)
+
+found 1 error

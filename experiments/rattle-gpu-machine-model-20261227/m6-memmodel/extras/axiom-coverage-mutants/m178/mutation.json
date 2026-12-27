@@ -1,0 +1,14 @@
+{
+ "id": "m178",
+ "module": "ScplSubsumed",
+ "theorem": "co-W1",
+ "original_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es x ≡ true",
+ "mutated_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isInit es x ≡ true",
+ "edit": {
+  "old": "→ isW es x ≡ true",
+  "new": "→ isInit es x ≡ true"
+ },
+ "why_wrong": "two thread writes can be ordered",
+ "file": "m178/mutant.antt",
+ "check_module": "M178"
+}

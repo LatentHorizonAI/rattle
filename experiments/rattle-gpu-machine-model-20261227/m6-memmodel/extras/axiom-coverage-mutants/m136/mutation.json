@@ -1,0 +1,14 @@
+{
+ "id": "m136",
+ "module": "ScplSubsumed",
+ "theorem": "from-one-plus",
+ "original_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 1 → x ≡ 0",
+ "mutated_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 2 → x ≡ 0",
+ "edit": {
+  "old": "1 + x ≡ 1 →",
+  "new": "1 + x ≡ 2 →"
+ },
+ "why_wrong": "x = 1",
+ "file": "m136/mutant.antt",
+ "check_module": "M136"
+}

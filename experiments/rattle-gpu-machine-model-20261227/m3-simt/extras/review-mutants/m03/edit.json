@@ -1,0 +1,11 @@
+{
+ "id": "m03",
+ "target": "uniform_else_then_side_noop",
+ "what": "the dropped-hypothesis statement at a concrete instance where every lane takes `then` (condition 1, then = r0 := 1, all lanes, registers 0), closed by refl: lane 0's r0 computes to 1, not 0",
+ "edits": [
+  [
+   "pub uniform_else_then_side_noop : (e : Expr) (s : Stmt) (active : ℕ → Bool) (R R2 : ℕ → ℕ → ℕ) →\n  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →\n  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+   "pub uniform_else_then_side_noop :\n  wexec (Assign 0 (Const 1)) (taken_set (λ k. true) (Const 1) (λ k r. 0)) (λ k r. 0) 0 0 ≡ 0\nuniform_else_then_side_noop = refl"
+  ]
+ ]
+}

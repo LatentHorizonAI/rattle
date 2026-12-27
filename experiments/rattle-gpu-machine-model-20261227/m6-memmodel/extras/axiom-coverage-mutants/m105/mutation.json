@@ -1,0 +1,14 @@
+{
+ "id": "m105",
+ "module": "AxiomCoverage",
+ "theorem": "corr-only-profile",
+ "original_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]",
+ "mutated_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ true, false, true, true, true ]",
+ "edit": {
+  "old": "[ false, false, true, true, true ]",
+  "new": "[ true, false, true, true, true ]"
+ },
+ "why_wrong": "wrong entry for the decisive axiom",
+ "file": "m105/mutant.antt",
+ "check_module": "M105"
+}

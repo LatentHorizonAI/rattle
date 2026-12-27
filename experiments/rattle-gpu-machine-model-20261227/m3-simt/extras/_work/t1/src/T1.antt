@@ -1,0 +1,57 @@
+-- Scratch: how the checker refuses the adapted proof steps planned for the crate mutants
+-- m11a / m12a / m15a / m17a (every declaration here is expected to be REFUSED except m11a_ok).
+from Prim.Native.Nat use ℕ, ◌<◌, ◌≤◌, bit_and
+from native.Bits use test_bit, test_bit-bit_and, bit_and-le_left, bit_and-le_right
+from std.Bool use Bool, false, true, not, ◌&&◌, ◌||◌
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+from gpumodel.GpuSimt use
+    any_active_word, any_active_nonzero, any_active_zero, demo_iter, not_taken_word, not_taken_word_bit,
+    not_taken_word_lt, word_eq_of_bits, taken_word, taken_word_bit, taken_word_lt
+
+not_taken_bit_attempt : (x y : Bool) → (x && y) ≡ (x && not y)
+not_taken_bit_attempt true true = refl
+not_taken_bit_attempt true false = refl
+not_taken_bit_attempt false true = refl
+not_taken_bit_attempt false false = refl
+
+not_taken_bit_grind : (x y : Bool) → (x && y) ≡ (x && not y)
+not_taken_bit_grind x y = grind
+
+reconverge_bit_attempt : (x y : Bool) → (x && y) ≡ (x || y)
+reconverge_bit_attempt true true = refl
+reconverge_bit_attempt true false = refl
+reconverge_bit_attempt false true = refl
+reconverge_bit_attempt false false = refl
+
+taken_bit_ok : (x y : Bool) → (x && y) ≡ (x && y)
+taken_bit_ok true true = refl
+taken_bit_ok true false = refl
+taken_bit_ok false true = refl
+taken_bit_ok false false = refl
+
+-- the adapted per-bit proof shape, on the true identity (taken = active & cnd): must PASS
+m11a_ok : (a c : ℕ) → a < 4294967296 → bit_and a c ≡ taken_word a c
+m11a_ok a c ha =
+  word_eq_of_bits (bit_and a c) (taken_word a c)
+    (omega (bit_and-le_left a c, ha)) (taken_word_lt a c)
+    (λ l hl. test_bit-bit_and a c l ∙ taken_bit_ok (test_bit a l) (test_bit c l) ∙ sym (taken_word_bit a c l hl))
+
+-- the same shape on the mutant body of m11 (active & cnd against not_taken_word)
+m11a_shape : (a c : ℕ) → a < 4294967296 → bit_and a c ≡ not_taken_word a c
+m11a_shape a c ha =
+  word_eq_of_bits (bit_and a c) (not_taken_word a c)
+    (omega (bit_and-le_left a c, ha)) (not_taken_word_lt a c)
+    (λ l hl. test_bit-bit_and a c l ∙ not_taken_bit_attempt (test_bit a l) (test_bit c l)
+             ∙ sym (not_taken_word_bit a c l hl))
+
+m12a_inl : (mask v : ℕ) → mask < 4294967296 → (mask ≡ 0 → ⊥) → v ≡ 0 → v ≡ any_active_word mask
+m12a_inl mask v hm hnz hv = omega (hv, any_active_nonzero mask hm hnz)
+
+m12a_inr : (mask v : ℕ) → mask ≡ 0 → v ≡ 1 → v ≡ any_active_word mask
+m12a_inr mask v hz hv = omega (hv, ap any_active_word hz ∙ any_active_zero)
+
+last_step_attempt : (lane V : ℕ) → V < 4294967296 → demo_iter lane V 6 ≡ demo_iter lane V 7
+last_step_attempt lane V hV = grind (bit_and-le_right lane 7)
+
+last_step_attempt2 : (lane V : ℕ) → demo_iter lane V 6 ≡ demo_iter lane V 7
+last_step_attempt2 lane V = grind (bit_and-le_right lane 7)

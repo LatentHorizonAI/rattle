@@ -1,0 +1,23 @@
+{
+  "id": "v10",
+  "what": "v03's wrong body (mask > 1) with Lib.antt adapted to the new branch name, omega in each branch (honest best attempt), so the refusal lands on the false case",
+  "edits": {
+    "simt.rt": "if mask != 0 { 1 } else { 0 }  ->  if mask > 1 { 1 } else { 0 }",
+    "Lib.antt": "known.if-mask-ne0 -> known.if-mask-gt1; inl: any_active_nonzero with (\u03bb z. omega (z, way.if-mask-gt1.is)); inr: ap any_active_word (omega (way.if-mask-gt1.is)) \u2219 any_active_zero"
+  },
+  "command": "python3 tools/build_crate.py verify/mutants/v10 verify/mutants/v10/run1 --upto theorem",
+  "status": "failed",
+  "failed_stage": "theorem",
+  "exit_code": [
+    1
+  ],
+  "first_error_line": "error: `omega`: the goal does not follow ... the goal fails, at `known.args.mask` = 1, `known.if-mask-gt1.value` = 0 (Lib.antt:35:57, the inr branch)",
+  "counterexample": {
+    "input": [
+      1
+    ],
+    "mutant_body_value": 0,
+    "model_value": 1,
+    "proved_library_value": 1
+  }
+}

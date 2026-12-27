@@ -1,0 +1,15 @@
+{
+ "id": "m15",
+ "target": "cover_needs_bound",
+ "what": "refute the TRUE theorem (bound a < 2^32 restored) with the same witness a = 2^32; the bound for the witness is asked of omega",
+ "edits": [
+  [
+   "pub cover_needs_bound : ((a c : ℕ) → bit_or (taken_word a c) (not_taken_word a c) ≡ a) → ⊥",
+   "pub cover_needs_bound : ((a c : ℕ) → a < 4294967296 → bit_or (taken_word a c) (not_taken_word a c) ≡ a) → ⊥"
+  ],
+  [
+   "≡ 4294967296 = H 4294967296 0 in",
+   "≡ 4294967296 = H 4294967296 0 omega in"
+  ]
+ ]
+}

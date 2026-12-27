@@ -1,0 +1,10 @@
+src/SimtReview.antt:131:5: TypeMismatch: in `split_warp_needs_disjointness`: expected type `◌≡◌ {A = ℕ} 1 2`, but this has type `◌≡◌ {A = ℕ} 1 1`
+  computed as far as they go, the two types are `Path ℕ 1 2` (expected) and `Path ℕ 1 1` (found)
+  one side (found) is shown computed, as a hole's goal is
+src/GpuSimt.antt: 174 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 519 kernel item(s) admitted on trust, not checked again)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes; 12 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 186 declaration(s) admitted, 1 not, with 49 module(s) of its dependencies (49 loaded from the cache (elaboration taken from it)); 2928 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 12 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 40 of the unchanged module(s) not opened: this run's kernel saw none of their 3214 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 9 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 186 declaration(s) admitted, 1 not, in 0.23 s
+
+EXIT=1

@@ -1,0 +1,27 @@
+M7 silicon check: run 20261227T022848Z_cuda_a36477304b98_9f6d86 backend=cuda profile=full -> PASS
+device: NVIDIA GeForce GTX 1650 cc=[7, 5] driver_api=13020
+  T1  PASS       9 checks (0 not PASS)  oracle: m2 gpu_mm_warp_shfl_src:PASS, m2 gpu_mm_warp_shfl_src:PASS
+  T2  PASS       5 checks (0 not PASS)  oracle: m2 gpu_mm_warp_ballot(active,:PASS, m2 gpu_mm_warp_ballot(active,:PASS
+  T3  PASS      22 checks (0 not PASS)  oracle: -
+  T4  PASS      31 checks (0 not PASS)  oracle: m5 gpu_mm_atomics_add:PASS, m5 gpu_mm_atomics_max/min:PASS
+  T5  PASS     121 checks (0 not PASS)  oracle: m6 allows:PASS, m6 verdict:PASS, m6 allows:PASS
+  T6  PASS      21 checks (0 not PASS)  oracle: -
+  T7  PASS      26 checks (0 not PASS)  oracle: m1 gpu_mm_grid_thread_linear/lane/warp:PASS
+  litmus: test  weak_code  observed_weak/instances  catalogue  verdict_source
+    MP           1  0/458752  allowed  m6 oracle
+    MP+rel+acq   1  0/458752  forbidden  m6 oracle
+    MP+F.ar      1  0/458752  forbidden  m6 oracle
+    MP+F.sc      1  0/458752  forbidden  m6 oracle
+    SB           0  0/458752  allowed  m6 oracle
+    SB+F.sc      0  0/458752  forbidden  m6 oracle
+    SB+F.ar      0  0/458752  allowed  m6 oracle
+    LB           3  0/458752  allowed  m6 oracle
+    LB+acq+rel   3  0/458752  forbidden  m6 oracle
+    CoRR         1  0/458752  forbidden  m6 oracle
+    2+2W         3  0/458752  allowed  m6 oracle
+    IRIW         5  0/229376  allowed  m6 oracle
+    IRIW+F.sc    5  0/229376  forbidden  m6 oracle
+    WRC+rel+acq  3  0/294912  forbidden  m6 oracle
+    WRC          3  0/294912  allowed  m6 oracle
+  scope: One device, one driver, sampled executions: conformance evidence for the model, never a proof.
+report: results/20261227T022848Z_cuda_a36477304b98_9f6d86.check_report.json

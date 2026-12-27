@@ -1,0 +1,14 @@
+{
+ "id": "m184",
+ "module": "ScplSubsumed",
+ "theorem": "co-trans",
+ "original_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+ "mutated_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+ "edit": {
+  "old": "wfB es c ≡ true →",
+  "new": "saneC es c ≡ true →"
+ },
+ "why_wrong": "a total but cyclic co is sane, not transitive",
+ "file": "m184/mutant.antt",
+ "check_module": "M184"
+}

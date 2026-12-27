@@ -1,0 +1,188 @@
+{
+ "schema": "m4-barrier.nvidia_docs_evidence.v1",
+ "generated_by": "extras/docs-evidence/nvidia_docs_evidence.py",
+ "note": "No document text is stored except the short locator patterns; sentence_sha256 is the sha256 of the UTF-8 sentence that contains the match, after the plain-text normalisation in this script.",
+ "sources": [
+  {
+   "name": "ptx_isa_8.3",
+   "url": "https://docs.nvidia.com/cuda/archive/12.3.0/parallel-thread-execution/index.html",
+   "fetched_at_unix": 1798344759.2,
+   "http_status": 200,
+   "bytes": 2415422,
+   "sha256": "9e75195eb307db6c6001eb3cf455f9314943b73096058854f7e7b62aec11dfa8",
+   "title": "1. Introduction \u2014 PTX ISA 8.3 documentation",
+   "text_chars": 882823,
+   "locators": [
+    {
+     "key": "exit_rule_8_3",
+     "pattern": "exiting threads are holding up the barrier",
+     "found": true,
+     "paraphrase": "exit: as threads exit, barriers waiting on ALL threads of the CTA (or cluster) are checked; if the exiting threads are the only threads that have not reached such a barrier, the barrier is released.",
+     "text_offset": 470437,
+     "sentence_chars": 75,
+     "sentence_sha256": "6fb9c3618e7bfca9b31f46a65e282e9d59ce18b5cc868fb9a486115231576d4d"
+    },
+    {
+     "key": "exit_scope_8_3",
+     "pattern": "barriers waiting on all threads are checked",
+     "found": true,
+     "paraphrase": "the exit rule is stated for barriers waiting on all threads (barrier{.cta} for all threads in the CTA).",
+     "text_offset": 470207,
+     "sentence_chars": 239,
+     "sentence_sha256": "d233bcb34bc639c1dbdacbb00a69a16b2154dcdb421eace3cf339e70d9bd2b12"
+    },
+    {
+     "key": "default_count",
+     "pattern": "If no thread count is specified, all threads in the CTA participate",
+     "found": true,
+     "paraphrase": "bar/barrier: without operand b every thread of the CTA participates (the default, CTA-wide barrier).",
+     "text_offset": 472015,
+     "sentence_chars": 83,
+     "sentence_sha256": "457905c0af5f1a9ed7ff0d46e0eeb677ad1ae4d5b51974571347356f9128b62f"
+    },
+    {
+     "key": "count_multiple",
+     "pattern": "must be a multiple of the warp size",
+     "found": true,
+     "paraphrase": "bar/barrier: an explicit thread count b must be a multiple of the warp size (32).",
+     "text_offset": 472141,
+     "sentence_chars": 78,
+     "sentence_sha256": "a96376c4bf1008e8e18e1403c3f94d3f67a0075084334d528fdf87752301221f"
+    },
+    {
+     "key": "warp_marking",
+     "pattern": "marks warps.{1,3}arrival at barrier",
+     "found": true,
+     "paraphrase": "bar/barrier: the executing thread waits for all non-exited threads of its own warp and the warp's arrival is marked (the documented counting is per warp; the M4 model counts single threads).",
+     "text_offset": 472606,
+     "sentence_chars": 135,
+     "sentence_sha256": "beba1d7a0ca839052380dbaadf5126a5351e64764e4fc45b6595564ea9ca3243"
+    },
+    {
+     "key": "sync_waits_nonexited",
+     "pattern": "wait for non-exited threads of all other warps",
+     "found": true,
+     "paraphrase": "bar.sync / bar.red: the thread also waits for the non-exited threads of all other participating warps; bar.arrive does not wait for other warps.",
+     "text_offset": 472777,
+     "sentence_chars": 224,
+     "sentence_sha256": "1d730a7ba63b567366e748ed0cca25241e342a32716e572dc5690bfc52a06978"
+    },
+    {
+     "key": "aligned_divergence",
+     "pattern": "evaluate the condition identically, otherwise behavior is undefined",
+     "found": true,
+     "paraphrase": "an aligned barrier (bar.sync = barrier.sync.aligned) in conditional code is allowed only if all threads of the CTA evaluate the condition identically; otherwise the behaviour is undefined.",
+     "text_offset": 474817,
+     "sentence_chars": 196,
+     "sentence_sha256": "9860475c9fc66c32c9c2a1a3150766363ea674988d2dc06b828be7c125aafe8c"
+    },
+    {
+     "key": "bar_sync_is_aligned",
+     "pattern": "bar\\{\\.cta\\}\\.sync is equivalent to barrier\\{\\.cta\\}\\.sync\\.aligned",
+     "found": true,
+     "paraphrase": "bar{.cta}.sync is the .aligned form of barrier{.cta}.sync.",
+     "text_offset": 476135,
+     "sentence_chars": 60,
+     "sentence_sha256": "1bcf1df69c9aedf4e1f2b9e037df51165347b77e82121da5a6e2115a5b105b56"
+    },
+    {
+     "key": "extra_arrivals",
+     "pattern": "keep a warp from executing more barrier",
+     "found": true,
+     "paraphrase": "care is needed to keep a warp from executing more barrier instructions on the same barrier than intended before the barrier resets (the episode model allows one arrival per thread per generation).",
+     "text_offset": 475632,
+     "sentence_chars": 221,
+     "sentence_sha256": "30c08c2b59eb68820bf2e7746be355ca26a8dcbacf0c74eac37b46234ad0fa21"
+    }
+   ]
+  },
+  {
+   "name": "ptx_isa_current",
+   "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html",
+   "fetched_at_unix": 1798344759.8,
+   "http_status": 200,
+   "bytes": 3964888,
+   "sha256": "02c041303e0cf1b458672f5f85a4b0b3b126f1ac4833d18d32d1dbe5eff53844",
+   "title": "1. Introduction \u2014 PTX ISA 9.5 documentation",
+   "text_chars": 1396941,
+   "locators": [
+    {
+     "key": "exit_rule_current",
+     "pattern": "Barriers exclusively waiting on arrivals from exited threads",
+     "found": true,
+     "paraphrase": "exit (current PTX ISA): barriers that are exclusively waiting on arrivals from exited threads are always released. The text does not say which threads a barrier with an explicit count b is waiting on.",
+     "text_offset": 705070,
+     "sentence_chars": 81,
+     "sentence_sha256": "9b23ce04cdf1f3937f0b95f5eed13c4e664774bf020eab24ebcfd2492ce69e0b"
+    },
+    {
+     "key": "default_count",
+     "pattern": "If no thread count is specified, all threads in the CTA participate",
+     "found": true,
+     "paraphrase": "unchanged: without operand b every thread of the CTA participates.",
+     "text_offset": 706782,
+     "sentence_chars": 83,
+     "sentence_sha256": "457905c0af5f1a9ed7ff0d46e0eeb677ad1ae4d5b51974571347356f9128b62f"
+    },
+    {
+     "key": "sync_waits_nonexited",
+     "pattern": "wait for non-exited threads of all other warps",
+     "found": true,
+     "paraphrase": "unchanged: bar.sync / bar.red wait for the non-exited threads of the other participating warps.",
+     "text_offset": 707544,
+     "sentence_chars": 224,
+     "sentence_sha256": "1d730a7ba63b567366e748ed0cca25241e342a32716e572dc5690bfc52a06978"
+    },
+    {
+     "key": "aligned_divergence",
+     "pattern": "evaluate the condition identically, otherwise behavior is undefined",
+     "found": true,
+     "paraphrase": "unchanged: divergent use of an aligned barrier is undefined behaviour.",
+     "text_offset": 709584,
+     "sentence_chars": 196,
+     "sentence_sha256": "9860475c9fc66c32c9c2a1a3150766363ea674988d2dc06b828be7c125aafe8c"
+    }
+   ]
+  },
+  {
+   "name": "cuda_cpp_pg_11.0",
+   "url": "https://docs.nvidia.com/cuda/archive/11.0/cuda-c-programming-guide/index.html",
+   "fetched_at_unix": 1798344760.3,
+   "http_status": 200,
+   "bytes": 2392756,
+   "sha256": "5cf37ffef26dee2891fb602a3a646e87684875cbdf9ae26e5bd858ba0b7e9e98",
+   "title": "Programming Guide :: CUDA Toolkit Documentation",
+   "text_chars": 747850,
+   "locators": [
+    {
+     "key": "volta_per_thread",
+     "pattern": "will not succeed until reached by all non-exited threads",
+     "found": true,
+     "paraphrase": "Compute Capability 7.x (Volta and Turing), Independent Thread Scheduling: __syncthreads() and bar.sync (and their derivatives) are enforced per thread and do not succeed until every non-exited thread of the block has reached the barrier.",
+     "text_offset": 661726,
+     "sentence_chars": 212,
+     "sentence_sha256": "d9ace255dccf1d946e4eb42f7a49d616b229c9d969e2e5ed5f3aa2f08ad4bff6"
+    },
+    {
+     "key": "its_heading",
+     "pattern": "I\\.6\\.2\\. Independent Thread Scheduling The Volta architecture",
+     "found": true,
+     "paraphrase": "the rule above is in section I.6.2 of the Compute Capability 7.x appendix, which covers sm_75.",
+     "text_offset": 656937,
+     "sentence_chars": 245,
+     "sentence_sha256": "752f7cc6c1ebbcbed1e5a37e6efc3e4367e9afcb59f9d286a68d4999af61c5d4"
+    },
+    {
+     "key": "syncthreads_conditional",
+     "pattern": "only if the conditional evaluates identically across the entire thread block",
+     "found": true,
+     "paraphrase": "__syncthreads() in conditional code is allowed only if the condition evaluates identically across the whole block; otherwise the code is likely to hang or behave unexpectedly.",
+     "text_offset": 305857,
+     "sentence_chars": 211,
+     "sentence_sha256": "8c98addc056b7d0e30bb84dda2e77c9b40e8db9eeff71bec676e119f8e9b6003"
+    }
+   ]
+  }
+ ],
+ "all_found": true
+}

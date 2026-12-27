@@ -1,0 +1,8 @@
+v01 REJECTED 1 error: expected type `gpu_mm_warp_popc-ensures-exact {𝓁} record {} known.this-call known.args.x (known.loop-i.count % 32)`, but this has type `known.loop-i.coun
+v02 REJECTED 1 error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_cuda_c-known-7` has no field `if-width-lt32` (did you mean `if-width-lt31`?)
+v03 REJECTED 1 error: as printed, the two types first differ where one has `known.raw_j_fn-j.result` (expected), at the start, and the other has `known.l.result` (found)
+v04 REJECTED 1 error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_any-known-2` has no field `if-active-ne0`
+v05 REJECTED 1 error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_uni-known-2` has no field `if-bal-eq0`
+v06 REJECTED 1 error: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x
+v07 REJECTED 1 error: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x
+done 7 of 7 rejected

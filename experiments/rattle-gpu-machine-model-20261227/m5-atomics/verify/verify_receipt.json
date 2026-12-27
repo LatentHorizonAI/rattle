@@ -1,0 +1,178 @@
+{
+ "schema": "cc-gpu-machine-model.verify.v1",
+ "module": "m5-atomics",
+ "verifier": "cc-opus55-gpu-mm-v5",
+ "finished_at_utc": "2026-12-27T02:51:32Z",
+ "rebuild": {
+  "command": "python3 tools/build_crate.py m5-atomics m5-atomics/verify/rebuild",
+  "status": "passed",
+  "steps": [
+   [
+    "bodies",
+    0
+   ],
+   [
+    "object",
+    0
+   ],
+   [
+    "imports",
+    0
+   ],
+   [
+    "shared-image",
+    0
+   ],
+   [
+    "theorem",
+    0
+   ],
+   [
+    "typing",
+    0
+   ],
+   [
+    "verdict",
+    0
+   ]
+  ],
+  "forbidden_token_scan": [],
+  "unproved_option_used": false,
+  "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+  "matches_runs_final": true
+ },
+ "dual_kernel": {
+  "command": "tools/antt_check.sh --fresh --dual m5-atomics/verify/antt m5-atomics/GpuAtomics.antt",
+  "declarations_admitted": 119,
+  "ANTT_CHECK_RC_0": true,
+  "ANTT_CORE_DUAL_RC_0": true,
+  "items_checked_6197": true
+ },
+ "native_test": {
+  "command": "python3 -I test_native.py --so runs/final/gpu_mm_atomics_proved.so --out verify/native_test.json",
+  "cases": 11043198,
+  "mismatches": 0,
+  "instruction_cases": 10967637,
+  "schedule_cases": 75561,
+  "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5"
+ },
+ "spotcheck": "SPOTCHECK_BAD 0",
+ "verifier_mutants": {
+  "total": 9,
+  "rejected": 9,
+  "items": [
+   {
+    "id": "v01",
+    "file": "atomics.rt",
+    "description": "add body reduces modulo 2^32-1 instead of 2^32 (wrong only when old+v >= 2^32-1)",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line19",
+     "returns-clause-model@line19"
+    ],
+    "first_error": "error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v02",
+    "file": "atomics.rt",
+    "description": "dec body returns 0 instead of b when old == 0 (no wrap at zero)",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line79",
+     "returns-clause-model@line79"
+    ],
+    "first_error": "error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v03",
+    "file": "atomics.rt",
+    "description": "inc body saturates at b instead of wrapping to 0",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line69",
+     "returns-clause-model@line69"
+    ],
+    "first_error": "error: `gpu_mm_atomics_inc` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v04",
+    "file": "atomics.rt",
+    "description": "cas body stores cmp (not old) when the compare fails",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line59",
+     "returns-clause-model@line59"
+    ],
+    "first_error": "error: `gpu_mm_atomics_cas` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v05",
+    "file": "atomics.rt",
+    "description": "and body forces bit 0 of the operand (old & (v | 1)): wrong only for even v and odd old",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line89",
+     "returns-clause-model@line89"
+    ],
+    "first_error": "error: `gpu_mm_atomics_and` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v06",
+    "file": "atomics.rt",
+    "description": "or body computes xor (wrong only where old and v share a set bit)",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line99",
+     "returns-clause-model@line99"
+    ],
+    "first_error": "error: `gpu_mm_atomics_or` has goals that its tactic doesn't prove"
+   },
+   {
+    "id": "v07",
+    "file": "GpuAtomics.antt",
+    "description": "theory: max_new defined as min (laws and order independence of 'max' still hold; oracle and max_final_closed must break)",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [],
+    "first_error": "error: as printed, the two types first differ where one has `init` (expected), right after `final (\u03bb t'. amax (v t'))`, and the other has `(max init (v t))` (found)"
+   },
+   {
+    "id": "v08",
+    "file": "GpuAtomics.antt",
+    "description": "theory: exec runs the list last-to-first (right fold), so the schedule order is reversed",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [],
+    "first_error": "error: as printed, the two types first differ where one has `m` (expected), right after `get_elem? (rets`, and the other has `(atom_new op m)` (found)"
+   },
+   {
+    "id": "v09",
+    "file": "GpuAtomics.antt",
+    "description": "theory: max_new defined as min AND max_final_closed removed, so only the oracle contract can notice (max laws/order independence still hold for min)",
+    "exit_code": 1,
+    "rejected": true,
+    "failing_goals": [
+     "returns-clause-exact@line39",
+     "returns-clause-model@line39"
+    ],
+    "first_error": "error: `gpu_mm_atomics_max` has goals that its tactic doesn't prove"
+   }
+  ]
+ },
+ "files_sha256": {
+  "GpuAtomics.antt": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe",
+  "atomics.rt": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb",
+  "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab",
+  "SpecLib.antt": "9c48558fb0e1bcadb7b2d12e615bf3e18d03b6c075752879942aa53c33a49885",
+  "crate.json": "f8b26e281acf2dabef2162e97844ce6411022186aabd2f4e511ee08336efbe29",
+  "README.md": "575f4be0adf6b0615bb74312296658db7d0343b801b4e556b4a02cb04ebfae60",
+  "test_native.py": "5555192796fd9162a9d9f735aaf8ab7083a6273b107a9598b8c2477a0a7891e8",
+  "mutants.py": "2e6546726cec8b2d1bae4986d61d297e5c02f5333c77221a3e061c5a8da3f420"
+ }
+}

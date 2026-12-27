@@ -1,0 +1,22 @@
+error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07/barrier.rt:29:1
+   |
+29 | pub extern "C" fn gpu_mm_barrier_released(arrived_before: u32, expected: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { arrived_before : ℕ; expected : ℕ; }
+      ranges : { arrived_before : args.arrived_before < (2 ^ 32); expected : args.expected < (2 ^ 32); }
+    goal overflow_add-arrived_before, line 32 : (args.arrived_before + 1) < (2 ^ 32)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.arrived_before 1) (Prim.Native.Nat.◌^◌ 2 32)`
+      -- at `known.args.arrived_before` = `4294967295`, `known.args.expected` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_released-overflow_add-arrived_before-goal
+      pub gpu_mm_barrier_released-overflow_add-arrived_before {𝓁} : gpu_mm_barrier_released-overflow_add-arrived_before-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_released-overflow_add-arrived_before known = grind_qf
+
+found 1 error

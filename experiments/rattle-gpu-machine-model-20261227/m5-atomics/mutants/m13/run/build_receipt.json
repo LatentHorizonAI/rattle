@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_atomics",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798334885.7362592,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m13/atomics.rt": "d1c66df76575da3f677b82fc33371ff821723ca2ba8f69921671b8a097c7b000"
+  },
+  "specs": {
+    "Lib.antt": "9c48558fb0e1bcadb7b2d12e615bf3e18d03b6c075752879942aa53c33a49885",
+    "GpuAtomics.antt": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 7.972,
+      "stdout_tail": "",
+      "stderr_tail": "error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m13/atomics.rt:75:1\n   |\n75 | pub extern \"C\" fn gpu_mm_atomics_dec(old: u32, b: u32) -> u32\n   | ^\n      this-call : ThisCall\n      args : { old : \u2115; b : \u2115; }\n      ranges : { old : args.old < (2 ^ 32); b : args.b < (2 ^ 32); }\n      if-old-eq0 : { is : \u00ac (args.old \u2261 0); }\n      if-old-b : { is : args.old < args.b; }\n      -- no longer known: if-old-eq0, if-old-b\n      if-old-eq0 : { value : \u2115; branch :\n      | inl way\n        if-old-eq0 : { is : args.old \u2261 0; }\n        value-is : if-old-eq0.value \u2261 args.b\n      | inr way\n        if-old-eq0 : { is : \u00ac (args.old \u2261 0); }\n        if-old-b : { value : \u2115; branch :\n        | inl way\n          if-old-b : { is : args.b \u2264 args.old; }\n          value-is : if-old-b.value \u2261 args.b\n        | inr way\n          if-old-b : { is : args.old < args.b; }\n          value-is : if-old-b.value \u2261 args.old - 1\n        }\n        ranges-if-old-b : { value : if-old-b.value < (2 ^ 32); }\n        value-is : if-old-eq0.value \u2261 if-old-b.value\n      }\n      ranges-if-old-eq0 : { value : if-old-eq0.value < (2 ^ 32); }\n    goal returns-clause-exact, line 79 : \u27e6result \u2261 dec_new old b\u27e7 where old = args.old, b = args.b, result = if-old-eq0.value\n    goal returns-clause-model, line 79 : \u27e6result \u2261 atom_new (adec b) old\u27e7 where old = args.old, b = args.b, result = if-old-eq0.value\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_dec-returns-clause-exact-goal\n      pub gpu_mm_atomics_dec-returns-clause-exact {\ud835\udcc1} : gpu_mm_atomics_dec-returns-clause-exact-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      gpu_mm_atomics_dec-returns-clause-exact known = grind_qf\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798334894.4437547
+}

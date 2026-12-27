@@ -1,0 +1,14 @@
+{
+ "id": "m063",
+ "module": "AxiomCoverage",
+ "theorem": "sra-only-profile",
+ "original_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, false, true ]",
+ "mutated_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, true, true ]",
+ "edit": {
+  "old": "[ true, true, true, false, true ]",
+  "new": "[ true, true, true, true, true ]"
+ },
+ "why_wrong": "wrong entry for Coherence alone",
+ "file": "m063/mutant.antt",
+ "check_module": "M063"
+}

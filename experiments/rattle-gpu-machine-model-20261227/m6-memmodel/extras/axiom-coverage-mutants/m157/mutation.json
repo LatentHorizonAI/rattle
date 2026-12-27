@@ -1,0 +1,14 @@
+{
+ "id": "m157",
+ "module": "ScplSubsumed",
+ "theorem": "countb-one-uniq",
+ "original_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y",
+ "mutated_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 2 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y",
+ "edit": {
+  "old": "countb k p ≡ 1 →",
+  "new": "countb k p ≡ 2 →"
+ },
+ "why_wrong": "two true points",
+ "file": "m157/mutant.antt",
+ "check_module": "M157"
+}

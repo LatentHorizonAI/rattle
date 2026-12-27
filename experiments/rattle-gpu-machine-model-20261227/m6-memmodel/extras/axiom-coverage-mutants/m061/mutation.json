@@ -1,0 +1,14 @@
+{
+ "id": "m061",
+ "module": "AxiomCoverage",
+ "theorem": "sra-drop-profile",
+ "original_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, true, false ]",
+ "mutated_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, false, false, true, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for a decisive axiom",
+ "file": "m061/mutant.antt",
+ "check_module": "M061"
+}

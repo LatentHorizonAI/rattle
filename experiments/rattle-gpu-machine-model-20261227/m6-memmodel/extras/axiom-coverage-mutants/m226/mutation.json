@@ -1,0 +1,14 @@
+{
+ "id": "m226",
+ "module": "ScplSubsumed",
+ "theorem": "edge",
+ "original_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+ "mutated_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+ "edit": {
+  "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+  "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+ },
+ "why_wrong": "without Coherence po-loc W->W may go backwards",
+ "file": "m226/mutant.antt",
+ "check_module": "M226"
+}

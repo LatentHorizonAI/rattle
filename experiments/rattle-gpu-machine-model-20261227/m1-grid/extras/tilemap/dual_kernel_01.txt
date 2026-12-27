@@ -1,0 +1,8 @@
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev": 26 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev": 26 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev/records"
+checked: 3556 items
+native extensions enabled: nat; items that took an answer from native code: 1129
+passed
+ANTT_CORE_DUAL_RC=0

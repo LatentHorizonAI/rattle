@@ -1,0 +1,14 @@
+{
+ "id": "m057",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-sane",
+ "original_statement": "pub rfsc-sane : saneAll tRfsc ≡ true",
+ "mutated_statement": "pub rfsc-sane : saneAll tRfsc ≡ false",
+ "edit": {
+  "old": "saneAll tRfsc ≡ true",
+  "new": "saneAll tRfsc ≡ false"
+ },
+ "why_wrong": "every candidate is sane",
+ "file": "m057/mutant.antt",
+ "check_module": "M057"
+}

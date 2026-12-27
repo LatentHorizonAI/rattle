@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_barrier",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339849.6250103,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07/barrier.rt": "19289dc68af685ee483fcef3dd0b5f47717bda075243b9e7002d948a45b3cde7"
+  },
+  "specs": {
+    "Lib.antt": "a6a0c51091626709017b4468e278d7327debf3b65fb497e7ad3e8147ff1399d0",
+    "GpuBarrier.antt": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 7.566,
+      "stdout_tail": "",
+      "stderr_tail": "error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07/barrier.rt:29:1\n   |\n29 | pub extern \"C\" fn gpu_mm_barrier_released(arrived_before: u32, expected: u32) -> u32\n   | ^\n      this-call : ThisCall\n      args : { arrived_before : \u2115; expected : \u2115; }\n      ranges : { arrived_before : args.arrived_before < (2 ^ 32); expected : args.expected < (2 ^ 32); }\n    goal overflow_add-arrived_before, line 32 : (args.arrived_before + 1) < (2 ^ 32)\n      -- change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.\u25cc<\u25cc (Prim.Native.Nat.\u25cc+\u25cc known.args.arrived_before 1) (Prim.Native.Nat.\u25cc^\u25cc 2 32)`\n      -- at `known.args.arrived_before` = `4294967295`, `known.args.expected` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_released-overflow_add-arrived_before-goal\n      pub gpu_mm_barrier_released-overflow_add-arrived_before {\ud835\udcc1} : gpu_mm_barrier_released-overflow_add-arrived_before-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      gpu_mm_barrier_released-overflow_add-arrived_before known = grind_qf\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339857.6932847
+}

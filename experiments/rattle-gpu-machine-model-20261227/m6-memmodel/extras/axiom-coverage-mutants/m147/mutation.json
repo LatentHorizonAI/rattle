@@ -1,0 +1,14 @@
+{
+ "id": "m147",
+ "module": "ScplSubsumed",
+ "theorem": "po-trans",
+ "original_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es x z ≡ true",
+ "mutated_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es z x ≡ true",
+ "edit": {
+  "old": "→ poF es x z ≡ true",
+  "new": "→ poF es z x ≡ true"
+ },
+ "why_wrong": "po is not symmetric",
+ "file": "m147/mutant.antt",
+ "check_module": "M147"
+}

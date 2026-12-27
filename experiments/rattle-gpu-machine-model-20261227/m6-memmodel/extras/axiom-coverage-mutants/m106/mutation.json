@@ -1,0 +1,14 @@
+{
+ "id": "m106",
+ "module": "AxiomCoverage",
+ "theorem": "corr-only-profile",
+ "original_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]",
+ "mutated_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, true, true, true, true ]",
+ "edit": {
+  "old": "[ false, false, true, true, true ]",
+  "new": "[ false, true, true, true, true ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m106/mutant.antt",
+ "check_module": "M106"
+}

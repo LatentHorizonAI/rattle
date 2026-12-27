@@ -1,0 +1,105 @@
+this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+proved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)
+
+export gpu_mm_warp::gpu_mm_warp_shfl_src, as symbol `gpu_mm_warp_shfl_src`
+    // Its type is `fn(u32, u32, u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_shfl_src(mode: u32, lane: u32, b: u32, c: u32) -> u32
+        ensures exact { result ≡ shfl_pack (mode % 4) (lane % 32) b c }
+    {
+        let m = mode % 4;
+        let l = lane % 32;
+        let bv = b % 32;
+        let cv = c % 32;
+        let seg = (c / 256) % 32;
+        let j = raw_j_fn(m, l, bv, seg);
+        let p = raw_p_fn(m, l, bv, cv, seg);
+        if p { j | 32 } else { l }
+    }
+
+export gpu_mm_warp::gpu_mm_warp_ballot, as symbol `gpu_mm_warp_ballot`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_ballot(active: u32, pred: u32) -> u32
+        ensures exact { result ≡ ballot active pred }
+    {
+        active & pred
+    }
+
+export gpu_mm_warp::gpu_mm_warp_popc, as symbol `gpu_mm_warp_popc`
+    // Its type is `fn(u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_popc(x: u32) -> u32
+        ensures exact { result ≡ popc x }
+    {
+        let mut count: u32 = 0;
+        let mut i: u32 = 0;
+        while i < 32 {
+            count = count + (x >> i) % 2;
+            i = i + 1;
+        }
+        count
+    }
+
+export gpu_mm_warp::gpu_mm_warp_any, as symbol `gpu_mm_warp_any`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_any(active: u32, pred: u32) -> u32
+        ensures exact { result ≡ cond (vote_any active pred) 1 0 }
+    {
+        if (active & pred) != 0 { 1 } else { 0 }
+    }
+
+export gpu_mm_warp::gpu_mm_warp_all, as symbol `gpu_mm_warp_all`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_all(active: u32, pred: u32) -> u32
+        ensures exact { result ≡ cond (vote_all active pred) 1 0 }
+    {
+        if (active & pred) == active { 1 } else { 0 }
+    }
+
+export gpu_mm_warp::gpu_mm_warp_uni, as symbol `gpu_mm_warp_uni`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_uni(active: u32, pred: u32) -> u32
+        ensures exact { result ≡ cond (vote_uni active pred) 1 0 }
+    {
+        let bal = active & pred;
+        if bal == 0 { 1 } else if bal == active { 1 } else { 0 }
+    }
+
+export gpu_mm_warp::gpu_mm_warp_cuda_c, as symbol `gpu_mm_warp_cuda_c`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_warp_cuda_c(mode: u32, width: u32) -> u32
+        ensures exact { result ≡ cuda_c (mode % 4) width }
+    {
+        let s = if width < 32 { 32 - width } else { 0 };
+        if mode % 4 == 0 { s * 256 } else { s * 256 + 31 }
+    }
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.

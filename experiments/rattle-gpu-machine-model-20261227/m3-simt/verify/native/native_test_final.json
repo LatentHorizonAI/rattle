@@ -1,0 +1,48 @@
+{
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so",
+  "library_sha256": "1c15f7821ec337111b849388ae9b9f687b3c984b39320bb0a2dc8d16e66b7a36",
+  "seed": 20261227,
+  "exports": {
+    "gpu_mm_simt_taken": {
+      "cases": 1010404,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_simt_not_taken": {
+      "cases": 1010404,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_simt_reconverge": {
+      "cases": 1010404,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_simt_loop_continue": {
+      "cases": 1010404,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_simt_any_active": {
+      "cases": 1000102,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_simt_demo": {
+      "cases": 307584,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "edge_mask_pairs": 10404,
+  "random_pairs": 1000000,
+  "reference_disagreements_lane_vs_operator": 0,
+  "mask_algebra_violations_on_native": 0,
+  "demo_reference_disagreements_interp_vs_c": 0,
+  "warp_simulations": 4000,
+  "warp_lane_mismatches": 0,
+  "total_cases": 5349302,
+  "total_mismatches": 0,
+  "elapsed_s": 32.67,
+  "status": "pass"
+}

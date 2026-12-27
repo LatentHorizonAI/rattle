@@ -1,0 +1,430 @@
+{
+ "schema": "cc-gpu-machine-model.native_test.v1",
+ "module": "m6-memmodel",
+ "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/runs/final/gpu_mm_memmodel_proved.so",
+ "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+ "cases": 242492,
+ "mismatches": 0,
+ "mismatch_examples": [],
+ "reference": "independent herd-style enumerator in this file (written from the PTX ISA memory consistency model)",
+ "per_test": [
+  {
+   "id": 1,
+   "name": "MP",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 2,
+   "name": "MP+rel+acq",
+   "reference_allowed_codes": [
+    0,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 3,
+   "name": "MP+F.ar",
+   "reference_allowed_codes": [
+    0,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 4,
+   "name": "MP+F.sc",
+   "reference_allowed_codes": [
+    0,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    2,
+    3
+   ],
+   "candidates": 8
+  },
+  {
+   "id": 5,
+   "name": "SB",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    1,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 6,
+   "name": "SB+F.sc",
+   "reference_allowed_codes": [
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    1,
+    2,
+    3
+   ],
+   "candidates": 8
+  },
+  {
+   "id": 7,
+   "name": "SB+F.ar",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    1,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 8,
+   "name": "LB",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 9,
+   "name": "LB+acq+rel",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 10,
+   "name": "CoRR",
+   "reference_allowed_codes": [
+    0,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    2,
+    3
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 11,
+   "name": "2+2W",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2
+   ],
+   "candidates": 4
+  },
+  {
+   "id": 12,
+   "name": "IRIW",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "candidates": 16
+  },
+  {
+   "id": 13,
+   "name": "IRIW+F.sc",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "candidates": 32
+  },
+  {
+   "id": 14,
+   "name": "WRC+rel+acq",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "candidates": 8
+  },
+  {
+   "id": 15,
+   "name": "WRC",
+   "reference_allowed_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sc_codes": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "candidates": 8
+  }
+ ],
+ "expected_weak_verdicts": [
+  {
+   "id": 1,
+   "name": "MP",
+   "weak_code": 1,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 2,
+   "name": "MP+rel+acq",
+   "weak_code": 1,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 3,
+   "name": "MP+F.ar",
+   "weak_code": 1,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 4,
+   "name": "MP+F.sc",
+   "weak_code": 1,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 5,
+   "name": "SB",
+   "weak_code": 0,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 6,
+   "name": "SB+F.sc",
+   "weak_code": 0,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 7,
+   "name": "SB+F.ar",
+   "weak_code": 0,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 8,
+   "name": "LB",
+   "weak_code": 3,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 9,
+   "name": "LB+acq+rel",
+   "weak_code": 3,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 10,
+   "name": "CoRR",
+   "weak_code": 1,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 11,
+   "name": "2+2W",
+   "weak_code": 3,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 12,
+   "name": "IRIW",
+   "weak_code": 5,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  },
+  {
+   "id": 13,
+   "name": "IRIW+F.sc",
+   "weak_code": 5,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 14,
+   "name": "WRC+rel+acq",
+   "weak_code": 3,
+   "expected": "forbidden",
+   "oracle": 0,
+   "agrees": true
+  },
+  {
+   "id": 15,
+   "name": "WRC",
+   "weak_code": 3,
+   "expected": "allowed",
+   "oracle": 1,
+   "agrees": true
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/antt-shared/cache
+src/Lib.antt:83:8: TypeMismatch: in `linear3_decode_encode`: expected type `coord_y (linear3 x y z dx dy) dx dy ≡ y`, but this has type `(x + dx * (y + dy * z)) / dx % dy ≡ y`
+  computed as far as they go, the two types are `Path ℕ ((x + dx * (y + dy * z)) / dy % dy) y` (expected) and `Path ℕ ((x + dx * (y + dy * z)) / dx % dy) y` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:65:5: note: the two sides may simply be different. (in `linear3_decode_encode`)
+  If they should be equal, what stands between them may be `◌/◌` (`Prim.Native.Nat.◌/◌`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:94:3: TacticRefused: in `linear3_encode_decode`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `dx * (coord_y i dx dy + dy * coord_z i dx dy)` = 1, and 0 for every other atom. These values may be no real counterexample: `omega` takes `i / dx` for a number of its own, and may not know how it depends on `dx`. It read 5 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Lib.antt:113:17: TypeMismatch: in `linear3_decode_lt`: expected type `coord_y i dx dy < dy`, but this has type `i / dx % dy < dy`
+  computed as far as they go, the two types are `suc (i / dy % dy) ≤ dy` (expected) and `suc (i / dx % dy) ≤ dy` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:104:5: note: the two sides may simply be different. (in `linear3_decode_lt`)
+  If they should be equal, what stands between them may be `◌/◌` (`Prim.Native.Nat.◌/◌`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:115:5: DependsOnUnadmitted: 5 declarations that depend on `linear3_decode_encode`, which was rejected, were not checked: linear3_injective, thread_decode_encode, thread_linear_injective (via linear3_injective) and 2 more
+src/Lib.antt:156:5: DependsOnUnadmitted: 3 declarations that depend on `linear3_decode_lt`, which was rejected, were not checked: thread_encode_decode, cta_encode_decode, launch_encode_decode (via cta_encode_decode)
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 89 declaration(s) admitted, 11 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 89 declaration(s) admitted, 11 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 866 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 89 declaration(s) admitted, 11 not, in 5.01 s

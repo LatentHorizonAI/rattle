@@ -1,0 +1,14 @@
+{
+ "id": "m149",
+ "module": "ScplSubsumed",
+ "theorem": "po-irr",
+ "original_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ true → ⊥",
+ "mutated_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ false → ⊥",
+ "edit": {
+  "old": "poF es x x ≡ true",
+  "new": "poF es x x ≡ false"
+ },
+ "why_wrong": "poF es x x is false, so the premise holds",
+ "file": "m149/mutant.antt",
+ "check_module": "M149"
+}

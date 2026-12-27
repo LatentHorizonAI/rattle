@@ -1,0 +1,346 @@
+{
+ "all_ok": true,
+ "baseline_interleaved_fraction": {
+  "1": 0.566406,
+  "10": 0.0,
+  "11": 0.347656,
+  "12": 0.0,
+  "13": 0.0,
+  "14": 0.054688,
+  "15": 0.078125,
+  "2": 0.496094,
+  "3": 0.679688,
+  "4": 0.683594,
+  "5": 0.097656,
+  "6": 0.503906,
+  "7": 0.410156,
+  "8": 0.421875,
+  "9": 0.453125
+ },
+ "cases": [
+  {
+   "case": "A0 unmodified interpreter run",
+   "expected": "PASS",
+   "findings": [],
+   "got": "PASS",
+   "not_pass": [
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.51
+  },
+  {
+   "case": "B1 forbidden MP+F.sc outcome injected consistently (raw, histograms, timing)",
+   "expected": "FINDINGS",
+   "findings": [
+    {
+     "by": "m6 oracle",
+     "observed_forbidden_codes": {
+      "1": 1
+     },
+     "test": "MP+F.sc"
+    }
+   ],
+   "got": "FINDINGS",
+   "not_pass": [
+    [
+     "T5v2 MP+F.sc: no observed outcome is forbidden by the model",
+     "FINDING"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.49
+  },
+  {
+   "case": "B2 same, oracles disabled: catalogue fallback still reports it",
+   "expected": "FINDINGS",
+   "findings": [
+    {
+     "by": "catalogue",
+     "observed_forbidden_codes": {
+      "1": 1
+     },
+     "test": "MP+F.sc"
+    }
+   ],
+   "got": "FINDINGS",
+   "not_pass": [
+    [
+     "T5v2 MP+F.sc: catalogue-forbidden weak outcome not observed",
+     "FINDING"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.48
+  },
+  {
+   "case": "B3 forbidden outcome only in histograms (raw keys disagree)",
+   "expected": "FAIL+FINDINGS",
+   "findings": [
+    {
+     "by": "m6 oracle",
+     "observed_forbidden_codes": {
+      "1": 1
+     },
+     "test": "MP+F.sc"
+    }
+   ],
+   "got": "FAIL+FINDINGS",
+   "not_pass": [
+    [
+     "T5v2 MP+F.sc: launch configurations and placements regenerate (sha256 at launch time), pla",
+     "FAIL"
+    ],
+    [
+     "T5v2 MP+F.sc: no observed outcome is forbidden by the model",
+     "FINDING"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.58
+  },
+  {
+   "case": "B4 allowed weak MP outcome injected: no finding, counted as non-SC",
+   "expected": "PASS",
+   "findings": [],
+   "got": "PASS",
+   "not_pass": [
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.51
+  },
+  {
+   "case": "C1 test histogram != sum of launch histograms",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 SB: test histogram == sum of launch histograms",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.58
+  },
+  {
+   "case": "C2 one instance removed from a launch (not K x N)",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 SB: launch configurations and placements regenerate (sha256 at launch time), placemen",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.59
+  },
+  {
+   "case": "D1 raw keys byte flipped, sha256 not updated",
+   "expected": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "findings": [],
+   "got": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "not_pass": [
+    [
+     "T5v2 LB: launch configurations and placements regenerate (sha256 at launch time), placemen",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ],
+    [
+     "transfer integrity: every transferred raw array decoded and matched both GPU-side sha256 r",
+     "ERROR"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.57
+  },
+  {
+   "case": "D2 transferred raw timing file missing from the archive",
+   "expected": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "findings": [],
+   "got": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "not_pass": [
+    [
+     "T5v2 LB+acq+rel: launch configurations and placements regenerate (sha256 at launch time), ",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ],
+    [
+     "transfer integrity: every transferred raw array decoded and matched both GPU-side sha256 r",
+     "ERROR"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.68
+  },
+  {
+   "case": "E1 recorded launch configuration does not regenerate",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 2+2W: test histogram == sum of launch histograms",
+     "FAIL"
+    ],
+    [
+     "T5v2 2+2W: launch configurations and placements regenerate (sha256 at launch time), placem",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.46
+  },
+  {
+   "case": "E2 recorded placement sha256 does not regenerate",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 IRIW+F.sc: launch configurations and placements regenerate (sha256 at launch time), p",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.52
+  },
+  {
+   "case": "F1 one testing warp did not finish",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 WRC+rel+acq: launch configurations and placements regenerate (sha256 at launch time),",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.51
+  },
+  {
+   "case": "F2 go-word poll timeouts: WARN only",
+   "expected": "PASS",
+   "findings": [],
+   "got": "PASS",
+   "not_pass": [
+    [
+     "T5v2 MP+rel+acq: no go-word or timer timeouts",
+     "WARN"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.55
+  },
+  {
+   "case": "G1 invalid register value (7) in an MP instance",
+   "expected": "FAIL",
+   "findings": [],
+   "got": "FAIL",
+   "not_pass": [
+    [
+     "T5v2 MP: every instance has well-formed registers and final values",
+     "FAIL"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.64
+  },
+  {
+   "case": "H1 worker did not complete",
+   "expected": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "findings": [],
+   "got": "INCOMPLETE_OR_INTEGRITY_ERROR",
+   "not_pass": [
+    [
+     "T5v2 worker completed",
+     "ERROR"
+    ],
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ],
+    [
+     "worker completed (smoke ok)",
+     "ERROR"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.6
+  },
+  {
+   "case": "H2 oracles disabled on the unmodified run: PASS, m6 NOT_CHECKED reported",
+   "expected": "PASS",
+   "findings": [],
+   "got": "PASS",
+   "not_pass": [
+    [
+     "results come from real silicon (backend cuda)",
+     "WARN"
+    ]
+   ],
+   "ok": true,
+   "seconds": 0.41
+  }
+ ],
+ "input": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon-review/t5v2/selftest_runs/bundle_test_d7b93bae577e/results/20261227T032924Z_t5v2_interp_GETH_523a40",
+ "run_id": "20261227T032924Z_t5v2_interp_GETH_523a40",
+ "schema": "cc-gpu-machine-model.silicon.t5v2.v1.selftest",
+ "utc": "2026-12-27T03:30:35Z"
+}

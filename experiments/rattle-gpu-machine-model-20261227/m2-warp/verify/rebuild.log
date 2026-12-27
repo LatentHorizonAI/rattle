@@ -1,0 +1,8 @@
+[bodies] rc=0 elapsed=205.338s
+[object] rc=0 elapsed=0.262s
+[imports] rc=0 elapsed=0.162s
+[shared-image] rc=0 elapsed=0.043s
+[theorem] rc=0 elapsed=8.994s
+[typing] rc=0 elapsed=2.638s
+[verdict] rc=0 elapsed=4.962s
+{"status": "passed", "crate": "gpu_mm_warp", "upto": "verdict", "library_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb", "forbidden_hits": 0}

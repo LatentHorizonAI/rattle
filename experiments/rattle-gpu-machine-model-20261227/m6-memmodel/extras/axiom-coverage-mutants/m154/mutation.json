@@ -1,0 +1,14 @@
+{
+ "id": "m154",
+ "module": "ScplSubsumed",
+ "theorem": "countb-zero-e",
+ "original_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < k → p z ≡ true → ⊥",
+ "mutated_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < suc k → p z ≡ true → ⊥",
+ "edit": {
+  "old": "z < k →",
+  "new": "z < suc k →"
+ },
+ "why_wrong": "z = k is not counted",
+ "file": "m154/mutant.antt",
+ "check_module": "M154"
+}

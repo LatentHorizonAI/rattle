@@ -1,0 +1,14 @@
+{
+ "id": "m227",
+ "module": "ScplSubsumed",
+ "theorem": "scpl-subsumed",
+ "original_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (scplM es c)",
+ "mutated_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → AxScPerLoc (scplM es c)",
+ "edit": {
+  "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+  "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+ },
+ "why_wrong": "Coherence replaced by a duplicate of Causality-fr (verify/mutants/w01's edit): st x=1; st x=2 with x final 1 violates SC per location only",
+ "file": "m227/mutant.antt",
+ "check_module": "M227"
+}

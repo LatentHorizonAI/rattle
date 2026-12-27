@@ -1,0 +1,14 @@
+{
+ "id": "m214",
+ "module": "ScplSubsumed",
+ "theorem": "e-fr",
+ "original_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) x y ≡ true → JC es c x y",
+ "mutated_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) y x ≡ true → JC es c x y",
+ "edit": {
+  "old": "mget (frM es c) x y ≡ true → JC",
+  "new": "mget (frM es c) y x ≡ true → JC"
+ },
+ "why_wrong": "reversed edge",
+ "file": "m214/mutant.antt",
+ "check_module": "M214"
+}

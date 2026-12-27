@@ -1,0 +1,14 @@
+{
+ "id": "m126",
+ "module": "ScplSubsumed",
+ "theorem": "sl-trans",
+ "original_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ true → sameLoc es x z ≡ true",
+ "mutated_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ false → sameLoc es x z ≡ true",
+ "edit": {
+  "old": "sameLoc es y z ≡ true →",
+  "new": "sameLoc es y z ≡ false →"
+ },
+ "why_wrong": "x, y on one location, z on another",
+ "file": "m126/mutant.antt",
+ "check_module": "M126"
+}

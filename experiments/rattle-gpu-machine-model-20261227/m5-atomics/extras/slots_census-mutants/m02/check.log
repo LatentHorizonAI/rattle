@@ -1,0 +1,12 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt:22:50: TypeMismatch: in `lt_of_get_elem`: expected type `std.Path.Path (Option ℕ) none (some t)`, but this has type `t ≡ t`
+  computed as far as they go, the two types are `Path (Option ℕ) none (some t)` (expected) and `Path ℕ t t` (found)
+  (to paste this, add: from std.Option use Option, none)
+src/Slots.antt:50:5: DependsOnUnadmitted: 1 declaration that depends on `lt_of_get_elem`, which was rejected, was not checked: add_slots_disjoint
+src/Slots.antt: 6 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 138 declaration(s) admitted, 2 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1050 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 138 declaration(s) admitted, 2 not, in 6.13 s
+
+exit=1

@@ -1,0 +1,23 @@
+[theorem] rc=1 elapsed=7.895s
+
+error: expected type `◌≡◌ {A = ℕ} 0 (?0 this_target known way)`, but this has type `1 ≡ any_active_word known.args.mask`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12/Lib.antt:34:32
+   |
+34 |     [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 34:17)
+      (to paste this, add: from RattleGenerated.Prelude use ℕ; from std.Path use ◌≡◌)
+
+found 1 error
+
+
+
+error: expected type `◌≡◌ {A = ℕ} 0 (?0 this_target known way)`, but this has type `1 ≡ any_active_word known.args.mask`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12/Lib.antt:34:32
+   |
+34 |     [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 34:17)
+      (to paste this, add: from RattleGenerated.Prelude use ℕ; from std.Path use ◌≡◌)
+
+found 1 error

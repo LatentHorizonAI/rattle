@@ -1,0 +1,13 @@
+{
+  "id": "v05",
+  "breaks": "blocks: only kind 1 is bar.arrive; kinds >= 2 wrongly treated as bar.sync",
+  "old": "    if kind != 0 { return 0; }",
+  "new": "    if kind == 1 { return 0; }",
+  "mutated_rt_sha256": "965e64c18be64d360afedf458f9bd6eed3a53bf1b4abb0dfb7f0af24a8afd17b",
+  "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v05/run --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 168.4,
+  "first_error_line": "error: `gpu_mm_barrier_blocks` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

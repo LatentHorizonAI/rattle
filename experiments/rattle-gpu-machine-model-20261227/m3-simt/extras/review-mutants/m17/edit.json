@@ -1,0 +1,11 @@
+{
+ "id": "m17",
+ "target": "issue_busy",
+ "what": "m05 again with the true fact under a typed let, so that omega reads it (m05's own refusal is a CannotInfer on the untyped fact, a weak control): a busy lane set issues 0 instructions",
+ "edits": [
+  [
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 0\nissue_busy p l hl hp =\n  let f : issue p ≡ 1 = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp) in\n  omega f"
+  ]
+ ]
+}

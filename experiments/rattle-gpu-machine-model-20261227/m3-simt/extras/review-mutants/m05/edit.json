@@ -1,0 +1,11 @@
+{
+ "id": "m05",
+ "target": "issue_busy",
+ "what": "wrong value: a busy lane set issues 0 instructions; omega is given the true fact (issue = 1)",
+ "edits": [
+  [
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 0\nissue_busy p l hl hp = omega (ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp))"
+  ]
+ ]
+}

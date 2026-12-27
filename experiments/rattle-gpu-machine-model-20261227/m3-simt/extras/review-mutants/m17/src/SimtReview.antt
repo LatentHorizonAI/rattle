@@ -1,0 +1,144 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Review lemmas for module M3 (crate gpu_mm_simt, theory GpuSimt), added on 2026-12-27 after the
+-- independent verification. The theory is imported unchanged: src/GpuSimt.antt is a byte copy of
+-- ../../GpuSimt.antt (sha256 964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49).
+-- Nothing here changes a definition of the theory. `cost`, `any_below`, `taken_word` and
+-- `not_taken_word` are plain `pub` in the theory, so they cannot be opened here: every fact about
+-- them below comes from the theory's exported lemmas.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, bit_or
+from native.Bits use zero-test_bit, bit_or-lt-two-pow
+from std.Bool use Bool, cond, false, true, not, ◌&&◌, ◌||◌, true≢false, false≢true
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌, fun_ext
+from gpumodel.GpuSimt use
+    Expr, Stmt, Const, Reg, Add, Skip, Assign, If, eval, nz, wexec, taken_set, not_taken_set,
+    inactive_untouched, uniform_else_no_divergence, uniform_branch_then_warp,
+    split_disjoint, taken_within,
+    lane_bit, mask_of, mask_of_lt, lane_bit_mask_of, any_below, any_active_nonzero,
+    any_active_word_model, issue, cost, divergent_branch_cost, uniform_branch_cost_then,
+    uniform_branch_cost_else, taken_word, not_taken_word, taken_word_lt, not_taken_word_lt
+
+-- ===================================================================== (3) uniform branches
+-- The other direction of `uniform_then_else_side_noop`: if every active lane's condition fails,
+-- the `then` side runs under an empty lane set, so it leaves any warp state unchanged.
+pub uniform_else_then_side_noop : (e : Expr) (s : Stmt) (active : ℕ → Bool) (R R2 : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  wexec s (taken_set active e R) R2 ≡ R2
+uniform_else_then_side_noop e s active R R2 h =
+  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))
+
+-- ===================================================================== (6) issue-count model
+cond_one_true : (b : Bool) → ◌≡◌ {A = ℕ} (cond b 1 0) 1 → b ≡ true
+cond_one_true true h = refl
+cond_one_true false h = let z : ◌≡◌ {A = ℕ} 0 1 = h in absurd (omega z)
+
+-- a lane set with a lane below 32 has `any_below 32` true (from the exported mask lemmas)
+any_below_of_lane : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → any_below 32 p ≡ true
+any_below_of_lane p l hl hp =
+  let nz0 : mask_of p ≡ 0 → ⊥ =
+    λ z. true≢false (sym hp ∙ sym (lane_bit_mask_of p l hl) ∙ ap (λ m. lane_bit m l) z ∙ zero-test_bit l) in
+  cond_one_true (any_below 32 p) (sym (any_active_word_model p) ∙ any_active_nonzero (mask_of p) (mask_of_lt p) nz0)
+
+-- a lane set with a lane below 32 issues exactly one warp instruction (the positive counterpart
+-- of `cost_idle`; a set whose lanes are all 32 or above issues nothing)
+pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 0
+issue_busy p l hl hp =
+  let f : issue p ≡ 1 = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp) in
+  omega f
+
+and_true_r : (a b : Bool) → (a && b) ≡ true → b ≡ true
+and_true_r true b h = h
+and_true_r false b h = absurd (false≢true h)
+
+and_not_true_r : (a b : Bool) → (a && not b) ≡ true → b ≡ false
+and_not_true_r true true h = absurd (false≢true h)
+and_not_true_r true false h = refl
+and_not_true_r false b h = absurd (false≢true h)
+
+and_false_l_of_r : (x y : Bool) → (x && y) ≡ false → y ≡ true → x ≡ false
+and_false_l_of_r true true h hy = h
+and_false_l_of_r true false h hy = absurd (false≢true hy)
+and_false_l_of_r false y h hy = refl
+
+-- the not-taken lanes keep their pre-branch registers while `then` runs (they are not in the
+-- taken set), so they still fail the condition afterwards
+not_taken_after_then : (e : Expr) (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  not_taken_set active e R l ≡ true → nz (eval e l (wexec s (taken_set active e R) R l)) ≡ false
+not_taken_after_then e s active R l h =
+  let hT : taken_set active e R l ≡ false =
+    and_false_l_of_r (taken_set active e R l) (not_taken_set active e R l) (split_disjoint active e R l) h in
+  ap (λ q. nz (eval e l q)) (inactive_untouched s (taken_set active e R) R l hT)
+  ∙ and_not_true_r (active l) (nz (eval e l (R l))) h
+
+-- Cost decomposition, for every branch (divergent or not): running a branch under the whole warp
+-- costs what running it under the taken lanes and then, on the result, under the not-taken lanes
+-- costs, except that the branch instruction itself is issued once instead of once per half.
+pub branch_cost_splits : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  cost (If e s t) active R + issue (taken_set active e R) + issue (not_taken_set active e R)
+  ≡ issue active + cost (If e s t) (taken_set active e R) R
+    + cost (If e s t) (not_taken_set active e R) (wexec (If e s t) (taken_set active e R) R)
+branch_cost_splits e s t active R =
+  let hT : (l : ℕ) → taken_set active e R l ≡ true → nz (eval e l (R l)) ≡ true =
+    λ l h. and_true_r (active l) (nz (eval e l (R l))) h in
+  let hN : (l : ℕ) → not_taken_set active e R l ≡ true →
+             nz (eval e l (wexec s (taken_set active e R) R l)) ≡ false =
+    λ l h. not_taken_after_then e s active R l h in
+  let d0 = divergent_branch_cost e s t active R in
+  let d1 = uniform_branch_cost_then e s t (taken_set active e R) R hT in
+  let d2 = uniform_branch_cost_else e s t (not_taken_set active e R) (wexec s (taken_set active e R) R) hN in
+  let d3 : cost (If e s t) (not_taken_set active e R) (wexec (If e s t) (taken_set active e R) R)
+         ≡ cost (If e s t) (not_taken_set active e R) (wexec s (taken_set active e R) R) =
+    ap (λ Q. cost (If e s t) (not_taken_set active e R) Q) (uniform_branch_then_warp e s t (taken_set active e R) R hT) in
+  omega (d0, d1, d2, d3)
+
+-- A divergent branch on hardware lanes (some lane below 32 takes `then`, some lane below 32 takes
+-- `else`): the branch is issued exactly once, and the warp pays both uniform halves in full,
+-- sharing only that one branch issue.
+pub divergent_branch_cost_both_sides : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l1 l2 : ℕ) →
+  l1 < 32 → taken_set active e R l1 ≡ true → l2 < 32 → not_taken_set active e R l2 ≡ true →
+  (cost (If e s t) active R
+     ≡ 1 + cost s (taken_set active e R) R + cost t (not_taken_set active e R) (wexec s (taken_set active e R) R))
+  × (cost (If e s t) active R + 1
+     ≡ cost (If e s t) (taken_set active e R) R
+       + cost (If e s t) (not_taken_set active e R) (wexec (If e s t) (taken_set active e R) R))
+divergent_branch_cost_both_sides e s t active R l1 l2 h1 t1 h2 t2 =
+  let iA : issue active ≡ 1 = issue_busy active l1 h1 (taken_within active e R l1 t1) in
+  let iT : issue (taken_set active e R) ≡ 1 = issue_busy (taken_set active e R) l1 h1 t1 in
+  let iN : issue (not_taken_set active e R) ≡ 1 = issue_busy (not_taken_set active e R) l2 h2 t2 in
+  let d0 = divergent_branch_cost e s t active R in
+  let sp = branch_cost_splits e s t active R in
+  (omega (iA, d0), omega (iA, iT, iN, sp))
+
+-- ===================================================================== refuted weakenings
+-- The statements of the builder's mutants m09, m18 and m08 (a theorem with its hypothesis
+-- dropped) are false: each is refuted by a concrete counterexample, evaluated by the checker.
+
+-- m09: without uniformity, a branch is not its `then` side. Counterexample: condition 0 on every
+-- lane, `then` = r0 := 1, `else` = skip, all lanes active, all registers 0; lane 0, register 0
+-- ends 0 after the branch but 1 after the `then` side alone.
+pub uniform_branch_then_needs_uniformity :
+  ((e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) → (l : ℕ) →
+     wexec (If e s t) active R l ≡ wexec s active R l) → ⊥
+uniform_branch_then_needs_uniformity H =
+  let p : ◌≡◌ {A = ℕ} 0 1 = ap (λ f. f 0) (H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) 0) in
+  absurd (omega p)
+
+-- m18: without disjointness, two lane groups run one after the other are not one SIMT run of the
+-- union. Counterexample: r0 := r0 + 1 with both groups = every lane, registers 0; lane 0's r0 is
+-- 1 after one run of the union but 2 after the two group runs.
+pub split_warp_needs_disjointness :
+  ((s : Stmt) (A B : ℕ → Bool) (R : ℕ → ℕ → ℕ) → (l : ℕ) →
+     wexec s (λ k. A k || B k) R l ≡ wexec s B (wexec s A R) l) → ⊥
+split_warp_needs_disjointness H =
+  let p : ◌≡◌ {A = ℕ} 1 2 =
+    ap (λ f. f 0) (H (Assign 0 (Add (Reg 0) (Const 1))) (λ k. true) (λ k. true) (λ k r. 0) 0) in
+  absurd (omega p)
+
+-- m08: without a < 2^32, taken | not_taken = a is false: both words are below 2^32, so their
+-- union is too, and it cannot be a = 2^32.
+pub cover_needs_bound : ((a c : ℕ) → bit_or (taken_word a c) (not_taken_word a c) ≡ a) → ⊥
+cover_needs_bound H =
+  let p : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) ≡ 4294967296 = H 4294967296 0 in
+  let b : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) < 4294967296 =
+    bit_or-lt-two-pow 32 (taken_word 4294967296 0) (not_taken_word 4294967296 0)
+      (taken_word_lt 4294967296 0) (not_taken_word_lt 4294967296 0) in
+  absurd (omega (p, b))

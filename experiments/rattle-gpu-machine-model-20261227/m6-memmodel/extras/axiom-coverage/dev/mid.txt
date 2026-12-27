@@ -1,0 +1,37 @@
+-- The allowed codes and the verdict of a test under the kept axioms, computed as the theory's allowedL.
+-- A test is mkT p o (program p, observables o): the fields of the theory's record Test are private to its
+-- file, so these definitions take p and o; for the test mkT p o the theory's events are evsOf p.
+abbrev pub keepSel : Sel → List (List Ins) → List Obs → List (ℕ × ℕ) → List ℕ
+keepSel s p o c = cond (wfB (evsOf p) c && judgeSel s (evsOf p) c) (outcome (mkT p o) c ∷ []) []
+
+abbrev pub allowedSelL : Sel → List (List Ins) → List Obs → List ℕ
+allowedSelL s p o = collect (opts (evsOf p)) (keepSel s p o)
+
+abbrev pub verdictSel : Sel → List (List Ins) → List Obs → ℕ → Bool
+verdictSel s p o k = memN k (allowedSelL s p o)
+
+-- outcome code k of the test mkT p o is allowed by the kept axioms: some candidate producing k satisfies each of them
+abbrev pub AllowedSel : Sel → List (List Ins) → List Obs → ℕ → Type 0
+AllowedSel s p o k = (c : List (ℕ × ℕ)) × InProd (opts (evsOf p)) c × (wfB (evsOf p) c ≡ true) × (outcome (mkT p o) c ≡ k) × AxSel s (evsOf p) c
+
+-- an outcome allowed by the kept axioms is computed as allowed (no side condition; as verdict-complete)
+pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel s p o k ≡ true
+verdictSel-complete s p o k a = collect-i k (opts (evsOf p)) (keepSel s p o) a.0 a.1 (subst (λ x. memN x (keepSel s p o a.0) ≡ true) a.3 (keep-i2 (wfB (evsOf p) a.0) (judgeSel s (evsOf p) a.0) (outcome (mkT p o) a.0) a.2 (judgeSel-complete s (evsOf p) a.0 a.4)))
+
+-- a code computed as allowed by the kept axioms is allowed by them, given the closure certificate (as verdict-sound)
+pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k
+verdictSel-sound s p o k hc h = vs-up (collect-e k (opts (evsOf p)) (keepSel s p o) h)
+  where
+    vs-up : (c : List (ℕ × ℕ)) × InProd (opts (evsOf p)) c × (memN k (keepSel s p o c) ≡ true) → AllowedSel s p o k
+    vs-up w = vs-up2 w.0 w.1 (keep-e2 (wfB (evsOf p) w.0) (judgeSel s (evsOf p) w.0) (outcome (mkT p o) w.0) k w.2)
+      where
+        vs-up2 : (c : List (ℕ × ℕ)) → InProd (opts (evsOf p)) c → (wfB (evsOf p) c ≡ true) × (judgeSel s (evsOf p) c ≡ true) × (outcome (mkT p o) c ≡ k) → AllowedSel s p o k
+        vs-up2 c ip q = (c, ip, q.0, q.2, judgeSel-sound s (evsOf p) c (allProd-e (opts (evsOf p)) (closedC (evsOf p)) c hc ip) q.1)
+
+-- the full model implies the model of any subset of its axioms
+pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k
+allowed-to-sel s p o k a = (a.0, a.1, a.2, a.3, (λ q. x.0, λ q. x.1, λ q. x.2, λ q. x.3, λ q. x.4))
+  where
+    x : Consistent (evsOf p) a.0
+    x = a.4
+

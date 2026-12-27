@@ -1,0 +1,14 @@
+{
+ "id": "m073",
+ "module": "AxiomCoverage",
+ "theorem": "sra-no-coherence-allows",
+ "original_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 3) pSra oSra 3",
+ "mutated_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 1) pSra oSra 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pSra oSra 3",
+  "new": "AllowedSel (dropSel 1) pSra oSra 3"
+ },
+ "why_wrong": "dropping Causality-fr keeps code 3 forbidden",
+ "file": "m073/mutant.antt",
+ "check_module": "M073"
+}

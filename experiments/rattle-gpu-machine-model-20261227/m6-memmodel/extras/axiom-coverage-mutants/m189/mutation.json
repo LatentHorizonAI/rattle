@@ -1,0 +1,14 @@
+{
+ "id": "m189",
+ "module": "ScplSubsumed",
+ "theorem": "one-src",
+ "original_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 1",
+ "mutated_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 2",
+ "edit": {
+  "old": "w r) ≡ 1",
+  "new": "w r) ≡ 2"
+ },
+ "why_wrong": "one source",
+ "file": "m189/mutant.antt",
+ "check_module": "M189"
+}

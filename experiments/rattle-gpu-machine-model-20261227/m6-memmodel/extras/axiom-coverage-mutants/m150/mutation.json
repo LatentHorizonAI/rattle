@@ -1,0 +1,14 @@
+{
+ "id": "m150",
+ "module": "ScplSubsumed",
+ "theorem": "po-irr",
+ "original_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ true → ⊥",
+ "mutated_statement": "pub po-irr : (es : List Ev) (x : ℕ) → isAcc es x ≡ true → ⊥",
+ "edit": {
+  "old": "poF es x x ≡ true",
+  "new": "isAcc es x ≡ true"
+ },
+ "why_wrong": "accesses exist",
+ "file": "m150/mutant.antt",
+ "check_module": "M150"
+}

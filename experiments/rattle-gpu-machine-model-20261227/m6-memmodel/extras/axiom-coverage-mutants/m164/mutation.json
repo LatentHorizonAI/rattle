@@ -1,0 +1,14 @@
+{
+ "id": "m164",
+ "module": "ScplSubsumed",
+ "theorem": "q-trans",
+ "original_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es x z",
+ "mutated_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es z y → QRel es x z",
+ "edit": {
+  "old": "QRel es y z →",
+  "new": "QRel es z y →"
+ },
+ "why_wrong": "x, z need not be related",
+ "file": "m164/mutant.antt",
+ "check_module": "M164"
+}

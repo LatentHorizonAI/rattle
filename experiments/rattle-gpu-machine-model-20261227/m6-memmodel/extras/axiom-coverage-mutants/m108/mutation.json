@@ -1,0 +1,14 @@
+{
+ "id": "m108",
+ "module": "ScplSubsumed",
+ "theorem": "rw-kind",
+ "original_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindW k ≡ true → ⊥",
+ "mutated_statement": "pub rw-kind : (k : Kind) → kindR k ≡ false → kindW k ≡ false → ⊥",
+ "edit": {
+  "old": "kindR k ≡ true → kindW k ≡ true",
+  "new": "kindR k ≡ false → kindW k ≡ false"
+ },
+ "why_wrong": "kF is neither",
+ "file": "m108/mutant.antt",
+ "check_module": "M108"
+}

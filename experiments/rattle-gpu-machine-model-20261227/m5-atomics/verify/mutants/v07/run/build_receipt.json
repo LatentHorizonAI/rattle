@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_atomics",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339427.96546,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07/atomics.rt": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+  },
+  "specs": {
+    "Lib.antt": "9c48558fb0e1bcadb7b2d12e615bf3e18d03b6c075752879942aa53c33a49885",
+    "GpuAtomics.antt": "18ca7001294a449f039ef1f988100b382a47e1dcecefd5e6d96d7b9366e2a0f8"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 6.885,
+      "stdout_tail": "",
+      "stderr_tail": "error: as printed, the two types first differ where one has `init` (expected), right after `final (\u03bb t'. amax (v t'))`, and the other has `(max init (v t))` (found)\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07/GpuAtomics.antt:255:35\n    |\n255 | max_final_closed v init (t \u2237 s) = max_final_closed v (max init (v t)) s \u2219 omega\n    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      `omega` may prove what is wanted; `omega h` also reads a term `h`\n      expected type `final (\u03bb t'. amax (v t')) init (t \u2237 s) \u2261 max init (foldr max 0 (map v (t \u2237 s)))`, but this has type `final (\u03bb t'. amax (v t')) (max init (v t)) s \u2261 ?0 v t s init`\n      here `?0` is the implicit argument {c} of `\u25cc\u2219\u25cc` (introduced at 255:35)\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339435.4703953
+}

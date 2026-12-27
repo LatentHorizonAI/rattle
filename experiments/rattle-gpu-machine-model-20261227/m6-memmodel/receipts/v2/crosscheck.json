@@ -1,0 +1,2766 @@
+{
+ "agent": "cc-opus55-gpu-mm-f6",
+ "axioms_order": [
+  "scpl",
+  "causFr",
+  "causRf",
+  "coh",
+  "fsc"
+ ],
+ "new_tests": [
+  {
+   "name": "S+rel+acq",
+   "antt": "tSra",
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2
+    ],
+    "causFr": [
+     0,
+     1,
+     2
+    ],
+    "causRf": [
+     0,
+     1,
+     2
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "sole_violation_codes": {
+    "coh": [
+     3
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 1,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "2+2W+F.sc",
+   "antt": "tW2fsc",
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 8,
+   "allowed": [
+    0,
+    1,
+    2
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2
+    ],
+    "causFr": [
+     0,
+     1,
+     2
+    ],
+    "causRf": [
+     0,
+     1,
+     2
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "sole_violation_codes": {
+    "coh": [
+     1,
+     2,
+     3
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 4,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "R+F.sc",
+   "antt": "tRfsc",
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 8,
+   "allowed": [
+    0,
+    1,
+    2
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     2,
+     3
+    ],
+    "coh": [
+     1,
+     3
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 2,
+    "causRf": 0,
+    "coh": 2,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  }
+ ],
+ "catalogue": [
+  {
+   "name": "MP",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 1,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    0,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "MP+rel+acq",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 1,
+   "candidates": 4,
+   "allowed": [
+    0,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    0,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     1
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 1,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "MP+F.ar",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 1,
+   "candidates": 4,
+   "allowed": [
+    0,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    0,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     1
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 1,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "MP+F.sc",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 1,
+   "candidates": 8,
+   "allowed": [
+    0,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    0,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     0,
+     1
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 3,
+    "causRf": 2,
+    "coh": 0,
+    "fsc": 2
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "SB",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 0,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    1,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    1,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "SB+F.sc",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 0,
+   "candidates": 8,
+   "allowed": [
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    1,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    1,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     0,
+     1,
+     2
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 4,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "SB+F.ar",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 0,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    1,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    1,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "LB",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "LB+acq+rel",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2
+    ],
+    "causFr": [
+     0,
+     1,
+     2
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2
+    ],
+    "fsc": [
+     0,
+     1,
+     2
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causRf": [
+     3
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 1,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "CoRR",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 1,
+   "candidates": 4,
+   "allowed": [
+    0,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    2,
+    3
+   ],
+   "my_ref_sc": [
+    0,
+    2,
+    3
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 1,
+    "causFr": 1,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "2+2W",
+   "antt": null,
+   "codes": 4,
+   "weak_code": 3,
+   "candidates": 4,
+   "allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "my_ref_candidates": 4,
+   "sc": [
+    0,
+    1,
+    2
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "IRIW",
+   "antt": null,
+   "codes": 16,
+   "weak_code": 5,
+   "candidates": 16,
+   "allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_candidates": 16,
+   "sc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "IRIW+F.sc",
+   "antt": null,
+   "codes": 16,
+   "weak_code": 5,
+   "candidates": 32,
+   "allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_candidates": 32,
+   "sc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     12,
+     13
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 8,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "WRC+rel+acq",
+   "antt": null,
+   "codes": 8,
+   "weak_code": 3,
+   "candidates": 8,
+   "allowed": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "weak_full": false,
+   "weak_drop_profile": [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "weak_only_profile": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {
+    "causFr": [
+     3
+    ]
+   },
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 1,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  },
+  {
+   "name": "WRC",
+   "antt": null,
+   "codes": 8,
+   "weak_code": 3,
+   "candidates": 8,
+   "allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "herd_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_candidates": 8,
+   "sc": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "my_ref_sc": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "drop_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "only_one_allowed": {
+    "scpl": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causFr": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "causRf": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "coh": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "fsc": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "weak_full": true,
+   "weak_drop_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "weak_only_profile": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "sole_violation_codes": {},
+   "candidates_violating": {
+    "scpl": 0,
+    "causFr": 0,
+    "causRf": 0,
+    "coh": 0,
+    "fsc": 0
+   },
+   "scpl_not_subsumed": 0,
+   "fsc_without_causrf": 0,
+   "references_agree": true
+  }
+ ],
+ "random_search": {
+  "tests": 20000,
+  "skipped_large": 94,
+  "candidates": 1053920,
+  "scpl_not_subsumed": 0,
+  "fsc_without_causrf": 358457,
+  "fsc_without_causrf_tests_with_le1_fsc_per_thread": 0,
+  "tests_with_2fsc_in_a_thread": 6666,
+  "outcome_sets_changed_by_dropping": {
+   "scpl": 0,
+   "causFr": 131,
+   "causRf": 57,
+   "coh": 116,
+   "fsc": 0
+  },
+  "example_changed": {
+   "causFr": [
+    "r0=ld.rlx y; F.ar; st.rlx y=1",
+    "r1=ld.rlx x; st.rel y=2; st.rel x=1",
+    "r2=ld.rlx x; F.sc; r3=ld.rlx y; r4=ld.acq x"
+   ],
+   "coh": [
+    "st.rel y=1; F.ar; st.rlx x=1; st.rel x=2",
+    "r0=ld.rlx x; st.rlx y=2; r1=ld.rlx x",
+    "r2=ld.acq x; st.rlx y=3; r3=ld.rlx y"
+   ],
+   "causRf": [
+    "r0=ld.rlx x; st.rel y=1; F.sc; F.ar",
+    "st.rel x=1; F.sc",
+    "r1=ld.acq y; st.rlx x=2"
+   ]
+  },
+  "seconds": 444.4,
+  "seed": 20261227
+ },
+ "all_references_agree": true
+}

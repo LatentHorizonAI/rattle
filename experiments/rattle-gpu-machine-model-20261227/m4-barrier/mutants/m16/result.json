@@ -1,0 +1,16 @@
+{
+  "id": "m16",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_blocks makes bar.arrive wait",
+  "old": "if kind != 0 { return 0; }",
+  "new": "if kind != 0 { return 1; }",
+  "mutated_sha256": "d2efb374473d3a1a9c237a9b35d50421ecab9fbfc3b3bdcf03b118c96dc720d4",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m16 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m16/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.92,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_blocks` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

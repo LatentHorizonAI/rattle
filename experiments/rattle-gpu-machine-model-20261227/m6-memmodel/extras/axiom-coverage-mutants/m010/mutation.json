@@ -1,0 +1,14 @@
+{
+ "id": "m010",
+ "module": "AxiomCoverage",
+ "theorem": "verdictSel-sound",
+ "original_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k",
+ "mutated_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel (dropSel 3) p o k ≡ true → AllowedSel s p o k",
+ "edit": {
+  "old": "verdictSel s p o k ≡ true →",
+  "new": "verdictSel (dropSel 3) p o k ≡ true →"
+ },
+ "why_wrong": "computed allowed without Coherence does not give AllowedSel s for s keeping Coherence",
+ "file": "m010/mutant.antt",
+ "check_module": "M010"
+}

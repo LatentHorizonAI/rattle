@@ -1,0 +1,26 @@
+[theorem] rc=1 elapsed=15.565s
+
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06/GpuMemoryModel.antt:1768:65
+     |
+1768 | wrc-rel-acq-table = row-gen 14 8 tWRCra [ 0, 1, 2, 4, 5, 6, 7 ] refl wrc-rel-acq-verdicts
+     |                                                                 ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+found 1 error
+
+
+
+[theorem.stderr]
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06/GpuMemoryModel.antt:1768:65
+     |
+1768 | wrc-rel-acq-table = row-gen 14 8 tWRCra [ 0, 1, 2, 4, 5, 6, 7 ] refl wrc-rel-acq-verdicts
+     |                                                                 ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+found 1 error
+
+[theorem.stdout]

@@ -1,0 +1,11 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt:44:24: TacticRefused: in `sum_take_le`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v s)` = 1. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Slots.antt:50:5: DependsOnUnadmitted: 1 declaration that depends on `sum_take_le`, which was rejected, was not checked: add_slots_disjoint
+src/Slots.antt: 6 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 138 declaration(s) admitted, 2 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1048 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 138 declaration(s) admitted, 2 not, in 7.04 s
+
+exit=1

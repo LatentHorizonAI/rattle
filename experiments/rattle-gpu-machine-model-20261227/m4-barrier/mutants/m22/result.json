@@ -1,0 +1,16 @@
+{
+  "id": "m22",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "barrier machine releases after the first arrival (expected count 1 instead of n)",
+  "old": "c_arrive n t c = record { mem = c.mem; regs = c.regs; pc1 = c.pc1; pc2 = c.pc2; arrived = updb c.arrived t; bar = arrive n c.bar }",
+  "new": "c_arrive n t c = record { mem = c.mem; regs = c.regs; pc1 = c.pc1; pc2 = c.pc2; arrived = updb c.arrived t; bar = arrive 1 c.bar }",
+  "mutated_sha256": "146d8e7101a1e13d2092ecfb984a0ecb9f4424d6fe54055e65fd3aa209fbae38",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m22/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m22/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.22,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:1163:14: TypeMismatch: in `ja_arrive`: computed as far as they go, the two types differ only where one has `1` (expected) and the other has `n` (found)",
+  "verdict": "REJECTED"
+}

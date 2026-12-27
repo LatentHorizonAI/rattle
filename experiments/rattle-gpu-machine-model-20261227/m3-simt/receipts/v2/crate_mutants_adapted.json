@@ -1,0 +1,298 @@
+{
+ "schema": "cc-gpu-machine-model.crate-mutants-adapted.v1",
+ "module": "m3-simt",
+ "library_for_model_values": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so",
+ "mutants": [
+  {
+   "id": "m11a",
+   "builder_mutant": "m11",
+   "export": "gpu_mm_simt_not_taken",
+   "what": "gpu_mm_simt_not_taken body computes the taken lanes (active & cnd); Lib.antt proves the contract bit by bit (word_eq_of_bits), so the refused step is the per-lane identity (x && y) = (x && not y)",
+   "edits": {
+    "id": "m11a",
+    "builder_mutant": "m11",
+    "export": "gpu_mm_simt_not_taken",
+    "what": "gpu_mm_simt_not_taken body computes the taken lanes (active & cnd); Lib.antt proves the contract bit by bit (word_eq_of_bits), so the refused step is the per-lane identity (x && y) = (x && not y)",
+    "simt.rt": [
+     {
+      "old": "    active & !cnd\n",
+      "new": "    active & cnd\n"
+     }
+    ],
+    "Lib.antt": [
+     {
+      "old": "from std.Path use sym, ap, ◌∙◌\n",
+      "new": "from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌\nfrom Prim.Native.Nat use bit_and\nfrom native.Bits use test_bit, test_bit-bit_and, bit_and-le_left\nfrom std.Bool use Bool, false, true, not, ◌&&◌, ◌||◌\n"
+     },
+     {
+      "old": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled\n",
+      "new": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled,\n    not_taken_word, not_taken_word_bit, not_taken_word_lt, word_eq_of_bits\n"
+     },
+     {
+      "old": "pub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_not_taken-returns-clause-exact known =\n  sym (not_taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)\n",
+      "new": "-- adapted proof (mutant m11a): lane l of the body's word `active & cnd` must be lane l of the\n-- not-taken word; a Bool identity, proved case by case (each case by evaluation)\nnot_taken_bit_attempt : (x y : Bool) → (x && y) ≡ (x && not y)\nnot_taken_bit_attempt true true = refl\nnot_taken_bit_attempt true false = refl\nnot_taken_bit_attempt false true = refl\nnot_taken_bit_attempt false false = refl\n\npub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_not_taken-returns-clause-exact known =\n  word_eq_of_bits (bit_and known.args.active known.args.cnd) (not_taken_word known.args.active known.args.cnd)\n    (omega (bit_and-le_left known.args.active known.args.cnd, known.ranges.active))\n    (not_taken_word_lt known.args.active known.args.cnd)\n    (λ l hl. test_bit-bit_and known.args.active known.args.cnd l\n             ∙ not_taken_bit_attempt (test_bit known.args.active l) (test_bit known.args.cnd l)\n             ∙ sym (not_taken_word_bit known.args.active known.args.cnd l hl))\n"
+     }
+    ]
+   },
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m11a /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m11a/run1 --upto theorem",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "first_error_line": "error: expected type `true && false ≡ true && not false`, but this has type `true && false ≡ true && false`",
+   "refusal_sites": [
+    {
+     "file": "Lib.antt",
+     "line": 27,
+     "text": "not_taken_bit_attempt true false = refl",
+     "declaration": "not_taken_bit_attempt"
+    }
+   ],
+   "stderr": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m11a/run1/theorem.stderr",
+   "counterexamples": [
+    {
+     "input": [
+      1,
+      1
+     ],
+     "mutant_body_value": 1,
+     "proved_library_value": 0,
+     "differs": true
+    },
+    {
+     "input": [
+      4294967295,
+      0
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 4294967295,
+     "differs": true
+    },
+    {
+     "input": [
+      4042322160,
+      4278255360
+     ],
+     "mutant_body_value": 4026593280,
+     "proved_library_value": 15728880,
+     "differs": true
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "id": "m12a",
+   "builder_mutant": "m12",
+   "export": "gpu_mm_simt_any_active",
+   "what": "gpu_mm_simt_any_active inverted (if mask != 0 { 0 } else { 1 }); Lib.antt hands omega each branch's value and the model's value (as verifier mutant v10 did), so omega refuses the false equation with a counterexample",
+   "edits": {
+    "id": "m12a",
+    "builder_mutant": "m12",
+    "export": "gpu_mm_simt_any_active",
+    "what": "gpu_mm_simt_any_active inverted (if mask != 0 { 0 } else { 1 }); Lib.antt hands omega each branch's value and the model's value (as verifier mutant v10 did), so omega refuses the false equation with a counterexample",
+    "simt.rt": [
+     {
+      "old": "    if mask != 0 { 1 } else { 0 }\n",
+      "new": "    if mask != 0 { 0 } else { 1 }\n"
+     }
+    ],
+    "Lib.antt": [
+     {
+      "old": "    [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)\n    | inr way ↦ way.value-is ∙ sym (ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]\n",
+      "new": "    [ inl way ↦ omega (way.value-is, any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)\n    | inr way ↦ omega (way.value-is, ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]\n"
+     }
+    ]
+   },
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m12a /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m12a/run1 --upto theorem",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "first_error_line": "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.if-mask-ne0.value` = 0, `any_active_word known.args.mask` = 1, `known.args.mask` = 1. It read 9 hypotheses about numbers, 7 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "refusal_sites": [
+    {
+     "file": "Lib.antt",
+     "line": 34,
+     "text": "[ inl way ↦ omega (way.value-is, any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)",
+     "declaration": "gpu_mm_simt_any_active-returns-clause-exact"
+    }
+   ],
+   "stderr": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m12a/run1/theorem.stderr",
+   "counterexamples": [
+    {
+     "input": [
+      0
+     ],
+     "mutant_body_value": 1,
+     "proved_library_value": 0,
+     "differs": true
+    },
+    {
+     "input": [
+      1
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 1,
+     "differs": true
+    },
+    {
+     "input": [
+      2147483648
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 1,
+     "differs": true
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "id": "m15a",
+   "builder_mutant": "m15",
+   "export": "gpu_mm_simt_reconverge",
+   "what": "gpu_mm_simt_reconverge body intersects (a & b); Lib.antt proves the contract bit by bit, so the refused step is the per-lane identity (x && y) = (x || y)",
+   "edits": {
+    "id": "m15a",
+    "builder_mutant": "m15",
+    "export": "gpu_mm_simt_reconverge",
+    "what": "gpu_mm_simt_reconverge body intersects (a & b); Lib.antt proves the contract bit by bit, so the refused step is the per-lane identity (x && y) = (x || y)",
+    "simt.rt": [
+     {
+      "old": "    a | b\n",
+      "new": "    a & b\n"
+     }
+    ],
+    "Lib.antt": [
+     {
+      "old": "from std.Path use sym, ap, ◌∙◌\n",
+      "new": "from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌\nfrom Prim.Native.Nat use bit_and\nfrom native.Bits use test_bit, test_bit-bit_and, bit_and-le_left\nfrom std.Bool use Bool, false, true, not, ◌&&◌, ◌||◌\n"
+     },
+     {
+      "old": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled\n",
+      "new": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled,\n    reconverge_word, reconverge_word_bit, reconverge_word_lt, word_eq_of_bits\n"
+     },
+     {
+      "old": "pub gpu_mm_simt_reconverge-returns-clause-exact {𝓁} : gpu_mm_simt_reconverge-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_reconverge-returns-clause-exact known =\n  sym (reconverge_word_hw known.args.a known.args.b known.ranges.a known.ranges.b)\n",
+      "new": "-- adapted proof (mutant m15a): lane l of the body's word `a & b` must be lane l of the\n-- reconverged word (the union); a Bool identity, proved case by case\nreconverge_bit_attempt : (x y : Bool) → (x && y) ≡ (x || y)\nreconverge_bit_attempt true true = refl\nreconverge_bit_attempt true false = refl\nreconverge_bit_attempt false true = refl\nreconverge_bit_attempt false false = refl\n\npub gpu_mm_simt_reconverge-returns-clause-exact {𝓁} : gpu_mm_simt_reconverge-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_reconverge-returns-clause-exact known =\n  word_eq_of_bits (bit_and known.args.a known.args.b) (reconverge_word known.args.a known.args.b)\n    (omega (bit_and-le_left known.args.a known.args.b, known.ranges.a))\n    (reconverge_word_lt known.args.a known.args.b)\n    (λ l hl. test_bit-bit_and known.args.a known.args.b l\n             ∙ reconverge_bit_attempt (test_bit known.args.a l) (test_bit known.args.b l)\n             ∙ sym (reconverge_word_bit known.args.a known.args.b l hl))\n"
+     }
+    ]
+   },
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m15a /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m15a/run1 --upto theorem",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "first_error_line": "error: expected type `false && true ≡ false || true`, but this has type `false && true ≡ false && true`",
+   "refusal_sites": [
+    {
+     "file": "Lib.antt",
+     "line": 32,
+     "text": "reconverge_bit_attempt false true = refl",
+     "declaration": "reconverge_bit_attempt"
+    }
+   ],
+   "stderr": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m15a/run1/theorem.stderr",
+   "counterexamples": [
+    {
+     "input": [
+      0,
+      1
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 1,
+     "differs": true
+    },
+    {
+     "input": [
+      1,
+      0
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 1,
+     "differs": true
+    },
+    {
+     "input": [
+      4026593280,
+      15728880
+     ],
+     "mutant_body_value": 0,
+     "proved_library_value": 4042322160,
+     "differs": true
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "id": "m17a",
+   "builder_mutant": "m17",
+   "export": "gpu_mm_simt_demo",
+   "what": "gpu_mm_simt_demo repeats loop step 6 as its last step; Lib.antt chains the step contracts as before and asks grind for the one remaining equation demo_iter lane V 6 = demo_iter lane V 7, which is false exactly when lane & 7 = 7",
+   "edits": {
+    "id": "m17a",
+    "builder_mutant": "m17",
+    "export": "gpu_mm_simt_demo",
+    "what": "gpu_mm_simt_demo repeats loop step 6 as its last step; Lib.antt chains the step contracts as before and asks grind for the one remaining equation demo_iter lane V 6 = demo_iter lane V 7, which is false exactly when lane & 7 = 7",
+    "simt.rt": [
+     {
+      "old": "    let s8 = demo_step_impl(lane, s7, 7);\n",
+      "new": "    let s8 = demo_step_impl(lane, s7, 6);\n"
+     }
+    ],
+    "Lib.antt": [
+     {
+      "old": "from std.Path use sym, ap, ◌∙◌\n",
+      "new": "from std.Path use sym, ap, ◌∙◌, ◌≡◌\nfrom Prim.Native.Nat use ℕ\nfrom native.Bits use bit_and-le_right\n"
+     },
+     {
+      "old": "pub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_demo-returns-clause-exact known =\n  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 7)\n",
+      "new": "-- adapted proof (mutant m17a): the body's 8th step runs with counter 6, the model's with 7, so\n-- the chain needs step 6 to equal step 7 on the value after seven steps; grind is asked for\n-- it, with the bound (lane & 7) <= 7\nlast_step_attempt : (lane V : ℕ) → demo_iter lane V 6 ≡ demo_iter lane V 7\nlast_step_attempt lane V = grind (bit_and-le_right lane 7)\n\npub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_demo-returns-clause-exact known =\n  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 6)\n"
+     },
+     {
+      "old": "   known.demo_init_impl-s0.ensures.exact)))))))\n  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)\n",
+      "new": "   known.demo_init_impl-s0.ensures.exact)))))))\n  ∙ last_step_attempt known.args.lane _\n  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)\n"
+     }
+    ]
+   },
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m17a /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m17a/run1 --upto theorem",
+   "exit_code": 1,
+   "verdict": "REJECTED",
+   "first_error_line": "error: list a lemma about the terms that it did not look into — `grind` found no proof.",
+   "refusal_sites": [
+    {
+     "file": "Lib.antt",
+     "line": 43,
+     "text": "last_step_attempt lane V = grind (bit_and-le_right lane 7)",
+     "declaration": "last_step_attempt"
+    }
+   ],
+   "stderr": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m17a/run1/theorem.stderr",
+   "counterexamples": [
+    {
+     "input": [
+      7,
+      0
+     ],
+     "mutant_body_value": 2273806144,
+     "proved_library_value": 2273806150,
+     "differs": true
+    },
+    {
+     "input": [
+      15,
+      1
+     ],
+     "mutant_body_value": 2526451368,
+     "proved_library_value": 2526451374,
+     "differs": true
+    },
+    {
+     "input": [
+      31,
+      1515870810
+     ],
+     "mutant_body_value": 4294967234,
+     "proved_library_value": 4294967240,
+     "differs": true
+    }
+   ],
+   "elapsed_s": 0.0
+  }
+ ],
+ "total": 4,
+ "rejected": 4
+}

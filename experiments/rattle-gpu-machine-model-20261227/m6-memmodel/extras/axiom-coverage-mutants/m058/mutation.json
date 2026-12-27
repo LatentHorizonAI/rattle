@@ -1,0 +1,14 @@
+{
+ "id": "m058",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-sane",
+ "original_statement": "pub rfsc-sane : saneAll tRfsc ≡ true",
+ "mutated_statement": "pub rfsc-sane : allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ true",
+ "edit": {
+  "old": "saneAll tRfsc ≡ true",
+  "new": "allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is sane",
+ "file": "m058/mutant.antt",
+ "check_module": "M058"
+}

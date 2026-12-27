@@ -1,0 +1,125 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t2_vote(
+	.param .u64 p_cfg,
+	.param .u64 p_val,
+	.param .u64 p_out,
+	.param .u32 p_nwarps
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_cfg];
+	ld.param.u64 %rd2, [p_val];
+	ld.param.u64 %rd3, [p_out];
+	ld.param.u32 %r9, [p_nwarps];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	shr.u32 %r5, %r4, 5;
+	setp.ge.u32 %p1, %r5, %r9;
+	@%p1 bra T2_RET;
+	mov.u32 %r7, %laneid;
+	mul.wide.u32 %rd4, %r5, 32;
+	add.s64 %rd4, %rd1, %rd4;
+	ld.global.v4.u32 {%r10, %r11, %r12, %r13}, [%rd4];
+	ld.global.v4.u32 {%r14, %r15, %r16, %r17}, [%rd4+16];
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd5, %rd2, %rd5;
+	ld.global.u32 %r18, [%rd5];
+	mul.wide.u32 %rd6, %r4, 32;
+	add.s64 %rd6, %rd3, %rd6;
+	mov.u32 %r19, 1;
+	shl.b32 %r19, %r19, %r7;
+	and.b32 %r20, %r15, %r19;
+	setp.ne.u32 %p2, %r20, 0;
+	and.b32 %r21, %r12, %r19;
+	setp.ne.u32 %p3, %r21, 0;
+	@%p3 bra T2_EXITED;
+	and.b32 %r21, %r10, %r19;
+	setp.ne.u32 %p4, %r21, 0;
+	@%p4 bra T2_THEN;
+	and.b32 %r21, %r11, %r19;
+	setp.ne.u32 %p5, %r21, 0;
+	@%p5 bra T2_ELSE;
+	mov.u32 %r22, 3328;
+	st.global.u32 [%rd6+24], %r7;
+	st.global.u32 [%rd6+28], %r22;
+	bra T2_RET;
+T2_EXITED:
+	mov.u32 %r22, 3584;
+	st.global.u32 [%rd6+24], %r7;
+	st.global.u32 [%rd6+28], %r22;
+	exit;
+T2_THEN:
+	vote.sync.ballot.b32 %r23, %p2, %r13;
+	vote.sync.ballot.b32 %r24, !%p2, %r13;
+	vote.sync.any.pred %p6, %p2, %r13;
+	vote.sync.all.pred %p7, %p2, %r13;
+	vote.sync.uni.pred %p8, %p2, %r13;
+	vote.sync.any.pred %p9, !%p2, %r13;
+	vote.sync.all.pred %p10, !%p2, %r13;
+	and.b32 %r25, %r16, 1;
+	setp.ne.u32 %p11, %r25, 0;
+	@!%p11 bra T2_THEN_NOSYNC;
+	bar.warp.sync %r13;
+T2_THEN_NOSYNC:
+	activemask.b32 %r26;
+	match.any.sync.b32 %r27, %r18, %r13;
+	match.all.sync.b32 %r28|%p12, %r18, %r13;
+	selp.u32 %r29, 1, 0, %p6;
+	selp.u32 %r30, 2, 0, %p7;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 4, 0, %p8;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 8, 0, %p9;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 16, 0, %p10;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 32, 0, %p12;
+	or.b32 %r29, %r29, %r30;
+	mov.u32 %r31, 256;
+	st.global.v4.u32 [%rd6], {%r23, %r24, %r26, %r27};
+	st.global.v4.u32 [%rd6+16], {%r28, %r29, %r7, %r31};
+	bra T2_RET;
+T2_ELSE:
+	vote.sync.ballot.b32 %r23, %p2, %r14;
+	vote.sync.ballot.b32 %r24, !%p2, %r14;
+	vote.sync.any.pred %p6, %p2, %r14;
+	vote.sync.all.pred %p7, %p2, %r14;
+	vote.sync.uni.pred %p8, %p2, %r14;
+	vote.sync.any.pred %p9, !%p2, %r14;
+	vote.sync.all.pred %p10, !%p2, %r14;
+	and.b32 %r25, %r16, 2;
+	setp.ne.u32 %p11, %r25, 0;
+	@!%p11 bra T2_ELSE_NOSYNC;
+	bar.warp.sync %r14;
+T2_ELSE_NOSYNC:
+	activemask.b32 %r26;
+	match.any.sync.b32 %r27, %r18, %r14;
+	match.all.sync.b32 %r28|%p12, %r18, %r14;
+	selp.u32 %r29, 1, 0, %p6;
+	selp.u32 %r30, 2, 0, %p7;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 4, 0, %p8;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 8, 0, %p9;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 16, 0, %p10;
+	or.b32 %r29, %r29, %r30;
+	selp.u32 %r30, 32, 0, %p12;
+	or.b32 %r29, %r29, %r30;
+	mov.u32 %r31, 512;
+	st.global.v4.u32 [%rd6], {%r23, %r24, %r26, %r27};
+	st.global.v4.u32 [%rd6+16], {%r28, %r29, %r7, %r31};
+T2_RET:
+	ret;
+}

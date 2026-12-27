@@ -1,0 +1,187 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t1_shfl_up(
+	.param .u64 p_bc,
+	.param .u64 p_d,
+	.param .u64 p_p,
+	.param .u32 p_salt,
+	.param .u32 p_nwarps
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_bc];
+	ld.param.u64 %rd2, [p_d];
+	ld.param.u64 %rd3, [p_p];
+	ld.param.u32 %r10, [p_salt];
+	ld.param.u32 %r11, [p_nwarps];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	shr.u32 %r5, %r4, 5;
+	setp.ge.u32 %p1, %r5, %r11;
+	@%p1 bra T1UP_DONE;
+	mov.u32 %r6, %laneid;
+	shl.b32 %r7, %r5, 5;
+	or.b32 %r7, %r7, %r6;
+	xor.b32 %r7, %r7, %r10;
+	mul.wide.u32 %rd4, %r4, 8;
+	add.s64 %rd4, %rd1, %rd4;
+	ld.global.v2.u32 {%r12, %r13}, [%rd4];
+	shfl.sync.up.b32 %r14|%p2, %r7, %r12, %r13, 0xffffffff;
+	selp.u32 %r15, 1, 0, %p2;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd5, %rd2, %rd5;
+	st.global.u32 [%rd5], %r14;
+	cvt.u64.u32 %rd6, %r4;
+	add.s64 %rd6, %rd3, %rd6;
+	st.global.u8 [%rd6], %r15;
+T1UP_DONE:
+	ret;
+}
+
+.visible .entry t1_shfl_down(
+	.param .u64 p_bc,
+	.param .u64 p_d,
+	.param .u64 p_p,
+	.param .u32 p_salt,
+	.param .u32 p_nwarps
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_bc];
+	ld.param.u64 %rd2, [p_d];
+	ld.param.u64 %rd3, [p_p];
+	ld.param.u32 %r10, [p_salt];
+	ld.param.u32 %r11, [p_nwarps];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	shr.u32 %r5, %r4, 5;
+	setp.ge.u32 %p1, %r5, %r11;
+	@%p1 bra T1DOWN_DONE;
+	mov.u32 %r6, %laneid;
+	shl.b32 %r7, %r5, 5;
+	or.b32 %r7, %r7, %r6;
+	xor.b32 %r7, %r7, %r10;
+	mul.wide.u32 %rd4, %r4, 8;
+	add.s64 %rd4, %rd1, %rd4;
+	ld.global.v2.u32 {%r12, %r13}, [%rd4];
+	shfl.sync.down.b32 %r14|%p2, %r7, %r12, %r13, 0xffffffff;
+	selp.u32 %r15, 1, 0, %p2;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd5, %rd2, %rd5;
+	st.global.u32 [%rd5], %r14;
+	cvt.u64.u32 %rd6, %r4;
+	add.s64 %rd6, %rd3, %rd6;
+	st.global.u8 [%rd6], %r15;
+T1DOWN_DONE:
+	ret;
+}
+
+.visible .entry t1_shfl_bfly(
+	.param .u64 p_bc,
+	.param .u64 p_d,
+	.param .u64 p_p,
+	.param .u32 p_salt,
+	.param .u32 p_nwarps
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_bc];
+	ld.param.u64 %rd2, [p_d];
+	ld.param.u64 %rd3, [p_p];
+	ld.param.u32 %r10, [p_salt];
+	ld.param.u32 %r11, [p_nwarps];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	shr.u32 %r5, %r4, 5;
+	setp.ge.u32 %p1, %r5, %r11;
+	@%p1 bra T1BFLY_DONE;
+	mov.u32 %r6, %laneid;
+	shl.b32 %r7, %r5, 5;
+	or.b32 %r7, %r7, %r6;
+	xor.b32 %r7, %r7, %r10;
+	mul.wide.u32 %rd4, %r4, 8;
+	add.s64 %rd4, %rd1, %rd4;
+	ld.global.v2.u32 {%r12, %r13}, [%rd4];
+	shfl.sync.bfly.b32 %r14|%p2, %r7, %r12, %r13, 0xffffffff;
+	selp.u32 %r15, 1, 0, %p2;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd5, %rd2, %rd5;
+	st.global.u32 [%rd5], %r14;
+	cvt.u64.u32 %rd6, %r4;
+	add.s64 %rd6, %rd3, %rd6;
+	st.global.u8 [%rd6], %r15;
+T1BFLY_DONE:
+	ret;
+}
+
+.visible .entry t1_shfl_idx(
+	.param .u64 p_bc,
+	.param .u64 p_d,
+	.param .u64 p_p,
+	.param .u32 p_salt,
+	.param .u32 p_nwarps
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_bc];
+	ld.param.u64 %rd2, [p_d];
+	ld.param.u64 %rd3, [p_p];
+	ld.param.u32 %r10, [p_salt];
+	ld.param.u32 %r11, [p_nwarps];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	shr.u32 %r5, %r4, 5;
+	setp.ge.u32 %p1, %r5, %r11;
+	@%p1 bra T1IDX_DONE;
+	mov.u32 %r6, %laneid;
+	shl.b32 %r7, %r5, 5;
+	or.b32 %r7, %r7, %r6;
+	xor.b32 %r7, %r7, %r10;
+	mul.wide.u32 %rd4, %r4, 8;
+	add.s64 %rd4, %rd1, %rd4;
+	ld.global.v2.u32 {%r12, %r13}, [%rd4];
+	shfl.sync.idx.b32 %r14|%p2, %r7, %r12, %r13, 0xffffffff;
+	selp.u32 %r15, 1, 0, %p2;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd5, %rd2, %rd5;
+	st.global.u32 [%rd5], %r14;
+	cvt.u64.u32 %rd6, %r4;
+	add.s64 %rd6, %rd3, %rd6;
+	st.global.u8 [%rd6], %r15;
+T1IDX_DONE:
+	ret;
+}

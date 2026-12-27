@@ -1,0 +1,1652 @@
+{
+ "schema": "cc-gpu-machine-model.m2.extras-mutants.v1",
+ "base_project": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries",
+ "base_corollaries_sha256": "34a751383f01e65d871372c261533875736564022516bb5c8cea3c60a58b4ff3",
+ "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581",
+ "cache": "all mutants were checked one after another, through one gate slot, in one cache folder that was empty at the start of the run (see each mutant's command); the corollaries' receipt cache was not used. m01 checked everything; from m02 on antt loads the unchanged theory copy and the unchanged corollaries from that cache on trust, as its output says, while the mutated declaration is elaborated afresh and refused (first_error). Sharing cannot make a false statement pass: entries are keyed by content and no mutated declaration was ever admitted.",
+ "rule": "REJECTED = antt check exit 1 with the first error inside the targeted declaration; each mutant is a false statement or a wrong definition (why_false gives a counterexample, counterexample_values its evaluation by extras/tools/check_mutant_counterexamples.py, a transcription of the GpuWarp definitions)",
+ "total": 30,
+ "rejected": 30,
+ "rejected_per_target": {
+  "down_step_out_of_range": 2,
+  "lit_xor_allreduce_eq": 3,
+  "lit_xor_allreduce_sum": 2,
+  "mod32_pow": 2,
+  "shfl_bfly_closed_mod": 2,
+  "shfl_bfly_full_mod": 2,
+  "shfl_bfly_onto": 2,
+  "shfl_bfly_wide_examples": 2,
+  "shfl_down_closed_mod": 2,
+  "shfl_down_full_mod": 2,
+  "shfl_idx_closed_mod": 2,
+  "shfl_up_closed_mod": 2,
+  "shfl_up_full_mod": 2,
+  "xor_step_agree": 3
+ },
+ "every_target_has_at_least_2_rejected": true,
+ "mutants": [
+  {
+   "id": "m01",
+   "target": "mod32_pow",
+   "kind": "statement",
+   "what": "k ≤ 6 instead of k ≤ 5",
+   "why_false": "b = 32, k = 6: 32 % 32 % 64 = 0 but 32 % 64 = 32",
+   "counterexample_values": {
+    "lhs": 0,
+    "rhs": 32
+   },
+   "edits": [
+    {
+     "old": "pub mod32_pow : (b k : ℕ) → k ≤ 5 → b % 32 % 2 ^ k ≡ b % 2 ^ k",
+     "new": "pub mod32_pow : (b k : ℕ) → k ≤ 6 → b % 32 % 2 ^ k ≡ b % 2 ^ k"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m01 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:28:83: TacticRefused: in `mod32_pow`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `k` = 6. It read 6 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "first_error_declaration": "mod32_pow",
+   "declaration_named_in_message": "mod32_pow",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": false,
+   "unchanged_corollaries_from_cache_on_trust": 0,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 14,
+     "rejected": 2,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "83676145b83f437b18e9acf5f72e5d4ac1d15530becdfa058f421f8ac56aa65a",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m02",
+   "target": "mod32_pow",
+   "kind": "statement",
+   "what": "b % 16 instead of b % 32 (proof adapted: every branch's omega fact uses b % 16)",
+   "why_false": "b = 16, k = 5: 16 % 16 % 32 = 0 but 16 % 32 = 16",
+   "counterexample_values": {
+    "lhs": 0,
+    "rhs": 16
+   },
+   "edits": [
+    {
+     "old": "pub mod32_pow : (b k : ℕ) → k ≤ 5 → b % 32 % 2 ^ k ≡ b % 2 ^ k",
+     "new": "pub mod32_pow : (b k : ℕ) → k ≤ 5 → b % 16 % 2 ^ k ≡ b % 2 ^ k"
+    },
+    {
+     "old": "(let q : b % 32 % 1 ≡ b % 1 = omega in q)",
+     "new": "(let q : b % 16 % 1 ≡ b % 1 = omega in q)"
+    },
+    {
+     "old": "(let q : b % 32 % 2 ≡ b % 2 = omega in q)",
+     "new": "(let q : b % 16 % 2 ≡ b % 2 = omega in q)"
+    },
+    {
+     "old": "(let q : b % 32 % 4 ≡ b % 4 = omega in q)",
+     "new": "(let q : b % 16 % 4 ≡ b % 4 = omega in q)"
+    },
+    {
+     "old": "(let q : b % 32 % 8 ≡ b % 8 = omega in q)",
+     "new": "(let q : b % 16 % 8 ≡ b % 8 = omega in q)"
+    },
+    {
+     "old": "(let q : b % 32 % 16 ≡ b % 16 = omega in q)",
+     "new": "(let q : b % 16 % 16 ≡ b % 16 = omega in q)"
+    },
+    {
+     "old": "(let q : b % 32 % 32 ≡ b % 32 = omega in q)",
+     "new": "(let q : b % 16 % 32 ≡ b % 32 = omega in q)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m02 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:39:58: TacticRefused: in `mod32_pow`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 16, `b / 16` = 1, `b % 16` = 0, `b % 16 / 32` = 0, `b % 16 % 32` = 0, `b / 32` = 0, `b % 32` = 16. It read 2 hypotheses about numbers. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themsel",
+   "first_error_declaration": "mod32_pow",
+   "declaration_named_in_message": "mod32_pow",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 14,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 14,
+     "rejected": 2,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 14
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "4d73ed7a4fe0f0237b406ba80c22e5859a567f429a002f447ef28f8b0c23f337",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m03",
+   "target": "shfl_up_full_mod",
+   "kind": "statement",
+   "what": "the plain wording without b % 32 (the pre-review README row): b in place of b % 32",
+   "why_false": "lane 0, b = 32: lane < b, yet bval = 0 so pval is true (j = 0)",
+   "counterexample_values": {
+    "claim": "pval false",
+    "pval": true,
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (b % 32 ≤ lane → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane - b % 32) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ true)) ×\n  (lane < b % 32 → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ false))",
+     "new": "  (b ≤ lane → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane - b) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ true)) ×\n  (lane < b → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ false))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m03 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:49:21: TypeMismatch: expected type `b % 32 ≤ lane`, but this has type `b ≤ lane` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `shfl_up_full_mod`)",
+   "first_error_declaration": "shfl_up_full_mod",
+   "declaration_named_in_message": "shfl_up_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 13,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 13
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "b87539c24a4492efa203faeb2ec8915e0df962006a1a4338c46174b26856ccf8",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m04",
+   "target": "shfl_up_full_mod",
+   "kind": "statement",
+   "what": "off by one: b % 32 ≤ lane + 1 in the first case",
+   "why_false": "lane 0, b = 1: 1 ≤ 1, yet pval is false (j = 0)",
+   "counterexample_values": {
+    "claim": "pval true",
+    "pval": false,
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (b % 32 ≤ lane → (shfl_j 0 lane b (cuda_c 0 32)",
+     "new": "  (b % 32 ≤ lane + 1 → (shfl_j 0 lane b (cuda_c 0 32)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m04 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:49:21: TypeMismatch: in `shfl_up_full_mod`: expected type `b % 32 ≤ lane`, but this has type `b % 32 ≤ lane + 1`",
+   "first_error_declaration": "shfl_up_full_mod",
+   "declaration_named_in_message": "shfl_up_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "fbe7d69283e2007e265c7103086903167915d847f95b2695777f8232060e8004",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m05",
+   "target": "shfl_down_full_mod",
+   "kind": "statement",
+   "what": "the plain wording without b % 32 (the pre-review README row): b in place of b % 32",
+   "why_false": "lane 0, b = 32: 31 < lane + b, yet bval = 0 so pval is true (j = 0)",
+   "counterexample_values": {
+    "claim": "pval false",
+    "pval": true,
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (lane + b % 32 ≤ 31 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane + b % 32) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ true)) ×\n  (31 < lane + b % 32 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ false))",
+     "new": "  (lane + b ≤ 31 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane + b) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ true)) ×\n  (31 < lane + b → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ false))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m05 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:60:21: TypeMismatch: in `shfl_down_full_mod`: expected type `lane + b % 32 ≤ 31`, but this has type `lane + b ≤ 31`",
+   "first_error_declaration": "shfl_down_full_mod",
+   "declaration_named_in_message": "shfl_down_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "c829cd7789089c574491a3a18ed8e0779a27e689cbf3257c21d7d95b53917d41",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m06",
+   "target": "shfl_down_full_mod",
+   "kind": "statement",
+   "what": "off by one: lane + b % 32 ≤ 32 in the first case",
+   "why_false": "lane 1, b = 31: 32 ≤ 32, yet source 32 is out of range: pval false, j = 1",
+   "counterexample_values": {
+    "claim": "j 32, pval true",
+    "pval": false,
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "  (lane + b % 32 ≤ 31 → (shfl_j 1 lane b",
+     "new": "  (lane + b % 32 ≤ 32 → (shfl_j 1 lane b"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m06 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:60:21: TypeMismatch: in `shfl_down_full_mod`: expected type `lane + b % 32 ≤ 31`, but this has type `lane + b % 32 ≤ 32`",
+   "first_error_declaration": "shfl_down_full_mod",
+   "declaration_named_in_message": "shfl_down_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "ba1ef9022d6a46f5b16b23152524c24b3b54a7009ee168989137b6f9d554e0f9",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m07",
+   "target": "shfl_bfly_full_mod",
+   "kind": "statement",
+   "what": "j = lane xor b (no % 32)",
+   "why_false": "lane 0, b = 32: j = 0 xor 0 = 0, not 0 xor 32 = 32",
+   "counterexample_values": {
+    "claim": "j 32",
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane (b % 32)) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ true)",
+     "new": "  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane b) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ true)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m07 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:68:4: TypeMismatch: in `shfl_bfly_full_mod`: expected type `shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane b`, but this has type `shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane (b % 32)`",
+   "first_error_declaration": "shfl_bfly_full_mod",
+   "declaration_named_in_message": "shfl_bfly_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "39eb2df4307d626dcbafb4ecd4d0068c956b1deccdad928ad2f9990f545820cb",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m08",
+   "target": "shfl_bfly_full_mod",
+   "kind": "statement",
+   "what": "pval false instead of true",
+   "why_false": "lane 0, b = 0: pval is true",
+   "counterexample_values": {
+    "claim": "pval false",
+    "pval": true
+   },
+   "edits": [
+    {
+     "old": "  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane (b % 32)) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ true)",
+     "new": "  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane (b % 32)) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ false)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m08 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:68:46: TypeMismatch: in `shfl_bfly_full_mod`: expected type `shfl_pval 2 lane b (cuda_c 2 32) ≡ false`, but this has type `shfl_pval 2 lane b (cuda_c 2 32) ≡ true`",
+   "first_error_declaration": "shfl_bfly_full_mod",
+   "declaration_named_in_message": "shfl_bfly_full_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "25b93f88be159a2587eadc3b243aaf54ba8034d336d6c5164410a69a64510a47",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m09",
+   "target": "shfl_up_closed_mod",
+   "kind": "statement",
+   "what": "the plain segmented wording without b % 32: b in place of b % 32",
+   "why_false": "k = 5, lane 0, b = 32: lane % 32 < b, yet pval is true (j = 0)",
+   "counterexample_values": {
+    "claim": "pval false",
+    "pval": true,
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (b % 32 ≤ lane % 2 ^ k → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane - b % 32) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ true)) ×\n  (lane % 2 ^ k < b % 32 → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ false))",
+     "new": "  (b ≤ lane % 2 ^ k → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane - b) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ true)) ×\n  (lane % 2 ^ k < b → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ false))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m09 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:78:21: TypeMismatch: in `shfl_up_closed_mod`: expected type `b % 32 ≤ lane % 2 ^ k`, but this has type `b ≤ lane % 2 ^ k`",
+   "first_error_declaration": "shfl_up_closed_mod",
+   "declaration_named_in_message": "shfl_up_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "d333bd04dc0cf3a2302807f2f1e7291f51a4edfc44651e39368516571ce0d69d",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m10",
+   "target": "shfl_up_closed_mod",
+   "kind": "statement",
+   "what": "segment ignored: b % 32 ≤ lane instead of b % 32 ≤ lane % w in the first case",
+   "why_false": "k = 0 (w = 1), lane 1, b = 1: 1 ≤ 1, yet the source leaves the 1-lane segment: pval false, j = 1",
+   "counterexample_values": {
+    "claim": "j 0, pval true",
+    "pval": false,
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "  (b % 32 ≤ lane % 2 ^ k → (shfl_j 0 lane b (cuda_c 0 (2 ^ k))",
+     "new": "  (b % 32 ≤ lane → (shfl_j 0 lane b (cuda_c 0 (2 ^ k))"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m10 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:78:21: TypeMismatch: in `shfl_up_closed_mod`: expected type `b % 32 ≤ lane % 2 ^ k`, but this has type `b % 32 ≤ lane`",
+   "first_error_declaration": "shfl_up_closed_mod",
+   "declaration_named_in_message": "shfl_up_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "3e32691af23be303af9aadf67d150ca455eda89f815d13edb861bede7d01f1af",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m11",
+   "target": "shfl_down_closed_mod",
+   "kind": "statement",
+   "what": "j = lane + b (no % 32) in the first case",
+   "why_false": "k = 5, lane 0, b = 33: j = 1, not 33",
+   "counterexample_values": {
+    "claim": "j 33",
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "(shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b % 32)",
+     "new": "(shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m11 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:89:27: TypeMismatch: in `shfl_down_closed_mod`: expected type `shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b`, but this has type `shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b % 32`",
+   "first_error_declaration": "shfl_down_closed_mod",
+   "declaration_named_in_message": "shfl_down_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "a5458e79ad1018e3e8f7695a42cd332bcd5a5d656cbf31c41a6aa334f5d57abc",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m12",
+   "target": "shfl_down_closed_mod",
+   "kind": "statement",
+   "what": "off by one: lane % w + b % 32 ≤ w in the first case",
+   "why_false": "k = 1 (w = 2), lane 0, b = 2: 2 ≤ 2, yet source 2 is outside segment 0: pval false, j = 0",
+   "counterexample_values": {
+    "claim": "j 2, pval true",
+    "pval": false,
+    "j": 0
+   },
+   "edits": [
+    {
+     "old": "  (lane % 2 ^ k + b % 32 < 2 ^ k → (shfl_j 1 lane b",
+     "new": "  (lane % 2 ^ k + b % 32 ≤ 2 ^ k → (shfl_j 1 lane b"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m12 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:89:21: TypeMismatch: in `shfl_down_closed_mod`: expected type `lane % 2 ^ k + b % 32 < 2 ^ k`, but this has type `lane % 2 ^ k + b % 32 ≤ 2 ^ k`",
+   "first_error_declaration": "shfl_down_closed_mod",
+   "declaration_named_in_message": "shfl_down_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "a67a5fcde8416c424a0155b67490cf98f4634d1fce02997cff0003bd6e887e0e",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m13",
+   "target": "shfl_bfly_closed_mod",
+   "kind": "statement",
+   "what": "dropped hypothesis b % 32 < w (proof's argument replaced by omega)",
+   "why_false": "k = 2 (w = 4), lane 1, b = 6: lane xor b = 7 lies in a later segment: pval false, j = 1",
+   "counterexample_values": {
+    "claim": "j 7, pval true",
+    "pval": false,
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "pub shfl_bfly_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b % 32 < 2 ^ k →",
+     "new": "pub shfl_bfly_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 →"
+    },
+    {
+     "old": "shfl_bfly_closed_mod k lane b hk hl hb =",
+     "new": "shfl_bfly_closed_mod k lane b hk hl ="
+    },
+    {
+     "old": "  let s = shfl_bfly_closed k lane (b % 32) hk hl hb in",
+     "new": "  let s = shfl_bfly_closed k lane (b % 32) hk hl omega in"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m13 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:96:50: TacticRefused: in `shfl_bfly_closed_mod`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 0, `b / 32` = 0, `b % 32` = 0, `2 ^ k` = 0. These values may be no real counterexample: `omega` takes `2 ^ k` for a number of its own, and may not know how it depends on `k`. It read 2 hypotheses about numbers. 2 of them have no ",
+   "first_error_declaration": "shfl_bfly_closed_mod",
+   "declaration_named_in_message": "shfl_bfly_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "8fb257f8edab3948c29eafc2c51f20c451cb95920341c7cb4dadccfa38af4c60",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m14",
+   "target": "shfl_bfly_closed_mod",
+   "kind": "statement",
+   "what": "off by one: b % 32 ≤ w",
+   "why_false": "k = 2 (w = 4), lane 1, b = 4: lane xor b = 5 lies in the next segment: pval false, j = 1",
+   "counterexample_values": {
+    "claim": "j 5, pval true",
+    "pval": false,
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "pub shfl_bfly_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b % 32 < 2 ^ k →",
+     "new": "pub shfl_bfly_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b % 32 ≤ 2 ^ k →"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m14 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:96:50: TypeMismatch: in `shfl_bfly_closed_mod`: expected type `b % 32 < 2 ^ k`, but this has type `b % 32 ≤ 2 ^ k`",
+   "first_error_declaration": "shfl_bfly_closed_mod",
+   "declaration_named_in_message": "shfl_bfly_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "09c02bcca2dc81d1b31485d1637b8ee090376a569fb59c155c6bbfb7f73765d4",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m15",
+   "target": "shfl_idx_closed_mod",
+   "kind": "statement",
+   "what": "b % 32 instead of b % w in the source",
+   "why_false": "k = 2 (w = 4), lane 0, b = 5: j = 0 + 5 % 4 = 1, not 5",
+   "counterexample_values": {
+    "claim": "j 5",
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "(shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 2 ^ k)",
+     "new": "(shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 32)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m15 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:104:4: TypeMismatch: in `shfl_idx_closed_mod`: as printed, the two types differ only where one has `32` (expected), right after `shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b %`",
+   "first_error_declaration": "shfl_idx_closed_mod",
+   "declaration_named_in_message": "shfl_idx_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "a1eeb208816b539d7696fffd32e137705091ca8096073933cf64cd4c7213a3fc",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m16",
+   "target": "shfl_idx_closed_mod",
+   "kind": "statement",
+   "what": "segment base dropped: j = b % w",
+   "why_false": "k = 0 (w = 1), lane 1, b = 0: j = 1, not 0",
+   "counterexample_values": {
+    "claim": "j 0",
+    "j": 1
+   },
+   "edits": [
+    {
+     "old": "(shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 2 ^ k)",
+     "new": "(shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ b % 2 ^ k)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m16 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:104:4: TypeMismatch: in `shfl_idx_closed_mod`: expected type `shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ b % 2 ^ k`, but this has type `shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 2 ^ k`",
+   "first_error_declaration": "shfl_idx_closed_mod",
+   "declaration_named_in_message": "shfl_idx_closed_mod",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "41d775ffac27619cab4d039e34109c4d90445803f76ea5de5b701ad220bb6a31",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m17",
+   "target": "xor_step_agree",
+   "kind": "statement",
+   "what": "dropped hypothesis b < 32 (its two uses replaced by omega)",
+   "why_false": "b = 32, x = y = indicator of lane 32, l = 0: the model reads lane 0 (bval = 0) and gets 0, the literal stage reads lane 32 and gets 1",
+   "counterexample_values": {
+    "model_stage": 0,
+    "literal_stage": 1
+   },
+   "edits": [
+    {
+     "old": "pub xor_step_agree : (b : ℕ) (x y : ℕ → ℕ) → b < 32 → ((l : ℕ) → l < 32 → x l ≡ y l) →",
+     "new": "pub xor_step_agree : (b : ℕ) (x y : ℕ → ℕ) → ((l : ℕ) → l < 32 → x l ≡ y l) →"
+    },
+    {
+     "old": "xor_step_agree b x y hb h l hl =",
+     "new": "xor_step_agree b x y h l hl ="
+    },
+    {
+     "old": "  let s = shfl_bfly_full l b hl hb in",
+     "new": "  let s = shfl_bfly_full l b hl omega in"
+    },
+    {
+     "old": "  let lt : bit_xor l b < 32 = bit_xor-lt-two-pow 5 l b hl hb in",
+     "new": "  let lt : bit_xor l b < 32 = bit_xor-lt-two-pow 5 l b hl omega in"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m17 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:123:33: TacticRefused: in `xor_step_agree`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `b` = 32. It read 1 hypothesis about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypo",
+   "first_error_declaration": "xor_step_agree",
+   "declaration_named_in_message": "xor_step_agree",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 13,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 13,
+     "rejected": 3,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 13
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "b581d2cabb3f02e3b6c271b0c446bdfacb4140afb0051ef409af265a77ff6f32",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m18",
+   "target": "xor_step_agree",
+   "kind": "definition",
+   "what": "wrong literal stage: x_(l or b) instead of x_(l xor b) in lit_xor_step",
+   "why_false": "b = 1, x = y = indicator of lane 0, l = 1: the model stage gives 1, the or-stage gives 0",
+   "counterexample_values": {
+    "model_stage": 1,
+    "or_stage": 0
+   },
+   "edits": [
+    {
+     "old": "from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌, bit_xor",
+     "new": "from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌, bit_xor, bit_or"
+    },
+    {
+     "old": "lit_xor_step b x l = (x l + x (bit_xor l b)) % 4294967296",
+     "new": "lit_xor_step b x l = (x l + x (bit_or l b)) % 4294967296"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m18 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:127:3: TypeMismatch: in `xor_step_agree`: computed as far as they go, the two types differ only where one has `bit_or` (expected) and the other has `bit_xor` (found)",
+   "first_error_declaration": "xor_step_agree",
+   "declaration_named_in_message": "xor_step_agree",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 12,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 13,
+     "rejected": 3,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 12
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "0c8efbc19e0b3dca4a09ae37a09c0b024a1991e7624c60302747abbeae236316",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m19",
+   "target": "lit_xor_allreduce_eq",
+   "kind": "definition",
+   "what": "wrong literal program: offsets 16, 8, 4, 2, 2 (bit 0 never combined)",
+   "why_false": "v = indicator of lane 1, l = 0: the model gives 1 (the warp sum), the wrong program 0",
+   "counterexample_values": {
+    "model": 1,
+    "wrong_program": 0
+   },
+   "edits": [
+    {
+     "old": "lit_xor_allreduce v = lit_xor_step 1 (lit_xor_step 2 (",
+     "new": "lit_xor_allreduce v = lit_xor_step 2 (lit_xor_step 2 ("
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m19 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:141:3: TypeMismatch: in `lit_xor_allreduce_eq`: computed as far as they go, the two types differ only where one has `2` (expected) and the other has `1` (found)",
+   "first_error_declaration": "lit_xor_allreduce_eq",
+   "declaration_named_in_message": "lit_xor_allreduce_eq",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 13,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 14,
+     "rejected": 2,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 13
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "50ea5860b7173ee287096ace95ca8b876efb30153ec59d0fb912707ef1aa2ca0",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m20",
+   "target": "lit_xor_allreduce_eq",
+   "kind": "statement",
+   "what": "off by one: l < 33",
+   "why_false": "l = 32, v = indicator of lane 32: the model's lane 32 always reads itself (32), the literal program reads lanes 32..63 (1)",
+   "counterexample_values": {
+    "model_lane32": 32,
+    "literal_lane32": 1
+   },
+   "edits": [
+    {
+     "old": "pub lit_xor_allreduce_eq : (v : ℕ → ℕ) (l : ℕ) → l < 32 →",
+     "new": "pub lit_xor_allreduce_eq : (v : ℕ → ℕ) (l : ℕ) → l < 33 →"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m20 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:141:13: TypeMismatch: expected type `l < 32`, but this has type `l < 33` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `lit_xor_allreduce_eq`)",
+   "first_error_declaration": "lit_xor_allreduce_eq",
+   "declaration_named_in_message": "lit_xor_allreduce_eq",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 14,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 14,
+     "rejected": 2,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 14
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "16fd8a2cdf38837e53d05421e73abc6b8ed80e399031edb27caa6c068876664c",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m21",
+   "target": "lit_xor_allreduce_sum",
+   "kind": "statement",
+   "what": "lane_sum v 31 (a lane dropped from the sum)",
+   "why_false": "v = indicator of lane 31, l = 0: the program gives 1, lane_sum v 31 = 0",
+   "counterexample_values": {
+    "program": 1,
+    "lane_sum_31": 0
+   },
+   "edits": [
+    {
+     "old": "lit_xor_allreduce v l ≡ lane_sum v 32 % 4294967296",
+     "new": "lit_xor_allreduce v l ≡ lane_sum v 31 % 4294967296"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m21 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:145:32: TypeMismatch: in `lit_xor_allreduce_sum`: expected type `lit_xor_allreduce v l ≡ lane_sum v 31 % 4294967296`, but this has type `lit_xor_allreduce v l ≡ lane_sum v 32 % 4294967296`",
+   "first_error_declaration": "lit_xor_allreduce_sum",
+   "declaration_named_in_message": "lit_xor_allreduce_sum",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "ca059390fecaa05ebe4420d624a819786a4c2f3ad8e4879b510fdc4ab2b11022",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m22",
+   "target": "lit_xor_allreduce_sum",
+   "kind": "statement",
+   "what": "no % 2^32 on the sum",
+   "why_false": "v k = 2^27 for all k, l = 0: the program gives 2^32 % 2^32 = 0, lane_sum v 32 = 2^32",
+   "counterexample_values": {
+    "program": 0,
+    "lane_sum_32": 4294967296
+   },
+   "edits": [
+    {
+     "old": "lit_xor_allreduce v l ≡ lane_sum v 32 % 4294967296",
+     "new": "lit_xor_allreduce v l ≡ lane_sum v 32"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m22 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:145:32: TypeMismatch: in `lit_xor_allreduce_sum`: expected type `lit_xor_allreduce v l ≡ lane_sum v 32`, but this has type `lit_xor_allreduce v l ≡ lane_sum v 32 % 4294967296`",
+   "first_error_declaration": "lit_xor_allreduce_sum",
+   "declaration_named_in_message": "lit_xor_allreduce_sum",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "3440a207be73b20c9fc0ce5a7921671118f51d040a99df55f96538d17d2183a8",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m23",
+   "target": "shfl_bfly_onto",
+   "kind": "statement",
+   "what": "b < 32 instead of b < w",
+   "why_false": "k = 2 (w = 4), b = 6, m = 7: no lane l < 32 has source 7 (lane 1 reads itself, lane 7 reads lane 1)",
+   "counterexample_values": {
+    "preimages_of_7": []
+   },
+   "edits": [
+    {
+     "old": "pub shfl_bfly_onto : (k m b : ℕ) → k ≤ 5 → m < 32 → b < 2 ^ k →",
+     "new": "pub shfl_bfly_onto : (k m b : ℕ) → k ≤ 5 → m < 32 → b < 32 →"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m23 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:153:120: TypeMismatch: in `shfl_bfly_onto`: expected type `b < 2 ^ k`, but this has type `b < 32` — `omega` may prove what is wanted; `omega h` also reads a term `h`",
+   "first_error_declaration": "shfl_bfly_onto",
+   "declaration_named_in_message": "shfl_bfly_onto",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "9ae83a0a0a84e12368a6bc5c989ae1f9bdb68476d921ad2694d19126ee26f873",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m24",
+   "target": "shfl_bfly_onto",
+   "kind": "statement",
+   "what": "preimage claimed below 16",
+   "why_false": "k = 0 (w = 1), b = 0, m = 31: the only lane with source 31 is 31",
+   "counterexample_values": {
+    "preimages_of_31": [
+     31
+    ]
+   },
+   "edits": [
+    {
+     "old": "  (l : ℕ) × (l < 32) × (shfl_j 2 l b (cuda_c 2 (2 ^ k)) ≡ m)",
+     "new": "  (l : ℕ) × (l < 16) × (shfl_j 2 l b (cuda_c 2 (2 ^ k)) ≡ m)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m24 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:153:38: TypeMismatch: in `shfl_bfly_onto`: expected type `shfl_j 2 m b (cuda_c 2 (2 ^ k)) < 16`, but this has type `shfl_j 2 m b (cuda_c 2 (2 ^ k)) < 32`",
+   "first_error_declaration": "shfl_bfly_onto",
+   "declaration_named_in_message": "shfl_bfly_onto",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "3892c03940deb300ca8a57ccf4c8df1d92efdfc8eb5f82cba5a2cf887158db35",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m25",
+   "target": "down_step_out_of_range",
+   "kind": "statement",
+   "what": "dropped hypothesis 31 < l + b (its use replaced by omega)",
+   "why_false": "b = 1, l = 0, x = indicator of lane 1: the stage gives 1, (x 0 + x 0) % 2^32 = 0",
+   "counterexample_values": {
+    "stage": 1,
+    "claim": 0
+   },
+   "edits": [
+    {
+     "old": "pub down_step_out_of_range : (b : ℕ) (x : ℕ → ℕ) (l : ℕ) → l < 32 → b < 32 → 31 < l + b →",
+     "new": "pub down_step_out_of_range : (b : ℕ) (x : ℕ → ℕ) (l : ℕ) → l < 32 → b < 32 →"
+    },
+    {
+     "old": "down_step_out_of_range b x l hl hb h =",
+     "new": "down_step_out_of_range b x l hl hb ="
+    },
+    {
+     "old": "  let s = (shfl_down_full l b hl hb).1 h in",
+     "new": "  let s = (shfl_down_full l b hl hb).1 omega in"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m25 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:160:40: TacticRefused: in `down_step_out_of_range`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `l` = 0, `b` = 0. It read 2 hypotheses about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "first_error_declaration": "down_step_out_of_range",
+   "declaration_named_in_message": "down_step_out_of_range",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "785c8f2a371ba3562650d342889dfecaf114e9cefebe117ab1c43e3812cd1a83",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m26",
+   "target": "down_step_out_of_range",
+   "kind": "statement",
+   "what": "reads x (l + b) (the raw, out-of-range source) instead of x l",
+   "why_false": "b = 1, l = 31, x = indicator of lane 32: the stage gives 0, (x 31 + x 32) % 2^32 = 1",
+   "counterexample_values": {
+    "stage": 0,
+    "claim": 1
+   },
+   "edits": [
+    {
+     "old": "    down_step b x l ≡ (x l + x l) % 4294967296",
+     "new": "    down_step b x l ≡ (x l + x (l + b)) % 4294967296"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m26 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:161:3: TypeMismatch: in `down_step_out_of_range`: computed as far as they go, the two types differ only where one has `(l + b)` (expected) and the other has `l` (found)",
+   "first_error_declaration": "down_step_out_of_range",
+   "declaration_named_in_message": "down_step_out_of_range",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "470f18491cad10a3fff4bf199ea349e72869ce345444a16f74bd7b745c9485eb",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m27",
+   "target": "shfl_bfly_wide_examples",
+   "kind": "statement",
+   "what": "lane 5 claimed to read lane 7",
+   "why_false": "width 4, lane 5, b = 6: j = 3",
+   "counterexample_values": {
+    "j": 3
+   },
+   "edits": [
+    {
+     "old": "(shfl_j 2 5 6 (cuda_c 2 (2 ^ 2)) ≡ 3)",
+     "new": "(shfl_j 2 5 6 (cuda_c 2 (2 ^ 2)) ≡ 7)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m27 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:169:28: TypeMismatch: in `shfl_bfly_wide_examples`: computed as far as they go, the two types are `Path ℕ 3 7` (expected) and `Path ℕ 3 3` (found)",
+   "first_error_declaration": "shfl_bfly_wide_examples",
+   "declaration_named_in_message": "shfl_bfly_wide_examples",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "50526d1c01ef613c0196e43b3b75d0d980729508fe2ad9fb27b0309f0113df75",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m28",
+   "target": "shfl_bfly_wide_examples",
+   "kind": "statement",
+   "what": "lane 1 claimed to have pval true",
+   "why_false": "width 4, lane 1, b = 6: pval is false",
+   "counterexample_values": {
+    "pval": false
+   },
+   "edits": [
+    {
+     "old": "(shfl_pval 2 1 6 (cuda_c 2 (2 ^ 2)) ≡ false)",
+     "new": "(shfl_pval 2 1 6 (cuda_c 2 (2 ^ 2)) ≡ true)"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m28 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:169:46: TypeMismatch: in `shfl_bfly_wide_examples`: computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)",
+   "first_error_declaration": "shfl_bfly_wide_examples",
+   "declaration_named_in_message": "shfl_bfly_wide_examples",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 15,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 15,
+     "rejected": 1,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 15
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "c4b64201b5064414e953af50c62d749c13d8f6f9b8c4008397c9ff542be8ea3e",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m29",
+   "target": "xor_step_agree",
+   "kind": "statement",
+   "what": "agreement assumed only on lanes < 16",
+   "why_false": "b = 0, x = 0, y = indicator of lane 16, l = 16: the model stage gives 0, the literal stage 2",
+   "counterexample_values": {
+    "model_stage_x0": 0,
+    "literal_stage_y": 2
+   },
+   "edits": [
+    {
+     "old": "pub xor_step_agree : (b : ℕ) (x y : ℕ → ℕ) → b < 32 → ((l : ℕ) → l < 32 → x l ≡ y l) →",
+     "new": "pub xor_step_agree : (b : ℕ) (x y : ℕ → ℕ) → b < 32 → ((l : ℕ) → l < 16 → x l ≡ y l) →"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m29 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:125:28: TypeMismatch: expected type `l < 16`, but this has type `l < 32` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `xor_step_agree`)",
+   "first_error_declaration": "xor_step_agree",
+   "declaration_named_in_message": "xor_step_agree",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 13,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 13,
+     "rejected": 3,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 13
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "459089ccfe1be6ec6c125758f5c09ec06dcf0f4f845210b378ee47f634fdef1f",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  },
+  {
+   "id": "m30",
+   "target": "lit_xor_allreduce_eq",
+   "kind": "statement",
+   "what": "compared with only four model stages (b = 16, 8, 4, 2)",
+   "why_false": "v = indicator of lane 1, l = 0: the literal program gives 1, four model stages give 0",
+   "counterexample_values": {
+    "literal": 1,
+    "four_model_stages": 0
+   },
+   "edits": [
+    {
+     "old": "pub lit_xor_allreduce_eq : (v : ℕ → ℕ) (l : ℕ) → l < 32 → lit_xor_allreduce v l ≡ xor_allreduce v l",
+     "new": "pub lit_xor_allreduce_eq : (v : ℕ → ℕ) (l : ℕ) → l < 32 → lit_xor_allreduce v l ≡ xor_step 2 (xor_step 4 (xor_step 8 (xor_step 16 v))) l"
+    }
+   ],
+   "command": "cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/m30 && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/extras/corollaries-mutants/cache-fresh-1798348810922239946 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+   "exit": 1,
+   "verdict": "REJECTED",
+   "first_error": "src/Corollaries.antt:141:3: TypeMismatch: in `lit_xor_allreduce_eq`: as printed, the two types first differ where one has `lit_xor_allreduce v l`",
+   "first_error_declaration": "lit_xor_allreduce_eq",
+   "declaration_named_in_message": "lit_xor_allreduce_eq",
+   "first_error_at_target": true,
+   "theory_copy_191_admitted_0_rejected": true,
+   "theory_copy_loaded_from_shared_cache": true,
+   "unchanged_corollaries_from_cache_on_trust": 14,
+   "per_file": {
+    "src/GpuWarp.antt": {
+     "admitted": 191,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": true,
+     "declarations_from_cache_on_trust": 0
+    },
+    "src/Corollaries.antt": {
+     "admitted": 14,
+     "rejected": 2,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 14
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0,
+     "module_loaded_from_cache": false,
+     "declarations_from_cache_on_trust": 0
+    }
+   },
+   "corollaries_sha256": "82f293b319d20c9ad004ae09461a18d3013e5c39cfcd7ff38017ede09d8ebfa1",
+   "theory_copy_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared/cache
+src/Lib.antt:199:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `(If e s t)` (expected), right after `wexec`, and the other has `t` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical
+  expected type `wexec (If e s t) active R l ≡ cond (active l) (exec (If e s t) l (R l)) (R l)`
+  but this has type `wexec t (not_taken_set active e R) (wexec s (taken_set active e R) R) l ≡ cond (active l) (cond (nz (eval e l (R l))) (exec s l (R l)) (exec t l (R l))) (R l)`
+  `eval e l (R l)` computes no further: `eval` matches on `e`; `exec s l (R l)` computes no further: `exec` matches on `s`
+src/Lib.antt:190:5: note: the two sides may simply be different. (in `simt_refines_threads`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:206:5: DependsOnUnadmitted: 18 declarations that depend on `simt_refines_threads`, which was rejected, were not checked: simt_refines_threads_warp, branch_order_irrelevant, wexec_is_then_first and 15 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 155 declaration(s) admitted, 19 rejected, 0 with holes; 152 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 155 declaration(s) admitted, 19 not, with 49 module(s) of its dependencies (26 elaborated and 23 loaded from the cache (elaboration taken from it)); 2484 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 152 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 11 of the unchanged module(s) not opened: this run's kernel saw none of their 827 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 155 declaration(s) admitted, 19 not, in 3.82 s

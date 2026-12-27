@@ -1,0 +1,14 @@
+{
+ "id": "m074",
+ "module": "AxiomCoverage",
+ "theorem": "sra-no-coherence-allows",
+ "original_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 3) pSra oSra 3",
+ "mutated_statement": "pub sra-no-coherence-allows : AllowedSel allOn pSra oSra 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pSra oSra 3",
+  "new": "AllowedSel allOn pSra oSra 3"
+ },
+ "why_wrong": "that model forbids code 3",
+ "file": "m074/mutant.antt",
+ "check_module": "M074"
+}

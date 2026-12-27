@@ -1,0 +1,25 @@
+[theorem] rc=1 elapsed=6.885s
+
+error: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. amax (v t'))`, and the other has `(max init (v t))` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07/GpuAtomics.antt:255:35
+    |
+255 | max_final_closed v init (t ∷ s) = max_final_closed v (max init (v t)) s ∙ omega
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `final (λ t'. amax (v t')) init (t ∷ s) ≡ max init (foldr max 0 (map v (t ∷ s)))`, but this has type `final (λ t'. amax (v t')) (max init (v t)) s ≡ ?0 v t s init`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 255:35)
+
+found 1 error
+
+
+----- theorem.stderr -----
+error: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. amax (v t'))`, and the other has `(max init (v t))` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07/GpuAtomics.antt:255:35
+    |
+255 | max_final_closed v init (t ∷ s) = max_final_closed v (max init (v t)) s ∙ omega
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `final (λ t'. amax (v t')) init (t ∷ s) ≡ max init (foldr max 0 (map v (t ∷ s)))`, but this has type `final (λ t'. amax (v t')) (max init (v t)) s ≡ ?0 v t s init`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 255:35)
+
+found 1 error

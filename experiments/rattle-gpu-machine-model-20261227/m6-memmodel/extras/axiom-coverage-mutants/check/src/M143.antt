@@ -1,0 +1,28 @@
+-- m143: statement mutant of ScplSubsumed.po-shape-trans (positions increase)
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List
+from std.Path use refl, ◌≡◌, sym, ap, ◌∙◌, subst
+from std.Logic use ◌⊎◌, inl, inr
+from native.Bool use ltb, eqb, ltb-eq-true_iff, eqb-eq-true_iff
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, or-e, or-il, not-i, not-e, impB, imp-e, allb, allb-e, anyb, anyb-e, anyb-i, lt-suc,
+    lt-split, zero-ne-one, Mat, mget, tab-e, tab-i, tab-rng, TC, tc1, tcs, Ev, Ins, Obs, Kind, kR, kW, kF, kN,
+    kindR, kindW, Test, mkT, evsOf, nE, isR, isW, isAcc, inThr, sameThr, sameLoc, poF, polocF, rfF, coF, CausM,
+    AxScPerLoc, AxCausalityFr, AxCausalityRf, AxCoherence, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM,
+    wfB, transB, countb, xorB, isInit, isFsc, memP, saneC, saneAll, Allowed, opts, allProd-e, verdict,
+    closedAll, verdict-complete, verdict-sound
+from gpumodel.AxiomCoverage use AxSel, AllowedSel, dropSel, verdictSel, verdictSel-sound, verdictSel-complete, allowed-to-sel
+from gpumodel.ScplSubsumed use rw-kind, rw-excl, bool-false, bool-ext, eq-dec, xor-e, eqb-sym, eqb-trans, sl-sym, sl-trans, le-one-plus, le-plus-r, le-zero-plus, from-zero-plus, from-one-plus, not-pos-zero, lt-tr, lt-irr, po-shape-irr, po-trans, po-irr, countb-pos, countb-zero-e, countb-one-ex, countb-one-uniq, tc-inv, srcIx, srcIx-is, ancOf, QRel, JRel, ancC, JC, q-trans, q-irr, j-trans, j-irr, rf-W, rf-R, rf-loc, coT, co-W1, co-W2, co-irr, tr1, co-trans, sA1, sA2, sA3, sA45, sane-1, sane-2, one-src, src-ex, src-uniq, anc-R, anc-W, tot, tri, po-base, fr-i, co-anc, e-rf, e-co, e-fr, case-ww, case-wr, case-rw, case-rr, e-poloc, edge, scpl-subsumed, drop-scpl-allowed, drop-scpl-verdict
+
+pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p3 p1))) ≡ true
+po-shape-trans i1 i2 i3 t1 t2 t3 p1 p2 p3 h1 h2 = and-i i1 (i3 && (eqb t1 t3 && ltb p1 p3)) (and-l i1 (i2 && (eqb t1 t2 && ltb p1 p2)) h1) (and-i i3 (eqb t1 t3 && ltb p1 p3) (and-l i3 (eqb t2 t3 && ltb p2 p3) (and-r i2 (i3 && (eqb t2 t3 && ltb p2 p3)) h2)) (and-i (eqb t1 t3) (ltb p1 p3) st lt))
+  where
+    u1 : (eqb t1 t2 && ltb p1 p2) ≡ true
+    u1 = and-r i2 (eqb t1 t2 && ltb p1 p2) (and-r i1 (i2 && (eqb t1 t2 && ltb p1 p2)) h1)
+    u2 : (eqb t2 t3 && ltb p2 p3) ≡ true
+    u2 = and-r i3 (eqb t2 t3 && ltb p2 p3) (and-r i2 (i3 && (eqb t2 t3 && ltb p2 p3)) h2)
+    st : eqb t1 t3 ≡ true
+    st = eqb-trans t1 t2 t3 (and-l (eqb t1 t2) (ltb p1 p2) u1) (and-l (eqb t2 t3) (ltb p2 p3) u2)
+    lt : ltb p1 p3 ≡ true
+    lt = (ltb-eq-true_iff p1 p3).1 (lt-tr p1 p2 p3 ((ltb-eq-true_iff p1 p2).0 (and-r (eqb t1 t2) (ltb p1 p2) u1)) ((ltb-eq-true_iff p2 p3).0 (and-r (eqb t2 t3) (ltb p2 p3) u2)))

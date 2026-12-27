@@ -1,0 +1,14 @@
+{
+ "id": "m017",
+ "module": "AxiomCoverage",
+ "theorem": "sra-weak-verdict",
+ "original_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ false",
+ "mutated_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ true",
+ "edit": {
+  "old": "verdict tSra 3 ≡ false",
+  "new": "verdict tSra 3 ≡ true"
+ },
+ "why_wrong": "the weak code is forbidden",
+ "file": "m017/mutant.antt",
+ "check_module": "M017"
+}

@@ -1,0 +1,82 @@
+src/GpuMemoryModel.antt: 466 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 1207 kernel item(s) admitted on trust, not checked again)
+src/AxiomCoverage.antt: 92 declaration(s) admitted, 0 rejected, 0 with holes; 14 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+src/ScplSubsumed.antt:125:42: note: `(inThr es x)` fits `_`: write it if it is what you mean, or in a proof try `search L`, with the lemma that you call as `L`. (in `po-trans`)
+  That term is a guess from a trial run, which passes over holes and may have guessed other blanks too.
+  Another term may fit, so antt does not choose.
+src/ScplSubsumed.antt:125:44: note: `(inThr es y)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:48: note: `((gpumodel.GpuMemoryModel.ev es x).‹private gpumodel.GpuMemoryModel.Ev.tid›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:50: note: `((gpumodel.GpuMemoryModel.ev es y).‹private gpumodel.GpuMemoryModel.Ev.tid›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:54: note: `((gpumodel.GpuMemoryModel.ev es x).‹private gpumodel.GpuMemoryModel.Ev.pos›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:56: note: `((gpumodel.GpuMemoryModel.ev es y).‹private gpumodel.GpuMemoryModel.Ev.pos›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:46: note: `(inThr es z)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:52: note: `((gpumodel.GpuMemoryModel.ev es z).‹private gpumodel.GpuMemoryModel.Ev.tid›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:58: note: `((gpumodel.GpuMemoryModel.ev es z).‹private gpumodel.GpuMemoryModel.Ev.pos›)` fits `_`. This is a guess too (in `po-trans`)
+src/ScplSubsumed.antt:125:42: unsolved ?0 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `Bool` in place of `_`
+  ⊢ ?0 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → Bool  (as a function of the variables in scope there)
+  tried: `?0 es x y z h1 h2 && (?1 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?4 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?7 es x y z h1 h2)))` ≟ `poF es x y`: the metavariable stands under an elimination the solver does not invert
+  tried: `?0 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es x z`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:125:44: unsolved ?1 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `Bool` in place of `_`
+  ⊢ ?1 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → Bool  (as a function of the variables in scope there)
+  tried: `?0 es x y z h1 h2 && (?1 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?4 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?7 es x y z h1 h2)))` ≟ `poF es x y`: the metavariable stands under an elimination the solver does not invert
+  tried: `?1 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?4 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?7 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es y z`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:125:46: unsolved ?2 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `Bool` in place of `_`
+  ⊢ ?2 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → Bool  (as a function of the variables in scope there)
+  tried: `?1 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?4 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?7 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es y z`: the metavariable stands under an elimination the solver does not invert
+  tried: `?0 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es x z`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:125:48: unsolved ?3 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?3 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+  tried: `?0 es x y z h1 h2 && (?1 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?4 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?7 es x y z h1 h2)))` ≟ `poF es x y`: the metavariable stands under an elimination the solver does not invert
+  tried: `?0 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?3 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?6 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es x z`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:125:50: unsolved ?4 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?4 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+  tried: `?1 es x y z h1 h2 && (?2 es x y z h1 h2 && (eqb (?4 es x y z h1 h2) (?5 es x y z h1 h2) && ltb (?7 es x y z h1 h2) (?8 es x y z h1 h2)))` ≟ `poF es y z`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:125:52: unsolved ?5 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?5 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:125:54: unsolved ?6 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?6 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:125:56: unsolved ?7 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?7 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:125:58: unsolved ?8 in `po-trans`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?8 : (es : List Ev) → (x : ℕ) → (y : ℕ) → (z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:128:30: note: `(inThr es x)` fits `_`: write it if it is what you mean, or in a proof try `search L`, with the lemma that you call as `L`. (in `po-irr`)
+  That term is a guess from a trial run, which passes over holes and may have guessed other blanks too.
+  Another term may fit, so antt does not choose.
+src/ScplSubsumed.antt:128:32: note: `(inThr es x)` fits `_`. This is a guess too (in `po-irr`)
+src/ScplSubsumed.antt:128:34: note: `((gpumodel.GpuMemoryModel.ev es x).‹private gpumodel.GpuMemoryModel.Ev.tid›)` fits `_`. This is a guess too (in `po-irr`)
+src/ScplSubsumed.antt:128:36: note: `((gpumodel.GpuMemoryModel.ev es x).‹private gpumodel.GpuMemoryModel.Ev.tid›)` fits `_`. This is a guess too (in `po-irr`)
+src/ScplSubsumed.antt:128:38: note: `((gpumodel.GpuMemoryModel.ev es x).‹private gpumodel.GpuMemoryModel.Ev.pos›)` fits `_`. This is a guess too (in `po-irr`)
+src/ScplSubsumed.antt:128:30: unsolved ?0 in `po-irr`: `_` was not determined
+  to decide it, write: a term of type `Bool` in place of `_`
+  ⊢ ?0 : (es : List Ev) → (x : ℕ) → poF es x x ≡ true → Bool  (as a function of the variables in scope there)
+  tried: `?0 es x h && (?1 es x h && (eqb (?2 es x h) (?3 es x h) && ltb (?4 es x h) (?4 es x h)))` ≟ `poF es x x`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:128:32: unsolved ?1 in `po-irr`: `_` was not determined
+  to decide it, write: a term of type `Bool` in place of `_`
+  ⊢ ?1 : (es : List Ev) → (x : ℕ) → poF es x x ≡ true → Bool  (as a function of the variables in scope there)
+  tried: `?0 es x h && (?1 es x h && (eqb (?2 es x h) (?3 es x h) && ltb (?4 es x h) (?4 es x h)))` ≟ `poF es x x`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:128:34: unsolved ?2 in `po-irr`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?2 : (es : List Ev) → (x : ℕ) → poF es x x ≡ true → ℕ  (as a function of the variables in scope there)
+  tried: `?0 es x h && (?1 es x h && (eqb (?2 es x h) (?3 es x h) && ltb (?4 es x h) (?4 es x h)))` ≟ `poF es x x`: the metavariable stands under an elimination the solver does not invert
+src/ScplSubsumed.antt:128:36: unsolved ?3 in `po-irr`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?3 : (es : List Ev) → (x : ℕ) → poF es x x ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:128:38: unsolved ?4 in `po-irr`: `_` was not determined
+  to decide it, write: a term of type `ℕ` in place of `_`
+  ⊢ ?4 : (es : List Ev) → (x : ℕ) → poF es x x ≡ true → ℕ  (as a function of the variables in scope there)
+src/ScplSubsumed.antt:211:5: DependsOnUnadmitted: 2 declarations that depend on `po-trans`, which has undetermined implicits, were not checked: q-trans, j-trans (via q-trans)
+src/ScplSubsumed.antt:217:5: DependsOnUnadmitted: 8 declarations that depend on `po-irr`, which has undetermined implicits, were not checked: q-irr, j-irr (via q-irr), case-ww and 5 more
+src/ScplSubsumed.antt:28:19: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `Test`, `inThr`, `sameThr` and 1 more: take them off those lines (`antt check src/ScplSubsumed.antt` says where)
+src/ScplSubsumed.antt: 63 declaration(s) admitted, 10 rejected, 0 with holes, 2 with undetermined implicits; 4 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 621 declaration(s) admitted, 12 not, with 36 module(s) of its dependencies (36 loaded from the cache (elaboration taken from it)); 4598 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 18 unchanged declaration(s) of 2 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 8 of the unchanged module(s) not opened: this run's kernel saw none of their 225 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 144 kernel item(s) of this library or of what it reaches, and the items admitted on trust had no check in it; 3 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 621 declaration(s) admitted, 12 not, in 4.41 s
+RC=1

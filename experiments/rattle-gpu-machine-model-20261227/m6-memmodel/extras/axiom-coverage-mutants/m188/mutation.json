@@ -1,0 +1,14 @@
+{
+ "id": "m188",
+ "module": "ScplSubsumed",
+ "theorem": "sane-2",
+ "original_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ true",
+ "mutated_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → sA2 es c ≡ true",
+ "edit": {
+  "old": "saneC es c ≡ true →",
+  "new": "wfB es c ≡ true →"
+ },
+ "why_wrong": "transitivity does not give totality",
+ "file": "m188/mutant.antt",
+ "check_module": "M188"
+}

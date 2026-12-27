@@ -1,0 +1,35 @@
+error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v03/barrier.rt:40:1
+   |
+40 | pub extern "C" fn gpu_mm_barrier_valid_count(b: u32, cta_size: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { b : ℕ; cta_size : ℕ; }
+      ranges : { b : args.b < (2 ^ 32); cta_size : args.cta_size < (2 ^ 32); }
+      rounded : { result : ℕ; is : rounded.result ≡ ((args.cta_size + 31) / 32) * 32; range : rounded.result < (2 ^ 64); }
+      if-b-ne0 : { is : ¬ (args.b % 32 ≡ 0); }
+      -- no longer known: if-b-ne0
+      if-b-ne0 : { is : args.b % 32 ≡ 0; }
+      if-b-rounded : { is : rounded.result < args.b; }
+      -- no longer known: if-b-rounded
+      if-b-rounded : { is : args.b ≤ rounded.result; }
+    goal returns-clause-exact, line 46 : ⟦result ≡ b2n (valid_count b cta_size)⟧ where b = args.b, cta_size = args.cta_size, result = 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_valid_count-ensures-exact {𝓁} record {} known.this-call known.args.b known.args.cta_size 1`
+      -- at `Rattle.gpu_mm_barrier.specs.GpuBarrier.b2n (Rattle.gpu_mm_barrier.specs.GpuBarrier.valid_count known.args.b known.args.cta_size)` = `0`, `Prim.Native.Nat.compare 1 known.args.b`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb 0 known.args.b` = `std.Bool.false`, `Prim.Native.Nat.compare (Prim.Native.Nat.◌%◌ known.args.b 32) 0` = `Prim.Native.Nat.eq`
+      -- `native.Bool.eqb (Prim.Native.Nat.◌%◌ known.args.b 32) 0` = `std.Bool.true`, `std.Bool.◌&&◌ (native.Bool.ltb 0 known.args.b) (native.Bool.eqb (Prim.Native.Nat.◌%◌ known.args.b 32) 0)`
+      -- = `std.Bool.false`, `known.args.cta_size` = `1`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.cta_size 31) 32` = `1`
+      -- `Prim.Native.Nat.compare known.args.b (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.cta_size 31) 32) 32)` = `Prim.Native.Nat.lt`
+      -- `native.Bool.leb known.args.b (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.cta_size 31) 32) 32)` = `std.Bool.true`
+      -- `Rattle.gpu_mm_barrier.specs.GpuBarrier.valid_count known.args.b known.args.cta_size` = `std.Bool.false`, `known.args.b` = `0`, and 4 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_valid_count-returns-clause-exact-goal
+      pub gpu_mm_barrier_valid_count-returns-clause-exact {𝓁} : gpu_mm_barrier_valid_count-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_valid_count-returns-clause-exact known = grind_qf
+
+found 1 error

@@ -1,0 +1,11 @@
+error: expected type `known.seg.result ≡ known.args.c / 256 % 32`, but this has type `Equal {𝓁} ℕ known.seg.result (known.args.c / 512 % 32)`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m11/Lib.antt:45:91
+   |
+45 |   let pp = pack_parts _ _ _ _ _ _ _ _ _ _ _ known.m.is known.l.is known.bv.is known.cv.is known.seg.is
+   |                                                                                           ^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ known.seg.result (known.args.c / 256 % 32)` (expected) and `Path ℕ known.seg.result (known.args.c / 512 % 32)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      the `_` at 45:39 was given its value when the text at 45:91–45:103 was checked; the `_` at 45:29 was given its value when the text at 45:79–45:90 was checked
+      (to paste this, add: from Prim.Native.Nat use ℕ; from RattleTyping.Proofs.Citations use Equal)
+
+found 1 error

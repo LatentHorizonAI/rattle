@@ -1,0 +1,14 @@
+{
+ "id": "m137",
+ "module": "ScplSubsumed",
+ "theorem": "not-pos-zero",
+ "original_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 0 → 1 ≤ x → ⊥",
+ "mutated_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 1 → 1 ≤ x → ⊥",
+ "edit": {
+  "old": "x ≡ 0 →",
+  "new": "x ≡ 1 →"
+ },
+ "why_wrong": "x = 1",
+ "file": "m137/mutant.antt",
+ "check_module": "M137"
+}

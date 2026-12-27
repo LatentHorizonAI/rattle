@@ -1,0 +1,14 @@
+{
+ "id": "m171",
+ "module": "ScplSubsumed",
+ "theorem": "rf-W",
+ "original_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es w ≡ true",
+ "mutated_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es r ≡ true",
+ "edit": {
+  "old": "→ isW es w ≡ true",
+  "new": "→ isW es r ≡ true"
+ },
+ "why_wrong": "r is a read",
+ "file": "m171/mutant.antt",
+ "check_module": "M171"
+}

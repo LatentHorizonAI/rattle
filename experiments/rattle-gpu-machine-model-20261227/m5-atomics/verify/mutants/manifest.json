@@ -1,0 +1,123 @@
+[
+ {
+  "id": "v01",
+  "file": "atomics.rt",
+  "description": "add body reduces modulo 2^32-1 instead of 2^32 (wrong only when old+v >= 2^32-1)",
+  "edits": [
+   {
+    "from": "    (wide % 4294967296) as u32\n",
+    "to": "    (wide % 4294967295) as u32\n"
+   }
+  ],
+  "mutant_sha256": "8954fb1ef8400cf5016c58be7682af23a2bd2826b9abe2ca87beac9171d4423f",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v02",
+  "file": "atomics.rt",
+  "description": "dec body returns 0 instead of b when old == 0 (no wrap at zero)",
+  "edits": [
+   {
+    "from": "    if old == 0 { b } else if old > b { b } else { old - 1 }\n",
+    "to": "    if old == 0 { 0 } else if old > b { b } else { old - 1 }\n"
+   }
+  ],
+  "mutant_sha256": "d449e47d04cb0b7629829f7b8951c54bba59ca755183db4f63326edb45339805",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v03",
+  "file": "atomics.rt",
+  "description": "inc body saturates at b instead of wrapping to 0",
+  "edits": [
+   {
+    "from": "    if old >= b { 0 } else { old + 1 }\n",
+    "to": "    if old >= b { b } else { old + 1 }\n"
+   }
+  ],
+  "mutant_sha256": "2ce2cfffa23dd82b7468db32ef82ef2add24e66e605b6a49345d1b7913a6a69d",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v04",
+  "file": "atomics.rt",
+  "description": "cas body stores cmp (not old) when the compare fails",
+  "edits": [
+   {
+    "from": "    if old == cmp { val } else { old }\n",
+    "to": "    if old == cmp { val } else { cmp }\n"
+   }
+  ],
+  "mutant_sha256": "b95c5a6877c5f9512eb76fb474c2a57f61535b4e55eca7d274d534e16a7947bd",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v05",
+  "file": "atomics.rt",
+  "description": "and body forces bit 0 of the operand (old & (v | 1)): wrong only for even v and odd old",
+  "edits": [
+   {
+    "from": "    old & v\n",
+    "to": "    old & (v | 1)\n"
+   }
+  ],
+  "mutant_sha256": "0f49375751774738e2ceb829d6a1f55c918adb65030d6c09b2daf93426b220e4",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v06",
+  "file": "atomics.rt",
+  "description": "or body computes xor (wrong only where old and v share a set bit)",
+  "edits": [
+   {
+    "from": "    old | v\n",
+    "to": "    old ^ v\n"
+   }
+  ],
+  "mutant_sha256": "2a38cce2f878a419c54ae685cd9f0af06cb945ecb422ac70cbc91dc63f2470f1",
+  "original_sha256": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ {
+  "id": "v07",
+  "file": "GpuAtomics.antt",
+  "description": "theory: max_new defined as min (laws and order independence of 'max' still hold; oracle and max_final_closed must break)",
+  "edits": [
+   {
+    "from": "max_new old b = max old b",
+    "to": "max_new old b = min old b"
+   }
+  ],
+  "mutant_sha256": "18ca7001294a449f039ef1f988100b382a47e1dcecefd5e6d96d7b9366e2a0f8",
+  "original_sha256": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe"
+ },
+ {
+  "id": "v08",
+  "file": "GpuAtomics.antt",
+  "description": "theory: exec runs the list last-to-first (right fold), so the schedule order is reversed",
+  "edits": [
+   {
+    "from": "exec m (op \u2237 ops) = exec (atom op m).1 ops",
+    "to": "exec m (op \u2237 ops) = atom_new op (exec m ops)"
+   }
+  ],
+  "mutant_sha256": "0f75e1aed41e679b16d5888a37119256527068deca3d3781a893b875a5df1e55",
+  "original_sha256": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe"
+ },
+ {
+  "id": "v09",
+  "file": "GpuAtomics.antt",
+  "description": "theory: max_new defined as min AND max_final_closed removed, so only the oracle contract can notice (max laws/order independence still hold for min)",
+  "edits": [
+   {
+    "from": "max_new old b = max old b",
+    "to": "max_new old b = min old b"
+   },
+   {
+    "from": "-- Closed form for max: the final value is the maximum of init and every operand.\npub max_final_closed : (v : \u2115 \u2192 \u2115) (init : \u2115) (s : List \u2115)\n    \u2192 final (\u03bb t. amax (v t)) init s \u2261 max init (foldr max 0 (map v s))\nmax_final_closed v init [] = omega\nmax_final_closed v init (t \u2237 s) = max_final_closed v (max init (v t)) s \u2219 omega\n",
+    "to": ""
+   }
+  ],
+  "mutant_sha256": "5dde91f095925ad3521ec5d9db1855ea9888df126369daf3c4740c94616b4039",
+  "original_sha256": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe"
+ }
+]

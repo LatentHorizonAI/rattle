@@ -1,0 +1,14 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/antt/cache-fresh-1798339221717770268
+src/Lib.antt: 226 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s), 226 declaration(s) admitted, 0 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 255 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 226 declaration(s) admitted, 0 not, in 7.28 s
+ANTT_CHECK_RC=0
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/antt/cache-fresh-1798339221717770268": 37 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/antt/cache-fresh-1798339221717770268/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/antt/cache-fresh-1798339221717770268": 37 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/antt/cache-fresh-1798339221717770268/records"
+checked: 4219 items
+native extensions enabled: nat; items that took an answer from native code: 430
+passed
+ANTT_CORE_DUAL_RC=0
+RC=0

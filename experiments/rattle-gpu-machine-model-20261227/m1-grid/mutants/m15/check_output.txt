@@ -1,0 +1,76 @@
+[theorem] rc=1 elapsed=11.63s
+
+error: `gpu_mm_grid_stride_iter` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m15/gpu_mm_grid.rt:206:1
+    |
+206 | pub extern "C" fn gpu_mm_grid_stride_iter(k: u64, p: u64) -> u64
+    | ^
+      this-call : ThisCall
+      args : { k : ℕ; p : ℕ; }
+      ranges : { k : args.k < (2 ^ 64); p : args.p < (2 ^ 64); }
+      after-if-p-eq0-2 : { branch :
+      | inl way
+        if-p-eq0 : { is : args.p ≡ 0; }
+      | inr way
+        if-p-eq0 : { is : ¬ (args.p ≡ 0); }
+        if-k-eq18446744073709551615 : { is : args.k ≡ 18446744073709551615; }
+      }
+      -- no longer known: after-if-p-eq0-2
+      if-p-eq0 : { is : ¬ (args.p ≡ 0); }
+      if-k-eq18446744073709551615 : { is : ¬ (args.k ≡ 18446744073709551615); }
+    goal returns-clause-exact, line 212 : ⟦result ≡ cond (leb 1 p && ltb k 18446744073709551615) (stride_iter k p) 18446744073709551615⟧ where k = args.k, p = args.p, result = args.k % args.p
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_stride_iter-ensures-exact {𝓁} record {} known.this-call known.args.k known.args.p (Prim.Native.Nat.◌%◌ known.args.k known.args.p)`
+      -- at `std.Bool.cond (std.Bool.◌&&◌ (native.Bool.leb 1 known.args.p) (native.Bool.ltb known.args.k 18446744073709551615)) (Rattle.gpu_mm_grid.specs.GpuGrid.stride_iter known.args.k known.args.p) 18446744073709551615`
+      -- = `0`, `Prim.Native.Nat.◌%◌ known.args.k known.args.p` = `1`, `known.args.k` = `1`, `known.args.p` = `2`, `Prim.Native.Nat.compare 1 known.args.p` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.p` = `std.Bool.true`, `native.Bool.ltb known.args.k 18446744073709551615` = `std.Bool.true`,
+      -- `std.Bool.◌&&◌ (native.Bool.leb 1 known.args.p) (native.Bool.ltb known.args.k 18446744073709551615)`
+      -- = `std.Bool.true`, `Prim.Native.Nat.◌/◌ known.args.k known.args.p` = `0`, `Prim.Native.Nat.◌*◌ known.args.p (Prim.Native.Nat.◌/◌ known.args.k known.args.p)` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_stride_iter-returns-clause-exact-goal
+      pub gpu_mm_grid_stride_iter-returns-clause-exact {𝓁} : gpu_mm_grid_stride_iter-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_stride_iter-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+
+error: `gpu_mm_grid_stride_iter` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m15/gpu_mm_grid.rt:206:1
+    |
+206 | pub extern "C" fn gpu_mm_grid_stride_iter(k: u64, p: u64) -> u64
+    | ^
+      this-call : ThisCall
+      args : { k : ℕ; p : ℕ; }
+      ranges : { k : args.k < (2 ^ 64); p : args.p < (2 ^ 64); }
+      after-if-p-eq0-2 : { branch :
+      | inl way
+        if-p-eq0 : { is : args.p ≡ 0; }
+      | inr way
+        if-p-eq0 : { is : ¬ (args.p ≡ 0); }
+        if-k-eq18446744073709551615 : { is : args.k ≡ 18446744073709551615; }
+      }
+      -- no longer known: after-if-p-eq0-2
+      if-p-eq0 : { is : ¬ (args.p ≡ 0); }
+      if-k-eq18446744073709551615 : { is : ¬ (args.k ≡ 18446744073709551615); }
+    goal returns-clause-exact, line 212 : ⟦result ≡ cond (leb 1 p && ltb k 18446744073709551615) (stride_iter k p) 18446744073709551615⟧ where k = args.k, p = args.p, result = args.k % args.p
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_stride_iter-ensures-exact {𝓁} record {} known.this-call known.args.k known.args.p (Prim.Native.Nat.◌%◌ known.args.k known.args.p)`
+      -- at `std.Bool.cond (std.Bool.◌&&◌ (native.Bool.leb 1 known.args.p) (native.Bool.ltb known.args.k 18446744073709551615)) (Rattle.gpu_mm_grid.specs.GpuGrid.stride_iter known.args.k known.args.p) 18446744073709551615`
+      -- = `0`, `Prim.Native.Nat.◌%◌ known.args.k known.args.p` = `1`, `known.args.k` = `1`, `known.args.p` = `2`, `Prim.Native.Nat.compare 1 known.args.p` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.p` = `std.Bool.true`, `native.Bool.ltb known.args.k 18446744073709551615` = `std.Bool.true`,
+      -- `std.Bool.◌&&◌ (native.Bool.leb 1 known.args.p) (native.Bool.ltb known.args.k 18446744073709551615)`
+      -- = `std.Bool.true`, `Prim.Native.Nat.◌/◌ known.args.k known.args.p` = `0`, `Prim.Native.Nat.◌*◌ known.args.p (Prim.Native.Nat.◌/◌ known.args.k known.args.p)` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_stride_iter-returns-clause-exact-goal
+      pub gpu_mm_grid_stride_iter-returns-clause-exact {𝓁} : gpu_mm_grid_stride_iter-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_stride_iter-returns-clause-exact known = grind_qf
+
+found 1 error
+

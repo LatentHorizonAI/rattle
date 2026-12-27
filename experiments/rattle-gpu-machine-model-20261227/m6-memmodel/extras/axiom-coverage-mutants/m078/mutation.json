@@ -1,0 +1,14 @@
+{
+ "id": "m078",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-no-coherence-allows",
+ "original_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+ "mutated_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 4) pW2fsc oW2fsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+  "new": "AllowedSel (dropSel 4) pW2fsc oW2fsc 3"
+ },
+ "why_wrong": "that model forbids code 3",
+ "file": "m078/mutant.antt",
+ "check_module": "M078"
+}

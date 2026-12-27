@@ -1,0 +1,14 @@
+{
+ "id": "m102",
+ "module": "AxiomCoverage",
+ "theorem": "iriw-fsc-drop-profile",
+ "original_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, true ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, true, false, false, true ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m102/mutant.antt",
+ "check_module": "M102"
+}

@@ -1,0 +1,17 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m01/antt3/cache
+src/Lib.antt:198:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `(If e s t)` (expected), right after `wexec`, and the other has `t` (found)
+  computed as far as they go, the first 4096 bytes of the two types are identical
+  expected type `wexec (If e s t) active R l ≡ cond (active l) (exec (If e s t) l (R l)) (R l)`
+  but this has type `wexec t (not_taken_set active e R) (wexec s (taken_set active e R) R) l ≡ cond (active l) (cond (nz (eval e l (R l))) (exec s l (R l)) (exec t l (R l))) (R l)`
+  `eval e l (R l)` computes no further: `eval` matches on `e`; `exec s l (R l)` computes no further: `exec` matches on `s`
+src/Lib.antt:189:5: note: the two sides may simply be different. (in `simt_refines_threads`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:205:5: DependsOnUnadmitted: 17 declarations that depend on `simt_refines_threads`, which was rejected, were not checked: simt_refines_threads_warp, branch_order_irrelevant, wexec_is_then_first and 14 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 152 declaration(s) admitted, 18 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 152 declaration(s) admitted, 18 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 936 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 152 declaration(s) admitted, 18 not, in 4.45 s

@@ -1,0 +1,15 @@
+-- Smoke-test theory for the cc-gpu-machine-model toolchain.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub lane_of : ℕ → ℕ
+lane_of t = t % 32
+
+abbrev pub warp_of : ℕ → ℕ
+warp_of t = t / 32
+
+pub lane_below_32 : (t : ℕ) → lane_of t < 32
+lane_below_32 t = omega
+
+pub warp_lane_recompose : (t : ℕ) → warp_of t * 32 + lane_of t ≡ t
+warp_lane_recompose t = omega

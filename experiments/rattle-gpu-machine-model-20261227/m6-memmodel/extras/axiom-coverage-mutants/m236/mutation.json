@@ -1,0 +1,16 @@
+{
+ "id": "m236",
+ "module": "AxiomCoverage",
+ "theorem": "judgeSel-complete",
+ "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+ "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel (dropSel 3) es c → judgeSel s es c ≡ true",
+ "edit": {
+  "old": "AxSel s es c →",
+  "new": "AxSel (dropSel 3) es c →"
+ },
+ "why_wrong": "four axioms without Coherence do not make every checker pass",
+ "file": "m236/mutant.antt",
+ "check_module": "M236",
+ "replaces": "m006",
+ "form": "full copy of AxiomCoverage"
+}

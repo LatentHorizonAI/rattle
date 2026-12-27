@@ -1,0 +1,14 @@
+{
+ "id": "m167",
+ "module": "ScplSubsumed",
+ "theorem": "j-trans",
+ "original_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+ "mutated_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n z x",
+ "edit": {
+  "old": "→ JRel es rfm cm n x z",
+  "new": "→ JRel es rfm cm n z x"
+ },
+ "why_wrong": "co is not symmetric",
+ "file": "m167/mutant.antt",
+ "check_module": "M167"
+}

@@ -1,0 +1,24 @@
+[SG-PY-PREFLIGHT-OK] /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/native/test_native.py compile
+arrive_single_step: cases=219600 mismatches=0
+arrive_sequences: cases=800336 mismatches=0
+released: cases=290000 mismatches=0
+valid_count: cases=2432384 mismatches=0
+valid_id: cases=24122 mismatches=0
+blocks: cases=138400 mismatches=0
+pair_race: cases=100900 mismatches=0
+named_barriers: cases=600000 mismatches=0
+pair_race_dynamic: cases=162 mismatches=0
+drf_phase_determinism: cases=60000 mismatches=0
+phases_compose: cases=8000 mismatches=0
+race_witness: cases=1 mismatches=0
+racy_phases_informational: racy=1792 disagreeing=1751
+divergent_barrier: cases=6000 mismatches=0
+barrier_separation: cases=3000 mismatches=0
+barrier_phases_machine: cases=15000 mismatches=0
+exchange_demo: cases=1 mismatches=0
+{"total_cases": 4697906, "total_mismatches": 0, "passed": true}
+
+real	0m41.369s
+user	0m41.017s
+sys	0m0.034s
+RC=0

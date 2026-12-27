@@ -1,0 +1,14 @@
+{
+ "id": "m169",
+ "module": "ScplSubsumed",
+ "theorem": "j-irr",
+ "original_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+ "mutated_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ false → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+ "edit": {
+  "old": "mget cm x x ≡ true → ⊥)",
+  "new": "mget cm x x ≡ false → ⊥)"
+ },
+ "why_wrong": "a reflexive cm satisfies the new hypothesis",
+ "file": "m169/mutant.antt",
+ "check_module": "M169"
+}

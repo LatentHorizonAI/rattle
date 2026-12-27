@@ -1,0 +1,16 @@
+{
+  "id": "m07",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "no-early-release bound off by one (claims E + 1 arrivals are needed)",
+  "old": "pub sync_waits_for_all : (e a g k : \u2115) \u2192 waiter_released g (arrive_n e k (a, g)) \u2261 true \u2192 e \u2264 a + k",
+  "new": "pub sync_waits_for_all : (e a g k : \u2115) \u2192 waiter_released g (arrive_n e k (a, g)) \u2261 true \u2192 suc e \u2264 a + k",
+  "mutated_sha256": "e99eddbd7b59a2cfd0814d4055854f89cb588040dd69d74ab330786a1a6285ff",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m07/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m07/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.49,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:130:14: TypeMismatch: expected type `suc e \u2264 a + k`, but this has type `e \u2264 a + k` \u2014 `omega` may prove what is wanted; `omega h` also reads a term `h` (in `sync_waits_for_all`)",
+  "verdict": "REJECTED"
+}

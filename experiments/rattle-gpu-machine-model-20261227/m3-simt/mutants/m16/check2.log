@@ -1,0 +1,65 @@
+[theorem] rc=1 elapsed=7.312s
+
+error: `demo_init_impl` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m16/simt.rt:70:1
+   |
+70 | fn demo_init_impl(lane: u32, x: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { lane : ℕ; x : ℕ; }
+      ranges : { lane : args.lane < (2 ^ 32); x : args.x < (2 ^ 32); }
+      if-lane-eq0 : { is : bit_and args.lane 1 ≡ 0; }
+      -- no longer known: if-lane-eq0
+      if-lane-eq0 : { value : ℕ; branch :
+      | inl way
+        if-lane-eq0 : { is : bit_and args.lane 1 ≡ 0; }
+        value-is : if-lane-eq0.value ≡ (args.x + args.lane) % 4294967296
+      | inr way
+        if-lane-eq0 : { is : ¬ (bit_and args.lane 1 ≡ 0); }
+        value-is : if-lane-eq0.value ≡ bit_xor args.x 1515870811
+      }
+      ranges-if-lane-eq0 : { value : if-lane-eq0.value < (2 ^ 32); }
+    goal returns-clause-exact, line 77 : ⟦result ≡ demo_r1_init lane x⟧ where lane = args.lane, x = args.x, result = if-lane-eq0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_simt.crate.needs use demo_init_impl-returns-clause-exact-goal
+      pub demo_init_impl-returns-clause-exact {𝓁} : demo_init_impl-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      demo_init_impl-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+
+error: `demo_init_impl` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m16/simt.rt:70:1
+   |
+70 | fn demo_init_impl(lane: u32, x: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { lane : ℕ; x : ℕ; }
+      ranges : { lane : args.lane < (2 ^ 32); x : args.x < (2 ^ 32); }
+      if-lane-eq0 : { is : bit_and args.lane 1 ≡ 0; }
+      -- no longer known: if-lane-eq0
+      if-lane-eq0 : { value : ℕ; branch :
+      | inl way
+        if-lane-eq0 : { is : bit_and args.lane 1 ≡ 0; }
+        value-is : if-lane-eq0.value ≡ (args.x + args.lane) % 4294967296
+      | inr way
+        if-lane-eq0 : { is : ¬ (bit_and args.lane 1 ≡ 0); }
+        value-is : if-lane-eq0.value ≡ bit_xor args.x 1515870811
+      }
+      ranges-if-lane-eq0 : { value : if-lane-eq0.value < (2 ^ 32); }
+    goal returns-clause-exact, line 77 : ⟦result ≡ demo_r1_init lane x⟧ where lane = args.lane, x = args.x, result = if-lane-eq0.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_simt.crate.needs use demo_init_impl-returns-clause-exact-goal
+      pub demo_init_impl-returns-clause-exact {𝓁} : demo_init_impl-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      demo_init_impl-returns-clause-exact known = grind_qf
+
+found 1 error

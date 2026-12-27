@@ -1,0 +1,15 @@
+{
+ "id": "m11",
+ "target": "uniform_branch_then_needs_uniformity",
+ "what": "refute the TRUE theorem (uniformity hypothesis restored) with the same witness; the witness must then be shown uniform, by refl",
+ "edits": [
+  [
+   "(R : ℕ → ℕ → ℕ) → (l : ℕ) →\n     wexec (If e s t) active R l",
+   "(R : ℕ → ℕ → ℕ) →\n     ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) → (l : ℕ) →\n     wexec (If e s t) active R l"
+  ],
+  [
+   "(H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) 0)",
+   "(H (Const 0) (Assign 0 (Const 1)) Skip (λ k. true) (λ k r. 0) (λ l2 a. refl) 0)"
+  ]
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m047",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-closed",
+ "original_statement": "pub rfsc-closed : closedAll tRfsc ≡ true",
+ "mutated_statement": "pub rfsc-closed : closedAll tRfsc ≡ false",
+ "edit": {
+  "old": "closedAll tRfsc ≡ true",
+  "new": "closedAll tRfsc ≡ false"
+ },
+ "why_wrong": "the certificate holds",
+ "file": "m047/mutant.antt",
+ "check_module": "M047"
+}

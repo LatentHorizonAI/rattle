@@ -1,0 +1,14 @@
+{
+ "id": "m212",
+ "module": "ScplSubsumed",
+ "theorem": "e-co",
+ "original_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → JC es c x y",
+ "mutated_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) y x ≡ true → JC es c x y",
+ "edit": {
+  "old": "mget (coM es c) x y ≡ true → JC",
+  "new": "mget (coM es c) y x ≡ true → JC"
+ },
+ "why_wrong": "reversed edge",
+ "file": "m212/mutant.antt",
+ "check_module": "M212"
+}

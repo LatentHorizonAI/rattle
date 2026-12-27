@@ -1,0 +1,7 @@
+{"id": "v01", "exit_code": 1, "verdict": "REJECTED", "first_error_line": "error: `gpu_mm_grid_warps_per_cta` has goals that its tactic doesn't prove"}
+{"id": "v02", "exit_code": 1, "verdict": "REJECTED", "first_error_line": "error: expected type `?1 this_target known / known.args.ntz < ?2 this_target known`, but this has type `18446744073709551615 / known.args.ntz \u2264 known.args.ntx * known.args.nty`"}
+{"id": "v03", "exit_code": 1, "verdict": "REJECTED", "first_error_line": "error: `gpu_mm_grid_sm75_block_ok` has goals that its tactic doesn't prove"}
+{"id": "v04", "exit_code": 1, "verdict": "REJECTED", "first_error_line": "error: `gpu_mm_grid_thread_x` has goals that its tactic doesn't prove"}
+{"id": "v05", "exit_code": 1, "verdict": "REJECTED", "first_error_line": "error: `gpu_mm_grid_stride_trips` has goals that its tactic doesn't prove"}
+TOTAL 5 REJECTED 5
+MUT_RC=0

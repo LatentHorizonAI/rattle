@@ -1,0 +1,18 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m04/antt/cache-fresh-1798334805794443874
+src/Lib.antt:333:31: NoProofFound: in `cas_first_wins`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `cas_new c c n ≡ n`, at `cas_new c c n` = `1`, `c` = `1`, `compare c c` = `Prim.Native.Nat.eq`, `eqb c c` = `true`, `n` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare)
+src/Lib.antt:356:5: DependsOnUnadmitted: 2 declarations that depend on `cas_first_wins`, which was rejected, were not checked: cas_single_winner, cas_exactly_one_winner
+src/Lib.antt:687:42: TypeMismatch: in `nonatomic_cas_two_winners`: as printed, the two types differ only where one has `1` (expected), right after `count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ [])) ≡`
+  and the other has `count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ []))` (found)
+  computed as far as they go, the two types are `Path ℕ 2 1` (expected) and `Path ℕ 2 2` (found)
+  expected type `count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ [])) ≡ 1`
+  but this has type `count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ [])) ≡ count_of 0 (returned (λ u. acas 0 1) 0 (0 ∷ 1 ∷ []))`
+src/Lib.antt:687:48: TypeMismatch: in `nonatomic_cas_two_winners`: as printed, the two types differ only where one has `1` (expected), right after `count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ [])) ≡`
+  and the other has `count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ []))` (found)
+  expected type `count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ [])) ≡ 1`
+  but this has type `count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ [])) ≡ count_of 0 (returned (λ u. acas 0 1) 0 (1 ∷ 0 ∷ []))`
+src/Lib.antt: 115 declaration(s) admitted, 4 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 115 declaration(s) admitted, 4 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1006 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 115 declaration(s) admitted, 4 not, in 8.61 s
+ANTT_CHECK_RC=1

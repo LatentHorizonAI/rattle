@@ -1,0 +1,10 @@
+error: `record {if-mask-ne0 : record {is : Unequal {𝓁} (Natural {𝓁}) known.args.mask 0}}` has no field `value-is`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12/Lib.antt:34:20
+   |
+34 |     [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+   |                    ^^^^^^^^^
+      its fields are `if-mask-ne0`
+      computed, `record {if-mask-ne0 : record {is : Unequal {𝓁} (Natural {𝓁}) known.args.mask 0}}` reads `record {if-mask-ne0 : record {is : known.args.mask ≡ 0 → ⊥}}`
+      (to paste this, add: from RattleTyping.Proofs.Citations use Natural; from RattleTyping.Scalars use Unequal; from std.Path use ◌≡◌)
+
+found 1 error

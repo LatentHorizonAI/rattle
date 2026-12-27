@@ -1,0 +1,260 @@
+{
+ "schema": "cc-gpu-machine-model.native_test.v1",
+ "module": "m5-atomics",
+ "crate": "gpu_mm_atomics",
+ "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/runs/final/gpu_mm_atomics_proved.so",
+ "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+ "test_script_sha256": "5555192796fd9162a9d9f735aaf8ab7083a6273b107a9598b8c2477a0a7891e8",
+ "python": "3.12.3",
+ "platform": "Linux-6.8.0-107-generic-x86_64-with-glibc2.39",
+ "isolated_mode": true,
+ "seed": 20261227,
+ "random_cases_per_export": 1000000,
+ "reference": "independent Python transcription of the PTX ISA atom .u32 semantics (not translated from the Rattle or AnTT code)",
+ "exports": {
+  "add": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "min": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "max": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "exch": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "inc": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "dec": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "and": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "or": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "xor": {
+   "cases": 1076145,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_8bit_pairs": {
+     "cases": 65536,
+     "mismatches": 0
+    },
+    "edge_pairs": {
+     "cases": 10609,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  },
+  "cas": {
+   "cases": 1282332,
+   "mismatches": 0,
+   "by_class": {
+    "exhaustive_6bit_triples": {
+     "cases": 262144,
+     "mismatches": 0
+    },
+    "edge_triples": {
+     "cases": 20188,
+     "mismatches": 0
+    },
+    "random_32bit": {
+     "cases": 1000000,
+     "mismatches": 0
+    }
+   }
+  }
+ },
+ "first_mismatch": {},
+ "instruction_cases": 10967637,
+ "instruction_mismatches": 0,
+ "schedule_checks": {
+  "tickets_unique": {
+   "cases": 300,
+   "mismatches": 0
+  },
+  "add_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "max_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "min_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "and_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "or_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "xor_order_independent": {
+   "cases": 2000,
+   "mismatches": 0
+  },
+  "max_min_idempotent_xor_cancels": {
+   "cases": 20000,
+   "mismatches": 0
+  },
+  "exch_last_wins_and_witness": {
+   "cases": 2001,
+   "mismatches": 0
+  },
+  "cas_single_winner": {
+   "cases": 500,
+   "mismatches": 0
+  },
+  "inc_dec_cycles": {
+   "cases": 40734,
+   "mismatches": 0
+  },
+  "lost_update_census_20_2_18": {
+   "cases": 26,
+   "mismatches": 0
+  }
+ },
+ "schedule_cases": 75561,
+ "schedule_mismatches": 0,
+ "lost_update_census_last_init": {
+  "complete": 20,
+  "plus2": 2,
+  "plus1": 18
+ },
+ "cases": 11043198,
+ "mismatches": 0,
+ "elapsed_s": 35.09,
+ "finished_at_utc": "2026-12-27T01:24:35Z"
+}

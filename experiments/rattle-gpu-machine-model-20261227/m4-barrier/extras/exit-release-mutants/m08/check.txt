@@ -1,0 +1,19 @@
+src/ExitRelease.antt:238:4: TypeMismatch: in `ep_exits_counted_releases`: expected type `(ep_run n false n beh s (ep_init g)).bar.0 ≡ 0`, but this has type `(ep_run n true n beh s (ep_init g)).bar.0 ≡ 0`
+src/ExitRelease.antt:238:9: TypeMismatch: in `ep_exits_counted_releases`: expected type `(ep_run n false n beh s (ep_init g)).bar.1 ≡ suc g`, but this has type `(ep_run n true n beh s (ep_init g)).bar.1 ≡ suc g`
+src/ExitRelease.antt:238:14: RewriteNoOccurrence: in `ep_exits_counted_releases`: `rw`: no occurrence of the path's left endpoint in the goal. The path's other endpoint does occur in the goal: `← r.1` in the list rewrites that one. Else write the family yourself and transport, `subst (λ x. …) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `(ep_run n true n beh s (ep_init g)).bar.1` in the goal `waiter_released g (ep_run n false n beh s (ep_init g)).bar ≡ true`
+  (looked inside `◌≡◌`, `waiter_released`, `ltb`, `native.Bool.leb`, `Prim.Native.Nat.compare`)
+src/ExitRelease.antt:230:5: note: the two sides may simply be different. (in `ep_exits_counted_releases`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/ExitRelease.antt:243:5: DependsOnUnadmitted: 1 declaration that depends on `ep_exits_counted_releases`, which was rejected, was not checked: exit_counting_decides
+
+--- stderr ---
+src/GpuBarrier.antt: 226 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 603 kernel item(s) admitted on trust, not checked again)
+src/ExitRelease.antt: 46 declaration(s) admitted, 2 rejected, 0 with holes; 46 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted, 2 not, with 36 module(s) of its dependencies (36 loaded from the cache (elaboration taken from it)); 3994 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 46 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 8 of the unchanged module(s) not opened: this run's kernel saw none of their 225 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 3 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 272 declaration(s) admitted, 2 not, in 0.34 s
+
+RC=1

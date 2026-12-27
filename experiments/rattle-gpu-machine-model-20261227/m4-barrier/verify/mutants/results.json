@@ -1,0 +1,100 @@
+{
+  "module": "m4-barrier",
+  "verifier": "cc-opus55-gpu-mm-v4",
+  "total": 7,
+  "rejected": 7,
+  "mutants": [
+    {
+      "id": "v01",
+      "breaks": "arrive: release test a <= expected (releases one arrival late; wrong when arrived+1 == expected)",
+      "old": "    if a < (expected as u64) {\n        (generation as u64) * 4294967296 + a",
+      "new": "    if a <= (expected as u64) {\n        (generation as u64) * 4294967296 + a",
+      "mutated_rt_sha256": "3b86ef67dbbe9c87c51b3d4d2e1bc24658e3d03189dec4ec6fe4264f64e82aad",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v01 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v01/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 21.7,
+      "first_error_line": "error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v02",
+      "breaks": "arrive: on release keep the arrived count instead of resetting it to 0",
+      "old": "        (((generation as u64) + 1) % 4294967296) * 4294967296\n",
+      "new": "        (((generation as u64) + 1) % 4294967296) * 4294967296 + (arrived as u64)\n",
+      "mutated_rt_sha256": "ee8b30f5794c287185785854c6b9d45f31daa4d1451ef2a6f5a2a2057f4b2221",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v02/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 189.3,
+      "first_error_line": "error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v03",
+      "breaks": "valid_count: positivity check dropped (accepts b = 0)",
+      "old": "    if b == 0 { return 0; }\n",
+      "new": "",
+      "mutated_rt_sha256": "0ae46d475c245187e36045143e175d59c33b1c99fe0ef3ca7c7569e9fedc538c",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v03/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 8.6,
+      "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v04",
+      "breaks": "valid_count: compares b with the unrounded CTA size (rejects b = 64 for a 33-thread CTA)",
+      "old": "    let rounded: u64 = (((cta_size as u64) + 31) / 32) * 32;",
+      "new": "    let rounded: u64 = (cta_size as u64);",
+      "mutated_rt_sha256": "fec052be1f22dd816da4a352626698646df69e7c94c4334b92d155d0397ece7b",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v04/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 20.5,
+      "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v05",
+      "breaks": "blocks: only kind 1 is bar.arrive; kinds >= 2 wrongly treated as bar.sync",
+      "old": "    if kind != 0 { return 0; }",
+      "new": "    if kind == 1 { return 0; }",
+      "mutated_rt_sha256": "965e64c18be64d360afedf458f9bd6eed3a53bf1b4abb0dfb7f0af24a8afd17b",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v05/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 168.4,
+      "first_error_line": "error: `gpu_mm_barrier_blocks` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v06",
+      "breaks": "pair_race: Comp (kind 2) treated like a load (St vs Comp reported as a race)",
+      "old": "    if k0 == 1 && k1 < 2 { return 1; }",
+      "new": "    if k0 == 1 && k1 < 3 { return 1; }",
+      "mutated_rt_sha256": "c3a5fb350c6151676c4665636c3120b0b5ecb00a7e7bc3a5c25363826a524dee",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v06 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v06/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 8.4,
+      "first_error_line": "error: `gpu_mm_barrier_pair_race` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "v07",
+      "breaks": "released: computed in u32 arithmetic (arrived_before + 1 wraps/overflows at 2^32-1)",
+      "old": "    if (arrived_before as u64) + 1 < (expected as u64) { 0 } else { 1 }",
+      "new": "    if arrived_before + 1 < expected { 0 } else { 1 }",
+      "mutated_rt_sha256": "19289dc68af685ee483fcef3dd0b5f47717bda075243b9e7002d948a45b3cde7",
+      "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07/run --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 8.2,
+      "first_error_line": "error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove",
+      "verdict": "REJECTED"
+    }
+  ],
+  "at_unix": 1798339857.7092628
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m119",
+ "module": "ScplSubsumed",
+ "theorem": "eqb-sym",
+ "original_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b a ≡ true",
+ "mutated_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b (suc a) ≡ true",
+ "edit": {
+  "old": "→ eqb b a ≡ true",
+  "new": "→ eqb b (suc a) ≡ true"
+ },
+ "why_wrong": "a = b",
+ "file": "m119/mutant.antt",
+ "check_module": "M119"
+}

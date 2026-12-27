@@ -1,0 +1,10 @@
+command: cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/extras/slots_census && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/extras/slots_census/cache-fresh-1798347423967346792 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src
+(run inside tools/gate.sh antt extras/run_review_checks.sh; started 2026-12-27T04:57:03Z)
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/extras/slots_census/cache-fresh-1798347423967346792
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s), 140 declaration(s) admitted, 0 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1054 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 140 declaration(s) admitted, 0 not, in 8.45 s
+ANTT_CHECK_RC=0

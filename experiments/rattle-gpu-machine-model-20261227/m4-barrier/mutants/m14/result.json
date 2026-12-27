@@ -1,0 +1,16 @@
+{
+  "id": "m14",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_valid_count rounds the CTA size up one warp too far",
+  "old": "let rounded: u64 = (((cta_size as u64) + 31) / 32) * 32;",
+  "new": "let rounded: u64 = (((cta_size as u64) + 32) / 32) * 32;",
+  "mutated_sha256": "7e79dd482266d995d35ba6efaaccdd212c0f8db364a08932710cd9b2a29188c7",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m14 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m14/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.6,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

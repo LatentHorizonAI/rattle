@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_grid",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798335584.5304768,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m17/gpu_mm_grid.rt": "adb8ccab4a50b98aba45a9e4edbba9ca6011c0687117ccb5f347d4705f61a693"
+  },
+  "specs": {
+    "Lib.antt": "0998bf57d04e19741dd31cb7445809c5df61bdc689f9ee59377f0f9bcd1f4b1d",
+    "GpuGrid.antt": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+  },
+  "proofs": {
+    "Lib.antt": "d8270a939ebda57ed26efbd402383dfa6f05d09ff38f72745149570a16931ed2"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 13.229,
+      "stdout_tail": "",
+      "stderr_tail": ".result % 2 ^ 32 - 1)`\n      but this has type `1 * 2 ^ known.r.result % 2 ^ 32 - 1 \u2261 lane_mask known.args.nt known.args.w`\n      (to paste this, add: from Rattle.gpu_mm_grid.contracts use gpu_mm_grid_lane_mask-ensures-exact)\n\nerror: `gpu_mm_grid_lane_mask` has goals that its tactic doesn't prove\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m17/gpu_mm_grid.rt:173:1\n    |\n173 | pub extern \"C\" fn gpu_mm_grid_lane_mask(nt: u64, w: u64) -> u32\n    | ^\n      this-call : ThisCall\n      args : { nt : \u2115; w : \u2115; }\n      ranges : { nt : args.nt < (2 ^ 64); w : args.w < (2 ^ 64); }\n      full : { result : \u2115; is : full.result \u2261 args.nt / 32; range : full.result < (2 ^ 64); }\n      if-w-full : { is : args.w < full.result; }\n    goal returns-then-w-full-clause-exact, line 178 : \u27e6result \u2261 lane_mask nt (w + 1)\u27e7 where nt = args.nt, w = args.w, result = 4294967295\n      -- change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_lane_mask-ensures-exact {\ud835\udcc1} record {} known.this-call known.args.nt known.args.w 4294967295`\n      -- at `Prim.Native.Nat.\u25cc-\u25cc (Prim.Native.Nat.\u25cc^\u25cc 2 (Prim.Native.Nat.min 32 (Prim.Native.Nat.\u25cc-\u25cc known.args.nt (Prim.Native.Nat.\u25cc*\u25cc 32 (Prim.Native.Nat.\u25cc+\u25cc known.args.w 1))))) 1`\n      -- = `0`, `Prim.Native.Nat.\u25cc^\u25cc 2 (Prim.Native.Nat.min 32 (Prim.Native.Nat.\u25cc-\u25cc known.args.nt (Prim.Native.Nat.\u25cc*\u25cc 32 (Prim.Native.Nat.\u25cc+\u25cc known.args.w 1))))` = `1`\n      -- `Prim.Native.Nat.\u25cc-\u25cc known.args.nt (Prim.Native.Nat.\u25cc*\u25cc 32 (Prim.Native.Nat.\u25cc+\u25cc known.args.w 1))` = `0`, `known.args.nt` = `32`, `known.args.w` = `0`, `known.full.result` = `1`\n      -- `Prim.Native.Nat.\u25cc/\u25cc known.args.nt 32` = `1`, `Prim.Native.Nat.\u25cc%\u25cc known.args.nt 32` = `0`\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact-goal\n      pub gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact {\ud835\udcc1} : gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact known = grind_qf\n\nfound 2 errors\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798335598.528704
+}

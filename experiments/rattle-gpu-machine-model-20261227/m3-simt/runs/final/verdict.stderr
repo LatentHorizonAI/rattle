@@ -1,0 +1,87 @@
+note: this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+proved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)
+
+export gpu_mm_simt::gpu_mm_simt_taken, as symbol `gpu_mm_simt_taken`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_taken(active: u32, cnd: u32) -> u32
+        ensures exact { result ≡ taken_word active cnd }
+    {
+        active & cnd
+    }
+
+export gpu_mm_simt::gpu_mm_simt_not_taken, as symbol `gpu_mm_simt_not_taken`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_not_taken(active: u32, cnd: u32) -> u32
+        ensures exact { result ≡ not_taken_word active cnd }
+    {
+        active & !cnd
+    }
+
+export gpu_mm_simt::gpu_mm_simt_reconverge, as symbol `gpu_mm_simt_reconverge`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_reconverge(a: u32, b: u32) -> u32
+        ensures exact { result ≡ reconverge_word a b }
+    {
+        a | b
+    }
+
+export gpu_mm_simt::gpu_mm_simt_loop_continue, as symbol `gpu_mm_simt_loop_continue`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_loop_continue(active: u32, cnd: u32) -> u32
+        ensures exact { result ≡ loop_continue_word active cnd }
+    {
+        active & cnd
+    }
+
+export gpu_mm_simt::gpu_mm_simt_any_active, as symbol `gpu_mm_simt_any_active`
+    // Its type is `fn(u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_any_active(mask: u32) -> u32
+        ensures exact { result ≡ any_active_word mask }
+    {
+        if mask != 0 { 1 } else { 0 }
+    }
+
+export gpu_mm_simt::gpu_mm_simt_demo, as symbol `gpu_mm_simt_demo`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_simt_demo(lane: u32, x: u32) -> u32
+        ensures exact { result ≡ demo_exec lane x }
+    {
+        let s0 = demo_init_impl(lane, x);
+        let s1 = demo_step_impl(lane, s0, 0);
+        let s2 = demo_step_impl(lane, s1, 1);
+        let s3 = demo_step_impl(lane, s2, 2);
+        let s4 = demo_step_impl(lane, s3, 3);
+        let s5 = demo_step_impl(lane, s4, 4);
+        let s6 = demo_step_impl(lane, s5, 5);
+        let s7 = demo_step_impl(lane, s6, 6);
+        let s8 = demo_step_impl(lane, s7, 7);
+        s8
+    }
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.

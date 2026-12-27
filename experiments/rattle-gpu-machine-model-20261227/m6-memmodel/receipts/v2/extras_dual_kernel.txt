@@ -1,0 +1,9 @@
+command: /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/gram-upgrade.4WrPYF/corebuild/release/antt-core --kernel both --allow-native-ext nat --hashes /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/extras/axiom-coverage/cache-fresh-1798349542845850635
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/extras/axiom-coverage/cache-fresh-1798349542845850635": 40 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/extras/axiom-coverage/cache-fresh-1798349542845850635/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/extras/axiom-coverage/cache-fresh-1798349542845850635": 40 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/extras/axiom-coverage/cache-fresh-1798349542845850635/records"
+checked: 5313 items
+native extensions enabled: nat; items that took an answer from native code: 1199
+passed
+ANTT_CORE_DUAL_RC=0

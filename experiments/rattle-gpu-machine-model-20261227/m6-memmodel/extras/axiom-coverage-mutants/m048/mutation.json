@@ -1,0 +1,14 @@
+{
+ "id": "m048",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-closed",
+ "original_statement": "pub rfsc-closed : closedAll tRfsc ≡ true",
+ "mutated_statement": "pub rfsc-closed : allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ true",
+ "edit": {
+  "old": "closedAll tRfsc ≡ true",
+  "new": "allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is certified",
+ "file": "m048/mutant.antt",
+ "check_module": "M048"
+}

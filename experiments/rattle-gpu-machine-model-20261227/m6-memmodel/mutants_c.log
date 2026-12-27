@@ -1,0 +1,18 @@
+m01 REJECTED 1 src/Lib.antt:1095:16: TypeMismatch: in `mp-far-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL 
+m02 REJECTED 1 src/Lib.antt:1025:15: TypeMismatch: in `mp-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (
+m03 REJECTED 1 src/Lib.antt:1266:16: TypeMismatch: in `sb-fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL 
+m04 REJECTED 1 src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) 
+m05 REJECTED 1 src/Lib.antt:567:10: TypeMismatch: in `checkM-complete`: as printed, the two types differ only where one has `fscB n es (causOf n rfm (clo n 4 bm)) sm`
+m06 REJECTED 1 src/Lib.antt:1025:15: TypeMismatch: in `mp-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (
+m07 REJECTED 1 src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) 
+m08 REJECTED 1 src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) 
+m09 REJECTED 1 src/Lib.antt:1214:19: TypeMismatch: in `sb-weak-verdict`: expected type `verdict tSB 0 ≡ false`, but this has type `verdict tSB 0 ≡ memN 0 (0 ∷ 1 ∷ 2 ∷ 3 ∷ [])`
+m10 REJECTED 1 src/Lib.antt:811:133: TypeMismatch: in `verdict-sound`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf
+m11 REJECTED 1 src/Lib.antt:1713:95: TypeMismatch: in `iriw-fsc-table`: expected type `false ≡ true`, but this has type `false ≡ false`
+m12 REJECTED 1 src/Lib.antt:1014:13: TypeMismatch: in `mp-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tMP)
+m17 REJECTED 1 src/Lib.antt:1040:20: TypeMismatch: in `mp-rel-acq-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allow
+m13 REJECTED 1 error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove
+m14 REJECTED 1 error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove
+m15 REJECTED 1 error: `gpu_mm_memmodel_weak_code` has goals that its tactic doesn't prove
+m16 REJECTED 1 error: `mask_of` has goals that its tactic doesn't prove
+total 17 rejected 17 survived []

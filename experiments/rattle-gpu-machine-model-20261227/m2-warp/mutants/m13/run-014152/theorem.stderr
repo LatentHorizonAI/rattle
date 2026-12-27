@@ -1,0 +1,9 @@
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.loop-i.i` = 31, `known.loop-i.count` = 0, `popc_upto known.args.x known.loop-i.i` = 0. It read 14 hypotheses about numbers, 12 of them from the fields of hypotheses that are records. 3 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m13/Lib.antt:97:35
+   |
+97 |   let e32 : known.loop-i.i ≡ 32 = omega (inv.0, known.loop-i-test.is) in
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+      these don't unfold here, and an `unfolding` line may name them: `popc_upto`
+
+found 1 error

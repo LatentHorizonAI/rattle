@@ -1,0 +1,13 @@
+{
+  "id": "v07",
+  "breaks": "released: computed in u32 arithmetic (arrived_before + 1 wraps/overflows at 2^32-1)",
+  "old": "    if (arrived_before as u64) + 1 < (expected as u64) { 0 } else { 1 }",
+  "new": "    if arrived_before + 1 < expected { 0 } else { 1 }",
+  "mutated_rt_sha256": "19289dc68af685ee483fcef3dd0b5f47717bda075243b9e7002d948a45b3cde7",
+  "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v07/run --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.2,
+  "first_error_line": "error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

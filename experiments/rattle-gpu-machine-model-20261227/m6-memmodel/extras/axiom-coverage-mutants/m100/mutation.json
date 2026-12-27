@@ -1,0 +1,14 @@
+{
+ "id": "m100",
+ "module": "AxiomCoverage",
+ "theorem": "corr-drop-profile",
+ "original_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, false, false, false, false ]",
+ "mutated_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, true, false, false, false ]",
+ "edit": {
+  "old": "[ false, false, false, false, false ]",
+  "new": "[ false, true, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m100/mutant.antt",
+ "check_module": "M100"
+}

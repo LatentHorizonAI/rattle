@@ -1,0 +1,1 @@
+{"crate": "gpu_mm_simt", "source": "simt.rt", "specs": {"Lib.antt": "SpecLib.antt", "GpuSimt.antt": "GpuSimt.antt"}, "proofs": {"Lib.antt": "Lib.antt"}}

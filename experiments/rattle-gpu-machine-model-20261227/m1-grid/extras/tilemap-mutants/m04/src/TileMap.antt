@@ -1,0 +1,34 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Tile-map lemmas for the gpu_mm_grid theory (module M1), added after the independent review of
+-- 2026-12-27. GpuGrid.antt proves tile_map_injective (in-range (tx, ty) give distinct (row, col)) and
+-- tile_map_cover (every (row, col) of the matrix decodes to in-range coordinates that encode back to
+-- it), but it does not state the box-to-matrix direction. tile_map_into states it, and
+-- tile_map_decode_encode states that decoding the (row, col) of in-range coordinates gives those
+-- coordinates back. With GpuGrid's tile_map_cover, the tile map (cy, ty, cx, tx) ↦ (nty * cy + ty,
+-- ntx * cx + tx) and the decode (row, col) ↦ (row / nty, row % nty, col / ntx, col % ntx) are then
+-- two-sided inverses between the box cy < ncy, ty < nty, cx < ncx, tx < ntx and the matrix
+-- row < ncy * nty, col < ncx * ntx: a bijection.
+-- The theory GpuGrid is imported unchanged (src/GpuGrid.antt is a byte copy of ../../GpuGrid.antt).
+from Prim.Native.Nat use ℕ, ◌*◌, ◌%◌, ◌/◌, ◌<◌
+from std.Path use ap, ◌∙◌, ◌≡◌
+from gpumodel.GpuGrid use tile_coord, global_id, global_id_lt, global_split_join
+
+-- in-range tile coordinates land inside the matrix
+pub tile_map_into : (ntx nty ncx ncy cx cy tx ty : ℕ) → cx < ncx → cy < ncy → tx < ntx → ty < nty →
+    (tile_coord nty cy ty < ncy * nty) × (tile_coord ntx cx tx < ncx * ntx)
+tile_map_into ntx nty ncx ncy cx cy tx ty hcx hcy htx hty =
+  let r : global_id cy ty nty < ncy * nty = global_id_lt cy ty ncy nty hcy hty in
+  let c : global_id cx tx ntx < ncx * ntx = global_id_lt cx tx ncx ntx hcx htx in
+  (omega, omega)
+
+-- decoding the (row, col) of in-range coordinates gives the coordinates back
+pub tile_map_decode_encode : (ntx nty cx cy tx ty : ℕ) → tx < ntx → ty ≤ nty →
+    (tile_coord nty cy ty / nty ≡ cy) × (tile_coord nty cy ty % nty ≡ ty)
+    × (tile_coord ntx cx tx / ntx ≡ cx) × (tile_coord ntx cx tx % ntx ≡ tx)
+tile_map_decode_encode ntx nty cx cy tx ty htx hty =
+  let r = global_split_join cy ty nty hty in
+  let c = global_split_join cx tx ntx htx in
+  let er : tile_coord nty cy ty ≡ global_id cy ty nty = omega in
+  let ec : tile_coord ntx cx tx ≡ global_id cx tx ntx = omega in
+  ( ap (λ v. v / nty) er ∙ r.0, ap (λ v. v % nty) er ∙ r.1
+  , ap (λ v. v / ntx) ec ∙ c.0, ap (λ v. v % ntx) ec ∙ c.1 )

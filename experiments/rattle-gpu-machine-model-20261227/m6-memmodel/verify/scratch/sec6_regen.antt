@@ -1,0 +1,1038 @@
+
+------------------------------------------------------------------------------------------------
+-- 6. The litmus catalogue (shared/litmus_catalogue.json), verdicts, SC outcomes, export table
+------------------------------------------------------------------------------------------------
+-- Locations: x = 0, y = 1. Thread t of the catalogue (0-based) has thread id t + 1 here.
+
+abbrev pub mkT : List (List Ins) → List Obs → Test
+mkT p o = record { prog = p; obs = o }
+
+abbrev pub nObs : List Obs → ℕ
+nObs [] = 0
+nObs (o ∷ os) = suc (nObs os)
+
+-- Sequential consistency, operationally: every interleaving of the threads on one memory.
+abbrev pub idxRange : ℕ → ℕ → List ℕ
+idxRange s zero = []
+idxRange s (suc k) = s ∷ idxRange (suc s) k
+
+abbrev pub lenI : List Ins → ℕ
+lenI [] = 0
+lenI (i ∷ is) = suc (lenI is)
+
+abbrev pub thrIdx : List (List Ins) → ℕ → List (List ℕ)
+thrIdx [] s = []
+thrIdx (th ∷ ths) s = idxRange s (lenI th) ∷ thrIdx ths (s + lenI th)
+
+abbrev pub mapC : ((ℕ × List (List ℕ)) → (ℕ × List (List ℕ))) → List (ℕ × List (List ℕ)) → List (ℕ × List (List ℕ))
+mapC g [] = []
+mapC g (p ∷ ps) = g p ∷ mapC g ps
+
+-- every way to take the next instruction of one thread: (event, remaining threads)
+abbrev pub choices : List (List ℕ) → List (ℕ × List (List ℕ))
+choices [] = []
+choices ([] ∷ ts) = mapC (λ p. (p.0, [] ∷ p.1)) (choices ts)
+choices ((e ∷ es) ∷ ts) = (e, es ∷ ts) ∷ mapC (λ p. (p.0, (e ∷ es) ∷ p.1)) (choices ts)
+
+abbrev pub stepMem : List Ev → ℕ → (ℕ → ℕ) → ℕ → ℕ
+stepMem es e mem l = cond (isW es e && eqb l (ev es e).loc) (ev es e).val (mem l)
+
+abbrev pub stepReg : List Ev → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ
+stepReg es e mem regs i = cond (isR es e && eqb i e) (mem (ev es e).loc) (regs i)
+
+abbrev pub scHit : List Ev → (ℕ → ℕ) → (ℕ → ℕ) → Obs → Bool
+scHit es mem regs (oreg t p v) = eqb (regs (idxOf es t p (nE es))) v
+scHit es mem regs (ofin l v) = eqb (mem l) v
+
+abbrev pub scCode : List Ev → (ℕ → ℕ) → (ℕ → ℕ) → List Obs → ℕ → ℕ
+scCode es mem regs [] w = 0
+scCode es mem regs (o ∷ os) w = cond (scHit es mem regs o) w 0 + scCode es mem regs os (2 * w)
+
+abbrev pub flatC : ((ℕ × List (List ℕ)) → List ℕ) → List (ℕ × List (List ℕ)) → List ℕ
+flatC g [] = []
+flatC g (p ∷ ps) = g p ++ flatC g ps
+
+abbrev pub isNil : List (ℕ × List (List ℕ)) → Bool
+isNil [] = true
+isNil (p ∷ ps) = false
+
+abbrev pub scRun : List Ev → List Obs → ℕ → List (List ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → List ℕ
+scRun es os zero ts mem regs = scCode es mem regs os 1 ∷ []
+scRun es os (suc f) ts mem regs = cond (isNil (choices ts)) (scCode es mem regs os 1 ∷ []) (flatC (λ p. scRun es os f p.1 (stepMem es p.0 mem) (stepReg es p.0 mem regs)) (choices ts))
+
+-- the outcome codes of all interleavings (sequentially consistent outcomes)
+abbrev pub scCodes : Test → List ℕ
+scCodes t = scRun (evsOf t.prog) t.obs (nE (evsOf t.prog)) (thrIdx t.prog 2) (λ l. 0) (λ i. 0)
+
+abbrev pub codesMatch : List ℕ → List ℕ → ℕ → Bool
+codesMatch l s m = allb m (λ k. bEq (memN k l) (memN k s))
+
+pub codesMatch-e : (l s : List ℕ) (m : ℕ) → codesMatch l s m ≡ true → (k : ℕ) → k < m → memN k l ≡ memN k s
+codesMatch-e l s m h k lk = bEq-e (memN k l) (memN k s) (allb-e m (λ j. bEq (memN j l) (memN j s)) h k lk)
+
+abbrev pub allBelowIn : List ℕ → List ℕ → ℕ → Bool
+allBelowIn [] s m = true
+allBelowIn (x ∷ xs) s m = (ltb x m && memN x s) && allBelowIn xs s m
+
+pub abi-hit : (s : List ℕ) (m x k : ℕ) → x ≡ k → (ltb x m && memN x s) ≡ true → (k < m) × (memN k s ≡ true)
+abi-hit s m x k p e = subst (λ z. (z < m) × (memN z s ≡ true)) p ((ltb-eq-true_iff x m).0 (and-l (ltb x m) (memN x s) e), and-r (ltb x m) (memN x s) e)
+
+pub allBelowIn-e : (xs s : List ℕ) (m k : ℕ) → allBelowIn xs s m ≡ true → memN k xs ≡ true → (k < m) × (memN k s ≡ true)
+allBelowIn-e [] s m k h e = absurd (false≢true e)
+allBelowIn-e (x ∷ xs) s m k h e = elim (or-e (eqb x k) (memN k xs) e) [ inl q ↦ abi-hit s m x k ((eqb-eq-true_iff x k).0 q) (and-l (ltb x m && memN x s) (allBelowIn xs s m) h) | inr q ↦ allBelowIn-e xs s m k (and-r (ltb x m && memN x s) (allBelowIn xs s m) h) q ]
+
+-- every SC outcome is allowed, from the computed facts of one test
+pub sc-gen : (T : Test) (s : List ℕ) (m : ℕ) → closedAll T ≡ true → ((k : ℕ) → k < m → verdict T k ≡ memN k s) → allBelowIn (scCodes T) s m ≡ true → (k : ℕ) → memN k (scCodes T) ≡ true → Allowed T k
+sc-gen T s m hc hv hs k h = verdict-sound T k hc (hv k (allBelowIn-e (scCodes T) s m k hs h).0 ∙ (allBelowIn-e (scCodes T) s m k hs h).1)
+
+-- The export table: 1 allowed, 0 forbidden, 2 unknown test id or code out of range.
+
+-- bit k of tmask t is the verdict of code k of test t
+abbrev pub tmask : ℕ → ℕ
+tmask t = cond (eqb t 1) 15 (cond (eqb t 2) 13 (cond (eqb t 3) 13 (cond (eqb t 4) 13 (cond (eqb t 5) 15 (cond (eqb t 6) 14 (cond (eqb t 7) 15 (cond (eqb t 8) 15 (cond (eqb t 9) 7 (cond (eqb t 10) 13 (cond (eqb t 11) 15 (cond (eqb t 12) 65535 (cond (eqb t 13) 65503 (cond (eqb t 14) 247 (cond (eqb t 15) 255 (0)))))))))))))))
+
+-- 2^(number of observables), 0 for an unknown test id
+abbrev pub tcount : ℕ → ℕ
+tcount t = cond (eqb t 1) 4 (cond (eqb t 2) 4 (cond (eqb t 3) 4 (cond (eqb t 4) 4 (cond (eqb t 5) 4 (cond (eqb t 6) 4 (cond (eqb t 7) 4 (cond (eqb t 8) 4 (cond (eqb t 9) 4 (cond (eqb t 10) 4 (cond (eqb t 11) 4 (cond (eqb t 12) 16 (cond (eqb t 13) 16 (cond (eqb t 14) 8 (cond (eqb t 15) 8 (0)))))))))))))))
+
+-- the catalogue's weak outcome code, 4294967295 for an unknown test id
+abbrev pub tweak : ℕ → ℕ
+tweak t = cond (eqb t 1) 1 (cond (eqb t 2) 1 (cond (eqb t 3) 1 (cond (eqb t 4) 1 (cond (eqb t 5) 0 (cond (eqb t 6) 0 (cond (eqb t 7) 0 (cond (eqb t 8) 3 (cond (eqb t 9) 3 (cond (eqb t 10) 1 (cond (eqb t 11) 3 (cond (eqb t 12) 5 (cond (eqb t 13) 5 (cond (eqb t 14) 3 (cond (eqb t 15) 3 (4294967295)))))))))))))))
+
+abbrev pub vtable : ℕ → ℕ → ℕ
+vtable t k = cond (ltb k (tcount t)) ((tmask t / 2 ^ k) % 2) 2
+
+pub row-gen : (i m : ℕ) (T : Test) (s : List ℕ) → allb m (λ j. eqb (vtable i j) (cond (memN j s) 1 0)) ≡ true → ((k : ℕ) → k < m → verdict T k ≡ memN k s) → (k : ℕ) → k < m → vtable i k ≡ cond (verdict T k) 1 0
+row-gen i m T s hv hs k lk = (eqb-eq-true_iff (vtable i k) (cond (memN k s) 1 0)).0 (allb-e m (λ j. eqb (vtable i j) (cond (memN j s) 1 0)) hv k lk) ∙ ap (λ b. cond b 1 0) (sym (hs k lk))
+
+pub one-ne-zero : ◌≡◌ {A = ℕ} 1 0 → ⊥
+one-ne-zero e = absurd omega
+
+pub zero-ne-one : ◌≡◌ {A = ℕ} 0 1 → ⊥
+zero-ne-one e = absurd omega
+
+-- what an entry of the table means, in terms of the axioms
+pub meaning-gen : (i m : ℕ) (T : Test) → closedAll T ≡ true → ((k : ℕ) → k < m → vtable i k ≡ cond (verdict T k) 1 0) → (k : ℕ) → k < m → ((vtable i k ≡ 1) → Allowed T k) × ((vtable i k ≡ 0) → Allowed T k → ⊥)
+meaning-gen i m T hc hr k lk = mg (verdict T k) refl
+  where
+    mg : (b : Bool) → verdict T k ≡ b → ((vtable i k ≡ 1) → Allowed T k) × ((vtable i k ≡ 0) → Allowed T k → ⊥)
+    mg true e = (λ o. verdict-sound T k hc e, λ z a. one-ne-zero (sym (hr k lk ∙ ap (λ b. cond b 1 0) e) ∙ z))
+    mg false e = (λ o. absurd (zero-ne-one (sym (hr k lk ∙ ap (λ b. cond b 1 0) e) ∙ o)), λ z a. false≢true (sym e ∙ verdict-complete T k a))
+
+-- test 1: MP; weak code 1, expected allowed
+abbrev pub tMP : Test
+tMP = mkT [ [ ST rlx 0 1, ST rlx 1 1 ], [ LD rlx 1, LD rlx 0 ] ] [ oreg 2 0 1, oreg 2 1 1 ]
+
+-- the computed allowed codes of MP are exactly [ 0, 1, 2, 3 ] (by evaluation)
+pub mp-codes : codesMatch (allowedL tMP) [ 0, 1, 2, 3 ] 4 ≡ true
+mp-codes = refl
+
+pub mp-closed : closedAll tMP ≡ true
+mp-closed = refl
+
+pub mp-verdicts : (k : ℕ) → k < 4 → verdict tMP k ≡ memN k [ 0, 1, 2, 3 ]
+mp-verdicts = codesMatch-e (allowedL tMP) [ 0, 1, 2, 3 ] 4 mp-codes
+
+pub mp-weak-verdict : verdict tMP 1 ≡ true
+mp-weak-verdict = mp-verdicts 1 omega
+
+pub mp-weak-allowed : Allowed tMP 1
+mp-weak-allowed = verdict-sound tMP 1 mp-closed mp-weak-verdict
+
+pub mp-sc-codes : allBelowIn (scCodes tMP) [ 0, 1, 2, 3 ] 4 ≡ true
+mp-sc-codes = refl
+
+-- every sequentially consistent outcome of MP is allowed
+pub mp-sc-allowed : (k : ℕ) → memN k (scCodes tMP) ≡ true → Allowed tMP k
+mp-sc-allowed = sc-gen tMP [ 0, 1, 2, 3 ] 4 mp-closed mp-verdicts mp-sc-codes
+
+pub mp-count : tcount 1 ≡ 2 ^ nObs tMP.obs
+mp-count = refl
+
+pub mp-weak-code : tweak 1 ≡ 1
+mp-weak-code = refl
+
+-- the SC outcomes of MP (all interleavings) are exactly [ 0, 2, 3 ]
+pub mp-sc-set : codesMatch (scCodes tMP) [ 0, 2, 3 ] 4 ≡ true
+mp-sc-set = refl
+
+-- every enumerated candidate of MP is well formed; 4 of them are visited
+pub mp-sane : saneAll tMP ≡ true
+mp-sane = refl
+
+pub mp-candidates : nWF tMP ≡ 4
+mp-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of MP are exactly the SC ones
+pub mp-ra-is-sc : codesMatch (allowedL (upRA tMP)) [ 0, 2, 3 ] 4 ≡ true
+mp-ra-is-sc = refl
+
+-- row 1 of the export table is the computed verdict of MP
+pub mp-table : (k : ℕ) → k < 4 → vtable 1 k ≡ cond (verdict tMP k) 1 0
+mp-table = row-gen 1 4 tMP [ 0, 1, 2, 3 ] refl mp-verdicts
+
+pub mp-table-meaning : (k : ℕ) → k < 4 → ((vtable 1 k ≡ 1) → Allowed tMP k) × ((vtable 1 k ≡ 0) → Allowed tMP k → ⊥)
+mp-table-meaning = meaning-gen 1 4 tMP mp-closed mp-table
+
+-- test 2: MP+rel+acq; weak code 1, expected forbidden
+abbrev pub tMPra : Test
+tMPra = mkT [ [ ST rlx 0 1, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ] [ oreg 2 0 1, oreg 2 1 1 ]
+
+-- the computed allowed codes of MP+rel+acq are exactly [ 0, 2, 3 ] (by evaluation)
+pub mp-rel-acq-codes : codesMatch (allowedL tMPra) [ 0, 2, 3 ] 4 ≡ true
+mp-rel-acq-codes = refl
+
+pub mp-rel-acq-closed : closedAll tMPra ≡ true
+mp-rel-acq-closed = refl
+
+pub mp-rel-acq-verdicts : (k : ℕ) → k < 4 → verdict tMPra k ≡ memN k [ 0, 2, 3 ]
+mp-rel-acq-verdicts = codesMatch-e (allowedL tMPra) [ 0, 2, 3 ] 4 mp-rel-acq-codes
+
+pub mp-rel-acq-weak-verdict : verdict tMPra 1 ≡ false
+mp-rel-acq-weak-verdict = mp-rel-acq-verdicts 1 omega
+
+pub mp-rel-acq-weak-forbidden : Allowed tMPra 1 → ⊥
+mp-rel-acq-weak-forbidden a = false≢true (sym mp-rel-acq-weak-verdict ∙ verdict-complete tMPra 1 a)
+
+pub mp-rel-acq-sc-codes : allBelowIn (scCodes tMPra) [ 0, 2, 3 ] 4 ≡ true
+mp-rel-acq-sc-codes = refl
+
+-- every sequentially consistent outcome of MP+rel+acq is allowed
+pub mp-rel-acq-sc-allowed : (k : ℕ) → memN k (scCodes tMPra) ≡ true → Allowed tMPra k
+mp-rel-acq-sc-allowed = sc-gen tMPra [ 0, 2, 3 ] 4 mp-rel-acq-closed mp-rel-acq-verdicts mp-rel-acq-sc-codes
+
+pub mp-rel-acq-count : tcount 2 ≡ 2 ^ nObs tMPra.obs
+mp-rel-acq-count = refl
+
+pub mp-rel-acq-weak-code : tweak 2 ≡ 1
+mp-rel-acq-weak-code = refl
+
+-- the SC outcomes of MP+rel+acq (all interleavings) are exactly [ 0, 2, 3 ]
+pub mp-rel-acq-sc-set : codesMatch (scCodes tMPra) [ 0, 2, 3 ] 4 ≡ true
+mp-rel-acq-sc-set = refl
+
+-- every enumerated candidate of MP+rel+acq is well formed; 4 of them are visited
+pub mp-rel-acq-sane : saneAll tMPra ≡ true
+mp-rel-acq-sane = refl
+
+pub mp-rel-acq-candidates : nWF tMPra ≡ 4
+mp-rel-acq-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of MP+rel+acq are exactly the SC ones
+pub mp-rel-acq-ra-is-sc : codesMatch (allowedL (upRA tMPra)) [ 0, 2, 3 ] 4 ≡ true
+mp-rel-acq-ra-is-sc = refl
+
+-- row 2 of the export table is the computed verdict of MP+rel+acq
+pub mp-rel-acq-table : (k : ℕ) → k < 4 → vtable 2 k ≡ cond (verdict tMPra k) 1 0
+mp-rel-acq-table = row-gen 2 4 tMPra [ 0, 2, 3 ] refl mp-rel-acq-verdicts
+
+pub mp-rel-acq-table-meaning : (k : ℕ) → k < 4 → ((vtable 2 k ≡ 1) → Allowed tMPra k) × ((vtable 2 k ≡ 0) → Allowed tMPra k → ⊥)
+mp-rel-acq-table-meaning = meaning-gen 2 4 tMPra mp-rel-acq-closed mp-rel-acq-table
+
+-- test 3: MP+F.ar; weak code 1, expected forbidden
+abbrev pub tMPfar : Test
+tMPfar = mkT [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ LD rlx 1, FN far, LD rlx 0 ] ] [ oreg 2 0 1, oreg 2 2 1 ]
+
+-- the computed allowed codes of MP+F.ar are exactly [ 0, 2, 3 ] (by evaluation)
+pub mp-far-codes : codesMatch (allowedL tMPfar) [ 0, 2, 3 ] 4 ≡ true
+mp-far-codes = refl
+
+pub mp-far-closed : closedAll tMPfar ≡ true
+mp-far-closed = refl
+
+pub mp-far-verdicts : (k : ℕ) → k < 4 → verdict tMPfar k ≡ memN k [ 0, 2, 3 ]
+mp-far-verdicts = codesMatch-e (allowedL tMPfar) [ 0, 2, 3 ] 4 mp-far-codes
+
+pub mp-far-weak-verdict : verdict tMPfar 1 ≡ false
+mp-far-weak-verdict = mp-far-verdicts 1 omega
+
+pub mp-far-weak-forbidden : Allowed tMPfar 1 → ⊥
+mp-far-weak-forbidden a = false≢true (sym mp-far-weak-verdict ∙ verdict-complete tMPfar 1 a)
+
+pub mp-far-sc-codes : allBelowIn (scCodes tMPfar) [ 0, 2, 3 ] 4 ≡ true
+mp-far-sc-codes = refl
+
+-- every sequentially consistent outcome of MP+F.ar is allowed
+pub mp-far-sc-allowed : (k : ℕ) → memN k (scCodes tMPfar) ≡ true → Allowed tMPfar k
+mp-far-sc-allowed = sc-gen tMPfar [ 0, 2, 3 ] 4 mp-far-closed mp-far-verdicts mp-far-sc-codes
+
+pub mp-far-count : tcount 3 ≡ 2 ^ nObs tMPfar.obs
+mp-far-count = refl
+
+pub mp-far-weak-code : tweak 3 ≡ 1
+mp-far-weak-code = refl
+
+-- the SC outcomes of MP+F.ar (all interleavings) are exactly [ 0, 2, 3 ]
+pub mp-far-sc-set : codesMatch (scCodes tMPfar) [ 0, 2, 3 ] 4 ≡ true
+mp-far-sc-set = refl
+
+-- every enumerated candidate of MP+F.ar is well formed; 4 of them are visited
+pub mp-far-sane : saneAll tMPfar ≡ true
+mp-far-sane = refl
+
+pub mp-far-candidates : nWF tMPfar ≡ 4
+mp-far-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of MP+F.ar are exactly the SC ones
+pub mp-far-ra-is-sc : codesMatch (allowedL (upRA tMPfar)) [ 0, 2, 3 ] 4 ≡ true
+mp-far-ra-is-sc = refl
+
+-- row 3 of the export table is the computed verdict of MP+F.ar
+pub mp-far-table : (k : ℕ) → k < 4 → vtable 3 k ≡ cond (verdict tMPfar k) 1 0
+mp-far-table = row-gen 3 4 tMPfar [ 0, 2, 3 ] refl mp-far-verdicts
+
+pub mp-far-table-meaning : (k : ℕ) → k < 4 → ((vtable 3 k ≡ 1) → Allowed tMPfar k) × ((vtable 3 k ≡ 0) → Allowed tMPfar k → ⊥)
+mp-far-table-meaning = meaning-gen 3 4 tMPfar mp-far-closed mp-far-table
+
+-- test 4: MP+F.sc; weak code 1, expected forbidden
+abbrev pub tMPfsc : Test
+tMPfsc = mkT [ [ ST rlx 0 1, FN fsc, ST rlx 1 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ] [ oreg 2 0 1, oreg 2 2 1 ]
+
+-- the computed allowed codes of MP+F.sc are exactly [ 0, 2, 3 ] (by evaluation)
+pub mp-fsc-codes : codesMatch (allowedL tMPfsc) [ 0, 2, 3 ] 4 ≡ true
+mp-fsc-codes = refl
+
+pub mp-fsc-closed : closedAll tMPfsc ≡ true
+mp-fsc-closed = refl
+
+pub mp-fsc-verdicts : (k : ℕ) → k < 4 → verdict tMPfsc k ≡ memN k [ 0, 2, 3 ]
+mp-fsc-verdicts = codesMatch-e (allowedL tMPfsc) [ 0, 2, 3 ] 4 mp-fsc-codes
+
+pub mp-fsc-weak-verdict : verdict tMPfsc 1 ≡ false
+mp-fsc-weak-verdict = mp-fsc-verdicts 1 omega
+
+pub mp-fsc-weak-forbidden : Allowed tMPfsc 1 → ⊥
+mp-fsc-weak-forbidden a = false≢true (sym mp-fsc-weak-verdict ∙ verdict-complete tMPfsc 1 a)
+
+pub mp-fsc-sc-codes : allBelowIn (scCodes tMPfsc) [ 0, 2, 3 ] 4 ≡ true
+mp-fsc-sc-codes = refl
+
+-- every sequentially consistent outcome of MP+F.sc is allowed
+pub mp-fsc-sc-allowed : (k : ℕ) → memN k (scCodes tMPfsc) ≡ true → Allowed tMPfsc k
+mp-fsc-sc-allowed = sc-gen tMPfsc [ 0, 2, 3 ] 4 mp-fsc-closed mp-fsc-verdicts mp-fsc-sc-codes
+
+pub mp-fsc-count : tcount 4 ≡ 2 ^ nObs tMPfsc.obs
+mp-fsc-count = refl
+
+pub mp-fsc-weak-code : tweak 4 ≡ 1
+mp-fsc-weak-code = refl
+
+-- the SC outcomes of MP+F.sc (all interleavings) are exactly [ 0, 2, 3 ]
+pub mp-fsc-sc-set : codesMatch (scCodes tMPfsc) [ 0, 2, 3 ] 4 ≡ true
+mp-fsc-sc-set = refl
+
+-- every enumerated candidate of MP+F.sc is well formed; 8 of them are visited
+pub mp-fsc-sane : saneAll tMPfsc ≡ true
+mp-fsc-sane = refl
+
+pub mp-fsc-candidates : nWF tMPfsc ≡ 8
+mp-fsc-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of MP+F.sc are exactly the SC ones
+pub mp-fsc-ra-is-sc : codesMatch (allowedL (upRA tMPfsc)) [ 0, 2, 3 ] 4 ≡ true
+mp-fsc-ra-is-sc = refl
+
+-- row 4 of the export table is the computed verdict of MP+F.sc
+pub mp-fsc-table : (k : ℕ) → k < 4 → vtable 4 k ≡ cond (verdict tMPfsc k) 1 0
+mp-fsc-table = row-gen 4 4 tMPfsc [ 0, 2, 3 ] refl mp-fsc-verdicts
+
+pub mp-fsc-table-meaning : (k : ℕ) → k < 4 → ((vtable 4 k ≡ 1) → Allowed tMPfsc k) × ((vtable 4 k ≡ 0) → Allowed tMPfsc k → ⊥)
+mp-fsc-table-meaning = meaning-gen 4 4 tMPfsc mp-fsc-closed mp-fsc-table
+
+-- test 5: SB; weak code 0, expected allowed
+abbrev pub tSB : Test
+tSB = mkT [ [ ST rlx 0 1, LD rlx 1 ], [ ST rlx 1 1, LD rlx 0 ] ] [ oreg 1 1 1, oreg 2 1 1 ]
+
+-- the computed allowed codes of SB are exactly [ 0, 1, 2, 3 ] (by evaluation)
+pub sb-codes : codesMatch (allowedL tSB) [ 0, 1, 2, 3 ] 4 ≡ true
+sb-codes = refl
+
+pub sb-closed : closedAll tSB ≡ true
+sb-closed = refl
+
+pub sb-verdicts : (k : ℕ) → k < 4 → verdict tSB k ≡ memN k [ 0, 1, 2, 3 ]
+sb-verdicts = codesMatch-e (allowedL tSB) [ 0, 1, 2, 3 ] 4 sb-codes
+
+pub sb-weak-verdict : verdict tSB 0 ≡ true
+sb-weak-verdict = sb-verdicts 0 omega
+
+pub sb-weak-allowed : Allowed tSB 0
+sb-weak-allowed = verdict-sound tSB 0 sb-closed sb-weak-verdict
+
+pub sb-sc-codes : allBelowIn (scCodes tSB) [ 0, 1, 2, 3 ] 4 ≡ true
+sb-sc-codes = refl
+
+-- every sequentially consistent outcome of SB is allowed
+pub sb-sc-allowed : (k : ℕ) → memN k (scCodes tSB) ≡ true → Allowed tSB k
+sb-sc-allowed = sc-gen tSB [ 0, 1, 2, 3 ] 4 sb-closed sb-verdicts sb-sc-codes
+
+pub sb-count : tcount 5 ≡ 2 ^ nObs tSB.obs
+sb-count = refl
+
+pub sb-weak-code : tweak 5 ≡ 0
+sb-weak-code = refl
+
+-- the SC outcomes of SB (all interleavings) are exactly [ 1, 2, 3 ]
+pub sb-sc-set : codesMatch (scCodes tSB) [ 1, 2, 3 ] 4 ≡ true
+sb-sc-set = refl
+
+-- every enumerated candidate of SB is well formed; 4 of them are visited
+pub sb-sane : saneAll tSB ≡ true
+sb-sane = refl
+
+pub sb-candidates : nWF tSB ≡ 4
+sb-candidates = refl
+
+-- with every load ld.acquire and every store st.release, SB still allows the non-SC code 0
+pub sb-ra-closed : closedAll (upRA tSB) ≡ true
+sb-ra-closed = refl
+
+pub sb-ra-not-sc : (verdict (upRA tSB) 0 ≡ true) × (memN 0 (scCodes tSB) ≡ false)
+sb-ra-not-sc = (refl, refl)
+
+pub sb-ra-allows-non-sc : Allowed (upRA tSB) 0
+sb-ra-allows-non-sc = verdict-sound (upRA tSB) 0 sb-ra-closed sb-ra-not-sc.0
+
+-- row 5 of the export table is the computed verdict of SB
+pub sb-table : (k : ℕ) → k < 4 → vtable 5 k ≡ cond (verdict tSB k) 1 0
+sb-table = row-gen 5 4 tSB [ 0, 1, 2, 3 ] refl sb-verdicts
+
+pub sb-table-meaning : (k : ℕ) → k < 4 → ((vtable 5 k ≡ 1) → Allowed tSB k) × ((vtable 5 k ≡ 0) → Allowed tSB k → ⊥)
+sb-table-meaning = meaning-gen 5 4 tSB sb-closed sb-table
+
+-- test 6: SB+F.sc; weak code 0, expected forbidden
+abbrev pub tSBfsc : Test
+tSBfsc = mkT [ [ ST rlx 0 1, FN fsc, LD rlx 1 ], [ ST rlx 1 1, FN fsc, LD rlx 0 ] ] [ oreg 1 2 1, oreg 2 2 1 ]
+
+-- the computed allowed codes of SB+F.sc are exactly [ 1, 2, 3 ] (by evaluation)
+pub sb-fsc-codes : codesMatch (allowedL tSBfsc) [ 1, 2, 3 ] 4 ≡ true
+sb-fsc-codes = refl
+
+pub sb-fsc-closed : closedAll tSBfsc ≡ true
+sb-fsc-closed = refl
+
+pub sb-fsc-verdicts : (k : ℕ) → k < 4 → verdict tSBfsc k ≡ memN k [ 1, 2, 3 ]
+sb-fsc-verdicts = codesMatch-e (allowedL tSBfsc) [ 1, 2, 3 ] 4 sb-fsc-codes
+
+pub sb-fsc-weak-verdict : verdict tSBfsc 0 ≡ false
+sb-fsc-weak-verdict = sb-fsc-verdicts 0 omega
+
+pub sb-fsc-weak-forbidden : Allowed tSBfsc 0 → ⊥
+sb-fsc-weak-forbidden a = false≢true (sym sb-fsc-weak-verdict ∙ verdict-complete tSBfsc 0 a)
+
+pub sb-fsc-sc-codes : allBelowIn (scCodes tSBfsc) [ 1, 2, 3 ] 4 ≡ true
+sb-fsc-sc-codes = refl
+
+-- every sequentially consistent outcome of SB+F.sc is allowed
+pub sb-fsc-sc-allowed : (k : ℕ) → memN k (scCodes tSBfsc) ≡ true → Allowed tSBfsc k
+sb-fsc-sc-allowed = sc-gen tSBfsc [ 1, 2, 3 ] 4 sb-fsc-closed sb-fsc-verdicts sb-fsc-sc-codes
+
+pub sb-fsc-count : tcount 6 ≡ 2 ^ nObs tSBfsc.obs
+sb-fsc-count = refl
+
+pub sb-fsc-weak-code : tweak 6 ≡ 0
+sb-fsc-weak-code = refl
+
+-- the SC outcomes of SB+F.sc (all interleavings) are exactly [ 1, 2, 3 ]
+pub sb-fsc-sc-set : codesMatch (scCodes tSBfsc) [ 1, 2, 3 ] 4 ≡ true
+sb-fsc-sc-set = refl
+
+-- every enumerated candidate of SB+F.sc is well formed; 8 of them are visited
+pub sb-fsc-sane : saneAll tSBfsc ≡ true
+sb-fsc-sane = refl
+
+pub sb-fsc-candidates : nWF tSBfsc ≡ 8
+sb-fsc-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of SB+F.sc are exactly the SC ones
+pub sb-fsc-ra-is-sc : codesMatch (allowedL (upRA tSBfsc)) [ 1, 2, 3 ] 4 ≡ true
+sb-fsc-ra-is-sc = refl
+
+-- row 6 of the export table is the computed verdict of SB+F.sc
+pub sb-fsc-table : (k : ℕ) → k < 4 → vtable 6 k ≡ cond (verdict tSBfsc k) 1 0
+sb-fsc-table = row-gen 6 4 tSBfsc [ 1, 2, 3 ] refl sb-fsc-verdicts
+
+pub sb-fsc-table-meaning : (k : ℕ) → k < 4 → ((vtable 6 k ≡ 1) → Allowed tSBfsc k) × ((vtable 6 k ≡ 0) → Allowed tSBfsc k → ⊥)
+sb-fsc-table-meaning = meaning-gen 6 4 tSBfsc sb-fsc-closed sb-fsc-table
+
+-- test 7: SB+F.ar; weak code 0, expected allowed
+abbrev pub tSBfar : Test
+tSBfar = mkT [ [ ST rlx 0 1, FN far, LD rlx 1 ], [ ST rlx 1 1, FN far, LD rlx 0 ] ] [ oreg 1 2 1, oreg 2 2 1 ]
+
+-- the computed allowed codes of SB+F.ar are exactly [ 0, 1, 2, 3 ] (by evaluation)
+pub sb-far-codes : codesMatch (allowedL tSBfar) [ 0, 1, 2, 3 ] 4 ≡ true
+sb-far-codes = refl
+
+pub sb-far-closed : closedAll tSBfar ≡ true
+sb-far-closed = refl
+
+pub sb-far-verdicts : (k : ℕ) → k < 4 → verdict tSBfar k ≡ memN k [ 0, 1, 2, 3 ]
+sb-far-verdicts = codesMatch-e (allowedL tSBfar) [ 0, 1, 2, 3 ] 4 sb-far-codes
+
+pub sb-far-weak-verdict : verdict tSBfar 0 ≡ true
+sb-far-weak-verdict = sb-far-verdicts 0 omega
+
+pub sb-far-weak-allowed : Allowed tSBfar 0
+sb-far-weak-allowed = verdict-sound tSBfar 0 sb-far-closed sb-far-weak-verdict
+
+pub sb-far-sc-codes : allBelowIn (scCodes tSBfar) [ 0, 1, 2, 3 ] 4 ≡ true
+sb-far-sc-codes = refl
+
+-- every sequentially consistent outcome of SB+F.ar is allowed
+pub sb-far-sc-allowed : (k : ℕ) → memN k (scCodes tSBfar) ≡ true → Allowed tSBfar k
+sb-far-sc-allowed = sc-gen tSBfar [ 0, 1, 2, 3 ] 4 sb-far-closed sb-far-verdicts sb-far-sc-codes
+
+pub sb-far-count : tcount 7 ≡ 2 ^ nObs tSBfar.obs
+sb-far-count = refl
+
+pub sb-far-weak-code : tweak 7 ≡ 0
+sb-far-weak-code = refl
+
+-- the SC outcomes of SB+F.ar (all interleavings) are exactly [ 1, 2, 3 ]
+pub sb-far-sc-set : codesMatch (scCodes tSBfar) [ 1, 2, 3 ] 4 ≡ true
+sb-far-sc-set = refl
+
+-- every enumerated candidate of SB+F.ar is well formed; 4 of them are visited
+pub sb-far-sane : saneAll tSBfar ≡ true
+sb-far-sane = refl
+
+pub sb-far-candidates : nWF tSBfar ≡ 4
+sb-far-candidates = refl
+
+-- with every load ld.acquire and every store st.release, SB+F.ar still allows the non-SC code 0
+pub sb-far-ra-closed : closedAll (upRA tSBfar) ≡ true
+sb-far-ra-closed = refl
+
+pub sb-far-ra-not-sc : (verdict (upRA tSBfar) 0 ≡ true) × (memN 0 (scCodes tSBfar) ≡ false)
+sb-far-ra-not-sc = (refl, refl)
+
+pub sb-far-ra-allows-non-sc : Allowed (upRA tSBfar) 0
+sb-far-ra-allows-non-sc = verdict-sound (upRA tSBfar) 0 sb-far-ra-closed sb-far-ra-not-sc.0
+
+-- row 7 of the export table is the computed verdict of SB+F.ar
+pub sb-far-table : (k : ℕ) → k < 4 → vtable 7 k ≡ cond (verdict tSBfar k) 1 0
+sb-far-table = row-gen 7 4 tSBfar [ 0, 1, 2, 3 ] refl sb-far-verdicts
+
+pub sb-far-table-meaning : (k : ℕ) → k < 4 → ((vtable 7 k ≡ 1) → Allowed tSBfar k) × ((vtable 7 k ≡ 0) → Allowed tSBfar k → ⊥)
+sb-far-table-meaning = meaning-gen 7 4 tSBfar sb-far-closed sb-far-table
+
+-- test 8: LB; weak code 3, expected allowed
+abbrev pub tLB : Test
+tLB = mkT [ [ LD rlx 0, ST rlx 1 1 ], [ LD rlx 1, ST rlx 0 1 ] ] [ oreg 1 0 1, oreg 2 0 1 ]
+
+-- the computed allowed codes of LB are exactly [ 0, 1, 2, 3 ] (by evaluation)
+pub lb-codes : codesMatch (allowedL tLB) [ 0, 1, 2, 3 ] 4 ≡ true
+lb-codes = refl
+
+pub lb-closed : closedAll tLB ≡ true
+lb-closed = refl
+
+pub lb-verdicts : (k : ℕ) → k < 4 → verdict tLB k ≡ memN k [ 0, 1, 2, 3 ]
+lb-verdicts = codesMatch-e (allowedL tLB) [ 0, 1, 2, 3 ] 4 lb-codes
+
+pub lb-weak-verdict : verdict tLB 3 ≡ true
+lb-weak-verdict = lb-verdicts 3 omega
+
+pub lb-weak-allowed : Allowed tLB 3
+lb-weak-allowed = verdict-sound tLB 3 lb-closed lb-weak-verdict
+
+pub lb-sc-codes : allBelowIn (scCodes tLB) [ 0, 1, 2, 3 ] 4 ≡ true
+lb-sc-codes = refl
+
+-- every sequentially consistent outcome of LB is allowed
+pub lb-sc-allowed : (k : ℕ) → memN k (scCodes tLB) ≡ true → Allowed tLB k
+lb-sc-allowed = sc-gen tLB [ 0, 1, 2, 3 ] 4 lb-closed lb-verdicts lb-sc-codes
+
+pub lb-count : tcount 8 ≡ 2 ^ nObs tLB.obs
+lb-count = refl
+
+pub lb-weak-code : tweak 8 ≡ 3
+lb-weak-code = refl
+
+-- the SC outcomes of LB (all interleavings) are exactly [ 0, 1, 2 ]
+pub lb-sc-set : codesMatch (scCodes tLB) [ 0, 1, 2 ] 4 ≡ true
+lb-sc-set = refl
+
+-- every enumerated candidate of LB is well formed; 4 of them are visited
+pub lb-sane : saneAll tLB ≡ true
+lb-sane = refl
+
+pub lb-candidates : nWF tLB ≡ 4
+lb-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of LB are exactly the SC ones
+pub lb-ra-is-sc : codesMatch (allowedL (upRA tLB)) [ 0, 1, 2 ] 4 ≡ true
+lb-ra-is-sc = refl
+
+-- row 8 of the export table is the computed verdict of LB
+pub lb-table : (k : ℕ) → k < 4 → vtable 8 k ≡ cond (verdict tLB k) 1 0
+lb-table = row-gen 8 4 tLB [ 0, 1, 2, 3 ] refl lb-verdicts
+
+pub lb-table-meaning : (k : ℕ) → k < 4 → ((vtable 8 k ≡ 1) → Allowed tLB k) × ((vtable 8 k ≡ 0) → Allowed tLB k → ⊥)
+lb-table-meaning = meaning-gen 8 4 tLB lb-closed lb-table
+
+-- test 9: LB+acq+rel; weak code 3, expected forbidden
+abbrev pub tLBar : Test
+tLBar = mkT [ [ LD acq 0, ST rel 1 1 ], [ LD acq 1, ST rel 0 1 ] ] [ oreg 1 0 1, oreg 2 0 1 ]
+
+-- the computed allowed codes of LB+acq+rel are exactly [ 0, 1, 2 ] (by evaluation)
+pub lb-acq-rel-codes : codesMatch (allowedL tLBar) [ 0, 1, 2 ] 4 ≡ true
+lb-acq-rel-codes = refl
+
+pub lb-acq-rel-closed : closedAll tLBar ≡ true
+lb-acq-rel-closed = refl
+
+pub lb-acq-rel-verdicts : (k : ℕ) → k < 4 → verdict tLBar k ≡ memN k [ 0, 1, 2 ]
+lb-acq-rel-verdicts = codesMatch-e (allowedL tLBar) [ 0, 1, 2 ] 4 lb-acq-rel-codes
+
+pub lb-acq-rel-weak-verdict : verdict tLBar 3 ≡ false
+lb-acq-rel-weak-verdict = lb-acq-rel-verdicts 3 omega
+
+pub lb-acq-rel-weak-forbidden : Allowed tLBar 3 → ⊥
+lb-acq-rel-weak-forbidden a = false≢true (sym lb-acq-rel-weak-verdict ∙ verdict-complete tLBar 3 a)
+
+pub lb-acq-rel-sc-codes : allBelowIn (scCodes tLBar) [ 0, 1, 2 ] 4 ≡ true
+lb-acq-rel-sc-codes = refl
+
+-- every sequentially consistent outcome of LB+acq+rel is allowed
+pub lb-acq-rel-sc-allowed : (k : ℕ) → memN k (scCodes tLBar) ≡ true → Allowed tLBar k
+lb-acq-rel-sc-allowed = sc-gen tLBar [ 0, 1, 2 ] 4 lb-acq-rel-closed lb-acq-rel-verdicts lb-acq-rel-sc-codes
+
+pub lb-acq-rel-count : tcount 9 ≡ 2 ^ nObs tLBar.obs
+lb-acq-rel-count = refl
+
+pub lb-acq-rel-weak-code : tweak 9 ≡ 3
+lb-acq-rel-weak-code = refl
+
+-- the SC outcomes of LB+acq+rel (all interleavings) are exactly [ 0, 1, 2 ]
+pub lb-acq-rel-sc-set : codesMatch (scCodes tLBar) [ 0, 1, 2 ] 4 ≡ true
+lb-acq-rel-sc-set = refl
+
+-- every enumerated candidate of LB+acq+rel is well formed; 4 of them are visited
+pub lb-acq-rel-sane : saneAll tLBar ≡ true
+lb-acq-rel-sane = refl
+
+pub lb-acq-rel-candidates : nWF tLBar ≡ 4
+lb-acq-rel-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of LB+acq+rel are exactly the SC ones
+pub lb-acq-rel-ra-is-sc : codesMatch (allowedL (upRA tLBar)) [ 0, 1, 2 ] 4 ≡ true
+lb-acq-rel-ra-is-sc = refl
+
+-- row 9 of the export table is the computed verdict of LB+acq+rel
+pub lb-acq-rel-table : (k : ℕ) → k < 4 → vtable 9 k ≡ cond (verdict tLBar k) 1 0
+lb-acq-rel-table = row-gen 9 4 tLBar [ 0, 1, 2 ] refl lb-acq-rel-verdicts
+
+pub lb-acq-rel-table-meaning : (k : ℕ) → k < 4 → ((vtable 9 k ≡ 1) → Allowed tLBar k) × ((vtable 9 k ≡ 0) → Allowed tLBar k → ⊥)
+lb-acq-rel-table-meaning = meaning-gen 9 4 tLBar lb-acq-rel-closed lb-acq-rel-table
+
+-- test 10: CoRR; weak code 1, expected forbidden
+abbrev pub tCoRR : Test
+tCoRR = mkT [ [ ST rlx 0 1 ], [ LD rlx 0, LD rlx 0 ] ] [ oreg 2 0 1, oreg 2 1 1 ]
+
+-- the computed allowed codes of CoRR are exactly [ 0, 2, 3 ] (by evaluation)
+pub corr-codes : codesMatch (allowedL tCoRR) [ 0, 2, 3 ] 4 ≡ true
+corr-codes = refl
+
+pub corr-closed : closedAll tCoRR ≡ true
+corr-closed = refl
+
+pub corr-verdicts : (k : ℕ) → k < 4 → verdict tCoRR k ≡ memN k [ 0, 2, 3 ]
+corr-verdicts = codesMatch-e (allowedL tCoRR) [ 0, 2, 3 ] 4 corr-codes
+
+pub corr-weak-verdict : verdict tCoRR 1 ≡ false
+corr-weak-verdict = corr-verdicts 1 omega
+
+pub corr-weak-forbidden : Allowed tCoRR 1 → ⊥
+corr-weak-forbidden a = false≢true (sym corr-weak-verdict ∙ verdict-complete tCoRR 1 a)
+
+pub corr-sc-codes : allBelowIn (scCodes tCoRR) [ 0, 2, 3 ] 4 ≡ true
+corr-sc-codes = refl
+
+-- every sequentially consistent outcome of CoRR is allowed
+pub corr-sc-allowed : (k : ℕ) → memN k (scCodes tCoRR) ≡ true → Allowed tCoRR k
+corr-sc-allowed = sc-gen tCoRR [ 0, 2, 3 ] 4 corr-closed corr-verdicts corr-sc-codes
+
+pub corr-count : tcount 10 ≡ 2 ^ nObs tCoRR.obs
+corr-count = refl
+
+pub corr-weak-code : tweak 10 ≡ 1
+corr-weak-code = refl
+
+-- the SC outcomes of CoRR (all interleavings) are exactly [ 0, 2, 3 ]
+pub corr-sc-set : codesMatch (scCodes tCoRR) [ 0, 2, 3 ] 4 ≡ true
+corr-sc-set = refl
+
+-- every enumerated candidate of CoRR is well formed; 4 of them are visited
+pub corr-sane : saneAll tCoRR ≡ true
+corr-sane = refl
+
+pub corr-candidates : nWF tCoRR ≡ 4
+corr-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of CoRR are exactly the SC ones
+pub corr-ra-is-sc : codesMatch (allowedL (upRA tCoRR)) [ 0, 2, 3 ] 4 ≡ true
+corr-ra-is-sc = refl
+
+-- row 10 of the export table is the computed verdict of CoRR
+pub corr-table : (k : ℕ) → k < 4 → vtable 10 k ≡ cond (verdict tCoRR k) 1 0
+corr-table = row-gen 10 4 tCoRR [ 0, 2, 3 ] refl corr-verdicts
+
+pub corr-table-meaning : (k : ℕ) → k < 4 → ((vtable 10 k ≡ 1) → Allowed tCoRR k) × ((vtable 10 k ≡ 0) → Allowed tCoRR k → ⊥)
+corr-table-meaning = meaning-gen 10 4 tCoRR corr-closed corr-table
+
+-- test 11: 2+2W; weak code 3, expected allowed
+abbrev pub t2p2W : Test
+t2p2W = mkT [ [ ST rlx 0 1, ST rlx 1 2 ], [ ST rlx 1 1, ST rlx 0 2 ] ] [ ofin 0 1, ofin 1 1 ]
+
+-- the computed allowed codes of 2+2W are exactly [ 0, 1, 2, 3 ] (by evaluation)
+pub w2p2-codes : codesMatch (allowedL t2p2W) [ 0, 1, 2, 3 ] 4 ≡ true
+w2p2-codes = refl
+
+pub w2p2-closed : closedAll t2p2W ≡ true
+w2p2-closed = refl
+
+pub w2p2-verdicts : (k : ℕ) → k < 4 → verdict t2p2W k ≡ memN k [ 0, 1, 2, 3 ]
+w2p2-verdicts = codesMatch-e (allowedL t2p2W) [ 0, 1, 2, 3 ] 4 w2p2-codes
+
+pub w2p2-weak-verdict : verdict t2p2W 3 ≡ true
+w2p2-weak-verdict = w2p2-verdicts 3 omega
+
+pub w2p2-weak-allowed : Allowed t2p2W 3
+w2p2-weak-allowed = verdict-sound t2p2W 3 w2p2-closed w2p2-weak-verdict
+
+pub w2p2-sc-codes : allBelowIn (scCodes t2p2W) [ 0, 1, 2, 3 ] 4 ≡ true
+w2p2-sc-codes = refl
+
+-- every sequentially consistent outcome of 2+2W is allowed
+pub w2p2-sc-allowed : (k : ℕ) → memN k (scCodes t2p2W) ≡ true → Allowed t2p2W k
+w2p2-sc-allowed = sc-gen t2p2W [ 0, 1, 2, 3 ] 4 w2p2-closed w2p2-verdicts w2p2-sc-codes
+
+pub w2p2-count : tcount 11 ≡ 2 ^ nObs t2p2W.obs
+w2p2-count = refl
+
+pub w2p2-weak-code : tweak 11 ≡ 3
+w2p2-weak-code = refl
+
+-- the SC outcomes of 2+2W (all interleavings) are exactly [ 0, 1, 2 ]
+pub w2p2-sc-set : codesMatch (scCodes t2p2W) [ 0, 1, 2 ] 4 ≡ true
+w2p2-sc-set = refl
+
+-- every enumerated candidate of 2+2W is well formed; 4 of them are visited
+pub w2p2-sane : saneAll t2p2W ≡ true
+w2p2-sane = refl
+
+pub w2p2-candidates : nWF t2p2W ≡ 4
+w2p2-candidates = refl
+
+-- with every load ld.acquire and every store st.release, 2+2W still allows the non-SC code 3
+pub w2p2-ra-closed : closedAll (upRA t2p2W) ≡ true
+w2p2-ra-closed = refl
+
+pub w2p2-ra-not-sc : (verdict (upRA t2p2W) 3 ≡ true) × (memN 3 (scCodes t2p2W) ≡ false)
+w2p2-ra-not-sc = (refl, refl)
+
+pub w2p2-ra-allows-non-sc : Allowed (upRA t2p2W) 3
+w2p2-ra-allows-non-sc = verdict-sound (upRA t2p2W) 3 w2p2-ra-closed w2p2-ra-not-sc.0
+
+-- row 11 of the export table is the computed verdict of 2+2W
+pub w2p2-table : (k : ℕ) → k < 4 → vtable 11 k ≡ cond (verdict t2p2W k) 1 0
+w2p2-table = row-gen 11 4 t2p2W [ 0, 1, 2, 3 ] refl w2p2-verdicts
+
+pub w2p2-table-meaning : (k : ℕ) → k < 4 → ((vtable 11 k ≡ 1) → Allowed t2p2W k) × ((vtable 11 k ≡ 0) → Allowed t2p2W k → ⊥)
+w2p2-table-meaning = meaning-gen 11 4 t2p2W w2p2-closed w2p2-table
+
+-- test 12: IRIW; weak code 5, expected allowed
+abbrev pub tIRIW : Test
+tIRIW = mkT [ [ ST rlx 0 1 ], [ ST rlx 1 1 ], [ LD rlx 0, LD rlx 1 ], [ LD rlx 1, LD rlx 0 ] ] [ oreg 3 0 1, oreg 3 1 1, oreg 4 0 1, oreg 4 1 1 ]
+
+-- the computed allowed codes of IRIW are exactly [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] (by evaluation)
+pub iriw-codes : codesMatch (allowedL tIRIW) [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-codes = refl
+
+pub iriw-closed : closedAll tIRIW ≡ true
+iriw-closed = refl
+
+pub iriw-verdicts : (k : ℕ) → k < 16 → verdict tIRIW k ≡ memN k [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ]
+iriw-verdicts = codesMatch-e (allowedL tIRIW) [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 iriw-codes
+
+pub iriw-weak-verdict : verdict tIRIW 5 ≡ true
+iriw-weak-verdict = iriw-verdicts 5 omega
+
+pub iriw-weak-allowed : Allowed tIRIW 5
+iriw-weak-allowed = verdict-sound tIRIW 5 iriw-closed iriw-weak-verdict
+
+pub iriw-sc-codes : allBelowIn (scCodes tIRIW) [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-sc-codes = refl
+
+-- every sequentially consistent outcome of IRIW is allowed
+pub iriw-sc-allowed : (k : ℕ) → memN k (scCodes tIRIW) ≡ true → Allowed tIRIW k
+iriw-sc-allowed = sc-gen tIRIW [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 iriw-closed iriw-verdicts iriw-sc-codes
+
+pub iriw-count : tcount 12 ≡ 2 ^ nObs tIRIW.obs
+iriw-count = refl
+
+pub iriw-weak-code : tweak 12 ≡ 5
+iriw-weak-code = refl
+
+-- the SC outcomes of IRIW (all interleavings) are exactly [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ]
+pub iriw-sc-set : codesMatch (scCodes tIRIW) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-sc-set = refl
+
+-- every enumerated candidate of IRIW is well formed; 16 of them are visited
+pub iriw-sane : saneAll tIRIW ≡ true
+iriw-sane = refl
+
+pub iriw-candidates : nWF tIRIW ≡ 16
+iriw-candidates = refl
+
+-- with every load ld.acquire and every store st.release, IRIW still allows the non-SC code 5
+pub iriw-ra-closed : closedAll (upRA tIRIW) ≡ true
+iriw-ra-closed = refl
+
+pub iriw-ra-not-sc : (verdict (upRA tIRIW) 5 ≡ true) × (memN 5 (scCodes tIRIW) ≡ false)
+iriw-ra-not-sc = (refl, refl)
+
+pub iriw-ra-allows-non-sc : Allowed (upRA tIRIW) 5
+iriw-ra-allows-non-sc = verdict-sound (upRA tIRIW) 5 iriw-ra-closed iriw-ra-not-sc.0
+
+-- row 12 of the export table is the computed verdict of IRIW
+pub iriw-table : (k : ℕ) → k < 16 → vtable 12 k ≡ cond (verdict tIRIW k) 1 0
+iriw-table = row-gen 12 16 tIRIW [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] refl iriw-verdicts
+
+pub iriw-table-meaning : (k : ℕ) → k < 16 → ((vtable 12 k ≡ 1) → Allowed tIRIW k) × ((vtable 12 k ≡ 0) → Allowed tIRIW k → ⊥)
+iriw-table-meaning = meaning-gen 12 16 tIRIW iriw-closed iriw-table
+
+-- test 13: IRIW+F.sc; weak code 5, expected forbidden
+abbrev pub tIRIWfsc : Test
+tIRIWfsc = mkT [ [ ST rlx 0 1 ], [ ST rlx 1 1 ], [ LD rlx 0, FN fsc, LD rlx 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ] [ oreg 3 0 1, oreg 3 2 1, oreg 4 0 1, oreg 4 2 1 ]
+
+-- the computed allowed codes of IRIW+F.sc are exactly [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] (by evaluation)
+pub iriw-fsc-codes : codesMatch (allowedL tIRIWfsc) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-fsc-codes = refl
+
+pub iriw-fsc-closed : closedAll tIRIWfsc ≡ true
+iriw-fsc-closed = refl
+
+pub iriw-fsc-verdicts : (k : ℕ) → k < 16 → verdict tIRIWfsc k ≡ memN k [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ]
+iriw-fsc-verdicts = codesMatch-e (allowedL tIRIWfsc) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 iriw-fsc-codes
+
+pub iriw-fsc-weak-verdict : verdict tIRIWfsc 5 ≡ false
+iriw-fsc-weak-verdict = iriw-fsc-verdicts 5 omega
+
+pub iriw-fsc-weak-forbidden : Allowed tIRIWfsc 5 → ⊥
+iriw-fsc-weak-forbidden a = false≢true (sym iriw-fsc-weak-verdict ∙ verdict-complete tIRIWfsc 5 a)
+
+pub iriw-fsc-sc-codes : allBelowIn (scCodes tIRIWfsc) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-fsc-sc-codes = refl
+
+-- every sequentially consistent outcome of IRIW+F.sc is allowed
+pub iriw-fsc-sc-allowed : (k : ℕ) → memN k (scCodes tIRIWfsc) ≡ true → Allowed tIRIWfsc k
+iriw-fsc-sc-allowed = sc-gen tIRIWfsc [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 iriw-fsc-closed iriw-fsc-verdicts iriw-fsc-sc-codes
+
+pub iriw-fsc-count : tcount 13 ≡ 2 ^ nObs tIRIWfsc.obs
+iriw-fsc-count = refl
+
+pub iriw-fsc-weak-code : tweak 13 ≡ 5
+iriw-fsc-weak-code = refl
+
+-- the SC outcomes of IRIW+F.sc (all interleavings) are exactly [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ]
+pub iriw-fsc-sc-set : codesMatch (scCodes tIRIWfsc) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-fsc-sc-set = refl
+
+-- every enumerated candidate of IRIW+F.sc is well formed; 32 of them are visited
+pub iriw-fsc-sane : saneAll tIRIWfsc ≡ true
+iriw-fsc-sane = refl
+
+pub iriw-fsc-candidates : nWF tIRIWfsc ≡ 32
+iriw-fsc-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of IRIW+F.sc are exactly the SC ones
+pub iriw-fsc-ra-is-sc : codesMatch (allowedL (upRA tIRIWfsc)) [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] 16 ≡ true
+iriw-fsc-ra-is-sc = refl
+
+-- row 13 of the export table is the computed verdict of IRIW+F.sc
+pub iriw-fsc-table : (k : ℕ) → k < 16 → vtable 13 k ≡ cond (verdict tIRIWfsc k) 1 0
+iriw-fsc-table = row-gen 13 16 tIRIWfsc [ 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 ] refl iriw-fsc-verdicts
+
+pub iriw-fsc-table-meaning : (k : ℕ) → k < 16 → ((vtable 13 k ≡ 1) → Allowed tIRIWfsc k) × ((vtable 13 k ≡ 0) → Allowed tIRIWfsc k → ⊥)
+iriw-fsc-table-meaning = meaning-gen 13 16 tIRIWfsc iriw-fsc-closed iriw-fsc-table
+
+-- test 14: WRC+rel+acq; weak code 3, expected forbidden
+abbrev pub tWRCra : Test
+tWRCra = mkT [ [ ST rlx 0 1 ], [ LD rlx 0, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ] [ oreg 2 0 1, oreg 3 0 1, oreg 3 1 1 ]
+
+-- the computed allowed codes of WRC+rel+acq are exactly [ 0, 1, 2, 4, 5, 6, 7 ] (by evaluation)
+pub wrc-rel-acq-codes : codesMatch (allowedL tWRCra) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-rel-acq-codes = refl
+
+pub wrc-rel-acq-closed : closedAll tWRCra ≡ true
+wrc-rel-acq-closed = refl
+
+pub wrc-rel-acq-verdicts : (k : ℕ) → k < 8 → verdict tWRCra k ≡ memN k [ 0, 1, 2, 4, 5, 6, 7 ]
+wrc-rel-acq-verdicts = codesMatch-e (allowedL tWRCra) [ 0, 1, 2, 4, 5, 6, 7 ] 8 wrc-rel-acq-codes
+
+pub wrc-rel-acq-weak-verdict : verdict tWRCra 3 ≡ false
+wrc-rel-acq-weak-verdict = wrc-rel-acq-verdicts 3 omega
+
+pub wrc-rel-acq-weak-forbidden : Allowed tWRCra 3 → ⊥
+wrc-rel-acq-weak-forbidden a = false≢true (sym wrc-rel-acq-weak-verdict ∙ verdict-complete tWRCra 3 a)
+
+pub wrc-rel-acq-sc-codes : allBelowIn (scCodes tWRCra) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-rel-acq-sc-codes = refl
+
+-- every sequentially consistent outcome of WRC+rel+acq is allowed
+pub wrc-rel-acq-sc-allowed : (k : ℕ) → memN k (scCodes tWRCra) ≡ true → Allowed tWRCra k
+wrc-rel-acq-sc-allowed = sc-gen tWRCra [ 0, 1, 2, 4, 5, 6, 7 ] 8 wrc-rel-acq-closed wrc-rel-acq-verdicts wrc-rel-acq-sc-codes
+
+pub wrc-rel-acq-count : tcount 14 ≡ 2 ^ nObs tWRCra.obs
+wrc-rel-acq-count = refl
+
+pub wrc-rel-acq-weak-code : tweak 14 ≡ 3
+wrc-rel-acq-weak-code = refl
+
+-- the SC outcomes of WRC+rel+acq (all interleavings) are exactly [ 0, 1, 2, 4, 5, 6, 7 ]
+pub wrc-rel-acq-sc-set : codesMatch (scCodes tWRCra) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-rel-acq-sc-set = refl
+
+-- every enumerated candidate of WRC+rel+acq is well formed; 8 of them are visited
+pub wrc-rel-acq-sane : saneAll tWRCra ≡ true
+wrc-rel-acq-sane = refl
+
+pub wrc-rel-acq-candidates : nWF tWRCra ≡ 8
+wrc-rel-acq-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of WRC+rel+acq are exactly the SC ones
+pub wrc-rel-acq-ra-is-sc : codesMatch (allowedL (upRA tWRCra)) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-rel-acq-ra-is-sc = refl
+
+-- row 14 of the export table is the computed verdict of WRC+rel+acq
+pub wrc-rel-acq-table : (k : ℕ) → k < 8 → vtable 14 k ≡ cond (verdict tWRCra k) 1 0
+wrc-rel-acq-table = row-gen 14 8 tWRCra [ 0, 1, 2, 4, 5, 6, 7 ] refl wrc-rel-acq-verdicts
+
+pub wrc-rel-acq-table-meaning : (k : ℕ) → k < 8 → ((vtable 14 k ≡ 1) → Allowed tWRCra k) × ((vtable 14 k ≡ 0) → Allowed tWRCra k → ⊥)
+wrc-rel-acq-table-meaning = meaning-gen 14 8 tWRCra wrc-rel-acq-closed wrc-rel-acq-table
+
+-- test 15: WRC; weak code 3, expected allowed
+abbrev pub tWRC : Test
+tWRC = mkT [ [ ST rlx 0 1 ], [ LD rlx 0, ST rlx 1 1 ], [ LD rlx 1, LD rlx 0 ] ] [ oreg 2 0 1, oreg 3 0 1, oreg 3 1 1 ]
+
+-- the computed allowed codes of WRC are exactly [ 0, 1, 2, 3, 4, 5, 6, 7 ] (by evaluation)
+pub wrc-codes : codesMatch (allowedL tWRC) [ 0, 1, 2, 3, 4, 5, 6, 7 ] 8 ≡ true
+wrc-codes = refl
+
+pub wrc-closed : closedAll tWRC ≡ true
+wrc-closed = refl
+
+pub wrc-verdicts : (k : ℕ) → k < 8 → verdict tWRC k ≡ memN k [ 0, 1, 2, 3, 4, 5, 6, 7 ]
+wrc-verdicts = codesMatch-e (allowedL tWRC) [ 0, 1, 2, 3, 4, 5, 6, 7 ] 8 wrc-codes
+
+pub wrc-weak-verdict : verdict tWRC 3 ≡ true
+wrc-weak-verdict = wrc-verdicts 3 omega
+
+pub wrc-weak-allowed : Allowed tWRC 3
+wrc-weak-allowed = verdict-sound tWRC 3 wrc-closed wrc-weak-verdict
+
+pub wrc-sc-codes : allBelowIn (scCodes tWRC) [ 0, 1, 2, 3, 4, 5, 6, 7 ] 8 ≡ true
+wrc-sc-codes = refl
+
+-- every sequentially consistent outcome of WRC is allowed
+pub wrc-sc-allowed : (k : ℕ) → memN k (scCodes tWRC) ≡ true → Allowed tWRC k
+wrc-sc-allowed = sc-gen tWRC [ 0, 1, 2, 3, 4, 5, 6, 7 ] 8 wrc-closed wrc-verdicts wrc-sc-codes
+
+pub wrc-count : tcount 15 ≡ 2 ^ nObs tWRC.obs
+wrc-count = refl
+
+pub wrc-weak-code : tweak 15 ≡ 3
+wrc-weak-code = refl
+
+-- the SC outcomes of WRC (all interleavings) are exactly [ 0, 1, 2, 4, 5, 6, 7 ]
+pub wrc-sc-set : codesMatch (scCodes tWRC) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-sc-set = refl
+
+-- every enumerated candidate of WRC is well formed; 8 of them are visited
+pub wrc-sane : saneAll tWRC ≡ true
+wrc-sane = refl
+
+pub wrc-candidates : nWF tWRC ≡ 8
+wrc-candidates = refl
+
+-- with every load ld.acquire and every store st.release, the allowed codes of WRC are exactly the SC ones
+pub wrc-ra-is-sc : codesMatch (allowedL (upRA tWRC)) [ 0, 1, 2, 4, 5, 6, 7 ] 8 ≡ true
+wrc-ra-is-sc = refl
+
+-- row 15 of the export table is the computed verdict of WRC
+pub wrc-table : (k : ℕ) → k < 8 → vtable 15 k ≡ cond (verdict tWRC k) 1 0
+wrc-table = row-gen 15 8 tWRC [ 0, 1, 2, 3, 4, 5, 6, 7 ] refl wrc-verdicts
+
+pub wrc-table-meaning : (k : ℕ) → k < 8 → ((vtable 15 k ≡ 1) → Allowed tWRC k) × ((vtable 15 k ≡ 0) → Allowed tWRC k → ⊥)
+wrc-table-meaning = meaning-gen 15 8 tWRC wrc-closed wrc-table
+
+
+pub vt-zero : (c m k : ℕ) → c ≡ 0 → cond (ltb k c) m 2 ≡ 2
+vt-zero c m k h = grind
+
+-- every code of an unknown test id (tcount 0) gets 2
+pub table-unknown : (t k : ℕ) → tcount t ≡ 0 → vtable t k ≡ 2
+table-unknown t k h = vt-zero (tcount t) ((tmask t / 2 ^ k) % 2) k h
+
+pub vt-out : (c m k : ℕ) → c ≤ k → cond (ltb k c) m 2 ≡ 2
+vt-out c m k h = grind
+
+-- a code at or above 2^(number of observables) gets 2
+pub table-out-of-range : (t k : ℕ) → tcount t ≤ k → vtable t k ≡ 2
+table-out-of-range t k h = vt-out (tcount t) ((tmask t / 2 ^ k) % 2) k h
+
+-- test id 0 and every id above 15 are unknown
+pub count-zero : tcount 0 ≡ 0
+count-zero = refl
+
+pub count-unknown : (t : ℕ) → 15 < t → tcount t ≡ 0
+count-unknown t h = grind
+
+-- the test of each id of the export table (an unknown id maps to MP; its count is 0)
+abbrev pub testOf : ℕ → Test
+testOf t = cond (eqb t 1) tMP (cond (eqb t 2) tMPra (cond (eqb t 3) tMPfar (cond (eqb t 4) tMPfsc (cond (eqb t 5) tSB (cond (eqb t 6) tSBfsc (cond (eqb t 7) tSBfar (cond (eqb t 8) tLB (cond (eqb t 9) tLBar (cond (eqb t 10) tCoRR (cond (eqb t 11) t2p2W (cond (eqb t 12) tIRIW (cond (eqb t 13) tIRIWfsc (cond (eqb t 14) tWRCra (cond (eqb t 15) tWRC (tMP)))))))))))))))
+
+pub lt-of-zero : (k c : ℕ) → k < c → c ≡ 0 → ⊥
+lt-of-zero k c h e = absurd omega
+
+-- Theorem: for every test id and every code in range, the export table is the computed verdict
+pub table-all : (t k : ℕ) → k < tcount t → vtable t k ≡ cond (verdict (testOf t) k) 1 0
+table-all zero k h = absurd (lt-of-zero k (tcount 0) h count-zero)
+table-all (suc zero) k h = mp-table k h
+table-all (suc (suc zero)) k h = mp-rel-acq-table k h
+table-all (suc (suc (suc zero))) k h = mp-far-table k h
+table-all (suc (suc (suc (suc zero)))) k h = mp-fsc-table k h
+table-all (suc (suc (suc (suc (suc zero))))) k h = sb-table k h
+table-all (suc (suc (suc (suc (suc (suc zero)))))) k h = sb-fsc-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc zero))))))) k h = sb-far-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))) k h = lb-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) k h = lb-acq-rel-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))) k h = corr-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))) k h = w2p2-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))))) k h = iriw-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))))) k h = iriw-fsc-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))))))) k h = wrc-rel-acq-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))))))) k h = wrc-table k h
+table-all (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n)))))))))))))))) k h = absurd (lt-of-zero k (tcount (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n))))))))))))))))) h (count-unknown (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n)))))))))))))))) omega))
+
+-- Theorem: what every in-range entry of the export table means, in terms of the axioms
+pub table-all-meaning : (t k : ℕ) → k < tcount t → ((vtable t k ≡ 1) → Allowed (testOf t) k) × ((vtable t k ≡ 0) → Allowed (testOf t) k → ⊥)
+table-all-meaning zero k h = absurd (lt-of-zero k (tcount 0) h count-zero)
+table-all-meaning (suc zero) k h = mp-table-meaning k h
+table-all-meaning (suc (suc zero)) k h = mp-rel-acq-table-meaning k h
+table-all-meaning (suc (suc (suc zero))) k h = mp-far-table-meaning k h
+table-all-meaning (suc (suc (suc (suc zero)))) k h = mp-fsc-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc zero))))) k h = sb-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc zero)))))) k h = sb-fsc-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc zero))))))) k h = sb-far-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))) k h = lb-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))) k h = lb-acq-rel-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))) k h = corr-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))) k h = w2p2-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))))) k h = iriw-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))))) k h = iriw-fsc-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero)))))))))))))) k h = wrc-rel-acq-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))))))))))) k h = wrc-table-meaning k h
+table-all-meaning (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n)))))))))))))))) k h = absurd (lt-of-zero k (tcount (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n))))))))))))))))) h (count-unknown (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc (suc n)))))))))))))))) omega))

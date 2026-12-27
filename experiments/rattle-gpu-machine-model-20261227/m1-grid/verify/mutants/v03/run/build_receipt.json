@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_grid",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339843.737779,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v03/gpu_mm_grid.rt": "1f58c670e9e0aee7d13bd79f6eae2215670da4790d8eec50c436ebe147e582bc"
+  },
+  "specs": {
+    "Lib.antt": "0998bf57d04e19741dd31cb7445809c5df61bdc689f9ee59377f0f9bcd1f4b1d",
+    "GpuGrid.antt": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+  },
+  "proofs": {
+    "Lib.antt": "d8270a939ebda57ed26efbd402383dfa6f05d09ff38f72745149570a16931ed2"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 35.0,
+      "stdout_tail": "",
+      "stderr_tail": "ty \u2264 1024; }\n        if-ntz-lt1 : { is : 1 \u2264 args.ntz; }\n        if-ntz-gt1024 : { is : 1024 < args.ntz; }\n      }\n      -- no longer known: after-if-ntx-lt1-2\n      if-ntx-lt1 : { is : 1 \u2264 args.ntx; }\n      if-ntx-gt1024 : { is : args.ntx \u2264 1024; }\n      if-nty-lt1 : { is : 1 \u2264 args.nty; }\n      if-nty-gt1024 : { is : args.nty \u2264 1024; }\n      if-ntz-lt1 : { is : 1 \u2264 args.ntz; }\n      if-ntz-gt1024 : { is : args.ntz \u2264 1024; }\n      if-ntx-gt1024-2 : { is : 1024 < ((args.ntx * args.nty) * args.ntz); }\n      -- no longer known: if-ntx-gt1024-2\n      if-ntx-gt1024-2 : { is : ((args.ntx * args.nty) * args.ntz) \u2264 1024; }\n    goal returns-clause-exact, line 247 : \u27e6result \u2261 cond (sm75_block_ok ntx nty ntz) 1 0\u27e7 where ntx = args.ntx, nty = args.nty, ntz = args.ntz, result = 1\n      -- change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind_qf`: the goal does not follow.\n      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_sm75_block_ok-ensures-exact {\ud835\udcc1} record {} known.this-call known.args.ntx known.args.nty known.args.ntz 1`\n      -- at `std.Bool.cond {A = Prim.Native.Nat.\u2115} (Rattle.gpu_mm_grid.specs.GpuGrid.sm75_block_ok known.args.ntx known.args.nty known.args.ntz) 1 0` = `0`, `known.args.ntx` = `2`\n      -- `Prim.Native.Nat.compare 1 known.args.ntx` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.ntx` = `std.Bool.true`, `Prim.Native.Nat.compare known.args.ntx 1024` = `Prim.Native.Nat.lt`, `native.Bool.leb known.args.ntx 1024` = `std.Bool.true`, `known.args.nty` = `2`, `Prim.Native.Nat.compare 1 known.args.nty` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.nty` = `std.Bool.true`,\n      -- `Prim.Native.Nat.compare known.args.nty 1024` = `Prim.Native.Nat.lt`, `native.Bool.leb known.args.nty 1024` = `std.Bool.true`, `known.args.ntz` = `65`, and 13 more terms\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_sm75_block_ok-returns-clause-exact-goal\n      pub gpu_mm_grid_sm75_block_ok-returns-clause-exact {\ud835\udcc1} : gpu_mm_grid_sm75_block_ok-returns-clause-exact-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      gpu_mm_grid_sm75_block_ok-returns-clause-exact known = grind_qf\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339879.2072668
+}

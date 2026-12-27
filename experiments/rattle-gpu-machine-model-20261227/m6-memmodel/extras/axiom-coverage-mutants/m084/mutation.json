@@ -1,0 +1,14 @@
+{
+ "id": "m084",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-no-causality-fr-allows",
+ "original_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 1) pRfsc oRfsc 3",
+ "mutated_statement": "pub rfsc-no-causality-fr-allows : AllowedSel allOn pRfsc oRfsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 1) pRfsc oRfsc 3",
+  "new": "AllowedSel allOn pRfsc oRfsc 3"
+ },
+ "why_wrong": "the full model forbids code 3",
+ "file": "m084/mutant.antt",
+ "check_module": "M084"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m013",
+ "module": "AxiomCoverage",
+ "theorem": "sra-codes",
+ "original_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2, 3 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 0, 1, 2, 3 ] 4"
+ },
+ "why_wrong": "claims the weak code 3 allowed",
+ "file": "m013/mutant.antt",
+ "check_module": "M013"
+}

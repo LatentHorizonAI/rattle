@@ -1,0 +1,14 @@
+{
+ "id": "m208",
+ "module": "ScplSubsumed",
+ "theorem": "co-anc",
+ "original_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+ "mutated_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ u → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+ "edit": {
+  "old": "ancC es c y ≡ v →",
+  "new": "ancC es c y ≡ u →"
+ },
+ "why_wrong": "the anchors need not be co-ordered",
+ "file": "m208/mutant.antt",
+ "check_module": "M208"
+}

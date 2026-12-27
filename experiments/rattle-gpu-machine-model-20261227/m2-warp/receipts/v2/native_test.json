@@ -1,0 +1,74 @@
+{
+  "schema": "cc-gpu-machine-model.m2.native-test.v2",
+  "library": "runs/final/gpu_mm_warp_proved.so",
+  "library_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+  "script": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/test_native.py",
+  "script_sha256": "c6c3778b340aff52e6e225b736ae6b7f80121c3864eea2d49f6aa2cbdd4fcc15",
+  "harness_dir": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/receipts/v2/native",
+  "exports": [
+    "gpu_mm_warp_all",
+    "gpu_mm_warp_any",
+    "gpu_mm_warp_ballot",
+    "gpu_mm_warp_cuda_c",
+    "gpu_mm_warp_popc",
+    "gpu_mm_warp_shfl_src",
+    "gpu_mm_warp_uni"
+  ],
+  "checks": {
+    "gpu_mm_warp_shfl_src": {
+      "exhaustive_cases": 33554432,
+      "exhaustive_mismatches": 0,
+      "exhaustive_pval_true": 11504640,
+      "exhaustive_source_not_self": 9622784,
+      "random_highbit_cases": 2000000,
+      "random_highbit_mismatches": 0,
+      "wrong_reference_differences": 162176,
+      "first_mismatch": null,
+      "harness_has_teeth": true,
+      "ctypes_spot_cases": 20000,
+      "ctypes_spot_mismatches": 0,
+      "harness_c_sha256": "d28be3b80ef62f8b55537576097e60938f4b102b2a1762ffc2cb8a14193c5d24"
+    },
+    "gpu_mm_warp_ballot": {
+      "cases": 1126400,
+      "mismatches": 0,
+      "first_mismatch": null
+    },
+    "gpu_mm_warp_any": {
+      "cases": 1126400,
+      "mismatches": 0,
+      "ones": 1104535,
+      "first_mismatch": null
+    },
+    "gpu_mm_warp_all": {
+      "cases": 1126400,
+      "mismatches": 0,
+      "ones": 76968,
+      "first_mismatch": null
+    },
+    "gpu_mm_warp_uni": {
+      "cases": 1126400,
+      "mismatches": 0,
+      "ones": 98753,
+      "first_mismatch": null
+    },
+    "gpu_mm_warp_popc": {
+      "cases": 1000080,
+      "mismatches": 0,
+      "first_mismatch": null
+    },
+    "gpu_mm_warp_cuda_c": {
+      "cases": 520,
+      "cases_with_cuda_width_1_to_32": 256,
+      "cases_outside_cuda_domain_documented_convention": 264,
+      "mismatches": 0,
+      "mismatches_with_cuda_width_1_to_32": 0,
+      "first_mismatch": null
+    }
+  },
+  "total_cases": 41080632,
+  "total_mismatches": 0,
+  "status": "passed",
+  "elapsed_s": 30.95,
+  "scope": "Tests the compiled oracle against independent references of the PTX/SHFL_SPEC rule on this host. It runs no GPU; agreement with silicon is a separate check. The cuda_c cases with width outside 1..32 test the module's documented clamp convention, not CUDA. The shfl reference and the model both follow shared/SHFL_SPEC.md, so a fault in SHFL_SPEC itself would not be detected here."
+}

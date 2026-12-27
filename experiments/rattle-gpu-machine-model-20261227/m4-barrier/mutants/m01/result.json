@@ -1,0 +1,16 @@
+{
+  "id": "m01",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "arrive releases one arrival early (off-by-one in the release test); breaks barrier_counts",
+  "old": "arrive e s = cond (ltb (suc s.0) e) (suc s.0, s.1) (0, suc s.1)",
+  "new": "arrive e s = cond (ltb (suc (suc s.0)) e) (suc s.0, s.1) (0, suc s.1)",
+  "mutated_sha256": "12561faadf168709476bb5167c1a9fbc9fa52b332e512101581a54c8245076eb",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m01/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m01/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.87,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:70:19: RewriteNoOccurrence: in `arrive_lt`: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `ltb (suc s.0) e` in the goal `(arrive e s).0 \u2261 suc s.0 \u00d7 (arrive e s).1 \u2261 s.1` (looked inside `\u25cc\u2261\u25cc`, `arrive`, `ltb`, `leb`, `Prim.Native.Nat.compare`)",
+  "verdict": "REJECTED"
+}

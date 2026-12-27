@@ -1,0 +1,523 @@
+{
+ "schema": "cc-gpu-machine-model.mutants.v1",
+ "module": "m5-atomics",
+ "original_sha256": {
+  "crate.json": "f8b26e281acf2dabef2162e97844ce6411022186aabd2f4e511ee08336efbe29",
+  "SpecLib.antt": "9c48558fb0e1bcadb7b2d12e615bf3e18d03b6c075752879942aa53c33a49885",
+  "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab",
+  "GpuAtomics.antt": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe",
+  "atomics.rt": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+ },
+ "total": 17,
+ "rejected": 17,
+ "all_rejected": true,
+ "mutants": [
+  {
+   "id": "m01",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "add_new without the 2^32 wrap (wrong definition)",
+   "edits": [
+    {
+     "from": "add_new old b = (old + b) % 4294967296",
+     "to": "add_new old b = old + b"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m01/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m01/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:131:31: TacticRefused: in `word_closed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 4294967295, `b` = 1. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "mutant_sha256": "be5fb8a3014679bbbbc6fe62cdb97d395274f3bf69a1a143dbab188b4ef61ea5",
+   "log": "mutants/m01/check.log",
+   "elapsed_s": 8.47,
+   "refused_declarations": [
+    "add_final_closed",
+    "add_list_closed",
+    "dec_full_range_is_wrapping_decrement",
+    "exec_add_ones",
+    "inc_full_range_is_wrapping_increment",
+    "word_closed"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "The hypotheses hold, and the goal fails, where it asks for `inc_new m 4294967295 \u2261 add_new m 1`, at `inc_new m 4294967295` = `0`, `m` = `4294967295`, `compare 4294967295 m` = `Prim.Native.Nat.eq`, `leb 4294967295 m` = `true`",
+   "checker_summary": "src/Lib.antt: 105 declaration(s) admitted, 14 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "atomic_adds_never_lose",
+    "final_word",
+    "returned_words",
+    "ticket_value",
+    "tickets_unique"
+   ]
+  },
+  {
+   "id": "m02",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "inc_new tests old > b instead of old >= b (off by one)",
+   "edits": [
+    {
+     "from": "inc_new old b = cond (leb b old) 0 (old + 1)",
+     "to": "inc_new old b = cond (ltb b old) 0 (old + 1)"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m02/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m02/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:136:31: NoProofFound: in `word_closed`: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow.",
+   "mutant_sha256": "028973c8b74d5b9a614326da6ac7977784d13889f6f0e79beee21524e1da7d14",
+   "log": "mutants/m02/check.log",
+   "elapsed_s": 9.03,
+   "refused_declarations": [
+    "dec_inc_inverse",
+    "inc_full_range_is_wrapping_increment",
+    "inc_lemma",
+    "word_closed"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "The hypotheses hold, and the goal fails, where it asks for `atom_new (ainc b) m < 4294967296`, at `atom_new (ainc b) m` = `4294967296`, `b` = `4294967295`, `m` = `4294967295`, `compare (suc b) m` = `gt`, `ltb b m` = `false`",
+   "checker_summary": "src/Lib.antt: 109 declaration(s) admitted, 10 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "final_word",
+    "inc_cycle",
+    "inc_step_mod",
+    "inc_wraps",
+    "returned_words"
+   ]
+  },
+  {
+   "id": "m03",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "dec_new tests old >= b instead of old > b (off by one)",
+   "edits": [
+    {
+     "from": "dec_new old b = cond (eqb old 0 || ltb b old) b (old - 1)",
+     "to": "dec_new old b = cond (eqb old 0 || leb b old) b (old - 1)"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m03/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m03/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:483:26: NoProofFound: in `dec_inc_inverse`: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow.",
+   "mutant_sha256": "ec1e663b8ad3fdcb5a30e064986df6c312c4aca5d7d05e7978b4e6e1cfbc6af6",
+   "log": "mutants/m03/check.log",
+   "elapsed_s": 9.57,
+   "refused_declarations": [
+    "dec_full_range_is_wrapping_decrement",
+    "dec_inc_inverse",
+    "dec_lemma"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "The hypotheses hold, and the goal fails, where it asks for `dec_new (inc_new m b) b \u2261 m`, at `dec_new (inc_new m b) b` = `2`, `m` = `1`, `b` = `2`, `compare b m` = `gt`, `leb b m` = `false`, `inc_new m b` = `2`, `eqb (inc_new m b) 0` = `false`, `compare b (inc_new m b)` = `Prim.Native.Nat.eq`, `leb b (inc_new m b)` = `true`, `eqb (inc_new m b) 0 || leb b (inc_new m b)` = `true`",
+   "checker_summary": "src/Lib.antt: 113 declaration(s) admitted, 6 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "dec_period",
+    "dec_step_mod",
+    "dec_wraps"
+   ]
+  },
+  {
+   "id": "m04",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "cas_new with its two branches swapped (wrong definition)",
+   "edits": [
+    {
+     "from": "cas_new old c n = cond (eqb old c) n old",
+     "to": "cas_new old c n = cond (eqb old c) old n"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m04/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m04/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:333:31: NoProofFound: in `cas_first_wins`: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow.",
+   "mutant_sha256": "ad5972fa59b71d8746ea48a258d055cde7e6c591dcea75ea853d412154bc1879",
+   "log": "mutants/m04/check.log",
+   "elapsed_s": 8.83,
+   "refused_declarations": [
+    "cas_first_wins",
+    "nonatomic_cas_two_winners"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "The hypotheses hold, and the goal fails, where it asks for `cas_new c c n \u2261 n`, at `cas_new c c n` = `1`, `c` = `1`, `compare c c` = `Prim.Native.Nat.eq`, `eqb c c` = `true`, `n` = `0`",
+   "checker_summary": "src/Lib.antt: 115 declaration(s) admitted, 4 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "cas_exactly_one_winner",
+    "cas_single_winner"
+   ]
+  },
+  {
+   "id": "m05",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "tickets_unique with the hypothesis n <= 2^32 dropped",
+   "edits": [
+    {
+     "from": "\u2192 init < 4294967296 \u2192 length s \u2264 4294967296\n    \u2192 j < k \u2192 k < length s",
+     "to": "\u2192 init < 4294967296\n    \u2192 j < k \u2192 k < length s"
+    },
+    {
+     "from": "tickets_unique init s j k h hn hjk hk e =",
+     "to": "tickets_unique init s j k h hjk hk e ="
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m05/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m05/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:316:3: TacticRefused: in `tickets_unique`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `init` = 0, `j` = 0, `(init + j) / 4294967296` = 0, `(init + j) % 4294967296` = 0, `k` = 4294967296, `(init + k) / 4294967296` = 1, `(init + k) % 4294967296` = 0, `length s` = 4294967297. It read 4 hypotheses about numbers. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "mutant_sha256": "09c0b0cb1f95b1051d09fe016c90f2c79a2e021d386b9051da180ed3d3f36731",
+   "log": "mutants/m05/check.log",
+   "elapsed_s": 9.1,
+   "refused_declarations": [
+    "tickets_unique"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 118 declaration(s) admitted, 1 rejected, 0 with holes",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m06",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "tickets_unique with the bound off by one (n <= 2^32 + 1)",
+   "edits": [
+    {
+     "from": "length s \u2264 4294967296",
+     "to": "length s \u2264 4294967297"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m06/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m06/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:316:3: TacticRefused: in `tickets_unique`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `init` = 0, `j` = 0, `(init + j) / 4294967296` = 0, `(init + j) % 4294967296` = 0, `k` = 4294967296, `(init + k) / 4294967296` = 1, `(init + k) % 4294967296` = 0, `length s` = 4294967297. It read 5 hypotheses about numbers. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "mutant_sha256": "24710bc3819c8da12232f898fa863f276a862beabc4f4cadbfbdcd98b7a6bcaa",
+   "log": "mutants/m06/check.log",
+   "elapsed_s": 8.9,
+   "refused_declarations": [
+    "tickets_unique"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 118 declaration(s) admitted, 1 rejected, 0 with holes",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m07",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "atom.xor modelled as bitwise or (wrong definition)",
+   "edits": [
+    {
+     "from": "xor_new old b = bit_xor old b",
+     "to": "xor_new old b = bit_or old b"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m07/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m07/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:140:31: TypeMismatch: in `word_closed`: expected type `atom_new (axor b) m < 4294967296`, but this has type `bit_xor m b < 2 ^ 32`",
+   "mutant_sha256": "9f295d25498b6feaa1078bd856bc2168b4fcf306051dde89c49a5a12e399d1d7",
+   "log": "mutants/m07/check.log",
+   "elapsed_s": 8.63,
+   "refused_declarations": [
+    "word_closed",
+    "xor_atom_twice_cancels",
+    "xor_commute",
+    "xor_laws"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 112 declaration(s) admitted, 7 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "final_word",
+    "returned_words"
+   ]
+  },
+  {
+   "id": "m08",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "atom.exch modelled as max (wrong definition; exch would become order independent)",
+   "edits": [
+    {
+     "from": "exch_new old b = b",
+     "to": "exch_new old b = max old b"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m08/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m08/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:134:32: TypeMismatch: in `word_closed`: expected type `atom_new (aexch b) m < 4294967296`, but this has type `op_words (aexch b)`",
+   "mutant_sha256": "6460243deb56d26a549d79f2afd242d5a2eec58b18da5e42e47ba293bb73303f",
+   "log": "mutants/m08/check.log",
+   "elapsed_s": 9.24,
+   "refused_declarations": [
+    "exch_last_wins",
+    "exch_not_order_independent",
+    "exch_order_dependent",
+    "word_closed"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 113 declaration(s) admitted, 6 rejected, 0 with holes",
+   "not_checked_depends_on_refused": [
+    "final_word",
+    "returned_words"
+   ]
+  },
+  {
+   "id": "m09",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "non-atomic machine whose st increments memory itself (no update can be lost)",
+   "edits": [
+    {
+     "from": "ni_mem m pc r = cond (eqb pc 2) r m",
+     "to": "ni_mem m pc r = cond (eqb pc 2) ((m + 1) % 4294967296) m"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m09/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m09/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:431:4: TypeMismatch: in `lost_update`: computed as far as they go, the two types differ only where one has `init + 1` (expected) and the other has `(init + 1) % 4294967296 + 1` (found)",
+   "mutant_sha256": "2373e6555c95631cb643d8ad88cb1e6d81ad7e4edfa51d77b52b1209171ced98",
+   "log": "mutants/m09/check.log",
+   "elapsed_s": 9.62,
+   "refused_declarations": [
+    "interleavings_census",
+    "lost_update",
+    "lost_update_census"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 115 declaration(s) admitted, 4 rejected, 0 with holes",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m10",
+   "kind": "theory",
+   "file": "GpuAtomics.antt",
+   "description": "add_list_closed with the hypothesis init < 2^32 dropped",
+   "edits": [
+    {
+     "from": "pub add_list_closed : (init : \u2115) (vs : List \u2115) \u2192 init < 4294967296\n",
+     "to": "pub add_list_closed : (init : \u2115) (vs : List \u2115)\n"
+    },
+    {
+     "from": "add_list_closed init [] h = omega",
+     "to": "add_list_closed init [] = omega"
+    },
+    {
+     "from": "add_list_closed init (v \u2237 vs) h = add_list_closed ((init + v) % 4294967296) vs omega \u2219 omega",
+     "to": "add_list_closed init (v \u2237 vs) = add_list_closed ((init + v) % 4294967296) vs \u2219 omega"
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh --fresh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m10/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m10/GpuAtomics.antt",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "src/Lib.antt:266:27: TacticRefused: in `add_list_closed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `exec init (map {A = \u2115} {B = AtomOp} (\u03bb x. aadd x) [])` = 4294967296, `(init + sum []) / 4294967296` = 1, `(init + sum []) % 4294967296` = 0. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "mutant_sha256": "0d8e7ffd4992c85e25640ed57c542168226bb207dccb2c578356fd5dadd3d774",
+   "log": "mutants/m10/check.log",
+   "elapsed_s": 8.53,
+   "refused_declarations": [
+    "add_list_closed"
+   ],
+   "failing_goals": [],
+   "first_counterexample": "",
+   "checker_summary": "src/Lib.antt: 117 declaration(s) admitted, 2 rejected, 0 with holes",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m11",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_max body returns the minimum (wrong body)",
+   "edits": [
+    {
+     "from": "    if old < v { v } else { old }\n",
+     "to": "    if old < v { old } else { v }\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m11 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m11/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_max` has goals that its tactic doesn't prove",
+   "mutant_sha256": "5c8d03cff9ddb946a10e7fb7bbf8c0efd8f95d61983135d21b476938a77e681b",
+   "log": "mutants/m11/check.log",
+   "elapsed_s": 8.32,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-exact@line39",
+    "returns-clause-model@line39"
+   ],
+   "first_counterexample": "-- at `Prim.Native.Nat.max known.args.old known.args.v` = `1`, `known.args.v` = `1`, `known.args.old` = `0`, `known.if-old-v.value` = `0`",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m12",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_inc body compares old > b instead of old >= b (off by one)",
+   "edits": [
+    {
+     "from": "    if old >= b { 0 } else { old + 1 }\n",
+     "to": "    if old > b { 0 } else { old + 1 }\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m12 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m12/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_inc` has goals that its tactic doesn't prove",
+   "mutant_sha256": "46cebd66bd53d94e5b45cb59e96a7ed42dcc24e87f141eaa21090caeb235614d",
+   "log": "mutants/m12/check.log",
+   "elapsed_s": 8.66,
+   "refused_declarations": [],
+   "failing_goals": [
+    "overflow_add-result@line69",
+    "returns-clause-exact@line69",
+    "returns-clause-model@line69"
+   ],
+   "first_counterexample": "-- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.\u25cc<\u25cc (Prim.Native.Nat.\u25cc+\u25cc known.args.old 1) (Prim.Native.Nat.\u25cc^\u25cc 2 32)`, at `known.args.old` = `4294967295`",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m13",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_dec body compares old >= b instead of old > b (off by one)",
+   "edits": [
+    {
+     "from": "    if old == 0 { b } else if old > b { b } else { old - 1 }\n",
+     "to": "    if old == 0 { b } else if old >= b { b } else { old - 1 }\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m13 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m13/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove",
+   "mutant_sha256": "d1c66df76575da3f677b82fc33371ff821723ca2ba8f69921671b8a097c7b000",
+   "log": "mutants/m13/check.log",
+   "elapsed_s": 8.83,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-exact@line79",
+    "returns-clause-model@line79"
+   ],
+   "first_counterexample": "",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m14",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_add body adds one too many (wrong body)",
+   "edits": [
+    {
+     "from": "    (wide % 4294967296) as u32\n",
+     "to": "    ((wide + 1) % 4294967296) as u32\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m14 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m14/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove",
+   "mutant_sha256": "a6d3032b5223fcbfd4000e46b7e4154307a8d7d66950ce368885244064a212b4",
+   "log": "mutants/m14/check.log",
+   "elapsed_s": 8.58,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-exact@line19",
+    "returns-clause-model@line19"
+   ],
+   "first_counterexample": "-- at `Prim.Native.Nat.\u25cc%\u25cc (Prim.Native.Nat.\u25cc+\u25cc known.args.old known.args.v) 4294967296` = `0`, `Prim.Native.Nat.\u25cc%\u25cc (Prim.Native.Nat.\u25cc+\u25cc known.wide.result 1) 4294967296` = `1`",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m15",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_cas body with the comparison negated (wrong body)",
+   "edits": [
+    {
+     "from": "    if old == cmp { val } else { old }\n",
+     "to": "    if old != cmp { val } else { old }\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m15 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m15/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_cas` has goals that its tactic doesn't prove",
+   "mutant_sha256": "aebbb3ec6716cc97b57c3efed7953c9537b7dd2512b1d85ac3e0d67be00476c8",
+   "log": "mutants/m15/check.log",
+   "elapsed_s": 8.25,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-exact@line59",
+    "returns-clause-model@line59"
+   ],
+   "first_counterexample": "-- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.cas_new known.args.old known.args.cmp known.args.val` = `0`, `known.if-old-cmp.value` = `1`, `known.args.cmp` = `1`",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m16",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_xor body computes or (wrong body)",
+   "edits": [
+    {
+     "from": "    old ^ v\n",
+     "to": "    old | v\n"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m16 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m16/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_xor` has goals that its tactic doesn't prove",
+   "mutant_sha256": "893c3bab46e524f3e082f6283d59e890410e48c2148f2863e51aae148b0d5e77",
+   "log": "mutants/m16/check.log",
+   "elapsed_s": 8.64,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-exact@line109",
+    "returns-clause-model@line109"
+   ],
+   "first_counterexample": "",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  },
+  {
+   "id": "m17",
+   "kind": "crate",
+   "file": "atomics.rt",
+   "description": "gpu_mm_atomics_add contract names the wrong model operation (amax instead of aadd)",
+   "edits": [
+    {
+     "from": "    ensures model { result \u2261 atom_new (aadd v) old }",
+     "to": "    ensures model { result \u2261 atom_new (amax v) old }"
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m17 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m17/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "first_error": "error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove",
+   "mutant_sha256": "1dd1c7f138c95935b7a672e1760025258ea53df7199c236fcce9e3231786e92c",
+   "log": "mutants/m17/check.log",
+   "elapsed_s": 7.72,
+   "refused_declarations": [],
+   "failing_goals": [
+    "returns-clause-model@line19"
+   ],
+   "first_counterexample": "-- at `Prim.Native.Nat.max known.args.old known.args.v` = `1`, `Prim.Native.Nat.\u25cc%\u25cc known.wide.result 4294967296` = `2`, `known.args.old` = `1`, `known.args.v` = `1`, `known.wide.result` = `2`, `Prim.Native.Nat.\u25cc/\u25cc known.wide.result 4294967296` = `0`",
+   "checker_summary": "",
+   "not_checked_depends_on_refused": []
+  }
+ ],
+ "finished_at_utc": "2026-12-27T01:28:47Z",
+ "first_error_extraction": "re-extracted from the saved logs by analyze() (python3 -I mutants.py --from-logs)"
+}

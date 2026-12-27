@@ -1,0 +1,140 @@
+{
+ "mutants": [
+  {
+   "id": "v01",
+   "file": "atomics.rt",
+   "description": "add body reduces modulo 2^32-1 instead of 2^32 (wrong only when old+v >= 2^32-1)",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v01 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v01/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line19",
+    "returns-clause-model@line19"
+   ],
+   "elapsed_s": 108.6
+  },
+  {
+   "id": "v02",
+   "file": "atomics.rt",
+   "description": "dec body returns 0 instead of b when old == 0 (no wrap at zero)",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v02/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line79",
+    "returns-clause-model@line79"
+   ],
+   "elapsed_s": 8.0
+  },
+  {
+   "id": "v03",
+   "file": "atomics.rt",
+   "description": "inc body saturates at b instead of wrapping to 0",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v03/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_inc` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line69",
+    "returns-clause-model@line69"
+   ],
+   "elapsed_s": 8.2
+  },
+  {
+   "id": "v04",
+   "file": "atomics.rt",
+   "description": "cas body stores cmp (not old) when the compare fails",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v04/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_cas` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line59",
+    "returns-clause-model@line59"
+   ],
+   "elapsed_s": 8.1
+  },
+  {
+   "id": "v05",
+   "file": "atomics.rt",
+   "description": "and body forces bit 0 of the operand (old & (v | 1)): wrong only for even v and odd old",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v05/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_and` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line89",
+    "returns-clause-model@line89"
+   ],
+   "elapsed_s": 8.1
+  },
+  {
+   "id": "v06",
+   "file": "atomics.rt",
+   "description": "or body computes xor (wrong only where old and v share a set bit)",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v06 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v06/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_or` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line99",
+    "returns-clause-model@line99"
+   ],
+   "elapsed_s": 8.3
+  },
+  {
+   "id": "v07",
+   "file": "GpuAtomics.antt",
+   "description": "theory: max_new defined as min (laws and order independence of 'max' still hold; oracle and max_final_closed must break)",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v07/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: as printed, the two types first differ where one has `init` (expected), right after `final (\u03bb t'. amax (v t'))`, and the other has `(max init (v t))` (found)"
+   ],
+   "failing_goals": [],
+   "elapsed_s": 7.6
+  },
+  {
+   "id": "v08",
+   "file": "GpuAtomics.antt",
+   "description": "theory: exec runs the list last-to-first (right fold), so the schedule order is reversed",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: as printed, the two types first differ where one has `m` (expected), right after `get_elem? (rets`, and the other has `(atom_new op m)` (found)",
+    "error: computed as far as they go, the two types differ only where one has `atom_new (prog t) (exec init (map prog s))` (expected) and the other has `exec (atom_new (prog t) init) (map prog s)` (found)",
+    "error: as printed, the two types first differ where one has `m` (expected), right after `final prog`, and the other has `(atom_new (prog t) m)` (found)",
+    "error: as printed, the two types first differ where one has `init` (expected), right after `final (\u03bb t'. amax (v t'))`, and the other has `(max init (v t))` (found)",
+    "error: as printed, the two types first differ where one has `init` (expected), right after `exec`, and the other has `((init + v) % 4294967296)` (found)",
+    "error: as printed, the two types first differ where one has `init` (expected), right after `final (\u03bb t'. aadd (v t'))`, and the other has `((init + v t) % 4294967296)` (found)",
+    "error: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `((m + 1) % 4294967296)` (found)",
+    "error: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `(cas_new m c n)` (found)",
+    "error: expected type `final (\u03bb u'. aexch (v u')) init (u \u2237 s ++ t \u2237 []) \u2261 v t`, but this has type `final (\u03bb u'. aexch (v u')) (v u) (s ++ t \u2237 []) \u2261 v t`",
+    "error: as printed, the two types differ only where one has `2` (expected), right after `final (\u03bb u. aexch (u + 1)) 0 (0 \u2237 1 \u2237 []) \u2261`, and the other has `final (\u03bb u. aexch (u + 1)) 0 (0 \u2237 1 \u2237 [])`",
+    "error: as printed, the two types differ only where one has `1` (expected), right after `final (\u03bb u. aexch (u + 1)) 0 (1 \u2237 0 \u2237 []) \u2261`, and the other has `final (\u03bb u. aexch (u + 1)) 0 (1 \u2237 0 \u2237 [])`",
+    "error: expected type `\u25cc\u2261\u25cc {A = \u2115} 2 1`, but this has type `final (\u03bb u. aexch (u + 1)) 0 (0 \u2237 1 \u2237 []) \u2261 final (\u03bb u. aexch (u + 1)) 0 (1 \u2237 0 \u2237 [])`"
+   ],
+   "failing_goals": [],
+   "elapsed_s": 8.7
+  }
+ ],
+ "total": 8,
+ "rejected": 8,
+ "finished_at_utc": "2026-12-27T02:44:04Z"
+}

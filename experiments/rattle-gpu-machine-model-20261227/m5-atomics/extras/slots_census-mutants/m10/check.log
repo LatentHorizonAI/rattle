@@ -1,0 +1,11 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt:77:9: TacticRefused: in `add_slots_disjoint`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v (take k s))` = 4294967296, `(init + sum (map v (take k s))) / 4294967296` = 1, `v tk` = 1, `v tj` = 1, `sum (map v (take (suc k) s))` = 4294967297, `sum (map v s)` = 4294967297, `sum (map v (take (suc j) s))` = 1, and 0 for every other atom. These values may be no real counterexample: `omega` takes `sum (map v (take k s))` for a number of its own, and may not know how it depends on `k`. It read 18 hypotheses about numbers, 4 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 9 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+  (to paste this, add: from Prim.Native.Nat use ◌/◌)
+src/Slots.antt: 7 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 139 declaration(s) admitted, 1 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1052 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 139 declaration(s) admitted, 1 not, in 6.23 s
+
+exit=1

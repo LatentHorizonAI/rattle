@@ -1,0 +1,14 @@
+{
+ "id": "m148",
+ "module": "ScplSubsumed",
+ "theorem": "po-trans",
+ "original_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es x z ≡ true",
+ "mutated_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es z y ≡ true → poF es x z ≡ true",
+ "edit": {
+  "old": "poF es y z ≡ true →",
+  "new": "poF es z y ≡ true →"
+ },
+ "why_wrong": "x and z need not be ordered",
+ "file": "m148/mutant.antt",
+ "check_module": "M148"
+}

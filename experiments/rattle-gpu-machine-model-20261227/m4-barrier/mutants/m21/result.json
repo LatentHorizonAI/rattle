@@ -1,0 +1,16 @@
+{
+  "id": "m21",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "barrier separation claimed with exited threads counted as arrived (xc = true); false",
+  "old": "    waiter_released g (ep_run n false n beh s (ep_init g)).bar \u2261 true \u2192\n    (u : \u2115) \u2192 u < n \u2192 ((ep_run n false n beh s (ep_init g)).acted u \u2261 true) \u00d7 (beh u \u2261 Arrives)",
+  "new": "    waiter_released g (ep_run n true n beh s (ep_init g)).bar \u2261 true \u2192\n    (u : \u2115) \u2192 u < n \u2192 ((ep_run n true n beh s (ep_init g)).acted u \u2261 true) \u00d7 (beh u \u2261 Arrives)",
+  "mutated_sha256": "021c80a61ab839deac1b161bdd1bc7cfe200aa6c96717e966ec1d3faaeff92ab",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m21/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m21/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.09,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:375:95: TypeMismatch: in `barrier_separation`: as printed, the two types first differ where one has `ltb` (expected), at the start, and the other has `waiter_released` (found)",
+  "verdict": "REJECTED"
+}

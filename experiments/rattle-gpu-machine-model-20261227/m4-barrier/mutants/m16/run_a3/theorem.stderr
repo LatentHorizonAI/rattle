@@ -1,0 +1,26 @@
+error: `gpu_mm_barrier_blocks` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m16/barrier.rt:65:1
+   |
+65 | pub extern "C" fn gpu_mm_barrier_blocks(kind: u32, arrived: u32, expected: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { kind : ℕ; arrived : ℕ; expected : ℕ; }
+      ranges : { kind : args.kind < (2 ^ 32); arrived : args.arrived < (2 ^ 32); expected : args.expected < (2 ^ 32); }
+      if-kind-ne0 : { is : ¬ (args.kind ≡ 0); }
+    goal returns-then-kind-ne0-clause-exact, line 68 : ⟦result ≡ b2n (blocks (kind_of kind) expected (arrived, 0))⟧ where kind = args.kind, arrived = args.arrived, expected = args.expected, result = 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_blocks-ensures-exact {𝓁} record {} known.this-call known.args.kind known.args.arrived known.args.expected 1`
+      -- at `Rattle.gpu_mm_barrier.specs.GpuBarrier.b2n (Rattle.gpu_mm_barrier.specs.GpuBarrier.blocks (Rattle.gpu_mm_barrier.specs.GpuBarrier.kind_of known.args.kind) known.args.expected (known.args.arrived, 0))`
+      -- = `0`, `known.args.kind` = `1`, `native.Bool.eqb known.args.kind 0` = `std.Bool.false`, `Rattle.gpu_mm_barrier.specs.GpuBarrier.kind_of known.args.kind`
+      -- = `Rattle.gpu_mm_barrier.specs.GpuBarrier.ArriveOnly`, `Rattle.gpu_mm_barrier.specs.GpuBarrier.blocks (Rattle.gpu_mm_barrier.specs.GpuBarrier.kind_of known.args.kind) known.args.expected (known.args.arrived, 0)`
+      -- = `std.Bool.false`, `known.args.expected` = `0`, `known.args.arrived` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_blocks-returns-then-kind-ne0-clause-exact-goal
+      pub gpu_mm_barrier_blocks-returns-then-kind-ne0-clause-exact {𝓁} : gpu_mm_barrier_blocks-returns-then-kind-ne0-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_blocks-returns-then-kind-ne0-clause-exact known = grind_qf
+
+found 1 error

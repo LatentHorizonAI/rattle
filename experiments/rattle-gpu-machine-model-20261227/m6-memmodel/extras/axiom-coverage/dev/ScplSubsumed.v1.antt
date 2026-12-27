@@ -1,0 +1,336 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- ScplSubsumed: in this all-morally-strong fragment SC per location follows from the two Causality axioms
+-- and Coherence, for every candidate execution whose rf gives each read exactly one source and whose co is
+-- total on the writes of each location and transitive (saneC and wfB; section 6 of the theory proves saneAll
+-- for the 15 catalogue tests, AxiomCoverage for its 3 tests, and wfB is part of every Allowed candidate).
+-- So dropping SC per location never changes a verdict of such a test (drop-scpl-allowed, drop-scpl-verdict).
+-- Review fix for m6-memmodel (agent cc-opus55-gpu-mm-f6, 2026-12-27); the theory is imported unchanged.
+--
+-- Proof: give each read the anchor "its rf source" and each write the anchor "itself" (ancOf). Along every
+-- edge a -> b of po-loc ∪ rf ∪ co ∪ fr either the anchor of a is co-before the anchor of b, or the two
+-- anchors are equal and the edge goes from a write to a read or along po from a read to a read (JRel).
+-- rf, co and fr edges do this by definition. A po-loc edge a -> b is in base causality (po is), and each way
+-- it could go backwards in co is excluded by an axiom: W->W by Coherence; W->R by irreflexive(causality;fr);
+-- R->W by "no read from a causally later write" or by Coherence on (rf;base); R->R by
+-- irreflexive(causality;fr) on (rf;base). JRel is transitive (co is), so every path satisfies it, and no
+-- cycle can: co is irreflexive, R and W are different kinds, and po is irreflexive.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List
+from std.Path use refl, ◌≡◌, sym, ap, ◌∙◌, subst
+from std.Logic use ◌⊎◌, inl, inr
+from native.Bool use ltb, eqb, ltb-eq-true_iff, eqb-eq-true_iff
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, or-e, or-il, not-i, not-e, impB, imp-e, allb, allb-e, anyb, anyb-e, anyb-i, lt-suc,
+    lt-split, zero-ne-one, Mat, mget, tab-e, tab-i, tab-rng, TC, tc1, tcs, Ev, Kind, kR, kW, kF, kN, kindR, kindW,
+    Test, evsOf, nE, ev, isR, isW, isAcc, inThr, sameThr, sameLoc, poF, polocF, rfF, coF, CausM, AxScPerLoc,
+    AxCausalityFr, AxCausalityRf, AxCoherence, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM, wfB, transB,
+    countb, xorB, isInit, isFsc, memP, saneC, saneAll, Allowed, opts, allProd-e, verdict, closedAll,
+    verdict-complete, verdict-sound
+from gpumodel.AxiomCoverage use AxSel, AllowedSel, dropSel, verdictSel, verdictSel-sound, verdictSel-complete, allowed-to-sel
+
+------------------------------------------------------------------------------------------------
+-- Small lemmas
+------------------------------------------------------------------------------------------------
+
+rw-kind : (k : Kind) → kindR k ≡ true → kindW k ≡ true → ⊥
+rw-kind kR hr hw = false≢true hw
+rw-kind kW hr hw = false≢true hr
+rw-kind kF hr hw = false≢true hr
+rw-kind kN hr hw = false≢true hr
+
+-- no event is both a read and a write
+rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isW es a ≡ true → ⊥
+rw-excl es a hr hw = rw-kind (ev es a).kind hr hw
+
+bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ false
+bool-false true h = absurd (h refl)
+bool-false false h = refl
+
+bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ y
+bool-ext true true f g = refl
+bool-ext true false f g = absurd (false≢true (f refl))
+bool-ext false true f g = absurd (false≢true (g refl))
+bool-ext false false f g = refl
+
+eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)
+eq-dec a b = ed (eqb a b) refl
+  where
+    ed : (x : Bool) → eqb a b ≡ x → (a ≡ b) ⊎ (a ≡ b → ⊥)
+    ed true e = inl ((eqb-eq-true_iff a b).0 e)
+    ed false e = inr (λ q. false≢true (sym e ∙ (eqb-eq-true_iff a b).1 q))
+
+xor-e : (x y : Bool) → xorB x y ≡ true → (x ≡ true) ⊎ (y ≡ true)
+xor-e true true h = absurd (false≢true h)
+xor-e true false h = inl refl
+xor-e false true h = inr refl
+xor-e false false h = absurd (false≢true h)
+
+le-one-plus : (x : ℕ) → 1 ≤ 1 + x
+le-one-plus x = omega
+
+le-plus-r : (x : ℕ) → 1 ≤ x → 1 ≤ 1 + x
+le-plus-r x h = omega
+
+le-zero-plus : (x : ℕ) → 1 ≤ x → 1 ≤ 0 + x
+le-zero-plus x h = omega
+
+from-zero-plus : (x : ℕ) → 0 + x ≡ 1 → x ≡ 1
+from-zero-plus x h = omega
+
+from-one-plus : (x : ℕ) → 1 + x ≡ 1 → x ≡ 0
+from-one-plus x h = omega
+
+not-pos-zero : (x : ℕ) → x ≡ 0 → 1 ≤ x → ⊥
+not-pos-zero x h l = absurd omega
+
+lt-tr : (p q r : ℕ) → p < q → q < r → p < r
+lt-tr p q r h1 h2 = omega
+
+lt-irr : (p : ℕ) → p < p → ⊥
+lt-irr p h = absurd omega
+
+-- counting: a true point gives a positive count; a count of 1 has exactly one true point
+countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < k → p z ≡ true → 1 ≤ countb k p
+countb-pos zero p z l e = absurd omega
+countb-pos (suc m) p z l e = elim (lt-split z m l) [ inl q ↦ cp1 (p m) (subst (λ w. p w ≡ true) q e) | inr q ↦ cp2 (p m) (countb-pos m p z q e) ]
+  where
+    cp1 : (b : Bool) → b ≡ true → 1 ≤ cond b 1 0 + countb m p
+    cp1 true h = le-one-plus (countb m p)
+    cp1 false h = absurd (false≢true h)
+    cp2 : (b : Bool) → 1 ≤ countb m p → 1 ≤ cond b 1 0 + countb m p
+    cp2 true h = le-plus-r (countb m p) h
+    cp2 false h = le-zero-plus (countb m p) h
+
+countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < k → p z ≡ true → ⊥
+countb-zero-e k p z h l e = not-pos-zero (countb k p) h (countb-pos k p z l e)
+
+countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ true)
+countb-one-ex zero p h = absurd (zero-ne-one h)
+countb-one-ex (suc m) p h = c1 (p m) refl h
+  where
+    up : (z : ℕ) × (z < m) × (p z ≡ true) → (z : ℕ) × (z < suc m) × (p z ≡ true)
+    up w = (w.0, lt-suc w.0 m w.1, w.2)
+    c1 : (b : Bool) → p m ≡ b → cond b 1 0 + countb m p ≡ 1 → (z : ℕ) × (z < suc m) × (p z ≡ true)
+    c1 true e h2 = (m, omega, e)
+    c1 false e h2 = up (countb-one-ex m p (from-zero-plus (countb m p) h2))
+
+countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y
+countb-one-uniq zero p h z y lz ly ez ey = absurd omega
+countb-one-uniq (suc m) p h z y lz ly ez ey = c2 (p m) refl h
+  where
+    c2 : (b : Bool) → p m ≡ b → cond b 1 0 + countb m p ≡ 1 → z ≡ y
+    c2 true e h2 = at-m z lz ez ∙ sym (at-m y ly ey)
+      where
+        h0 : countb m p ≡ 0
+        h0 = from-one-plus (countb m p) h2
+        at-m : (w : ℕ) → w < suc m → p w ≡ true → w ≡ m
+        at-m w lw ew = elim (lt-split w m lw) [ inl q ↦ q | inr q ↦ absurd (countb-zero-e m p w h0 q ew) ]
+    c2 false e h2 = countb-one-uniq m p (from-zero-plus (countb m p) h2) z y (below z lz ez) (below y ly ey) ez ey
+      where
+        below : (w : ℕ) → w < suc m → p w ≡ true → w < m
+        below w lw ew = elim (lt-split w m lw) [ inl q ↦ absurd (false≢true (sym e ∙ subst (λ v. p v ≡ true) q ew)) | inr q ↦ q ]
+
+-- program order is transitive and irreflexive
+po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es x z ≡ true
+po-trans es x y z h1 h2 = and-i (inThr es x) (inThr es z && (sameThr es x z && ltb (ev es x).pos (ev es z).pos)) i1 (and-i (inThr es z) (sameThr es x z && ltb (ev es x).pos (ev es z).pos) i2 (and-i (sameThr es x z) (ltb (ev es x).pos (ev es z).pos) st lt))
+  where
+    i1 : inThr es x ≡ true
+    i1 = and-l (inThr es x) (inThr es y && (sameThr es x y && ltb (ev es x).pos (ev es y).pos)) h1
+    t1 : (sameThr es x y && ltb (ev es x).pos (ev es y).pos) ≡ true
+    t1 = and-r (inThr es y) (sameThr es x y && ltb (ev es x).pos (ev es y).pos) (and-r (inThr es x) (inThr es y && (sameThr es x y && ltb (ev es x).pos (ev es y).pos)) h1)
+    i2 : inThr es z ≡ true
+    i2 = and-l (inThr es z) (sameThr es y z && ltb (ev es y).pos (ev es z).pos) (and-r (inThr es y) (inThr es z && (sameThr es y z && ltb (ev es y).pos (ev es z).pos)) h2)
+    t2 : (sameThr es y z && ltb (ev es y).pos (ev es z).pos) ≡ true
+    t2 = and-r (inThr es z) (sameThr es y z && ltb (ev es y).pos (ev es z).pos) (and-r (inThr es y) (inThr es z && (sameThr es y z && ltb (ev es y).pos (ev es z).pos)) h2)
+    st : sameThr es x z ≡ true
+    st = (eqb-eq-true_iff (ev es x).tid (ev es z).tid).1 ((eqb-eq-true_iff (ev es x).tid (ev es y).tid).0 (and-l (sameThr es x y) (ltb (ev es x).pos (ev es y).pos) t1) ∙ (eqb-eq-true_iff (ev es y).tid (ev es z).tid).0 (and-l (sameThr es y z) (ltb (ev es y).pos (ev es z).pos) t2))
+    lt : ltb (ev es x).pos (ev es z).pos ≡ true
+    lt = (ltb-eq-true_iff (ev es x).pos (ev es z).pos).1 (lt-tr (ev es x).pos (ev es y).pos (ev es z).pos ((ltb-eq-true_iff (ev es x).pos (ev es y).pos).0 (and-r (sameThr es x y) (ltb (ev es x).pos (ev es y).pos) t1)) ((ltb-eq-true_iff (ev es y).pos (ev es z).pos).0 (and-r (sameThr es y z) (ltb (ev es y).pos (ev es z).pos) t2)))
+
+po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ true → ⊥
+po-irr es x h = lt-irr (ev es x).pos ((ltb-eq-true_iff (ev es x).pos (ev es x).pos).0 (and-r (sameThr es x x) (ltb (ev es x).pos (ev es x).pos) (and-r (inThr es x) (sameThr es x x && ltb (ev es x).pos (ev es x).pos) (and-r (inThr es x) (inThr es x && (sameThr es x x && ltb (ev es x).pos (ev es x).pos)) h))))
+
+sl-e : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → (ev es x).loc ≡ (ev es y).loc
+sl-e es x y h = (eqb-eq-true_iff (ev es x).loc (ev es y).loc).0 h
+
+sl-i : (es : List Ev) (x y : ℕ) → (ev es x).loc ≡ (ev es y).loc → sameLoc es x y ≡ true
+sl-i es x y q = (eqb-eq-true_iff (ev es x).loc (ev es y).loc).1 q
+
+-- induction along a transitive closure, for any relation J that contains the steps and composes
+tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b
+tc-inv r J e t (tc1 {a = x} {b = y} h) = e x y h
+tc-inv r J e t (tcs {a = x} {b = y} {d = w} p h) = t x y w (tc-inv r J e t p) (e y w h)
+
+------------------------------------------------------------------------------------------------
+-- Anchors and the invariant
+------------------------------------------------------------------------------------------------
+
+-- the largest w < k with rf w r (0 if none); with exactly one source it is that source
+abbrev pub srcIx : Mat → ℕ → ℕ → ℕ
+srcIx rfm r zero = 0
+srcIx rfm r (suc w) = cond (mget rfm w r) w (srcIx rfm r w)
+
+srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ s
+srcIx-is rfm r s zero u l e = absurd omega
+srcIx-is rfm r s (suc m) u l e = si (mget rfm m r) refl
+  where
+    below-s : mget rfm m r ≡ false → s < m
+    below-s q = elim (lt-split s m l) [ inl x ↦ absurd (false≢true (sym q ∙ subst (λ v. mget rfm v r ≡ true) x e)) | inr x ↦ x ]
+    si : (b : Bool) → mget rfm m r ≡ b → cond b m (srcIx rfm r m) ≡ s
+    si true q = u m q
+    si false q = srcIx-is rfm r s m u (below-s q) e
+
+-- the anchor of an event: the rf source of a read, the event itself otherwise
+abbrev pub ancOf : List Ev → Mat → ℕ → ℕ → ℕ
+ancOf es rfm n e = cond (isR es e) (srcIx rfm e n) e
+
+abbrev pub QRel : List Ev → ℕ → ℕ → Type 0
+QRel es x y = ((isW es x ≡ true) × (isR es y ≡ true)) ⊎ ((isR es x ≡ true) × (isR es y ≡ true) × (poF es x y ≡ true))
+
+-- the anchor moves forward in co, or stays (write to read, or po between reads)
+abbrev pub JRel : List Ev → Mat → Mat → ℕ → ℕ → ℕ → Type 0
+JRel es rfm cm n x y = (mget cm (ancOf es rfm n x) (ancOf es rfm n y) ≡ true) ⊎ ((ancOf es rfm n x ≡ ancOf es rfm n y) × QRel es x y)
+
+q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es x z
+q-trans es x y z (inl u) (inl v) = absurd (rw-excl es y u.1 v.0)
+q-trans es x y z (inl u) (inr v) = inl (u.0, v.1)
+q-trans es x y z (inr u) (inl v) = absurd (rw-excl es y u.1 v.0)
+q-trans es x y z (inr u) (inr v) = inr (u.0, v.1, po-trans es x y z u.2 v.2)
+
+q-irr : (es : List Ev) (x : ℕ) → QRel es x x → ⊥
+q-irr es x (inl u) = rw-excl es x u.1 u.0
+q-irr es x (inr u) = po-irr es x u.2
+
+j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z
+j-trans es rfm cm n ct x y z (inl u) (inl v) = inl (ct (ancOf es rfm n x) (ancOf es rfm n y) (ancOf es rfm n z) u v)
+j-trans es rfm cm n ct x y z (inl u) (inr v) = inl (subst (λ w. mget cm (ancOf es rfm n x) w ≡ true) v.0 u)
+j-trans es rfm cm n ct x y z (inr u) (inl v) = inl (subst (λ w. mget cm w (ancOf es rfm n z) ≡ true) (sym u.0) v)
+j-trans es rfm cm n ct x y z (inr u) (inr v) = inr (u.0 ∙ v.0, q-trans es x y z u.1 v.1)
+
+j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥
+j-irr es rfm cm n ci x (inl u) = ci (ancOf es rfm n x) u
+j-irr es rfm cm n ci x (inr u) = q-irr es x u.1
+
+------------------------------------------------------------------------------------------------
+-- The theorem
+------------------------------------------------------------------------------------------------
+
+-- Theorem: for a candidate with one rf source per read and co total per location (saneC) and transitive
+-- (wfB), Causality-fr, Causality-rf and Coherence imply SC per location.
+pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (scplM es c)
+scpl-subsumed es c hs hw hfr hrf hco a p = j-irr es rfm cm n co-irr a (tc-inv (mget (scplM es c)) (JRel es rfm cm n) edge (j-trans es rfm cm n co-trans) p)
+  where
+    n : ℕ
+    n = nE es
+    rfm : Mat
+    rfm = rfM es c
+    cm : Mat
+    cm = coM es c
+    frm : Mat
+    frm = frM es c
+    bm : Mat
+    bm = baseM es c
+    sm : Mat
+    sm = sM es c
+    A1 : Bool
+    A1 = allb n (λ r. impB (isR es r) (eqb (countb n (λ w. mget rfm w r)) 1))
+    A2 : Bool
+    A2 = allb n (λ x. allb n (λ y. impB (isW es x && (isW es y && (sameLoc es x y && not (eqb x y)))) (xorB (mget cm x y) (mget cm y x))))
+    A3 : Bool
+    A3 = allb n (λ x. allb n (λ y. impB (isInit es x && (isW es y && (sameLoc es x y && not (isInit es y)))) (mget cm x y)))
+    A45 : Bool
+    A45 = allb n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && not (eqb x y))) (xorB (mget sm x y) (mget sm y x)))) && allb n (λ x. not (mget cm x x) && not (mget sm x x))
+    sA1 : A1 ≡ true
+    sA1 = and-l A1 (A2 && (A3 && A45)) hs
+    sA2 : A2 ≡ true
+    sA2 = and-l A2 (A3 && A45) (and-r A1 (A2 && (A3 && A45)) hs)
+    T1 : Bool
+    T1 = allb n (λ x. allb n (λ y. allb n (λ z. impB (mget cm x y && mget cm y z) (mget cm x z))))
+    tr : T1 ≡ true
+    tr = and-l T1 (transB n sm) hw
+    one-src : (r : ℕ) → r < n → isR es r ≡ true → countb n (λ w. mget rfm w r) ≡ 1
+    one-src r lr hr = (eqb-eq-true_iff (countb n (λ w. mget rfm w r)) 1).0 (imp-e (isR es r) (eqb (countb n (λ w. mget rfm w r)) 1) (allb-e n (λ z. impB (isR es z) (eqb (countb n (λ w. mget rfm w z)) 1)) sA1 r lr) hr)
+    rf-rng : (w r : ℕ) → mget rfm w r ≡ true → (w < n) × (r < n)
+    rf-rng = tab-rng n (rfF es c)
+    rf-W : (w r : ℕ) → mget rfm w r ≡ true → isW es w ≡ true
+    rf-W w r h = and-l (isW es w) (isR es r && (sameLoc es w r && memP w r c)) (tab-e n (rfF es c) w r h).2
+    rf-R : (w r : ℕ) → mget rfm w r ≡ true → isR es r ≡ true
+    rf-R w r h = and-l (isR es r) (sameLoc es w r && memP w r c) (and-r (isW es w) (isR es r && (sameLoc es w r && memP w r c)) (tab-e n (rfF es c) w r h).2)
+    rf-loc : (w r : ℕ) → mget rfm w r ≡ true → sameLoc es w r ≡ true
+    rf-loc w r h = and-l (sameLoc es w r) (memP w r c) (and-r (isR es r) (sameLoc es w r && memP w r c) (and-r (isW es w) (isR es r && (sameLoc es w r && memP w r c)) (tab-e n (rfF es c) w r h).2))
+    src-ex : (r : ℕ) → r < n → isR es r ≡ true → (w : ℕ) × (w < n) × (mget rfm w r ≡ true)
+    src-ex r lr hr = countb-one-ex n (λ w. mget rfm w r) (one-src r lr hr)
+    src-uniq : (r w y : ℕ) → r < n → isR es r ≡ true → mget rfm w r ≡ true → mget rfm y r ≡ true → w ≡ y
+    src-uniq r w y lr hr h1 h2 = countb-one-uniq n (λ v. mget rfm v r) (one-src r lr hr) w y (rf-rng w r h1).0 (rf-rng y r h2).0 h1 h2
+    anc-R : (r w : ℕ) → r < n → isR es r ≡ true → mget rfm w r ≡ true → ancOf es rfm n r ≡ w
+    anc-R r w lr hr h = ap (λ x. cond x (srcIx rfm r n) r) hr ∙ srcIx-is rfm r w n (λ v hv. src-uniq r v w lr hr hv h) (rf-rng w r h).0 h
+    anc-W : (w : ℕ) → isW es w ≡ true → ancOf es rfm n w ≡ w
+    anc-W w hw2 = ap (λ x. cond x (srcIx rfm w n) w) (bool-false (isR es w) (λ hr. rw-excl es w hr hw2))
+    co-rng : (x y : ℕ) → mget cm x y ≡ true → (x < n) × (y < n)
+    co-rng = tab-rng n (coF es c)
+    coT : ℕ → ℕ → Bool
+    coT x y = (isInit es x && not (isInit es y)) || (not (isInit es x) && (not (isInit es y) && memP x y c))
+    co-W1 : (x y : ℕ) → mget cm x y ≡ true → isW es x ≡ true
+    co-W1 x y h = and-l (isW es x) (isW es y && (sameLoc es x y && (not (eqb x y) && coT x y))) (tab-e n (coF es c) x y h).2
+    co-W2 : (x y : ℕ) → mget cm x y ≡ true → isW es y ≡ true
+    co-W2 x y h = and-l (isW es y) (sameLoc es x y && (not (eqb x y) && coT x y)) (and-r (isW es x) (isW es y && (sameLoc es x y && (not (eqb x y) && coT x y))) (tab-e n (coF es c) x y h).2)
+    co-irr : (x : ℕ) → mget cm x x ≡ true → ⊥
+    co-irr x h = not-e (eqb x x) (and-l (not (eqb x x)) (coT x x) (and-r (sameLoc es x x) (not (eqb x x) && coT x x) (and-r (isW es x) (sameLoc es x x && (not (eqb x x) && coT x x)) (and-r (isW es x) (isW es x && (sameLoc es x x && (not (eqb x x) && coT x x))) (tab-e n (coF es c) x x h).2)))) ((eqb-eq-true_iff x x).1 refl)
+    co-trans : (x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true
+    co-trans x y z h1 h2 = imp-e (mget cm x y && mget cm y z) (mget cm x z) (allb-e n (λ d. impB (mget cm x y && mget cm y d) (mget cm x d)) (allb-e n (λ b2. allb n (λ d. impB (mget cm x b2 && mget cm b2 d) (mget cm x d))) (allb-e n (λ a2. allb n (λ b2. allb n (λ d. impB (mget cm a2 b2 && mget cm b2 d) (mget cm a2 d)))) tr x (co-rng x y h1).0) y (co-rng x y h1).1) z (co-rng y z h2).1) (and-i (mget cm x y) (mget cm y z) h1 h2)
+    co-anc : (x y u v : ℕ) → ancOf es rfm n x ≡ u → ancOf es rfm n y ≡ v → mget cm u v ≡ true → mget cm (ancOf es rfm n x) (ancOf es rfm n y) ≡ true
+    co-anc x y u v pu pv h = subst (λ w. mget cm w (ancOf es rfm n y) ≡ true) (sym pu) (subst (λ w. mget cm u w ≡ true) (sym pv) h)
+    tot : (u v : ℕ) → u < n → v < n → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v → ⊥) → (mget cm u v ≡ true) ⊎ (mget cm v u ≡ true)
+    tot u v lu lv wu wv sl ne = xor-e (mget cm u v) (mget cm v u) (imp-e (isW es u && (isW es v && (sameLoc es u v && not (eqb u v)))) (xorB (mget cm u v) (mget cm v u)) (allb-e n (λ y. impB (isW es u && (isW es y && (sameLoc es u y && not (eqb u y)))) (xorB (mget cm u y) (mget cm y u))) (allb-e n (λ x. allb n (λ y. impB (isW es x && (isW es y && (sameLoc es x y && not (eqb x y)))) (xorB (mget cm x y) (mget cm y x)))) sA2 u lu) v lv) (and-i (isW es u) (isW es v && (sameLoc es u v && not (eqb u v))) wu (and-i (isW es v) (sameLoc es u v && not (eqb u v)) wv (and-i (sameLoc es u v) (not (eqb u v)) sl (not-i (eqb u v) (λ e. ne ((eqb-eq-true_iff u v).0 e)))))))
+    tri : (u v : ℕ) → u < n → v < n → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v) ⊎ ((mget cm u v ≡ true) ⊎ (mget cm v u ≡ true))
+    tri u v lu lv wu wv sl = elim (eq-dec u v) [ inl q ↦ inl q | inr q ↦ inr (tot u v lu lv wu wv sl q) ]
+    po-base : (x y : ℕ) → poF es x y ≡ true → x < n → y < n → mget bm x y ≡ true
+    po-base x y h lx ly = tab-i n (λ a2 b2. mget (poM es) a2 b2 || mget (swM es c) a2 b2) x y lx ly (or-il (mget (poM es) x y) (mget (swM es c) x y) (tab-i n (poF es) x y lx ly h))
+    fr-i : (r w s : ℕ) → r < n → w < n → s < n → isR es r ≡ true → isW es w ≡ true → mget rfm s r ≡ true → mget cm s w ≡ true → mget frm r w ≡ true
+    fr-i r w s lr lw ls hr hw2 hrs hsw = tab-i n (λ x y. isR es x && (isW es y && anyb n (λ v. mget rfm v x && mget cm v y))) r w lr lw (and-i (isR es r) (isW es w && anyb n (λ v. mget rfm v r && mget cm v w)) hr (and-i (isW es w) (anyb n (λ v. mget rfm v r && mget cm v w)) hw2 (anyb-i n (λ v. mget rfm v r && mget cm v w) s ls (and-i (mget rfm s r) (mget cm s w) hrs hsw))))
+    e-rf : (x y : ℕ) → mget rfm x y ≡ true → JRel es rfm cm n x y
+    e-rf x y h = inr (anc-W x (rf-W x y h) ∙ sym (anc-R y x (rf-rng x y h).1 (rf-R x y h) h), inl (rf-W x y h, rf-R x y h))
+    e-co : (x y : ℕ) → mget cm x y ≡ true → JRel es rfm cm n x y
+    e-co x y h = inl (co-anc x y x y (anc-W x (co-W1 x y h)) (anc-W y (co-W2 x y h)) h)
+    e-fr3 : (x y : ℕ) → x < n → isR es x ≡ true → isW es y ≡ true → (v : ℕ) × (v < n) × ((mget rfm v x && mget cm v y) ≡ true) → JRel es rfm cm n x y
+    e-fr3 x y lx hR hW w = inl (co-anc x y w.0 y (anc-R x w.0 lx hR (and-l (mget rfm w.0 x) (mget cm w.0 y) w.2)) (anc-W y hW) (and-r (mget rfm w.0 x) (mget cm w.0 y) w.2))
+    e-fr2 : (x y : ℕ) → (x < n) × (y < n) × ((isR es x && (isW es y && anyb n (λ v. mget rfm v x && mget cm v y))) ≡ true) → JRel es rfm cm n x y
+    e-fr2 x y t = e-fr3 x y t.0 (and-l (isR es x) (isW es y && anyb n (λ v. mget rfm v x && mget cm v y)) t.2) (and-l (isW es y) (anyb n (λ v. mget rfm v x && mget cm v y)) (and-r (isR es x) (isW es y && anyb n (λ v. mget rfm v x && mget cm v y)) t.2)) (anyb-e n (λ v. mget rfm v x && mget cm v y) (and-r (isW es y) (anyb n (λ v. mget rfm v x && mget cm v y)) (and-r (isR es x) (isW es y && anyb n (λ v. mget rfm v x && mget cm v y)) t.2)))
+    e-fr : (x y : ℕ) → mget frm x y ≡ true → JRel es rfm cm n x y
+    e-fr x y h = e-fr2 x y (tab-e n (λ a2 b2. isR es a2 && (isW es b2 && anyb n (λ v. mget rfm v a2 && mget cm v b2))) x y h)
+    case-ww : (x y : ℕ) → x < n → y < n → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JRel es rfm cm n x y
+    case-ww x y lx ly hpo wx wy hsl = elim (tri x y lx ly wx wy hsl) [ inl q ↦ absurd (po-irr es x (subst (λ w. poF es x w ≡ true) (sym q) hpo)) | inr d ↦ elim d [ inl u ↦ inl (co-anc x y x y (anc-W x wx) (anc-W y wy) u) | inr u ↦ absurd (hco x y (inl (tc1 (po-base x y hpo lx ly))) u) ] ]
+    cwr : (x y : ℕ) → x < n → y < n → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → (s : ℕ) × (s < n) × (mget rfm s y ≡ true) → JRel es rfm cm n x y
+    cwr x y lx ly hpo wx ry hsl w = elim (tri x w.0 lx w.1 wx (rf-W w.0 y w.2) (sl-i es x w.0 (sl-e es x y hsl ∙ sym (sl-e es w.0 y (rf-loc w.0 y w.2))))) [ inl q ↦ inr (anc-W x wx ∙ q ∙ sym (anc-R y w.0 ly ry w.2), inl (wx, ry)) | inr d ↦ elim d [ inl u ↦ inl (co-anc x y x w.0 (anc-W x wx) (anc-R y w.0 ly ry w.2) u) | inr u ↦ absurd (hfr x y (inl (tc1 (po-base x y hpo lx ly))) (fr-i y x w.0 ly lx w.1 ry wx w.2 u)) ] ]
+    crw : (x y : ℕ) → x < n → y < n → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → (s : ℕ) × (s < n) × (mget rfm s x ≡ true) → JRel es rfm cm n x y
+    crw x y lx ly hpo rx wy hsl w = elim (tri w.0 y w.1 ly (rf-W w.0 x w.2) wy (sl-i es w.0 y (sl-e es w.0 x (rf-loc w.0 x w.2) ∙ sl-e es x y hsl))) [ inl q ↦ absurd (hrf x y (inl (tc1 (po-base x y hpo lx ly))) (subst (λ v. mget rfm v x ≡ true) q w.2)) | inr d ↦ elim d [ inl u ↦ inl (co-anc x y w.0 y (anc-R x w.0 lx rx w.2) (anc-W y wy) u) | inr u ↦ absurd (hco w.0 y (inr (x, w.2, tc1 (po-base x y hpo lx ly))) u) ] ]
+    crr : (x y : ℕ) → x < n → y < n → poF es x y ≡ true → isR es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → (s : ℕ) × (s < n) × (mget rfm s x ≡ true) → (s2 : ℕ) × (s2 < n) × (mget rfm s2 y ≡ true) → JRel es rfm cm n x y
+    crr x y lx ly hpo rx ry hsl w w2 = elim (tri w.0 w2.0 w.1 w2.1 (rf-W w.0 x w.2) (rf-W w2.0 y w2.2) (sl-i es w.0 w2.0 (sl-e es w.0 x (rf-loc w.0 x w.2) ∙ sl-e es x y hsl ∙ sym (sl-e es w2.0 y (rf-loc w2.0 y w2.2))))) [ inl q ↦ inr (anc-R x w.0 lx rx w.2 ∙ q ∙ sym (anc-R y w2.0 ly ry w2.2), inr (rx, ry, hpo)) | inr d ↦ elim d [ inl u ↦ inl (co-anc x y w.0 w2.0 (anc-R x w.0 lx rx w.2) (anc-R y w2.0 ly ry w2.2) u) | inr u ↦ absurd (hfr w.0 y (inr (x, w.2, tc1 (po-base x y hpo lx ly))) (fr-i y w.0 w2.0 ly w.1 w2.1 ry (rf-W w.0 x w.2) w2.2 u)) ] ]
+    el : (x y : ℕ) → x < n → y < n → poF es x y ≡ true → (isR es x ≡ true) ⊎ (isW es x ≡ true) → (isR es y ≡ true) ⊎ (isW es y ≡ true) → sameLoc es x y ≡ true → JRel es rfm cm n x y
+    el x y lx ly hpo (inr wx) (inr wy) hsl = case-ww x y lx ly hpo wx wy hsl
+    el x y lx ly hpo (inr wx) (inl ry) hsl = cwr x y lx ly hpo wx ry hsl (src-ex y ly ry)
+    el x y lx ly hpo (inl rx) (inr wy) hsl = crw x y lx ly hpo rx wy hsl (src-ex x lx rx)
+    el x y lx ly hpo (inl rx) (inl ry) hsl = crr x y lx ly hpo rx ry hsl (src-ex x lx rx) (src-ex y ly ry)
+    e-poloc2 : (x y : ℕ) → x < n → y < n → (poF es x y && (isAcc es x && (isAcc es y && sameLoc es x y))) ≡ true → JRel es rfm cm n x y
+    e-poloc2 x y lx ly pl = el x y lx ly (and-l (poF es x y) (isAcc es x && (isAcc es y && sameLoc es x y)) pl) (or-e (isR es x) (isW es x) (and-l (isAcc es x) (isAcc es y && sameLoc es x y) (and-r (poF es x y) (isAcc es x && (isAcc es y && sameLoc es x y)) pl))) (or-e (isR es y) (isW es y) (and-l (isAcc es y) (sameLoc es x y) (and-r (isAcc es x) (isAcc es y && sameLoc es x y) (and-r (poF es x y) (isAcc es x && (isAcc es y && sameLoc es x y)) pl)))) (and-r (isAcc es y) (sameLoc es x y) (and-r (isAcc es x) (isAcc es y && sameLoc es x y) (and-r (poF es x y) (isAcc es x && (isAcc es y && sameLoc es x y)) pl)))
+    e-poloc : (x y : ℕ) → x < n → y < n → mget (polocM es) x y ≡ true → JRel es rfm cm n x y
+    e-poloc x y lx ly h = e-poloc2 x y lx ly (tab-e n (polocF es) x y h).2
+    ed : (x y : ℕ) → (x < n) × (y < n) × ((mget (polocM es) x y || (mget rfm x y || (mget cm x y || mget frm x y))) ≡ true) → JRel es rfm cm n x y
+    ed x y t = elim (or-e (mget (polocM es) x y) (mget rfm x y || (mget cm x y || mget frm x y)) t.2) [ inl e1 ↦ e-poloc x y t.0 t.1 e1 | inr e1 ↦ elim (or-e (mget rfm x y) (mget cm x y || mget frm x y) e1) [ inl e2 ↦ e-rf x y e2 | inr e2 ↦ elim (or-e (mget cm x y) (mget frm x y) e2) [ inl e3 ↦ e-co x y e3 | inr e3 ↦ e-fr x y e3 ] ] ]
+    edge : (x y : ℕ) → mget (scplM es c) x y ≡ true → JRel es rfm cm n x y
+    edge x y h = ed x y (tab-e n (λ a2 b2. mget (polocM es) a2 b2 || (mget rfm a2 b2 || (mget cm a2 b2 || mget frm a2 b2))) x y h)
+
+-- Corollary: dropping SC per location changes no verdict of a test whose enumerated candidates are sane.
+pub drop-scpl-allowed : (t : Test) (k : ℕ) → saneAll t ≡ true → AllowedSel (dropSel 0) t k → Allowed t k
+drop-scpl-allowed t k hs a = (a.0, a.1, a.2, a.3, (ax0, x.1 refl, x.2 refl, x.3 refl, x.4 refl))
+  where
+    x : AxSel (dropSel 0) (evsOf t.prog) a.0
+    x = a.4
+    ax0 : AxScPerLoc (scplM (evsOf t.prog) a.0)
+    ax0 = scpl-subsumed (evsOf t.prog) a.0 (allProd-e (opts (evsOf t.prog)) (saneC (evsOf t.prog)) a.0 hs a.1) a.2 (x.1 refl) (x.2 refl) (x.3 refl)
+
+-- the computed verdict without SC per location equals the theory's computed verdict, for every sane test
+-- with the closure certificate (the 15 catalogue tests: P-sane and P-closed; the 3 tests of AxiomCoverage)
+pub drop-scpl-verdict : (t : Test) (k : ℕ) → saneAll t ≡ true → closedAll t ≡ true → verdictSel (dropSel 0) t k ≡ verdict t k
+drop-scpl-verdict t k hs hc = bool-ext (verdictSel (dropSel 0) t k) (verdict t k) (λ e. verdict-complete t k (drop-scpl-allowed t k hs (verdictSel-sound (dropSel 0) t k hc e))) (λ e. verdictSel-complete (dropSel 0) t k (allowed-to-sel (dropSel 0) t k (verdict-sound t k hc e)))

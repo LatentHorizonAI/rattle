@@ -1,0 +1,14 @@
+{
+ "id": "m139",
+ "module": "ScplSubsumed",
+ "theorem": "lt-tr",
+ "original_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → p < r",
+ "mutated_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → r < p",
+ "edit": {
+  "old": "→ p < r",
+  "new": "→ r < p"
+ },
+ "why_wrong": "0 < 1 < 2",
+ "file": "m139/mutant.antt",
+ "check_module": "M139"
+}

@@ -1,0 +1,18 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m03/antt/cache-fresh-1798334796223397276
+src/Lib.antt:483:26: NoProofFound: in `dec_inc_inverse`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `dec_new (inc_new m b) b ≡ m`, at `dec_new (inc_new m b) b` = `2`, `m` = `1`, `b` = `2`, `compare b m` = `gt`, `leb b m` = `false`, `inc_new m b` = `2`, `eqb (inc_new m b) 0` = `false`, `compare b (inc_new m b)` = `Prim.Native.Nat.eq`, `leb b (inc_new m b)` = `true`, `eqb (inc_new m b) 0 || leb b (inc_new m b)` = `true`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:483:33: NoProofFound: in `dec_inc_inverse`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `inc_new (dec_new m b) b ≡ m`, at `inc_new (dec_new m b) b` = `0`, `m` = `1`, `b` = `1`, `compare m 0` = `gt`, `eqb m 0` = `false`, `compare b m` = `Prim.Native.Nat.eq`, `leb b m` = `true`, `eqb m 0 || leb b m` = `true`, `dec_new m b` = `1`, `compare b (dec_new m b)` = `Prim.Native.Nat.eq`, `leb b (dec_new m b)` = `true`, `m - 1` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:515:44: NoProofFound: in `dec_full_range_is_wrapping_decrement`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `dec_new m 4294967295 ≡ add_new m 4294967295`, at `(m + 4294967295) % 4294967296` = `4294967294`, `dec_new m 4294967295` = `4294967295`, `m` = `4294967295`, `eqb m 0` = `false`, `leb 4294967295 m` = `true`, `eqb m 0 || leb 4294967295 m` = `true`, `m - 1` = `4294967294`, `(m + 4294967295) / 4294967296` = `1`
+  (to paste this, add: from Prim.Native.Nat use ◌/◌)
+src/Lib.antt:526:39: NoProofFound: in `dec_lemma`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `dec_new r b ≡ r - 1`, at `dec_new r b` = `1`, `r` = `1`, `b` = `1`, `compare r 0` = `gt`, `eqb r 0` = `false`, `compare b r` = `Prim.Native.Nat.eq`, `leb b r` = `true`, `eqb r 0 || leb b r` = `true`, `r - 1` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:530:5: DependsOnUnadmitted: 3 declarations that depend on `dec_lemma`, which was rejected, were not checked: dec_step_mod, dec_wraps (via dec_step_mod), dec_period (via dec_wraps)
+src/Lib.antt: 113 declaration(s) admitted, 6 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 113 declaration(s) admitted, 6 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1001 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 113 declaration(s) admitted, 6 not, in 9.35 s
+ANTT_CHECK_RC=1

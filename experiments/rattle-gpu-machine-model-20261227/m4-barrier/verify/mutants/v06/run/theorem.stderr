@@ -1,0 +1,30 @@
+error: `gpu_mm_barrier_pair_race` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v06/barrier.rt:77:1
+   |
+77 | pub extern "C" fn gpu_mm_barrier_pair_race(k0: u32, a0: u32, k1: u32, a1: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { k0 : ℕ; a0 : ℕ; k1 : ℕ; a1 : ℕ; }
+      ranges : { k0 : args.k0 < (2 ^ 32); a0 : args.a0 < (2 ^ 32); k1 : args.k1 < (2 ^ 32); a1 : args.a1 < (2 ^ 32); }
+      if-a0-a1 : { is : ¬ (args.a0 ≡ args.a1); }
+      -- no longer known: if-a0-a1
+      if-a0-a1 : { is : args.a0 ≡ args.a1; }
+      if-k0-eq1 : { is : args.k0 ≡ 1; }
+      if-k1-lt3 : { is : args.k1 < 3; }
+    goal returns-then-k1-lt3-clause-exact, line 81 : ⟦result ≡ b2n (pair_race k0 a0 k1 a1)⟧ where k0 = args.k0, a0 = args.a0, k1 = args.k1, a1 = args.a1, result = 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_pair_race-ensures-exact {𝓁} record {} known.this-call known.args.k0 known.args.a0 known.args.k1 known.args.a1 1`
+      -- at `Rattle.gpu_mm_barrier.specs.GpuBarrier.b2n (Rattle.gpu_mm_barrier.specs.GpuBarrier.pair_race known.args.k0 known.args.a0 known.args.k1 known.args.a1)` = `0`
+      -- `Prim.Native.Nat.compare known.args.a0 known.args.a1` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.a0 known.args.a1` = `std.Bool.true`, `known.args.k0` = `1`, `Prim.Native.Nat.compare known.args.k0 1` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.k0 1` = `std.Bool.true`, `known.args.k1` = `2`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.k1) 2`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.args.k1 2` = `std.Bool.false`, `std.Bool.◌&&◌ (native.Bool.eqb known.args.k0 1) (native.Bool.ltb known.args.k1 2)` = `std.Bool.false`
+      -- `Prim.Native.Nat.compare known.args.k1 1` = `Prim.Native.Nat.gt`, `native.Bool.eqb known.args.k1 1` = `std.Bool.false`, and 7 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_pair_race-returns-then-k1-lt3-clause-exact-goal
+      pub gpu_mm_barrier_pair_race-returns-then-k1-lt3-clause-exact {𝓁} : gpu_mm_barrier_pair_race-returns-then-k1-lt3-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_pair_race-returns-then-k1-lt3-clause-exact known = grind_qf
+
+found 1 error

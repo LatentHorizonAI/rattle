@@ -1,0 +1,14 @@
+{
+ "id": "m018",
+ "module": "AxiomCoverage",
+ "theorem": "sra-weak-verdict",
+ "original_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ false",
+ "mutated_statement": "pub sra-weak-verdict : verdict tSra 2 ≡ false",
+ "edit": {
+  "old": "verdict tSra 3 ≡ false",
+  "new": "verdict tSra 2 ≡ false"
+ },
+ "why_wrong": "code 2 is allowed (an SC code)",
+ "file": "m018/mutant.antt",
+ "check_module": "M018"
+}

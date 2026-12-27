@@ -1,0 +1,13 @@
+{
+  "id": "v03",
+  "breaks": "valid_count: positivity check dropped (accepts b = 0)",
+  "old": "    if b == 0 { return 0; }\n",
+  "new": "",
+  "mutated_rt_sha256": "0ae46d475c245187e36045143e175d59c33b1c99fe0ef3ca7c7569e9fedc538c",
+  "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v03/run --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.6,
+  "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

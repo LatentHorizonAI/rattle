@@ -1,0 +1,11 @@
+{
+ "id": "m06",
+ "target": "branch_cost_splits",
+ "what": "no shared branch issue: the whole-warp cost claimed equal to the two halves' costs, same omega proof",
+ "edits": [
+  [
+   "  cost (If e s t) active R + issue (taken_set active e R) + issue (not_taken_set active e R)\n  ≡ issue active + cost (If e s t) (taken_set active e R) R\n",
+   "  cost (If e s t) active R\n  ≡ cost (If e s t) (taken_set active e R) R\n"
+  ]
+ ]
+}

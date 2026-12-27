@@ -1,0 +1,20 @@
+T5v2 check: run 20261227T033917Z_t5v2_cuda_a36477304b98_736d23 backend=cuda profile=full -> PASS
+device: NVIDIA GeForce GTX 1650 sm=14  worker completed in 29.58 s
+  test  weak_code  weak_obs/instances  catalogue  interleaved_fraction  non_sc_observed  verdict_source
+    MP           1  3/3670016  allowed  0.22363  3  m6 oracle
+    MP+rel+acq   1  0/3670016  forbidden  0.87130  0  m6 oracle
+    MP+F.ar      1  0/3670016  forbidden  0.90261  0  m6 oracle
+    MP+F.sc      1  0/3670016  forbidden  0.90518  0  m6 oracle
+    SB           0  3/3670016  allowed  0.21869  3  m6 oracle
+    SB+F.sc      0  0/3670016  forbidden  0.87426  0  m6 oracle
+    SB+F.ar      0  0/3670016  allowed  0.87088  0  m6 oracle
+    LB           3  1/3670016  allowed  0.36734  1  m6 oracle
+    LB+acq+rel   3  0/3670016  forbidden  0.98596  0  m6 oracle
+    CoRR         1  0/3670016  forbidden  0.11538  0  m6 oracle
+    2+2W         3  0/3670016  allowed  0.23860  0  m6 oracle
+    IRIW         5  0/1835008  allowed  0.05001  0  m6 oracle
+    IRIW+F.sc    5  0/1835008  forbidden  0.26619  0  m6 oracle
+    WRC+rel+acq  3  0/2097152  forbidden  0.28361  0  m6 oracle
+    WRC          3  0/2097152  allowed  0.05224  0  m6 oracle
+  scope: One device, one driver, sampled executions: conformance evidence for the model, never a proof. Seeing no weak outcome does not show it is impossible; see interleaved_fraction for how often the roles actually raced.
+report: results/20261227T033917Z_t5v2_cuda_a36477304b98_736d23.check_report.json

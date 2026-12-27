@@ -1,0 +1,2 @@
+v08 REJECTED expected REJECTED 1 error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.width` = 31, `known.if-width-lt31.s` = 0, `known.args.mode` = 0, `known.if-mode-eq0.va
+k01 ACCEPTED expected ACCEPTED 0 

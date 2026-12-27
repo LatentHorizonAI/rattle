@@ -1,0 +1,14 @@
+{
+ "id": "m144",
+ "module": "ScplSubsumed",
+ "theorem": "po-shape-trans",
+ "original_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+ "mutated_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p3 p2))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+ "edit": {
+  "old": "(i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true",
+  "new": "(i2 && (i3 && (eqb t2 t3 && ltb p3 p2))) ≡ true"
+ },
+ "why_wrong": "p1 < p2, p3 < p2 does not order p1, p3",
+ "file": "m144/mutant.antt",
+ "check_module": "M144"
+}

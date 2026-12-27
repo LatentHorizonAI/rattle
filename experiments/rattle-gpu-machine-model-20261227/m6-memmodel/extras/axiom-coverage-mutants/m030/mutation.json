@@ -1,0 +1,14 @@
+{
+ "id": "m030",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-codes",
+ "original_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 0, 1 ] 4"
+ },
+ "why_wrong": "drops an allowed SC code",
+ "file": "m030/mutant.antt",
+ "check_module": "M030"
+}

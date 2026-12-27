@@ -1,0 +1,10 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m06/antt2/cache
+src/Lib.antt:410:51: NoProofFound: in `lane_bit_mask_of`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `ltb l 31 && p (0 + l) ≡ p l`, at `ltb l 31 && p (0 + l)` = `false`, `p l` = `true`, `l` = `31`, `compare (suc l) 31` = `gt`, `ltb l 31` = `false`, `p (0 + l)` = `true`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:419:5: DependsOnUnadmitted: 26 declarations that depend on `lane_bit_mask_of`, which was rejected, were not checked: mask_of_ext, mask_of_bits, taken_word_bit and 23 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 136 declaration(s) admitted, 27 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 136 declaration(s) admitted, 27 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 891 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 136 declaration(s) admitted, 27 not, in 4.91 s

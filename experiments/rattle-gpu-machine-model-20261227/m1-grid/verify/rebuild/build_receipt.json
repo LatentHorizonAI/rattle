@@ -1,0 +1,87 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_grid",
+  "upto": "verdict",
+  "status": "passed",
+  "started_at_unix": 1798338987.8381436,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/gpu_mm_grid.rt": "57a29273bb341421f7ee5093267fba2bbd7795c7ab2df6a6829818f1b511ef27"
+  },
+  "specs": {
+    "Lib.antt": "0998bf57d04e19741dd31cb7445809c5df61bdc689f9ee59377f0f9bcd1f4b1d",
+    "GpuGrid.antt": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+  },
+  "proofs": {
+    "Lib.antt": "d8270a939ebda57ed26efbd402383dfa6f05d09ff38f72745149570a16931ed2"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "bodies",
+      "returncode": 0,
+      "elapsed_s": 104.681,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "object",
+      "returncode": 0,
+      "elapsed_s": 0.296,
+      "stdout_tail": "",
+      "stderr_tail": "note: this code is specialized, so no theorem covers it\n"
+    },
+    {
+      "stage": "imports",
+      "returncode": 0,
+      "elapsed_s": 0.152,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "shared-image",
+      "returncode": 0,
+      "elapsed_s": 0.045,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "theorem",
+      "returncode": 0,
+      "elapsed_s": 11.623,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "typing",
+      "returncode": 0,
+      "elapsed_s": 12.816,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "verdict",
+      "returncode": 0,
+      "elapsed_s": 3.54,
+      "stdout_tail": "",
+      "stderr_tail": "_mm_grid_stride_iter(k: u64, p: u64) -> u64\n        ensures exact { result \u2261 cond (leb 1 p && ltb k 18446744073709551615) (stride_iter k p) 18446744073709551615 }\n    {\n        if p == 0 || k == 18446744073709551615 {\n            return 18446744073709551615;\n        }\n        k / p\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_stride_trips, as symbol `gpu_mm_grid_stride_trips`\n    // Its type is `fn(u64, u64, u64) -> u64`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_stride_trips(n: u64, p: u64, g: u64) -> u64\n        ensures exact { result \u2261 cond (leb 1 p && ltb n 18446744073709551615) (stride_trips n p g) 18446744073709551615 }\n    {\n        if p == 0 || n == 18446744073709551615 {\n            return 18446744073709551615;\n        }\n        if g >= n {\n            return 0;\n        }\n        let r: u64 = n - g;\n        if r % p == 0 { r / p } else { r / p + 1 }\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_sm75_block_ok, as symbol `gpu_mm_grid_sm75_block_ok`\n    // Its type is `fn(u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_sm75_block_ok(ntx: u32, nty: u32, ntz: u32) -> u32\n        ensures exact { result \u2261 cond (sm75_block_ok ntx nty ntz) 1 0 }\n    {\n        if ntx < 1 || ntx > 1024 || nty < 1 || nty > 1024 || ntz < 1 || ntz > 64 {\n            return 0;\n        }\n        if (ntx as u64) * (nty as u64) * (ntz as u64) > 1024 {\n            return 0;\n        }\n        1\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_sm75_grid_ok, as symbol `gpu_mm_grid_sm75_grid_ok`\n    // Its type is `fn(u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_sm75_grid_ok(ncx: u32, ncy: u32, ncz: u32) -> u32\n        ensures exact { result \u2261 cond (sm75_grid_ok ncx ncy ncz) 1 0 }\n    {\n        if ncx < 1 || ncx > 2147483647 || ncy < 1 || ncy > 65535 || ncz < 1 || ncz > 65535 {\n            return 0;\n        }\n        1\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "finished_at_unix": 1798339121.496815,
+  "unproved_option_used": false,
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/rebuild/gpu_mm_grid_proved.so",
+  "library_sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+  "library_bytes": 136864,
+  "axioms_file_present": true,
+  "axioms_file_text": "this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold\n\nproved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport gpu_mm_grid::gpu_mm_grid_thread_linear, as symbol `gpu_mm_grid_thread_linear`\n    // Its type is `fn(u32, u32, u32, u32, u32, u32) -> u64`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_thread_linear(tx: u32, ty: u32, tz: u32, ntx: u32, nty: u32, ntz: u32) -> u64\n        ensures exact {\n            result \u2261 cond (ltb tx ntx && ltb ty nty && ltb tz ntz && leb (cta_threads ntx nty ntz) 18446744073709551615)\n                          (thread_linear tx ty tz ntx nty) 18446744073709551615\n        }\n    {\n        if tx >= ntx || ty >= nty || tz >= ntz {\n            return 18446744073709551615;\n        }\n        if (ntx as u64) * (nty as u64) > 18446744073709551615 / (ntz as u64) {\n            return 18446744073709551615;\n        }\n        (tx as u64) + (ntx as u64) * ((ty as u64) + (nty as u64) * (tz as u64))\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_cta_linear, as symbol `gpu_mm_grid_cta_linear`\n    // Its type is `fn(u32, u32, u32, u32, u32, u32) -> u64`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_cta_linear(cx: u32, cy: u32, cz: u32, ncx: u32, ncy: u32, ncz: u32) -> u64\n        ensures exact {\n            result \u2261 cond (ltb cx ncx && ltb cy ncy && ltb cz ncz && leb (grid_ctas ncx ncy ncz) 18446744073709551615)\n                          (cta_linear cx cy cz ncx ncy) 18446744073709551615\n        }\n    {\n        if cx >= ncx || cy >= ncy || cz >= ncz {\n            return 18446744073709551615;\n        }\n        if (ncx as u64) * (ncy as u64) > 18446744073709551615 / (ncz as u64) {\n            return 18446744073709551615;\n        }\n        (cx as u64) + (ncx as u64) * ((cy as u64) + (ncy as u64) * (cz as u64))\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_thread_x, as symbol `gpu_mm_grid_thread_x`\n    // Its type is `fn(u64, u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_thread_x(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32\n        ensures exact { result \u2261 cond (ltb t (cta_threads ntx nty ntz)) (thread_x t ntx) 4294967295 }\n    {\n        if ntx == 0 || nty == 0 {\n            return 4294967295;\n        }\n        if t / (ntx as u64) / (nty as u64) >= (ntz as u64) {\n            return 4294967295;\n        }\n        (t % (ntx as u64)) as u32\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_thread_y, as symbol `gpu_mm_grid_thread_y`\n    // Its type is `fn(u64, u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_thread_y(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32\n        ensures exact { result \u2261 cond (ltb t (cta_threads ntx nty ntz)) (thread_y t ntx nty) 4294967295 }\n    {\n        if ntx == 0 || nty == 0 {\n            return 4294967295;\n        }\n        if t / (ntx as u64) / (nty as u64) >= (ntz as u64) {\n            return 4294967295;\n        }\n        ((t / (ntx as u64)) % (nty as u64)) as u32\n    }\n\nexport gpu_mm_grid::gpu_mm_grid_thread_z, as symbol `gpu_mm_grid_thread_z`\n    // Its type is `fn(u64, u32, u32, u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn gpu_mm_grid_thread_z(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32\n        ensures exact { result \u2261 cond (ltb t (cta_threads ntx nty ntz)) (threa"
+}

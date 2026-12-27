@@ -1,0 +1,14 @@
+{
+ "id": "m153",
+ "module": "ScplSubsumed",
+ "theorem": "countb-zero-e",
+ "original_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < k → p z ≡ true → ⊥",
+ "mutated_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 1 → z < k → p z ≡ true → ⊥",
+ "edit": {
+  "old": "countb k p ≡ 0 →",
+  "new": "countb k p ≡ 1 →"
+ },
+ "why_wrong": "one true point",
+ "file": "m153/mutant.antt",
+ "check_module": "M153"
+}

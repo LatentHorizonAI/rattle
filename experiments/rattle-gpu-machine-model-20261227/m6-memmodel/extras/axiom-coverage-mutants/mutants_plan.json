@@ -1,0 +1,3256 @@
+{
+ "agent": "cc-opus55-gpu-mm-f6",
+ "total": 232,
+ "theorems": 116,
+ "missing_two": [],
+ "mutants": [
+  {
+   "id": "m001",
+   "module": "AxiomCoverage",
+   "theorem": "sel-all-iff",
+   "original_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+   "mutated_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel (dropSel 3) es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+   "edit": {
+    "old": "(AxSel allOn es c → Consistent es c)",
+    "new": "(AxSel (dropSel 3) es c → Consistent es c)"
+   },
+   "why_wrong": "the four axioms without Coherence do not give Consistent (S+rel+acq weak candidate)",
+   "file": "m001/mutant.antt",
+   "check_module": "M001"
+  },
+  {
+   "id": "m002",
+   "module": "AxiomCoverage",
+   "theorem": "sel-all-iff",
+   "original_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+   "mutated_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (AxSel (onlySel 3) es c → AxSel allOn es c)",
+   "edit": {
+    "old": "(Consistent es c → AxSel allOn es c)",
+    "new": "(AxSel (onlySel 3) es c → AxSel allOn es c)"
+   },
+   "why_wrong": "Coherence alone does not give all five axioms",
+   "file": "m002/mutant.antt",
+   "check_module": "M002"
+  },
+  {
+   "id": "m003",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel allOn es c",
+   "edit": {
+    "old": "→ AxSel s es c",
+    "new": "→ AxSel allOn es c"
+   },
+   "why_wrong": "the checker of a subset does not give every axiom",
+   "file": "m003/mutant.antt",
+   "check_module": "M003"
+  },
+  {
+   "id": "m004",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel (dropSel 0) es c ≡ true → AxSel s es c",
+   "edit": {
+    "old": "judgeSel s es c ≡ true →",
+    "new": "judgeSel (dropSel 0) es c ≡ true →"
+   },
+   "why_wrong": "the checker without SC per location does not give AxSel s when s keeps it (a cyclic po-loc candidate)",
+   "file": "m004/mutant.antt",
+   "check_module": "M004"
+  },
+  {
+   "id": "m005",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel allOn es c ≡ true",
+   "edit": {
+    "old": "→ judgeSel s es c ≡ true",
+    "new": "→ judgeSel allOn es c ≡ true"
+   },
+   "why_wrong": "AxSel of a subset does not make the full checker pass",
+   "file": "m005/mutant.antt",
+   "check_module": "M005"
+  },
+  {
+   "id": "m006",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel (dropSel 3) es c → judgeSel s es c ≡ true",
+   "edit": {
+    "old": "AxSel s es c →",
+    "new": "AxSel (dropSel 3) es c →"
+   },
+   "why_wrong": "four axioms without Coherence do not make every checker pass",
+   "file": "m006/mutant.antt",
+   "check_module": "M006"
+  },
+  {
+   "id": "m007",
+   "module": "AxiomCoverage",
+   "theorem": "verdictSel-complete",
+   "original_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel s p o k ≡ true",
+   "mutated_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel allOn p o k ≡ true",
+   "edit": {
+    "old": "→ verdictSel s p o k ≡ true",
+    "new": "→ verdictSel allOn p o k ≡ true"
+   },
+   "why_wrong": "allowed by a subset is not allowed by all axioms (S+rel+acq code 3)",
+   "file": "m007/mutant.antt",
+   "check_module": "M007"
+  },
+  {
+   "id": "m008",
+   "module": "AxiomCoverage",
+   "theorem": "verdictSel-complete",
+   "original_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel s p o k ≡ true",
+   "mutated_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdict (mkT p o) k ≡ true",
+   "edit": {
+    "old": "→ verdictSel s p o k ≡ true",
+    "new": "→ verdict (mkT p o) k ≡ true"
+   },
+   "why_wrong": "allowed by a subset is not the theory's verdict",
+   "file": "m008/mutant.antt",
+   "check_module": "M008"
+  },
+  {
+   "id": "m009",
+   "module": "AxiomCoverage",
+   "theorem": "verdictSel-sound",
+   "original_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k",
+   "mutated_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → Allowed (mkT p o) k",
+   "edit": {
+    "old": "→ AllowedSel s p o k",
+    "new": "→ Allowed (mkT p o) k"
+   },
+   "why_wrong": "a code computed allowed by a subset is not allowed by the full model",
+   "file": "m009/mutant.antt",
+   "check_module": "M009"
+  },
+  {
+   "id": "m010",
+   "module": "AxiomCoverage",
+   "theorem": "verdictSel-sound",
+   "original_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k",
+   "mutated_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel (dropSel 3) p o k ≡ true → AllowedSel s p o k",
+   "edit": {
+    "old": "verdictSel s p o k ≡ true →",
+    "new": "verdictSel (dropSel 3) p o k ≡ true →"
+   },
+   "why_wrong": "computed allowed without Coherence does not give AllowedSel s for s keeping Coherence",
+   "file": "m010/mutant.antt",
+   "check_module": "M010"
+  },
+  {
+   "id": "m011",
+   "module": "AxiomCoverage",
+   "theorem": "allowed-to-sel",
+   "original_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k",
+   "mutated_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → Allowed (mkT p o) k",
+   "edit": {
+    "old": "Allowed (mkT p o) k → AllowedSel s p o k",
+    "new": "AllowedSel s p o k → Allowed (mkT p o) k"
+   },
+   "why_wrong": "the converse is false (S+rel+acq code 3 with Coherence dropped)",
+   "file": "m011/mutant.antt",
+   "check_module": "M011"
+  },
+  {
+   "id": "m012",
+   "module": "AxiomCoverage",
+   "theorem": "allowed-to-sel",
+   "original_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k",
+   "mutated_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s (upProg p) o k",
+   "edit": {
+    "old": "→ AllowedSel s p o k",
+    "new": "→ AllowedSel s (upProg p) o k"
+   },
+   "why_wrong": "making every access acquire/release changes verdicts (MP code 1)",
+   "file": "m012/mutant.antt",
+   "check_module": "M012"
+  },
+  {
+   "id": "m013",
+   "module": "AxiomCoverage",
+   "theorem": "sra-codes",
+   "original_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "claims the weak code 3 allowed",
+   "file": "m013/mutant.antt",
+   "check_module": "M013"
+  },
+  {
+   "id": "m014",
+   "module": "AxiomCoverage",
+   "theorem": "sra-codes",
+   "original_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub sra-codes : codesMatch (allowedL tSra) [ 0, 1 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1 ] 4"
+   },
+   "why_wrong": "drops an allowed SC code",
+   "file": "m014/mutant.antt",
+   "check_module": "M014"
+  },
+  {
+   "id": "m015",
+   "module": "AxiomCoverage",
+   "theorem": "sra-closed",
+   "original_statement": "pub sra-closed : closedAll tSra ≡ true",
+   "mutated_statement": "pub sra-closed : closedAll tSra ≡ false",
+   "edit": {
+    "old": "closedAll tSra ≡ true",
+    "new": "closedAll tSra ≡ false"
+   },
+   "why_wrong": "the certificate holds",
+   "file": "m015/mutant.antt",
+   "check_module": "M015"
+  },
+  {
+   "id": "m016",
+   "module": "AxiomCoverage",
+   "theorem": "sra-closed",
+   "original_statement": "pub sra-closed : closedAll tSra ≡ true",
+   "mutated_statement": "pub sra-closed : allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ true",
+   "edit": {
+    "old": "closedAll tSra ≡ true",
+    "new": "allProd (opts (evsOf pSra)) (λ c. not (closedC (evsOf pSra) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is certified",
+   "file": "m016/mutant.antt",
+   "check_module": "M016"
+  },
+  {
+   "id": "m017",
+   "module": "AxiomCoverage",
+   "theorem": "sra-weak-verdict",
+   "original_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ false",
+   "mutated_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ true",
+   "edit": {
+    "old": "verdict tSra 3 ≡ false",
+    "new": "verdict tSra 3 ≡ true"
+   },
+   "why_wrong": "the weak code is forbidden",
+   "file": "m017/mutant.antt",
+   "check_module": "M017"
+  },
+  {
+   "id": "m018",
+   "module": "AxiomCoverage",
+   "theorem": "sra-weak-verdict",
+   "original_statement": "pub sra-weak-verdict : verdict tSra 3 ≡ false",
+   "mutated_statement": "pub sra-weak-verdict : verdict tSra 2 ≡ false",
+   "edit": {
+    "old": "verdict tSra 3 ≡ false",
+    "new": "verdict tSra 2 ≡ false"
+   },
+   "why_wrong": "code 2 is allowed (an SC code)",
+   "file": "m018/mutant.antt",
+   "check_module": "M018"
+  },
+  {
+   "id": "m019",
+   "module": "AxiomCoverage",
+   "theorem": "sra-weak-forbidden",
+   "original_statement": "pub sra-weak-forbidden : Allowed tSra 3 → ⊥",
+   "mutated_statement": "pub sra-weak-forbidden : Allowed tSra 2 → ⊥",
+   "edit": {
+    "old": "Allowed tSra 3 → ⊥",
+    "new": "Allowed tSra 2 → ⊥"
+   },
+   "why_wrong": "code 2 is allowed",
+   "file": "m019/mutant.antt",
+   "check_module": "M019"
+  },
+  {
+   "id": "m020",
+   "module": "AxiomCoverage",
+   "theorem": "sra-weak-forbidden",
+   "original_statement": "pub sra-weak-forbidden : Allowed tSra 3 → ⊥",
+   "mutated_statement": "pub sra-weak-forbidden : Allowed (mkT [ [ ST rlx 0 2, ST rlx 1 1 ], [ LD rlx 1, ST rlx 0 1 ] ] oSra) 3 → ⊥",
+   "edit": {
+    "old": "Allowed tSra 3 → ⊥",
+    "new": "Allowed (mkT [ [ ST rlx 0 2, ST rlx 1 1 ], [ LD rlx 1, ST rlx 0 1 ] ] oSra) 3 → ⊥"
+   },
+   "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+   "file": "m020/mutant.antt",
+   "check_module": "M020"
+  },
+  {
+   "id": "m021",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sc-set",
+   "original_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "no interleaving gives code 3",
+   "file": "m021/mutant.antt",
+   "check_module": "M021"
+  },
+  {
+   "id": "m022",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sc-set",
+   "original_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 1, 2 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 1, 2 ] 4"
+   },
+   "why_wrong": "drops an SC code",
+   "file": "m022/mutant.antt",
+   "check_module": "M022"
+  },
+  {
+   "id": "m023",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sc-allowed",
+   "original_statement": "pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k",
+   "mutated_statement": "pub sra-sc-allowed : (k : ℕ) → memN k [ 0, 1, 2, 3 ] ≡ true → Allowed tSra k",
+   "edit": {
+    "old": "memN k (scCodes tSra) ≡ true",
+    "new": "memN k [ 0, 1, 2, 3 ] ≡ true"
+   },
+   "why_wrong": "code 3 is not allowed",
+   "file": "m023/mutant.antt",
+   "check_module": "M023"
+  },
+  {
+   "id": "m024",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sc-allowed",
+   "original_statement": "pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k",
+   "mutated_statement": "pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ false → Allowed tSra k",
+   "edit": {
+    "old": "memN k (scCodes tSra) ≡ true",
+    "new": "memN k (scCodes tSra) ≡ false"
+   },
+   "why_wrong": "code 3 is not SC and not allowed",
+   "file": "m024/mutant.antt",
+   "check_module": "M024"
+  },
+  {
+   "id": "m025",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sane",
+   "original_statement": "pub sra-sane : saneAll tSra ≡ true",
+   "mutated_statement": "pub sra-sane : saneAll tSra ≡ false",
+   "edit": {
+    "old": "saneAll tSra ≡ true",
+    "new": "saneAll tSra ≡ false"
+   },
+   "why_wrong": "every candidate is sane",
+   "file": "m025/mutant.antt",
+   "check_module": "M025"
+  },
+  {
+   "id": "m026",
+   "module": "AxiomCoverage",
+   "theorem": "sra-sane",
+   "original_statement": "pub sra-sane : saneAll tSra ≡ true",
+   "mutated_statement": "pub sra-sane : allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ true",
+   "edit": {
+    "old": "saneAll tSra ≡ true",
+    "new": "allProd (opts (evsOf pSra)) (λ c. not (saneC (evsOf pSra) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is sane",
+   "file": "m026/mutant.antt",
+   "check_module": "M026"
+  },
+  {
+   "id": "m027",
+   "module": "AxiomCoverage",
+   "theorem": "sra-candidates",
+   "original_statement": "pub sra-candidates : nWF tSra ≡ 4",
+   "mutated_statement": "pub sra-candidates : nWF tSra ≡ 3",
+   "edit": {
+    "old": "nWF tSra ≡ 4",
+    "new": "nWF tSra ≡ 3"
+   },
+   "why_wrong": "off by one",
+   "file": "m027/mutant.antt",
+   "check_module": "M027"
+  },
+  {
+   "id": "m028",
+   "module": "AxiomCoverage",
+   "theorem": "sra-candidates",
+   "original_statement": "pub sra-candidates : nWF tSra ≡ 4",
+   "mutated_statement": "pub sra-candidates : nWF tSra ≡ 8",
+   "edit": {
+    "old": "nWF tSra ≡ 4",
+    "new": "nWF tSra ≡ 8"
+   },
+   "why_wrong": "wrong count",
+   "file": "m028/mutant.antt",
+   "check_module": "M028"
+  },
+  {
+   "id": "m029",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-codes",
+   "original_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "claims the weak code 3 allowed",
+   "file": "m029/mutant.antt",
+   "check_module": "M029"
+  },
+  {
+   "id": "m030",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-codes",
+   "original_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1 ] 4"
+   },
+   "why_wrong": "drops an allowed SC code",
+   "file": "m030/mutant.antt",
+   "check_module": "M030"
+  },
+  {
+   "id": "m031",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-closed",
+   "original_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ true",
+   "mutated_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ false",
+   "edit": {
+    "old": "closedAll tW2fsc ≡ true",
+    "new": "closedAll tW2fsc ≡ false"
+   },
+   "why_wrong": "the certificate holds",
+   "file": "m031/mutant.antt",
+   "check_module": "M031"
+  },
+  {
+   "id": "m032",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-closed",
+   "original_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ true",
+   "mutated_statement": "pub w2fsc-closed : allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ true",
+   "edit": {
+    "old": "closedAll tW2fsc ≡ true",
+    "new": "allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is certified",
+   "file": "m032/mutant.antt",
+   "check_module": "M032"
+  },
+  {
+   "id": "m033",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-weak-verdict",
+   "original_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ false",
+   "mutated_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ true",
+   "edit": {
+    "old": "verdict tW2fsc 3 ≡ false",
+    "new": "verdict tW2fsc 3 ≡ true"
+   },
+   "why_wrong": "the weak code is forbidden",
+   "file": "m033/mutant.antt",
+   "check_module": "M033"
+  },
+  {
+   "id": "m034",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-weak-verdict",
+   "original_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ false",
+   "mutated_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 0 ≡ false",
+   "edit": {
+    "old": "verdict tW2fsc 3 ≡ false",
+    "new": "verdict tW2fsc 0 ≡ false"
+   },
+   "why_wrong": "code 0 is allowed (an SC code)",
+   "file": "m034/mutant.antt",
+   "check_module": "M034"
+  },
+  {
+   "id": "m035",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-weak-forbidden",
+   "original_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 3 → ⊥",
+   "mutated_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 0 → ⊥",
+   "edit": {
+    "old": "Allowed tW2fsc 3 → ⊥",
+    "new": "Allowed tW2fsc 0 → ⊥"
+   },
+   "why_wrong": "code 0 is allowed",
+   "file": "m035/mutant.antt",
+   "check_module": "M035"
+  },
+  {
+   "id": "m036",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-weak-forbidden",
+   "original_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 3 → ⊥",
+   "mutated_statement": "pub w2fsc-weak-forbidden : Allowed t2p2W 3 → ⊥",
+   "edit": {
+    "old": "Allowed tW2fsc 3 → ⊥",
+    "new": "Allowed t2p2W 3 → ⊥"
+   },
+   "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+   "file": "m036/mutant.antt",
+   "check_module": "M036"
+  },
+  {
+   "id": "m037",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sc-set",
+   "original_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "no interleaving gives code 3",
+   "file": "m037/mutant.antt",
+   "check_module": "M037"
+  },
+  {
+   "id": "m038",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sc-set",
+   "original_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 2 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 2 ] 4"
+   },
+   "why_wrong": "drops an SC code",
+   "file": "m038/mutant.antt",
+   "check_module": "M038"
+  },
+  {
+   "id": "m039",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sc-allowed",
+   "original_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k",
+   "mutated_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k [ 0, 1, 2, 3 ] ≡ true → Allowed tW2fsc k",
+   "edit": {
+    "old": "memN k (scCodes tW2fsc) ≡ true",
+    "new": "memN k [ 0, 1, 2, 3 ] ≡ true"
+   },
+   "why_wrong": "code 3 is not allowed",
+   "file": "m039/mutant.antt",
+   "check_module": "M039"
+  },
+  {
+   "id": "m040",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sc-allowed",
+   "original_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k",
+   "mutated_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k (scCodes tW2fsc) ≡ false → Allowed tW2fsc k",
+   "edit": {
+    "old": "memN k (scCodes tW2fsc) ≡ true",
+    "new": "memN k (scCodes tW2fsc) ≡ false"
+   },
+   "why_wrong": "code 3 is not SC and not allowed",
+   "file": "m040/mutant.antt",
+   "check_module": "M040"
+  },
+  {
+   "id": "m041",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sane",
+   "original_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ true",
+   "mutated_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ false",
+   "edit": {
+    "old": "saneAll tW2fsc ≡ true",
+    "new": "saneAll tW2fsc ≡ false"
+   },
+   "why_wrong": "every candidate is sane",
+   "file": "m041/mutant.antt",
+   "check_module": "M041"
+  },
+  {
+   "id": "m042",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-sane",
+   "original_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ true",
+   "mutated_statement": "pub w2fsc-sane : allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ true",
+   "edit": {
+    "old": "saneAll tW2fsc ≡ true",
+    "new": "allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is sane",
+   "file": "m042/mutant.antt",
+   "check_module": "M042"
+  },
+  {
+   "id": "m043",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-candidates",
+   "original_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 8",
+   "mutated_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 7",
+   "edit": {
+    "old": "nWF tW2fsc ≡ 8",
+    "new": "nWF tW2fsc ≡ 7"
+   },
+   "why_wrong": "off by one",
+   "file": "m043/mutant.antt",
+   "check_module": "M043"
+  },
+  {
+   "id": "m044",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-candidates",
+   "original_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 8",
+   "mutated_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 4",
+   "edit": {
+    "old": "nWF tW2fsc ≡ 8",
+    "new": "nWF tW2fsc ≡ 4"
+   },
+   "why_wrong": "wrong count",
+   "file": "m044/mutant.antt",
+   "check_module": "M044"
+  },
+  {
+   "id": "m045",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-codes",
+   "original_statement": "pub rfsc-codes : codesMatch (allowedL tRfsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub rfsc-codes : codesMatch (allowedL tRfsc) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "claims the weak code 3 allowed",
+   "file": "m045/mutant.antt",
+   "check_module": "M045"
+  },
+  {
+   "id": "m046",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-codes",
+   "original_statement": "pub rfsc-codes : codesMatch (allowedL tRfsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub rfsc-codes : codesMatch (allowedL tRfsc) [ 0, 1 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1 ] 4"
+   },
+   "why_wrong": "drops an allowed SC code",
+   "file": "m046/mutant.antt",
+   "check_module": "M046"
+  },
+  {
+   "id": "m047",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-closed",
+   "original_statement": "pub rfsc-closed : closedAll tRfsc ≡ true",
+   "mutated_statement": "pub rfsc-closed : closedAll tRfsc ≡ false",
+   "edit": {
+    "old": "closedAll tRfsc ≡ true",
+    "new": "closedAll tRfsc ≡ false"
+   },
+   "why_wrong": "the certificate holds",
+   "file": "m047/mutant.antt",
+   "check_module": "M047"
+  },
+  {
+   "id": "m048",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-closed",
+   "original_statement": "pub rfsc-closed : closedAll tRfsc ≡ true",
+   "mutated_statement": "pub rfsc-closed : allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ true",
+   "edit": {
+    "old": "closedAll tRfsc ≡ true",
+    "new": "allProd (opts (evsOf pRfsc)) (λ c. not (closedC (evsOf pRfsc) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is certified",
+   "file": "m048/mutant.antt",
+   "check_module": "M048"
+  },
+  {
+   "id": "m049",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-weak-verdict",
+   "original_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ false",
+   "mutated_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ true",
+   "edit": {
+    "old": "verdict tRfsc 3 ≡ false",
+    "new": "verdict tRfsc 3 ≡ true"
+   },
+   "why_wrong": "the weak code is forbidden",
+   "file": "m049/mutant.antt",
+   "check_module": "M049"
+  },
+  {
+   "id": "m050",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-weak-verdict",
+   "original_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ false",
+   "mutated_statement": "pub rfsc-weak-verdict : verdict tRfsc 1 ≡ false",
+   "edit": {
+    "old": "verdict tRfsc 3 ≡ false",
+    "new": "verdict tRfsc 1 ≡ false"
+   },
+   "why_wrong": "code 1 is allowed (an SC code)",
+   "file": "m050/mutant.antt",
+   "check_module": "M050"
+  },
+  {
+   "id": "m051",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-weak-forbidden",
+   "original_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 3 → ⊥",
+   "mutated_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 1 → ⊥",
+   "edit": {
+    "old": "Allowed tRfsc 3 → ⊥",
+    "new": "Allowed tRfsc 1 → ⊥"
+   },
+   "why_wrong": "code 1 is allowed",
+   "file": "m051/mutant.antt",
+   "check_module": "M051"
+  },
+  {
+   "id": "m052",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-weak-forbidden",
+   "original_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 3 → ⊥",
+   "mutated_statement": "pub rfsc-weak-forbidden : Allowed (mkT [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ ST rlx 1 2, FN far, LD rlx 0 ] ] oRfsc) 3 → ⊥",
+   "edit": {
+    "old": "Allowed tRfsc 3 → ⊥",
+    "new": "Allowed (mkT [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ ST rlx 1 2, FN far, LD rlx 0 ] ] oRfsc) 3 → ⊥"
+   },
+   "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+   "file": "m052/mutant.antt",
+   "check_module": "M052"
+  },
+  {
+   "id": "m053",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sc-set",
+   "original_statement": "pub rfsc-sc-set : codesMatch (scCodes tRfsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub rfsc-sc-set : codesMatch (scCodes tRfsc) [ 0, 1, 2, 3 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1, 2, 3 ] 4"
+   },
+   "why_wrong": "no interleaving gives code 3",
+   "file": "m053/mutant.antt",
+   "check_module": "M053"
+  },
+  {
+   "id": "m054",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sc-set",
+   "original_statement": "pub rfsc-sc-set : codesMatch (scCodes tRfsc) [ 0, 1, 2 ] 4 ≡ true",
+   "mutated_statement": "pub rfsc-sc-set : codesMatch (scCodes tRfsc) [ 0, 1 ] 4 ≡ true",
+   "edit": {
+    "old": "[ 0, 1, 2 ] 4",
+    "new": "[ 0, 1 ] 4"
+   },
+   "why_wrong": "drops an SC code",
+   "file": "m054/mutant.antt",
+   "check_module": "M054"
+  },
+  {
+   "id": "m055",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sc-allowed",
+   "original_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k",
+   "mutated_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k [ 0, 1, 2, 3 ] ≡ true → Allowed tRfsc k",
+   "edit": {
+    "old": "memN k (scCodes tRfsc) ≡ true",
+    "new": "memN k [ 0, 1, 2, 3 ] ≡ true"
+   },
+   "why_wrong": "code 3 is not allowed",
+   "file": "m055/mutant.antt",
+   "check_module": "M055"
+  },
+  {
+   "id": "m056",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sc-allowed",
+   "original_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k",
+   "mutated_statement": "pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ false → Allowed tRfsc k",
+   "edit": {
+    "old": "memN k (scCodes tRfsc) ≡ true",
+    "new": "memN k (scCodes tRfsc) ≡ false"
+   },
+   "why_wrong": "code 3 is not SC and not allowed",
+   "file": "m056/mutant.antt",
+   "check_module": "M056"
+  },
+  {
+   "id": "m057",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sane",
+   "original_statement": "pub rfsc-sane : saneAll tRfsc ≡ true",
+   "mutated_statement": "pub rfsc-sane : saneAll tRfsc ≡ false",
+   "edit": {
+    "old": "saneAll tRfsc ≡ true",
+    "new": "saneAll tRfsc ≡ false"
+   },
+   "why_wrong": "every candidate is sane",
+   "file": "m057/mutant.antt",
+   "check_module": "M057"
+  },
+  {
+   "id": "m058",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-sane",
+   "original_statement": "pub rfsc-sane : saneAll tRfsc ≡ true",
+   "mutated_statement": "pub rfsc-sane : allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ true",
+   "edit": {
+    "old": "saneAll tRfsc ≡ true",
+    "new": "allProd (opts (evsOf pRfsc)) (λ c. not (saneC (evsOf pRfsc) c)) ≡ true"
+   },
+   "why_wrong": "claims no candidate is sane",
+   "file": "m058/mutant.antt",
+   "check_module": "M058"
+  },
+  {
+   "id": "m059",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-candidates",
+   "original_statement": "pub rfsc-candidates : nWF tRfsc ≡ 8",
+   "mutated_statement": "pub rfsc-candidates : nWF tRfsc ≡ 7",
+   "edit": {
+    "old": "nWF tRfsc ≡ 8",
+    "new": "nWF tRfsc ≡ 7"
+   },
+   "why_wrong": "off by one",
+   "file": "m059/mutant.antt",
+   "check_module": "M059"
+  },
+  {
+   "id": "m060",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-candidates",
+   "original_statement": "pub rfsc-candidates : nWF tRfsc ≡ 8",
+   "mutated_statement": "pub rfsc-candidates : nWF tRfsc ≡ 4",
+   "edit": {
+    "old": "nWF tRfsc ≡ 8",
+    "new": "nWF tRfsc ≡ 4"
+   },
+   "why_wrong": "wrong count",
+   "file": "m060/mutant.antt",
+   "check_module": "M060"
+  },
+  {
+   "id": "m061",
+   "module": "AxiomCoverage",
+   "theorem": "sra-drop-profile",
+   "original_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, true, false ]",
+   "mutated_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, false, false, true, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for a decisive axiom",
+   "file": "m061/mutant.antt",
+   "check_module": "M061"
+  },
+  {
+   "id": "m062",
+   "module": "AxiomCoverage",
+   "theorem": "sra-drop-profile",
+   "original_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, true, false ]",
+   "mutated_statement": "pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, true, false, true, false ]",
+   "edit": {
+    "old": "[ false, false, false, true, false ]",
+    "new": "[ false, true, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m062/mutant.antt",
+   "check_module": "M062"
+  },
+  {
+   "id": "m063",
+   "module": "AxiomCoverage",
+   "theorem": "sra-only-profile",
+   "original_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, false, true ]",
+   "mutated_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, true, true ]",
+   "edit": {
+    "old": "[ true, true, true, false, true ]",
+    "new": "[ true, true, true, true, true ]"
+   },
+   "why_wrong": "wrong entry for Coherence alone",
+   "file": "m063/mutant.antt",
+   "check_module": "M063"
+  },
+  {
+   "id": "m064",
+   "module": "AxiomCoverage",
+   "theorem": "sra-only-profile",
+   "original_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, false, true ]",
+   "mutated_statement": "pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, false, true, false, true ]",
+   "edit": {
+    "old": "[ true, true, true, false, true ]",
+    "new": "[ true, false, true, false, true ]"
+   },
+   "why_wrong": "wrong entry for another single axiom",
+   "file": "m064/mutant.antt",
+   "check_module": "M064"
+  },
+  {
+   "id": "m065",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-drop-profile",
+   "original_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, true, false ]",
+   "mutated_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, false, false, true, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for a decisive axiom",
+   "file": "m065/mutant.antt",
+   "check_module": "M065"
+  },
+  {
+   "id": "m066",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-drop-profile",
+   "original_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, true, false ]",
+   "mutated_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, true, true, false ]",
+   "edit": {
+    "old": "[ false, false, false, true, false ]",
+    "new": "[ false, false, true, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m066/mutant.antt",
+   "check_module": "M066"
+  },
+  {
+   "id": "m067",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-only-profile",
+   "original_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ true, true, true, false, true ]",
+   "mutated_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ true, true, true, true, true ]",
+   "edit": {
+    "old": "[ true, true, true, false, true ]",
+    "new": "[ true, true, true, true, true ]"
+   },
+   "why_wrong": "wrong entry for Coherence alone",
+   "file": "m067/mutant.antt",
+   "check_module": "M067"
+  },
+  {
+   "id": "m068",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-only-profile",
+   "original_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ true, true, true, false, true ]",
+   "mutated_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ false, true, true, false, true ]",
+   "edit": {
+    "old": "[ true, true, true, false, true ]",
+    "new": "[ false, true, true, false, true ]"
+   },
+   "why_wrong": "wrong entry for another single axiom",
+   "file": "m068/mutant.antt",
+   "check_module": "M068"
+  },
+  {
+   "id": "m069",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-drop-profile",
+   "original_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, true, false ]",
+   "mutated_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, false, false, true, false ]",
+   "edit": {
+    "old": "[ false, true, false, true, false ]",
+    "new": "[ false, false, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a decisive axiom",
+   "file": "m069/mutant.antt",
+   "check_module": "M069"
+  },
+  {
+   "id": "m070",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-drop-profile",
+   "original_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, true, false ]",
+   "mutated_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, true, false ]",
+    "new": "[ false, true, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m070/mutant.antt",
+   "check_module": "M070"
+  },
+  {
+   "id": "m071",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-only-profile",
+   "original_statement": "pub rfsc-only-profile : onlyProfile pRfsc oRfsc 3 ≡ [ true, true, true, true, true ]",
+   "mutated_statement": "pub rfsc-only-profile : onlyProfile pRfsc oRfsc 3 ≡ [ true, true, true, false, true ]",
+   "edit": {
+    "old": "[ true, true, true, true, true ]",
+    "new": "[ true, true, true, false, true ]"
+   },
+   "why_wrong": "wrong entry for Coherence alone",
+   "file": "m071/mutant.antt",
+   "check_module": "M071"
+  },
+  {
+   "id": "m072",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-only-profile",
+   "original_statement": "pub rfsc-only-profile : onlyProfile pRfsc oRfsc 3 ≡ [ true, true, true, true, true ]",
+   "mutated_statement": "pub rfsc-only-profile : onlyProfile pRfsc oRfsc 3 ≡ [ true, false, true, true, true ]",
+   "edit": {
+    "old": "[ true, true, true, true, true ]",
+    "new": "[ true, false, true, true, true ]"
+   },
+   "why_wrong": "wrong entry for another single axiom",
+   "file": "m072/mutant.antt",
+   "check_module": "M072"
+  },
+  {
+   "id": "m073",
+   "module": "AxiomCoverage",
+   "theorem": "sra-no-coherence-allows",
+   "original_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 3) pSra oSra 3",
+   "mutated_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 1) pSra oSra 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pSra oSra 3",
+    "new": "AllowedSel (dropSel 1) pSra oSra 3"
+   },
+   "why_wrong": "dropping Causality-fr keeps code 3 forbidden",
+   "file": "m073/mutant.antt",
+   "check_module": "M073"
+  },
+  {
+   "id": "m074",
+   "module": "AxiomCoverage",
+   "theorem": "sra-no-coherence-allows",
+   "original_statement": "pub sra-no-coherence-allows : AllowedSel (dropSel 3) pSra oSra 3",
+   "mutated_statement": "pub sra-no-coherence-allows : AllowedSel allOn pSra oSra 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pSra oSra 3",
+    "new": "AllowedSel allOn pSra oSra 3"
+   },
+   "why_wrong": "that model forbids code 3",
+   "file": "m074/mutant.antt",
+   "check_module": "M074"
+  },
+  {
+   "id": "m075",
+   "module": "AxiomCoverage",
+   "theorem": "sra-coherence-alone-forbids",
+   "original_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+   "mutated_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 1) pSra oSra 3 → ⊥",
+   "edit": {
+    "old": "AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+    "new": "AllowedSel (onlySel 1) pSra oSra 3 → ⊥"
+   },
+   "why_wrong": "Causality-fr alone allows code 3",
+   "file": "m075/mutant.antt",
+   "check_module": "M075"
+  },
+  {
+   "id": "m076",
+   "module": "AxiomCoverage",
+   "theorem": "sra-coherence-alone-forbids",
+   "original_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+   "mutated_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 2 → ⊥",
+   "edit": {
+    "old": "AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+    "new": "AllowedSel (onlySel 3) pSra oSra 2 → ⊥"
+   },
+   "why_wrong": "Coherence alone allows that code",
+   "file": "m076/mutant.antt",
+   "check_module": "M076"
+  },
+  {
+   "id": "m077",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-no-coherence-allows",
+   "original_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+   "mutated_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 1) pW2fsc oW2fsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+    "new": "AllowedSel (dropSel 1) pW2fsc oW2fsc 3"
+   },
+   "why_wrong": "dropping Causality-fr keeps code 3 forbidden",
+   "file": "m077/mutant.antt",
+   "check_module": "M077"
+  },
+  {
+   "id": "m078",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-no-coherence-allows",
+   "original_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+   "mutated_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 4) pW2fsc oW2fsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+    "new": "AllowedSel (dropSel 4) pW2fsc oW2fsc 3"
+   },
+   "why_wrong": "that model forbids code 3",
+   "file": "m078/mutant.antt",
+   "check_module": "M078"
+  },
+  {
+   "id": "m079",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-coherence-alone-forbids",
+   "original_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+   "mutated_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 1) pW2fsc oW2fsc 3 → ⊥",
+   "edit": {
+    "old": "AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+    "new": "AllowedSel (onlySel 1) pW2fsc oW2fsc 3 → ⊥"
+   },
+   "why_wrong": "Causality-fr alone allows code 3",
+   "file": "m079/mutant.antt",
+   "check_module": "M079"
+  },
+  {
+   "id": "m080",
+   "module": "AxiomCoverage",
+   "theorem": "w2fsc-coherence-alone-forbids",
+   "original_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+   "mutated_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 1 → ⊥",
+   "edit": {
+    "old": "AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+    "new": "AllowedSel (onlySel 3) pW2fsc oW2fsc 1 → ⊥"
+   },
+   "why_wrong": "Coherence alone allows that code",
+   "file": "m080/mutant.antt",
+   "check_module": "M080"
+  },
+  {
+   "id": "m081",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-no-coherence-allows",
+   "original_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 3) pRfsc oRfsc 3",
+   "mutated_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 0) pRfsc oRfsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pRfsc oRfsc 3",
+    "new": "AllowedSel (dropSel 0) pRfsc oRfsc 3"
+   },
+   "why_wrong": "dropping SC per location keeps code 3 forbidden",
+   "file": "m081/mutant.antt",
+   "check_module": "M081"
+  },
+  {
+   "id": "m082",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-no-coherence-allows",
+   "original_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 3) pRfsc oRfsc 3",
+   "mutated_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 4) pRfsc oRfsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 3) pRfsc oRfsc 3",
+    "new": "AllowedSel (dropSel 4) pRfsc oRfsc 3"
+   },
+   "why_wrong": "dropping Fence-SC keeps code 3 forbidden",
+   "file": "m082/mutant.antt",
+   "check_module": "M082"
+  },
+  {
+   "id": "m083",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-no-causality-fr-allows",
+   "original_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 1) pRfsc oRfsc 3",
+   "mutated_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 2) pRfsc oRfsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 1) pRfsc oRfsc 3",
+    "new": "AllowedSel (dropSel 2) pRfsc oRfsc 3"
+   },
+   "why_wrong": "dropping Causality-rf keeps code 3 forbidden",
+   "file": "m083/mutant.antt",
+   "check_module": "M083"
+  },
+  {
+   "id": "m084",
+   "module": "AxiomCoverage",
+   "theorem": "rfsc-no-causality-fr-allows",
+   "original_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 1) pRfsc oRfsc 3",
+   "mutated_statement": "pub rfsc-no-causality-fr-allows : AllowedSel allOn pRfsc oRfsc 3",
+   "edit": {
+    "old": "AllowedSel (dropSel 1) pRfsc oRfsc 3",
+    "new": "AllowedSel allOn pRfsc oRfsc 3"
+   },
+   "why_wrong": "the full model forbids code 3",
+   "file": "m084/mutant.antt",
+   "check_module": "M084"
+  },
+  {
+   "id": "m085",
+   "module": "AxiomCoverage",
+   "theorem": "sel-monotone",
+   "original_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ true",
+   "mutated_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ false",
+   "edit": {
+    "old": "→ verdictSel s p o k ≡ true",
+    "new": "→ verdictSel s p o k ≡ false"
+   },
+   "why_wrong": "monotonicity says true",
+   "file": "m085/mutant.antt",
+   "check_module": "M085"
+  },
+  {
+   "id": "m086",
+   "module": "AxiomCoverage",
+   "theorem": "sel-monotone",
+   "original_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ true",
+   "mutated_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdict (mkT p o) k ≡ true",
+   "edit": {
+    "old": "Allowed (mkT p o) k → verdictSel s p o k ≡ true",
+    "new": "AllowedSel s p o k → verdict (mkT p o) k ≡ true"
+   },
+   "why_wrong": "the converse is false",
+   "file": "m086/mutant.antt",
+   "check_module": "M086"
+  },
+  {
+   "id": "m087",
+   "module": "AxiomCoverage",
+   "theorem": "catalogue-programs",
+   "original_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+   "mutated_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPfar oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+   "edit": {
+    "old": "(tMPra ≡ mkT pMPra oMPra)",
+    "new": "(tMPra ≡ mkT pMPfar oMPra)"
+   },
+   "why_wrong": "MP+rel+acq has no fences",
+   "file": "m087/mutant.antt",
+   "check_module": "M087"
+  },
+  {
+   "id": "m088",
+   "module": "AxiomCoverage",
+   "theorem": "catalogue-programs",
+   "original_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+   "mutated_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oSBfsc) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+   "edit": {
+    "old": "(tLBar ≡ mkT pLBar oLBar)",
+    "new": "(tLBar ≡ mkT pLBar oSBfsc)"
+   },
+   "why_wrong": "LB+acq+rel observes positions 0, not 2",
+   "file": "m088/mutant.antt",
+   "check_module": "M088"
+  },
+  {
+   "id": "m089",
+   "module": "AxiomCoverage",
+   "theorem": "mp-rel-acq-drop-profile",
+   "original_statement": "pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m089/mutant.antt",
+   "check_module": "M089"
+  },
+  {
+   "id": "m090",
+   "module": "AxiomCoverage",
+   "theorem": "mp-rel-acq-drop-profile",
+   "original_statement": "pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, true, false, true, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m090/mutant.antt",
+   "check_module": "M090"
+  },
+  {
+   "id": "m091",
+   "module": "AxiomCoverage",
+   "theorem": "mp-far-drop-profile",
+   "original_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m091/mutant.antt",
+   "check_module": "M091"
+  },
+  {
+   "id": "m092",
+   "module": "AxiomCoverage",
+   "theorem": "mp-far-drop-profile",
+   "original_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, true, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m092/mutant.antt",
+   "check_module": "M092"
+  },
+  {
+   "id": "m093",
+   "module": "AxiomCoverage",
+   "theorem": "mp-fsc-drop-profile",
+   "original_statement": "pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m093/mutant.antt",
+   "check_module": "M093"
+  },
+  {
+   "id": "m094",
+   "module": "AxiomCoverage",
+   "theorem": "mp-fsc-drop-profile",
+   "original_statement": "pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, true, false, true, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m094/mutant.antt",
+   "check_module": "M094"
+  },
+  {
+   "id": "m095",
+   "module": "AxiomCoverage",
+   "theorem": "sb-fsc-drop-profile",
+   "original_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m095/mutant.antt",
+   "check_module": "M095"
+  },
+  {
+   "id": "m096",
+   "module": "AxiomCoverage",
+   "theorem": "sb-fsc-drop-profile",
+   "original_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, true ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, false, true ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m096/mutant.antt",
+   "check_module": "M096"
+  },
+  {
+   "id": "m097",
+   "module": "AxiomCoverage",
+   "theorem": "lb-acq-rel-drop-profile",
+   "original_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]",
+   "mutated_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, false, true, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m097/mutant.antt",
+   "check_module": "M097"
+  },
+  {
+   "id": "m098",
+   "module": "AxiomCoverage",
+   "theorem": "lb-acq-rel-drop-profile",
+   "original_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]",
+   "mutated_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, true, false ]",
+   "edit": {
+    "old": "[ false, false, true, false, false ]",
+    "new": "[ false, false, true, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m098/mutant.antt",
+   "check_module": "M098"
+  },
+  {
+   "id": "m099",
+   "module": "AxiomCoverage",
+   "theorem": "corr-drop-profile",
+   "original_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, false, false, false, false ]",
+   "mutated_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ true, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, false, false, false, false ]",
+    "new": "[ true, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m099/mutant.antt",
+   "check_module": "M099"
+  },
+  {
+   "id": "m100",
+   "module": "AxiomCoverage",
+   "theorem": "corr-drop-profile",
+   "original_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, false, false, false, false ]",
+   "mutated_statement": "pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, true, false, false, false ]",
+   "edit": {
+    "old": "[ false, false, false, false, false ]",
+    "new": "[ false, true, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m100/mutant.antt",
+   "check_module": "M100"
+  },
+  {
+   "id": "m101",
+   "module": "AxiomCoverage",
+   "theorem": "iriw-fsc-drop-profile",
+   "original_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m101/mutant.antt",
+   "check_module": "M101"
+  },
+  {
+   "id": "m102",
+   "module": "AxiomCoverage",
+   "theorem": "iriw-fsc-drop-profile",
+   "original_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, true ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, false, true ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m102/mutant.antt",
+   "check_module": "M102"
+  },
+  {
+   "id": "m103",
+   "module": "AxiomCoverage",
+   "theorem": "wrc-rel-acq-drop-profile",
+   "original_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, false, false, false, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, false, false, false, false ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m103/mutant.antt",
+   "check_module": "M103"
+  },
+  {
+   "id": "m104",
+   "module": "AxiomCoverage",
+   "theorem": "wrc-rel-acq-drop-profile",
+   "original_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, false, false ]",
+   "mutated_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, true, false ]",
+   "edit": {
+    "old": "[ false, true, false, false, false ]",
+    "new": "[ false, true, false, true, false ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m104/mutant.antt",
+   "check_module": "M104"
+  },
+  {
+   "id": "m105",
+   "module": "AxiomCoverage",
+   "theorem": "corr-only-profile",
+   "original_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]",
+   "mutated_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ true, false, true, true, true ]",
+   "edit": {
+    "old": "[ false, false, true, true, true ]",
+    "new": "[ true, false, true, true, true ]"
+   },
+   "why_wrong": "wrong entry for the decisive axiom",
+   "file": "m105/mutant.antt",
+   "check_module": "M105"
+  },
+  {
+   "id": "m106",
+   "module": "AxiomCoverage",
+   "theorem": "corr-only-profile",
+   "original_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]",
+   "mutated_statement": "pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, true, true, true, true ]",
+   "edit": {
+    "old": "[ false, false, true, true, true ]",
+    "new": "[ false, true, true, true, true ]"
+   },
+   "why_wrong": "wrong entry for a non-decisive axiom",
+   "file": "m106/mutant.antt",
+   "check_module": "M106"
+  },
+  {
+   "id": "m107",
+   "module": "ScplSubsumed",
+   "theorem": "rw-kind",
+   "original_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindW k ≡ true → ⊥",
+   "mutated_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindR k ≡ true → ⊥",
+   "edit": {
+    "old": "kindW k ≡ true → ⊥",
+    "new": "kindR k ≡ true → ⊥"
+   },
+   "why_wrong": "kR is a read",
+   "file": "m107/mutant.antt",
+   "check_module": "M107"
+  },
+  {
+   "id": "m108",
+   "module": "ScplSubsumed",
+   "theorem": "rw-kind",
+   "original_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindW k ≡ true → ⊥",
+   "mutated_statement": "pub rw-kind : (k : Kind) → kindR k ≡ false → kindW k ≡ false → ⊥",
+   "edit": {
+    "old": "kindR k ≡ true → kindW k ≡ true",
+    "new": "kindR k ≡ false → kindW k ≡ false"
+   },
+   "why_wrong": "kF is neither",
+   "file": "m108/mutant.antt",
+   "check_module": "M108"
+  },
+  {
+   "id": "m109",
+   "module": "ScplSubsumed",
+   "theorem": "rw-excl",
+   "original_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isW es a ≡ true → ⊥",
+   "mutated_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isR es a ≡ true → ⊥",
+   "edit": {
+    "old": "isW es a ≡ true → ⊥",
+    "new": "isR es a ≡ true → ⊥"
+   },
+   "why_wrong": "a read is a read",
+   "file": "m109/mutant.antt",
+   "check_module": "M109"
+  },
+  {
+   "id": "m110",
+   "module": "ScplSubsumed",
+   "theorem": "rw-excl",
+   "original_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isW es a ≡ true → ⊥",
+   "mutated_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ false → isW es a ≡ false → ⊥",
+   "edit": {
+    "old": "isR es a ≡ true → isW es a ≡ true",
+    "new": "isR es a ≡ false → isW es a ≡ false"
+   },
+   "why_wrong": "a fence is neither",
+   "file": "m110/mutant.antt",
+   "check_module": "M110"
+  },
+  {
+   "id": "m111",
+   "module": "ScplSubsumed",
+   "theorem": "bool-false",
+   "original_statement": "pub bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ false",
+   "mutated_statement": "pub bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ true",
+   "edit": {
+    "old": "→ b ≡ false",
+    "new": "→ b ≡ true"
+   },
+   "why_wrong": "b = false",
+   "file": "m111/mutant.antt",
+   "check_module": "M111"
+  },
+  {
+   "id": "m112",
+   "module": "ScplSubsumed",
+   "theorem": "bool-false",
+   "original_statement": "pub bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ false",
+   "mutated_statement": "pub bool-false : (b : Bool) → (b ≡ false → ⊥) → b ≡ false",
+   "edit": {
+    "old": "(b ≡ true → ⊥)",
+    "new": "(b ≡ false → ⊥)"
+   },
+   "why_wrong": "b = true",
+   "file": "m112/mutant.antt",
+   "check_module": "M112"
+  },
+  {
+   "id": "m113",
+   "module": "ScplSubsumed",
+   "theorem": "bool-ext",
+   "original_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ y",
+   "mutated_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ not y",
+   "edit": {
+    "old": "→ x ≡ y",
+    "new": "→ x ≡ not y"
+   },
+   "why_wrong": "x = y = true",
+   "file": "m113/mutant.antt",
+   "check_module": "M113"
+  },
+  {
+   "id": "m114",
+   "module": "ScplSubsumed",
+   "theorem": "bool-ext",
+   "original_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → x ≡ true) → x ≡ y",
+   "mutated_statement": "pub bool-ext : (x y : Bool) → (x ≡ true → y ≡ true) → (y ≡ true → y ≡ true) → x ≡ y",
+   "edit": {
+    "old": "(y ≡ true → x ≡ true)",
+    "new": "(y ≡ true → y ≡ true)"
+   },
+   "why_wrong": "x = false, y = true",
+   "file": "m114/mutant.antt",
+   "check_module": "M114"
+  },
+  {
+   "id": "m115",
+   "module": "ScplSubsumed",
+   "theorem": "eq-dec",
+   "original_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)",
+   "mutated_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ suc b)",
+   "edit": {
+    "old": "(a ≡ b) ⊎ (a ≡ b → ⊥)",
+    "new": "(a ≡ b) ⊎ (a ≡ suc b)"
+   },
+   "why_wrong": "a = 0, b = 5",
+   "file": "m115/mutant.antt",
+   "check_module": "M115"
+  },
+  {
+   "id": "m116",
+   "module": "ScplSubsumed",
+   "theorem": "eq-dec",
+   "original_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)",
+   "mutated_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) × (a ≡ b → ⊥)",
+   "edit": {
+    "old": "(a ≡ b) ⊎ (a ≡ b → ⊥)",
+    "new": "(a ≡ b) × (a ≡ b → ⊥)"
+   },
+   "why_wrong": "contradictory",
+   "file": "m116/mutant.antt",
+   "check_module": "M116"
+  },
+  {
+   "id": "m117",
+   "module": "ScplSubsumed",
+   "theorem": "xor-e",
+   "original_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ true → (x ≡ true) ⊎ (y ≡ true)",
+   "mutated_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ true → (x ≡ true) × (y ≡ true)",
+   "edit": {
+    "old": "(x ≡ true) ⊎ (y ≡ true)",
+    "new": "(x ≡ true) × (y ≡ true)"
+   },
+   "why_wrong": "x = true, y = false",
+   "file": "m117/mutant.antt",
+   "check_module": "M117"
+  },
+  {
+   "id": "m118",
+   "module": "ScplSubsumed",
+   "theorem": "xor-e",
+   "original_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ true → (x ≡ true) ⊎ (y ≡ true)",
+   "mutated_statement": "pub xor-e : (x y : Bool) → xorB x y ≡ false → (x ≡ true) ⊎ (y ≡ true)",
+   "edit": {
+    "old": "xorB x y ≡ true →",
+    "new": "xorB x y ≡ false →"
+   },
+   "why_wrong": "x = y = false",
+   "file": "m118/mutant.antt",
+   "check_module": "M118"
+  },
+  {
+   "id": "m119",
+   "module": "ScplSubsumed",
+   "theorem": "eqb-sym",
+   "original_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b a ≡ true",
+   "mutated_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b (suc a) ≡ true",
+   "edit": {
+    "old": "→ eqb b a ≡ true",
+    "new": "→ eqb b (suc a) ≡ true"
+   },
+   "why_wrong": "a = b",
+   "file": "m119/mutant.antt",
+   "check_module": "M119"
+  },
+  {
+   "id": "m120",
+   "module": "ScplSubsumed",
+   "theorem": "eqb-sym",
+   "original_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b a ≡ true",
+   "mutated_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ false → eqb b a ≡ true",
+   "edit": {
+    "old": "eqb a b ≡ true →",
+    "new": "eqb a b ≡ false →"
+   },
+   "why_wrong": "a = 0, b = 1",
+   "file": "m120/mutant.antt",
+   "check_module": "M120"
+  },
+  {
+   "id": "m121",
+   "module": "ScplSubsumed",
+   "theorem": "eqb-trans",
+   "original_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ true → eqb a d ≡ true",
+   "mutated_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ true → eqb a (suc d) ≡ true",
+   "edit": {
+    "old": "→ eqb a d ≡ true",
+    "new": "→ eqb a (suc d) ≡ true"
+   },
+   "why_wrong": "a = b = d",
+   "file": "m121/mutant.antt",
+   "check_module": "M121"
+  },
+  {
+   "id": "m122",
+   "module": "ScplSubsumed",
+   "theorem": "eqb-trans",
+   "original_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ true → eqb a d ≡ true",
+   "mutated_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ false → eqb a d ≡ true",
+   "edit": {
+    "old": "eqb b d ≡ true →",
+    "new": "eqb b d ≡ false →"
+   },
+   "why_wrong": "a = b = 0, d = 1",
+   "file": "m122/mutant.antt",
+   "check_module": "M122"
+  },
+  {
+   "id": "m123",
+   "module": "ScplSubsumed",
+   "theorem": "sl-sym",
+   "original_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → sameLoc es y x ≡ true",
+   "mutated_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → sameLoc es y x ≡ false",
+   "edit": {
+    "old": "→ sameLoc es y x ≡ true",
+    "new": "→ sameLoc es y x ≡ false"
+   },
+   "why_wrong": "same location",
+   "file": "m123/mutant.antt",
+   "check_module": "M123"
+  },
+  {
+   "id": "m124",
+   "module": "ScplSubsumed",
+   "theorem": "sl-sym",
+   "original_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → sameLoc es y x ≡ true",
+   "mutated_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ false → sameLoc es y x ≡ true",
+   "edit": {
+    "old": "sameLoc es x y ≡ true →",
+    "new": "sameLoc es x y ≡ false →"
+   },
+   "why_wrong": "different locations",
+   "file": "m124/mutant.antt",
+   "check_module": "M124"
+  },
+  {
+   "id": "m125",
+   "module": "ScplSubsumed",
+   "theorem": "sl-trans",
+   "original_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ true → sameLoc es x z ≡ true",
+   "mutated_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ true → sameLoc es x z ≡ false",
+   "edit": {
+    "old": "→ sameLoc es x z ≡ true",
+    "new": "→ sameLoc es x z ≡ false"
+   },
+   "why_wrong": "one location",
+   "file": "m125/mutant.antt",
+   "check_module": "M125"
+  },
+  {
+   "id": "m126",
+   "module": "ScplSubsumed",
+   "theorem": "sl-trans",
+   "original_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ true → sameLoc es x z ≡ true",
+   "mutated_statement": "pub sl-trans : (es : List Ev) (x y z : ℕ) → sameLoc es x y ≡ true → sameLoc es y z ≡ false → sameLoc es x z ≡ true",
+   "edit": {
+    "old": "sameLoc es y z ≡ true →",
+    "new": "sameLoc es y z ≡ false →"
+   },
+   "why_wrong": "x, y on one location, z on another",
+   "file": "m126/mutant.antt",
+   "check_module": "M126"
+  },
+  {
+   "id": "m127",
+   "module": "ScplSubsumed",
+   "theorem": "le-one-plus",
+   "original_statement": "pub le-one-plus : (x : ℕ) → 1 ≤ 1 + x",
+   "mutated_statement": "pub le-one-plus : (x : ℕ) → 2 ≤ 1 + x",
+   "edit": {
+    "old": "1 ≤ 1 + x",
+    "new": "2 ≤ 1 + x"
+   },
+   "why_wrong": "x = 0",
+   "file": "m127/mutant.antt",
+   "check_module": "M127"
+  },
+  {
+   "id": "m128",
+   "module": "ScplSubsumed",
+   "theorem": "le-one-plus",
+   "original_statement": "pub le-one-plus : (x : ℕ) → 1 ≤ 1 + x",
+   "mutated_statement": "pub le-one-plus : (x : ℕ) → 1 ≤ 0 + x",
+   "edit": {
+    "old": "1 ≤ 1 + x",
+    "new": "1 ≤ 0 + x"
+   },
+   "why_wrong": "x = 0",
+   "file": "m128/mutant.antt",
+   "check_module": "M128"
+  },
+  {
+   "id": "m129",
+   "module": "ScplSubsumed",
+   "theorem": "le-plus-r",
+   "original_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ x → 1 ≤ 1 + x",
+   "mutated_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ x → 3 ≤ 1 + x",
+   "edit": {
+    "old": "→ 1 ≤ 1 + x",
+    "new": "→ 3 ≤ 1 + x"
+   },
+   "why_wrong": "x = 1",
+   "file": "m129/mutant.antt",
+   "check_module": "M129"
+  },
+  {
+   "id": "m130",
+   "module": "ScplSubsumed",
+   "theorem": "le-plus-r",
+   "original_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ x → 1 ≤ 1 + x",
+   "mutated_statement": "pub le-plus-r : (x : ℕ) → 1 ≤ 1 + x → 1 ≤ x",
+   "edit": {
+    "old": "1 ≤ x → 1 ≤ 1 + x",
+    "new": "1 ≤ 1 + x → 1 ≤ x"
+   },
+   "why_wrong": "x = 0",
+   "file": "m130/mutant.antt",
+   "check_module": "M130"
+  },
+  {
+   "id": "m131",
+   "module": "ScplSubsumed",
+   "theorem": "le-zero-plus",
+   "original_statement": "pub le-zero-plus : (x : ℕ) → 1 ≤ x → 1 ≤ 0 + x",
+   "mutated_statement": "pub le-zero-plus : (x : ℕ) → 1 ≤ x → 2 ≤ 0 + x",
+   "edit": {
+    "old": "→ 1 ≤ 0 + x",
+    "new": "→ 2 ≤ 0 + x"
+   },
+   "why_wrong": "x = 1",
+   "file": "m131/mutant.antt",
+   "check_module": "M131"
+  },
+  {
+   "id": "m132",
+   "module": "ScplSubsumed",
+   "theorem": "le-zero-plus",
+   "original_statement": "pub le-zero-plus : (x : ℕ) → 1 ≤ x → 1 ≤ 0 + x",
+   "mutated_statement": "pub le-zero-plus : (x : ℕ) → 0 ≤ x → 1 ≤ 0 + x",
+   "edit": {
+    "old": "1 ≤ x → 1 ≤ 0 + x",
+    "new": "0 ≤ x → 1 ≤ 0 + x"
+   },
+   "why_wrong": "x = 0",
+   "file": "m132/mutant.antt",
+   "check_module": "M132"
+  },
+  {
+   "id": "m133",
+   "module": "ScplSubsumed",
+   "theorem": "from-zero-plus",
+   "original_statement": "pub from-zero-plus : (x : ℕ) → 0 + x ≡ 1 → x ≡ 1",
+   "mutated_statement": "pub from-zero-plus : (x : ℕ) → 0 + x ≡ 1 → x ≡ 0",
+   "edit": {
+    "old": "→ x ≡ 1",
+    "new": "→ x ≡ 0"
+   },
+   "why_wrong": "x = 1",
+   "file": "m133/mutant.antt",
+   "check_module": "M133"
+  },
+  {
+   "id": "m134",
+   "module": "ScplSubsumed",
+   "theorem": "from-zero-plus",
+   "original_statement": "pub from-zero-plus : (x : ℕ) → 0 + x ≡ 1 → x ≡ 1",
+   "mutated_statement": "pub from-zero-plus : (x : ℕ) → 0 + x ≡ 2 → x ≡ 1",
+   "edit": {
+    "old": "0 + x ≡ 1 →",
+    "new": "0 + x ≡ 2 →"
+   },
+   "why_wrong": "x = 2",
+   "file": "m134/mutant.antt",
+   "check_module": "M134"
+  },
+  {
+   "id": "m135",
+   "module": "ScplSubsumed",
+   "theorem": "from-one-plus",
+   "original_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 1 → x ≡ 0",
+   "mutated_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 1 → x ≡ 1",
+   "edit": {
+    "old": "→ x ≡ 0",
+    "new": "→ x ≡ 1"
+   },
+   "why_wrong": "x = 0",
+   "file": "m135/mutant.antt",
+   "check_module": "M135"
+  },
+  {
+   "id": "m136",
+   "module": "ScplSubsumed",
+   "theorem": "from-one-plus",
+   "original_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 1 → x ≡ 0",
+   "mutated_statement": "pub from-one-plus : (x : ℕ) → 1 + x ≡ 2 → x ≡ 0",
+   "edit": {
+    "old": "1 + x ≡ 1 →",
+    "new": "1 + x ≡ 2 →"
+   },
+   "why_wrong": "x = 1",
+   "file": "m136/mutant.antt",
+   "check_module": "M136"
+  },
+  {
+   "id": "m137",
+   "module": "ScplSubsumed",
+   "theorem": "not-pos-zero",
+   "original_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 0 → 1 ≤ x → ⊥",
+   "mutated_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 1 → 1 ≤ x → ⊥",
+   "edit": {
+    "old": "x ≡ 0 →",
+    "new": "x ≡ 1 →"
+   },
+   "why_wrong": "x = 1",
+   "file": "m137/mutant.antt",
+   "check_module": "M137"
+  },
+  {
+   "id": "m138",
+   "module": "ScplSubsumed",
+   "theorem": "not-pos-zero",
+   "original_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 0 → 1 ≤ x → ⊥",
+   "mutated_statement": "pub not-pos-zero : (x : ℕ) → x ≡ 0 → 0 ≤ x → ⊥",
+   "edit": {
+    "old": "1 ≤ x → ⊥",
+    "new": "0 ≤ x → ⊥"
+   },
+   "why_wrong": "x = 0",
+   "file": "m138/mutant.antt",
+   "check_module": "M138"
+  },
+  {
+   "id": "m139",
+   "module": "ScplSubsumed",
+   "theorem": "lt-tr",
+   "original_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → p < r",
+   "mutated_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → r < p",
+   "edit": {
+    "old": "→ p < r",
+    "new": "→ r < p"
+   },
+   "why_wrong": "0 < 1 < 2",
+   "file": "m139/mutant.antt",
+   "check_module": "M139"
+  },
+  {
+   "id": "m140",
+   "module": "ScplSubsumed",
+   "theorem": "lt-tr",
+   "original_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → p < r",
+   "mutated_statement": "pub lt-tr : (p q r : ℕ) → p < q → r < q → p < r",
+   "edit": {
+    "old": "q < r →",
+    "new": "r < q →"
+   },
+   "why_wrong": "p = 0, q = 2, r = 1 gives 0 < 1 true; p = 1, q = 2, r = 0 false",
+   "file": "m140/mutant.antt",
+   "check_module": "M140"
+  },
+  {
+   "id": "m141",
+   "module": "ScplSubsumed",
+   "theorem": "lt-irr",
+   "original_statement": "pub lt-irr : (p : ℕ) → p < p → ⊥",
+   "mutated_statement": "pub lt-irr : (p : ℕ) → p ≤ p → ⊥",
+   "edit": {
+    "old": "p < p → ⊥",
+    "new": "p ≤ p → ⊥"
+   },
+   "why_wrong": "p ≤ p holds",
+   "file": "m141/mutant.antt",
+   "check_module": "M141"
+  },
+  {
+   "id": "m142",
+   "module": "ScplSubsumed",
+   "theorem": "lt-irr",
+   "original_statement": "pub lt-irr : (p : ℕ) → p < p → ⊥",
+   "mutated_statement": "pub lt-irr : (p : ℕ) → p < suc p → ⊥",
+   "edit": {
+    "old": "p < p → ⊥",
+    "new": "p < suc p → ⊥"
+   },
+   "why_wrong": "p < suc p holds",
+   "file": "m142/mutant.antt",
+   "check_module": "M142"
+  },
+  {
+   "id": "m143",
+   "module": "ScplSubsumed",
+   "theorem": "po-shape-trans",
+   "original_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+   "mutated_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p3 p1))) ≡ true",
+   "edit": {
+    "old": "(i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+    "new": "(i1 && (i3 && (eqb t1 t3 && ltb p3 p1))) ≡ true"
+   },
+   "why_wrong": "positions increase",
+   "file": "m143/mutant.antt",
+   "check_module": "M143"
+  },
+  {
+   "id": "m144",
+   "module": "ScplSubsumed",
+   "theorem": "po-shape-trans",
+   "original_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+   "mutated_statement": "pub po-shape-trans : (i1 i2 i3 : Bool) (t1 t2 t3 p1 p2 p3 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p2))) ≡ true → (i2 && (i3 && (eqb t2 t3 && ltb p3 p2))) ≡ true → (i1 && (i3 && (eqb t1 t3 && ltb p1 p3))) ≡ true",
+   "edit": {
+    "old": "(i2 && (i3 && (eqb t2 t3 && ltb p2 p3))) ≡ true",
+    "new": "(i2 && (i3 && (eqb t2 t3 && ltb p3 p2))) ≡ true"
+   },
+   "why_wrong": "p1 < p2, p3 < p2 does not order p1, p3",
+   "file": "m144/mutant.antt",
+   "check_module": "M144"
+  },
+  {
+   "id": "m145",
+   "module": "ScplSubsumed",
+   "theorem": "po-shape-irr",
+   "original_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p1))) ≡ true → ⊥",
+   "mutated_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 (suc p1)))) ≡ true → ⊥",
+   "edit": {
+    "old": "ltb p1 p1",
+    "new": "ltb p1 (suc p1)"
+   },
+   "why_wrong": "the premise is satisfiable",
+   "file": "m145/mutant.antt",
+   "check_module": "M145"
+  },
+  {
+   "id": "m146",
+   "module": "ScplSubsumed",
+   "theorem": "po-shape-irr",
+   "original_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p1))) ≡ true → ⊥",
+   "mutated_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p1))) ≡ false → ⊥",
+   "edit": {
+    "old": "≡ true → ⊥",
+    "new": "≡ false → ⊥"
+   },
+   "why_wrong": "the premise is satisfiable",
+   "file": "m146/mutant.antt",
+   "check_module": "M146"
+  },
+  {
+   "id": "m147",
+   "module": "ScplSubsumed",
+   "theorem": "po-trans",
+   "original_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es x z ≡ true",
+   "mutated_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es z x ≡ true",
+   "edit": {
+    "old": "→ poF es x z ≡ true",
+    "new": "→ poF es z x ≡ true"
+   },
+   "why_wrong": "po is not symmetric",
+   "file": "m147/mutant.antt",
+   "check_module": "M147"
+  },
+  {
+   "id": "m148",
+   "module": "ScplSubsumed",
+   "theorem": "po-trans",
+   "original_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es y z ≡ true → poF es x z ≡ true",
+   "mutated_statement": "pub po-trans : (es : List Ev) (x y z : ℕ) → poF es x y ≡ true → poF es z y ≡ true → poF es x z ≡ true",
+   "edit": {
+    "old": "poF es y z ≡ true →",
+    "new": "poF es z y ≡ true →"
+   },
+   "why_wrong": "x and z need not be ordered",
+   "file": "m148/mutant.antt",
+   "check_module": "M148"
+  },
+  {
+   "id": "m149",
+   "module": "ScplSubsumed",
+   "theorem": "po-irr",
+   "original_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ true → ⊥",
+   "mutated_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ false → ⊥",
+   "edit": {
+    "old": "poF es x x ≡ true",
+    "new": "poF es x x ≡ false"
+   },
+   "why_wrong": "poF es x x is false, so the premise holds",
+   "file": "m149/mutant.antt",
+   "check_module": "M149"
+  },
+  {
+   "id": "m150",
+   "module": "ScplSubsumed",
+   "theorem": "po-irr",
+   "original_statement": "pub po-irr : (es : List Ev) (x : ℕ) → poF es x x ≡ true → ⊥",
+   "mutated_statement": "pub po-irr : (es : List Ev) (x : ℕ) → isAcc es x ≡ true → ⊥",
+   "edit": {
+    "old": "poF es x x ≡ true",
+    "new": "isAcc es x ≡ true"
+   },
+   "why_wrong": "accesses exist",
+   "file": "m150/mutant.antt",
+   "check_module": "M150"
+  },
+  {
+   "id": "m151",
+   "module": "ScplSubsumed",
+   "theorem": "countb-pos",
+   "original_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < k → p z ≡ true → 1 ≤ countb k p",
+   "mutated_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < k → p z ≡ true → 2 ≤ countb k p",
+   "edit": {
+    "old": "→ 1 ≤ countb k p",
+    "new": "→ 2 ≤ countb k p"
+   },
+   "why_wrong": "one true point",
+   "file": "m151/mutant.antt",
+   "check_module": "M151"
+  },
+  {
+   "id": "m152",
+   "module": "ScplSubsumed",
+   "theorem": "countb-pos",
+   "original_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < k → p z ≡ true → 1 ≤ countb k p",
+   "mutated_statement": "pub countb-pos : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → z < suc k → p z ≡ true → 1 ≤ countb k p",
+   "edit": {
+    "old": "z < k →",
+    "new": "z < suc k →"
+   },
+   "why_wrong": "z = k is not counted",
+   "file": "m152/mutant.antt",
+   "check_module": "M152"
+  },
+  {
+   "id": "m153",
+   "module": "ScplSubsumed",
+   "theorem": "countb-zero-e",
+   "original_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < k → p z ≡ true → ⊥",
+   "mutated_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 1 → z < k → p z ≡ true → ⊥",
+   "edit": {
+    "old": "countb k p ≡ 0 →",
+    "new": "countb k p ≡ 1 →"
+   },
+   "why_wrong": "one true point",
+   "file": "m153/mutant.antt",
+   "check_module": "M153"
+  },
+  {
+   "id": "m154",
+   "module": "ScplSubsumed",
+   "theorem": "countb-zero-e",
+   "original_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < k → p z ≡ true → ⊥",
+   "mutated_statement": "pub countb-zero-e : (k : ℕ) (p : ℕ → Bool) (z : ℕ) → countb k p ≡ 0 → z < suc k → p z ≡ true → ⊥",
+   "edit": {
+    "old": "z < k →",
+    "new": "z < suc k →"
+   },
+   "why_wrong": "z = k is not counted",
+   "file": "m154/mutant.antt",
+   "check_module": "M154"
+  },
+  {
+   "id": "m155",
+   "module": "ScplSubsumed",
+   "theorem": "countb-one-ex",
+   "original_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ true)",
+   "mutated_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 0 → (z : ℕ) × (z < k) × (p z ≡ true)",
+   "edit": {
+    "old": "countb k p ≡ 1 →",
+    "new": "countb k p ≡ 0 →"
+   },
+   "why_wrong": "k = 0",
+   "file": "m155/mutant.antt",
+   "check_module": "M155"
+  },
+  {
+   "id": "m156",
+   "module": "ScplSubsumed",
+   "theorem": "countb-one-ex",
+   "original_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ true)",
+   "mutated_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ false)",
+   "edit": {
+    "old": "(p z ≡ true)",
+    "new": "(p z ≡ false)"
+   },
+   "why_wrong": "p constantly true, k = 1",
+   "file": "m156/mutant.antt",
+   "check_module": "M156"
+  },
+  {
+   "id": "m157",
+   "module": "ScplSubsumed",
+   "theorem": "countb-one-uniq",
+   "original_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y",
+   "mutated_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 2 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y",
+   "edit": {
+    "old": "countb k p ≡ 1 →",
+    "new": "countb k p ≡ 2 →"
+   },
+   "why_wrong": "two true points",
+   "file": "m157/mutant.antt",
+   "check_module": "M157"
+  },
+  {
+   "id": "m158",
+   "module": "ScplSubsumed",
+   "theorem": "countb-one-uniq",
+   "original_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ true → z ≡ y",
+   "mutated_statement": "pub countb-one-uniq : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z y : ℕ) → z < k → y < k → p z ≡ true → p y ≡ false → z ≡ y",
+   "edit": {
+    "old": "p y ≡ true → z ≡ y",
+    "new": "p y ≡ false → z ≡ y"
+   },
+   "why_wrong": "y a false point",
+   "file": "m158/mutant.antt",
+   "check_module": "M158"
+  },
+  {
+   "id": "m159",
+   "module": "ScplSubsumed",
+   "theorem": "tc-inv",
+   "original_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+   "mutated_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J b a",
+   "edit": {
+    "old": "→ J a b",
+    "new": "→ J b a"
+   },
+   "why_wrong": "J = r, a non-symmetric step",
+   "file": "m159/mutant.antt",
+   "check_module": "M159"
+  },
+  {
+   "id": "m160",
+   "module": "ScplSubsumed",
+   "theorem": "tc-inv",
+   "original_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+   "mutated_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J y x) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+   "edit": {
+    "old": "((x y : ℕ) → r x y ≡ true → J x y)",
+    "new": "((x y : ℕ) → r x y ≡ true → J y x)"
+   },
+   "why_wrong": "steps reversed",
+   "file": "m160/mutant.antt",
+   "check_module": "M160"
+  },
+  {
+   "id": "m161",
+   "module": "ScplSubsumed",
+   "theorem": "srcIx-is",
+   "original_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ s",
+   "mutated_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ w) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ s",
+   "edit": {
+    "old": "→ w ≡ s)",
+    "new": "→ w ≡ w)"
+   },
+   "why_wrong": "two sources: srcIx gives the larger",
+   "file": "m161/mutant.antt",
+   "check_module": "M161"
+  },
+  {
+   "id": "m162",
+   "module": "ScplSubsumed",
+   "theorem": "srcIx-is",
+   "original_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ s",
+   "mutated_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ suc s",
+   "edit": {
+    "old": "→ srcIx rfm r k ≡ s",
+    "new": "→ srcIx rfm r k ≡ suc s"
+   },
+   "why_wrong": "off by one",
+   "file": "m162/mutant.antt",
+   "check_module": "M162"
+  },
+  {
+   "id": "m163",
+   "module": "ScplSubsumed",
+   "theorem": "q-trans",
+   "original_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es x z",
+   "mutated_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es z x",
+   "edit": {
+    "old": "→ QRel es x z",
+    "new": "→ QRel es z x"
+   },
+   "why_wrong": "write before read is not read before write",
+   "file": "m163/mutant.antt",
+   "check_module": "M163"
+  },
+  {
+   "id": "m164",
+   "module": "ScplSubsumed",
+   "theorem": "q-trans",
+   "original_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es x z",
+   "mutated_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es z y → QRel es x z",
+   "edit": {
+    "old": "QRel es y z →",
+    "new": "QRel es z y →"
+   },
+   "why_wrong": "x, z need not be related",
+   "file": "m164/mutant.antt",
+   "check_module": "M164"
+  },
+  {
+   "id": "m165",
+   "module": "ScplSubsumed",
+   "theorem": "q-irr",
+   "original_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es x x → ⊥",
+   "mutated_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es x (suc x) → ⊥",
+   "edit": {
+    "old": "QRel es x x",
+    "new": "QRel es x (suc x)"
+   },
+   "why_wrong": "a write followed by a read",
+   "file": "m165/mutant.antt",
+   "check_module": "M165"
+  },
+  {
+   "id": "m166",
+   "module": "ScplSubsumed",
+   "theorem": "q-irr",
+   "original_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es x x → ⊥",
+   "mutated_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es (suc x) x → ⊥",
+   "edit": {
+    "old": "QRel es x x → ⊥",
+    "new": "QRel es (suc x) x → ⊥"
+   },
+   "why_wrong": "a write followed by a read",
+   "file": "m166/mutant.antt",
+   "check_module": "M166"
+  },
+  {
+   "id": "m167",
+   "module": "ScplSubsumed",
+   "theorem": "j-trans",
+   "original_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+   "mutated_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n z x",
+   "edit": {
+    "old": "→ JRel es rfm cm n x z",
+    "new": "→ JRel es rfm cm n z x"
+   },
+   "why_wrong": "co is not symmetric",
+   "file": "m167/mutant.antt",
+   "check_module": "M167"
+  },
+  {
+   "id": "m168",
+   "module": "ScplSubsumed",
+   "theorem": "j-trans",
+   "original_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+   "mutated_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm z x ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+   "edit": {
+    "old": "→ mget cm x z ≡ true)",
+    "new": "→ mget cm z x ≡ true)"
+   },
+   "why_wrong": "a cyclic co (3-cycle) satisfies the new hypothesis",
+   "file": "m168/mutant.antt",
+   "check_module": "M168"
+  },
+  {
+   "id": "m169",
+   "module": "ScplSubsumed",
+   "theorem": "j-irr",
+   "original_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+   "mutated_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ false → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+   "edit": {
+    "old": "mget cm x x ≡ true → ⊥)",
+    "new": "mget cm x x ≡ false → ⊥)"
+   },
+   "why_wrong": "a reflexive cm satisfies the new hypothesis",
+   "file": "m169/mutant.antt",
+   "check_module": "M169"
+  },
+  {
+   "id": "m170",
+   "module": "ScplSubsumed",
+   "theorem": "j-irr",
+   "original_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+   "mutated_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x (suc x) → ⊥",
+   "edit": {
+    "old": "JRel es rfm cm n x x → ⊥",
+    "new": "JRel es rfm cm n x (suc x) → ⊥"
+   },
+   "why_wrong": "co x (suc x) can hold",
+   "file": "m170/mutant.antt",
+   "check_module": "M170"
+  },
+  {
+   "id": "m171",
+   "module": "ScplSubsumed",
+   "theorem": "rf-W",
+   "original_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es w ≡ true",
+   "mutated_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es r ≡ true",
+   "edit": {
+    "old": "→ isW es w ≡ true",
+    "new": "→ isW es r ≡ true"
+   },
+   "why_wrong": "r is a read",
+   "file": "m171/mutant.antt",
+   "check_module": "M171"
+  },
+  {
+   "id": "m172",
+   "module": "ScplSubsumed",
+   "theorem": "rf-W",
+   "original_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es w ≡ true",
+   "mutated_statement": "pub rf-W : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isR es w ≡ true",
+   "edit": {
+    "old": "→ isW es w ≡ true",
+    "new": "→ isR es w ≡ true"
+   },
+   "why_wrong": "w is a write",
+   "file": "m172/mutant.antt",
+   "check_module": "M172"
+  },
+  {
+   "id": "m173",
+   "module": "ScplSubsumed",
+   "theorem": "rf-R",
+   "original_statement": "pub rf-R : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isR es r ≡ true",
+   "mutated_statement": "pub rf-R : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isR es w ≡ true",
+   "edit": {
+    "old": "→ isR es r ≡ true",
+    "new": "→ isR es w ≡ true"
+   },
+   "why_wrong": "w is a write",
+   "file": "m173/mutant.antt",
+   "check_module": "M173"
+  },
+  {
+   "id": "m174",
+   "module": "ScplSubsumed",
+   "theorem": "rf-R",
+   "original_statement": "pub rf-R : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isR es r ≡ true",
+   "mutated_statement": "pub rf-R : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es r ≡ true",
+   "edit": {
+    "old": "→ isR es r ≡ true",
+    "new": "→ isW es r ≡ true"
+   },
+   "why_wrong": "r is a read",
+   "file": "m174/mutant.antt",
+   "check_module": "M174"
+  },
+  {
+   "id": "m175",
+   "module": "ScplSubsumed",
+   "theorem": "rf-loc",
+   "original_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → sameLoc es w r ≡ true",
+   "mutated_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → sameLoc es w r ≡ false",
+   "edit": {
+    "old": "→ sameLoc es w r ≡ true",
+    "new": "→ sameLoc es w r ≡ false"
+   },
+   "why_wrong": "same location",
+   "file": "m175/mutant.antt",
+   "check_module": "M175"
+  },
+  {
+   "id": "m176",
+   "module": "ScplSubsumed",
+   "theorem": "rf-loc",
+   "original_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → sameLoc es w r ≡ true",
+   "mutated_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → isW es r ≡ true",
+   "edit": {
+    "old": "→ sameLoc es w r ≡ true",
+    "new": "→ isW es r ≡ true"
+   },
+   "why_wrong": "r is a read",
+   "file": "m176/mutant.antt",
+   "check_module": "M176"
+  },
+  {
+   "id": "m177",
+   "module": "ScplSubsumed",
+   "theorem": "co-W1",
+   "original_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es x ≡ true",
+   "mutated_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isR es x ≡ true",
+   "edit": {
+    "old": "→ isW es x ≡ true",
+    "new": "→ isR es x ≡ true"
+   },
+   "why_wrong": "x is a write",
+   "file": "m177/mutant.antt",
+   "check_module": "M177"
+  },
+  {
+   "id": "m178",
+   "module": "ScplSubsumed",
+   "theorem": "co-W1",
+   "original_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es x ≡ true",
+   "mutated_statement": "pub co-W1 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isInit es x ≡ true",
+   "edit": {
+    "old": "→ isW es x ≡ true",
+    "new": "→ isInit es x ≡ true"
+   },
+   "why_wrong": "two thread writes can be ordered",
+   "file": "m178/mutant.antt",
+   "check_module": "M178"
+  },
+  {
+   "id": "m179",
+   "module": "ScplSubsumed",
+   "theorem": "co-W2",
+   "original_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es y ≡ true",
+   "mutated_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isR es y ≡ true",
+   "edit": {
+    "old": "→ isW es y ≡ true",
+    "new": "→ isR es y ≡ true"
+   },
+   "why_wrong": "y is a write",
+   "file": "m179/mutant.antt",
+   "check_module": "M179"
+  },
+  {
+   "id": "m180",
+   "module": "ScplSubsumed",
+   "theorem": "co-W2",
+   "original_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es y ≡ true",
+   "mutated_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isInit es y ≡ true",
+   "edit": {
+    "old": "→ isW es y ≡ true",
+    "new": "→ isInit es y ≡ true"
+   },
+   "why_wrong": "y is never an initial write",
+   "file": "m180/mutant.antt",
+   "check_module": "M180"
+  },
+  {
+   "id": "m181",
+   "module": "ScplSubsumed",
+   "theorem": "co-irr",
+   "original_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x x ≡ true → ⊥",
+   "mutated_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x x ≡ false → ⊥",
+   "edit": {
+    "old": "mget (coM es c) x x ≡ true → ⊥",
+    "new": "mget (coM es c) x x ≡ false → ⊥"
+   },
+   "why_wrong": "co x x is false",
+   "file": "m181/mutant.antt",
+   "check_module": "M181"
+  },
+  {
+   "id": "m182",
+   "module": "ScplSubsumed",
+   "theorem": "co-irr",
+   "original_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x x ≡ true → ⊥",
+   "mutated_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x (suc x) ≡ true → ⊥",
+   "edit": {
+    "old": "mget (coM es c) x x ≡ true → ⊥",
+    "new": "mget (coM es c) x (suc x) ≡ true → ⊥"
+   },
+   "why_wrong": "co x (suc x) can hold",
+   "file": "m182/mutant.antt",
+   "check_module": "M182"
+  },
+  {
+   "id": "m183",
+   "module": "ScplSubsumed",
+   "theorem": "co-trans",
+   "original_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+   "mutated_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) z x ≡ true",
+   "edit": {
+    "old": "→ mget (coM es c) x z ≡ true",
+    "new": "→ mget (coM es c) z x ≡ true"
+   },
+   "why_wrong": "co is not symmetric",
+   "file": "m183/mutant.antt",
+   "check_module": "M183"
+  },
+  {
+   "id": "m184",
+   "module": "ScplSubsumed",
+   "theorem": "co-trans",
+   "original_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+   "mutated_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+   "edit": {
+    "old": "wfB es c ≡ true →",
+    "new": "saneC es c ≡ true →"
+   },
+   "why_wrong": "a total but cyclic co is sane, not transitive",
+   "file": "m184/mutant.antt",
+   "check_module": "M184"
+  },
+  {
+   "id": "m185",
+   "module": "ScplSubsumed",
+   "theorem": "sane-1",
+   "original_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA1 es c ≡ true",
+   "mutated_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA1 es c ≡ false",
+   "edit": {
+    "old": "→ sA1 es c ≡ true",
+    "new": "→ sA1 es c ≡ false"
+   },
+   "why_wrong": "sane candidates exist",
+   "file": "m185/mutant.antt",
+   "check_module": "M185"
+  },
+  {
+   "id": "m186",
+   "module": "ScplSubsumed",
+   "theorem": "sane-1",
+   "original_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA1 es c ≡ true",
+   "mutated_statement": "pub sane-1 : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → sA1 es c ≡ true",
+   "edit": {
+    "old": "saneC es c ≡ true →",
+    "new": "wfB es c ≡ true →"
+   },
+   "why_wrong": "transitivity does not give one source per read",
+   "file": "m186/mutant.antt",
+   "check_module": "M186"
+  },
+  {
+   "id": "m187",
+   "module": "ScplSubsumed",
+   "theorem": "sane-2",
+   "original_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ true",
+   "mutated_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ false",
+   "edit": {
+    "old": "→ sA2 es c ≡ true",
+    "new": "→ sA2 es c ≡ false"
+   },
+   "why_wrong": "sane candidates exist",
+   "file": "m187/mutant.antt",
+   "check_module": "M187"
+  },
+  {
+   "id": "m188",
+   "module": "ScplSubsumed",
+   "theorem": "sane-2",
+   "original_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ true",
+   "mutated_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → sA2 es c ≡ true",
+   "edit": {
+    "old": "saneC es c ≡ true →",
+    "new": "wfB es c ≡ true →"
+   },
+   "why_wrong": "transitivity does not give totality",
+   "file": "m188/mutant.antt",
+   "check_module": "M188"
+  },
+  {
+   "id": "m189",
+   "module": "ScplSubsumed",
+   "theorem": "one-src",
+   "original_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 1",
+   "mutated_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 2",
+   "edit": {
+    "old": "w r) ≡ 1",
+    "new": "w r) ≡ 2"
+   },
+   "why_wrong": "one source",
+   "file": "m189/mutant.antt",
+   "check_module": "M189"
+  },
+  {
+   "id": "m190",
+   "module": "ScplSubsumed",
+   "theorem": "one-src",
+   "original_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 1",
+   "mutated_statement": "pub one-src : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isW es r ≡ true → countb (nE es) (λ w. mget (rfM es c) w r) ≡ 1",
+   "edit": {
+    "old": "isR es r ≡ true →",
+    "new": "isW es r ≡ true →"
+   },
+   "why_wrong": "a write has no source",
+   "file": "m190/mutant.antt",
+   "check_module": "M190"
+  },
+  {
+   "id": "m191",
+   "module": "ScplSubsumed",
+   "theorem": "src-ex",
+   "original_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+   "mutated_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) r w ≡ true)",
+   "edit": {
+    "old": "(mget (rfM es c) w r ≡ true)",
+    "new": "(mget (rfM es c) r w ≡ true)"
+   },
+   "why_wrong": "a read is no rf source",
+   "file": "m191/mutant.antt",
+   "check_module": "M191"
+  },
+  {
+   "id": "m192",
+   "module": "ScplSubsumed",
+   "theorem": "src-ex",
+   "original_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+   "mutated_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isW es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+   "edit": {
+    "old": "isR es r ≡ true →",
+    "new": "isW es r ≡ true →"
+   },
+   "why_wrong": "a write has no source",
+   "file": "m192/mutant.antt",
+   "check_module": "M192"
+  },
+  {
+   "id": "m193",
+   "module": "ScplSubsumed",
+   "theorem": "src-uniq",
+   "original_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ true → w ≡ y",
+   "mutated_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ true → w ≡ suc y",
+   "edit": {
+    "old": "→ w ≡ y",
+    "new": "→ w ≡ suc y"
+   },
+   "why_wrong": "w = y",
+   "file": "m193/mutant.antt",
+   "check_module": "M193"
+  },
+  {
+   "id": "m194",
+   "module": "ScplSubsumed",
+   "theorem": "src-uniq",
+   "original_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ true → w ≡ y",
+   "mutated_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ false → w ≡ y",
+   "edit": {
+    "old": "mget (rfM es c) y r ≡ true → w ≡ y",
+    "new": "mget (rfM es c) y r ≡ false → w ≡ y"
+   },
+   "why_wrong": "y a non-source",
+   "file": "m194/mutant.antt",
+   "check_module": "M194"
+  },
+  {
+   "id": "m195",
+   "module": "ScplSubsumed",
+   "theorem": "anc-R",
+   "original_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → ancC es c r ≡ w",
+   "mutated_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → ancC es c r ≡ r",
+   "edit": {
+    "old": "→ ancC es c r ≡ w",
+    "new": "→ ancC es c r ≡ r"
+   },
+   "why_wrong": "a read's anchor is its source",
+   "file": "m195/mutant.antt",
+   "check_module": "M195"
+  },
+  {
+   "id": "m196",
+   "module": "ScplSubsumed",
+   "theorem": "anc-R",
+   "original_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → ancC es c r ≡ w",
+   "mutated_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ false → ancC es c r ≡ w",
+   "edit": {
+    "old": "mget (rfM es c) w r ≡ true → ancC es c r ≡ w",
+    "new": "mget (rfM es c) w r ≡ false → ancC es c r ≡ w"
+   },
+   "why_wrong": "w a non-source",
+   "file": "m196/mutant.antt",
+   "check_module": "M196"
+  },
+  {
+   "id": "m197",
+   "module": "ScplSubsumed",
+   "theorem": "anc-W",
+   "original_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ w",
+   "mutated_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isR es w ≡ true → ancC es c w ≡ w",
+   "edit": {
+    "old": "isW es w ≡ true → ancC es c w ≡ w",
+    "new": "isR es w ≡ true → ancC es c w ≡ w"
+   },
+   "why_wrong": "a read's anchor is its source",
+   "file": "m197/mutant.antt",
+   "check_module": "M197"
+  },
+  {
+   "id": "m198",
+   "module": "ScplSubsumed",
+   "theorem": "anc-W",
+   "original_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ w",
+   "mutated_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ suc w",
+   "edit": {
+    "old": "→ ancC es c w ≡ w",
+    "new": "→ ancC es c w ≡ suc w"
+   },
+   "why_wrong": "off by one",
+   "file": "m198/mutant.antt",
+   "check_module": "M198"
+  },
+  {
+   "id": "m199",
+   "module": "ScplSubsumed",
+   "theorem": "tot",
+   "original_statement": "pub tot : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v → ⊥) → (mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true)",
+   "mutated_statement": "pub tot : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v → ⊥) → (mget (coM es c) u v ≡ true) × (mget (coM es c) v u ≡ true)",
+   "edit": {
+    "old": "(mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true)",
+    "new": "(mget (coM es c) u v ≡ true) × (mget (coM es c) v u ≡ true)"
+   },
+   "why_wrong": "co is antisymmetric",
+   "file": "m199/mutant.antt",
+   "check_module": "M199"
+  },
+  {
+   "id": "m200",
+   "module": "ScplSubsumed",
+   "theorem": "tot",
+   "original_statement": "pub tot : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v → ⊥) → (mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true)",
+   "mutated_statement": "pub tot : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ false → (u ≡ v → ⊥) → (mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true)",
+   "edit": {
+    "old": "sameLoc es u v ≡ true →",
+    "new": "sameLoc es u v ≡ false →"
+   },
+   "why_wrong": "co orders one location only",
+   "file": "m200/mutant.antt",
+   "check_module": "M200"
+  },
+  {
+   "id": "m201",
+   "module": "ScplSubsumed",
+   "theorem": "tri",
+   "original_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+   "mutated_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v) ⊎ (mget (coM es c) u v ≡ true)",
+   "edit": {
+    "old": "(u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+    "new": "(u ≡ v) ⊎ (mget (coM es c) u v ≡ true)"
+   },
+   "why_wrong": "v may be co-before u",
+   "file": "m201/mutant.antt",
+   "check_module": "M201"
+  },
+  {
+   "id": "m202",
+   "module": "ScplSubsumed",
+   "theorem": "tri",
+   "original_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+   "mutated_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ false → (u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+   "edit": {
+    "old": "sameLoc es u v ≡ true →",
+    "new": "sameLoc es u v ≡ false →"
+   },
+   "why_wrong": "co orders one location only",
+   "file": "m202/mutant.antt",
+   "check_module": "M202"
+  },
+  {
+   "id": "m203",
+   "module": "ScplSubsumed",
+   "theorem": "po-base",
+   "original_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es x y ≡ true → x < nE es → y < nE es → mget (baseM es c) x y ≡ true",
+   "mutated_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es x y ≡ true → x < nE es → y < nE es → mget (baseM es c) y x ≡ true",
+   "edit": {
+    "old": "→ mget (baseM es c) x y ≡ true",
+    "new": "→ mget (baseM es c) y x ≡ true"
+   },
+   "why_wrong": "base causality is not symmetric",
+   "file": "m203/mutant.antt",
+   "check_module": "M203"
+  },
+  {
+   "id": "m204",
+   "module": "ScplSubsumed",
+   "theorem": "po-base",
+   "original_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es x y ≡ true → x < nE es → y < nE es → mget (baseM es c) x y ≡ true",
+   "mutated_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es y x ≡ true → x < nE es → y < nE es → mget (baseM es c) x y ≡ true",
+   "edit": {
+    "old": "poF es x y ≡ true →",
+    "new": "poF es y x ≡ true →"
+   },
+   "why_wrong": "the reverse of po is not in base",
+   "file": "m204/mutant.antt",
+   "check_module": "M204"
+  },
+  {
+   "id": "m205",
+   "module": "ScplSubsumed",
+   "theorem": "fr-i",
+   "original_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) s w ≡ true → mget (frM es c) r w ≡ true",
+   "mutated_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) s w ≡ true → mget (frM es c) w r ≡ true",
+   "edit": {
+    "old": "→ mget (frM es c) r w ≡ true",
+    "new": "→ mget (frM es c) w r ≡ true"
+   },
+   "why_wrong": "fr goes from reads to writes",
+   "file": "m205/mutant.antt",
+   "check_module": "M205"
+  },
+  {
+   "id": "m206",
+   "module": "ScplSubsumed",
+   "theorem": "fr-i",
+   "original_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) s w ≡ true → mget (frM es c) r w ≡ true",
+   "mutated_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) w s ≡ true → mget (frM es c) r w ≡ true",
+   "edit": {
+    "old": "mget (coM es c) s w ≡ true →",
+    "new": "mget (coM es c) w s ≡ true →"
+   },
+   "why_wrong": "w co-before the source is not fr",
+   "file": "m206/mutant.antt",
+   "check_module": "M206"
+  },
+  {
+   "id": "m207",
+   "module": "ScplSubsumed",
+   "theorem": "co-anc",
+   "original_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+   "mutated_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c y) (ancC es c x) ≡ true",
+   "edit": {
+    "old": "→ mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+    "new": "→ mget (coM es c) (ancC es c y) (ancC es c x) ≡ true"
+   },
+   "why_wrong": "co is not symmetric",
+   "file": "m207/mutant.antt",
+   "check_module": "M207"
+  },
+  {
+   "id": "m208",
+   "module": "ScplSubsumed",
+   "theorem": "co-anc",
+   "original_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+   "mutated_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ u → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+   "edit": {
+    "old": "ancC es c y ≡ v →",
+    "new": "ancC es c y ≡ u →"
+   },
+   "why_wrong": "the anchors need not be co-ordered",
+   "file": "m208/mutant.antt",
+   "check_module": "M208"
+  },
+  {
+   "id": "m209",
+   "module": "ScplSubsumed",
+   "theorem": "e-rf",
+   "original_statement": "pub e-rf : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (rfM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-rf : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (rfM es c) x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "an rf edge does not go backwards",
+   "file": "m209/mutant.antt",
+   "check_module": "M209"
+  },
+  {
+   "id": "m210",
+   "module": "ScplSubsumed",
+   "theorem": "e-rf",
+   "original_statement": "pub e-rf : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (rfM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-rf : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (rfM es c) y x ≡ true → JC es c x y",
+   "edit": {
+    "old": "mget (rfM es c) x y ≡ true → JC",
+    "new": "mget (rfM es c) y x ≡ true → JC"
+   },
+   "why_wrong": "reversed edge",
+   "file": "m210/mutant.antt",
+   "check_module": "M210"
+  },
+  {
+   "id": "m211",
+   "module": "ScplSubsumed",
+   "theorem": "e-co",
+   "original_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "a co edge does not go backwards",
+   "file": "m211/mutant.antt",
+   "check_module": "M211"
+  },
+  {
+   "id": "m212",
+   "module": "ScplSubsumed",
+   "theorem": "e-co",
+   "original_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-co : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) y x ≡ true → JC es c x y",
+   "edit": {
+    "old": "mget (coM es c) x y ≡ true → JC",
+    "new": "mget (coM es c) y x ≡ true → JC"
+   },
+   "why_wrong": "reversed edge",
+   "file": "m212/mutant.antt",
+   "check_module": "M212"
+  },
+  {
+   "id": "m213",
+   "module": "ScplSubsumed",
+   "theorem": "e-fr",
+   "original_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "an fr edge does not go backwards",
+   "file": "m213/mutant.antt",
+   "check_module": "M213"
+  },
+  {
+   "id": "m214",
+   "module": "ScplSubsumed",
+   "theorem": "e-fr",
+   "original_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-fr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (x y : ℕ) → mget (frM es c) y x ≡ true → JC es c x y",
+   "edit": {
+    "old": "mget (frM es c) x y ≡ true → JC",
+    "new": "mget (frM es c) y x ≡ true → JC"
+   },
+   "why_wrong": "reversed edge",
+   "file": "m214/mutant.antt",
+   "check_module": "M214"
+  },
+  {
+   "id": "m215",
+   "module": "ScplSubsumed",
+   "theorem": "case-ww",
+   "original_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "po-loc W->W goes forward in co",
+   "file": "m215/mutant.antt",
+   "check_module": "M215"
+  },
+  {
+   "id": "m216",
+   "module": "ScplSubsumed",
+   "theorem": "case-ww",
+   "original_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+    "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+   },
+   "why_wrong": "without Coherence (as in verify/mutants/w01) a W->W po-loc edge may go backwards in co",
+   "file": "m216/mutant.antt",
+   "check_module": "M216"
+  },
+  {
+   "id": "m217",
+   "module": "ScplSubsumed",
+   "theorem": "case-wr",
+   "original_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "po-loc W->R goes forward",
+   "file": "m217/mutant.antt",
+   "check_module": "M217"
+  },
+  {
+   "id": "m218",
+   "module": "ScplSubsumed",
+   "theorem": "case-wr",
+   "original_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCausalityFr (rfM es c) (baseM es c) (frM es c)",
+    "new": "AxCausalityFr (rfM es c) (baseM es c) (coM es c)"
+   },
+   "why_wrong": "without irreflexive(causality;fr) the read may read a co-earlier write",
+   "file": "m218/mutant.antt",
+   "check_module": "M218"
+  },
+  {
+   "id": "m219",
+   "module": "ScplSubsumed",
+   "theorem": "case-rw",
+   "original_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "po-loc R->W goes forward",
+   "file": "m219/mutant.antt",
+   "check_module": "M219"
+  },
+  {
+   "id": "m220",
+   "module": "ScplSubsumed",
+   "theorem": "case-rw",
+   "original_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+    "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+   },
+   "why_wrong": "without Coherence the write may be co-before the read's source",
+   "file": "m220/mutant.antt",
+   "check_module": "M220"
+  },
+  {
+   "id": "m221",
+   "module": "ScplSubsumed",
+   "theorem": "case-rr",
+   "original_statement": "pub case-rr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-rr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "po-loc R->R goes forward",
+   "file": "m221/mutant.antt",
+   "check_module": "M221"
+  },
+  {
+   "id": "m222",
+   "module": "ScplSubsumed",
+   "theorem": "case-rr",
+   "original_statement": "pub case-rr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "mutated_statement": "pub case-rr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCausalityFr (rfM es c) (baseM es c) (frM es c)",
+    "new": "AxCausalityFr (rfM es c) (baseM es c) (coM es c)"
+   },
+   "why_wrong": "without irreflexive(causality;fr) the second read may read a co-earlier write (CoRR)",
+   "file": "m222/mutant.antt",
+   "check_module": "M222"
+  },
+  {
+   "id": "m223",
+   "module": "ScplSubsumed",
+   "theorem": "e-poloc",
+   "original_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "po-loc goes forward",
+   "file": "m223/mutant.antt",
+   "check_module": "M223"
+  },
+  {
+   "id": "m224",
+   "module": "ScplSubsumed",
+   "theorem": "e-poloc",
+   "original_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+    "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+   },
+   "why_wrong": "without Coherence po-loc W->W may go backwards",
+   "file": "m224/mutant.antt",
+   "check_module": "M224"
+  },
+  {
+   "id": "m225",
+   "module": "ScplSubsumed",
+   "theorem": "edge",
+   "original_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c y x",
+   "edit": {
+    "old": "→ JC es c x y",
+    "new": "→ JC es c y x"
+   },
+   "why_wrong": "edges go forward",
+   "file": "m225/mutant.antt",
+   "check_module": "M225"
+  },
+  {
+   "id": "m226",
+   "module": "ScplSubsumed",
+   "theorem": "edge",
+   "original_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+   "mutated_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+   "edit": {
+    "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+    "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+   },
+   "why_wrong": "without Coherence po-loc W->W may go backwards",
+   "file": "m226/mutant.antt",
+   "check_module": "M226"
+  },
+  {
+   "id": "m227",
+   "module": "ScplSubsumed",
+   "theorem": "scpl-subsumed",
+   "original_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (scplM es c)",
+   "mutated_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → AxScPerLoc (scplM es c)",
+   "edit": {
+    "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+    "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+   },
+   "why_wrong": "Coherence replaced by a duplicate of Causality-fr (verify/mutants/w01's edit): st x=1; st x=2 with x final 1 violates SC per location only",
+   "file": "m227/mutant.antt",
+   "check_module": "M227"
+  },
+  {
+   "id": "m228",
+   "module": "ScplSubsumed",
+   "theorem": "scpl-subsumed",
+   "original_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (scplM es c)",
+   "mutated_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (baseM es c)",
+   "edit": {
+    "old": "→ AxScPerLoc (scplM es c)",
+    "new": "→ AxScPerLoc (baseM es c)"
+   },
+   "why_wrong": "base causality can be cyclic (F.sc; F.sc with S against po) while the other axioms hold",
+   "file": "m228/mutant.antt",
+   "check_module": "M228"
+  },
+  {
+   "id": "m229",
+   "module": "ScplSubsumed",
+   "theorem": "drop-scpl-allowed",
+   "original_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+   "mutated_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 3) p o k → Allowed (mkT p o) k",
+   "edit": {
+    "old": "AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+    "new": "AllowedSel (dropSel 3) p o k → Allowed (mkT p o) k"
+   },
+   "why_wrong": "dropping Coherence does change verdicts (S+rel+acq)",
+   "file": "m229/mutant.antt",
+   "check_module": "M229"
+  },
+  {
+   "id": "m230",
+   "module": "ScplSubsumed",
+   "theorem": "drop-scpl-allowed",
+   "original_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+   "mutated_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) (suc k)",
+   "edit": {
+    "old": "→ Allowed (mkT p o) k",
+    "new": "→ Allowed (mkT p o) (suc k)"
+   },
+   "why_wrong": "wrong code",
+   "file": "m230/mutant.antt",
+   "check_module": "M230"
+  },
+  {
+   "id": "m231",
+   "module": "ScplSubsumed",
+   "theorem": "drop-scpl-verdict",
+   "original_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+   "mutated_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 3) p o k ≡ verdict (mkT p o) k",
+   "edit": {
+    "old": "verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+    "new": "verdictSel (dropSel 3) p o k ≡ verdict (mkT p o) k"
+   },
+   "why_wrong": "dropping Coherence does change verdicts (S+rel+acq)",
+   "file": "m231/mutant.antt",
+   "check_module": "M231"
+  },
+  {
+   "id": "m232",
+   "module": "ScplSubsumed",
+   "theorem": "drop-scpl-verdict",
+   "original_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+   "mutated_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) (suc k)",
+   "edit": {
+    "old": "≡ verdict (mkT p o) k",
+    "new": "≡ verdict (mkT p o) (suc k)"
+   },
+   "why_wrong": "wrong code",
+   "file": "m232/mutant.antt",
+   "check_module": "M232"
+  }
+ ]
+}

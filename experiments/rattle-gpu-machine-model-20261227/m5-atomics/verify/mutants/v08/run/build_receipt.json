@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_atomics",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339435.583276,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/atomics.rt": "d6b5cb4cd0e02715c9261272a8c1a8860edb0062404bac52fb7cb7283f1f28eb"
+  },
+  "specs": {
+    "Lib.antt": "9c48558fb0e1bcadb7b2d12e615bf3e18d03b6c075752879942aa53c33a49885",
+    "GpuAtomics.antt": "0f75e1aed41e679b16d5888a37119256527068deca3d3781a893b875a5df1e55"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 8.107,
+      "stdout_tail": "",
+      "stderr_tail": "(aor 1 \u2237 aand 0 \u2237 []) \u2261 exec 0 (aor 1 \u2237 aand 0 \u2237 [])`\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:507:39\n    |\n507 | mixed_and_or_order_dependent = (refl, refl)\n    |                                       ^^^^\n\nerror: as printed, the two types first differ where one has `j % (b + 1)` (expected), right after `exec (`, and the other has `dec_new (j % (b + 1)) b` (found)\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:539:3\n    |\n539 |   ap (\u03bb x. exec x (replicate k (adec b))) (dec_step_mod j b) \u2219 dec_wraps b (j + b) k \u2219 ap (\u03bb x. x % (b + 1)) e\n    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      computed as far as they go, the two types differ only where one has `cond (is_eq (compare (exec (j % (b + 1)) (replicate k (adec b))) 0) || is_le (compare (suc b) (exec \u2026[29 bytes]\u2026dec b))))) b (exec (j % (b + 1)) (replicate k (adec b)) - 1)`\n      (expected) and the other has `exec (dec_new (j % (b + 1)) b) (replicate k (adec b))` (found)\n      `omega` may prove what is wanted; `omega h` also reads a term `h`\n      expected type `exec (j % (b + 1)) (replicate (suc k) (adec b)) \u2261 (j + suc k * b) % (b + 1)`, but this has type `exec (dec_new (j % (b + 1)) b) (replicate k (adec b)) \u2261 (j + suc k * b) % (b + 1)`\n      `replicate k (adec b)` computes no further: `replicate` matches on `k`\n      (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq, is_le)\n\nerror: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `(atom_new op m)` (found)\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:569:30\n    |\n569 | exec_append m (op \u2237 xs) ys = exec_append (atom_new op m) xs ys\n    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      computed as far as they go, the two types are `Path \u2115 (atom_new op (exec m (xs ++ ys))) (exec (exec m (op \u2237 xs)) ys)`\n      (expected) and `Path \u2115 (exec (atom_new op m) (xs ++ ys)) (exec (exec (atom_new op m) xs) ys)` (found)\n      expected type `exec m (op \u2237 xs ++ ys) \u2261 exec (exec m (op \u2237 xs)) ys`, but this has type `exec (atom_new op m) (xs ++ ys) \u2261 exec (exec (atom_new op m) xs) ys`\n      `xs ++ ys` computes no further: `\u25cc++\u25cc` matches on `xs`; `exec (exec m (op \u2237 xs)) ys` computes no further: `exec` matches on `ys`\n\nfound 17 errors\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339444.2125216
+}

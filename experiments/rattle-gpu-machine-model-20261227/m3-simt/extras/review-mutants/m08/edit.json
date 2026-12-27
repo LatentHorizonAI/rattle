@@ -1,0 +1,11 @@
+{
+ "id": "m08",
+ "target": "divergent_branch_cost_both_sides",
+ "what": "divergent cost claimed equal to the sum of the two uniform halves (the shared issue, +1, left out)",
+ "edits": [
+  [
+   "  × (cost (If e s t) active R + 1\n     ≡ cost (If e s t) (taken_set active e R) R",
+   "  × (cost (If e s t) active R\n     ≡ cost (If e s t) (taken_set active e R) R"
+  ]
+ ]
+}

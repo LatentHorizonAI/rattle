@@ -1,0 +1,14 @@
+{
+ "id": "m145",
+ "module": "ScplSubsumed",
+ "theorem": "po-shape-irr",
+ "original_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 p1))) ≡ true → ⊥",
+ "mutated_statement": "pub po-shape-irr : (i1 i2 : Bool) (t1 t2 p1 : ℕ) → (i1 && (i2 && (eqb t1 t2 && ltb p1 (suc p1)))) ≡ true → ⊥",
+ "edit": {
+  "old": "ltb p1 p1",
+  "new": "ltb p1 (suc p1)"
+ },
+ "why_wrong": "the premise is satisfiable",
+ "file": "m145/mutant.antt",
+ "check_module": "M145"
+}

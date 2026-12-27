@@ -1,0 +1,14 @@
+{
+ "id": "m109",
+ "module": "ScplSubsumed",
+ "theorem": "rw-excl",
+ "original_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isW es a ≡ true → ⊥",
+ "mutated_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isR es a ≡ true → ⊥",
+ "edit": {
+  "old": "isW es a ≡ true → ⊥",
+  "new": "isR es a ≡ true → ⊥"
+ },
+ "why_wrong": "a read is a read",
+ "file": "m109/mutant.antt",
+ "check_module": "M109"
+}

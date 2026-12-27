@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_simt",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798345385.2758448,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m15a/simt.rt": "e828836d6d3ec14e5252820a14fb37eb5e997cb4cd1b5f7863cff67dc7bed09c"
+  },
+  "specs": {
+    "Lib.antt": "74a36e1dbc490e68f1119a83f2b9fdad7a2965c0e99b1703c547704e075c6416",
+    "GpuSimt.antt": "964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49"
+  },
+  "proofs": {
+    "Lib.antt": "b979774c8fe78a92ed1c4475486c8296bef853515c65200fd773e06152dfb5e0"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 1209.836,
+      "stdout_tail": "",
+      "stderr_tail": "error: expected type `false && true \u2261 false || true`, but this has type `false && true \u2261 false && true`\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m15a/Lib.antt:32:37\n   |\n32 | reconverge_bit_attempt false true = refl\n   |                                     ^^^^\n      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798346595.6361651
+}

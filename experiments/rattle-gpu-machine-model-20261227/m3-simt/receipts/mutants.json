@@ -1,0 +1,653 @@
+{
+  "total": 18,
+  "rejected": 18,
+  "rejected_with_target_refused": 18,
+  "mutants": [
+    {
+      "id": "m01",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "wrong split: the else side runs under the taken lanes",
+      "target": "simt_refines_threads",
+      "edits": [
+        {
+          "old": "wexec (If e s t) active R =\n  wexec t (not_taken_set active e R) (wexec s (taken_set active e R) R)",
+          "new": "wexec (If e s t) active R =\n  wexec t (taken_set active e R) (wexec s (taken_set active e R) R)"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m01/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:199:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `(If e s t)` (expected), right after `wexec`, and the other has `t` (found)",
+      "refused_declarations": [
+        "Prim.Native.Nat",
+        "branch_order_irrelevant",
+        "simt_refines_threads",
+        "simt_refines_threads_warp",
+        "wexec_is_then_first"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m01/check6.log",
+      "elapsed_s": 4.02
+    },
+    {
+      "id": "m02",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "Assign writes inactive lanes too (the active mask is ignored)",
+      "target": "simt_refines_threads",
+      "edits": [
+        {
+          "old": "wexec (Assign r e) active R = \u03bb l. cond (active l) (upd (R l) r (eval e l (R l))) (R l)",
+          "new": "wexec (Assign r e) active R = \u03bb l. upd (R l) r (eval e l (R l))"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m02/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:193:48: TypeMismatch: in `simt_refines_threads`: as printed, the two types differ only where one has `cond (active l) (exec (Assign r e) l (R l)) (R l)`",
+      "refused_declarations": [
+        "branch_order_irrelevant",
+        "simt_refines_threads",
+        "simt_refines_threads_warp",
+        "wexec_is_then_first"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m02/check6.log",
+      "elapsed_s": 0.59
+    },
+    {
+      "id": "m03",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "the then side's writes are lost: the else side starts from the pre-branch state",
+      "target": "simt_refines_threads",
+      "edits": [
+        {
+          "old": "wexec (If e s t) active R =\n  wexec t (not_taken_set active e R) (wexec s (taken_set active e R) R)",
+          "new": "wexec (If e s t) active R =\n  wexec t (not_taken_set active e R) R"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m03/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:199:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `(If e s t)` (expected), right after `wexec`, and the other has `t` (found)",
+      "refused_declarations": [
+        "branch_order_irrelevant",
+        "simt_refines_threads",
+        "simt_refines_threads_warp",
+        "wexec_is_then_first"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m03/check6.log",
+      "elapsed_s": 0.76
+    },
+    {
+      "id": "m04",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "off-by-one fuel: a thread runs one more loop iteration than the warp",
+      "target": "simt_refines_threads",
+      "edits": [
+        {
+          "old": "exec (While f e s) lane regs = loop_thread f e (exec s lane) lane regs",
+          "new": "exec (While f e s) lane regs = loop_thread (suc f) e (exec s lane) lane regs"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m04/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:203:3: TypeMismatch: in `simt_refines_threads`: as printed, the two types first differ where one has `wexec (While f e s) active R l`",
+      "refused_declarations": [
+        "Prim.Native.Nat",
+        "branch_order_irrelevant",
+        "demo_exec_closed",
+        "inactive_untouched",
+        "inactive_untouched_sched",
+        "schedule_irrelevant",
+        "simt_refines_threads",
+        "simt_refines_threads_sched",
+        "simt_refines_threads_warp",
+        "wexec_is_then_first"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m04/check6.log",
+      "elapsed_s": 1.45
+    },
+    {
+      "id": "m05",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "wrong 32-bit Sub semantics (adds); the demo program's closed form must fail",
+      "target": "demo_body_r1_eq",
+      "edits": [
+        {
+          "old": "eval (Sub a b) lane regs = w32 (eval a lane regs + (4294967296 - eval b lane regs))",
+          "new": "eval (Sub a b) lane regs = w32 (eval a lane regs + eval b lane regs)"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m05/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:849:5: TypeMismatch: in `demo_body_r1_eq`: as printed, the two types first differ where one has `demo_body_cond lane regs` (expected), right after `cond (`",
+      "refused_declarations": [
+        "demo_body_r1_eq",
+        "demo_exec_closed",
+        "demo_exec_unrolled",
+        "demo_loop_sim"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m05/check6.log",
+      "elapsed_s": 0.71
+    },
+    {
+      "id": "m06",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "off-by-one lane count: the mask word holds 31 lanes (proofs adapted to 31)",
+      "target": "lane_bit_mask_of",
+      "edits": [
+        {
+          "old": "mask_of p = mask_bits 32 0 p",
+          "new": "mask_of p = mask_bits 31 0 p"
+        },
+        {
+          "old": "mask_of_lt p = mask_bits_lt 32 0 p",
+          "new": "mask_of_lt p = omega (mask_bits_lt 31 0 p)"
+        },
+        {
+          "old": "lane_bit_mask_of p l h = mask_bits_bit 32 0 p l \u2219 grind",
+          "new": "lane_bit_mask_of p l h = mask_bits_bit 31 0 p l \u2219 grind"
+        },
+        {
+          "old": "lane_bit_mask_of_high p l h = mask_bits_bit 32 0 p l \u2219 grind",
+          "new": "lane_bit_mask_of_high p l h = mask_bits_bit 31 0 p l \u2219 grind"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m06/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:486:51: NoProofFound: in `lane_bit_mask_of`: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow.",
+      "refused_declarations": [
+        "lane_bit_mask_of",
+        "mask_of_bits",
+        "mask_of_ext",
+        "taken_word_bit"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m06/check6.log",
+      "elapsed_s": 0.72
+    },
+    {
+      "id": "m07",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "the not-taken word drops the complement of the condition (proofs adapted)",
+      "target": "not_taken_word_bit",
+      "edits": [
+        {
+          "old": "not_taken_word active cnd = mask_of (\u03bb l. lane_bit active l && not (lane_bit cnd l))",
+          "new": "not_taken_word active cnd = mask_of (\u03bb l. lane_bit active l && lane_bit cnd l)"
+        },
+        {
+          "old": "not_taken_word_lt a c = mask_of_lt (\u03bb l. lane_bit a l && not (lane_bit c l))",
+          "new": "not_taken_word_lt a c = mask_of_lt (\u03bb l. lane_bit a l && lane_bit c l)"
+        },
+        {
+          "old": "not_taken_word_bit a c l h = lane_bit_mask_of (\u03bb k. lane_bit a k && not (lane_bit c k)) l h",
+          "new": "not_taken_word_bit a c l h = lane_bit_mask_of (\u03bb k. lane_bit a k && lane_bit c k) l h"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m07/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:547:30: TypeMismatch: in `not_taken_word_bit`: as printed, the two types first differ where one has `not_taken_word a c` (expected), right after `lane_bit (`, and the other has `mask_of (\u03bb k. lane_bit a k && lane_bit c k)`",
+      "refused_declarations": [
+        "Prim.Native.Nat",
+        "not_taken_bit_within",
+        "not_taken_word_bit",
+        "not_taken_word_model",
+        "taken_not_taken_bit_cover",
+        "taken_not_taken_bit_disjoint"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m07/check6.log",
+      "elapsed_s": 1.37
+    },
+    {
+      "id": "m08",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "dropped hypothesis a < 2^32 of the cover theorem (the bound is then attempted by omega)",
+      "target": "taken_not_taken_cover",
+      "edits": [
+        {
+          "old": "pub taken_not_taken_cover : (a c : \u2115) \u2192 a < 4294967296 \u2192 bit_or (taken_word a c) (not_taken_word a c) \u2261 a\ntaken_not_taken_cover a c ha =",
+          "new": "pub taken_not_taken_cover : (a c : \u2115) \u2192 bit_or (taken_word a c) (not_taken_word a c) \u2261 a\ntaken_not_taken_cover a c ="
+        },
+        {
+          "old": "(taken_word_lt a c) (not_taken_word_lt a c)) ha\n",
+          "new": "(taken_word_lt a c) (not_taken_word_lt a c)) omega\n"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m08/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:601:110: TacticRefused: in `taken_not_taken_cover`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 4294967296. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+      "refused_declarations": [
+        "taken_not_taken_cover"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m08/check6.log",
+      "elapsed_s": 0.62
+    },
+    {
+      "id": "m09",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "dropped uniformity hypothesis of uniform_branch_then (attempted by refl)",
+      "target": "uniform_branch_then",
+      "edits": [
+        {
+          "old": "pub uniform_branch_then : (e : Expr) (s t : Stmt) (active : \u2115 \u2192 Bool) (R : \u2115 \u2192 \u2115 \u2192 \u2115) \u2192\n  ((l : \u2115) \u2192 active l \u2261 true \u2192 nz (eval e l (R l)) \u2261 true) \u2192\n  (l : \u2115) \u2192 wexec (If e s t) active R l \u2261 wexec s active R l\nuniform_branch_then e s t active R h l =",
+          "new": "pub uniform_branch_then : (e : Expr) (s t : Stmt) (active : \u2115 \u2192 Bool) (R : \u2115 \u2192 \u2115 \u2192 \u2115) \u2192\n  (l : \u2115) \u2192 wexec (If e s t) active R l \u2261 wexec s active R l\nuniform_branch_then e s t active R l = let h : (l : \u2115) \u2192 active l \u2261 true \u2192 nz (eval e l (R l)) \u2261 true = \u03bb l2 a2. refl in"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m09/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:380:114: TypeMismatch: in `uniform_branch_then`: expected type `nz (eval e l2 (R l2)) \u2261 true`, but this has type `nz (eval e l2 (R l2)) \u2261 nz (eval e l2 (R l2))`",
+      "refused_declarations": [
+        "Prim.Native.Nat",
+        "uniform_branch_then"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m09/check6.log",
+      "elapsed_s": 0.7
+    },
+    {
+      "id": "m10",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "the loop body runs under the whole active set, not the lanes whose condition holds",
+      "target": "loop_refines",
+      "edits": [
+        {
+          "old": "loop_warp (suc f) e body active R =\n  loop_warp f e body (taken_set active e R) (body (taken_set active e R) R)",
+          "new": "loop_warp (suc f) e body active R =\n  loop_warp f e body (taken_set active e R) (body active R)"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m10/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:183:3: TypeMismatch: in `loop_refines`: as printed, the two types first differ where one has `(suc f)` (expected), right after `loop_warp`, and the other has `f` (found)",
+      "refused_declarations": [
+        "loop_refines",
+        "simt_refines_threads",
+        "simt_refines_threads_sched",
+        "simt_refines_threads_warp"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m10/check5.log",
+      "elapsed_s": 0.93
+    },
+    {
+      "id": "m11",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "gpu_mm_simt_not_taken body computes the taken lanes",
+      "target": "gpu_mm_simt_not_taken",
+      "edits": [
+        {
+          "old": "    active & !cnd\n",
+          "new": "    active & cnd\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m11 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m11/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_not_taken",
+        "input": [
+          1,
+          0
+        ],
+        "mutant_body_value": 0,
+        "model_value": 1,
+        "proved_library_value": 1,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `known.args.cnd` (expected) and the other has `(4294967295 - known.args.cnd)` (found)",
+      "refused_declarations": [],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m11/check5.log",
+      "elapsed_s": 12.98,
+      "refusal_sites": [
+        {
+          "file": "Lib.antt",
+          "line": 21,
+          "declaration": "gpu_mm_simt_not_taken-returns-clause-exact"
+        },
+        {
+          "file": "Lib.antt",
+          "line": 21,
+          "declaration": "gpu_mm_simt_not_taken-returns-clause-exact"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m12",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "gpu_mm_simt_any_active inverted (idle reported active, active reported idle)",
+      "target": "gpu_mm_simt_any_active",
+      "edits": [
+        {
+          "old": "    if mask != 0 { 1 } else { 0 }\n",
+          "new": "    if mask != 0 { 0 } else { 1 }\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_any_active",
+        "input": [
+          0
+        ],
+        "mutant_body_value": 1,
+        "model_value": 0,
+        "proved_library_value": 0,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: expected type `\u25cc\u2261\u25cc {A = \u2115} 0 (?0 this_target known way)`, but this has type `1 \u2261 any_active_word known.args.mask`",
+      "refused_declarations": [],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m12/check5.log",
+      "elapsed_s": 16.17,
+      "refusal_sites": [
+        {
+          "file": "Lib.antt",
+          "line": 34,
+          "declaration": "gpu_mm_simt_any_active-returns-clause-exact"
+        },
+        {
+          "file": "Lib.antt",
+          "line": 34,
+          "declaration": "gpu_mm_simt_any_active-returns-clause-exact"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m13",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "demo loop guard off by one (<= instead of <)",
+      "target": "demo_step_impl",
+      "edits": [
+        {
+          "old": "    if k < (lane & 7) { demo_body_impl(r1, k) } else { r1 }\n",
+          "new": "    if k <= (lane & 7) { demo_body_impl(r1, k) } else { r1 }\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m13 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m13/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_demo",
+        "input": [
+          0,
+          1
+        ],
+        "mutant_body_value": 4,
+        "model_value": 1,
+        "proved_library_value": 1,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: `demo_step_impl` has goals that its tactic doesn't prove",
+      "refused_declarations": [
+        "demo_step_impl"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m13/check5.log",
+      "elapsed_s": 7.48,
+      "refusal_sites": [
+        {
+          "file": "simt.rt",
+          "line": 94,
+          "declaration": "demo_step_impl"
+        },
+        {
+          "file": "simt.rt",
+          "line": 94,
+          "declaration": "demo_step_impl"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m14",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "demo loop body computes 3*r1 + 2",
+      "target": "demo_body_impl",
+      "edits": [
+        {
+          "old": "        ((((r1 as u64) * 3) % 4294967296 + 1) % 4294967296) as u32\n",
+          "new": "        ((((r1 as u64) * 3) % 4294967296 + 2) % 4294967296) as u32\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m14 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m14/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_demo",
+        "input": [
+          1,
+          1
+        ],
+        "mutant_body_value": 252645139,
+        "model_value": 252645138,
+        "proved_library_value": 252645138,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: `demo_body_impl` has goals that its tactic doesn't prove",
+      "refused_declarations": [
+        "demo_body_impl"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m14/check5.log",
+      "elapsed_s": 8.46,
+      "refusal_sites": [
+        {
+          "file": "simt.rt",
+          "line": 82,
+          "declaration": "demo_body_impl"
+        },
+        {
+          "file": "simt.rt",
+          "line": 82,
+          "declaration": "demo_body_impl"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m15",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "gpu_mm_simt_reconverge body intersects instead of joining",
+      "target": "gpu_mm_simt_reconverge",
+      "edits": [
+        {
+          "old": "    a | b\n",
+          "new": "    a & b\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m15 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m15/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_reconverge",
+        "input": [
+          0,
+          1
+        ],
+        "mutant_body_value": 0,
+        "model_value": 1,
+        "proved_library_value": 1,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `bit_and` (expected) and the other has `bit_or` (found)",
+      "refused_declarations": [],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m15/check5.log",
+      "elapsed_s": 8.11,
+      "refusal_sites": [
+        {
+          "file": "Lib.antt",
+          "line": 25,
+          "declaration": "gpu_mm_simt_reconverge-returns-clause-exact"
+        },
+        {
+          "file": "Lib.antt",
+          "line": 25,
+          "declaration": "gpu_mm_simt_reconverge-returns-clause-exact"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m16",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "demo first branch xors the wrong constant",
+      "target": "demo_init_impl",
+      "edits": [
+        {
+          "old": "        x ^ 1515870810\n",
+          "new": "        x ^ 1515870811\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m16 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m16/run5 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_demo",
+        "input": [
+          1,
+          0
+        ],
+        "mutant_body_value": 252645138,
+        "model_value": 1515870810,
+        "proved_library_value": 1515870810,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: `demo_init_impl` has goals that its tactic doesn't prove",
+      "refused_declarations": [
+        "demo_init_impl"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m16/check5.log",
+      "elapsed_s": 7.54,
+      "refusal_sites": [
+        {
+          "file": "simt.rt",
+          "line": 70,
+          "declaration": "demo_init_impl"
+        },
+        {
+          "file": "simt.rt",
+          "line": 70,
+          "declaration": "demo_init_impl"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m17",
+      "kind": "crate",
+      "file": "simt.rt",
+      "what": "demo export repeats loop step 6 as its last step (an extra iteration when lane & 7 = 7)",
+      "target": "gpu_mm_simt_demo",
+      "edits": [
+        {
+          "old": "    let s8 = demo_step_impl(lane, s7, 7);\n",
+          "new": "    let s8 = demo_step_impl(lane, s7, 6);\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/run4 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": {
+        "export": "gpu_mm_simt_demo",
+        "input": [
+          7,
+          0
+        ],
+        "mutant_body_value": 2273806144,
+        "model_value": 2273806150,
+        "proved_library_value": 2273806150,
+        "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/runs/final/gpu_mm_simt_proved.so"
+      },
+      "first_error_line": "error: as printed, the two types first differ where one has `6` (expected), right after `demo_iter known.args.lane known.demo_step_impl-s7.result`, and the other has `7` (found)",
+      "refused_declarations": [],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m17/check4.log",
+      "elapsed_s": 7.72,
+      "refusal_sites": [
+        {
+          "file": "Lib.antt",
+          "line": 39,
+          "declaration": "gpu_mm_simt_demo-returns-clause-exact"
+        },
+        {
+          "file": "Lib.antt",
+          "line": 39,
+          "declaration": "gpu_mm_simt_demo-returns-clause-exact"
+        }
+      ],
+      "counterexample_confirms": true
+    },
+    {
+      "id": "m18",
+      "kind": "theory",
+      "file": "GpuSimt.antt",
+      "what": "dropped disjointness of the two lane groups (a lane in both would run the statement twice; attempted by refl)",
+      "target": "split_warp_independent",
+      "edits": [
+        {
+          "old": "pub split_warp_independent : (s : Stmt) (A B : \u2115 \u2192 Bool) (R : \u2115 \u2192 \u2115 \u2192 \u2115) \u2192\n  ((l : \u2115) \u2192 (A l && B l) \u2261 false) \u2192\n  (l : \u2115) \u2192 wexec s (\u03bb k. A k || B k) R l \u2261 wexec s B (wexec s A R) l\nsplit_warp_independent s A B R h l =",
+          "new": "pub split_warp_independent : (s : Stmt) (A B : \u2115 \u2192 Bool) (R : \u2115 \u2192 \u2115 \u2192 \u2115) \u2192\n  (l : \u2115) \u2192 wexec s (\u03bb k. A k || B k) R l \u2261 wexec s B (wexec s A R) l\nsplit_warp_independent s A B R l = let h : (l : \u2115) \u2192 (A l && B l) \u2261 false = \u03bb l2. refl in"
+        }
+      ],
+      "command": "bash /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m18/GpuSimt.antt",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "target_refused": true,
+      "counterexample": null,
+      "first_error_line": "src/Lib.antt:288:83: TypeMismatch: in `split_warp_independent`: expected type `A l2 && B l2 \u2261 false`, but this has type `A l2 && B l2 \u2261 A l2 && B l2`",
+      "refused_declarations": [
+        "groups_run_like_warp",
+        "split_warp_independent",
+        "split_warp_order_irrelevant"
+      ],
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m18/check3.log",
+      "elapsed_s": 0.67
+    }
+  ],
+  "crate_mutants_with_confirming_counterexample": 7,
+  "reanalyzed_at": "2026-12-27T01:47:31Z"
+}

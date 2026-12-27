@@ -1,0 +1,75 @@
+error: `gpu_mm_grid_sm75_block_ok` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v03/gpu_mm_grid.rt:238:1
+    |
+238 | pub extern "C" fn gpu_mm_grid_sm75_block_ok(ntx: u32, nty: u32, ntz: u32) -> u32
+    | ^
+      this-call : ThisCall
+      args : { ntx : ℕ; nty : ℕ; ntz : ℕ; }
+      ranges : { ntx : args.ntx < (2 ^ 32); nty : args.nty < (2 ^ 32); ntz : args.ntz < (2 ^ 32); }
+      after-if-ntx-lt1-2 : { branch :
+      | inl way
+        after-if-ntx-lt1-3 : { branch :
+        | inl way
+          after-if-ntx-lt1-4 : { branch :
+          | inl way
+            after-if-ntx-lt1-5 : { branch :
+            | inl way
+              after-if-ntx-lt1-6 : { branch :
+              | inl way
+                if-ntx-lt1 : { is : args.ntx < 1; }
+              | inr way
+                if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+                if-ntx-gt1024 : { is : 1024 < args.ntx; }
+              }
+            | inr way
+              if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+              if-ntx-gt1024 : { is : args.ntx ≤ 1024; }
+              if-nty-lt1 : { is : args.nty < 1; }
+            }
+          | inr way
+            if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+            if-ntx-gt1024 : { is : args.ntx ≤ 1024; }
+            if-nty-lt1 : { is : 1 ≤ args.nty; }
+            if-nty-gt1024 : { is : 1024 < args.nty; }
+          }
+        | inr way
+          if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+          if-ntx-gt1024 : { is : args.ntx ≤ 1024; }
+          if-nty-lt1 : { is : 1 ≤ args.nty; }
+          if-nty-gt1024 : { is : args.nty ≤ 1024; }
+          if-ntz-lt1 : { is : args.ntz < 1; }
+        }
+      | inr way
+        if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+        if-ntx-gt1024 : { is : args.ntx ≤ 1024; }
+        if-nty-lt1 : { is : 1 ≤ args.nty; }
+        if-nty-gt1024 : { is : args.nty ≤ 1024; }
+        if-ntz-lt1 : { is : 1 ≤ args.ntz; }
+        if-ntz-gt1024 : { is : 1024 < args.ntz; }
+      }
+      -- no longer known: after-if-ntx-lt1-2
+      if-ntx-lt1 : { is : 1 ≤ args.ntx; }
+      if-ntx-gt1024 : { is : args.ntx ≤ 1024; }
+      if-nty-lt1 : { is : 1 ≤ args.nty; }
+      if-nty-gt1024 : { is : args.nty ≤ 1024; }
+      if-ntz-lt1 : { is : 1 ≤ args.ntz; }
+      if-ntz-gt1024 : { is : args.ntz ≤ 1024; }
+      if-ntx-gt1024-2 : { is : 1024 < ((args.ntx * args.nty) * args.ntz); }
+      -- no longer known: if-ntx-gt1024-2
+      if-ntx-gt1024-2 : { is : ((args.ntx * args.nty) * args.ntz) ≤ 1024; }
+    goal returns-clause-exact, line 247 : ⟦result ≡ cond (sm75_block_ok ntx nty ntz) 1 0⟧ where ntx = args.ntx, nty = args.nty, ntz = args.ntz, result = 1
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_sm75_block_ok-ensures-exact {𝓁} record {} known.this-call known.args.ntx known.args.nty known.args.ntz 1`
+      -- at `std.Bool.cond {A = Prim.Native.Nat.ℕ} (Rattle.gpu_mm_grid.specs.GpuGrid.sm75_block_ok known.args.ntx known.args.nty known.args.ntz) 1 0` = `0`, `known.args.ntx` = `2`
+      -- `Prim.Native.Nat.compare 1 known.args.ntx` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.ntx` = `std.Bool.true`, `Prim.Native.Nat.compare known.args.ntx 1024` = `Prim.Native.Nat.lt`, `native.Bool.leb known.args.ntx 1024` = `std.Bool.true`, `known.args.nty` = `2`, `Prim.Native.Nat.compare 1 known.args.nty` = `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.nty` = `std.Bool.true`,
+      -- `Prim.Native.Nat.compare known.args.nty 1024` = `Prim.Native.Nat.lt`, `native.Bool.leb known.args.nty 1024` = `std.Bool.true`, `known.args.ntz` = `65`, and 13 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_sm75_block_ok-returns-clause-exact-goal
+      pub gpu_mm_grid_sm75_block_ok-returns-clause-exact {𝓁} : gpu_mm_grid_sm75_block_ok-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_sm75_block_ok-returns-clause-exact known = grind_qf
+
+found 1 error

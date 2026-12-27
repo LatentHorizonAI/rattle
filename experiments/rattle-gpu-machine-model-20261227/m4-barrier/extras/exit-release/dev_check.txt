@@ -1,0 +1,2 @@
+2026-12-27T04:11:54Z
+# CANCELLED 2026-12-27T05:22:12Z: this development check never got a gate slot and was stopped; superseded by receipts/v2/exit_release_check.txt (run by extras/run_all_in_one_slot.sh)

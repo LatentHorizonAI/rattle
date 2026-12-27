@@ -1,0 +1,16 @@
+{
+ "id": "m233",
+ "module": "AxiomCoverage",
+ "theorem": "judgeSel-sound",
+ "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+ "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel allOn es c",
+ "edit": {
+  "old": "→ AxSel s es c",
+  "new": "→ AxSel allOn es c"
+ },
+ "why_wrong": "the checker of a subset does not give every axiom",
+ "file": "m233/mutant.antt",
+ "check_module": "M233",
+ "replaces": "m003",
+ "form": "full copy of AxiomCoverage"
+}

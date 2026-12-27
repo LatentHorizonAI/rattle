@@ -1,0 +1,65 @@
+from RattleGenerated.Prelude use ThisTarget, inl, inr
+mod proofs ⦃this_target : ThisTarget⦄ where
+from native.List use lengths
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+from Prim.Native.Nat use bit_and
+from native.Bits use test_bit, test_bit-bit_and, bit_and-le_left
+from std.Bool use Bool, false, true, not, ◌&&◌, ◌||◌
+from Rattle.gpu_mm_simt.specs.GpuSimt use
+    taken_word_hw, not_taken_word_hw, reconverge_word_hw, loop_continue_word_hw,
+    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled,
+    not_taken_word, not_taken_word_bit, not_taken_word_lt, word_eq_of_bits
+from Rattle.gpu_mm_simt.crate.needs use
+    gpu_mm_simt_taken-returns-clause-exact-goal, gpu_mm_simt_not_taken-returns-clause-exact-goal,
+    gpu_mm_simt_reconverge-returns-clause-exact-goal, gpu_mm_simt_loop_continue-returns-clause-exact-goal,
+    gpu_mm_simt_any_active-returns-clause-exact-goal, gpu_mm_simt_demo-returns-clause-exact-goal
+
+pub from native.List use lengths as default_tactic
+
+pub gpu_mm_simt_taken-returns-clause-exact {𝓁} : gpu_mm_simt_taken-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_taken-returns-clause-exact known =
+  sym (taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+
+-- adapted proof (mutant m11a): lane l of the body's word `active & cnd` must be lane l of the
+-- not-taken word; a Bool identity, proved case by case (each case by evaluation)
+not_taken_bit_attempt : (x y : Bool) → (x && y) ≡ (x && not y)
+not_taken_bit_attempt true true = refl
+not_taken_bit_attempt true false = refl
+not_taken_bit_attempt false true = refl
+not_taken_bit_attempt false false = refl
+
+pub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_not_taken-returns-clause-exact known =
+  word_eq_of_bits (bit_and known.args.active known.args.cnd) (not_taken_word known.args.active known.args.cnd)
+    (omega (bit_and-le_left known.args.active known.args.cnd, known.ranges.active))
+    (not_taken_word_lt known.args.active known.args.cnd)
+    (λ l hl. test_bit-bit_and known.args.active known.args.cnd l
+             ∙ not_taken_bit_attempt (test_bit known.args.active l) (test_bit known.args.cnd l)
+             ∙ sym (not_taken_word_bit known.args.active known.args.cnd l hl))
+
+pub gpu_mm_simt_reconverge-returns-clause-exact {𝓁} : gpu_mm_simt_reconverge-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_reconverge-returns-clause-exact known =
+  sym (reconverge_word_hw known.args.a known.args.b known.ranges.a known.ranges.b)
+
+pub gpu_mm_simt_loop_continue-returns-clause-exact {𝓁} : gpu_mm_simt_loop_continue-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_loop_continue-returns-clause-exact known =
+  sym (loop_continue_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+
+pub gpu_mm_simt_any_active-returns-clause-exact {𝓁} : gpu_mm_simt_any_active-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_any_active-returns-clause-exact known =
+  elim known.if-mask-ne0.branch
+    [ inl way ↦ way.value-is ∙ sym (any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+    | inr way ↦ way.value-is ∙ sym (ap any_active_word way.if-mask-ne0.is ∙ any_active_zero) ]
+
+pub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}
+gpu_mm_simt_demo-returns-clause-exact known =
+  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 7)
+  (known.demo_step_impl-s7.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 6)
+  (known.demo_step_impl-s6.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 5)
+  (known.demo_step_impl-s5.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 4)
+  (known.demo_step_impl-s4.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 3)
+  (known.demo_step_impl-s3.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 2)
+  (known.demo_step_impl-s2.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 1)
+  (known.demo_step_impl-s1.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 0)
+   known.demo_init_impl-s0.ensures.exact)))))))
+  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)

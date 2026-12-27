@@ -1,0 +1,425 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t3_prodcons(
+	.param .u64 p_out,
+	.param .u32 p_rounds,
+	.param .u32 p_nchk,
+	.param .u32 p_seed
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.shared .align 16 .b8 t3pc_buf[2048];
+
+	ld.param.u64 %rd1, [p_out];
+	cvta.to.global.u64 %rd1, %rd1;
+	ld.param.u32 %r31, [p_rounds];
+	ld.param.u32 %r32, [p_nchk];
+	ld.param.u32 %r33, [p_seed];
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r8, t3pc_buf;
+	shr.u32 %r9, %r3, 5;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u32 %r12, 0;
+	mul.wide.u32 %rd2, %r4, 16;
+	add.s64 %rd2, %rd1, %rd2;
+	setp.ge.u32 %p1, %r9, 4;
+	@%p1 bra PC_CONS;
+PC_PLOOP:
+	setp.ge.u32 %p2, %r10, %r31;
+	@%p2 bra PC_PDONE;
+	setp.eq.u32 %p3, %r10, 0;
+	@%p3 bra PC_PWRITE;
+	bar.sync 2, 256;
+PC_PWRITE:
+	shl.b32 %r15, %r3, 2;
+	add.u32 %r15, %r15, 0;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r15, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r15, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	shl.b32 %r15, %r3, 2;
+	add.u32 %r15, %r15, 1;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r15, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r15, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	shl.b32 %r15, %r3, 2;
+	add.u32 %r15, %r15, 2;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r15, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r15, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	shl.b32 %r15, %r3, 2;
+	add.u32 %r15, %r15, 3;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r15, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r15, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	bar.arrive 1, 256;
+	add.u32 %r10, %r10, 1;
+	bra PC_PLOOP;
+PC_PDONE:
+	mov.u32 %r20, 1;
+	st.global.v4.u32 [%rd2], {%r11, %r12, %r10, %r20};
+	ret;
+PC_CONS:
+	sub.u32 %r13, %r3, 128;
+PC_CLOOP:
+	setp.ge.u32 %p2, %r10, %r31;
+	@%p2 bra PC_CDONE;
+	bar.sync 1, 256;
+	mov.u32 %r20, 0;
+PC_CHK:
+	setp.ge.u32 %p5, %r20, %r32;
+	@%p5 bra PC_CHKDONE;
+	mul.lo.u32 %r15, %r20, 13;
+	add.u32 %r15, %r15, %r13;
+	and.b32 %r15, %r15, 511;
+	shl.b32 %r16, %r15, 2;
+	add.u32 %r16, %r8, %r16;
+	ld.shared.u32 %r17, [%r16];
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r15, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	setp.ne.u32 %p6, %r17, %r18;
+	selp.u32 %r21, 1, 0, %p6;
+	add.u32 %r11, %r11, %r21;
+	add.u32 %r12, %r12, %r17;
+	add.u32 %r20, %r20, 1;
+	bra PC_CHK;
+PC_CHKDONE:
+	add.u32 %r10, %r10, 1;
+	setp.ge.u32 %p4, %r10, %r31;
+	@%p4 bra PC_CLOOP;
+	bar.arrive 2, 256;
+	bra PC_CLOOP;
+PC_CDONE:
+	mov.u32 %r20, 2;
+	st.global.v4.u32 [%rd2], {%r11, %r12, %r10, %r20};
+	ret;
+}
+
+.visible .entry t3_named(
+	.param .u64 p_out,
+	.param .u32 p_iters,
+	.param .u32 p_seed
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.shared .align 16 .b8 t3nm_buf[1024];
+
+	ld.param.u64 %rd1, [p_out];
+	cvta.to.global.u64 %rd1, %rd1;
+	ld.param.u32 %r31, [p_iters];
+	ld.param.u32 %r33, [p_seed];
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r8, t3nm_buf;
+	shr.u32 %r9, %r3, 7;
+	add.u32 %r22, %r9, 3;
+	shl.b32 %r14, %r9, 7;
+	and.b32 %r13, %r3, 127;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u32 %r12, 0;
+NM_LOOP:
+	setp.ge.u32 %p1, %r10, %r31;
+	@%p1 bra NM_DONE;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r3, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r3, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	bar.sync %r22, 128;
+	mul.lo.u32 %r17, %r10, 7;
+	add.u32 %r17, %r17, %r13;
+	add.u32 %r17, %r17, 1;
+	and.b32 %r17, %r17, 127;
+	add.u32 %r17, %r17, %r14;
+	shl.b32 %r16, %r17, 2;
+	add.u32 %r16, %r8, %r16;
+	ld.shared.u32 %r20, [%r16];
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r17, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	setp.ne.u32 %p2, %r20, %r18;
+	selp.u32 %r21, 1, 0, %p2;
+	add.u32 %r11, %r11, %r21;
+	add.u32 %r12, %r12, %r20;
+	bar.sync %r22, 128;
+	add.u32 %r10, %r10, 1;
+	bra NM_LOOP;
+NM_DONE:
+	mul.wide.u32 %rd2, %r4, 16;
+	add.s64 %rd2, %rd1, %rd2;
+	st.global.v4.u32 [%rd2], {%r11, %r12, %r10, %r9};
+	ret;
+}
+
+.visible .entry t3_loop(
+	.param .u64 p_out,
+	.param .u32 p_iters,
+	.param .u32 p_seed
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.shared .align 16 .b8 t3lp_buf[4096];
+
+	ld.param.u64 %rd1, [p_out];
+	cvta.to.global.u64 %rd1, %rd1;
+	ld.param.u32 %r31, [p_iters];
+	ld.param.u32 %r33, [p_seed];
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r8, t3lp_buf;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u32 %r12, 0;
+LP_LOOP:
+	setp.ge.u32 %p1, %r10, %r31;
+	@%p1 bra LP_DONE;
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r3, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	shl.b32 %r16, %r3, 2;
+	add.u32 %r16, %r8, %r16;
+	st.shared.u32 [%r16], %r18;
+	bar.sync 0;
+	mul.lo.u32 %r17, %r10, 97;
+	add.u32 %r17, %r17, %r3;
+	add.u32 %r17, %r17, 1;
+	rem.u32 %r17, %r17, %r2;
+	shl.b32 %r16, %r17, 2;
+	add.u32 %r16, %r8, %r16;
+	ld.shared.u32 %r20, [%r16];
+	mul.lo.u32 %r18, %r1, 0x9E3779B1;
+	xor.b32 %r18, %r18, %r33;
+	mul.lo.u32 %r19, %r10, 0x85EBCA77;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r19, %r17, 0xC2B2AE3D;
+	xor.b32 %r18, %r18, %r19;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x7FEB352D;
+	shr.u32 %r19, %r18, 15;
+	xor.b32 %r18, %r18, %r19;
+	mul.lo.u32 %r18, %r18, 0x846CA68B;
+	shr.u32 %r19, %r18, 16;
+	xor.b32 %r18, %r18, %r19;
+	setp.ne.u32 %p2, %r20, %r18;
+	selp.u32 %r21, 1, 0, %p2;
+	add.u32 %r11, %r11, %r21;
+	add.u32 %r12, %r12, %r20;
+	bar.sync 0;
+	add.u32 %r10, %r10, 1;
+	bra LP_LOOP;
+LP_DONE:
+	mov.u32 %r20, 0;
+	mul.wide.u32 %rd2, %r4, 16;
+	add.s64 %rd2, %rd1, %rd2;
+	st.global.v4.u32 [%rd2], {%r11, %r12, %r10, %r20};
+	ret;
+}
+
+.visible .entry t3_scan(
+	.param .u64 p_in,
+	.param .u64 p_scan,
+	.param .u64 p_tot
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.shared .align 16 .b8 t3sc_buf[3072];
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_scan];
+	ld.param.u64 %rd3, [p_tot];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r8, t3sc_buf;
+	add.u32 %r9, %r8, 1024;
+	add.u32 %r10, %r8, 2048;
+	mul.wide.u32 %rd4, %r4, 4;
+	add.s64 %rd5, %rd1, %rd4;
+	ld.global.u32 %r11, [%rd5];
+	shl.b32 %r12, %r3, 2;
+	add.u32 %r13, %r8, %r12;
+	st.shared.u32 [%r13], %r11;
+	add.u32 %r13, %r10, %r12;
+	st.shared.u32 [%r13], %r11;
+	bar.sync 0;
+	mov.u32 %r14, %r8;
+	mov.u32 %r15, %r9;
+	mov.u32 %r16, 1;
+SC_LOOP:
+	setp.ge.u32 %p1, %r16, 256;
+	@%p1 bra SC_LDONE;
+	add.u32 %r13, %r14, %r12;
+	ld.shared.u32 %r17, [%r13];
+	setp.lt.u32 %p2, %r3, %r16;
+	@%p2 bra SC_SKIP;
+	sub.u32 %r18, %r3, %r16;
+	shl.b32 %r18, %r18, 2;
+	add.u32 %r18, %r14, %r18;
+	ld.shared.u32 %r19, [%r18];
+	add.u32 %r17, %r17, %r19;
+SC_SKIP:
+	add.u32 %r13, %r15, %r12;
+	st.shared.u32 [%r13], %r17;
+	bar.sync 0;
+	mov.u32 %r20, %r14;
+	mov.u32 %r14, %r15;
+	mov.u32 %r15, %r20;
+	shl.b32 %r16, %r16, 1;
+	bra SC_LOOP;
+SC_LDONE:
+	add.u32 %r13, %r14, %r12;
+	ld.shared.u32 %r17, [%r13];
+	add.s64 %rd6, %rd2, %rd4;
+	st.global.u32 [%rd6], %r17;
+	mov.u32 %r21, 128;
+RD_LOOP:
+	setp.eq.u32 %p3, %r21, 0;
+	@%p3 bra RD_DONE;
+	setp.ge.u32 %p4, %r3, %r21;
+	@%p4 bra RD_SKIP;
+	add.u32 %r13, %r10, %r12;
+	ld.shared.u32 %r22, [%r13];
+	shl.b32 %r23, %r21, 2;
+	add.u32 %r23, %r13, %r23;
+	ld.shared.u32 %r24, [%r23];
+	add.u32 %r22, %r22, %r24;
+	st.shared.u32 [%r13], %r22;
+RD_SKIP:
+	bar.sync 0;
+	shr.u32 %r21, %r21, 1;
+	bra RD_LOOP;
+RD_DONE:
+	setp.ne.u32 %p5, %r3, 0;
+	@%p5 bra SC_END;
+	ld.shared.u32 %r22, [%r10];
+	mul.wide.u32 %rd7, %r1, 4;
+	add.s64 %rd7, %rd3, %rd7;
+	st.global.u32 [%rd7], %r22;
+SC_END:
+	ret;
+}

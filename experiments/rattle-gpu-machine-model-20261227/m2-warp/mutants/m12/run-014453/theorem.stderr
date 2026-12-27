@@ -1,0 +1,12 @@
+error: as printed, the two types differ only where one has `known.args.active` (expected), right after `bit_and known.args.active known.args.pred ≡`, and the other has `known.args.pred` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12/Lib.antt:60:21
+   |
+60 |      inl way ↦ inl (way.if-active-pred.is, way.value-is)
+   |                     ^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `known.args.active` (expected) and the other has `known.args.pred` (found)
+      expected type `bit_and known.args.active known.args.pred ≡ known.args.active`, but this has type `bit_and known.args.active known.args.pred ≡ known.args.pred`
+      the `_` at 59:17 was given its value when the text at 59:23–59:42 was checked; the `_` at 59:19 was given its value when the text at 59:3–61:59 was checked
+      one side (found) is shown computed, as a hole's goal is
+      (to paste this, add: from Prim.Native.Nat use bit_and)
+
+found 1 error

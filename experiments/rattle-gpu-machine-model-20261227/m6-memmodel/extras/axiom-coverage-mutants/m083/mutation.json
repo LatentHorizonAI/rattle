@@ -1,0 +1,14 @@
+{
+ "id": "m083",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-no-causality-fr-allows",
+ "original_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 1) pRfsc oRfsc 3",
+ "mutated_statement": "pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 2) pRfsc oRfsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 1) pRfsc oRfsc 3",
+  "new": "AllowedSel (dropSel 2) pRfsc oRfsc 3"
+ },
+ "why_wrong": "dropping Causality-rf keeps code 3 forbidden",
+ "file": "m083/mutant.antt",
+ "check_module": "M083"
+}

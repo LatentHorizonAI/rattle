@@ -1,0 +1,14 @@
+{
+ "id": "m052",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-weak-forbidden",
+ "original_statement": "pub rfsc-weak-forbidden : Allowed tRfsc 3 → ⊥",
+ "mutated_statement": "pub rfsc-weak-forbidden : Allowed (mkT [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ ST rlx 1 2, FN far, LD rlx 0 ] ] oRfsc) 3 → ⊥",
+ "edit": {
+  "old": "Allowed tRfsc 3 → ⊥",
+  "new": "Allowed (mkT [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ ST rlx 1 2, FN far, LD rlx 0 ] ] oRfsc) 3 → ⊥"
+ },
+ "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+ "file": "m052/mutant.antt",
+ "check_module": "M052"
+}

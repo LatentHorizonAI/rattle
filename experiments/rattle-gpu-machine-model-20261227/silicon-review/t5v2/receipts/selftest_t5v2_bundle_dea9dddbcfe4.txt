@@ -1,0 +1,17 @@
+OK   A0 unmodified interpreter run                                  expected PASS                           got PASS
+OK   B1 forbidden MP+F.sc outcome injected consistently (raw, histograms, timing) expected FINDINGS                       got FINDINGS
+OK   B2 same, oracles disabled: catalogue fallback still reports it expected FINDINGS                       got FINDINGS
+OK   B3 forbidden outcome only in histograms (raw keys disagree)    expected FAIL+FINDINGS                  got FAIL+FINDINGS
+OK   B4 allowed weak MP outcome injected: no finding, counted as non-SC expected PASS                           got PASS
+OK   C1 test histogram != sum of launch histograms                  expected FAIL                           got FAIL
+OK   C2 one instance removed from a launch (not K x N)              expected FAIL                           got FAIL
+OK   D1 raw keys byte flipped, sha256 not updated                   expected INCOMPLETE_OR_INTEGRITY_ERROR  got INCOMPLETE_OR_INTEGRITY_ERROR
+OK   D2 transferred raw timing file missing from the archive        expected INCOMPLETE_OR_INTEGRITY_ERROR  got INCOMPLETE_OR_INTEGRITY_ERROR
+OK   E1 recorded launch configuration does not regenerate           expected FAIL                           got FAIL
+OK   E2 recorded placement sha256 does not regenerate               expected FAIL                           got FAIL
+OK   F1 one testing warp did not finish                             expected FAIL                           got FAIL
+OK   F2 go-word poll timeouts: WARN only                            expected PASS                           got PASS
+OK   G1 invalid register value (7) in an MP instance                expected FAIL                           got FAIL
+OK   H1 worker did not complete                                     expected INCOMPLETE_OR_INTEGRITY_ERROR  got INCOMPLETE_OR_INTEGRITY_ERROR
+OK   H2 oracles disabled on the unmodified run: PASS, m6 NOT_CHECKED reported expected PASS                           got PASS
+all_ok True -> receipts/selftest_t5v2_bundle_dea9dddbcfe4.json

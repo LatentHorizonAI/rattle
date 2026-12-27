@@ -1,0 +1,14 @@
+{
+ "id": "m128",
+ "module": "ScplSubsumed",
+ "theorem": "le-one-plus",
+ "original_statement": "pub le-one-plus : (x : ℕ) → 1 ≤ 1 + x",
+ "mutated_statement": "pub le-one-plus : (x : ℕ) → 1 ≤ 0 + x",
+ "edit": {
+  "old": "1 ≤ 1 + x",
+  "new": "1 ≤ 0 + x"
+ },
+ "why_wrong": "x = 0",
+ "file": "m128/mutant.antt",
+ "check_module": "M128"
+}

@@ -1,0 +1,74 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Sentinel distinctness for the gpu_mm_grid oracle (module M1). On the inputs that each export's contract
+-- calls valid, the theory value that the export returns is strictly below that export's sentinel
+-- (2^64 - 1 for u64 results, 2^32 - 1 for u32 results), so a caller can always tell a valid answer from
+-- "out of range". The theory GpuGrid is imported unchanged (src/GpuGrid.antt is a byte copy of ../../GpuGrid.antt).
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌
+from native.Nat use div-le_self
+from std.Logic use inl, inr, ◌⊎◌, ◌≢◌
+from std.Path use ◌≡◌
+from gpumodel.GpuGrid use
+    thread_linear, cta_linear, cta_threads, grid_ctas, thread_x, thread_y, thread_z, global_id,
+    stride_owner, stride_iter, stride_trips, thread_linear_lt, cta_linear_lt, thread_encode_decode,
+    ceil_div_exact, ceil_div_inexact, ceil_div_inexact_lt, stride_trips_none
+
+-- gpu_mm_grid_thread_linear / gpu_mm_grid_cta_linear (u64, sentinel 2^64 - 1)
+pub thread_linear_below_sentinel : (tx ty tz ntx nty ntz : ℕ) → tx < ntx → ty < nty → tz < ntz →
+    cta_threads ntx nty ntz ≤ 18446744073709551615 → thread_linear tx ty tz ntx nty < 18446744073709551615
+thread_linear_below_sentinel tx ty tz ntx nty ntz hx hy hz ht =
+  let a : thread_linear tx ty tz ntx nty < cta_threads ntx nty ntz = thread_linear_lt tx ty tz ntx nty ntz hx hy hz in
+  omega
+
+pub cta_linear_below_sentinel : (cx cy cz ncx ncy ncz : ℕ) → cx < ncx → cy < ncy → cz < ncz →
+    grid_ctas ncx ncy ncz ≤ 18446744073709551615 → cta_linear cx cy cz ncx ncy < 18446744073709551615
+cta_linear_below_sentinel cx cy cz ncx ncy ncz hx hy hz hg =
+  let a : cta_linear cx cy cz ncx ncy < grid_ctas ncx ncy ncz = cta_linear_lt cx cy cz ncx ncy ncz hx hy hz in
+  omega
+
+-- gpu_mm_grid_thread_x / _y / _z (u32 arguments and results, sentinel 2^32 - 1)
+pub thread_coords_below_sentinel : (t ntx nty ntz : ℕ) → t < cta_threads ntx nty ntz →
+    ntx < 4294967296 → nty < 4294967296 → ntz < 4294967296 →
+    (thread_x t ntx < 4294967295) × (thread_y t ntx nty < 4294967295) × (thread_z t ntx nty < 4294967295)
+thread_coords_below_sentinel t ntx nty ntz h hx hy hz =
+  let d = thread_encode_decode t ntx nty ntz h in
+  let a : thread_x t ntx < ntx = d.0 in
+  let b : thread_y t ntx nty < nty = d.1 in
+  let c : thread_z t ntx nty < ntz = d.2 in
+  (omega, omega, omega)
+
+-- gpu_mm_grid_global_id (valid iff t < nt and c * nt + t <= 2^64 - 2)
+pub global_id_below_sentinel : (c t nt : ℕ) → global_id c t nt ≤ 18446744073709551614 →
+    global_id c t nt < 18446744073709551615
+global_id_below_sentinel c t nt h = omega
+
+-- gpu_mm_grid_stride_owner / _iter (valid iff p >= 1 and k <= 2^64 - 2)
+pub stride_below_sentinel : (k p : ℕ) → 1 ≤ p → k < 18446744073709551615 →
+    (stride_owner k p < 18446744073709551615) × (stride_iter k p < 18446744073709551615)
+stride_below_sentinel k p hp hk =
+  let a : k / p ≤ k = div-le_self k p in
+  (omega, omega)
+
+-- gpu_mm_grid_stride_trips (valid iff p >= 1 and n <= 2^64 - 2): a thread runs at most n trips
+pub stride_trips_le : (n p g : ℕ) → 1 ≤ p → stride_trips n p g ≤ n
+stride_trips_le n p g hp =
+  let cases : (n ≤ g) ⊎ (g < n) = omega in
+  elim cases
+    [ inl le ↦ let z : stride_trips n p g ≡ 0 = stride_trips_none n p g hp le in omega
+    | inr lt ↦
+        let b0 : (n - g) / p ≤ n - g = div-le_self (n - g) p in
+        let c2 : ((n - g) % p < 1) ⊎ (1 ≤ (n - g) % p) = omega in
+        elim c2
+          [ inl z0 ↦
+              let e : (n - g + p - 1) / p ≡ (n - g) / p = ceil_div_exact (n - g) p hp (omega) in
+              omega
+          | inr nz ↦
+              let ne : (n - g) % p ≢ 0 = λ e0. omega in
+              let e : (n - g + p - 1) / p ≡ (n - g) / p + 1 = ceil_div_inexact (n - g) p hp ne in
+              let b : (n - g) / p < n - g = ceil_div_inexact_lt (n - g) p hp ne in
+              omega ] ]
+
+pub stride_trips_below_sentinel : (n p g : ℕ) → 1 ≤ p → n < 18446744073709551615 →
+    stride_trips n p g < 18446744073709551615
+stride_trips_below_sentinel n p g hp hn =
+  let a : stride_trips n p g ≤ n = stride_trips_le n p g hp in
+  omega

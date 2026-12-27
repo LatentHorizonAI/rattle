@@ -1,0 +1,102 @@
+{
+ "agent": "cc-opus55-gpu-mm-f6",
+ "what": "verify/mutants/w01 (Coherence replaced by a duplicate of Causality-fr in AxiomsM and the checker) with the unchanged extras modules",
+ "theory_is_w01": true,
+ "sha256": {
+  "src/GpuMemoryModel.antt": "72fcdb8fd0f8c6d01f76114fbc6acceab5c5f7cb1992664ac7e402cfb8100dea",
+  "src/Lib.antt": "7a2a65bacf9f2ac5baa3d34014f96161f696717776a7750be7b4e1d080ba0721",
+  "src/AxiomCoverage.antt": "7300640f2599140cf62117e1759d990ae32b7201e50de27942c0406f98096b48",
+  "src/ScplSubsumed.antt": "1116d4944b3ac84e5596f15713909b9c5e423b78cd8aad51a537848c90bd84fd",
+  "verify/mutants/w01/GpuMemoryModel.antt": "72fcdb8fd0f8c6d01f76114fbc6acceab5c5f7cb1992664ac7e402cfb8100dea"
+ },
+ "modules": {
+  "GpuMemoryModel": {
+   "admitted": 466,
+   "rejected": 0,
+   "holes": 0
+  },
+  "AxiomCoverage": {
+   "admitted": 77,
+   "rejected": 15,
+   "holes": 0
+  },
+  "Lib": {
+   "admitted": 0,
+   "rejected": 0,
+   "holes": 0
+  },
+  "ScplSubsumed": {
+   "admitted": 73,
+   "rejected": 2,
+   "holes": 0
+  }
+ },
+ "rc": "ANTT_CHECK_RC=1",
+ "status": "REJECTED",
+ "rejected_directly": [
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "sel-all-iff",
+   "line": "src/AxiomCoverage.antt:66:57: TypeMismatch: in `sel-all-iff`: expected type `AxCoherence (rfM es c) (baseM es c) (frM es c)`, but this has type `AxCoherence (rfM es c) (baseM es c) (coM es c)`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "allowed-to-sel",
+   "line": "src/AxiomCoverage.antt:207:85: TypeMismatch: in `allowed-to-sel`: as printed, the two types differ only where one has `coM` (expected), right after `AxCoherence (rfM (evsOf p) a.0) (baseM (evsOf p) a.0) (`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "sra-codes",
+   "line": "src/AxiomCoverage.antt:237:13: TypeMismatch: in `sra-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSra) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "sra-weak-verdict",
+   "line": "src/AxiomCoverage.antt:243:20: TypeMismatch: in `sra-weak-verdict`: expected type `verdict tSra 3 ≡ false`, but this has type `verdict tSra 3 ≡ verdict tSra 3`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "w2fsc-codes",
+   "line": "src/AxiomCoverage.antt:294:15: TypeMismatch: in `w2fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tW2fsc) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "w2fsc-weak-verdict",
+   "line": "src/AxiomCoverage.antt:300:22: TypeMismatch: in `w2fsc-weak-verdict`: expected type `verdict tW2fsc 3 ≡ false`, but this has type `verdict tW2fsc 3 ≡ verdict tW2fsc 3`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "rfsc-codes",
+   "line": "src/AxiomCoverage.antt:346:14: TypeMismatch: in `rfsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tRfsc) (0 ∷ 1 ∷ 2 ∷ []) 4 ≡`"
+  },
+  {
+   "module": "AxiomCoverage",
+   "kind": "TypeMismatch",
+   "theorem": "rfsc-weak-verdict",
+   "line": "src/AxiomCoverage.antt:352:21: TypeMismatch: in `rfsc-weak-verdict`: expected type `verdict tRfsc 3 ≡ false`, but this has type `verdict tRfsc 3 ≡ verdict tRfsc 3`"
+  },
+  {
+   "module": "ScplSubsumed",
+   "kind": "TypeMismatch",
+   "theorem": "drop-scpl-allowed",
+   "line": "src/ScplSubsumed.antt:401:79: TypeMismatch: in `drop-scpl-allowed`: as printed, the two types first differ where one has `(mkT p o).‹private gpumodel.GpuMemoryModel.Test.prog›`"
+  }
+ ],
+ "dependents_not_checked": [
+  "src/AxiomCoverage.antt:245:5: DependsOnUnadmitted: 1 declaration that depends on `sra-weak-verdict`, which was rejected, was not checked: sra-weak-forbidden",
+  "src/AxiomCoverage.antt:252:5: DependsOnUnadmitted: 1 declaration that depends on `sra-codes`, which was rejected, was not checked: sra-sc-allowed",
+  "src/AxiomCoverage.antt:302:5: DependsOnUnadmitted: 1 declaration that depends on `w2fsc-weak-verdict`, which was rejected, was not checked: w2fsc-weak-forbidden",
+  "src/AxiomCoverage.antt:308:5: DependsOnUnadmitted: 1 declaration that depends on `w2fsc-codes`, which was rejected, was not checked: w2fsc-sc-allowed",
+  "src/AxiomCoverage.antt:354:5: DependsOnUnadmitted: 1 declaration that depends on `rfsc-weak-verdict`, which was rejected, was not checked: rfsc-weak-forbidden",
+  "src/AxiomCoverage.antt:360:5: DependsOnUnadmitted: 1 declaration that depends on `rfsc-codes`, which was rejected, was not checked: rfsc-sc-allowed",
+  "src/AxiomCoverage.antt:388:5: DependsOnUnadmitted: 1 declaration that depends on `allowed-to-sel`, which was rejected, was not checked: sel-monotone",
+  "src/ScplSubsumed.antt:410:5: DependsOnUnadmitted: 1 declaration that depends on `drop-scpl-allowed`, which was rejected, was not checked: drop-scpl-verdict"
+ ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "cc-gpu-machine-model.native-test-sensitivity.v1",
+  "module": "M1 grid (gpu_mm_grid)",
+  "purpose": "show that test_native.py detects wrong exports: the same test is run against an unproved C stand-in (sensitivity/wrong_oracle.c, built with cc -O2 -shared) with 6 deliberate bugs and 10 correct exports",
+  "wrong_library": "sensitivity/wrong_oracle_v2.so",
+  "wrong_library_sha256": "b31c3fae48cce46044bd70eca6b74729803532a6c234af8dedb011ca9308f126",
+  "wrong_source_sha256": "331cdefc636140615ae879dadd234b9272163091af0786013ab778e9431ca6d7",
+  "random_cases_per_group": 100000,
+  "seed": 20261227,
+  "total_cases": 4057931,
+  "total_mismatches": 328493,
+  "every_broken_export_detected_and_no_false_alarm": true,
+  "per_export": {
+    "gpu_mm_grid_thread_linear": {
+      "deliberately_broken": true,
+      "bug": "no T <= 2^64-1 guard (wraps)",
+      "cases": 275616,
+      "mismatches": 39311,
+      "first_example": {
+        "args": [
+          578775741,
+          15,
+          1373050507,
+          2252120959,
+          63,
+          2399750070
+        ],
+        "got": 10345936245822475385,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_cta_linear": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 275616,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_x": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_y": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_thread_z": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 110633,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_global_id": {
+      "deliberately_broken": true,
+      "bug": "no t < T check",
+      "cases": 214375,
+      "mismatches": 34751,
+      "first_example": {
+        "args": [
+          0,
+          0,
+          0
+        ],
+        "got": 0,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_warp": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 174221,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_lane": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 174221,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_warps_per_cta": {
+      "deliberately_broken": true,
+      "bug": "(T+31)/32 wraps near 2^64",
+      "cases": 102101,
+      "mismatches": 3511,
+      "first_example": {
+        "args": [
+          18446744073709551615
+        ],
+        "got": 0,
+        "want": 576460752303423488
+      }
+    },
+    "gpu_mm_grid_active_lanes": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 176263,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_lane_mask": {
+      "deliberately_broken": true,
+      "bug": "partial warp one lane too wide",
+      "cases": 176263,
+      "mismatches": 15753,
+      "first_example": {
+        "args": [
+          0,
+          0
+        ],
+        "got": 1,
+        "want": 0
+      }
+    },
+    "gpu_mm_grid_stride_owner": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 915900,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_stride_iter": {
+      "deliberately_broken": true,
+      "bug": "no k <= 2^64-2 guard",
+      "cases": 915900,
+      "mismatches": 1028,
+      "first_example": {
+        "args": [
+          18446744073709551615,
+          1883653952
+        ],
+        "got": 9793064195,
+        "want": 18446744073709551615
+      }
+    },
+    "gpu_mm_grid_stride_trips": {
+      "deliberately_broken": true,
+      "bug": "floor instead of ceiling",
+      "cases": 288600,
+      "mismatches": 234139,
+      "first_example": {
+        "args": [
+          1,
+          2,
+          0
+        ],
+        "got": 0,
+        "want": 1
+      }
+    },
+    "gpu_mm_grid_sm75_block_ok": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 25625,
+      "mismatches": 0,
+      "first_example": null
+    },
+    "gpu_mm_grid_sm75_grid_ok": {
+      "deliberately_broken": false,
+      "bug": null,
+      "cases": 11331,
+      "mismatches": 0,
+      "first_example": null
+    }
+  }
+}

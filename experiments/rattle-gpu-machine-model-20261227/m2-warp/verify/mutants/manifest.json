@@ -1,0 +1,65 @@
+[
+ {
+  "id": "v01",
+  "file": "gpu_mm_warp.rt",
+  "description": "popc returns count % 32 (wrong only for x = 0xFFFFFFFF: 0 instead of 32)",
+  "old": "        i = i + 1;\n    }\n    count\n}",
+  "new": "        i = i + 1;\n    }\n    count % 32\n}",
+  "counterexample": "popc(0xFFFFFFFF): spec 32, body 0",
+  "edited_sha256": "09b1b6e16f156eb98e13e969fc2b50dc2e2e34113069ea054d604fe09c159884"
+ },
+ {
+  "id": "v02",
+  "file": "gpu_mm_warp.rt",
+  "description": "cuda_c boundary: width < 31 instead of width < 32 (wrong only for width = 31)",
+  "old": "    let s = if width < 32 { 32 - width } else { 0 };",
+  "new": "    let s = if width < 31 { 32 - width } else { 0 };",
+  "counterexample": "cuda_c(1, 31): spec (1 << 8) | 31 = 287, body 31; cuda_c(0, 31): spec 256, body 0",
+  "edited_sha256": "29d983c8dda1234d952bb5ad45b4c79ea71f72ab1a4ed558304d99a158f38da9"
+ },
+ {
+  "id": "v03",
+  "file": "gpu_mm_warp.rt",
+  "description": "shfl_src drops the !pval fallback (returns raw j instead of the own lane)",
+  "old": "    if p { j | 32 } else { l }",
+  "new": "    if p { j | 32 } else { j }",
+  "counterexample": "shfl_src(up=0, lane=3, b=5, c=0): spec 3 (pval false, own lane), body 0; shfl_src(down=1, 30, 5, 31): spec 30, body 35",
+  "edited_sha256": "45444ee242da39a9762530e70691185416237cecfe22f64412a36fa3cddb4a16"
+ },
+ {
+  "id": "v04",
+  "file": "gpu_mm_warp.rt",
+  "description": "vote.any tests ballot > 1 instead of ballot != 0 (wrong when only lane 0 votes)",
+  "old": "    if (active & pred) != 0 { 1 } else { 0 }",
+  "new": "    if (active & pred) > 1 { 1 } else { 0 }",
+  "counterexample": "any(1, 1): spec 1, body 0",
+  "edited_sha256": "8dd8c78e9cf3ac70dc0e32a66b32e1c5f8851d613f697b9900eebc6f8f680294"
+ },
+ {
+  "id": "v05",
+  "file": "gpu_mm_warp.rt",
+  "description": "vote.uni drops the all-false case (only ballot == active counts as uniform)",
+  "old": "    if bal == 0 { 1 } else if bal == active { 1 } else { 0 }",
+  "new": "    if bal == active { 1 } else { 0 }",
+  "counterexample": "uni(3, 0): spec 1 (all active lanes false), body 0",
+  "edited_sha256": "e4bcb389d9ce4c2f02d8d199fffda1d68c3278d6582b5e42272e064bfe5bc7c2"
+ },
+ {
+  "id": "v06",
+  "file": "GpuWarp.antt",
+  "description": "theory: shfl.up pval with natural subtraction, maxLane <= lane - bval (the signed-compare pitfall)",
+  "old": "  cond (eqb mode 0) (leb (bv + max_lane lane seg cv) lane)",
+  "new": "  cond (eqb mode 0) (leb (max_lane lane seg cv) (lane - bv))",
+  "counterexample": "up, lane 0, b 1, full width: PTX j = -1 < maxLane 0 so pval false; mutant 0 - 1 = 0 >= 0 gives pval true",
+  "edited_sha256": "fb5362e89eb6938e81b53cac9d61b89d805eed9a4dad281561fb1f81ddc47280"
+ },
+ {
+  "id": "v07",
+  "file": "GpuWarp.antt",
+  "description": "theory: CUDA's c for __shfl_up_sync also ors in 0x1f (as for down/xor/idx)",
+  "old": "cuda_c mode w = (32 - w) * 256 + cond (eqb mode 0) 0 31",
+  "new": "cuda_c mode w = (32 - w) * 256 + 31",
+  "counterexample": "cuda_c 0 32: CUDA 0, mutant 31; up at full width then gets maxLane 31, pval only for j = 31",
+  "edited_sha256": "03c0d130312ec1986cb3e2a15c4a73101eca852971d1997f72a79448755d6e1f"
+ }
+]

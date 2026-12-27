@@ -1,0 +1,91 @@
+note: this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+proved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)
+
+export gpu_mm_barrier::gpu_mm_barrier_arrive, as symbol `gpu_mm_barrier_arrive`
+    // Its type is `fn(u32, u32, u32) -> u64`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_arrive(arrived: u32, expected: u32, generation: u32) -> u64
+        ensures exact { result ≡ arrive_packed expected arrived generation }
+    {
+        let a: u64 = (arrived as u64) + 1;
+        if a < (expected as u64) {
+            (generation as u64) * 4294967296 + a
+        } else {
+            (((generation as u64) + 1) % 4294967296) * 4294967296
+        }
+    }
+
+export gpu_mm_barrier::gpu_mm_barrier_released, as symbol `gpu_mm_barrier_released`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_released(arrived_before: u32, expected: u32) -> u32
+        ensures exact { result ≡ released arrived_before expected }
+    {
+        if (arrived_before as u64) + 1 < (expected as u64) { 0 } else { 1 }
+    }
+
+export gpu_mm_barrier::gpu_mm_barrier_valid_count, as symbol `gpu_mm_barrier_valid_count`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_valid_count(b: u32, cta_size: u32) -> u32
+        ensures exact { result ≡ b2n (valid_count b cta_size) }
+    {
+        let rounded: u64 = (((cta_size as u64) + 31) / 32) * 32;
+        if b == 0 { return 0; }
+        if b % 32 != 0 { return 0; }
+        if (b as u64) > rounded { return 0; }
+        1
+    }
+
+export gpu_mm_barrier::gpu_mm_barrier_valid_id, as symbol `gpu_mm_barrier_valid_id`
+    // Its type is `fn(u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_valid_id(id: u32) -> u32
+        ensures exact { result ≡ b2n (valid_bar_id id) }
+    {
+        if id < 16 { 1 } else { 0 }
+    }
+
+export gpu_mm_barrier::gpu_mm_barrier_blocks, as symbol `gpu_mm_barrier_blocks`
+    // Its type is `fn(u32, u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_blocks(kind: u32, arrived: u32, expected: u32) -> u32
+        ensures exact { result ≡ b2n (blocks (kind_of kind) expected (arrived, 0)) }
+    {
+        if kind != 0 { return 0; }
+        if (arrived as u64) + 1 < (expected as u64) { 1 } else { 0 }
+    }
+
+export gpu_mm_barrier::gpu_mm_barrier_pair_race, as symbol `gpu_mm_barrier_pair_race`
+    // Its type is `fn(u32, u32, u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_barrier_pair_race(k0: u32, a0: u32, k1: u32, a1: u32) -> u32
+        ensures exact { result ≡ b2n (pair_race k0 a0 k1 a1) }
+    {
+        if a0 != a1 { return 0; }
+        if k0 == 1 && k1 < 2 { return 1; }
+        if k1 == 1 && k0 < 2 { return 1; }
+        0
+    }
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.

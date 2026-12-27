@@ -1,0 +1,18 @@
+ 1 MP           cand= 4 allowed=[0, 1, 2, 3] antt=True so=True sc=[0, 2, 3] weak=1 exp=allowed ok=True forb={}
+ 2 MP+rel+acq   cand= 4 allowed=[0, 2, 3] antt=True so=True sc=[0, 2, 3] weak=1 exp=forbidden ok=True forb={'1': ['causality-2']}
+ 3 MP+F.ar      cand= 4 allowed=[0, 2, 3] antt=True so=True sc=[0, 2, 3] weak=1 exp=forbidden ok=True forb={'1': ['causality-2']}
+ 4 MP+F.sc      cand= 8 allowed=[0, 2, 3] antt=True so=True sc=[0, 2, 3] weak=1 exp=forbidden ok=True forb={'1': ['causality-2']}
+ 5 SB           cand= 4 allowed=[0, 1, 2, 3] antt=True so=True sc=[1, 2, 3] weak=0 exp=allowed ok=True forb={}
+ 6 SB+F.sc      cand= 8 allowed=[1, 2, 3] antt=True so=True sc=[1, 2, 3] weak=0 exp=forbidden ok=True forb={'0': ['causality-2']}
+ 7 SB+F.ar      cand= 4 allowed=[0, 1, 2, 3] antt=True so=True sc=[1, 2, 3] weak=0 exp=allowed ok=True forb={}
+ 8 LB           cand= 4 allowed=[0, 1, 2, 3] antt=True so=True sc=[0, 1, 2] weak=3 exp=allowed ok=True forb={}
+ 9 LB+acq+rel   cand= 4 allowed=[0, 1, 2] antt=True so=True sc=[0, 1, 2] weak=3 exp=forbidden ok=True forb={'3': ['causality-1']}
+10 CoRR         cand= 4 allowed=[0, 2, 3] antt=True so=True sc=[0, 2, 3] weak=1 exp=forbidden ok=True forb={'1': ['sc-per-loc']}
+11 2+2W         cand= 4 allowed=[0, 1, 2, 3] antt=True so=True sc=[0, 1, 2] weak=3 exp=allowed ok=True forb={}
+12 IRIW         cand=16 allowed=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] antt=True so=True sc=[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] weak=5 exp=allowed ok=True forb={}
+13 IRIW+F.sc    cand=32 allowed=[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] antt=True so=True sc=[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] weak=5 exp=forbidden ok=True forb={'5': ['causality-2']}
+14 WRC+rel+acq  cand= 8 allowed=[0, 1, 2, 4, 5, 6, 7] antt=True so=True sc=[0, 1, 2, 4, 5, 6, 7] weak=3 exp=forbidden ok=True forb={'3': ['causality-2']}
+15 WRC          cand= 8 allowed=[0, 1, 2, 3, 4, 5, 6, 7] antt=True so=True sc=[0, 1, 2, 4, 5, 6, 7] weak=3 exp=allowed ok=True forb={}
+unknown ids (id, allowed(id,0), weak, count): [(0, 2, 4294967295, 0), (16, 2, 4294967295, 0), (17, 2, 4294967295, 0), (100, 2, 4294967295, 0), (4294967295, 2, 4294967295, 0)]
+DISAGREEMENTS []
+RC=0

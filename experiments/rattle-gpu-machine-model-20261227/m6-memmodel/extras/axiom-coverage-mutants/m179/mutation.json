@@ -1,0 +1,14 @@
+{
+ "id": "m179",
+ "module": "ScplSubsumed",
+ "theorem": "co-W2",
+ "original_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isW es y ≡ true",
+ "mutated_statement": "pub co-W2 : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → mget (coM es c) x y ≡ true → isR es y ≡ true",
+ "edit": {
+  "old": "→ isW es y ≡ true",
+  "new": "→ isR es y ≡ true"
+ },
+ "why_wrong": "y is a write",
+ "file": "m179/mutant.antt",
+ "check_module": "M179"
+}

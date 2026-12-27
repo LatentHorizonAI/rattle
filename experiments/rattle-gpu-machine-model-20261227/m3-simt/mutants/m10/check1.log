@@ -1,0 +1,13 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m10/antt1/cache
+src/Lib.antt:182:3: TypeMismatch: in `loop_refines`: as printed, the two types first differ where one has `(suc f)` (expected), right after `loop_warp`, and the other has `f` (found)
+  computed as far as they go, the two types differ only where one has `active` (expected) and the other has `(λ l'. active l' && not (is_eq (compare (eval e l' (R l')) 0)))` (found)
+  expected type `loop_warp (suc f) e bw active R l ≡ cond (active l) (loop_thread (suc f) e (bt l) l (R l)) (R l)`
+  but this has type `loop_warp f e bw (taken_set active e R) (bw (taken_set active e R) R) l ≡ cond (active l) (cond (nz (eval e l (R l))) (loop_thread f e (bt l) l (bt l (R l))) (R l)) (R l)`
+  `eval e l (R l)` computes no further: `eval` matches on `e`; `loop_thread f e (bt l) l (bt l (R l))` computes no further: `loop_thread` matches on `f`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:189:5: DependsOnUnadmitted: 17 declarations that depend on `loop_refines`, which was rejected, were not checked: simt_refines_threads, simt_refines_threads_warp (via simt_refines_threads), simt_refines_threads_sched and 14 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 145 declaration(s) admitted, 18 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 145 declaration(s) admitted, 18 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 934 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 145 declaration(s) admitted, 18 not, in 4.67 s

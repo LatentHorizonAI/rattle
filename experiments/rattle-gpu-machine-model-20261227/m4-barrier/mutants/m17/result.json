@@ -1,0 +1,16 @@
+{
+  "id": "m17",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_pair_race forgets the Ld-vs-St direction",
+  "old": "    if k1 == 1 && k0 < 2 { return 1; }\n",
+  "new": "",
+  "mutated_sha256": "10f26a8010ccf7de9cef7144db5754b5009d9f449769af0d7425ed305e61f7ae",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m17 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m17/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.26,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_pair_race` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

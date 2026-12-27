@@ -1,0 +1,16 @@
+{
+  "id": "m04",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "dropped hypothesis: drf_schedule_independence with RaceFree replaced by a trivial premise",
+  "old": "    RaceFree n prog \u2192 (s1 s2 : List \u2115) \u2192 Complete n prog s1 \u2192 Complete n prog s2 \u2192",
+  "new": "    (n \u2261 n) \u2192 (s1 s2 : List \u2115) \u2192 Complete n prog s1 \u2192 Complete n prog s2 \u2192",
+  "mutated_sha256": "3951d5219e92eb22ad218a3b4886eef176fcd044646c997b469e4430a54e0c68",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m04/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m04/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 7.09,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:712:97: TypeMismatch: in `drf_schedule_independence`: expected type `RaceFree n prog`, but this has type `n \u2261 n`",
+  "verdict": "REJECTED"
+}

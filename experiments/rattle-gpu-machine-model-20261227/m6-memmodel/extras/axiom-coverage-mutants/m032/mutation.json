@@ -1,0 +1,14 @@
+{
+ "id": "m032",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-closed",
+ "original_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ true",
+ "mutated_statement": "pub w2fsc-closed : allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ true",
+ "edit": {
+  "old": "closedAll tW2fsc ≡ true",
+  "new": "allProd (opts (evsOf pW2fsc)) (λ c. not (closedC (evsOf pW2fsc) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is certified",
+ "file": "m032/mutant.antt",
+ "check_module": "M032"
+}

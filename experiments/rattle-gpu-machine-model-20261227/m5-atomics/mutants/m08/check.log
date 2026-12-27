@@ -1,0 +1,26 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m08/antt/cache-fresh-1798334841262508940
+src/Lib.antt:134:32: TypeMismatch: in `word_closed`: expected type `atom_new (aexch b) m < 4294967296`, but this has type `op_words (aexch b)`
+  computed as far as they go, the two types are `suc (max m b) ≤ 4294967296` (expected) and `suc b ≤ 4294967296` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:142:5: DependsOnUnadmitted: 2 declarations that depend on `word_closed`, which was rejected, were not checked: final_word, returned_words (via final_word)
+src/Lib.antt:376:30: TypeMismatch: in `exch_last_wins`: as printed, the two types differ only where one has `v t` (expected), right after `final (λ u. aexch (v u)) init ([] ++ t ∷ []) ≡`
+  and the other has `final (λ u. aexch (v u)) init ([] ++ t ∷ [])` (found)
+  computed as far as they go, the two types are `Path ℕ (max init (v t)) (v t)` (expected) and `Path ℕ (max init (v t)) (max init (v t))` (found)
+  expected type `final (λ u. aexch (v u)) init ([] ++ t ∷ []) ≡ v t`, but this has type `final (λ u. aexch (v u)) init ([] ++ t ∷ []) ≡ final (λ u. aexch (v u)) init ([] ++ t ∷ [])`
+src/Lib.antt:374:5: note: the two sides may simply be different. (in `exch_last_wins`)
+  If they should be equal, what stands between them may be `max` (`Prim.Native.Nat.max`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+src/Lib.antt:384:49: TypeMismatch: in `exch_order_dependent`: as printed, the two types differ only where one has `1` (expected), right after `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡`
+  and the other has `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])` (found)
+  computed as far as they go, the two types are `Path ℕ 2 1` (expected) and `Path ℕ 2 2` (found)
+  expected type `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡ 1`, but this has type `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡ final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])`
+src/Lib.antt:390:29: TypeMismatch: in `exch_not_order_independent`: computed as far as they go, the two types are `Path ℕ 2 1` (expected) and `Path ℕ 2 2` (found)
+  expected type `◌≡◌ {A = ℕ} 2 1`, but this has type `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡ final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])`
+src/Lib.antt: 113 declaration(s) admitted, 6 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 113 declaration(s) admitted, 6 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 999 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 113 declaration(s) admitted, 6 not, in 8.98 s
+ANTT_CHECK_RC=1

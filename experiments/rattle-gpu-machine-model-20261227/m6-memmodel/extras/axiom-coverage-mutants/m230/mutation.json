@@ -1,0 +1,14 @@
+{
+ "id": "m230",
+ "module": "ScplSubsumed",
+ "theorem": "drop-scpl-allowed",
+ "original_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+ "mutated_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) (suc k)",
+ "edit": {
+  "old": "→ Allowed (mkT p o) k",
+  "new": "→ Allowed (mkT p o) (suc k)"
+ },
+ "why_wrong": "wrong code",
+ "file": "m230/mutant.antt",
+ "check_module": "M230"
+}

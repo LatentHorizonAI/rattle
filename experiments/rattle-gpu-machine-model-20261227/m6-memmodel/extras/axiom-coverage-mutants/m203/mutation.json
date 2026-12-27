@@ -1,0 +1,14 @@
+{
+ "id": "m203",
+ "module": "ScplSubsumed",
+ "theorem": "po-base",
+ "original_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es x y ≡ true → x < nE es → y < nE es → mget (baseM es c) x y ≡ true",
+ "mutated_statement": "pub po-base : (es : List Ev) (c : List (ℕ × ℕ)) (x y : ℕ) → poF es x y ≡ true → x < nE es → y < nE es → mget (baseM es c) y x ≡ true",
+ "edit": {
+  "old": "→ mget (baseM es c) x y ≡ true",
+  "new": "→ mget (baseM es c) y x ≡ true"
+ },
+ "why_wrong": "base causality is not symmetric",
+ "file": "m203/mutant.antt",
+ "check_module": "M203"
+}

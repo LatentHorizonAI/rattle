@@ -1,0 +1,13 @@
+{
+  "id": "v06",
+  "breaks": "pair_race: Comp (kind 2) treated like a load (St vs Comp reported as a race)",
+  "old": "    if k0 == 1 && k1 < 2 { return 1; }",
+  "new": "    if k0 == 1 && k1 < 3 { return 1; }",
+  "mutated_rt_sha256": "c3a5fb350c6151676c4665636c3120b0b5ecb00a7e7bc3a5c25363826a524dee",
+  "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v06 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v06/run --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.4,
+  "first_error_line": "error: `gpu_mm_barrier_pair_race` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

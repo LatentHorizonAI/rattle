@@ -1,0 +1,16 @@
+{
+  "id": "m19",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "race-freedom checker ignores loads (only store/store conflicts); breaks race_free_b_sound",
+  "old": "st_ok (St a e) ul = not (touches ul a)",
+  "new": "st_ok (St a e) ul = not (writes ul a)",
+  "mutated_sha256": "5e74a19813f37ef59e16fd0e9d797285210d67bbb34fac6d7f9f51a0a77072ca",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m19/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m19/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 8.25,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:980:96: TypeMismatch: in `st_ok_sound`: expected type `not (touches ul b) \u2261 true`, but this has type `st_ok (St b e) ul \u2261 true`",
+  "verdict": "REJECTED"
+}

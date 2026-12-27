@@ -1,0 +1,11 @@
+{
+ "id": "m01",
+ "target": "uniform_else_then_side_noop",
+ "what": "wrong side: claims the ELSE side (not-taken set) is a no-op in a uniform-else branch; the proof is adapted to that side, with grind asked for the per-lane emptiness",
+ "edits": [
+  [
+   "  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+   "  wexec s (not_taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (not_taken_set active e R) R2 l (grind (h l)))"
+  ]
+ ]
+}

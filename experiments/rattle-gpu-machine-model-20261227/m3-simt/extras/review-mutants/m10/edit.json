@@ -1,0 +1,19 @@
+{
+ "id": "m10",
+ "target": "divergent_branch_cost_both_sides",
+ "what": "off-by-one bound l1 < 33 on the taken lane (lane 32 is free in the cost model); the bound is passed to issue_busy through omega",
+ "edits": [
+  [
+   "  l1 < 32 → taken_set active e R l1 ≡ true → l2 < 32",
+   "  l1 < 33 → taken_set active e R l1 ≡ true → l2 < 32"
+  ],
+  [
+   "issue_busy active l1 h1 (taken_within active e R l1 t1)",
+   "issue_busy active l1 (omega h1) (taken_within active e R l1 t1)"
+  ],
+  [
+   "issue_busy (taken_set active e R) l1 h1 t1",
+   "issue_busy (taken_set active e R) l1 (omega h1) t1"
+  ]
+ ]
+}

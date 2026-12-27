@@ -1,0 +1,14 @@
+{
+ "id": "m166",
+ "module": "ScplSubsumed",
+ "theorem": "q-irr",
+ "original_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es x x → ⊥",
+ "mutated_statement": "pub q-irr : (es : List Ev) (x : ℕ) → QRel es (suc x) x → ⊥",
+ "edit": {
+  "old": "QRel es x x → ⊥",
+  "new": "QRel es (suc x) x → ⊥"
+ },
+ "why_wrong": "a write followed by a read",
+ "file": "m166/mutant.antt",
+ "check_module": "M166"
+}

@@ -1,0 +1,23 @@
+{
+ "mutants": [
+  {
+   "id": "v09",
+   "file": "GpuAtomics.antt",
+   "description": "theory: max_new defined as min AND max_final_closed removed, so only the oracle contract can notice (max laws/order independence still hold for min)",
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v09 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v09/run --upto theorem",
+   "exit_code": 1,
+   "rejected": true,
+   "errors": [
+    "error: `gpu_mm_atomics_max` has goals that its tactic doesn't prove"
+   ],
+   "failing_goals": [
+    "returns-clause-exact@line39",
+    "returns-clause-model@line39"
+   ],
+   "elapsed_s": 316.6
+  }
+ ],
+ "total": 1,
+ "rejected": 1,
+ "finished_at_utc": "2026-12-27T02:50:50Z"
+}

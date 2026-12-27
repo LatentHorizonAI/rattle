@@ -1,0 +1,115 @@
+{
+ "verifier": "cc-opus55-gpu-mm-v6",
+ "total": 6,
+ "rejected": 6,
+ "mutants": [
+  {
+   "id": "v01",
+   "description": "allowed: out-of-range / unknown sentinel 0 instead of 2",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "    } else {\n        2\n    }",
+     "new": "    } else {\n        0\n    }",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v01 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v01/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove",
+   "elapsed_s": 292.9
+  },
+  {
+   "id": "v02",
+   "description": "allowed: bit k read as (mask / (k+1)) % 2 instead of (mask >> k) % 2 (same for k = 0, 1)",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "(mask_of(test_id) >> code) % 2",
+     "new": "(mask_of(test_id) / (code + 1)) % 2",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v02/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove",
+   "elapsed_s": 1218.1
+  },
+  {
+   "id": "v03",
+   "description": "weak_code: unknown-id sentinel 0 instead of 4294967295",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "        4294967295\n",
+     "new": "        0\n",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v03/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: `gpu_mm_memmodel_weak_code` has goals that its tactic doesn't prove",
+   "elapsed_s": 253.0
+  },
+  {
+   "id": "v04",
+   "description": "outcome_count: WRC+rel+acq (id 14) reports 4 outcome codes instead of 8",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "{\n    count_of(test_id)\n}",
+     "new": "{\n    if test_id == 14 {\n        4\n    } else {\n        count_of(test_id)\n    }\n}",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v04/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: `gpu_mm_memmodel_outcome_count` has goals that its tactic doesn't prove",
+   "elapsed_s": 18.3
+  },
+  {
+   "id": "v05",
+   "description": "allowed: whole shifted mask returned, the % 2 bit mask dropped",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "(mask_of(test_id) >> code) % 2",
+     "new": "mask_of(test_id) >> code",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v05/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove",
+   "elapsed_s": 15.5
+  },
+  {
+   "id": "v06",
+   "description": "consistent lie in table and oracle: tmask 14 and mask_of(14) both 255 (WRC+rel+acq weak code 3 'allowed'); only the theory's table theorem can catch it",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "cond (eqb t 14) 247",
+     "new": "cond (eqb t 14) 255",
+     "occurrences": 1
+    },
+    {
+     "file": "memmodel.rt",
+     "old": "if t == 14 {\n        247\n",
+     "new": "if t == 14 {\n        255\n",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v06/run --upto theorem",
+   "exit_code": 1,
+   "status": "REJECTED",
+   "first_error_line": "error: expected type `false ≡ true`, but this has type `false ≡ false`",
+   "elapsed_s": 16.2
+  }
+ ]
+}

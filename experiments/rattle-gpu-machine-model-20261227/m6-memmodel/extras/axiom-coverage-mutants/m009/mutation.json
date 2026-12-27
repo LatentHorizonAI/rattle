@@ -1,0 +1,14 @@
+{
+ "id": "m009",
+ "module": "AxiomCoverage",
+ "theorem": "verdictSel-sound",
+ "original_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k",
+ "mutated_statement": "pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → Allowed (mkT p o) k",
+ "edit": {
+  "old": "→ AllowedSel s p o k",
+  "new": "→ Allowed (mkT p o) k"
+ },
+ "why_wrong": "a code computed allowed by a subset is not allowed by the full model",
+ "file": "m009/mutant.antt",
+ "check_module": "M009"
+}

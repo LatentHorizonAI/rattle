@@ -1,0 +1,33 @@
+error: `gpu_mm_barrier_released` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m12/barrier.rt:29:1
+   |
+29 | pub extern "C" fn gpu_mm_barrier_released(arrived_before: u32, expected: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { arrived_before : ℕ; expected : ℕ; }
+      ranges : { arrived_before : args.arrived_before < (2 ^ 32); expected : args.expected < (2 ^ 32); }
+      if-arrived_before-expected : { value : ℕ; branch :
+      | inl way
+        if-arrived_before-expected : { is : args.arrived_before < args.expected; }
+        value-is : if-arrived_before-expected.value ≡ 0
+      | inr way
+        if-arrived_before-expected : { is : args.expected ≤ args.arrived_before; }
+        value-is : if-arrived_before-expected.value ≡ 1
+      }
+      ranges-if-arrived_before-expected : { value : if-arrived_before-expected.value < (2 ^ 32); }
+    goal returns-clause-exact, line 32 : ⟦result ≡ released arrived_before expected⟧ where arrived_before = args.arrived_before, expected = args.expected, result = if-arrived_before-expected.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_released-ensures-exact {𝓁} record {} known.this-call known.args.arrived_before known.args.expected known.if-arrived_before-expected.value`
+      -- at `Rattle.gpu_mm_barrier.specs.GpuBarrier.released known.args.arrived_before known.args.expected` = `1`, `known.if-arrived_before-expected.value` = `0`, `known.args.expected` = `1`
+      -- `Prim.Native.Nat.compare (Prim.Native.Nat.suc (Prim.Native.Nat.suc known.args.arrived_before)) known.args.expected` = `Prim.Native.Nat.gt`
+      -- `native.Bool.ltb (Prim.Native.Nat.suc known.args.arrived_before) known.args.expected` = `std.Bool.false`, `known.args.arrived_before` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_released-returns-clause-exact-goal
+      pub gpu_mm_barrier_released-returns-clause-exact {𝓁} : gpu_mm_barrier_released-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_released-returns-clause-exact known = grind_qf
+
+found 1 error

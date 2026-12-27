@@ -1,0 +1,9 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m08/antt3/cache
+src/Lib.antt:578:110: TacticRefused: in `taken_not_taken_cover`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `a` = 4294967296. It read 0 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; to give `omega` a list here, put the call in parentheses, `(omega …)`
+src/Lib.antt:634:5: DependsOnUnadmitted: 1 declaration that depends on `taken_not_taken_cover`, which was rejected, was not checked: reconverge_taken_not_taken
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 168 declaration(s) admitted, 2 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 168 declaration(s) admitted, 2 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 935 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 168 declaration(s) admitted, 2 not, in 4.40 s

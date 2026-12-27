@@ -1,0 +1,14 @@
+{
+ "id": "m025",
+ "module": "AxiomCoverage",
+ "theorem": "sra-sane",
+ "original_statement": "pub sra-sane : saneAll tSra ≡ true",
+ "mutated_statement": "pub sra-sane : saneAll tSra ≡ false",
+ "edit": {
+  "old": "saneAll tSra ≡ true",
+  "new": "saneAll tSra ≡ false"
+ },
+ "why_wrong": "every candidate is sane",
+ "file": "m025/mutant.antt",
+ "check_module": "M025"
+}

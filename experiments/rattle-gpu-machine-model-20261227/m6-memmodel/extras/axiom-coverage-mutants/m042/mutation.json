@@ -1,0 +1,14 @@
+{
+ "id": "m042",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-sane",
+ "original_statement": "pub w2fsc-sane : saneAll tW2fsc ≡ true",
+ "mutated_statement": "pub w2fsc-sane : allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ true",
+ "edit": {
+  "old": "saneAll tW2fsc ≡ true",
+  "new": "allProd (opts (evsOf pW2fsc)) (λ c. not (saneC (evsOf pW2fsc) c)) ≡ true"
+ },
+ "why_wrong": "claims no candidate is sane",
+ "file": "m042/mutant.antt",
+ "check_module": "M042"
+}

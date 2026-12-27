@@ -1,0 +1,14 @@
+{
+ "id": "m110",
+ "module": "ScplSubsumed",
+ "theorem": "rw-excl",
+ "original_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ true → isW es a ≡ true → ⊥",
+ "mutated_statement": "pub rw-excl : (es : List Ev) (a : ℕ) → isR es a ≡ false → isW es a ≡ false → ⊥",
+ "edit": {
+  "old": "isR es a ≡ true → isW es a ≡ true",
+  "new": "isR es a ≡ false → isW es a ≡ false"
+ },
+ "why_wrong": "a fence is neither",
+ "file": "m110/mutant.antt",
+ "check_module": "M110"
+}

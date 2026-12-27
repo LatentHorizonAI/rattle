@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: Apache-2.0
+// gpu_mm_warp: C-ABI oracle for M2 (warp collectives) of the cc-gpu-machine-model suite.
+// Each export's ensures clause gives its result in terms of the AnTT model GpuWarp.antt.
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.gpu_mm_warp.specs.GpuWarp use shfl_pack, raw_j, raw_p, ballot, popc, popc_upto, vote_any, vote_all, vote_uni, cuda_c };
+
+// The raw source lane of SHFL_SPEC before the !pval fallback (decoded 5-bit fields).
+#[total]
+fn raw_j_fn(m: u32, l: u32, bv: u32, seg: u32) -> u32
+    requires { (l < 32) × (bv < 32) }
+    ensures { result ≡ raw_j m l bv seg }
+{
+    if m == 0 {
+        if bv <= l { l - bv } else { 0 }
+    } else if m == 1 {
+        l + bv
+    } else if m == 2 {
+        l ^ bv
+    } else {
+        (l & seg) | (bv & (seg ^ 31))
+    }
+}
+
+// pval of SHFL_SPEC (decoded 5-bit fields)
+#[total]
+fn raw_p_fn(m: u32, l: u32, bv: u32, cv: u32, seg: u32) -> bool
+    requires { (l < 32) × (bv < 32) }
+    ensures { result ≡ raw_p m l bv cv seg }
+{
+    let maxl = (l & seg) | (cv & (seg ^ 31));
+    if m == 0 {
+        if bv <= l { maxl <= l - bv } else { false }
+    } else {
+        raw_j_fn(m, l, bv, seg) <= maxl
+    }
+}
+
+// shfl.sync source lane: returns j | (pval << 5); mode codes up = 0, down = 1, bfly = 2, idx = 3
+// (mode is taken % 4 and lane % 32; b and c are masked as in SHFL_SPEC).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_shfl_src(mode: u32, lane: u32, b: u32, c: u32) -> u32
+    ensures exact { result ≡ shfl_pack (mode % 4) (lane % 32) b c }
+{
+    let m = mode % 4;
+    let l = lane % 32;
+    let bv = b % 32;
+    let cv = c % 32;
+    let seg = (c / 256) % 32;
+    let j = raw_j_fn(m, l, bv, seg);
+    let p = raw_p_fn(m, l, bv, cv, seg);
+    if p { j | 32 } else { l }
+}
+
+// vote.ballot.sync.b32: bit l set iff lane l is active and its predicate is true
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_ballot(active: u32, pred: u32) -> u32
+    ensures exact { result ≡ ballot active pred }
+{
+    active & pred
+}
+
+// popc.b32
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_popc(x: u32) -> u32
+    ensures exact { result ≡ popc x }
+{
+    let mut count: u32 = 0;
+    let mut i: u32 = 0;
+    while i < 32 {
+        count = count + (x >> i) % 2;
+        i = i + 1;
+    }
+    count
+}
+
+// vote.any.sync.pred as 0/1
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_any(active: u32, pred: u32) -> u32
+    ensures exact { result ≡ cond (vote_any active pred) 1 0 }
+{
+    if (active & pred) != 0 { 1 } else { 0 }
+}
+
+// vote.all.sync.pred as 0/1
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_all(active: u32, pred: u32) -> u32
+    ensures exact { result ≡ cond (vote_all active pred) 1 0 }
+{
+    if (active & pred) == active { 1 } else { 0 }
+}
+
+// vote.uni.sync.pred as 0/1
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_uni(active: u32, pred: u32) -> u32
+    ensures exact { result ≡ cond (vote_uni active pred) 1 0 }
+{
+    let bal = active & pred;
+    if bal == active { 1 } else { 0 }
+}
+
+// the c operand that CUDA passes for width w: up (32 - w) << 8, others ((32 - w) << 8) | 0x1f
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_warp_cuda_c(mode: u32, width: u32) -> u32
+    ensures exact { result ≡ cuda_c (mode % 4) width }
+{
+    let s = if width < 32 { 32 - width } else { 0 };
+    if mode % 4 == 0 { s * 256 } else { s * 256 + 31 }
+}
+
+// The cdylib verdict driver requires a Program/main claim; it does nothing.
+#[total]
+pub fn main() {}

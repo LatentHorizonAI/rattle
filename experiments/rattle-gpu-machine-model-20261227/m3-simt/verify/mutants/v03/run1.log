@@ -1,0 +1,22 @@
+[theorem] rc=1 elapsed=7.974s
+
+error: record `Rattle.gpu_mm_simt.crate.needs.gpu_mm_simt_any_active-known-2` has no field `if-mask-ne0`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v03/Lib.antt:33:13
+   |
+33 |   elim known.if-mask-ne0.branch
+   |             ^^^^^^^^^^^^
+      the fields that can be named here are `before`, `ranges-if-mask-gt1`, `if-mask-gt1`, `this-call`, `args`, `ranges`
+
+found 1 error
+
+
+
+----theorem.stderr----
+error: record `Rattle.gpu_mm_simt.crate.needs.gpu_mm_simt_any_active-known-2` has no field `if-mask-ne0`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v03/Lib.antt:33:13
+   |
+33 |   elim known.if-mask-ne0.branch
+   |             ^^^^^^^^^^^^
+      the fields that can be named here are `before`, `ranges-if-mask-gt1`, `if-mask-gt1`, `this-call`, `args`, `ranges`
+
+found 1 error

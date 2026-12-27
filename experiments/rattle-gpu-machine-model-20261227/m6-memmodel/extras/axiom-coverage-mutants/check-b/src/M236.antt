@@ -1,0 +1,476 @@
+-- m236: statement mutant of AxiomCoverage.judgeSel-complete in a full copy of the module (replaces m006: four axioms without Coherence do not make every checker pass)
+-- SPDX-License-Identifier: Apache-2.0
+-- AxiomCoverage: which axiom decides a verdict. Review fix for m6-memmodel (agent cc-opus55-gpu-mm-f6,
+-- 2026-12-27). The theory is imported unchanged: src/GpuMemoryModel.antt is a byte copy of
+-- ../../GpuMemoryModel.antt (sha256 b519010522448dc9c2c303d3dfbeb6de93628773bbd2bdb89519ebad1f61ac4a).
+--
+-- The independent verifier found that in the 15-test catalogue only the Causality axiom ever decides a
+-- verdict, so a copy of the theory with Coherence deleted (from AxiomsM and from the checker) passed all of
+-- its theorems. This module
+--   1. defines the Boolean checker, the computed verdict and the proposition "allowed" of the model with any
+--      chosen subset of the five axioms (Sel), and proves the checker sound and complete for that subset,
+--      exactly as section 4 of the theory does for all five (with all five kept, AxSel is Consistent);
+--   2. adds three theory-only litmus tests, in the theory's own representation (Test, verdict, Allowed),
+--      whose weak outcome the full model forbids: S+rel+acq and 2+2W+F.sc (Coherence alone decides) and
+--      R+F.sc (Coherence and Causality-fr decide together), and proves by computation which axiom decides;
+--   3. records, by computation, which single dropped axiom changes the weak verdict of each forbidden
+--      catalogue test (an allowed outcome stays allowed with axioms dropped: sel-monotone).
+-- The tests are not part of the export table (memmodel.rt is unchanged).
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌, sym, ◌∙◌, subst
+from native.Bool use eqb
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, not-i, not-e, impB, imp-e, imp-i, allb, allb-e, allb-i, Mat, mget, tab-rng,
+    clo, clo-sound, closedB, clo-complete, tc-range, Ev, Ins, Obs, rlx, acq, rel, far, fsc, LD, ST, FN, oreg, ofin, Test, mkT,
+    evsOf, nE, isFsc, CausM, AxScPerLoc, AxCausalityFr, AxCausalityRf, AxCoherence, AxFenceSc, Consistent,
+    irrB, noCycB, fscB, causOf, ca-caus, caus-rng, caus-ca, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM,
+    rfF, closedC, opts, InProd, wfB, outcome, Allowed, memN, collect, collect-i, collect-e, allProd-e,
+    keep-e2, keep-i2, allowedL, verdict, closedAll, verdict-complete, codesMatch, codesMatch-e, scCodes, sc-gen,
+    saneAll, nWF, tMPra, tMPfar, tMPfsc, tSBfsc, tLBar, tCoRR, tIRIWfsc, tWRCra
+
+------------------------------------------------------------------------------------------------
+-- 1. The model with a chosen subset of the axioms
+------------------------------------------------------------------------------------------------
+
+-- which axioms are kept, in the order of AxiomsM: SC per location, Causality (irreflexive causality;fr),
+-- Causality (no read from a causally later write), Coherence (irreflexive causality;co), Fence-SC
+pub record Sel : Type 0 where
+  kScpl : Bool
+  kCausFr : Bool
+  kCausRf : Bool
+  kCoh : Bool
+  kFsc : Bool
+
+abbrev pub mkSel : Bool → Bool → Bool → Bool → Bool → Sel
+mkSel a b c d e = record { kScpl = a; kCausFr = b; kCausRf = c; kCoh = d; kFsc = e }
+
+-- all five axioms: the theory's model
+abbrev pub allOn : Sel
+allOn = mkSel true true true true true
+
+-- every axiom but axiom i (0 SC per location, 1 Causality-fr, 2 Causality-rf, 3 Coherence, 4 Fence-SC)
+abbrev pub dropSel : ℕ → Sel
+dropSel i = mkSel (not (eqb i 0)) (not (eqb i 1)) (not (eqb i 2)) (not (eqb i 3)) (not (eqb i 4))
+
+-- axiom i alone
+abbrev pub onlySel : ℕ → Sel
+onlySel i = mkSel (eqb i 0) (eqb i 1) (eqb i 2) (eqb i 3) (eqb i 4)
+
+-- every kept axiom holds of candidate c of the events es (the propositions of the theory's AxiomsM)
+abbrev pub AxSel : Sel → List Ev → List (ℕ × ℕ) → Type 0
+AxSel s es c = (s.kScpl ≡ true → AxScPerLoc (scplM es c)) × (s.kCausFr ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c)) × (s.kCausRf ≡ true → AxCausalityRf (rfM es c) (baseM es c)) × (s.kCoh ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c)) × (s.kFsc ≡ true → AxFenceSc es (rfM es c) (baseM es c) (sM es c))
+
+-- with every axiom kept, AxSel is exactly the theory's Consistent (both directions)
+pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (Consistent es c → AxSel allOn es c)
+sel-all-iff es c = (λ a. (a.0 refl, a.1 refl, a.2 refl, a.3 refl, a.4 refl), λ x. (λ q. x.0, λ q. x.1, λ q. x.2, λ q. x.3, λ q. x.4))
+
+-- the checker of the kept axioms: the theory's checkM with each test guarded by "kept"
+abbrev pub judgeSelCA : Sel → ℕ → List Ev → Mat → Mat → Mat → Mat → Mat → Mat → Bool
+judgeSelCA s n es scpl rfm cm frm sm ca = impB s.kScpl (irrB n (clo n 4 scpl)) && (impB s.kCausFr (noCycB n ca frm) && (impB s.kCausRf (noCycB n ca rfm) && (impB s.kCoh (noCycB n ca cm) && impB s.kFsc (fscB n es ca sm))))
+
+abbrev pub judgeSel : Sel → List Ev → List (ℕ × ℕ) → Bool
+judgeSel s es c = judgeSelCA s (nE es) es (scplM es c) (rfM es c) (coM es c) (frM es c) (sM es c) (causOf (nE es) (rfM es c) (clo (nE es) 4 (baseM es c)))
+
+-- checker of the kept axioms and the closure certificate => the kept axioms (as checkM-sound)
+pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c
+judgeSel-sound s es c hc hk = (λ q. ax0 (imp-e s.kScpl b0 j0 q), λ q. nc frm (imp-e s.kCausFr b1 j1 q), λ q. nc rfm (imp-e s.kCausRf b2 j2 q), λ q. nc cm (imp-e s.kCoh b3 j3 q), λ q. ax4 (imp-e s.kFsc b4 j4 q))
+  where
+    n : ℕ
+    n = nE es
+    scpl : Mat
+    scpl = scplM es c
+    rfm : Mat
+    rfm = rfM es c
+    cm : Mat
+    cm = coM es c
+    frm : Mat
+    frm = frM es c
+    sm : Mat
+    sm = sM es c
+    bm : Mat
+    bm = baseM es c
+    ca : Mat
+    ca = causOf n rfm (clo n 4 bm)
+    b0 : Bool
+    b0 = irrB n (clo n 4 scpl)
+    b1 : Bool
+    b1 = noCycB n ca frm
+    b2 : Bool
+    b2 = noCycB n ca rfm
+    b3 : Bool
+    b3 = noCycB n ca cm
+    b4 : Bool
+    b4 = fscB n es ca sm
+    j0 : impB s.kScpl b0 ≡ true
+    j0 = and-l (impB s.kScpl b0) (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) hk
+    r1 : (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) ≡ true
+    r1 = and-r (impB s.kScpl b0) (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) hk
+    j1 : impB s.kCausFr b1 ≡ true
+    j1 = and-l (impB s.kCausFr b1) (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) r1
+    r2 : (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) ≡ true
+    r2 = and-r (impB s.kCausFr b1) (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) r1
+    j2 : impB s.kCausRf b2 ≡ true
+    j2 = and-l (impB s.kCausRf b2) (impB s.kCoh b3 && impB s.kFsc b4) r2
+    r3 : (impB s.kCoh b3 && impB s.kFsc b4) ≡ true
+    r3 = and-r (impB s.kCausRf b2) (impB s.kCoh b3 && impB s.kFsc b4) r2
+    j3 : impB s.kCoh b3 ≡ true
+    j3 = and-l (impB s.kCoh b3) (impB s.kFsc b4) r3
+    j4 : impB s.kFsc b4 ≡ true
+    j4 = and-r (impB s.kCoh b3) (impB s.kFsc b4) r3
+    rs : (x y : ℕ) → mget scpl x y ≡ true → (x < n) × (y < n)
+    rs = tab-rng (nE es) (λ a b. mget (polocM es) a b || (mget (rfM es c) a b || (mget (coM es c) a b || mget (frM es c) a b)))
+    rr : (x y : ℕ) → mget rfm x y ≡ true → (x < n) × (y < n)
+    rr = tab-rng (nE es) (rfF es c)
+    rb : (x y : ℕ) → mget bm x y ≡ true → (x < n) × (y < n)
+    rb = tab-rng (nE es) (λ a b. mget (poM es) a b || mget (swM es c) a b)
+    hcs : closedB n scpl (clo n 4 scpl) ≡ true
+    hcs = and-l (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc
+    hcb : closedB n bm (clo n 4 bm) ≡ true
+    hcb = and-r (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc
+    ax0 : b0 ≡ true → AxScPerLoc scpl
+    ax0 k0 a p = not-e (mget (clo n 4 scpl) a a) (allb-e n (λ z. not (mget (clo n 4 scpl) z z)) k0 a (tc-range rs p).0) (clo-complete n scpl (clo n 4 scpl) rs hcs p)
+    nc : (m2 : Mat) → noCycB n ca m2 ≡ true → (a b : ℕ) → CausM rfm bm a b → mget m2 b a ≡ true → ⊥
+    nc m2 hk2 a b cz e = not-e (mget ca a b && mget m2 b a) (allb-e n (λ y. not (mget ca a y && mget m2 y a)) (allb-e n (λ x. allb n (λ y. not (mget ca x y && mget m2 y x))) hk2 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (mget ca a b) (mget m2 b a) (caus-ca n rfm bm rr rb hcb a b cz) e)
+    ax4 : b4 ≡ true → AxFenceSc es rfm bm sm
+    ax4 k4 a b fa fb cz = imp-e (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b) (allb-e n (λ y. impB (isFsc es a && (isFsc es y && mget ca a y)) (mget sm a y)) (allb-e n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && mget ca x y)) (mget sm x y))) k4 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (isFsc es a) (isFsc es b && mget ca a b) fa (and-i (isFsc es b) (mget ca a b) fb (caus-ca n rfm bm rr rb hcb a b cz)))
+
+-- the kept axioms => their checker (no side condition; as checkM-complete)
+pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel (dropSel 3) es c → judgeSel s es c ≡ true
+judgeSel-complete s es c ax = and-i (impB s.kScpl b0) (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) (imp-i s.kScpl b0 (λ q. k0 (ax.0 q))) (and-i (impB s.kCausFr b1) (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) (imp-i s.kCausFr b1 (λ q. nc frm (ax.1 q))) (and-i (impB s.kCausRf b2) (impB s.kCoh b3 && impB s.kFsc b4) (imp-i s.kCausRf b2 (λ q. nc rfm (ax.2 q))) (and-i (impB s.kCoh b3) (impB s.kFsc b4) (imp-i s.kCoh b3 (λ q. nc cm (ax.3 q))) (imp-i s.kFsc b4 (λ q. k4 (ax.4 q))))))
+  where
+    n : ℕ
+    n = nE es
+    scpl : Mat
+    scpl = scplM es c
+    rfm : Mat
+    rfm = rfM es c
+    cm : Mat
+    cm = coM es c
+    frm : Mat
+    frm = frM es c
+    sm : Mat
+    sm = sM es c
+    bm : Mat
+    bm = baseM es c
+    ca : Mat
+    ca = causOf n rfm (clo n 4 bm)
+    b0 : Bool
+    b0 = irrB n (clo n 4 scpl)
+    b1 : Bool
+    b1 = noCycB n ca frm
+    b2 : Bool
+    b2 = noCycB n ca rfm
+    b3 : Bool
+    b3 = noCycB n ca cm
+    b4 : Bool
+    b4 = fscB n es ca sm
+    k0 : AxScPerLoc scpl → b0 ≡ true
+    k0 x = allb-i n (λ a. not (mget (clo n 4 scpl) a a)) (λ a l. not-i (mget (clo n 4 scpl) a a) (λ e. x a (clo-sound n 4 scpl a a e)))
+    nc : (m2 : Mat) → ((a b : ℕ) → CausM rfm bm a b → mget m2 b a ≡ true → ⊥) → noCycB n ca m2 ≡ true
+    nc m2 hx = allb-i n (λ a. allb n (λ b. not (mget ca a b && mget m2 b a))) (λ a la. allb-i n (λ b. not (mget ca a b && mget m2 b a)) (λ b lb. not-i (mget ca a b && mget m2 b a) (λ e. hx a b (ca-caus n rfm bm a b (and-l (mget ca a b) (mget m2 b a) e)) (and-r (mget ca a b) (mget m2 b a) e))))
+    k4 : AxFenceSc es rfm bm sm → b4 ≡ true
+    k4 x = allb-i n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b))) (λ a la. allb-i n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b)) (λ b lb. imp-i (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b) (λ e. x a b (and-l (isFsc es a) (isFsc es b && mget ca a b) e) (and-l (isFsc es b) (mget ca a b) (and-r (isFsc es a) (isFsc es b && mget ca a b) e)) (ca-caus n rfm bm a b (and-r (isFsc es b) (mget ca a b) (and-r (isFsc es a) (isFsc es b && mget ca a b) e))))))
+
+-- The allowed codes and the verdict of a test under the kept axioms, computed as the theory's allowedL.
+-- A test is mkT p o (program p, observables o): the fields of the theory's record Test are private to its
+-- file, so these definitions take p and o; for the test mkT p o the theory's events are evsOf p.
+abbrev pub keepSel : Sel → List (List Ins) → List Obs → List (ℕ × ℕ) → List ℕ
+keepSel s p o c = cond (wfB (evsOf p) c && judgeSel s (evsOf p) c) (outcome (mkT p o) c ∷ []) []
+
+abbrev pub allowedSelL : Sel → List (List Ins) → List Obs → List ℕ
+allowedSelL s p o = collect (opts (evsOf p)) (keepSel s p o)
+
+abbrev pub verdictSel : Sel → List (List Ins) → List Obs → ℕ → Bool
+verdictSel s p o k = memN k (allowedSelL s p o)
+
+-- outcome code k of the test mkT p o is allowed by the kept axioms: some candidate producing k satisfies each of them
+abbrev pub AllowedSel : Sel → List (List Ins) → List Obs → ℕ → Type 0
+AllowedSel s p o k = (c : List (ℕ × ℕ)) × InProd (opts (evsOf p)) c × (wfB (evsOf p) c ≡ true) × (outcome (mkT p o) c ≡ k) × AxSel s (evsOf p) c
+
+-- an outcome allowed by the kept axioms is computed as allowed (no side condition; as verdict-complete)
+pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel s p o k ≡ true
+verdictSel-complete s p o k a = collect-i k (opts (evsOf p)) (keepSel s p o) a.0 a.1 (subst (λ x. memN x (keepSel s p o a.0) ≡ true) a.3 (keep-i2 (wfB (evsOf p) a.0) (judgeSel s (evsOf p) a.0) (outcome (mkT p o) a.0) a.2 (judgeSel-complete s (evsOf p) a.0 a.4)))
+
+-- a code computed as allowed by the kept axioms is allowed by them, given the closure certificate (as verdict-sound)
+pub verdictSel-sound : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → closedAll (mkT p o) ≡ true → verdictSel s p o k ≡ true → AllowedSel s p o k
+verdictSel-sound s p o k hc h = vs-up (collect-e k (opts (evsOf p)) (keepSel s p o) h)
+  where
+    vs-up : (c : List (ℕ × ℕ)) × InProd (opts (evsOf p)) c × (memN k (keepSel s p o c) ≡ true) → AllowedSel s p o k
+    vs-up w = vs-up2 w.0 w.1 (keep-e2 (wfB (evsOf p) w.0) (judgeSel s (evsOf p) w.0) (outcome (mkT p o) w.0) k w.2)
+      where
+        vs-up2 : (c : List (ℕ × ℕ)) → InProd (opts (evsOf p)) c → (wfB (evsOf p) c ≡ true) × (judgeSel s (evsOf p) c ≡ true) × (outcome (mkT p o) c ≡ k) → AllowedSel s p o k
+        vs-up2 c ip q = (c, ip, q.0, q.2, judgeSel-sound s (evsOf p) c (allProd-e (opts (evsOf p)) (closedC (evsOf p)) c hc ip) q.1)
+
+-- the full model implies the model of any subset of its axioms
+pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k
+allowed-to-sel s p o k a = (a.0, a.1, a.2, a.3, (λ q. x.0, λ q. x.1, λ q. x.2, λ q. x.3, λ q. x.4))
+  where
+    x : Consistent (evsOf p) a.0
+    x = a.4
+
+-- the verdict of code k with each single axiom dropped, and with each single axiom alone, in AxiomsM order
+abbrev pub dropProfile : List (List Ins) → List Obs → ℕ → List Bool
+dropProfile p o k = [ verdictSel (dropSel 0) p o k, verdictSel (dropSel 1) p o k, verdictSel (dropSel 2) p o k, verdictSel (dropSel 3) p o k, verdictSel (dropSel 4) p o k ]
+
+abbrev pub onlyProfile : List (List Ins) → List Obs → ℕ → List Bool
+onlyProfile p o k = [ verdictSel (onlySel 0) p o k, verdictSel (onlySel 1) p o k, verdictSel (onlySel 2) p o k, verdictSel (onlySel 3) p o k, verdictSel (onlySel 4) p o k ]
+
+------------------------------------------------------------------------------------------------
+-- 2. Theory-only litmus tests where Coherence decides (locations x = 0, y = 1; thread t has id t + 1)
+------------------------------------------------------------------------------------------------
+
+-- S+rel+acq: st.rlx x=2; st.rel y=1 || r0=ld.acq y; st.rlx x=1. Observables r0==1, final x==2; weak code 3.
+-- When r0 == 1 the release store of y synchronizes with the acquire load, so st x=2 precedes st x=1 in
+-- causality order; final x == 2 puts st x=1 before st x=2 in coherence order: irreflexive(causality;co) fails.
+abbrev pub pSra : List (List Ins)
+pSra = [ [ ST rlx 0 2, ST rel 1 1 ], [ LD acq 1, ST rlx 0 1 ] ]
+
+abbrev pub oSra : List Obs
+oSra = [ oreg 2 0 1, ofin 0 2 ]
+
+abbrev pub tSra : Test
+tSra = mkT pSra oSra
+
+-- the computed allowed codes of S+rel+acq are exactly [ 0, 1, 2 ] (by evaluation)
+pub sra-codes : codesMatch (allowedL tSra) [ 0, 1, 2 ] 4 ≡ true
+sra-codes = refl
+
+pub sra-closed : closedAll tSra ≡ true
+sra-closed = refl
+
+pub sra-weak-verdict : verdict tSra 3 ≡ false
+sra-weak-verdict = refl
+
+pub sra-weak-forbidden : Allowed tSra 3 → ⊥
+sra-weak-forbidden a = false≢true (sym sra-weak-verdict ∙ verdict-complete tSra 3 a)
+
+-- the SC outcomes of S+rel+acq (all interleavings) are exactly [ 0, 1, 2 ], and each is allowed
+pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2 ] 4 ≡ true
+sra-sc-set = refl
+
+pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k
+sra-sc-allowed = sc-gen tSra [ 0, 1, 2 ] 4 sra-closed (codesMatch-e (allowedL tSra) [ 0, 1, 2 ] 4 sra-codes) refl
+
+-- every enumerated candidate of S+rel+acq is well formed; 4 of them are visited
+pub sra-sane : saneAll tSra ≡ true
+sra-sane = refl
+
+pub sra-candidates : nWF tSra ≡ 4
+sra-candidates = refl
+
+-- one axiom dropped: only dropping Coherence makes the weak outcome allowed
+pub sra-drop-profile : dropProfile pSra oSra 3 ≡ [ false, false, false, true, false ]
+sra-drop-profile = refl
+
+-- one axiom alone: Coherence alone forbids the weak outcome; each other axiom alone allows it
+pub sra-only-profile : onlyProfile pSra oSra 3 ≡ [ true, true, true, false, true ]
+sra-only-profile = refl
+
+-- in Prop: without Coherence some well-formed candidate producing the weak outcome satisfies the other four axioms
+pub sra-no-coherence-allows : AllowedSel (dropSel 3) pSra oSra 3
+sra-no-coherence-allows = verdictSel-sound (dropSel 3) pSra oSra 3 sra-closed refl
+
+-- in Prop: every well-formed candidate producing the weak outcome violates Coherence
+pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 3 → ⊥
+sra-coherence-alone-forbids a = false≢true (sym only-coh ∙ verdictSel-complete (onlySel 3) pSra oSra 3 a)
+  where
+    only-coh : verdictSel (onlySel 3) pSra oSra 3 ≡ false
+    only-coh = refl
+
+-- 2+2W+F.sc: st.rlx x=1; F.sc; st.rlx y=2 || st.rlx y=1; F.sc; st.rlx x=2. Observables final x==1, final y==1;
+-- weak code 3. Whichever way S orders the two fences, the earlier fence's thread's first store precedes the
+-- other thread's last store in causality order while the weak outcome puts it last in coherence order.
+abbrev pub pW2fsc : List (List Ins)
+pW2fsc = [ [ ST rlx 0 1, FN fsc, ST rlx 1 2 ], [ ST rlx 1 1, FN fsc, ST rlx 0 2 ] ]
+
+abbrev pub oW2fsc : List Obs
+oW2fsc = [ ofin 0 1, ofin 1 1 ]
+
+abbrev pub tW2fsc : Test
+tW2fsc = mkT pW2fsc oW2fsc
+
+pub w2fsc-codes : codesMatch (allowedL tW2fsc) [ 0, 1, 2 ] 4 ≡ true
+w2fsc-codes = refl
+
+pub w2fsc-closed : closedAll tW2fsc ≡ true
+w2fsc-closed = refl
+
+pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ false
+w2fsc-weak-verdict = refl
+
+pub w2fsc-weak-forbidden : Allowed tW2fsc 3 → ⊥
+w2fsc-weak-forbidden a = false≢true (sym w2fsc-weak-verdict ∙ verdict-complete tW2fsc 3 a)
+
+pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2 ] 4 ≡ true
+w2fsc-sc-set = refl
+
+pub w2fsc-sc-allowed : (k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k
+w2fsc-sc-allowed = sc-gen tW2fsc [ 0, 1, 2 ] 4 w2fsc-closed (codesMatch-e (allowedL tW2fsc) [ 0, 1, 2 ] 4 w2fsc-codes) refl
+
+pub w2fsc-sane : saneAll tW2fsc ≡ true
+w2fsc-sane = refl
+
+pub w2fsc-candidates : nWF tW2fsc ≡ 8
+w2fsc-candidates = refl
+
+pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, true, false ]
+w2fsc-drop-profile = refl
+
+pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ true, true, true, false, true ]
+w2fsc-only-profile = refl
+
+pub w2fsc-no-coherence-allows : AllowedSel (dropSel 3) pW2fsc oW2fsc 3
+w2fsc-no-coherence-allows = verdictSel-sound (dropSel 3) pW2fsc oW2fsc 3 w2fsc-closed refl
+
+pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥
+w2fsc-coherence-alone-forbids a = false≢true (sym only-coh ∙ verdictSel-complete (onlySel 3) pW2fsc oW2fsc 3 a)
+  where
+    only-coh : verdictSel (onlySel 3) pW2fsc oW2fsc 3 ≡ false
+    only-coh = refl
+
+-- R+F.sc: st.rlx x=1; F.sc; st.rlx y=1 || st.rlx y=2; F.sc; r0=ld.rlx x. Observables final y==2, r0==0;
+-- weak code 3. If S puts the first thread's fence first, st x=1 precedes the load in causality order and the
+-- load reads the initial x (Causality-fr fails); otherwise st y=2 precedes st y=1 in causality order while
+-- final y == 2 puts it last in coherence order (Coherence fails). Neither axiom alone forbids the outcome.
+abbrev pub pRfsc : List (List Ins)
+pRfsc = [ [ ST rlx 0 1, FN fsc, ST rlx 1 1 ], [ ST rlx 1 2, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oRfsc : List Obs
+oRfsc = [ ofin 1 2, oreg 2 2 0 ]
+
+abbrev pub tRfsc : Test
+tRfsc = mkT pRfsc oRfsc
+
+pub rfsc-codes : codesMatch (allowedL tRfsc) [ 0, 1, 2 ] 4 ≡ true
+rfsc-codes = refl
+
+pub rfsc-closed : closedAll tRfsc ≡ true
+rfsc-closed = refl
+
+pub rfsc-weak-verdict : verdict tRfsc 3 ≡ false
+rfsc-weak-verdict = refl
+
+pub rfsc-weak-forbidden : Allowed tRfsc 3 → ⊥
+rfsc-weak-forbidden a = false≢true (sym rfsc-weak-verdict ∙ verdict-complete tRfsc 3 a)
+
+pub rfsc-sc-set : codesMatch (scCodes tRfsc) [ 0, 1, 2 ] 4 ≡ true
+rfsc-sc-set = refl
+
+pub rfsc-sc-allowed : (k : ℕ) → memN k (scCodes tRfsc) ≡ true → Allowed tRfsc k
+rfsc-sc-allowed = sc-gen tRfsc [ 0, 1, 2 ] 4 rfsc-closed (codesMatch-e (allowedL tRfsc) [ 0, 1, 2 ] 4 rfsc-codes) refl
+
+pub rfsc-sane : saneAll tRfsc ≡ true
+rfsc-sane = refl
+
+pub rfsc-candidates : nWF tRfsc ≡ 8
+rfsc-candidates = refl
+
+-- dropping Causality-fr or dropping Coherence makes the weak outcome allowed; no single axiom alone forbids it
+pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, true, false ]
+rfsc-drop-profile = refl
+
+pub rfsc-only-profile : onlyProfile pRfsc oRfsc 3 ≡ [ true, true, true, true, true ]
+rfsc-only-profile = refl
+
+pub rfsc-no-coherence-allows : AllowedSel (dropSel 3) pRfsc oRfsc 3
+rfsc-no-coherence-allows = verdictSel-sound (dropSel 3) pRfsc oRfsc 3 rfsc-closed refl
+
+pub rfsc-no-causality-fr-allows : AllowedSel (dropSel 1) pRfsc oRfsc 3
+rfsc-no-causality-fr-allows = verdictSel-sound (dropSel 1) pRfsc oRfsc 3 rfsc-closed refl
+
+------------------------------------------------------------------------------------------------
+-- 3. The catalogue: which single dropped axiom changes a weak verdict
+------------------------------------------------------------------------------------------------
+
+-- with fewer axioms nothing allowed becomes forbidden (so the 7 allowed catalogue weak outcomes, theorems
+-- P-weak-allowed of the theory, stay allowed with any axioms dropped)
+pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ true
+sel-monotone s p o k a = verdictSel-complete s p o k (allowed-to-sel s p o k a)
+
+-- programs and observables of the 8 catalogue tests whose weak outcome is forbidden, copied from section 6
+-- of the theory; catalogue-programs checks each copy against the theory's own test
+abbrev pub pMPra : List (List Ins)
+pMPra = [ [ ST rlx 0 1, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ]
+
+abbrev pub oMPra : List Obs
+oMPra = [ oreg 2 0 1, oreg 2 1 1 ]
+
+abbrev pub pMPfar : List (List Ins)
+pMPfar = [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ LD rlx 1, FN far, LD rlx 0 ] ]
+
+abbrev pub oMPfar : List Obs
+oMPfar = [ oreg 2 0 1, oreg 2 2 1 ]
+
+abbrev pub pMPfsc : List (List Ins)
+pMPfsc = [ [ ST rlx 0 1, FN fsc, ST rlx 1 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oMPfsc : List Obs
+oMPfsc = [ oreg 2 0 1, oreg 2 2 1 ]
+
+abbrev pub pSBfsc : List (List Ins)
+pSBfsc = [ [ ST rlx 0 1, FN fsc, LD rlx 1 ], [ ST rlx 1 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oSBfsc : List Obs
+oSBfsc = [ oreg 1 2 1, oreg 2 2 1 ]
+
+abbrev pub pLBar : List (List Ins)
+pLBar = [ [ LD acq 0, ST rel 1 1 ], [ LD acq 1, ST rel 0 1 ] ]
+
+abbrev pub oLBar : List Obs
+oLBar = [ oreg 1 0 1, oreg 2 0 1 ]
+
+abbrev pub pCoRR : List (List Ins)
+pCoRR = [ [ ST rlx 0 1 ], [ LD rlx 0, LD rlx 0 ] ]
+
+abbrev pub oCoRR : List Obs
+oCoRR = [ oreg 2 0 1, oreg 2 1 1 ]
+
+abbrev pub pIRIWfsc : List (List Ins)
+pIRIWfsc = [ [ ST rlx 0 1 ], [ ST rlx 1 1 ], [ LD rlx 0, FN fsc, LD rlx 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oIRIWfsc : List Obs
+oIRIWfsc = [ oreg 3 0 1, oreg 3 2 1, oreg 4 0 1, oreg 4 2 1 ]
+
+abbrev pub pWRCra : List (List Ins)
+pWRCra = [ [ ST rlx 0 1 ], [ LD rlx 0, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ]
+
+abbrev pub oWRCra : List Obs
+oWRCra = [ oreg 2 0 1, oreg 3 0 1, oreg 3 1 1 ]
+
+-- each copy is the theory's test
+pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)
+catalogue-programs = (refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- The 8 forbidden catalogue weak outcomes, with each single axiom dropped (AxiomsM order: SC per location,
+-- Causality-fr, Causality-rf, Coherence, Fence-SC; true = allowed with that axiom dropped). Dropping
+-- Causality-fr flips six of them and dropping Causality-rf flips LB+acq+rel; no single drop flips CoRR;
+-- dropping SC per location, Coherence or Fence-SC flips none.
+pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, true, false, false, false ]
+mp-rel-acq-drop-profile = refl
+
+pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, false, false ]
+mp-far-drop-profile = refl
+
+pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, true, false, false, false ]
+mp-fsc-drop-profile = refl
+
+pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]
+sb-fsc-drop-profile = refl
+
+pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]
+lb-acq-rel-drop-profile = refl
+
+pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, false, false, false, false ]
+corr-drop-profile = refl
+
+-- CoRR's weak outcome is forbidden by SC per location alone and, separately, by Causality-fr alone
+pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]
+corr-only-profile = refl
+
+pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]
+iriw-fsc-drop-profile = refl
+
+pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, false, false ]
+wrc-rel-acq-drop-profile = refl

@@ -1,0 +1,14 @@
+{
+ "id": "m038",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-sc-set",
+ "original_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub w2fsc-sc-set : codesMatch (scCodes tW2fsc) [ 0, 2 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 0, 2 ] 4"
+ },
+ "why_wrong": "drops an SC code",
+ "file": "m038/mutant.antt",
+ "check_module": "M038"
+}

@@ -1,0 +1,13 @@
+[theorem] rc=1 elapsed=1210.576s
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.if-mask-ne0.value` = 0, `any_active_word known.args.mask` = 1, `known.args.mask` = 1. It read 9 hypotheses about numbers, 7 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m12a/Lib.antt:34:17
+   |
+34 |     [ inl way ↦ omega (way.value-is, any_active_nonzero known.args.mask known.ranges.mask way.if-mask-ne0.is)
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+
+found 1 error
+
+
+EXIT=1

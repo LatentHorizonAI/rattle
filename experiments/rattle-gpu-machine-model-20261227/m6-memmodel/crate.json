@@ -1,0 +1,1 @@
+{"crate": "gpu_mm_memmodel", "source": "memmodel.rt", "specs": {"Lib.antt": "SpecLib.antt", "GpuMemoryModel.antt": "GpuMemoryModel.antt"}, "proofs": {"Lib.antt": "Lib.antt"}}

@@ -1,0 +1,14 @@
+{
+ "id": "m193",
+ "module": "ScplSubsumed",
+ "theorem": "src-uniq",
+ "original_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ true → w ≡ y",
+ "mutated_statement": "pub src-uniq : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w y : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → mget (rfM es c) y r ≡ true → w ≡ suc y",
+ "edit": {
+  "old": "→ w ≡ y",
+  "new": "→ w ≡ suc y"
+ },
+ "why_wrong": "w = y",
+ "file": "m193/mutant.antt",
+ "check_module": "M193"
+}

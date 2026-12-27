@@ -1,0 +1,14 @@
+{
+ "id": "m175",
+ "module": "ScplSubsumed",
+ "theorem": "rf-loc",
+ "original_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → sameLoc es w r ≡ true",
+ "mutated_statement": "pub rf-loc : (es : List Ev) (c : List (ℕ × ℕ)) (w r : ℕ) → mget (rfM es c) w r ≡ true → sameLoc es w r ≡ false",
+ "edit": {
+  "old": "→ sameLoc es w r ≡ true",
+  "new": "→ sameLoc es w r ≡ false"
+ },
+ "why_wrong": "same location",
+ "file": "m175/mutant.antt",
+ "check_module": "M175"
+}

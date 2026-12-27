@@ -1,0 +1,41 @@
+{
+ "schema": "m4-barrier.exit_release_simulation.v1",
+ "seed": 20261227,
+ "kind": "tested, not proved",
+ "checks": {
+  "ep_release_iff": {
+   "cases": 80000,
+   "violations": 0
+  },
+  "ep_release_iff_sched": {
+   "cases": 80000,
+   "violations": 0
+  },
+  "ep_all_arrive_releases": {
+   "cases": 18972,
+   "violations": 0
+  },
+  "ep_exits_counted_releases": {
+   "cases": 27042,
+   "violations": 0
+  },
+  "exit_counting_decides": {
+   "cases": 17556,
+   "violations": 0
+  },
+  "ep_absent_participant_blocks": {
+   "cases": 25916,
+   "violations": 0
+  },
+  "c_release_iff_all_arrived": {
+   "cases": 40000,
+   "violations": 0
+  },
+  "c_fair_schedule_releases": {
+   "cases": 22229,
+   "violations": 0
+  }
+ },
+ "total_cases": 311715,
+ "total_violations": 0
+}

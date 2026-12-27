@@ -1,0 +1,22 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt:73:8: TypeMismatch: in `occ_map_cons_cons`: as printed, the two types differ only where one has `cond (eqb c x) (occ xs ms) 0`
+  (expected), right after `occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') ms) ≡`, and the other has `cond (eqb c x) 0 (occ xs ms)` (found)
+  computed as far as they go, the two types are `Path ℕ (occ (x ∷ xs) (map {B = List ℕ} (λ x'. c ∷ x') ms)) (cond (is_eq (compare c x)) (occ xs ms) 0)`
+  (expected) and `Path ℕ (occ (x ∷ xs) (map {B = List ℕ} (λ x'. c ∷ x') ms)) (cond (is_eq (compare c x)) 0 (occ xs ms))` (found)
+  expected type `occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') ms) ≡ cond (eqb c x) (occ xs ms) 0`
+  but this has type `occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') ms) ≡ cond (eqb c x) 0 (occ xs ms)`
+  `occ xs ms` computes no further: `occ` matches on `ms`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Census.antt:68:5: note: the two sides may simply be different. (in `occ_map_cons_cons`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Census.antt:88:5: DependsOnUnadmitted: 1 declaration that depends on `occ_map_cons_cons`, which was rejected, was not checked: seqs01_exactly_once
+src/Census.antt: 11 declaration(s) admitted, 2 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 138 declaration(s) admitted, 2 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1049 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 138 declaration(s) admitted, 2 not, in 7.49 s
+
+exit=1

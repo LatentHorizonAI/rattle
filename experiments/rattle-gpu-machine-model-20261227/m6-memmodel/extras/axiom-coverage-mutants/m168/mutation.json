@@ -1,0 +1,14 @@
+{
+ "id": "m168",
+ "module": "ScplSubsumed",
+ "theorem": "j-trans",
+ "original_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm x z ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+ "mutated_statement": "pub j-trans : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x y z : ℕ) → mget cm x y ≡ true → mget cm y z ≡ true → mget cm z x ≡ true) → (x y z : ℕ) → JRel es rfm cm n x y → JRel es rfm cm n y z → JRel es rfm cm n x z",
+ "edit": {
+  "old": "→ mget cm x z ≡ true)",
+  "new": "→ mget cm z x ≡ true)"
+ },
+ "why_wrong": "a cyclic co (3-cycle) satisfies the new hypothesis",
+ "file": "m168/mutant.antt",
+ "check_module": "M168"
+}

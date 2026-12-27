@@ -1,0 +1,26 @@
+[theorem] rc=1 elapsed=7.419s
+
+error: computed as far as they go, the two types differ only where one has `4294967295 - known.args.cnd` (expected) and the other has `bit_and known.args.active (4294967295 - known.args.cnd)` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v06/Lib.antt:21:3
+   |
+21 |   sym (not_taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `gpu_mm_simt_not_taken-ensures-exact {𝓁} record {} known.this-call known.args.active known.args.cnd (2 ^ 32 - 1 - known.args.cnd)`
+      but this has type `bit_and known.args.active (4294967295 - known.args.cnd) ≡ not_taken_word known.args.active known.args.cnd`
+      (to paste this, add: from Rattle.gpu_mm_simt.contracts use gpu_mm_simt_not_taken-ensures-exact; from Rattle.gpu_mm_simt.specs.GpuSimt use not_taken_word; from RattleGenerated.Prelude use bit_and, ◌-◌, ◌^◌; from std.Path use ◌≡◌)
+
+found 1 error
+
+
+
+----theorem.stderr----
+error: computed as far as they go, the two types differ only where one has `4294967295 - known.args.cnd` (expected) and the other has `bit_and known.args.active (4294967295 - known.args.cnd)` (found)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v06/Lib.antt:21:3
+   |
+21 |   sym (not_taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `gpu_mm_simt_not_taken-ensures-exact {𝓁} record {} known.this-call known.args.active known.args.cnd (2 ^ 32 - 1 - known.args.cnd)`
+      but this has type `bit_and known.args.active (4294967295 - known.args.cnd) ≡ not_taken_word known.args.active known.args.cnd`
+      (to paste this, add: from Rattle.gpu_mm_simt.contracts use gpu_mm_simt_not_taken-ensures-exact; from Rattle.gpu_mm_simt.specs.GpuSimt use not_taken_word; from RattleGenerated.Prelude use bit_and, ◌-◌, ◌^◌; from std.Path use ◌≡◌)
+
+found 1 error

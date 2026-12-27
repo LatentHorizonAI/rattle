@@ -1,0 +1,18 @@
+-- m025: statement mutant of AxiomCoverage.sra-sane (every candidate is sane)
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌, sym, ◌∙◌, subst
+from native.Bool use eqb
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, not-i, not-e, impB, imp-e, imp-i, allb, allb-e, allb-i, Mat, mget, tab-rng,
+    clo, clo-sound, closedB, clo-complete, tc-range, Ev, Ins, Obs, rlx, acq, rel, far, fsc, LD, ST, FN, oreg, ofin, Test, mkT,
+    evsOf, nE, isFsc, CausM, AxScPerLoc, AxCausalityFr, AxCausalityRf, AxCoherence, AxFenceSc, Consistent,
+    irrB, noCycB, fscB, causOf, ca-caus, caus-rng, caus-ca, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM,
+    rfF, closedC, opts, InProd, wfB, outcome, Allowed, memN, collect, collect-i, collect-e, allProd-e,
+    keep-e2, keep-i2, allowedL, verdict, closedAll, verdict-complete, codesMatch, codesMatch-e, scCodes, sc-gen,
+    saneAll, nWF, tMPra, tMPfar, tMPfsc, tSBfsc, tLBar, tCoRR, tIRIWfsc, tWRCra
+from gpumodel.AxiomCoverage use Sel, mkSel, allOn, dropSel, onlySel, AxSel, sel-all-iff, judgeSelCA, judgeSel, judgeSel-sound, judgeSel-complete, keepSel, allowedSelL, verdictSel, AllowedSel, verdictSel-complete, verdictSel-sound, allowed-to-sel, dropProfile, onlyProfile, pSra, oSra, tSra, sra-codes, sra-closed, sra-weak-verdict, sra-weak-forbidden, sra-sc-set, sra-sc-allowed, sra-candidates, sra-drop-profile, sra-only-profile, sra-no-coherence-allows, sra-coherence-alone-forbids, pW2fsc, oW2fsc, tW2fsc, w2fsc-codes, w2fsc-closed, w2fsc-weak-verdict, w2fsc-weak-forbidden, w2fsc-sc-set, w2fsc-sc-allowed, w2fsc-sane, w2fsc-candidates, w2fsc-drop-profile, w2fsc-only-profile, w2fsc-no-coherence-allows, w2fsc-coherence-alone-forbids, pRfsc, oRfsc, tRfsc, rfsc-codes, rfsc-closed, rfsc-weak-verdict, rfsc-weak-forbidden, rfsc-sc-set, rfsc-sc-allowed, rfsc-sane, rfsc-candidates, rfsc-drop-profile, rfsc-only-profile, rfsc-no-coherence-allows, rfsc-no-causality-fr-allows, sel-monotone, pMPra, oMPra, pMPfar, oMPfar, pMPfsc, oMPfsc, pSBfsc, oSBfsc, pLBar, oLBar, pCoRR, oCoRR, pIRIWfsc, oIRIWfsc, pWRCra, oWRCra, catalogue-programs, mp-rel-acq-drop-profile, mp-far-drop-profile, mp-fsc-drop-profile, sb-fsc-drop-profile, lb-acq-rel-drop-profile, corr-drop-profile, corr-only-profile, iriw-fsc-drop-profile, wrc-rel-acq-drop-profile
+
+pub sra-sane : saneAll tSra ≡ false
+sra-sane = refl

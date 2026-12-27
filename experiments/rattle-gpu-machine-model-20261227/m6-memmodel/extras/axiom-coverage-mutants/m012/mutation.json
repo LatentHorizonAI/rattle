@@ -1,0 +1,14 @@
+{
+ "id": "m012",
+ "module": "AxiomCoverage",
+ "theorem": "allowed-to-sel",
+ "original_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k",
+ "mutated_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s (upProg p) o k",
+ "edit": {
+  "old": "→ AllowedSel s p o k",
+  "new": "→ AllowedSel s (upProg p) o k"
+ },
+ "why_wrong": "making every access acquire/release changes verdicts (MP code 1)",
+ "file": "m012/mutant.antt",
+ "check_module": "M012"
+}

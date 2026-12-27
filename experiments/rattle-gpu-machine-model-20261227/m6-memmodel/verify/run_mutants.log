@@ -1,0 +1,7 @@
+v01 REJECTED 1 error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove
+v02 REJECTED 1 error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove
+v03 REJECTED 1 error: `gpu_mm_memmodel_weak_code` has goals that its tactic doesn't prove
+v04 REJECTED 1 error: `gpu_mm_memmodel_outcome_count` has goals that its tactic doesn't prove
+v05 REJECTED 1 error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove
+v06 REJECTED 1 error: expected type `false ≡ true`, but this has type `false ≡ false`
+RC=0

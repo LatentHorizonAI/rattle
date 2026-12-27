@@ -1,0 +1,14 @@
+{
+ "id": "m004",
+ "module": "AxiomCoverage",
+ "theorem": "judgeSel-sound",
+ "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+ "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel (dropSel 0) es c ≡ true → AxSel s es c",
+ "edit": {
+  "old": "judgeSel s es c ≡ true →",
+  "new": "judgeSel (dropSel 0) es c ≡ true →"
+ },
+ "why_wrong": "the checker without SC per location does not give AxSel s when s keeps it (a cyclic po-loc candidate)",
+ "file": "m004/mutant.antt",
+ "check_module": "M004"
+}

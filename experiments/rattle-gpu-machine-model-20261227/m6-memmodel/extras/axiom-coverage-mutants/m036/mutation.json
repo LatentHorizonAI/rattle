@@ -1,0 +1,14 @@
+{
+ "id": "m036",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-weak-forbidden",
+ "original_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 3 → ⊥",
+ "mutated_statement": "pub w2fsc-weak-forbidden : Allowed t2p2W 3 → ⊥",
+ "edit": {
+  "old": "Allowed tW2fsc 3 → ⊥",
+  "new": "Allowed t2p2W 3 → ⊥"
+ },
+ "why_wrong": "the weakened test (no rel/acq, no F.sc) allows code 3 (Python reference)",
+ "file": "m036/mutant.antt",
+ "check_module": "M036"
+}

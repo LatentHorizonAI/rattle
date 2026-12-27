@@ -1,0 +1,11 @@
+{
+ "id": "m16",
+ "target": "cover_needs_bound",
+ "what": "an in-range witness a = 2^32 - 1, on which the equation can hold; omega must find a contradiction",
+ "edits": [
+  [
+   "  let p : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) ≡ 4294967296 = H 4294967296 0 in\n  let b : bit_or (taken_word 4294967296 0) (not_taken_word 4294967296 0) < 4294967296 =\n    bit_or-lt-two-pow 32 (taken_word 4294967296 0) (not_taken_word 4294967296 0)\n      (taken_word_lt 4294967296 0) (not_taken_word_lt 4294967296 0) in",
+   "  let p : bit_or (taken_word 4294967295 0) (not_taken_word 4294967295 0) ≡ 4294967295 = H 4294967295 0 in\n  let b : bit_or (taken_word 4294967295 0) (not_taken_word 4294967295 0) < 4294967296 =\n    bit_or-lt-two-pow 32 (taken_word 4294967295 0) (not_taken_word 4294967295 0)\n      (taken_word_lt 4294967295 0) (not_taken_word_lt 4294967295 0) in"
+  ]
+ ]
+}

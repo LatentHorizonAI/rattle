@@ -1,0 +1,14 @@
+{
+ "id": "m183",
+ "module": "ScplSubsumed",
+ "theorem": "co-trans",
+ "original_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) x z ≡ true",
+ "mutated_statement": "pub co-trans : (es : List Ev) (c : List (ℕ × ℕ)) → wfB es c ≡ true → (x y z : ℕ) → mget (coM es c) x y ≡ true → mget (coM es c) y z ≡ true → mget (coM es c) z x ≡ true",
+ "edit": {
+  "old": "→ mget (coM es c) x z ≡ true",
+  "new": "→ mget (coM es c) z x ≡ true"
+ },
+ "why_wrong": "co is not symmetric",
+ "file": "m183/mutant.antt",
+ "check_module": "M183"
+}

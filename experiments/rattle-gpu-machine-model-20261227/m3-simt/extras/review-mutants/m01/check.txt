@@ -1,0 +1,11 @@
+src/SimtReview.antt:27:71: NoProofFound: in `uniform_else_then_side_noop`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `not_taken_set active e R l ≡ false`, at `not_taken_set active e R l` = `true`, `e` = `LaneId`, `active l` = `true`, `compare (eval e l (R l)) 0` = `eq`, `eqb (eval e l (R l)) 0` = `true`, `nz (eval e l (R l))` = `false`, `not (nz (eval e l (R l)))` = `true`, `l` = `0`, `eval e l (R l)` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, eq; from gpumodel.GpuSimt use LaneId; from native.Bool use eqb)
+src/SimtReview.antt:14:25: warning: `uniform_else_no_divergence` is brought in here and nothing in this file uses it: take it off the `use` line
+src/GpuSimt.antt: 174 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/SimtReview.antt: 12 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors), 186 declaration(s) admitted, 1 not, with 49 module(s) of its dependencies (49 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 951 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 186 declaration(s) admitted, 1 not, in 7.50 s
+
+EXIT=1

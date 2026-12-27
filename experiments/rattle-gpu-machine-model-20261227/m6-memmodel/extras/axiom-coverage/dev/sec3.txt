@@ -1,0 +1,94 @@
+------------------------------------------------------------------------------------------------
+-- 3. The catalogue: which single dropped axiom changes a weak verdict
+------------------------------------------------------------------------------------------------
+
+-- with fewer axioms nothing allowed becomes forbidden (so the 7 allowed catalogue weak outcomes, theorems
+-- P-weak-allowed of the theory, stay allowed with any axioms dropped)
+pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ true
+sel-monotone s p o k a = verdictSel-complete s p o k (allowed-to-sel s p o k a)
+
+-- programs and observables of the 8 catalogue tests whose weak outcome is forbidden, copied from section 6
+-- of the theory; catalogue-programs checks each copy against the theory's own test
+abbrev pub pMPra : List (List Ins)
+pMPra = [ [ ST rlx 0 1, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ]
+
+abbrev pub oMPra : List Obs
+oMPra = [ oreg 2 0 1, oreg 2 1 1 ]
+
+abbrev pub pMPfar : List (List Ins)
+pMPfar = [ [ ST rlx 0 1, FN far, ST rlx 1 1 ], [ LD rlx 1, FN far, LD rlx 0 ] ]
+
+abbrev pub oMPfar : List Obs
+oMPfar = [ oreg 2 0 1, oreg 2 2 1 ]
+
+abbrev pub pMPfsc : List (List Ins)
+pMPfsc = [ [ ST rlx 0 1, FN fsc, ST rlx 1 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oMPfsc : List Obs
+oMPfsc = [ oreg 2 0 1, oreg 2 2 1 ]
+
+abbrev pub pSBfsc : List (List Ins)
+pSBfsc = [ [ ST rlx 0 1, FN fsc, LD rlx 1 ], [ ST rlx 1 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oSBfsc : List Obs
+oSBfsc = [ oreg 1 2 1, oreg 2 2 1 ]
+
+abbrev pub pLBar : List (List Ins)
+pLBar = [ [ LD acq 0, ST rel 1 1 ], [ LD acq 1, ST rel 0 1 ] ]
+
+abbrev pub oLBar : List Obs
+oLBar = [ oreg 1 0 1, oreg 2 0 1 ]
+
+abbrev pub pCoRR : List (List Ins)
+pCoRR = [ [ ST rlx 0 1 ], [ LD rlx 0, LD rlx 0 ] ]
+
+abbrev pub oCoRR : List Obs
+oCoRR = [ oreg 2 0 1, oreg 2 1 1 ]
+
+abbrev pub pIRIWfsc : List (List Ins)
+pIRIWfsc = [ [ ST rlx 0 1 ], [ ST rlx 1 1 ], [ LD rlx 0, FN fsc, LD rlx 1 ], [ LD rlx 1, FN fsc, LD rlx 0 ] ]
+
+abbrev pub oIRIWfsc : List Obs
+oIRIWfsc = [ oreg 3 0 1, oreg 3 2 1, oreg 4 0 1, oreg 4 2 1 ]
+
+abbrev pub pWRCra : List (List Ins)
+pWRCra = [ [ ST rlx 0 1 ], [ LD rlx 0, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ]
+
+abbrev pub oWRCra : List Obs
+oWRCra = [ oreg 2 0 1, oreg 3 0 1, oreg 3 1 1 ]
+
+-- each copy is the theory's test
+pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)
+catalogue-programs = (refl, refl, refl, refl, refl, refl, refl, refl)
+
+-- The 8 forbidden catalogue weak outcomes, with each single axiom dropped (AxiomsM order: SC per location,
+-- Causality-fr, Causality-rf, Coherence, Fence-SC; true = allowed with that axiom dropped). Dropping
+-- Causality-fr flips six of them and dropping Causality-rf flips LB+acq+rel; no single drop flips CoRR;
+-- dropping SC per location, Coherence or Fence-SC flips none.
+pub mp-rel-acq-drop-profile : dropProfile pMPra oMPra 1 ≡ [ false, true, false, false, false ]
+mp-rel-acq-drop-profile = refl
+
+pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, false, false ]
+mp-far-drop-profile = refl
+
+pub mp-fsc-drop-profile : dropProfile pMPfsc oMPfsc 1 ≡ [ false, true, false, false, false ]
+mp-fsc-drop-profile = refl
+
+pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]
+sb-fsc-drop-profile = refl
+
+pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]
+lb-acq-rel-drop-profile = refl
+
+pub corr-drop-profile : dropProfile pCoRR oCoRR 1 ≡ [ false, false, false, false, false ]
+corr-drop-profile = refl
+
+-- CoRR's weak outcome is forbidden by SC per location alone and, separately, by Causality-fr alone
+pub corr-only-profile : onlyProfile pCoRR oCoRR 1 ≡ [ false, false, true, true, true ]
+corr-only-profile = refl
+
+pub iriw-fsc-drop-profile : dropProfile pIRIWfsc oIRIWfsc 5 ≡ [ false, true, false, false, false ]
+iriw-fsc-drop-profile = refl
+
+pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, false, false ]
+wrc-rel-acq-drop-profile = refl

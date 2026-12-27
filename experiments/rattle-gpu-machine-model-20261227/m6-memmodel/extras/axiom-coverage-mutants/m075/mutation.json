@@ -1,0 +1,14 @@
+{
+ "id": "m075",
+ "module": "AxiomCoverage",
+ "theorem": "sra-coherence-alone-forbids",
+ "original_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+ "mutated_statement": "pub sra-coherence-alone-forbids : AllowedSel (onlySel 1) pSra oSra 3 → ⊥",
+ "edit": {
+  "old": "AllowedSel (onlySel 3) pSra oSra 3 → ⊥",
+  "new": "AllowedSel (onlySel 1) pSra oSra 3 → ⊥"
+ },
+ "why_wrong": "Causality-fr alone allows code 3",
+ "file": "m075/mutant.antt",
+ "check_module": "M075"
+}

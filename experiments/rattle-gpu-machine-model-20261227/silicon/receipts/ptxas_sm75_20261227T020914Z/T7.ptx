@@ -1,0 +1,60 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t7_sreg(
+	.param .u64 p_out,
+	.param .u64 p_ctr,
+	.param .u32 p_total
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_out];
+	ld.param.u64 %rd2, [p_ctr];
+	ld.param.u32 %r40, [p_total];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r2, %tid.x;
+	mov.u32 %r3, %tid.y;
+	mov.u32 %r4, %tid.z;
+	mov.u32 %r5, %ntid.x;
+	mov.u32 %r6, %ntid.y;
+	mov.u32 %r7, %ntid.z;
+	mov.u32 %r8, %ctaid.x;
+	mov.u32 %r9, %ctaid.y;
+	mov.u32 %r10, %ctaid.z;
+	mov.u32 %r11, %nctaid.x;
+	mov.u32 %r12, %nctaid.y;
+	mov.u32 %r13, %nctaid.z;
+	mov.u32 %r14, %laneid;
+	mov.u32 %r15, %warpid;
+	mov.u32 %r16, %smid;
+	mov.u32 %r17, %nwarpid;
+	mov.u32 %r18, %nsmid;
+	shl.b32 %r19, %r18, 16;
+	or.b32 %r19, %r19, %r17;
+	mad.lo.u32 %r20, %r6, %r4, %r3;
+	mad.lo.u32 %r20, %r5, %r20, %r2;
+	mul.lo.u32 %r21, %r5, %r6;
+	mul.lo.u32 %r21, %r21, %r7;
+	mad.lo.u32 %r22, %r12, %r10, %r9;
+	mad.lo.u32 %r22, %r11, %r22, %r8;
+	mad.lo.u32 %r23, %r22, %r21, %r20;
+	mov.u32 %r24, 1;
+	setp.ge.u32 %p1, %r23, %r40;
+	@%p1 bra T7_OVERFLOW;
+	mul.wide.u32 %rd3, %r23, 64;
+	add.s64 %rd3, %rd1, %rd3;
+	st.global.v4.u32 [%rd3], {%r2, %r3, %r4, %r5};
+	st.global.v4.u32 [%rd3+16], {%r6, %r7, %r8, %r9};
+	st.global.v4.u32 [%rd3+32], {%r10, %r11, %r12, %r13};
+	st.global.v4.u32 [%rd3+48], {%r14, %r15, %r16, %r19};
+	red.global.add.u32 [%rd2+4], %r24;
+	ret;
+T7_OVERFLOW:
+	red.global.add.u32 [%rd2], %r24;
+	ret;
+}

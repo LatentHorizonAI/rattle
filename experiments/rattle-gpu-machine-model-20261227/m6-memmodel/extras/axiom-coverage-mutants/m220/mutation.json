@@ -1,0 +1,14 @@
+{
+ "id": "m220",
+ "module": "ScplSubsumed",
+ "theorem": "case-rw",
+ "original_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "mutated_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "edit": {
+  "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+  "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+ },
+ "why_wrong": "without Coherence the write may be co-before the read's source",
+ "file": "m220/mutant.antt",
+ "check_module": "M220"
+}

@@ -1,0 +1,18 @@
+{
+ "m11a": {
+  "proof": "bit by bit (`word_eq_of_bits`, `test_bit-bit_and`, `not_taken_word_bit`); the per-lane identity `(x && y) ≡ (x && not y)` proved case by case, each case by `refl`",
+  "refusal": "`Lib.antt:27`, clause `not_taken_bit_attempt true false = refl`: computed, `Path Bool false true` expected and `Path Bool false false` found. An active lane whose condition is clear is in the not-taken set, but the body's bit is 0 (at the false equation)"
+ },
+ "m12a": {
+  "proof": "each branch hands `omega` the branch's value (`way.value-is`) and the model's value (`any_active_nonzero`, or `any_active_zero` after rewriting the mask to 0), as verifier mutant v10 did",
+  "refusal": "`Lib.antt:34`, the `mask != 0` branch: `omega` fails at `known.if-mask-ne0.value` = 0, `any_active_word known.args.mask` = 1, `known.args.mask` = 1. The body returns 0 for mask 1, the model 1 (at the false equation)"
+ },
+ "m15a": {
+  "proof": "bit by bit (`word_eq_of_bits`, `test_bit-bit_and`, `reconverge_word_bit`); the per-lane identity `(x && y) ≡ (x || y)` proved case by case, each case by `refl`",
+  "refusal": "`Lib.antt:32`, clause `reconverge_bit_attempt false true = refl`: computed, `Path Bool false true` expected and `Path Bool false false` found. A lane in b but not in a is in the union, but the body's bit is 0 (at the false equation)"
+ },
+ "m17a": {
+  "proof": "the step contracts are chained as in the original proof, with the 8th step's counter 6, and `grind` is asked for the one remaining equation `demo_iter lane V 6 ≡ demo_iter lane V 7`, given `lane & 7 ≤ 7`",
+  "refusal": "`Lib.antt:43`, `last_step_attempt`: `grind` fails at `bit_and lane 7` = 7, `demo_iter lane V 6` = 4294967290, `demo_iter lane V 7` = 0 (so V = 0, even): when lane & 7 = 7, step 6 runs the body again (V − 6 mod 2^32) where the model's step 7 leaves V unchanged (at the false equation)"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m028",
+ "module": "AxiomCoverage",
+ "theorem": "sra-candidates",
+ "original_statement": "pub sra-candidates : nWF tSra ≡ 4",
+ "mutated_statement": "pub sra-candidates : nWF tSra ≡ 8",
+ "edit": {
+  "old": "nWF tSra ≡ 4",
+  "new": "nWF tSra ≡ 8"
+ },
+ "why_wrong": "wrong count",
+ "file": "m028/mutant.antt",
+ "check_module": "M028"
+}

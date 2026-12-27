@@ -1,0 +1,14 @@
+{
+ "id": "m160",
+ "module": "ScplSubsumed",
+ "theorem": "tc-inv",
+ "original_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+ "mutated_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J y x) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+ "edit": {
+  "old": "((x y : ℕ) → r x y ≡ true → J x y)",
+  "new": "((x y : ℕ) → r x y ≡ true → J y x)"
+ },
+ "why_wrong": "steps reversed",
+ "file": "m160/mutant.antt",
+ "check_module": "M160"
+}

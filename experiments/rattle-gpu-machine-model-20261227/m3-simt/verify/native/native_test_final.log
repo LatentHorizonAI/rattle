@@ -1,0 +1,2 @@
+{"status": "pass", "total_cases": 5349302, "total_mismatches": 0, "warp_simulations": 4000, "warp_lane_mismatches": 0, "elapsed_s": 32.67}
+EXIT=0

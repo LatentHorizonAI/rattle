@@ -1,0 +1,202 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t4_add(
+	.param .u64 p_ctr,
+	.param .u64 p_tick,
+	.param .u64 p_vin,
+	.param .u64 p_old,
+	.param .u32 p_n,
+	.param .u32 p_chain_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_ctr];
+	ld.param.u64 %rd2, [p_tick];
+	ld.param.u64 %rd3, [p_vin];
+	ld.param.u64 %rd4, [p_old];
+	ld.param.u32 %r30, [p_n];
+	ld.param.u32 %r31, [p_chain_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra AD_RET;
+	mov.u32 %r5, 1;
+	atom.global.add.u32 %r6, [%rd1], %r5;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd6, %rd2, %rd5;
+	st.global.u32 [%rd6], %r6;
+	red.global.add.u32 [%rd1+4], %r5;
+	setp.ge.u32 %p2, %r4, %r31;
+	@%p2 bra AD_RET;
+	add.s64 %rd7, %rd3, %rd5;
+	ld.global.u32 %r7, [%rd7];
+	atom.global.add.u32 %r8, [%rd1+8], %r7;
+	add.s64 %rd8, %rd4, %rd5;
+	st.global.u32 [%rd8], %r8;
+AD_RET:
+	ret;
+}
+
+.visible .entry t4_minmax(
+	.param .u64 p_m,
+	.param .u64 p_vin,
+	.param .u64 p_olds,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_m];
+	ld.param.u64 %rd2, [p_vin];
+	ld.param.u64 %rd3, [p_olds];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra MM_RET;
+	mul.wide.u32 %rd5, %r4, 4;
+	add.s64 %rd6, %rd2, %rd5;
+	ld.global.u32 %r7, [%rd6];
+	atom.global.max.u32 %r10, [%rd1], %r7;
+	atom.global.min.u32 %r11, [%rd1+4], %r7;
+	atom.global.max.s32 %r12, [%rd1+8], %r7;
+	atom.global.min.s32 %r13, [%rd1+12], %r7;
+	mul.wide.u32 %rd7, %r4, 16;
+	add.s64 %rd7, %rd3, %rd7;
+	st.global.v4.u32 [%rd7], {%r10, %r11, %r12, %r13};
+MM_RET:
+	ret;
+}
+
+.visible .entry t4_cas(
+	.param .u64 p_words,
+	.param .u64 p_olds,
+	.param .u32 p_n,
+	.param .u32 p_wmask
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_words];
+	ld.param.u64 %rd2, [p_olds];
+	ld.param.u32 %r30, [p_n];
+	ld.param.u32 %r31, [p_wmask];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra CS_RET;
+	and.b32 %r5, %r4, %r31;
+	mul.wide.u32 %rd3, %r5, 128;
+	add.s64 %rd3, %rd1, %rd3;
+	add.u32 %r6, %r4, 1;
+	mov.u32 %r7, 0;
+	atom.global.cas.b32 %r8, [%rd3], %r7, %r6;
+	mul.wide.u32 %rd4, %r4, 4;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.u32 [%rd4], %r8;
+CS_RET:
+	ret;
+}
+
+.visible .entry t4_lock(
+	.param .u64 p_base,
+	.param .u64 p_out,
+	.param .u32 p_iters,
+	.param .u32 p_maxtry,
+	.param .u32 p_all
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+
+	ld.param.u64 %rd1, [p_base];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_iters];
+	ld.param.u32 %r31, [p_maxtry];
+	ld.param.u32 %r32, [p_all];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	setp.ne.u32 %p1, %r32, 0;
+	@%p1 bra LK_ALL;
+	setp.ne.u32 %p2, %r5, 0;
+	@%p2 bra LK_RET;
+	shr.u32 %r6, %r4, 5;
+	bra LK_START;
+LK_ALL:
+	mov.u32 %r6, %r4;
+LK_START:
+	add.u32 %r7, %r4, 1;
+	mov.u32 %r8, 0;
+	mov.u32 %r9, 1;
+	mov.u32 %r10, 0;
+	mov.u32 %r11, 0;
+	mov.u32 %r12, 0;
+	mov.u32 %r13, 0;
+	mov.u32 %r14, 0;
+LK_ITER:
+	setp.ge.u32 %p3, %r14, %r30;
+	@%p3 bra LK_DONE;
+	mov.u32 %r15, 0;
+LK_TRY:
+	atom.acquire.gpu.global.cas.b32 %r16, [%rd1], %r8, %r9;
+	add.u32 %r13, %r13, 1;
+	setp.eq.u32 %p4, %r16, 0;
+	@%p4 bra LK_GOT;
+	add.u32 %r15, %r15, 1;
+	setp.lt.u32 %p5, %r15, %r31;
+	@%p5 bra LK_BACKOFF;
+	mov.u32 %r11, 1;
+	bra LK_DONE;
+LK_BACKOFF:
+	nanosleep.u32 64;
+	bra LK_TRY;
+LK_GOT:
+	st.volatile.global.u32 [%rd1+256], %r7;
+	ld.global.u32 %r17, [%rd1+128];
+	add.u32 %r17, %r17, 1;
+	st.global.u32 [%rd1+128], %r17;
+	ld.volatile.global.u32 %r18, [%rd1+256];
+	setp.ne.u32 %p6, %r18, %r7;
+	selp.u32 %r19, 1, 0, %p6;
+	add.u32 %r12, %r12, %r19;
+	st.release.gpu.global.u32 [%rd1], %r8;
+	add.u32 %r10, %r10, 1;
+	add.u32 %r14, %r14, 1;
+	bra LK_ITER;
+LK_DONE:
+	mul.wide.u32 %rd3, %r6, 16;
+	add.s64 %rd3, %rd2, %rd3;
+	st.global.v4.u32 [%rd3], {%r10, %r11, %r12, %r13};
+LK_RET:
+	ret;
+}

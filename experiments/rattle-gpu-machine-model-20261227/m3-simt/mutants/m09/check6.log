@@ -1,0 +1,16 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared/cache
+src/Lib.antt:380:114: TypeMismatch: in `uniform_branch_then`: expected type `nz (eval e l2 (R l2)) ≡ true`, but this has type `nz (eval e l2 (R l2)) ≡ nz (eval e l2 (R l2))`
+  computed as far as they go, the two types differ only where one has `true` (expected) and the other has `(not (is_eq (compare (eval e l2 (R l2)) 0)))` (found)
+  `eval e l2 (R l2)` computes no further: `eval` matches on `e`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:378:5: note: the two sides may simply be different. (in `uniform_branch_then`)
+  If they should be equal, what stands between them may be `compare` (`Prim.Native.Nat.compare`).
+  Then: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:394:5: DependsOnUnadmitted: 1 declaration that depends on `uniform_branch_then`, which was rejected, was not checked: uniform_branch_then_warp
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 172 declaration(s) admitted, 2 rejected, 0 with holes; 172 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 172 declaration(s) admitted, 2 not, with 49 module(s) of its dependencies (49 loaded from the cache (elaboration taken from it)); 4571 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 172 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 18 of the unchanged module(s) not opened: this run's kernel saw none of their 1052 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 172 declaration(s) admitted, 2 not, in 0.47 s

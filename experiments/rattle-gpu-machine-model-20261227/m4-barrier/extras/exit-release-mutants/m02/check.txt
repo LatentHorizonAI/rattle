@@ -1,0 +1,16 @@
+src/ExitRelease.antt:201:122: TypeMismatch: in `ep_release_iff`: as printed, the two types differ only where one has `(ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u) ≡ true`
+  (expected), right after `(u : ℕ) → u < n →`, and the other has `(ep_run n xc n beh s (ep_init g)).acted u ≡ true` (found), both beneath the binder `u`
+  computed as far as they go, the two types differ only where one has `(ep_run n xc n beh s record {bar = (0, g); acted = λ u'. false}).acted u && counted xc (beh u)`
+  (expected) and the other has `(ep_run n xc n beh s record {bar = (0, g); acted = λ u'. false}).acted u` (found), both beneath the binder `u`
+  expected type `(u : ℕ) → u < n → (ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u) ≡ true`
+  but this has type `(u : ℕ) → u < n → (ep_run n xc n beh s (ep_init g)).acted u ≡ true`
+src/ExitRelease.antt:205:5: DependsOnUnadmitted: 4 declarations that depend on `ep_release_iff`, which was rejected, were not checked: ep_release_iff_sched, ep_all_arrive_releases, ep_exits_counted_releases and 1 more
+
+--- stderr ---
+src/GpuBarrier.antt: 226 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 603 kernel item(s) admitted on trust, not checked again)
+src/ExitRelease.antt: 43 declaration(s) admitted, 5 rejected, 0 with holes; 43 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 269 declaration(s) admitted, 5 not, with 36 module(s) of its dependencies (36 loaded from the cache (elaboration taken from it)); 3994 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 43 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 8 of the unchanged module(s) not opened: this run's kernel saw none of their 225 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 3 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 269 declaration(s) admitted, 5 not, in 0.30 s
+
+RC=1

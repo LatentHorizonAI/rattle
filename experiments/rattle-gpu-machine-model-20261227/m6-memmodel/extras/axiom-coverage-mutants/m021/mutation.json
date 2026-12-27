@@ -1,0 +1,14 @@
+{
+ "id": "m021",
+ "module": "AxiomCoverage",
+ "theorem": "sra-sc-set",
+ "original_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2, 3 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 0, 1, 2, 3 ] 4"
+ },
+ "why_wrong": "no interleaving gives code 3",
+ "file": "m021/mutant.antt",
+ "check_module": "M021"
+}

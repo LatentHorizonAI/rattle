@@ -1,0 +1,9 @@
+date: 2026-12-27T04:17:09Z
+command: cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231
+src/GpuSimt.antt: 174 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/SimtReview.antt: 13 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 187 declaration(s) admitted, 0 not, with 49 module(s) of its dependencies (49 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 951 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 187 declaration(s) admitted, 0 not, in 7.53 s
+ANTT_CHECK_RC=0

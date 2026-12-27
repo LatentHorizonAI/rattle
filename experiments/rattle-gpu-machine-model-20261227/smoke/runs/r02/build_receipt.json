@@ -1,0 +1,87 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "cc_gpu_smoke",
+  "upto": "verdict",
+  "status": "passed",
+  "started_at_unix": 1798332636.2969437,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/smoke/smoke.rt": "f3c57370b79ea4ef2e10b779dec118786e912efc559ec410eca0cdcfe0494f18"
+  },
+  "specs": {
+    "Lib.antt": "671c5d79b4a9b4b2174ee401c5bcb0927beb638886f02b900645ee5cccc6b3ba",
+    "GpuSmoke.antt": "7f9e85ff560ff86d8c3757b040d00874b4536c9ee0f6cec12e5c7f027fd86423"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "bodies",
+      "returncode": 0,
+      "elapsed_s": 0.217,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "object",
+      "returncode": 0,
+      "elapsed_s": 0.176,
+      "stdout_tail": "",
+      "stderr_tail": "note: this code is specialized, so no theorem covers it\n"
+    },
+    {
+      "stage": "imports",
+      "returncode": 0,
+      "elapsed_s": 0.178,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "shared-image",
+      "returncode": 0,
+      "elapsed_s": 0.044,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "theorem",
+      "returncode": 0,
+      "elapsed_s": 5.867,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "typing",
+      "returncode": 0,
+      "elapsed_s": 2.589,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "stage": "verdict",
+      "returncode": 0,
+      "elapsed_s": 3.493,
+      "stdout_tail": "",
+      "stderr_tail": "note: this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold\n\nproved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport cc_gpu_smoke::cc_smoke_lane, as symbol `cc_smoke_lane`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn cc_smoke_lane(t: u32) -> u32\n        ensures exact { result \u2261 lane_of t }\n    {\n        t % 32\n    }\n\nexport cc_gpu_smoke::cc_smoke_warp, as symbol `cc_smoke_warp`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn cc_smoke_warp(t: u32) -> u32\n        ensures exact { result \u2261 warp_of t }\n    {\n        t / 32\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "finished_at_unix": 1798332649.4249952,
+  "unproved_option_used": false,
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/smoke/runs/r02/cc_gpu_smoke_proved.so",
+  "library_sha256": "5dc324088936a8ca95db8b5d8f87878895be94123336607885a957e0a0f7d49a",
+  "library_bytes": 125536,
+  "axioms_file_present": true,
+  "axioms_file_text": "this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold\n\nproved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)\n\nexport cc_gpu_smoke::cc_smoke_lane, as symbol `cc_smoke_lane`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn cc_smoke_lane(t: u32) -> u32\n        ensures exact { result \u2261 lane_of t }\n    {\n        t % 32\n    }\n\nexport cc_gpu_smoke::cc_smoke_warp, as symbol `cc_smoke_warp`\n    // Its type is `fn(u32) -> u32`.\n    // A clause can assume more than it reads. See \"With foreign code\" in docs/THREAT_MODEL.md.\n    #[unsafe(no_mangle)]\n    #[inline(never)]\n    #[total]\n    pub extern \"C\" fn cc_smoke_warp(t: u32) -> u32\n        ensures exact { result \u2261 warp_of t }\n    {\n        t / 32\n    }\n\nEach also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.\nNo theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.\n"
+}

@@ -1,0 +1,48 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m01/antt/cache-fresh-1798334778715728884
+src/Lib.antt:131:31: TacticRefused: in `word_closed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `m` = 4294967295, `b` = 1. It read 2 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Lib.antt:142:5: DependsOnUnadmitted: 2 declarations that depend on `word_closed`, which was rejected, were not checked: final_word, returned_words (via final_word)
+src/Lib.antt:267:35: TypeMismatch: in `add_list_closed`: as printed, the two types first differ where one has `init` (expected), right after `exec`, and the other has `((init + v) % 4294967296)`
+  (found)
+  expected type `exec init (map {B = AtomOp} (λ x. aadd x) (v ∷ vs)) ≡ ?0 v vs init h`
+  but this has type `exec ((init + v) % 4294967296) (map {B = AtomOp} (λ x. aadd x) vs) ≡ ((init + v) % 4294967296 + sum vs) % 4294967296`
+  here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 267:35)
+src/Lib.antt:264:5: note: the two sides may simply be different. (in `add_list_closed`)
+  If they should be equal, what stands between them may be `◌%◌` (`Prim.Native.Nat.◌%◌`) or `◌+◌` (`Prim.Native.Nat.◌+◌`).
+  Then: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+src/Lib.antt:270:5: DependsOnUnadmitted: 1 declaration that depends on `add_list_closed`, which was rejected, was not checked: add_order_independent
+src/Lib.antt:280:37: TypeMismatch: in `add_final_closed`: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. aadd (v t'))`
+  and the other has `((init + v t) % 4294967296)` (found)
+  expected type `final (λ t'. aadd (v t')) init (t ∷ s) ≡ ?0 v t s init h`
+  but this has type `final (λ t'. aadd (v t')) ((init + v t) % 4294967296) s ≡ ((init + v t) % 4294967296 + sum (map v s)) % 4294967296`
+  here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 280:37)
+src/Lib.antt:277:5: note: the two sides may simply be different. (in `add_final_closed`)
+  If they should be equal, what stands between them may be `◌%◌` (`Prim.Native.Nat.◌%◌`) or `◌+◌` (`Prim.Native.Nat.◌+◌`).
+  Then: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+src/Lib.antt:296:29: TypeMismatch: in `exec_add_ones`: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `((m + 1) % 4294967296)` (found)
+  expected type `exec m (replicate (suc k) (aadd 1)) ≡ ?0 k m h`, but this has type `exec ((m + 1) % 4294967296) (replicate k (aadd 1)) ≡ ((m + 1) % 4294967296 + k) % 4294967296`
+  here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 296:29)
+src/Lib.antt:293:5: note: the two sides may simply be different. (in `exec_add_ones`)
+  If they should be equal, what stands between them may be `◌%◌` (`Prim.Native.Nat.◌%◌`) or `◌+◌` (`Prim.Native.Nat.◌+◌`).
+  Then: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+src/Lib.antt:299:5: DependsOnUnadmitted: 4 declarations that depend on `exec_add_ones`, which was rejected, were not checked: ticket_value, tickets_unique (via ticket_value), atomic_adds_never_lose and 1 more
+src/Lib.antt:511:44: NoProofFound: in `inc_full_range_is_wrapping_increment`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `inc_new m 4294967295 ≡ add_new m 1`, at `inc_new m 4294967295` = `0`, `m` = `4294967295`, `compare 4294967295 m` = `Prim.Native.Nat.eq`, `leb 4294967295 m` = `true`
+  (to paste this, add: from Prim.Native.Nat use compare)
+src/Lib.antt:515:44: NoProofFound: in `dec_full_range_is_wrapping_decrement`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `dec_new m 4294967295 ≡ add_new m 4294967295`, at `dec_new m 4294967295` = `0`, `m` = `1`, `compare m 0` = `gt`, `eqb m 0` = `false`, `compare 4294967296 m` = `gt`, `ltb 4294967295 m` = `false`, `eqb m 0 || ltb 4294967295 m` = `false`, `m - 1` = `0`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:581:5: DependsOnUnadmitted: 1 declaration that depends on `add_final_closed`, which was rejected, was not checked: add_returns_prefix_sum
+src/Lib.antt: 105 declaration(s) admitted, 14 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 105 declaration(s) admitted, 14 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 973 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 105 declaration(s) admitted, 14 not, in 8.27 s
+ANTT_CHECK_RC=1

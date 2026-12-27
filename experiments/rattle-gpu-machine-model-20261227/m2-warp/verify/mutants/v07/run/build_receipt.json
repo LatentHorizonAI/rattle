@@ -1,0 +1,41 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_warp",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798339858.5733843,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/gpu_mm_warp.rt": "67f1576542979bb3998ebe500f913835bab49136f7dd9e1a5be4cb42e5c64128"
+  },
+  "specs": {
+    "Lib.antt": "06a8944542239e40603a3befe708b37176ccc18665eea740bdf8e943274bb9b3",
+    "GpuWarp.antt": "03c0d130312ec1986cb3e2a15c4a73101eca852971d1997f72a79448755d6e1f"
+  },
+  "proofs": {
+    "Lib.antt": "1e29a7517a52fd11b0880e7920452bebe2002cb50b537bcd773887448b20a1ca",
+    "Invariants.antt": "fa4c1b53913ae37f11a75b4f0c04c8bbe5d3c7984fca6ba3e98d748c08ea8629"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 8.0,
+      "stdout_tail": "",
+      "stderr_tail": "u-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:206:12\n    |\n206 | cf_up_ok = refl\n    |            ^^^^\n      and the other has `all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_up_p k l x)))` (found)\n      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)\n      expected type `all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_up_p k l x))) \u2261 true`\n      but this has type `all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_up_p k l x))) \u2261 all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_up_p k l x)))`\n\nerror: computed as far as they go, the two types are `Path \u2115 31 0` (expected) and `Path \u2115 31 31` (found): expected type `cuda_c 0 32 \u2261 0`, but this has type `cuda_c 0 32 \u2261 cuda_c 0 32`\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:275:16\n    |\n275 | cuda_c_full = (refl, refl, refl, refl)\n    |                ^^^^\n\nerror: expected type `false \u2261 true`, but this has type `false \u2261 false`\n   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:586:14\n    |\n586 | ks_coef_ok = refl\n    |              ^^^^\n      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)\n      both types are shown computed, as a hole's goal is\n\nerror: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (\u03bb x. \u2026) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `eqb (mode % 4) 0` in the goal `r \u2261 cuda_c (mode % 4) width` (looked inside `\u25cc\u2261\u25cc`, `cuda_c`, `\u25cc+\u25cc`)\n    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:1025:13\n     |\n1025 |     inl t \u21a6 rw ((eqb-eq-true_iff (mode % 4) 0).1 t.0) (omega (t.1, es))\n     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: expected type `false \u2261 true`, but this has type `false \u2261 false`\n    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:1125:15\n     |\n1125 | seg_scan_ok = refl\n     |               ^^^^\n      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)\n      both types are shown computed, as a hole's goal is\n\nfound 5 errors\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798339867.2209835
+}

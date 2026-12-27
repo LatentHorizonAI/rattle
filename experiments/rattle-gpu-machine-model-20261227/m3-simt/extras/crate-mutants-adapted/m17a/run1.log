@@ -1,0 +1,14 @@
+[theorem] rc=1 elapsed=1209.69s
+
+error: list a lemma about the terms that it did not look into — `grind` found no proof.
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m17a/Lib.antt:43:28
+   |
+43 | last_step_attempt lane V = grind (bit_and-le_right lane 7)
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `bit_and lane 7`, `bit_and V 1`, `2 ^ this_target.target.are_powers.0`, so these may not break the goal: the goal fails, where it asks for `demo_iter lane V 6 ≡ demo_iter lane V 7`, at `demo_iter lane V 6` = `4294967290`, `demo_iter lane V 7` = `0`, `bit_and lane 7` = `7`, `compare 7 (bit_and lane 7)` = `eq`, `ltb 6 (bit_and lane 7)` = `true`, `compare (bit_and V 1) 1` =
+        `lt`, `eqb (bit_and V 1) 1` = `false`, `(V * 3 % 4294967296 + 1) % 4294967296` = `1`, `V + 4294967296 - 6` = `4294967290`, `(V + 4294967296 - 6) % 4294967296` = `4294967290`, `demo_body_r1 V 6` = `4294967290`, `compare 8 (bit_and lane 7)` = `gt`, and 14 more terms
+      (to paste this, add: from Prim.Native.Nat use bit_and, compare, eq, gt, lt, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌^◌; from Rattle.gpu_mm_simt.specs.GpuSimt use demo_body_r1; from RattleGenerated.Prelude use eqb, false, ltb, true)
+
+found 1 error
+
+EXIT=1

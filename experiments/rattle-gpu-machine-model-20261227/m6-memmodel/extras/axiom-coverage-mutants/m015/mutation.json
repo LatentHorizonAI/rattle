@@ -1,0 +1,14 @@
+{
+ "id": "m015",
+ "module": "AxiomCoverage",
+ "theorem": "sra-closed",
+ "original_statement": "pub sra-closed : closedAll tSra ≡ true",
+ "mutated_statement": "pub sra-closed : closedAll tSra ≡ false",
+ "edit": {
+  "old": "closedAll tSra ≡ true",
+  "new": "closedAll tSra ≡ false"
+ },
+ "why_wrong": "the certificate holds",
+ "file": "m015/mutant.antt",
+ "check_module": "M015"
+}

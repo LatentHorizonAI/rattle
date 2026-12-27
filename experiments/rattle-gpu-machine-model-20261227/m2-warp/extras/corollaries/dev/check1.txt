@@ -1,0 +1,7 @@
+src/GpuWarp.antt:10:67: warning: 4 names that this file's `use` lines bring in are used by nothing in it: `bit_xor-lt-two-pow`, `bit_and-le_right`, `◌≢◌` and 1 more: take them off those lines (`antt check src/GpuWarp.antt` says where)
+src/GpuWarp.antt: 191 declaration(s) admitted, 0 rejected, 0 with holes
+src/Corollaries.antt: 16 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 207 declaration(s) admitted, 0 not, with 49 module(s) of its dependencies (49 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1110 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 207 declaration(s) admitted, 0 not, in 8.67 s
+RC=0

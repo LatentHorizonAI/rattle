@@ -1,0 +1,14 @@
+{
+ "id": "m202",
+ "module": "ScplSubsumed",
+ "theorem": "tri",
+ "original_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ true → (u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+ "mutated_statement": "pub tri : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (u v : ℕ) → u < nE es → v < nE es → isW es u ≡ true → isW es v ≡ true → sameLoc es u v ≡ false → (u ≡ v) ⊎ ((mget (coM es c) u v ≡ true) ⊎ (mget (coM es c) v u ≡ true))",
+ "edit": {
+  "old": "sameLoc es u v ≡ true →",
+  "new": "sameLoc es u v ≡ false →"
+ },
+ "why_wrong": "co orders one location only",
+ "file": "m202/mutant.antt",
+ "check_module": "M202"
+}

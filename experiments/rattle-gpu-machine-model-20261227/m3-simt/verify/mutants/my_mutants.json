@@ -1,0 +1,248 @@
+{
+  "total": 9,
+  "rejected": 9,
+  "mutants": [
+    {
+      "id": "v01",
+      "what": "gpu_mm_simt_taken computes the union active | cnd",
+      "export": "gpu_mm_simt_taken",
+      "edits": [
+        {
+          "old": "    ensures exact { result \u2261 taken_word active cnd }\n{\n    active & cnd\n}",
+          "new": "    ensures exact { result \u2261 taken_word active cnd }\n{\n    active | cnd\n}"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v01 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v01/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `bit_or` (expected) and the other has `bit_and` (found)",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v01/run1.log",
+      "counterexample": {
+        "input": [
+          0,
+          1
+        ],
+        "mutant_body_value": 1,
+        "model_value": 0,
+        "proved_library_value": 0
+      },
+      "library_agrees_with_model_on_inputs": "49/49",
+      "elapsed_s": 106.9
+    },
+    {
+      "id": "v02",
+      "what": "gpu_mm_simt_loop_continue computes the exiting lanes active & !cnd",
+      "export": "gpu_mm_simt_loop_continue",
+      "edits": [
+        {
+          "old": "    ensures exact { result \u2261 loop_continue_word active cnd }\n{\n    active & cnd\n}",
+          "new": "    ensures exact { result \u2261 loop_continue_word active cnd }\n{\n    active & !cnd\n}"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v02/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `(4294967295 - known.args.cnd)` (expected) and the other has `known.args.cnd` (found)",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v02/run1.log",
+      "counterexample": {
+        "input": [
+          1,
+          0
+        ],
+        "mutant_body_value": 1,
+        "model_value": 0,
+        "proved_library_value": 0
+      },
+      "library_agrees_with_model_on_inputs": "49/49",
+      "elapsed_s": 8.0
+    },
+    {
+      "id": "v03",
+      "what": "gpu_mm_simt_any_active boundary off by one: mask > 1 (a mask with only lane 0 reported idle)",
+      "export": "gpu_mm_simt_any_active",
+      "edits": [
+        {
+          "old": "    if mask != 0 { 1 } else { 0 }\n",
+          "new": "    if mask > 1 { 1 } else { 0 }\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v03/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: record `Rattle.gpu_mm_simt.crate.needs.gpu_mm_simt_any_active-known-2` has no field `if-mask-ne0`",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v03/run1.log",
+      "counterexample": {
+        "input": [
+          1
+        ],
+        "mutant_body_value": 0,
+        "model_value": 1,
+        "proved_library_value": 1
+      },
+      "library_agrees_with_model_on_inputs": "6/6",
+      "elapsed_s": 8.6
+    },
+    {
+      "id": "v04",
+      "what": "gpu_mm_simt_taken drops lane 31 (active & cnd & 0x7FFFFFFF)",
+      "export": "gpu_mm_simt_taken",
+      "edits": [
+        {
+          "old": "    ensures exact { result \u2261 taken_word active cnd }\n{\n    active & cnd\n}",
+          "new": "    ensures exact { result \u2261 taken_word active cnd }\n{\n    active & cnd & 2147483647\n}"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v04/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: computed as far as they go, the two types first differ where one has `(bit_and known.args.active known.args.cnd)` (expected) and the other has `known.args.active` (found)",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v04/run1.log",
+      "counterexample": {
+        "input": [
+          2147483648,
+          2147483648
+        ],
+        "mutant_body_value": 0,
+        "model_value": 2147483648,
+        "proved_library_value": 2147483648
+      },
+      "library_agrees_with_model_on_inputs": "49/49",
+      "elapsed_s": 8.5
+    },
+    {
+      "id": "v05",
+      "what": "demo_body_impl wrap constant off by one: r1 - k - 1 on the else side",
+      "export": "gpu_mm_simt_demo",
+      "edits": [
+        {
+          "old": "        (((r1 as u64) + 4294967296 - (k as u64)) % 4294967296) as u32\n",
+          "new": "        (((r1 as u64) + 4294967295 - (k as u64)) % 4294967296) as u32\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v05/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `demo_body_impl` has goals that its tactic doesn't prove",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v05/run1.log",
+      "counterexample": {
+        "input": [
+          1,
+          0
+        ],
+        "mutant_body_value": 1515870809,
+        "model_value": 1515870810,
+        "proved_library_value": 1515870810
+      },
+      "library_agrees_with_model_on_inputs": "256/256",
+      "elapsed_s": 8.0
+    },
+    {
+      "id": "v06",
+      "what": "gpu_mm_simt_not_taken forgets the active mask: !cnd (inactive lanes run the else side)",
+      "export": "gpu_mm_simt_not_taken",
+      "edits": [
+        {
+          "old": "    active & !cnd\n",
+          "new": "    !cnd\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v06 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v06/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `4294967295 - known.args.cnd` (expected) and the other has `bit_and known.args.active (4294967295 - known.args.cnd)` (found)",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v06/run1.log",
+      "counterexample": {
+        "input": [
+          0,
+          0
+        ],
+        "mutant_body_value": 4294967295,
+        "model_value": 0,
+        "proved_library_value": 0
+      },
+      "library_agrees_with_model_on_inputs": "49/49",
+      "elapsed_s": 8.1
+    },
+    {
+      "id": "v07",
+      "what": "demo_init_impl tests the wrong parity bit: lane & 2 == 0",
+      "export": "gpu_mm_simt_demo",
+      "edits": [
+        {
+          "old": "    if lane & 1 == 0 {\n",
+          "new": "    if lane & 2 == 0 {\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v07 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v07/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `demo_init_impl` has goals that its tactic doesn't prove",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v07/run1.log",
+      "counterexample": {
+        "input": [
+          1,
+          0
+        ],
+        "mutant_body_value": 4,
+        "model_value": 1515870810,
+        "proved_library_value": 1515870810
+      },
+      "library_agrees_with_model_on_inputs": "256/256",
+      "elapsed_s": 8.6
+    },
+    {
+      "id": "v08",
+      "what": "gpu_mm_simt_reconverge uses xor a ^ b (agrees with | only on disjoint inputs)",
+      "export": "gpu_mm_simt_reconverge",
+      "edits": [
+        {
+          "old": "    a | b\n",
+          "new": "    a ^ b\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v08 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v08/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: computed as far as they go, the two types differ only where one has `bit_xor` (expected) and the other has `bit_or` (found)",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v08/run1.log",
+      "counterexample": {
+        "input": [
+          1,
+          1
+        ],
+        "mutant_body_value": 0,
+        "model_value": 1,
+        "proved_library_value": 1
+      },
+      "library_agrees_with_model_on_inputs": "49/49",
+      "elapsed_s": 7.7
+    },
+    {
+      "id": "v09",
+      "what": "demo_step_impl trip count uses lane & 3 instead of lane & 7",
+      "export": "gpu_mm_simt_demo",
+      "edits": [
+        {
+          "old": "    if k < (lane & 7) { demo_body_impl(r1, k) } else { r1 }\n",
+          "new": "    if k < (lane & 3) { demo_body_impl(r1, k) } else { r1 }\n"
+        }
+      ],
+      "command": "/usr/bin/python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v09 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v09/run1 --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `demo_step_impl` has goals that its tactic doesn't prove",
+      "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/verify/mutants/v09/run1.log",
+      "counterexample": {
+        "input": [
+          4,
+          0
+        ],
+        "mutant_body_value": 4,
+        "model_value": 7,
+        "proved_library_value": 7
+      },
+      "library_agrees_with_model_on_inputs": "256/256",
+      "elapsed_s": 8.2
+    }
+  ]
+}

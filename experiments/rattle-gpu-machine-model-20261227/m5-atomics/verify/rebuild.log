@@ -1,0 +1,8 @@
+[bodies] rc=0 elapsed=96.675s
+[object] rc=0 elapsed=0.27s
+[imports] rc=0 elapsed=0.166s
+[shared-image] rc=0 elapsed=0.044s
+[theorem] rc=0 elapsed=6.777s
+[typing] rc=0 elapsed=2.505s
+[verdict] rc=0 elapsed=3.478s
+{"status": "passed", "crate": "gpu_mm_atomics", "upto": "verdict", "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5", "forbidden_hits": 0}

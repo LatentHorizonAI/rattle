@@ -1,0 +1,14 @@
+{
+ "id": "m156",
+ "module": "ScplSubsumed",
+ "theorem": "countb-one-ex",
+ "original_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ true)",
+ "mutated_statement": "pub countb-one-ex : (k : ℕ) (p : ℕ → Bool) → countb k p ≡ 1 → (z : ℕ) × (z < k) × (p z ≡ false)",
+ "edit": {
+  "old": "(p z ≡ true)",
+  "new": "(p z ≡ false)"
+ },
+ "why_wrong": "p constantly true, k = 1",
+ "file": "m156/mutant.antt",
+ "check_module": "M156"
+}

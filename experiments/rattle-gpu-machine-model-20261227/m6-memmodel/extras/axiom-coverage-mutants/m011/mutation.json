@@ -1,0 +1,14 @@
+{
+ "id": "m011",
+ "module": "AxiomCoverage",
+ "theorem": "allowed-to-sel",
+ "original_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → AllowedSel s p o k",
+ "mutated_statement": "pub allowed-to-sel : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → Allowed (mkT p o) k",
+ "edit": {
+  "old": "Allowed (mkT p o) k → AllowedSel s p o k",
+  "new": "AllowedSel s p o k → Allowed (mkT p o) k"
+ },
+ "why_wrong": "the converse is false (S+rel+acq code 3 with Coherence dropped)",
+ "file": "m011/mutant.antt",
+ "check_module": "M011"
+}

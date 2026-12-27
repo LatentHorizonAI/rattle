@@ -1,0 +1,8 @@
+frozen theory and its byte copy in extras/review (must be equal):
+964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/GpuSimt.antt
+964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/src/GpuSimt.antt
+THEORY_COPY_IDENTICAL=yes
+review files:
+c0aadd4aaec3c21c77609c33f3de3a4d3df6dff33c6682da46afc09f72aa8b57  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/antt-project.json
+baf6e824697f9c5e777916d452613b8f2d8ede063ed0abe237f00b308f409a79  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/src/Lib.antt
+7b6753d5e3c8983c022468b840926dc54a6ba92ae58e488b2a5f843b225da28d  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/src/SimtReview.antt

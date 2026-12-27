@@ -1,0 +1,14 @@
+{
+ "id": "m218",
+ "module": "ScplSubsumed",
+ "theorem": "case-wr",
+ "original_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "mutated_statement": "pub case-wr : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isR es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "edit": {
+  "old": "AxCausalityFr (rfM es c) (baseM es c) (frM es c)",
+  "new": "AxCausalityFr (rfM es c) (baseM es c) (coM es c)"
+ },
+ "why_wrong": "without irreflexive(causality;fr) the read may read a co-earlier write",
+ "file": "m218/mutant.antt",
+ "check_module": "M218"
+}

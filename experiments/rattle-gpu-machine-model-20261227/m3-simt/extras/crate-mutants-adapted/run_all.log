@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/run_crate_mutants.py", line 239, in <module>
+    sys.exit(run(sys.argv[2]))
+             ^^^^^^^^^^^^^^^^
+  File "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/run_crate_mutants.py", line 198, in run
+    rc = json.loads((out / "build_receipt.json").read_text())["steps"][-1]["returncode"]
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range

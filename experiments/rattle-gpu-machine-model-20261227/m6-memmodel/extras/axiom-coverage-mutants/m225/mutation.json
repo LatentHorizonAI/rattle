@@ -1,0 +1,14 @@
+{
+ "id": "m225",
+ "module": "ScplSubsumed",
+ "theorem": "edge",
+ "original_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c x y",
+ "mutated_statement": "pub edge : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → mget (scplM es c) x y ≡ true → JC es c y x",
+ "edit": {
+  "old": "→ JC es c x y",
+  "new": "→ JC es c y x"
+ },
+ "why_wrong": "edges go forward",
+ "file": "m225/mutant.antt",
+ "check_module": "M225"
+}

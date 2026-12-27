@@ -1,0 +1,8 @@
+error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_uni-known-2` has no field `if-bal-eq0`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v05/Lib.antt:65:69
+   |
+65 |   vote_uni_word _ _ _ _ known.ranges.active known.bal.is (elim known.if-bal-eq0.branch [
+   |                                                                     ^^^^^^^^^^^
+      the fields that can be named here are `before`, `ranges-if-bal-active`, `if-bal-active`, `this-call`, `args`, `ranges`, `bal`
+
+found 1 error

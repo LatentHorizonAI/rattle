@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_grid",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798335506.9456277,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/gpu_mm_grid.rt": "6f63cef8b6347d0269d21c107f2897cd16ea9b968a00150121e2c19ada717a08"
+  },
+  "specs": {
+    "Lib.antt": "0998bf57d04e19741dd31cb7445809c5df61bdc689f9ee59377f0f9bcd1f4b1d",
+    "GpuGrid.antt": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+  },
+  "proofs": {
+    "Lib.antt": "d8270a939ebda57ed26efbd402383dfa6f05d09ff38f72745149570a16931ed2"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 11.178,
+      "stdout_tail": "",
+      "stderr_tail": "= 1, `known.args.ntx` = 1, `known.args.nty * (known.args.ty + known.args.ntx * known.args.tz)`\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/Lib.antt:51:3\n   |\n51 |   omega\n   |   ^^^^^\n      = 18446744073709551616, `known.args.ntz` = 1, `known.args.ntx * known.args.nty * known.args.ntz` = 1, `known.args.nty * known.args.ntz` = 1, and 0 for every other atom. It read 16 hypotheses about numbers, 14 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 2 of them have no atom in common with the goal, directly or through others, and are\n        not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`\n      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors\n\nerror: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind_qf`: the goal does not follow.\n  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/Lib.antt:58:3\n   |\n58 |   grind_qf\n   |   ^^^^^^^^\n      The hypotheses hold, and the goal fails, where it asks for `gpu_mm_grid_thread_linear-ensures-exact {\ud835\udcc1} record {} known.this-call known.args.tx known.args.ty known.args.tz known.args.ntx known.args.nty known.args.ntz (known.args.tx + known.args.nty * (known.args.ty + known.args.ntx * known.args.tz))`\n      at `cond (ltb known.args.tx known.args.ntx && ltb known.args.ty known.args.nty && ltb known.args.tz known.args.ntz && leb (cta_threads known.args.ntx known.args.nty known.args.ntz) 18446744073709551615) (known.args.tx + known.args.ntx * (known.args.ty + known.args.nty * known.args.tz)) 18446744073709551\u2026`\n      = `5`, `known.args.nty * (known.args.ty + known.args.ntx * known.args.tz)` = `6`, `known.args.ntx * known.args.tz` = `2`, `known.args.ntx` = `1`, `known.args.nty` = `2`\n      `known.args.ntx * known.args.nty` = `2`, `known.args.ntz` = `3`, `known.args.ntx * known.args.nty * known.args.ntz` = `6`, `known.args.ty` = `1`, `known.args.tz` = `2`, `ltb known.args.tx known.args.ntx` = `true`, `ltb known.args.ty known.args.nty` = `true`, and 13 more terms\n      (to paste this, add: from Rattle.gpu_mm_grid.contracts use gpu_mm_grid_thread_linear-ensures-exact; from Rattle.gpu_mm_grid.specs.GpuGrid use cta_threads; from RattleGenerated.Prelude use cond, leb, ltb, true, \u25cc&&\u25cc)\n\nfound 3 errors\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798335518.615131
+}

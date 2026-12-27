@@ -1,0 +1,116 @@
+{
+  "schema": "cc-gpu-machine-model.native_test.v1",
+  "module": "m4-barrier",
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/native/runs/final/gpu_mm_barrier_proved.so",
+  "library_sha256": "52a879ac99c051c0b0c8a4a9124fdf2ed58941ada60a41fca7c23e9222fdc4c4",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-107-generic-x86_64-with-glibc2.39",
+  "seed": 20261227,
+  "checks": {
+    "arrive_single_step": {
+      "cases": 219600,
+      "mismatches": 0,
+      "how": "exhaustive arrived,expected<70 x 4 generations (incl. 2^32-1 wrap) + 200000 random/edge u32 triples",
+      "first_mismatches": []
+    },
+    "arrive_sequences": {
+      "cases": 800336,
+      "mismatches": 0,
+      "how": "400 random expected counts, up to 4000 arrivals each; checks arrive/released/blocks(sync)/blocks(arrive) and arrived < expected at every step",
+      "first_mismatches": []
+    },
+    "released": {
+      "cases": 290000,
+      "mismatches": 0,
+      "how": "exhaustive a,e<300 + 200000 random/edge pairs",
+      "first_mismatches": []
+    },
+    "valid_count": {
+      "cases": 2432384,
+      "mismatches": 0,
+      "how": "exhaustive b<2112 x cta<=1056 + 200000 random/edge pairs (incl. values near 2^32)",
+      "first_mismatches": []
+    },
+    "valid_id": {
+      "cases": 24122,
+      "mismatches": 0,
+      "how": "exhaustive 0..4095 + edge + 20000 random",
+      "first_mismatches": []
+    },
+    "blocks": {
+      "cases": 138400,
+      "mismatches": 0,
+      "how": "exhaustive kind<6, a,e<80 + 100000 random",
+      "first_mismatches": []
+    },
+    "pair_race": {
+      "cases": 100900,
+      "mismatches": 0,
+      "how": "exhaustive kinds<5 x addresses<6 per thread + 100000 random",
+      "first_mismatches": []
+    },
+    "named_barriers": {
+      "cases": 600000,
+      "mismatches": 0,
+      "how": "200 runs x 3000 arrivals over 16 barrier ids with their own expected counts; all 16 states compared after every arrival",
+      "first_mismatches": []
+    },
+    "pair_race_dynamic": {
+      "cases": 162,
+      "mismatches": 0,
+      "how": "for every 2-thread one-op phase (kinds Ld/St/Comp, addresses 0..2, two initial memories) that the export reports race-free, the schedules [0,1] and [1,0] give identical memory and registers",
+      "first_mismatches": []
+    },
+    "drf_phase_determinism": {
+      "cases": 60000,
+      "mismatches": 0,
+      "how": "3000 random race-free phases (1..6 threads, <=8 ops, 8 addresses, random initial memory/registers) x 20 random complete schedules (with no-op entries for finished threads and non-participant ids), compared with the sequential schedule",
+      "first_mismatches": []
+    },
+    "phases_compose": {
+      "cases": 8000,
+      "mismatches": 0,
+      "how": "800 random programs of 1..4 race-free phases x 10 independent random schedule choices per phase",
+      "first_mismatches": []
+    },
+    "race_witness": {
+      "cases": 1,
+      "mismatches": 0,
+      "how": "both schedules complete; thread 1 register 0 is 1 after [0,1] and 0 after [1,0]; the phase is not race-free",
+      "first_mismatches": []
+    },
+    "racy_phases_informational": {
+      "racy_programs": 1792,
+      "programs_with_disagreeing_schedules": 1751,
+      "how": "informational only: random racy phases often (not always) give schedule-dependent results"
+    },
+    "divergent_barrier": {
+      "cases": 6000,
+      "mismatches": 0,
+      "how": "3000 random episodes (1..64 threads, >=1 exiting thread, random schedules with repeats and non-participants), expected count = n: with exits not counted the generation never advances; with exits counted and every participant acting it releases (3000/3000)",
+      "first_mismatches": []
+    },
+    "barrier_separation": {
+      "cases": 3000,
+      "mismatches": 0,
+      "how": "3000 random episodes (1..64 threads, no exits, E = n, arrivals driven through the export): whenever the generation advances, every participant has already arrived",
+      "first_mismatches": []
+    },
+    "barrier_phases_machine": {
+      "cases": 15000,
+      "mismatches": 0,
+      "how": "1500 random pairs of race-free phases x 10 random interleavings of a machine with a real counted barrier (E = n; fast threads arrive early and wait); every complete run equals phase 1 then phase 2 run sequentially (0 incomplete runs skipped)",
+      "first_mismatches": []
+    },
+    "exchange_demo": {
+      "cases": 1,
+      "mismatches": 0,
+      "how": "thread 0 reads 6 and thread 1 reads 5 after the barrier; without waiting thread 0 would read 0 (differs: True)",
+      "first_mismatches": []
+    }
+  },
+  "total_cases": 4697906,
+  "total_mismatches": 0,
+  "passed": true,
+  "finished_at_unix": 1798339517.1118093
+}

@@ -1,0 +1,184 @@
+{
+ "module": "m1-grid",
+ "verdict": {
+  "module": "m1-grid (crate gpu_mm_grid, theory GpuGrid.antt)",
+  "overall": "confirmed_with_notes",
+  "summary": "m1-grid holds up under independent checking. Nothing blocks it. The defects are one wrong count in the builder's structured report and several places where the wording claims slightly more than the evidence shows.\n\nRebuild: build_crate.py re-ran all 7 stages (verdict -O3 --no-fallback) into verify/rebuild. It passed, the forbidden-token scan is empty and unproved_option_used is false. The library is byte-identical to runs/final (sha256 628de1d8...b32a), and so is its .axioms file, which lists no axioms.\n\nDual kernel: antt_check.sh --fresh --dual reproduced the builder's receipt exactly: 100 declarations admitted, 0 holes, 3550 items, both kernels, ANTT_CORE_DUAL_RC=0. I also re-checked the extras/sentinels project from a fresh cache: 107 declarations, 3571 items, RC=0.\n\nStatement audit: all 20 claimed theorem groups say what the report says, and every cited line number is correct. Nothing is vacuous or contradictory, and no definition bakes in its answer:\n- same_warp is defined independently as an aligned 32-thread block holding both threads.\n- popcount32 is a separate sum of bits.\n- lane_mask_bit is proved through native.Bits lemmas.\n- Every theorem is general over all extents. The one fixed instance, sm75_launch_exceeds_u64, is an existence claim and is properly shown by a concrete launch.\n- The definitions match the CUDA guide's thread-ID formula, its rule that warps hold consecutive thread IDs, ceil(T/32) warps per CTA, and the compute capability 7.5 limits (1024 threads per block; block 1024x1024x64; grid (2^31-1)x65535x65535).\n\nOracle contracts: all 16 ensures clauses have the form result ≡ (theory function) or cond(validity test, theory function, sentinel), so every result is pinned exactly. My 5 new mutants were all rejected at the theorem stage (overflow, an off-by-one at the validity boundary, a wrong sm_75 limit, division by zero, a wrong sentinel branch).\n\nNative test: rerun with python3 -I against my rebuilt library: 16,837,931 cases, 0 mismatches, per-export counts identical to the builder's receipt. I also derived every count by hand from the loops. A second run with seed 777 gave 6,897,931 cases and 0 mismatches. 70 values I worked out by hand matched, including T = 2^64-1 exactly.\n\nReceipts and README: every README number matches a receipt, all 17 listed sha256 values verify, and the four prior-art citations are accurate (gpu-execution-proof, the OpenRattle Grid.lean, and Dot's warp-collective-agreement and simt-generation-trace).\n\nEvidence is under /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/: rebuild/, dual_kernel.txt, sentinels_dual_kernel.txt, native_test.json, native_test_seed777.json, spot_check.txt, my_mutants.json and mutants/v01-v05.",
+  "theorem_audit": [
+   {
+    "name": "thread_linear_lt",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:143. Exactly tx<ntx → ty<nty → tz<ntz → tx+ntx*(ty+nty*tz) < ntx*nty*ntz (via linear3_lt:57). General over all extents."
+   },
+   {
+    "name": "thread_decode_encode",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:147. In-range coordinates give t<T and (t%ntx, (t/ntx)%nty, t/(ntx*nty)) = (tx,ty,tz). This matches the CUDA formula x + y*Dx + z*Dx*Dy."
+   },
+   {
+    "name": "thread_encode_decode",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:156. For t<T the decoded coordinates are in range and re-encode to t. Together with thread_decode_encode this is a two-sided inverse, i.e. a bijection between the coordinate box and [0,T)."
+   },
+   {
+    "name": "thread_linear_injective",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:163. Stronger than claimed: it needs only the tx and ty bounds; tz is unbounded."
+   },
+   {
+    "name": "cta_linear_lt / cta_decode_encode / cta_encode_decode",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:186,190,199. Same proofs as the thread versions, applied to the grid extent."
+   },
+   {
+    "name": "global_id_lt / global_decode_encode / global_encode_decode / global_id_injective",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:222,235,242,249. g=c*T+t < G*T, g/T=c, g%T=t; every g<G*T decodes into range and re-encodes. Injectivity needs only t1,t2<T."
+   },
+   {
+    "name": "launch_decode_encode / launch_encode_decode",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:257,281. All six coordinates are in range and round-trip through global_id (cta_linear ..) (thread_linear ..) T, in both directions."
+   },
+   {
+    "name": "warp_lane_split",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:323. 32*(t/32) + t%32 = t and t%32 < 32, for all t."
+   },
+   {
+    "name": "warp_lt_warps_per_cta",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:326. t<T → t/32 < (T+31)/32. This matches the guide's ceil(T/32) warps per block."
+   },
+   {
+    "name": "same_warp_iff",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:339. same_warp (336) is defined independently: some w with 32w ≤ t1,t2 < 32w+32, which is the guide's partition into consecutive IDs starting at thread 0. It is not t/32 restated, so the result is not baked in. Thread ids are CTA-local, as intended."
+   },
+   {
+    "name": "lane_mask_bit",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:369. lane_mask = 2^(min 32 (T-32w)) - 1 and bit l x = (x/2^l)%2. The bit property is proved through native.Bits test_bit lemmas, not assumed. For l<32: bit = 1 iff 32w+l < T."
+   },
+   {
+    "name": "lane_mask_lt / lane_mask_high_bits / lane_mask_full / lane_mask_beyond",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:380,387,395,400. Mask < 2^32; bits ≥ 32 are zero; a full warp (32w+32 ≤ T) has mask 4294967295; a warp with w ≥ warps_per_cta T has mask 0."
+   },
+   {
+    "name": "last_warp_popcount / lane_mask_popcount",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:441,436. popcount32 is defined separately as the sum of bits 0..31. The last-warp result needs T ≥ 1, as the brief says."
+   },
+   {
+    "name": "warps_partition_cta / thread_in_own_mask / mask_bit_names_thread",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:457,462,468. The partition is the sum of active_lanes over all warps, which equals T; lane_mask_popcount ties active_lanes to the masks. Each thread's own bit is set, and each set bit names an existing thread."
+   },
+   {
+    "name": "grid_stride_cover",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:496. More general than the brief: any p>0, not only P=G*T. Existence gives g<p with k=g+j*p; uniqueness holds among pairs with g<p. That the loop really visits iteration j follows from k<n, and stride_trips_spec ties it to the trip count."
+   },
+   {
+    "name": "stride_trips_spec (+ stride_trips_none, ceil_div_exact, ceil_div_inexact, ceil_div_inexact_lt)",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:511-543. j < (n-g+p-1)/p iff g+j*p < n, for 0<p and every g, including g ≥ n. The piecewise lemmas match the oracle's branches."
+   },
+   {
+    "name": "tile_map_injective / tile_map_cover",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:562,574. Proved exactly as the report words it: injective over in-range (tx,ty), and every (row,col) below (ncy*nty, ncx*ntx) is reached from in-range coordinates. However, the README's '(with injectivity: a bijection)' also needs the box-to-matrix direction, which is not stated for tile_coord (see defects)."
+   },
+   {
+    "name": "sm75_block_warps / sm75_launch_threads_le / sm75_launch_exceeds_u64",
+    "verdict": "confirmed",
+    "note": "GpuGrid.antt:597,608,621. The Bool tests use leb as ≤; the refl proofs at 621 fix that orientation. The limits match the CC 7.5 table. exceeds_u64 is an existence claim shown by the launch grid (2^31-1)x65535x65535 with block 1024, which has more than 2^64-1 threads."
+   },
+   {
+    "name": "thread_linear_below_sentinel, cta_linear_below_sentinel, thread_coords_below_sentinel, global_id_below_sentinel, stride_below_sentinel, stride_trips_le, stride_trips_below_sentinel",
+    "verdict": "confirmed",
+    "note": "extras/sentinels/src/Sentinels.antt. The theory copy is byte-identical. I re-checked from a fresh cache with both kernels: 107 declarations, 3571 items, RC=0 (verify/sentinels_dual_kernel.txt). The step to 'result ≠ sentinel' combines the exact contracts with these lemmas outside the proof system, as the README says."
+   },
+   {
+    "name": "oracle contracts (16 exports)",
+    "verdict": "confirmed",
+    "note": "Every ensures clause is result ≡ (theory function) or cond(documented test, theory function, sentinel), so nothing is left unconstrained. The rebuild passed and is byte-identical. Five new wrong bodies were all rejected, two of them specifically on the overflow and division-by-zero obligations."
+   }
+  ],
+  "defects": [
+   {
+    "severity": "should_fix",
+    "what": "The builder's structured report says the mutant split is '10 theory, 10 oracle'. It is 12 theory and 8 oracle.",
+    "evidence": "receipts/mutants.json kinds = Counter({'theory': 12, 'oracle': 8}). m01-m10, m19 and m20 are theory mutants checked with antt_check.sh; m11-m18 are oracle mutants run with build_crate --upto theorem. The report also says each mutants/mNN/ folder records 'the edit, command, exit code and first error line'. In fact the folders hold the mutated files and check_output.txt; the command, exit code and first error line are only in receipts/mutants.json. README.md does not repeat the 10/10 split.",
+    "suggested_fix": "Change the report to '12 theory, 8 oracle' and point to receipts/mutants.json for each mutant's command, exit code and first error."
+   },
+   {
+    "severity": "note",
+    "what": "A theory comment says lane_mask is what __activemask() and the %lanemask registers see at launch. The PTX and CUDA texts do not support that.",
+    "evidence": "GpuGrid.antt:355: '-- the mask that __activemask() / %lanemask-style code sees at launch'. PTX %lanemask_eq/le/lt/ge/gt are per-thread masks relative to the thread's own %laneid, not the set of threads that exist in the warp. The CUDA guide defines __activemask() as the currently active threads and does not promise it equals every existing thread, even at kernel entry, under independent thread scheduling (sm_70 and later). README.md:217-218 likewise implies that only '__activemask() inside branches' differs. The definition and the theorems themselves concern the existing-thread mask and are correct.",
+    "suggested_fix": "Describe lane_mask only as the mask of threads that exist in warp w. Drop the __activemask/%lanemask wording, or label it an assumption for the silicon step."
+   },
+   {
+    "severity": "note",
+    "what": "The README states %laneid = lane_of(linear thread id) as a fact. It is a modelling assumption.",
+    "evidence": "README.md:216: '`%laneid` corresponds to `lane_of` of the linear thread id'. The CUDA guide fixes which threads form a warp: consecutive IDs, with the first warp holding thread 0. The PTX ISA says only that %laneid is the lane within the warp, 0..WARP_SZ-1. Neither text states lane = t mod 32, although it is the universal working assumption. Nothing in this module tests it.",
+    "suggested_fix": "Mark it as an assumption and list it for the silicon step to check."
+   },
+   {
+    "severity": "note",
+    "what": "The README calls the tile map a bijection, but no tile theorem states that in-range coordinates land inside the matrix.",
+    "evidence": "README.md:89: 'every (row, col) below (ncy·nty, ncx·ntx) is reached (with injectivity: a bijection)'; GpuGrid.antt:572-573 says the same. tile_map_injective (562) has no range conclusion, and tile_map_cover (574) only goes from the matrix back to the coordinate box. The box-to-matrix direction (cy<ncy → ty<nty → nty*cy+ty < ncy*nty, and likewise for columns) is not stated for tile_coord. It follows from global_id_lt (222) once multiplication is commuted, so this is a gap in what is stated, not a false claim.",
+    "suggested_fix": "Add a tile_map_into lemma, or drop '(with injectivity: a bijection)'."
+   },
+   {
+    "severity": "note",
+    "what": "The README and the theory header say the model is the hierarchy 'as Turing sm_75 ... implements it'. Only the documentation supports that.",
+    "evidence": "README.md:11 and GpuGrid.antt:6-7. The evidence is NVIDIA's documentation; nothing ran on a GPU, as the README's own third bullet and its limits section say.",
+    "suggested_fix": "Say 'as NVIDIA documents it for compute capability 7.5'."
+   },
+   {
+    "severity": "note",
+    "what": "The stated trusted base leaves out the AnTT native natural-number extension, which supplies answers to over a thousand kernel items.",
+    "evidence": "receipts/dual_kernel.txt and my verify/dual_kernel.txt both say 'native extensions enabled: nat; items that took an answer from native code: 1125'; the main check says 'it answered in the checks of 869 kernel item(s)'. The README's proved-versus-tested section (the 'Neither' bullet, README.md:207) and the report's limits name the Rattle compiler, the AnTT checkers and NVIDIA's documentation, but not this native nat code.",
+    "suggested_fix": "Name the native nat extension in the trusted base."
+   },
+   {
+    "severity": "note",
+    "what": "The README says the test reference computes global ids 'as positions in the launch order'. CUDA defines no CTA launch order.",
+    "evidence": "README.md:174. test_native.py builds launch = [(c, t) for c in range(G) for t in range(T)], which is a CTA-major enumeration. CUDA defines no order in which CTAs are launched or run.",
+    "suggested_fix": "Say 'positions in the CTA-major enumeration of (CTA, thread) pairs'."
+   }
+  ],
+  "dual_kernel": {
+   "passed": true,
+   "declarations": 100,
+   "detail": "antt_check.sh --fresh --dual verify/antt GpuGrid.antt (the copy in verify/antt/src is byte-identical): 'src/Lib.antt: 100 declaration(s) admitted, 0 rejected, 0 with holes', all 23 dependency modules elaborated again, then antt-core --kernel both: 24 modules, 3550 items, passed, ANTT_CORE_DUAL_RC=0. This matches receipts/dual_kernel.txt line for line. Native nat code answered 1125 items. Extra: extras/sentinels re-checked from a fresh cache: 107 declarations, 0 holes, 26 modules, 3571 items, both kernels, RC=0 (verify/sentinels_dual_kernel.txt)."
+  },
+  "rebuild": {
+   "status": "passed: all 7 stages exited 0 (bodies, object, imports, shared-image, theorem, typing, verdict -O3 --no-fallback); unproved_option_used false; source, spec and proof hashes equal the builder's; the .so and .axioms are byte-identical to runs/final",
+   "library_sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+   "matches_builder": true,
+   "forbidden_hits": 0
+  },
+  "extra_mutants": {
+   "total": 5,
+   "rejected": 5,
+   "detail": "Each mutant is a copy under verify/mutants/vNN/, run with build_crate.py <copy> <copy>/run --upto theorem. All exited 1 (not the gate's 75). Records are in verify/my_mutants.json.\n- v01: warps_per_cta body changed to (nt + 31) / 32. Rejected on the overflow goal '(args.nt + 31) < 2^64'; the prover's counterexample is nt = 18446744073709551585.\n- v02: thread_linear guard changed from > to >=, which refuses the valid boundary T = 2^64-1. It is wrong at (0,0,0,3570783445,1722007169,3), where the contract gives 0 and the mutant returns the sentinel. Rejected because the Lib.antt answer expects a strict < fact and gets ≤.\n- v03: sm75_block_ok z limit changed from 64 to 1024. Rejected: the returns goal with result=1 is unprovable (e.g. input (1,1,65)).\n- v04: thread_x zero guard 'ntx == 0 || nty == 0' cut to 'ntx == 0'. Rejected on the division goal '0 < args.nty' (counterexample nty = 0) and on the contract goal.\n- v05: stride_trips returns 0 instead of the sentinel when p == 0 or n == 2^64-1. Rejected: the sentinel-branch contract goal with result 0 is unprovable."
+  },
+  "native_retest": {
+   "cases": 16837931,
+   "mismatches": 0,
+   "reference_independent": true,
+   "note": "Ran python3 -I test_native.py verify/rebuild/gpu_mm_grid_proved.so --out verify/native_test.json: 16,837,931 cases, 0 mismatches. The per-export counts are identical to receipts/native_test.json, and I derived each one by hand from the loops (exhaustive part 2,637,931 + random part 14,200,000). A second run with --seed 777 --random 300000 gave 6,897,931 cases and 0 mismatches (verify/native_test_seed777.json).\n\nIndependence: the reference reaches valid results by different routes from the Rattle bodies: x-fastest enumeration cross-checked against the guide's x+y*Dx+z*Dx*Dy formula, top-down decoding, chunking thread ids into groups of 32, masks built bit by bit, simulated grid-stride loops, divmod, and the CC 7.5 table. Only the validity and sentinel ranges copy the contracts, which is unavoidable.\n\nCorrectness: 70 values worked out by hand from the CUDA definitions all matched (verify/spot_check.txt). Examples: (1,2,1) in a (4,3,2) block gives 21; lane_mask(70,2) = 0x3F; stride_trips(37,10,6) = 4; sm75_block_ok(1,1,65) = 0. They include the exact boundary T = 2^64-1, using extents 3570783445 x 1722007169 x 3.\n\nCoverage note: the builder's fixed near-limit extents give T = 2^64 or T ≤ 2^64-2^33+1, so its test never targets T = 2^64-1 exactly. That boundary is covered by the proof and by my spot check, not by its test."
+  },
+  "readme_fixes": [
+   "README.md:11: replace 'and as Turing sm_75 (GTX 1650 / GTX 1660 SUPER) implements it' with 'and as NVIDIA documents it for compute capability 7.5 (Turing sm_75); agreement with GTX 1650 / 1660 SUPER silicon is not yet checked'.",
+   "README.md:89 (and GpuGrid.antt:572-573): drop '(with injectivity: a bijection)', or add a tile_map_into lemma stating that in-range (cy, ty, cx, tx) lands below (ncy·nty, ncx·ntx).",
+   "README.md:174: change 'global ids as positions in the launch order' to 'global ids as positions in the CTA-major enumeration of (CTA, thread) pairs'.",
+   "README.md:216: present '%laneid = lane_of of the linear thread id' as a modelling assumption for the silicon step to check. The guide fixes warp membership, not the lane order inside a warp.",
+   "README.md:217-218 (and the GpuGrid.antt:355 comment): describe lane_mask as the mask of threads that exist. __activemask() is not promised to equal it even at kernel entry, and PTX %lanemask_* registers are masks relative to the thread's own lane, a different thing.",
+   "README.md 'Proved versus tested' / 'Neither' (around line 207): add the AnTT native nat extension to the trusted base (receipts/dual_kernel.txt: 1,125 kernel items took an answer from native code)."
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m231",
+ "module": "ScplSubsumed",
+ "theorem": "drop-scpl-verdict",
+ "original_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+ "mutated_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 3) p o k ≡ verdict (mkT p o) k",
+ "edit": {
+  "old": "verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+  "new": "verdictSel (dropSel 3) p o k ≡ verdict (mkT p o) k"
+ },
+ "why_wrong": "dropping Coherence does change verdicts (S+rel+acq)",
+ "file": "m231/mutant.antt",
+ "check_module": "M231"
+}

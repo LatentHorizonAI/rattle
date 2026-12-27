@@ -1,0 +1,1040 @@
+-- GpuSimt (module M3 of the cc-gpu-machine-model suite): SIMT divergence and reconvergence
+-- refine per-thread semantics. A specification-level model of the PTX/SIMT programming model
+-- (as run on Turing sm_75), not NVIDIA's hardware design.
+--
+-- A small structured per-thread language; a per-thread semantics `exec`; a warp semantics
+-- `wexec` with active-lane masks, serialized divergent branches and reconvergence; the theorem
+-- that every lane of the warp computes exactly its own thread semantics; the 32-bit mask words
+-- that the oracle exports compute, defined from the lane-set model and proved equal to the
+-- hardware bit operations.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌, bit_and, bit_or, bit_xor
+from native.Bool use eqb, ltb, eqb-eq-true_iff, eqb-eq-false_iff, ltb-eq-false_iff
+from native.Nat use pow-suc
+from native.Bits use
+    test_bit, test_bit-zero, test_bit-suc, zero-test_bit, test_bit-bit_and, test_bit-bit_or,
+    test_bit-bit_not, bit_not_of_lt, eq_of_test_bit-eq_of_lt, bit_and-le_left,
+    bit_or-lt-two-pow, bit_xor-lt-two-pow
+from std.Bool use Bool, cond, false, true, not, ◌&&◌, ◌||◌, true≢false, false≢true, and_comm, or_comm
+from std.List use List, [], ◌∷◌
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use refl, sym, ap, ap₂, ◌∙◌, ◌≡◌, fun_ext
+
+-- ===================================================================== syntax
+-- Expressions over one lane's registers. Every value is a 32-bit word (wrapped mod 2^32);
+-- Lt and Eq give 0 or 1 (unsigned compare).
+pub data Expr : Type 0 where
+  Const : ℕ → Expr
+  Reg : ℕ → Expr
+  LaneId : Expr
+  Add : Expr → Expr → Expr
+  Sub : Expr → Expr → Expr
+  Mul : Expr → Expr → Expr
+  And : Expr → Expr → Expr
+  Xor : Expr → Expr → Expr
+  Lt : Expr → Expr → Expr
+  Eq : Expr → Expr → Expr
+
+-- Statements. `While fuel e s` runs at most `fuel` iterations (recursion on the fuel).
+pub data Stmt : Type 0 where
+  Skip : Stmt
+  Assign : ℕ → Expr → Stmt
+  Seq : Stmt → Stmt → Stmt
+  If : Expr → Stmt → Stmt → Stmt
+  While : ℕ → Expr → Stmt → Stmt
+
+-- ===================================================================== thread semantics
+abbrev pub w32 : ℕ → ℕ
+w32 x = x % 4294967296
+
+-- a branch or loop condition holds when its value is nonzero
+abbrev pub nz : ℕ → Bool
+nz v = not (eqb v 0)
+
+-- register file update
+abbrev pub upd : (ℕ → ℕ) → ℕ → ℕ → (ℕ → ℕ)
+upd regs r v = λ k. cond (eqb k r) v (regs k)
+
+abbrev pub eval : Expr → ℕ → (ℕ → ℕ) → ℕ
+eval (Const n) lane regs = w32 n
+eval (Reg r) lane regs = w32 (regs r)
+eval LaneId lane regs = w32 lane
+eval (Add a b) lane regs = w32 (eval a lane regs + eval b lane regs)
+eval (Sub a b) lane regs = w32 (eval a lane regs + (4294967296 - eval b lane regs))
+eval (Mul a b) lane regs = w32 (eval a lane regs * eval b lane regs)
+eval (And a b) lane regs = bit_and (eval a lane regs) (eval b lane regs)
+eval (Xor a b) lane regs = bit_xor (eval a lane regs) (eval b lane regs)
+eval (Lt a b) lane regs = cond (ltb (eval a lane regs) (eval b lane regs)) 1 0
+eval (Eq a b) lane regs = cond (eqb (eval a lane regs) (eval b lane regs)) 1 0
+
+-- one thread's loop: test, run the body, repeat, at most `fuel` times
+abbrev pub loop_thread : ℕ → Expr → ((ℕ → ℕ) → (ℕ → ℕ)) → ℕ → (ℕ → ℕ) → (ℕ → ℕ)
+loop_thread zero e body lane regs = regs
+loop_thread (suc f) e body lane regs =
+  cond (nz (eval e lane regs)) (loop_thread f e body lane (body regs)) regs
+
+-- the per-thread semantics: `exec s lane regs`
+abbrev pub exec : Stmt → ℕ → (ℕ → ℕ) → (ℕ → ℕ)
+exec Skip lane regs = regs
+exec (Assign r e) lane regs = upd regs r (eval e lane regs)
+exec (Seq s t) lane regs = exec t lane (exec s lane regs)
+exec (If e s t) lane regs = cond (nz (eval e lane regs)) (exec s lane regs) (exec t lane regs)
+exec (While f e s) lane regs = loop_thread f e (exec s lane) lane regs
+
+-- ===================================================================== warp semantics
+-- A warp state is `R : ℕ → (ℕ → ℕ)`: lane ↦ that lane's register file. `active : ℕ → Bool`
+-- is the active-lane set. A divergent branch splits it:
+abbrev pub taken_set : (ℕ → Bool) → Expr → (ℕ → ℕ → ℕ) → (ℕ → Bool)
+taken_set active e R = λ l. active l && nz (eval e l (R l))
+
+abbrev pub not_taken_set : (ℕ → Bool) → Expr → (ℕ → ℕ → ℕ) → (ℕ → Bool)
+not_taken_set active e R = λ l. active l && not (nz (eval e l (R l)))
+
+-- the warp's loop: the body runs under the lanes whose condition holds; the set shrinks each
+-- iteration (lanes that left stay out); after the loop the caller's set is restored.
+abbrev pub loop_warp :
+  ℕ → Expr → ((ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)) → (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)
+loop_warp zero e body active R = R
+loop_warp (suc f) e body active R =
+  loop_warp f e body (taken_set active e R) (body (taken_set active e R) R)
+
+-- the warp semantics `wexec s active R`: Assign writes only active lanes; If runs `then` under
+-- the taken lanes and then `else` under the not-taken lanes (serialized), and the statement
+-- after it runs under the original set again (reconvergence: Seq passes `active` on).
+abbrev pub wexec : Stmt → (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)
+wexec Skip active R = R
+wexec (Assign r e) active R = λ l. cond (active l) (upd (R l) r (eval e l (R l))) (R l)
+wexec (Seq s t) active R = wexec t active (wexec s active R)
+wexec (If e s t) active R =
+  wexec t (not_taken_set active e R) (wexec s (taken_set active e R) R)
+wexec (While f e s) active R = loop_warp f e (wexec s) active R
+
+-- A generalization: a scheduler picks, at every divergent branch, which side runs first
+-- (`true`: then first). It may depend on the branch, the active set and the whole warp state.
+abbrev pub Sched : Type 0
+Sched = Expr → (ℕ → Bool) → (ℕ → ℕ → ℕ) → Bool
+
+abbrev pub wexec_sched : Sched → Stmt → (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)
+wexec_sched sch Skip active R = R
+wexec_sched sch (Assign r e) active R = λ l. cond (active l) (upd (R l) r (eval e l (R l))) (R l)
+wexec_sched sch (Seq s t) active R = wexec_sched sch t active (wexec_sched sch s active R)
+wexec_sched sch (If e s t) active R =
+  cond (sch e active R)
+    (wexec_sched sch t (not_taken_set active e R) (wexec_sched sch s (taken_set active e R) R))
+    (wexec_sched sch s (taken_set active e R) (wexec_sched sch t (not_taken_set active e R) R))
+wexec_sched sch (While f e s) active R = loop_warp f e (wexec_sched sch s) active R
+
+abbrev pub then_first : Sched
+then_first e active R = true
+
+abbrev pub else_first : Sched
+else_first e active R = false
+
+-- the variant that runs `else` before `then` at every branch
+abbrev pub wexec_else_first : Stmt → (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)
+wexec_else_first s active R = wexec_sched else_first s active R
+
+-- ===================================================================== Bool case lemmas
+cond_same : {A : Type 0} (b : Bool) (x : A) → cond b x x ≡ x
+cond_same true x = refl
+cond_same false x = refl
+
+seq_lemma : {A : Type 0} (b : Bool) (x y : A) (g : A → A) →
+  cond b (g (cond b x y)) (cond b x y) ≡ cond b (g x) y
+seq_lemma true x y g = refl
+seq_lemma false x y g = refl
+
+if_then_first : {A : Type 0} (a c : Bool) (X Y0 : A) (g : A → A) →
+  cond (a && not c) (g (cond (a && c) X Y0)) (cond (a && c) X Y0) ≡ cond a (cond c X (g Y0)) Y0
+if_then_first true true X Y0 g = refl
+if_then_first true false X Y0 g = refl
+if_then_first false c X Y0 g = refl
+
+if_else_first : {A : Type 0} (a c : Bool) (Y Y0 : A) (f : A → A) →
+  cond (a && c) (f (cond (a && not c) Y Y0)) (cond (a && not c) Y Y0) ≡ cond a (cond c (f Y0) Y) Y0
+if_else_first true true Y Y0 f = refl
+if_else_first true false Y Y0 f = refl
+if_else_first false c Y Y0 f = refl
+
+loop_lemma : {A : Type 0} (a c : Bool) (B Y0 : A) (g : A → A) →
+  cond (a && c) (g (cond (a && c) B Y0)) (cond (a && c) B Y0) ≡ cond a (cond c (g B) Y0) Y0
+loop_lemma true true B Y0 g = refl
+loop_lemma true false B Y0 g = refl
+loop_lemma false c B Y0 g = refl
+
+cond_cases_at : {A : Type 0} (b : Bool) {x y : ℕ → A} {z : A} (l : ℕ) → x l ≡ z → y l ≡ z → cond b x y l ≡ z
+cond_cases_at true l p q = p
+cond_cases_at false l p q = q
+
+cond_true_eq : {A : Type 0} (b : Bool) (x y : A) → b ≡ true → cond b x y ≡ x
+cond_true_eq true x y h = refl
+cond_true_eq false x y h = absurd (false≢true h)
+
+cond_false_eq : {A : Type 0} (b : Bool) (x y : A) → b ≡ false → cond b x y ≡ y
+cond_false_eq true x y h = absurd (true≢false h)
+cond_false_eq false x y h = refl
+
+-- ===================================================================== the main theorem
+loop_refines : (f : ℕ) (e : Expr) (bw : (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)) (bt : ℕ → (ℕ → ℕ) → (ℕ → ℕ)) →
+  ((act : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) → bw act R l ≡ cond (act l) (bt l (R l)) (R l)) →
+  (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  loop_warp f e bw active R l ≡ cond (active l) (loop_thread f e (bt l) l (R l)) (R l)
+loop_refines zero e bw bt hyp active R l = sym (cond_same (active l) (R l))
+loop_refines (suc f) e bw bt hyp active R l =
+  loop_refines f e bw bt hyp (taken_set active e R) (bw (taken_set active e R) R) l
+  ∙ ap (λ z. cond (taken_set active e R l) (loop_thread f e (bt l) l z) z) (hyp (taken_set active e R) R l)
+  ∙ loop_lemma (active l) (nz (eval e l (R l))) (bt l (R l)) (R l) (loop_thread f e (bt l) l)
+
+-- (1) SIMT refines threads: for every statement, active set, warp state and lane, the warp
+-- leaves lane l with exactly the registers that lane's own thread computes if l is active,
+-- and with its registers unchanged otherwise.
+pub simt_refines_threads : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  wexec s active R l ≡ cond (active l) (exec s l (R l)) (R l)
+simt_refines_threads Skip active R l = sym (cond_same (active l) (R l))
+simt_refines_threads (Assign r e) active R l = refl
+simt_refines_threads (Seq s t) active R l =
+  simt_refines_threads t active (wexec s active R) l
+  ∙ ap (λ z. cond (active l) (exec t l z) z) (simt_refines_threads s active R l)
+  ∙ seq_lemma (active l) (exec s l (R l)) (R l) (exec t l)
+simt_refines_threads (If e s t) active R l =
+  simt_refines_threads t (not_taken_set active e R) (wexec s (taken_set active e R) R) l
+  ∙ ap (λ z. cond (not_taken_set active e R l) (exec t l z) z) (simt_refines_threads s (taken_set active e R) R l)
+  ∙ if_then_first (active l) (nz (eval e l (R l))) (exec s l (R l)) (R l) (exec t l)
+simt_refines_threads (While f e s) active R l =
+  loop_refines f e (wexec s) (exec s) (λ act R2 l2. simt_refines_threads s act R2 l2) active R l
+
+-- the same, as one equation of warp states
+pub simt_refines_threads_warp : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  wexec s active R ≡ (λ l. cond (active l) (exec s l (R l)) (R l))
+simt_refines_threads_warp s active R = fun_ext (simt_refines_threads s active R)
+
+-- (1') the same for every scheduler of divergent branches
+pub simt_refines_threads_sched : (sch : Sched) (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  wexec_sched sch s active R l ≡ cond (active l) (exec s l (R l)) (R l)
+simt_refines_threads_sched sch Skip active R l = sym (cond_same (active l) (R l))
+simt_refines_threads_sched sch (Assign r e) active R l = refl
+simt_refines_threads_sched sch (Seq s t) active R l =
+  simt_refines_threads_sched sch t active (wexec_sched sch s active R) l
+  ∙ ap (λ z. cond (active l) (exec t l z) z) (simt_refines_threads_sched sch s active R l)
+  ∙ seq_lemma (active l) (exec s l (R l)) (R l) (exec t l)
+simt_refines_threads_sched sch (If e s t) active R l =
+  cond_cases_at (sch e active R) l
+    (simt_refines_threads_sched sch t (not_taken_set active e R) (wexec_sched sch s (taken_set active e R) R) l
+     ∙ ap (λ z. cond (not_taken_set active e R l) (exec t l z) z) (simt_refines_threads_sched sch s (taken_set active e R) R l)
+     ∙ if_then_first (active l) (nz (eval e l (R l))) (exec s l (R l)) (R l) (exec t l))
+    (simt_refines_threads_sched sch s (taken_set active e R) (wexec_sched sch t (not_taken_set active e R) R) l
+     ∙ ap (λ z. cond (taken_set active e R l) (exec s l z) z) (simt_refines_threads_sched sch t (not_taken_set active e R) R l)
+     ∙ if_else_first (active l) (nz (eval e l (R l))) (exec t l (R l)) (R l) (exec s l))
+simt_refines_threads_sched sch (While f e s) active R l =
+  loop_refines f e (wexec_sched sch s) (exec s) (λ act R2 l2. simt_refines_threads_sched sch s act R2 l2) active R l
+
+-- (2) branch order is irrelevant: running `else` before `then` at every branch gives every
+-- lane the same registers
+pub branch_order_irrelevant : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  wexec_else_first s active R l ≡ wexec s active R l
+branch_order_irrelevant s active R l =
+  simt_refines_threads_sched else_first s active R l ∙ sym (simt_refines_threads s active R l)
+
+-- ... and so is any scheduler's choice
+pub schedule_irrelevant : (sch1 sch2 : Sched) (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  wexec_sched sch1 s active R l ≡ wexec_sched sch2 s active R l
+schedule_irrelevant sch1 sch2 s active R l =
+  simt_refines_threads_sched sch1 s active R l ∙ sym (simt_refines_threads_sched sch2 s active R l)
+
+-- `wexec` is the then-first schedule
+pub wexec_is_then_first : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  wexec s active R l ≡ wexec_sched then_first s active R l
+wexec_is_then_first s active R l =
+  simt_refines_threads s active R l ∙ sym (simt_refines_threads_sched then_first s active R l)
+
+-- (4) lanes outside the active set are unchanged by every statement
+pub inactive_untouched : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  active l ≡ false → wexec s active R l ≡ R l
+inactive_untouched s active R l h =
+  simt_refines_threads s active R l ∙ cond_false_eq (active l) (exec s l (R l)) (R l) h
+
+pub inactive_untouched_sched : (sch : Sched) (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  active l ≡ false → wexec_sched sch s active R l ≡ R l
+inactive_untouched_sched sch s active R l h =
+  simt_refines_threads_sched sch s active R l ∙ cond_false_eq (active l) (exec s l (R l)) (R l) h
+
+-- an active lane computes exactly its thread semantics
+pub active_lane_is_thread : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  active l ≡ true → wexec s active R l ≡ exec s l (R l)
+active_lane_is_thread s active R l h =
+  simt_refines_threads s active R l ∙ cond_true_eq (active l) (exec s l (R l)) (R l) h
+
+-- with no lane active a statement does nothing
+pub empty_mask_noop : (s : Stmt) (R : ℕ → ℕ → ℕ) → wexec s (λ l. false) R ≡ R
+empty_mask_noop s R = fun_ext (λ l. inactive_untouched s (λ k. false) R l refl)
+
+-- lanes do not interact: lane l's result depends only on its own registers and membership
+pub lane_independent : (s : Stmt) (active active2 : ℕ → Bool) (R R2 : ℕ → ℕ → ℕ) (l : ℕ) →
+  active l ≡ active2 l → R l ≡ R2 l → wexec s active R l ≡ wexec s active2 R2 l
+lane_independent s active active2 R R2 l ha hr =
+  simt_refines_threads s active R l
+  ∙ ap₂ (λ b q. cond b (exec s l q) q) ha hr
+  ∙ sym (simt_refines_threads s active2 R2 l)
+
+split_helper : {A : Type 0} (a b : Bool) (f : A → A) (y : A) → (a && b) ≡ false →
+  cond (a || b) (f y) y ≡ cond b (f (cond a (f y) y)) (cond a (f y) y)
+split_helper true true f y h = absurd (true≢false h)
+split_helper true false f y h = refl
+split_helper false b f y h = refl
+
+-- a warp split into two disjoint lane groups, run one group after the other, gives every lane
+-- what running the statement once on the union gives (as independent thread scheduling may do)
+pub split_warp_independent : (s : Stmt) (A B : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → (A l && B l) ≡ false) →
+  (l : ℕ) → wexec s (λ k. A k || B k) R l ≡ wexec s B (wexec s A R) l
+split_warp_independent s A B R h l =
+  simt_refines_threads s (λ k. A k || B k) R l
+  ∙ split_helper (A l) (B l) (exec s l) (R l) (h l)
+  ∙ sym (simt_refines_threads s B (wexec s A R) l
+         ∙ ap (λ z. cond (B l) (exec s l z) z) (simt_refines_threads s A R l))
+
+-- ... and the order of the two groups does not matter
+pub split_warp_order_irrelevant : (s : Stmt) (A B : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → (A l && B l) ≡ false) →
+  (l : ℕ) → wexec s B (wexec s A R) l ≡ wexec s A (wexec s B R) l
+split_warp_order_irrelevant s A B R h l =
+  sym (split_warp_independent s A B R h l)
+  ∙ lane_independent s (λ k. A k || B k) (λ k. B k || A k) R R l (or_comm (A l) (B l)) refl
+  ∙ split_warp_independent s B A R (λ k. and_comm (B k) (A k) ∙ h k) l
+
+-- ... and so does any finite sequence of pairwise disjoint lane groups run one after another
+-- (for example one lane at a time): every lane ends as if the union had run once, in lockstep
+pub run_groups : List (ℕ → Bool) → Stmt → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)
+run_groups [] s R = R
+run_groups (g ∷ gs) s R = run_groups gs s (wexec s g R)
+
+pub groups_union : List (ℕ → Bool) → (ℕ → Bool)
+groups_union [] = λ l. false
+groups_union (g ∷ gs) = λ l. g l || groups_union gs l
+
+abbrev pub groups_disjoint : List (ℕ → Bool) → Type 0
+groups_disjoint [] = Unit {0}
+groups_disjoint (g ∷ gs) = ((l : ℕ) → (g l && groups_union gs l) ≡ false) × groups_disjoint gs
+
+pub groups_run_like_warp : (gs : List (ℕ → Bool)) (s : Stmt) (R : ℕ → ℕ → ℕ) → groups_disjoint gs →
+  (l : ℕ) → run_groups gs s R l ≡ wexec s (groups_union gs) R l
+unfolding run_groups groups_union
+groups_run_like_warp [] s R d l = sym (inactive_untouched s (λ k. false) R l refl)
+groups_run_like_warp (g ∷ gs) s R d l =
+  groups_run_like_warp gs s (wexec s g R) d.1 l
+  ∙ sym (split_warp_independent s g (groups_union gs) R d.0 l)
+
+-- ===================================================================== the split itself
+band_disj : (x y : Bool) → ((x && y) && (x && not y)) ≡ false
+band_disj true true = refl
+band_disj true false = refl
+band_disj false y = refl
+
+bor_cover : (x y : Bool) → ((x && y) || (x && not y)) ≡ x
+bor_cover true true = refl
+bor_cover true false = refl
+bor_cover false y = refl
+
+band_within : (x y : Bool) → (x && y) ≡ true → x ≡ true
+band_within true y h = refl
+band_within false y h = h
+
+-- the taken and not-taken sets are disjoint, cover the active set, and lie within it
+pub split_disjoint : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  (taken_set active e R l && not_taken_set active e R l) ≡ false
+split_disjoint active e R l = band_disj (active l) (nz (eval e l (R l)))
+
+pub split_reconverges : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  (taken_set active e R l || not_taken_set active e R l) ≡ active l
+split_reconverges active e R l = bor_cover (active l) (nz (eval e l (R l)))
+
+pub taken_within : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  taken_set active e R l ≡ true → active l ≡ true
+taken_within active e R l h = band_within (active l) (nz (eval e l (R l))) h
+
+pub not_taken_within : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) (l : ℕ) →
+  not_taken_set active e R l ≡ true → active l ≡ true
+not_taken_within active e R l h = band_within (active l) (not (nz (eval e l (R l)))) h
+
+-- ===================================================================== (3) uniform branches
+uniform_then_helper : {A : Type 0} (b c : Bool) (X Y Z : A) → (b ≡ true → c ≡ true) →
+  cond b (cond c X Y) Z ≡ cond b X Z
+uniform_then_helper true c X Y Z h = ap (λ q. cond q X Y) (h refl)
+uniform_then_helper false c X Y Z h = refl
+
+uniform_else_helper : {A : Type 0} (b c : Bool) (X Y Z : A) → (b ≡ true → c ≡ false) →
+  cond b (cond c X Y) Z ≡ cond b Y Z
+uniform_else_helper true c X Y Z h = ap (λ q. cond q X Y) (h refl)
+uniform_else_helper false c X Y Z h = refl
+
+empty_helper_t : (b c : Bool) → (b ≡ true → c ≡ true) → (b && not c) ≡ false
+empty_helper_t true c h = ap not (h refl)
+empty_helper_t false c h = refl
+
+empty_helper_f : (b c : Bool) → (b ≡ true → c ≡ false) → (b && c) ≡ false
+empty_helper_f true c h = h refl
+empty_helper_f false c h = refl
+
+-- if every active lane takes `then`, the branch is the `then` statement alone
+pub uniform_branch_then : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) →
+  (l : ℕ) → wexec (If e s t) active R l ≡ wexec s active R l
+uniform_branch_then e s t active R h l =
+  simt_refines_threads (If e s t) active R l
+  ∙ uniform_then_helper (active l) (nz (eval e l (R l))) (exec s l (R l)) (exec t l (R l)) (R l) (h l)
+  ∙ sym (simt_refines_threads s active R l)
+
+-- if every active lane takes `else`, the branch is the `else` statement alone
+pub uniform_branch_else : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  (l : ℕ) → wexec (If e s t) active R l ≡ wexec t active R l
+uniform_branch_else e s t active R h l =
+  simt_refines_threads (If e s t) active R l
+  ∙ uniform_else_helper (active l) (nz (eval e l (R l))) (exec s l (R l)) (exec t l (R l)) (R l) (h l)
+  ∙ sym (simt_refines_threads t active R l)
+
+pub uniform_branch_then_warp : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) →
+  wexec (If e s t) active R ≡ wexec s active R
+uniform_branch_then_warp e s t active R h = fun_ext (uniform_branch_then e s t active R h)
+
+pub uniform_branch_else_warp : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  wexec (If e s t) active R ≡ wexec t active R
+uniform_branch_else_warp e s t active R h = fun_ext (uniform_branch_else e s t active R h)
+
+-- no divergence: in a uniform branch the other side's lane set is empty, so it runs as a no-op
+pub uniform_then_no_divergence : (e : Expr) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) →
+  (l : ℕ) → not_taken_set active e R l ≡ false
+uniform_then_no_divergence e active R h l = empty_helper_t (active l) (nz (eval e l (R l))) (h l)
+
+pub uniform_else_no_divergence : (e : Expr) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  (l : ℕ) → taken_set active e R l ≡ false
+uniform_else_no_divergence e active R h l = empty_helper_f (active l) (nz (eval e l (R l))) (h l)
+
+pub uniform_then_else_side_noop : (e : Expr) (t : Stmt) (active : ℕ → Bool) (R R2 : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) →
+  wexec t (not_taken_set active e R) R2 ≡ R2
+uniform_then_else_side_noop e t active R R2 h =
+  fun_ext (λ l. inactive_untouched t (not_taken_set active e R) R2 l (uniform_then_no_divergence e active R h l))
+
+-- ---- loops: when no active lane's condition holds, the warp leaves the loop at once
+cond_imp : {A : Type 0} (b : Bool) (x y : A) → (b ≡ true → x ≡ y) → cond b x y ≡ y
+cond_imp true x y h = h refl
+cond_imp false x y h = refl
+
+loop_exit_helper : (f : ℕ) (e : Expr) (body : (ℕ → ℕ) → (ℕ → ℕ)) (l : ℕ) (regs : ℕ → ℕ) →
+  nz (eval e l regs) ≡ false → loop_thread f e body l regs ≡ regs
+loop_exit_helper zero e body l regs h = refl
+loop_exit_helper (suc f) e body l regs h =
+  cond_false_eq (nz (eval e l regs)) (loop_thread f e body l (body regs)) regs h
+
+pub loop_exits_when_no_lane_continues : (f : ℕ) (e : Expr) (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  (l : ℕ) → wexec (While f e s) active R l ≡ R l
+loop_exits_when_no_lane_continues f e s active R h l =
+  simt_refines_threads (While f e s) active R l
+  ∙ cond_imp (active l) (loop_thread f e (exec s l) l (R l)) (R l)
+      (λ a. loop_exit_helper f e (exec s l) l (R l) (h l a))
+
+-- ===================================================================== (5) 32-lane mask words
+-- Bit l of a word is lane l's membership: `lane_bit m l = test_bit m l`, i.e. (m / 2^l) % 2 = 1.
+abbrev pub lane_bit : ℕ → ℕ → Bool
+lane_bit m l = test_bit m l
+
+-- the word of `n` lanes from lane `s` on: bit i is `p (s + i)`
+pub mask_bits : ℕ → ℕ → (ℕ → Bool) → ℕ
+mask_bits zero s p = 0
+mask_bits (suc n) s p = cond (p s) 1 0 + 2 * mask_bits n (suc s) p
+
+bit01 : (b : Bool) → cond b 1 0 < 2
+bit01 true = omega
+bit01 false = omega
+
+half01 : (b : Bool) (m : ℕ) → (cond b 1 0 + 2 * m) / 2 ≡ m
+half01 true m = omega
+half01 false m = omega
+
+low01 : (b : Bool) (m : ℕ) → test_bit (cond b 1 0 + 2 * m) 0 ≡ b
+low01 true m = let h : (1 + 2 * m) % 2 ≡ 1 = omega in test_bit-zero (1 + 2 * m) ∙ ap (λ v. eqb v 1) h
+low01 false m = let h : (0 + 2 * m) % 2 ≡ 0 = omega in test_bit-zero (0 + 2 * m) ∙ ap (λ v. eqb v 1) h
+
+pub mask_bits_lt : (n s : ℕ) (p : ℕ → Bool) → mask_bits n s p < 2 ^ n
+unfolding mask_bits
+mask_bits_lt zero s p = omega
+mask_bits_lt (suc n) s p = omega (mask_bits_lt n (suc s) p, bit01 (p s), pow-suc 2 n)
+
+pub mask_bits_bit : (n s : ℕ) (p : ℕ → Bool) (i : ℕ) → test_bit (mask_bits n s p) i ≡ (ltb i n && p (s + i))
+unfolding mask_bits
+mask_bits_bit zero s p i = zero-test_bit i ∙ grind
+mask_bits_bit (suc n) s p zero = low01 (p s) (mask_bits n (suc s) p) ∙ grind
+mask_bits_bit (suc n) s p (suc i) =
+  test_bit-suc (cond (p s) 1 0 + 2 * mask_bits n (suc s) p) i
+  ∙ ap (λ v. test_bit v i) (half01 (p s) (mask_bits n (suc s) p))
+  ∙ mask_bits_bit n (suc s) p i
+  ∙ grind
+
+-- the 32-lane word of a lane set
+abbrev pub mask_of : (ℕ → Bool) → ℕ
+mask_of p = mask_bits 32 0 p
+
+pub mask_of_lt : (p : ℕ → Bool) → mask_of p < 4294967296
+mask_of_lt p = mask_bits_lt 32 0 p
+
+pub lane_bit_mask_of : (p : ℕ → Bool) (l : ℕ) → l < 32 → lane_bit (mask_of p) l ≡ p l
+lane_bit_mask_of p l h = mask_bits_bit 32 0 p l ∙ grind
+
+pub lane_bit_mask_of_high : (p : ℕ → Bool) (l : ℕ) → 32 ≤ l → lane_bit (mask_of p) l ≡ false
+lane_bit_mask_of_high p l h = mask_bits_bit 32 0 p l ∙ grind
+
+pub word_eq_of_bits : (a b : ℕ) → a < 4294967296 → b < 4294967296 →
+  ((l : ℕ) → l < 32 → lane_bit a l ≡ lane_bit b l) → a ≡ b
+word_eq_of_bits a b ha hb h = eq_of_test_bit-eq_of_lt 32 a b ha hb h
+
+pub mask_of_ext : (p q : ℕ → Bool) → ((l : ℕ) → l < 32 → p l ≡ q l) → mask_of p ≡ mask_of q
+mask_of_ext p q h = word_eq_of_bits (mask_of p) (mask_of q) (mask_of_lt p) (mask_of_lt q)
+  (λ l hl. lane_bit_mask_of p l hl ∙ h l hl ∙ sym (lane_bit_mask_of q l hl))
+
+pub mask_of_bits : (a : ℕ) → a < 4294967296 → mask_of (lane_bit a) ≡ a
+mask_of_bits a ha = word_eq_of_bits (mask_of (lane_bit a)) a (mask_of_lt (lane_bit a)) ha
+  (λ l hl. lane_bit_mask_of (lane_bit a) l hl)
+
+-- ---- the words that the oracle exports, defined from the lane-set operations of the model
+pub taken_word : ℕ → ℕ → ℕ
+taken_word active cnd = mask_of (λ l. lane_bit active l && lane_bit cnd l)
+
+pub not_taken_word : ℕ → ℕ → ℕ
+not_taken_word active cnd = mask_of (λ l. lane_bit active l && not (lane_bit cnd l))
+
+pub reconverge_word : ℕ → ℕ → ℕ
+reconverge_word a b = mask_of (λ l. lane_bit a l || lane_bit b l)
+
+pub loop_continue_word : ℕ → ℕ → ℕ
+loop_continue_word active cnd = mask_of (λ l. lane_bit active l && lane_bit cnd l)
+
+-- some lane below n is in the set
+pub any_below : ℕ → (ℕ → Bool) → Bool
+any_below zero p = false
+any_below (suc n) p = p n || any_below n p
+
+pub any_active_word : ℕ → ℕ
+any_active_word m = cond (any_below 32 (lane_bit m)) 1 0
+
+pub taken_word_lt : (a c : ℕ) → taken_word a c < 4294967296
+unfolding taken_word
+taken_word_lt a c = mask_of_lt (λ l. lane_bit a l && lane_bit c l)
+
+pub not_taken_word_lt : (a c : ℕ) → not_taken_word a c < 4294967296
+unfolding not_taken_word
+not_taken_word_lt a c = mask_of_lt (λ l. lane_bit a l && not (lane_bit c l))
+
+pub reconverge_word_lt : (a b : ℕ) → reconverge_word a b < 4294967296
+unfolding reconverge_word
+reconverge_word_lt a b = mask_of_lt (λ l. lane_bit a l || lane_bit b l)
+
+pub loop_continue_word_lt : (a c : ℕ) → loop_continue_word a c < 4294967296
+unfolding loop_continue_word
+loop_continue_word_lt a c = mask_of_lt (λ l. lane_bit a l && lane_bit c l)
+
+-- bit statements, every lane l < 32
+pub taken_word_bit : (a c l : ℕ) → l < 32 → lane_bit (taken_word a c) l ≡ (lane_bit a l && lane_bit c l)
+unfolding taken_word
+taken_word_bit a c l h = lane_bit_mask_of (λ k. lane_bit a k && lane_bit c k) l h
+
+pub not_taken_word_bit : (a c l : ℕ) → l < 32 → lane_bit (not_taken_word a c) l ≡ (lane_bit a l && not (lane_bit c l))
+unfolding not_taken_word
+not_taken_word_bit a c l h = lane_bit_mask_of (λ k. lane_bit a k && not (lane_bit c k)) l h
+
+pub reconverge_word_bit : (a b l : ℕ) → l < 32 → lane_bit (reconverge_word a b) l ≡ (lane_bit a l || lane_bit b l)
+unfolding reconverge_word
+reconverge_word_bit a b l h = lane_bit_mask_of (λ k. lane_bit a k || lane_bit b k) l h
+
+pub loop_continue_word_bit : (a c l : ℕ) → l < 32 → lane_bit (loop_continue_word a c) l ≡ (lane_bit a l && lane_bit c l)
+unfolding loop_continue_word
+loop_continue_word_bit a c l h = lane_bit_mask_of (λ k. lane_bit a k && lane_bit c k) l h
+
+pub taken_not_taken_bit_disjoint : (a c l : ℕ) → l < 32 →
+  (lane_bit (taken_word a c) l && lane_bit (not_taken_word a c) l) ≡ false
+taken_not_taken_bit_disjoint a c l h =
+  ap₂ (λ x y. x && y) (taken_word_bit a c l h) (not_taken_word_bit a c l h)
+  ∙ band_disj (lane_bit a l) (lane_bit c l)
+
+pub taken_not_taken_bit_cover : (a c l : ℕ) → l < 32 →
+  (lane_bit (taken_word a c) l || lane_bit (not_taken_word a c) l) ≡ lane_bit a l
+taken_not_taken_bit_cover a c l h =
+  ap₂ (λ x y. x || y) (taken_word_bit a c l h) (not_taken_word_bit a c l h)
+  ∙ bor_cover (lane_bit a l) (lane_bit c l)
+
+pub taken_bit_within : (a c l : ℕ) → l < 32 → lane_bit (taken_word a c) l ≡ true → lane_bit a l ≡ true
+taken_bit_within a c l h t = band_within (lane_bit a l) (lane_bit c l) (sym (taken_word_bit a c l h) ∙ t)
+
+pub not_taken_bit_within : (a c l : ℕ) → l < 32 → lane_bit (not_taken_word a c) l ≡ true → lane_bit a l ≡ true
+not_taken_bit_within a c l h t =
+  band_within (lane_bit a l) (not (lane_bit c l)) (sym (not_taken_word_bit a c l h) ∙ t)
+
+pub loop_continue_bit_within : (a c l : ℕ) → l < 32 → lane_bit (loop_continue_word a c) l ≡ true → lane_bit a l ≡ true
+loop_continue_bit_within a c l h t =
+  band_within (lane_bit a l) (lane_bit c l) (sym (loop_continue_word_bit a c l h) ∙ t)
+
+-- word statements
+band_self_within : (x y : Bool) → ((x && y) && x) ≡ (x && y)
+band_self_within true true = refl
+band_self_within true false = refl
+band_self_within false y = refl
+
+band_not_self_within : (x y : Bool) → ((x && not y) && x) ≡ (x && not y)
+band_not_self_within true true = refl
+band_not_self_within true false = refl
+band_not_self_within false y = refl
+
+pub taken_not_taken_disjoint : (a c : ℕ) → bit_and (taken_word a c) (not_taken_word a c) ≡ 0
+taken_not_taken_disjoint a c =
+  word_eq_of_bits (bit_and (taken_word a c) (not_taken_word a c)) 0
+    (omega (bit_and-le_left (taken_word a c) (not_taken_word a c), taken_word_lt a c)) omega
+    (λ l hl. test_bit-bit_and (taken_word a c) (not_taken_word a c) l
+             ∙ taken_not_taken_bit_disjoint a c l hl ∙ sym (zero-test_bit l))
+
+pub taken_not_taken_cover : (a c : ℕ) → a < 4294967296 → bit_or (taken_word a c) (not_taken_word a c) ≡ a
+taken_not_taken_cover a c ha =
+  word_eq_of_bits (bit_or (taken_word a c) (not_taken_word a c)) a
+    (bit_or-lt-two-pow 32 (taken_word a c) (not_taken_word a c) (taken_word_lt a c) (not_taken_word_lt a c)) ha
+    (λ l hl. test_bit-bit_or (taken_word a c) (not_taken_word a c) l ∙ taken_not_taken_bit_cover a c l hl)
+
+pub taken_within_active : (a c : ℕ) → bit_and (taken_word a c) a ≡ taken_word a c
+taken_within_active a c =
+  word_eq_of_bits (bit_and (taken_word a c) a) (taken_word a c)
+    (omega (bit_and-le_left (taken_word a c) a, taken_word_lt a c)) (taken_word_lt a c)
+    (λ l hl. test_bit-bit_and (taken_word a c) a l
+             ∙ ap (λ x. x && lane_bit a l) (taken_word_bit a c l hl)
+             ∙ band_self_within (lane_bit a l) (lane_bit c l) ∙ sym (taken_word_bit a c l hl))
+
+pub not_taken_within_active : (a c : ℕ) → bit_and (not_taken_word a c) a ≡ not_taken_word a c
+not_taken_within_active a c =
+  word_eq_of_bits (bit_and (not_taken_word a c) a) (not_taken_word a c)
+    (omega (bit_and-le_left (not_taken_word a c) a, not_taken_word_lt a c)) (not_taken_word_lt a c)
+    (λ l hl. test_bit-bit_and (not_taken_word a c) a l
+             ∙ ap (λ x. x && lane_bit a l) (not_taken_word_bit a c l hl)
+             ∙ band_not_self_within (lane_bit a l) (lane_bit c l) ∙ sym (not_taken_word_bit a c l hl))
+
+pub loop_continue_within_active : (a c : ℕ) → bit_and (loop_continue_word a c) a ≡ loop_continue_word a c
+loop_continue_within_active a c =
+  word_eq_of_bits (bit_and (loop_continue_word a c) a) (loop_continue_word a c)
+    (omega (bit_and-le_left (loop_continue_word a c) a, loop_continue_word_lt a c)) (loop_continue_word_lt a c)
+    (λ l hl. test_bit-bit_and (loop_continue_word a c) a l
+             ∙ ap (λ x. x && lane_bit a l) (loop_continue_word_bit a c l hl)
+             ∙ band_self_within (lane_bit a l) (lane_bit c l) ∙ sym (loop_continue_word_bit a c l hl))
+
+-- ---- the words are the hardware bit operations on 32-bit operands
+pub taken_word_hw : (a c : ℕ) → a < 4294967296 → c < 4294967296 → taken_word a c ≡ bit_and a c
+taken_word_hw a c ha hc =
+  word_eq_of_bits (taken_word a c) (bit_and a c) (taken_word_lt a c) (omega (bit_and-le_left a c))
+    (λ l hl. taken_word_bit a c l hl ∙ sym (test_bit-bit_and a c l))
+
+not_bit : (c l : ℕ) → c < 4294967296 → l < 32 → test_bit (4294967295 - c) l ≡ not (test_bit c l)
+not_bit c l hc hl =
+  ap (λ v. test_bit v l) (sym (bit_not_of_lt 32 c hc)) ∙ test_bit-bit_not 32 c l ∙ grind
+
+pub not_taken_word_hw : (a c : ℕ) → a < 4294967296 → c < 4294967296 →
+  not_taken_word a c ≡ bit_and a (4294967295 - c)
+not_taken_word_hw a c ha hc =
+  word_eq_of_bits (not_taken_word a c) (bit_and a (4294967295 - c)) (not_taken_word_lt a c)
+    (omega (bit_and-le_left a (4294967295 - c)))
+    (λ l hl. not_taken_word_bit a c l hl
+             ∙ ap (λ q. lane_bit a l && q) (sym (not_bit c l hc hl))
+             ∙ sym (test_bit-bit_and a (4294967295 - c) l))
+
+pub reconverge_word_hw : (a b : ℕ) → a < 4294967296 → b < 4294967296 → reconverge_word a b ≡ bit_or a b
+reconverge_word_hw a b ha hb =
+  word_eq_of_bits (reconverge_word a b) (bit_or a b) (reconverge_word_lt a b) (bit_or-lt-two-pow 32 a b ha hb)
+    (λ l hl. reconverge_word_bit a b l hl ∙ sym (test_bit-bit_or a b l))
+
+pub loop_continue_word_hw : (a c : ℕ) → a < 4294967296 → c < 4294967296 → loop_continue_word a c ≡ bit_and a c
+loop_continue_word_hw a c ha hc =
+  word_eq_of_bits (loop_continue_word a c) (bit_and a c) (loop_continue_word_lt a c) (omega (bit_and-le_left a c))
+    (λ l hl. loop_continue_word_bit a c l hl ∙ sym (test_bit-bit_and a c l))
+
+pub reconverge_taken_not_taken : (a c : ℕ) → a < 4294967296 →
+  reconverge_word (taken_word a c) (not_taken_word a c) ≡ a
+reconverge_taken_not_taken a c ha =
+  reconverge_word_hw (taken_word a c) (not_taken_word a c) (taken_word_lt a c) (not_taken_word_lt a c)
+  ∙ taken_not_taken_cover a c ha
+
+or_false_l : (x y : Bool) → (x || y) ≡ false → x ≡ false
+or_false_l true y h = h
+or_false_l false y h = refl
+
+or_false_r : (x y : Bool) → (x || y) ≡ false → y ≡ false
+or_false_r true y h = absurd (true≢false h)
+or_false_r false y h = h
+
+any_below_false : (n : ℕ) (p : ℕ → Bool) → ((l : ℕ) → l < n → p l ≡ false) → any_below n p ≡ false
+unfolding any_below
+any_below_false zero p h = refl
+any_below_false (suc n) p h = grind (h n, any_below_false n p (λ l hl. h l omega))
+
+any_below_false_all : (n : ℕ) (p : ℕ → Bool) → any_below n p ≡ false → (l : ℕ) → l < n → p l ≡ false
+unfolding any_below
+any_below_false_all zero p e l hl = absurd omega
+any_below_false_all (suc n) p e l hl =
+  let cases : (l < n) ⊎ (n ≤ l) = omega in
+  elim cases [ inl lt ↦ any_below_false_all n p (or_false_r (p n) (any_below n p) e) l lt
+             | inr ge ↦ let eq : n ≡ l = omega in sym (ap p eq) ∙ or_false_l (p n) (any_below n p) e ]
+
+pub any_active_zero : any_active_word 0 ≡ 0
+unfolding any_active_word
+any_active_zero = ap (λ b. cond b 1 0) (any_below_false 32 (lane_bit 0) (λ l hl. zero-test_bit l))
+
+any_nonzero_go : (m : ℕ) → m < 4294967296 → (m ≡ 0 → ⊥) → (b : Bool) → any_below 32 (lane_bit m) ≡ b → ◌≡◌ {A = ℕ} (cond b 1 0) 1
+any_nonzero_go m hm hnz true e = refl
+any_nonzero_go m hm hnz false e =
+  absurd (hnz (word_eq_of_bits m 0 hm omega (λ l hl. any_below_false_all 32 (lane_bit m) e l hl ∙ sym (zero-test_bit l))))
+
+pub any_active_nonzero : (m : ℕ) → m < 4294967296 → (m ≡ 0 → ⊥) → any_active_word m ≡ 1
+unfolding any_active_word
+any_active_nonzero m hm hnz = any_nonzero_go m hm hnz (any_below 32 (lane_bit m)) refl
+
+any_hw_go : (m : ℕ) → m < 4294967296 → (b : Bool) → eqb m 0 ≡ b → any_active_word m ≡ cond b 0 1
+any_hw_go m hm true e = ap any_active_word ((eqb-eq-true_iff m 0).0 e) ∙ any_active_zero
+any_hw_go m hm false e = any_active_nonzero m hm ((eqb-eq-false_iff m 0).0 e)
+
+-- the hardware form: any_active m = (m != 0)
+pub any_active_word_hw : (m : ℕ) → m < 4294967296 → any_active_word m ≡ cond (eqb m 0) 0 1
+any_active_word_hw m hm = any_hw_go m hm (eqb m 0) refl
+
+any_below_ext : (n : ℕ) (p q : ℕ → Bool) → ((l : ℕ) → l < n → p l ≡ q l) → any_below n p ≡ any_below n q
+unfolding any_below
+any_below_ext zero p q h = refl
+any_below_ext (suc n) p q h = ap₂ (λ x y. x || y) (h n omega) (any_below_ext n p q (λ l hl. h l omega))
+
+-- ---- the bridge: on 32 lanes the oracle's words compute exactly the model's lane sets
+-- (`cond_ballot e R` is the per-lane condition, the word a vote/ballot of it would give)
+abbrev pub cond_ballot : Expr → (ℕ → ℕ → ℕ) → (ℕ → Bool)
+cond_ballot e R = λ l. nz (eval e l (R l))
+
+pub taken_word_model : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) →
+  taken_word (mask_of active) (mask_of (cond_ballot e R)) ≡ mask_of (taken_set active e R)
+unfolding taken_word
+taken_word_model active e R =
+  mask_of_ext (λ l. lane_bit (mask_of active) l && lane_bit (mask_of (cond_ballot e R)) l) (taken_set active e R)
+    (λ l hl. ap₂ (λ x y. x && y) (lane_bit_mask_of active l hl) (lane_bit_mask_of (cond_ballot e R) l hl))
+
+pub not_taken_word_model : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) →
+  not_taken_word (mask_of active) (mask_of (cond_ballot e R)) ≡ mask_of (not_taken_set active e R)
+unfolding not_taken_word
+not_taken_word_model active e R =
+  mask_of_ext (λ l. lane_bit (mask_of active) l && not (lane_bit (mask_of (cond_ballot e R)) l)) (not_taken_set active e R)
+    (λ l hl. ap₂ (λ x y. x && not y) (lane_bit_mask_of active l hl) (lane_bit_mask_of (cond_ballot e R) l hl))
+
+-- the loop's next active set (`loop_warp` runs the body under `taken_set active e R`)
+pub loop_continue_word_model : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) →
+  loop_continue_word (mask_of active) (mask_of (cond_ballot e R)) ≡ mask_of (taken_set active e R)
+unfolding loop_continue_word
+loop_continue_word_model active e R =
+  mask_of_ext (λ l. lane_bit (mask_of active) l && lane_bit (mask_of (cond_ballot e R)) l) (taken_set active e R)
+    (λ l hl. ap₂ (λ x y. x && y) (lane_bit_mask_of active l hl) (lane_bit_mask_of (cond_ballot e R) l hl))
+
+pub reconverge_word_model : (active : ℕ → Bool) (e : Expr) (R : ℕ → ℕ → ℕ) →
+  reconverge_word (mask_of (taken_set active e R)) (mask_of (not_taken_set active e R)) ≡ mask_of active
+unfolding reconverge_word
+reconverge_word_model active e R =
+  mask_of_ext (λ l. lane_bit (mask_of (taken_set active e R)) l || lane_bit (mask_of (not_taken_set active e R)) l) active
+    (λ l hl. ap₂ (λ x y. x || y) (lane_bit_mask_of (taken_set active e R) l hl) (lane_bit_mask_of (not_taken_set active e R) l hl)
+             ∙ split_reconverges active e R l)
+
+pub any_active_word_model : (p : ℕ → Bool) → any_active_word (mask_of p) ≡ cond (any_below 32 p) 1 0
+unfolding any_active_word
+any_active_word_model p = ap (λ b. cond b 1 0) (any_below_ext 32 (lane_bit (mask_of p)) p (λ l hl. lane_bit_mask_of p l hl))
+
+-- ===================================================================== the demo program
+-- The program behind the oracle export gpu_mm_simt_demo (lane, x). Registers: r0 = x (input),
+-- r1 = result, r2 = loop counter; every other register starts at 0.
+--   if ((lane & 1) == 0) r1 = x + lane; else r1 = x ^ 0x5A5A5A5A;
+--   while[fuel 8] (r2 < (lane & 7)) {
+--     if ((r1 & 1) == 1) r1 = r1 * 3 + 1; else r1 = r1 - r2;
+--     r2 = r2 + 1;
+--   }
+-- (32-bit wrapping arithmetic, unsigned compare). The result is r1.
+abbrev pub demo_if : Stmt
+demo_if = If (Eq (And LaneId (Const 1)) (Const 0)) (Assign 1 (Add (Reg 0) LaneId)) (Assign 1 (Xor (Reg 0) (Const 1515870810)))
+
+abbrev pub demo_cond : Expr
+demo_cond = Lt (Reg 2) (And LaneId (Const 7))
+
+abbrev pub demo_body : Stmt
+demo_body = Seq (If (Eq (And (Reg 1) (Const 1)) (Const 1)) (Assign 1 (Add (Mul (Reg 1) (Const 3)) (Const 1))) (Assign 1 (Sub (Reg 1) (Reg 2)))) (Assign 2 (Add (Reg 2) (Const 1)))
+
+abbrev pub demo_prog : Stmt
+demo_prog = Seq demo_if (While 8 demo_cond demo_body)
+
+abbrev pub demo_init : ℕ → (ℕ → ℕ)
+demo_init x = λ r. cond (eqb r 0) x 0
+
+-- the thread semantics of the demo program: register r1 after exec
+pub demo_exec : ℕ → ℕ → ℕ
+demo_exec lane x = exec demo_prog lane (demo_init x) 1
+
+-- its closed form, step by step as the oracle code computes it
+abbrev pub demo_r1_init : ℕ → ℕ → ℕ
+demo_r1_init lane x = cond (eqb (bit_and lane 1) 0) ((x + lane) % 4294967296) (bit_xor x 1515870810)
+
+abbrev pub demo_body_r1 : ℕ → ℕ → ℕ
+demo_body_r1 r1 k = cond (eqb (bit_and r1 1) 1) ((r1 * 3 % 4294967296 + 1) % 4294967296) ((r1 + 4294967296 - k) % 4294967296)
+
+abbrev pub demo_iter : ℕ → ℕ → ℕ → ℕ
+demo_iter lane r1 k = cond (ltb k (bit_and lane 7)) (demo_body_r1 r1 k) r1
+
+abbrev pub demo_seq : ℕ → ℕ → ℕ → ℕ → ℕ
+demo_seq zero lane r k = r
+demo_seq (suc n) lane r k = demo_seq n lane (demo_iter lane r k) (suc k)
+
+w32_small : (v : ℕ) → v < 4294967296 → w32 v ≡ v
+w32_small v h = omega
+
+cond_cong : {A : Type 0} {b b' : Bool} {x x' y y' : A} → b ≡ b' → x ≡ x' → y ≡ y' → cond b x y ≡ cond b' x' y'
+cond_cong {A} {b} {b'} {x} {x'} {y} {y'} pb px py = ap (λ q. cond q x y) pb ∙ ap₂ (λ u v. cond b' u v) px py
+
+cond_lt : (b : Bool) (x y n : ℕ) → x < n → y < n → cond b x y < n
+cond_lt true x y n hx hy = hx
+cond_lt false x y n hx hy = hy
+
+cond_app : (b : Bool) (F G : ℕ → ℕ) (k : ℕ) → cond b F G k ≡ cond b (F k) (G k)
+cond_app true F G k = refl
+cond_app false F G k = refl
+
+nz_bit : (b : Bool) → nz (cond b 1 0) ≡ b
+nz_bit true = refl
+nz_bit false = refl
+
+demo_if_r1 : (lane x : ℕ) → lane < 4294967296 → x < 4294967296 → exec demo_if lane (demo_init x) 1 ≡ demo_r1_init lane x
+demo_if_r1 lane x hl hx =
+  cond_app (nz (eval (Eq (And LaneId (Const 1)) (Const 0)) lane (demo_init x)))
+    (upd (demo_init x) 1 (eval (Add (Reg 0) LaneId) lane (demo_init x)))
+    (upd (demo_init x) 1 (eval (Xor (Reg 0) (Const 1515870810)) lane (demo_init x))) 1
+  ∙ ap (λ b. cond b (w32 (w32 x + w32 lane)) (bit_xor (w32 x) 1515870810)) (nz_bit (eqb (bit_and (w32 lane) 1) 0))
+  ∙ ap₂ (λ L X. cond (eqb (bit_and L 1) 0) (w32 (X + L)) (bit_xor X 1515870810)) (w32_small lane hl) (w32_small x hx)
+
+demo_if_r2 : (lane x : ℕ) → exec demo_if lane (demo_init x) 2 ≡ 0
+demo_if_r2 lane x =
+  cond_app (nz (eval (Eq (And LaneId (Const 1)) (Const 0)) lane (demo_init x)))
+    (upd (demo_init x) 1 (eval (Add (Reg 0) LaneId) lane (demo_init x)))
+    (upd (demo_init x) 1 (eval (Xor (Reg 0) (Const 1515870810)) lane (demo_init x))) 2
+  ∙ cond_same (nz (eval (Eq (And LaneId (Const 1)) (Const 0)) lane (demo_init x))) 0
+
+pub demo_r1_init_lt : (lane x : ℕ) → x < 4294967296 → demo_r1_init lane x < 4294967296
+demo_r1_init_lt lane x hx =
+  cond_lt (eqb (bit_and lane 1) 0) ((x + lane) % 4294967296) (bit_xor x 1515870810) 4294967296 omega
+    (bit_xor-lt-two-pow 32 x 1515870810 hx omega)
+
+pub demo_body_r1_lt : (r k : ℕ) → demo_body_r1 r k < 4294967296
+demo_body_r1_lt r k =
+  cond_lt (eqb (bit_and r 1) 1) ((r * 3 % 4294967296 + 1) % 4294967296) ((r + 4294967296 - k) % 4294967296) 4294967296 omega omega
+
+sub_form : (r k : ℕ) → k < 4294967296 → r + (4294967296 - k) ≡ r + 4294967296 - k
+sub_form r k hk = omega
+
+step_form : (k : ℕ) → k < 8 → w32 (w32 k + 1) ≡ suc k
+step_form k hk = omega
+
+demo_body_cond : (lane : ℕ) (regs : ℕ → ℕ) → Bool
+demo_body_cond lane regs = nz (eval (Eq (And (Reg 1) (Const 1)) (Const 1)) lane regs)
+
+demo_body_r1_eq : (lane : ℕ) (regs : ℕ → ℕ) (r k : ℕ) → regs 1 ≡ r → regs 2 ≡ k → r < 4294967296 → k < 4294967296 →
+  exec demo_body lane regs 1 ≡ demo_body_r1 r k
+unfolding demo_body_cond
+demo_body_r1_eq lane regs r k h1 h2 hr hk =
+  cond_app (demo_body_cond lane regs)
+    (upd regs 1 (eval (Add (Mul (Reg 1) (Const 3)) (Const 1)) lane regs))
+    (upd regs 1 (eval (Sub (Reg 1) (Reg 2)) lane regs)) 1
+  ∙ cond_cong
+      (nz_bit (eqb (bit_and (w32 (regs 1)) 1) 1) ∙ ap (λ A. eqb (bit_and A 1) 1) (ap w32 h1 ∙ w32_small r hr))
+      (ap (λ A. w32 (w32 (A * 3) + 1)) (ap w32 h1 ∙ w32_small r hr))
+      (ap₂ (λ A B. w32 (A + (4294967296 - B))) (ap w32 h1 ∙ w32_small r hr) (ap w32 h2 ∙ w32_small k hk)
+       ∙ ap (λ v. v % 4294967296) (sub_form r k hk))
+
+demo_body_r2_eq : (lane : ℕ) (regs : ℕ → ℕ) (k : ℕ) → regs 2 ≡ k → k < 8 → exec demo_body lane regs 2 ≡ suc k
+unfolding demo_body_cond
+demo_body_r2_eq lane regs k h2 hk =
+  ap (λ v. w32 (w32 v + 1))
+    (cond_app (demo_body_cond lane regs)
+       (upd regs 1 (eval (Add (Mul (Reg 1) (Const 3)) (Const 1)) lane regs))
+       (upd regs 1 (eval (Sub (Reg 1) (Reg 2)) lane regs)) 2
+     ∙ cond_same (demo_body_cond lane regs) (regs 2) ∙ h2)
+  ∙ step_form k hk
+
+-- the loop of the demo program, read off register r1 (fuel f, counter k, k + f ≤ 8)
+dloop : ℕ → ℕ → ℕ → ℕ → ℕ
+dloop zero lane r k = r
+dloop (suc f) lane r k = cond (ltb k (bit_and lane 7)) (dloop f lane (demo_body_r1 r k) (suc k)) r
+
+demo_loop_sim : (f lane : ℕ) (regs : ℕ → ℕ) (r k : ℕ) → lane < 4294967296 → regs 1 ≡ r → regs 2 ≡ k →
+  r < 4294967296 → k + f ≤ 8 →
+  loop_thread f demo_cond (exec demo_body lane) lane regs 1 ≡ dloop f lane r k
+unfolding dloop
+demo_loop_sim zero lane regs r k hl h1 h2 hr hk = h1
+demo_loop_sim (suc f) lane regs r k hl h1 h2 hr hk =
+  cond_app (nz (eval demo_cond lane regs))
+    (loop_thread f demo_cond (exec demo_body lane) lane (exec demo_body lane regs)) regs 1
+  ∙ cond_cong
+      (nz_bit (ltb (w32 (regs 2)) (bit_and (w32 lane) 7))
+       ∙ ap₂ (λ A L. ltb A (bit_and L 7)) (ap w32 h2 ∙ w32_small k omega) (w32_small lane hl))
+      (demo_loop_sim f lane (exec demo_body lane regs) (demo_body_r1 r k) (suc k) hl
+         (demo_body_r1_eq lane regs r k h1 h2 hr omega) (demo_body_r2_eq lane regs k h2 omega)
+         (demo_body_r1_lt r k) omega)
+      h1
+
+seq_stop : (n lane r k : ℕ) → bit_and lane 7 ≤ k → demo_seq n lane r k ≡ r
+seq_stop zero lane r k h = refl
+seq_stop (suc n) lane r k h =
+  ap (λ v. demo_seq n lane v (suc k))
+    (cond_false_eq (ltb k (bit_and lane 7)) (demo_body_r1 r k) r ((ltb-eq-false_iff k (bit_and lane 7)).1 h))
+  ∙ seq_stop n lane r (suc k) omega
+
+dloop_seq_go : (n lane r k : ℕ) → ((r2 : ℕ) → dloop n lane r2 (suc k) ≡ demo_seq n lane r2 (suc k)) →
+  (b : Bool) → ltb k (bit_and lane 7) ≡ b →
+  cond b (dloop n lane (demo_body_r1 r k) (suc k)) r ≡ demo_seq n lane (cond b (demo_body_r1 r k) r) (suc k)
+dloop_seq_go n lane r k ih true e = ih (demo_body_r1 r k)
+dloop_seq_go n lane r k ih false e =
+  sym (seq_stop n lane r (suc k) (let le : bit_and lane 7 ≤ k = (ltb-eq-false_iff k (bit_and lane 7)).0 e in omega))
+
+dloop_seq : (n lane r k : ℕ) → dloop n lane r k ≡ demo_seq n lane r k
+unfolding dloop
+dloop_seq zero lane r k = refl
+dloop_seq (suc n) lane r k =
+  dloop_seq_go n lane r k (λ r2. dloop_seq n lane r2 (suc k)) (ltb k (bit_and lane 7)) refl
+
+-- the demo program's thread semantics is its closed form: 8 guarded loop steps after the branch
+pub demo_exec_closed : (lane x : ℕ) → lane < 4294967296 → x < 4294967296 →
+  demo_exec lane x ≡ demo_seq 8 lane (demo_r1_init lane x) 0
+unfolding demo_exec
+demo_exec_closed lane x hl hx =
+  demo_loop_sim 8 lane (exec demo_if lane (demo_init x)) (demo_r1_init lane x) 0 hl
+    (demo_if_r1 lane x hl hx) (demo_if_r2 lane x) (demo_r1_init_lt lane x hx) omega
+  ∙ dloop_seq 8 lane (demo_r1_init lane x) 0
+
+-- the same, written out as the oracle code computes it
+pub demo_exec_unrolled : (lane x : ℕ) → lane < 4294967296 → x < 4294967296 →
+  demo_exec lane x ≡
+    demo_iter lane (demo_iter lane (demo_iter lane (demo_iter lane (demo_iter lane (demo_iter lane
+      (demo_iter lane (demo_iter lane (demo_r1_init lane x) 0) 1) 2) 3) 4) 5) 6) 7
+demo_exec_unrolled lane x hl hx = demo_exec_closed lane x hl hx
+
+-- on a warp, every active lane running the demo program ends with this value in r1, however the
+-- lanes diverge (parity branch, lane-dependent trip count, data-dependent inner branch)
+pub demo_warp_lane : (active : ℕ → Bool) (X : ℕ → ℕ) (l : ℕ) → active l ≡ true →
+  wexec demo_prog active (λ k. demo_init (X k)) l 1 ≡ demo_exec l (X l)
+unfolding demo_exec
+demo_warp_lane active X l h = ap (λ f. f 1) (active_lane_is_thread demo_prog active (λ k. demo_init (X k)) l h)
+
+-- ===================================================================== (6) issue-count model
+-- A warp instruction is issued once when some lane of the 32 is active, and not at all otherwise.
+abbrev pub issue : (ℕ → Bool) → ℕ
+issue active = cond (any_below 32 active) 1 0
+
+pub loop_cost : ℕ → Expr → ((ℕ → Bool) → (ℕ → ℕ → ℕ) → ℕ) →
+  ((ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)) → (ℕ → Bool) → (ℕ → ℕ → ℕ) → ℕ
+loop_cost zero e c body active R = 0
+loop_cost (suc f) e c body active R =
+  issue active + c (taken_set active e R) R
+  + loop_cost f e c body (taken_set active e R) (body (taken_set active e R) R)
+
+-- issued warp instructions: an Assign costs one issue; a branch costs one issue plus `then`
+-- under the taken lanes plus `else` under the not-taken lanes (serialized); a loop costs one
+-- issue per test plus its body under the continuing lanes.
+pub cost : Stmt → (ℕ → Bool) → (ℕ → ℕ → ℕ) → ℕ
+cost Skip active R = 0
+cost (Assign r e) active R = issue active
+cost (Seq s t) active R = cost s active R + cost t active (wexec s active R)
+cost (If e s t) active R =
+  issue active + cost s (taken_set active e R) R
+  + cost t (not_taken_set active e R) (wexec s (taken_set active e R) R)
+cost (While f e s) active R = loop_cost f e (cost s) (wexec s) active R
+
+-- a divergent branch costs both sides, each under its own lane set
+pub divergent_branch_cost : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  cost (If e s t) active R ≡
+    issue active + cost s (taken_set active e R) R
+    + cost t (not_taken_set active e R) (wexec s (taken_set active e R) R)
+unfolding cost
+divergent_branch_cost e s t active R = refl
+
+bool_false_of_imp : (x y : Bool) → (x ≡ true → y ≡ true) → y ≡ false → x ≡ false
+bool_false_of_imp true y h e = absurd (true≢false (sym (h refl) ∙ e))
+bool_false_of_imp false y h e = refl
+
+sub_idle : (n : ℕ) (p q : ℕ → Bool) → ((l : ℕ) → q l ≡ true → p l ≡ true) → any_below n p ≡ false → any_below n q ≡ false
+sub_idle n p q h e = any_below_false n q (λ l hl. bool_false_of_imp (q l) (p l) (h l) (any_below_false_all n p e l hl))
+
+issue_idle : (active : ℕ → Bool) → any_below 32 active ≡ false → issue active ≡ 0
+issue_idle active h = ap (λ b. cond b 1 0) h
+
+loop_cost_idle : (f : ℕ) (e : Expr) (c : (ℕ → Bool) → (ℕ → ℕ → ℕ) → ℕ)
+  (body : (ℕ → Bool) → (ℕ → ℕ → ℕ) → (ℕ → ℕ → ℕ)) →
+  ((act : ℕ → Bool) (R : ℕ → ℕ → ℕ) → any_below 32 act ≡ false → c act R ≡ 0) →
+  (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) → any_below 32 active ≡ false → loop_cost f e c body active R ≡ 0
+unfolding loop_cost
+loop_cost_idle zero e c body hc active R h = refl
+loop_cost_idle (suc f) e c body hc active R h =
+  let hT : any_below 32 (taken_set active e R) ≡ false =
+    sub_idle 32 active (taken_set active e R) (λ l. taken_within active e R l) h in
+  omega (issue_idle active h, hc (taken_set active e R) R hT,
+         loop_cost_idle f e c body hc (taken_set active e R) (body (taken_set active e R) R) hT)
+
+-- with no lane of the 32 active, nothing is issued
+pub cost_idle : (s : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) → any_below 32 active ≡ false → cost s active R ≡ 0
+unfolding cost
+cost_idle Skip active R h = refl
+cost_idle (Assign r e) active R h = issue_idle active h
+cost_idle (Seq s t) active R h = omega (cost_idle s active R h, cost_idle t active (wexec s active R) h)
+cost_idle (If e s t) active R h =
+  let hT : any_below 32 (taken_set active e R) ≡ false =
+    sub_idle 32 active (taken_set active e R) (λ l. taken_within active e R l) h in
+  let hN : any_below 32 (not_taken_set active e R) ≡ false =
+    sub_idle 32 active (not_taken_set active e R) (λ l. not_taken_within active e R l) h in
+  omega (issue_idle active h, cost_idle s (taken_set active e R) R hT,
+         cost_idle t (not_taken_set active e R) (wexec s (taken_set active e R) R) hN)
+cost_idle (While f e s) active R h =
+  loop_cost_idle f e (cost s) (wexec s) (λ act R2 h2. cost_idle s act R2 h2) active R h
+
+and_imp_self : (b c : Bool) → (b ≡ true → c ≡ true) → (b && c) ≡ b
+and_imp_self true c h = h refl
+and_imp_self false c h = refl
+
+and_not_imp_self : (b c : Bool) → (b ≡ true → c ≡ false) → (b && not c) ≡ b
+and_not_imp_self true c h = ap not (h refl)
+and_not_imp_self false c h = refl
+
+pub uniform_taken_is_active : (e : Expr) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) → taken_set active e R ≡ active
+uniform_taken_is_active e active R h = fun_ext (λ l. and_imp_self (active l) (nz (eval e l (R l))) (h l))
+
+pub uniform_not_taken_is_active : (e : Expr) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) → not_taken_set active e R ≡ active
+uniform_not_taken_is_active e active R h = fun_ext (λ l. and_not_imp_self (active l) (nz (eval e l (R l))) (h l))
+
+-- a uniform branch costs one issue plus one side
+pub uniform_branch_cost_then : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ true) →
+  cost (If e s t) active R ≡ issue active + cost s active R
+unfolding cost
+uniform_branch_cost_then e s t active R h =
+  let h0 : cost t (not_taken_set active e R) (wexec s (taken_set active e R) R) ≡ 0 =
+    cost_idle t (not_taken_set active e R) (wexec s (taken_set active e R) R)
+      (any_below_false 32 (not_taken_set active e R) (λ l hl. uniform_then_no_divergence e active R h l)) in
+  let hc : cost s (taken_set active e R) R ≡ cost s active R =
+    ap (λ A. cost s A R) (uniform_taken_is_active e active R h) in
+  omega (h0, hc)
+
+pub uniform_branch_cost_else : (e : Expr) (s t : Stmt) (active : ℕ → Bool) (R : ℕ → ℕ → ℕ) →
+  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →
+  cost (If e s t) active R ≡ issue active + cost t active R
+unfolding cost
+uniform_branch_cost_else e s t active R h =
+  let hz : (l : ℕ) → taken_set active e R l ≡ false = uniform_else_no_divergence e active R h in
+  let h0 : cost s (taken_set active e R) R ≡ 0 =
+    cost_idle s (taken_set active e R) R (any_below_false 32 (taken_set active e R) (λ l hl. hz l)) in
+  let hR : wexec s (taken_set active e R) R ≡ R =
+    fun_ext (λ l. inactive_untouched s (taken_set active e R) R l (hz l)) in
+  let hc : cost t (not_taken_set active e R) (wexec s (taken_set active e R) R) ≡ cost t active R =
+    ap₂ (λ A Q. cost t A Q) (uniform_not_taken_is_active e active R h) hR in
+  omega (h0, hc)

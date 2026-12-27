@@ -1,0 +1,14 @@
+{
+ "id": "m232",
+ "module": "ScplSubsumed",
+ "theorem": "drop-scpl-verdict",
+ "original_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) k",
+ "mutated_statement": "pub drop-scpl-verdict : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → closedAll (mkT p o) ≡ true → verdictSel (dropSel 0) p o k ≡ verdict (mkT p o) (suc k)",
+ "edit": {
+  "old": "≡ verdict (mkT p o) k",
+  "new": "≡ verdict (mkT p o) (suc k)"
+ },
+ "why_wrong": "wrong code",
+ "file": "m232/mutant.antt",
+ "check_module": "M232"
+}

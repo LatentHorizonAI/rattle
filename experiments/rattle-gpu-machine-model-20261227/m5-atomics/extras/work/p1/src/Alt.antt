@@ -1,0 +1,31 @@
+-- scratch alternatives (not a deliverable)
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb
+from native.List use length, take, get_elem?
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List, [], ◌∷◌, map
+from std.Option use some, none-ne-some, some-injective
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+from gpumodel.GpuAtomics use aadd, returned, sum
+from gpumodel.Slots use wrap_v
+
+sum_take_suc_b : (v : ℕ → ℕ) (s : List ℕ) (k t : ℕ) → get_elem? s k ≡ some t
+    → sum (map v (take (suc k) s)) ≡ sum (map v (take k s)) + v t
+sum_take_suc_b v [] k t e = absurd (none-ne-some t e)
+sum_take_suc_b v (x ∷ xs) zero t e = grind (some-injective x t e)
+sum_take_suc_b v (x ∷ xs) (suc k) t e = omega (sum_take_suc_b v xs k t e)
+
+tuple_b : (0 ≤ 0) × (0 < 0 + wrap_v 0) × (0 ≤ 0) × (0 < 0 + wrap_v 2)
+tuple_b = (grind, grind, grind, grind)
+
+tuple_c : (0 ≤ 0) × (0 < 0 + wrap_v 0) × (0 ≤ 0) × (0 < 0 + wrap_v 2)
+tuple_c = (omega, omega, omega, omega)
+
+eqb_suc_b : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a b
+eqb_suc_b a b = grind_qf
+
+eqb_suc_c : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a b
+eqb_suc_c a b = grind
+
+and_false_b : (b : Bool) → b && false ≡ false
+and_false_b b = grind_qf

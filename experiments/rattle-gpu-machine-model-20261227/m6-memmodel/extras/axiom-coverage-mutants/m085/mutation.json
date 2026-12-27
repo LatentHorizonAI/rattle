@@ -1,0 +1,14 @@
+{
+ "id": "m085",
+ "module": "AxiomCoverage",
+ "theorem": "sel-monotone",
+ "original_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ true",
+ "mutated_statement": "pub sel-monotone : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → Allowed (mkT p o) k → verdictSel s p o k ≡ false",
+ "edit": {
+  "old": "→ verdictSel s p o k ≡ true",
+  "new": "→ verdictSel s p o k ≡ false"
+ },
+ "why_wrong": "monotonicity says true",
+ "file": "m085/mutant.antt",
+ "check_module": "M085"
+}

@@ -1,0 +1,22 @@
+-- m220: statement mutant of ScplSubsumed.case-rw (without Coherence the write may be co-before the read's source)
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List
+from std.Path use refl, ◌≡◌, sym, ap, ◌∙◌, subst
+from std.Logic use ◌⊎◌, inl, inr
+from native.Bool use ltb, eqb, ltb-eq-true_iff, eqb-eq-true_iff
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, or-e, or-il, not-i, not-e, impB, imp-e, allb, allb-e, anyb, anyb-e, anyb-i, lt-suc,
+    lt-split, zero-ne-one, Mat, mget, tab-e, tab-i, tab-rng, TC, tc1, tcs, Ev, Ins, Obs, Kind, kR, kW, kF, kN,
+    kindR, kindW, Test, mkT, evsOf, nE, isR, isW, isAcc, inThr, sameThr, sameLoc, poF, polocF, rfF, coF, CausM,
+    AxScPerLoc, AxCausalityFr, AxCausalityRf, AxCoherence, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM,
+    wfB, transB, countb, xorB, isInit, isFsc, memP, saneC, saneAll, Allowed, opts, allProd-e, verdict,
+    closedAll, verdict-complete, verdict-sound
+from gpumodel.AxiomCoverage use AxSel, AllowedSel, dropSel, verdictSel, verdictSel-sound, verdictSel-complete, allowed-to-sel
+from gpumodel.ScplSubsumed use rw-kind, rw-excl, bool-false, bool-ext, eq-dec, xor-e, eqb-sym, eqb-trans, sl-sym, sl-trans, le-one-plus, le-plus-r, le-zero-plus, from-zero-plus, from-one-plus, not-pos-zero, lt-tr, lt-irr, po-shape-trans, po-shape-irr, po-trans, po-irr, countb-pos, countb-zero-e, countb-one-ex, countb-one-uniq, tc-inv, srcIx, srcIx-is, ancOf, QRel, JRel, ancC, JC, q-trans, q-irr, j-trans, j-irr, rf-W, rf-R, rf-loc, coT, co-W1, co-W2, co-irr, tr1, co-trans, sA1, sA2, sA3, sA45, sane-1, sane-2, one-src, src-ex, src-uniq, anc-R, anc-W, tot, tri, po-base, fr-i, co-anc, e-rf, e-co, e-fr, case-ww, case-wr, case-rr, e-poloc, edge, scpl-subsumed, drop-scpl-allowed, drop-scpl-verdict
+
+pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y
+case-rw es c hs hrf hco x y lx ly hpo rx wy hsl = cw (src-ex es c hs x lx rx)
+  where
+    cw : (s : ℕ) × (s < nE es) × (mget (rfM es c) s x ≡ true) → JC es c x y
+    cw w = elim (tri es c hs w.0 y w.1 ly (rf-W es c w.0 x w.2) wy (sl-trans es w.0 x y (rf-loc es c w.0 x w.2) hsl)) [ inl q ↦ absurd (hrf x y (inl (tc1 (po-base es c x y hpo lx ly))) (subst (λ v. mget (rfM es c) v x ≡ true) q w.2)) | inr d ↦ elim d [ inl u ↦ inl (co-anc es c x y w.0 y (anc-R es c hs x w.0 lx rx w.2) (anc-W es c y wy) u) | inr u ↦ absurd (hco w.0 y (inr (x, w.2, tc1 (po-base es c x y hpo lx ly))) u) ] ]

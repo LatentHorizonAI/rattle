@@ -1,0 +1,23 @@
+{
+ "id": "m09",
+ "target": "divergent_branch_cost_both_sides",
+ "what": "dropped hypothesis that some lane below 32 takes `else` (the branch may then be uniform); the proof keeps everything else and loses the fact issue(not_taken) = 1",
+ "edits": [
+  [
+   "  l1 < 32 → taken_set active e R l1 ≡ true → l2 < 32 → not_taken_set active e R l2 ≡ true →\n",
+   "  l1 < 32 → taken_set active e R l1 ≡ true →\n"
+  ],
+  [
+   "divergent_branch_cost_both_sides e s t active R l1 l2 h1 t1 h2 t2 =",
+   "divergent_branch_cost_both_sides e s t active R l1 l2 h1 t1 ="
+  ],
+  [
+   "  let iN : issue (not_taken_set active e R) ≡ 1 = issue_busy (not_taken_set active e R) l2 h2 t2 in\n",
+   ""
+  ],
+  [
+   "  (omega (iA, d0), omega (iA, iT, iN, sp))",
+   "  (omega (iA, d0), omega (iA, iT, sp))"
+  ]
+ ]
+}

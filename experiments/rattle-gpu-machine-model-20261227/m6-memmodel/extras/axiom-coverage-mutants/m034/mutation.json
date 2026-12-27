@@ -1,0 +1,14 @@
+{
+ "id": "m034",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-weak-verdict",
+ "original_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ false",
+ "mutated_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 0 ≡ false",
+ "edit": {
+  "old": "verdict tW2fsc 3 ≡ false",
+  "new": "verdict tW2fsc 0 ≡ false"
+ },
+ "why_wrong": "code 0 is allowed (an SC code)",
+ "file": "m034/mutant.antt",
+ "check_module": "M034"
+}

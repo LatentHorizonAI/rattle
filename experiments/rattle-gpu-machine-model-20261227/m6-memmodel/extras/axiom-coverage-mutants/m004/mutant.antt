@@ -1,0 +1,77 @@
+-- m004: statement mutant of AxiomCoverage.judgeSel-sound (the checker without SC per location does not give AxSel s when s keeps it (a cyclic po-loc candidate))
+from Prim.Native.Nat use ℕ, ◌<◌
+from std.Bool use Bool, true, false, cond, not, ◌&&◌, ◌||◌, false≢true
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌, sym, ◌∙◌, subst
+from native.Bool use eqb
+from gpumodel.GpuMemoryModel use
+    and-l, and-r, and-i, not-i, not-e, impB, imp-e, imp-i, allb, allb-e, allb-i, Mat, mget, tab-rng,
+    clo, clo-sound, closedB, clo-complete, tc-range, Ev, Ins, Obs, rlx, acq, rel, far, fsc, LD, ST, FN, oreg, ofin, Test, mkT,
+    evsOf, nE, isFsc, CausM, AxScPerLoc, AxCausalityFr, AxCausalityRf, AxCoherence, AxFenceSc, Consistent,
+    irrB, noCycB, fscB, causOf, ca-caus, caus-rng, caus-ca, scplM, rfM, coM, frM, sM, baseM, polocM, poM, swM,
+    rfF, closedC, opts, InProd, wfB, outcome, Allowed, memN, collect, collect-i, collect-e, allProd-e,
+    keep-e2, keep-i2, allowedL, verdict, closedAll, verdict-complete, codesMatch, codesMatch-e, scCodes, sc-gen,
+    saneAll, nWF, tMPra, tMPfar, tMPfsc, tSBfsc, tLBar, tCoRR, tIRIWfsc, tWRCra
+from gpumodel.AxiomCoverage use Sel, mkSel, allOn, dropSel, onlySel, AxSel, sel-all-iff, judgeSelCA, judgeSel, judgeSel-complete, keepSel, allowedSelL, verdictSel, AllowedSel, verdictSel-complete, verdictSel-sound, allowed-to-sel, dropProfile, onlyProfile, pSra, oSra, tSra, sra-codes, sra-closed, sra-weak-verdict, sra-weak-forbidden, sra-sc-set, sra-sc-allowed, sra-sane, sra-candidates, sra-drop-profile, sra-only-profile, sra-no-coherence-allows, sra-coherence-alone-forbids, pW2fsc, oW2fsc, tW2fsc, w2fsc-codes, w2fsc-closed, w2fsc-weak-verdict, w2fsc-weak-forbidden, w2fsc-sc-set, w2fsc-sc-allowed, w2fsc-sane, w2fsc-candidates, w2fsc-drop-profile, w2fsc-only-profile, w2fsc-no-coherence-allows, w2fsc-coherence-alone-forbids, pRfsc, oRfsc, tRfsc, rfsc-codes, rfsc-closed, rfsc-weak-verdict, rfsc-weak-forbidden, rfsc-sc-set, rfsc-sc-allowed, rfsc-sane, rfsc-candidates, rfsc-drop-profile, rfsc-only-profile, rfsc-no-coherence-allows, rfsc-no-causality-fr-allows, sel-monotone, pMPra, oMPra, pMPfar, oMPfar, pMPfsc, oMPfsc, pSBfsc, oSBfsc, pLBar, oLBar, pCoRR, oCoRR, pIRIWfsc, oIRIWfsc, pWRCra, oWRCra, catalogue-programs, mp-rel-acq-drop-profile, mp-far-drop-profile, mp-fsc-drop-profile, sb-fsc-drop-profile, lb-acq-rel-drop-profile, corr-drop-profile, corr-only-profile, iriw-fsc-drop-profile, wrc-rel-acq-drop-profile
+
+pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel (dropSel 0) es c ≡ true → AxSel s es c
+judgeSel-sound s es c hc hk = (λ q. ax0 (imp-e s.kScpl b0 j0 q), λ q. nc frm (imp-e s.kCausFr b1 j1 q), λ q. nc rfm (imp-e s.kCausRf b2 j2 q), λ q. nc cm (imp-e s.kCoh b3 j3 q), λ q. ax4 (imp-e s.kFsc b4 j4 q))
+  where
+    n : ℕ
+    n = nE es
+    scpl : Mat
+    scpl = scplM es c
+    rfm : Mat
+    rfm = rfM es c
+    cm : Mat
+    cm = coM es c
+    frm : Mat
+    frm = frM es c
+    sm : Mat
+    sm = sM es c
+    bm : Mat
+    bm = baseM es c
+    ca : Mat
+    ca = causOf n rfm (clo n 4 bm)
+    b0 : Bool
+    b0 = irrB n (clo n 4 scpl)
+    b1 : Bool
+    b1 = noCycB n ca frm
+    b2 : Bool
+    b2 = noCycB n ca rfm
+    b3 : Bool
+    b3 = noCycB n ca cm
+    b4 : Bool
+    b4 = fscB n es ca sm
+    j0 : impB s.kScpl b0 ≡ true
+    j0 = and-l (impB s.kScpl b0) (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) hk
+    r1 : (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) ≡ true
+    r1 = and-r (impB s.kScpl b0) (impB s.kCausFr b1 && (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4))) hk
+    j1 : impB s.kCausFr b1 ≡ true
+    j1 = and-l (impB s.kCausFr b1) (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) r1
+    r2 : (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) ≡ true
+    r2 = and-r (impB s.kCausFr b1) (impB s.kCausRf b2 && (impB s.kCoh b3 && impB s.kFsc b4)) r1
+    j2 : impB s.kCausRf b2 ≡ true
+    j2 = and-l (impB s.kCausRf b2) (impB s.kCoh b3 && impB s.kFsc b4) r2
+    r3 : (impB s.kCoh b3 && impB s.kFsc b4) ≡ true
+    r3 = and-r (impB s.kCausRf b2) (impB s.kCoh b3 && impB s.kFsc b4) r2
+    j3 : impB s.kCoh b3 ≡ true
+    j3 = and-l (impB s.kCoh b3) (impB s.kFsc b4) r3
+    j4 : impB s.kFsc b4 ≡ true
+    j4 = and-r (impB s.kCoh b3) (impB s.kFsc b4) r3
+    rs : (x y : ℕ) → mget scpl x y ≡ true → (x < n) × (y < n)
+    rs = tab-rng (nE es) (λ a b. mget (polocM es) a b || (mget (rfM es c) a b || (mget (coM es c) a b || mget (frM es c) a b)))
+    rr : (x y : ℕ) → mget rfm x y ≡ true → (x < n) × (y < n)
+    rr = tab-rng (nE es) (rfF es c)
+    rb : (x y : ℕ) → mget bm x y ≡ true → (x < n) × (y < n)
+    rb = tab-rng (nE es) (λ a b. mget (poM es) a b || mget (swM es c) a b)
+    hcs : closedB n scpl (clo n 4 scpl) ≡ true
+    hcs = and-l (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc
+    hcb : closedB n bm (clo n 4 bm) ≡ true
+    hcb = and-r (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc
+    ax0 : b0 ≡ true → AxScPerLoc scpl
+    ax0 k0 a p = not-e (mget (clo n 4 scpl) a a) (allb-e n (λ z. not (mget (clo n 4 scpl) z z)) k0 a (tc-range rs p).0) (clo-complete n scpl (clo n 4 scpl) rs hcs p)
+    nc : (m2 : Mat) → noCycB n ca m2 ≡ true → (a b : ℕ) → CausM rfm bm a b → mget m2 b a ≡ true → ⊥
+    nc m2 hk2 a b cz e = not-e (mget ca a b && mget m2 b a) (allb-e n (λ y. not (mget ca a y && mget m2 y a)) (allb-e n (λ x. allb n (λ y. not (mget ca x y && mget m2 y x))) hk2 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (mget ca a b) (mget m2 b a) (caus-ca n rfm bm rr rb hcb a b cz) e)
+    ax4 : b4 ≡ true → AxFenceSc es rfm bm sm
+    ax4 k4 a b fa fb cz = imp-e (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b) (allb-e n (λ y. impB (isFsc es a && (isFsc es y && mget ca a y)) (mget sm a y)) (allb-e n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && mget ca x y)) (mget sm x y))) k4 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (isFsc es a) (isFsc es b && mget ca a b) fa (and-i (isFsc es b) (mget ca a b) fb (caus-ca n rfm bm rr rb hcb a b cz)))

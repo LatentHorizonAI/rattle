@@ -1,0 +1,8 @@
+v01 rc=1 REJECTED ['returns-clause-exact@line19', 'returns-clause-model@line19'] error: `gpu_mm_atomics_add` has goals that its tactic doesn't prove
+v02 rc=1 REJECTED ['returns-clause-exact@line79', 'returns-clause-model@line79'] error: `gpu_mm_atomics_dec` has goals that its tactic doesn't prove
+v03 rc=1 REJECTED ['returns-clause-exact@line69', 'returns-clause-model@line69'] error: `gpu_mm_atomics_inc` has goals that its tactic doesn't prove
+v04 rc=1 REJECTED ['returns-clause-exact@line59', 'returns-clause-model@line59'] error: `gpu_mm_atomics_cas` has goals that its tactic doesn't prove
+v05 rc=1 REJECTED ['returns-clause-exact@line89', 'returns-clause-model@line89'] error: `gpu_mm_atomics_and` has goals that its tactic doesn't prove
+v06 rc=1 REJECTED ['returns-clause-exact@line99', 'returns-clause-model@line99'] error: `gpu_mm_atomics_or` has goals that its tactic doesn't prove
+v07 rc=1 REJECTED [] error: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. amax (v t'))`, and the other has `(max init (v t))` (fo
+v08 rc=1 REJECTED [] error: as printed, the two types first differ where one has `m` (expected), right after `get_elem? (rets`, and the other has `(atom_new op m)` (found)

@@ -1,0 +1,19 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m05-a/antt/cache
+src/Lib.antt:567:10: TypeMismatch: in `checkM-complete`: as printed, the two types differ only where one has `fscB n es (causOf n rfm (clo n 4 bm)) sm`
+  (expected), at the start, and the other has `allb n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget (causOf n rfm (clo n 4 bm)) a b)) (mget sm a b)))` (found)
+  computed as far as they go, the two types differ only where one has `true` (expected) and the other has `(allb n (λ a. allb n (λ b. not (kindF (ev es a).kind && semFsc (ev es a).sem && (kindF (ev es b).k…[121 bytes]…(clo n 4 bm) z b')) n 0 n) a) b)) || getB (getRow sm a) b)))`
+  (found)
+  expected type `fscB n es (causOf n rfm (clo n 4 bm)) sm ≡ true`, but this has type `allb n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget (causOf n rfm (clo n 4 bm)) a b)) (mget sm a b))) ≡ true`
+src/Lib.antt:598:262: TypeMismatch: in `checkM-sound`: as printed, the two types differ only where one has `allb n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && mget (causOf n rfm (clo n 4 bm)) x y)) (mget sm x y)))`
+  (expected), at the start, and the other has `fscB n es (causOf n rfm (clo n 4 bm)) sm` (found)
+  computed as far as they go, the two types differ only where one has `(allb n (λ x. allb n (λ y. not (kindF (ev es x).kind && semFsc (ev es x).sem && (kindF (ev es y).k…[121 bytes]…(clo n 4 bm) z b')) n 0 n) x) y)) || getB (getRow sm x) y)))`
+  (expected) and the other has `true` (found)
+  expected type `allb n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && mget (causOf n rfm (clo n 4 bm)) x y)) (mget sm x y))) ≡ true`
+  but this has type `fscB n es (causOf n rfm (clo n 4 bm)) sm ≡ true`
+src/Lib.antt:606:5: DependsOnUnadmitted: 26 declarations that depend on `checkM-complete`, which was rejected, were not checked: judgeC-complete, verdict-complete (via judgeC-complete), meaning-gen (via verdict-complete) and 23 more
+src/Lib.antt:609:5: DependsOnUnadmitted: 29 declarations that depend on `checkM-sound`, which was rejected, were not checked: judgeC-sound, verdict-sound (via judgeC-sound), sc-gen (via verdict-sound) and 26 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 399 declaration(s) admitted, 57 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 399 declaration(s) admitted, 57 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 468 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 399 declaration(s) admitted, 57 not, in 13.45 s

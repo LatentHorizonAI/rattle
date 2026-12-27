@@ -1,0 +1,14 @@
+{
+ "id": "m077",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-no-coherence-allows",
+ "original_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+ "mutated_statement": "pub w2fsc-no-coherence-allows : AllowedSel (dropSel 1) pW2fsc oW2fsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pW2fsc oW2fsc 3",
+  "new": "AllowedSel (dropSel 1) pW2fsc oW2fsc 3"
+ },
+ "why_wrong": "dropping Causality-fr keeps code 3 forbidden",
+ "file": "m077/mutant.antt",
+ "check_module": "M077"
+}

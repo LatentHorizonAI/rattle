@@ -1,0 +1,14 @@
+{
+ "id": "m070",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-drop-profile",
+ "original_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, true, false ]",
+ "mutated_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, false, false ]",
+ "edit": {
+  "old": "[ false, true, false, true, false ]",
+  "new": "[ false, true, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m070/mutant.antt",
+ "check_module": "M070"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m096",
+ "module": "AxiomCoverage",
+ "theorem": "sb-fsc-drop-profile",
+ "original_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, true ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, true, false, false, true ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m096/mutant.antt",
+ "check_module": "M096"
+}

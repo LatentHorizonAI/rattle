@@ -1,0 +1,44 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m07/antt3/cache
+src/Lib.antt:524:30: TypeMismatch: in `not_taken_word_bit`: as printed, the two types first differ where one has `not_taken_word a c` (expected), right after `lane_bit (`, and the other has `mask_of (λ k. lane_bit a k && lane_bit c k)`
+  (found)
+  computed as far as they go, the two types differ only where one has `not (test_bit c l)` (expected) and the other has `test_bit c l` (found)
+  expected type `lane_bit (not_taken_word a c) l ≡ lane_bit a l && not (lane_bit c l)`, but this has type `lane_bit (mask_of (λ k. lane_bit a k && lane_bit c k)) l ≡ lane_bit a l && lane_bit c l`
+src/Lib.antt:522:5: note: a trial run of this declaration was refused too. (in `not_taken_word_bit`)
+  That run had the line `unfolding not_taken_word test_bit` under its signature.
+  antt tried what this refusal may wait on.
+  What that run's refusal may wait on and no module but its own may unfold: `compare` (`Prim.Native.Nat.compare`).
+  What to do: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+  That run's refusal: as printed, the two types first differ where one has `not_taken_word a c` (expected), right after `lane_bit (`, and the other has `mask_of (λ k. lane_bit a k && lane_bit c k)`
+  (found)
+  computed as far as they go, the two types differ only where one has `not (is_eq (compare (c / 2 ^ l % 2) 1))` (expected) and the other has `is_eq (compare (c / 2 ^ l % 2) 1)` (found)
+  expected type `lane_bit (not_taken_word a c) l ≡ lane_bit a l && not (lane_bit c l)`, but this has type `lane_bit (mask_of (λ k. lane_bit a k && lane_bit c k)) l ≡ lane_bit a l && lane_bit c l`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq).
+src/Lib.antt:534:5: DependsOnUnadmitted: 8 declarations that depend on `not_taken_word_bit`, which was rejected, were not checked: taken_not_taken_bit_disjoint, taken_not_taken_bit_cover, not_taken_bit_within and 5 more
+src/Lib.antt:703:3: TypeMismatch: in `not_taken_word_model`: as printed, the two types differ only where one has `not_taken_word (mask_of active) (mask_of (cond_ballot e R))`
+  (expected), at the start, and the other has `mask_of (λ l. lane_bit (mask_of active) l && not (lane_bit (mask_of (cond_ballot e R)) l))` (found)
+  computed as far as they go, the two types differ only where one has `test_bit (mask_bits 32 0 (λ l'. not (is_eq (compare (eval e l' (R l')) 0)))) l`
+  (expected) and the other has `not (test_bit (mask_bits 32 0 (λ l'. not (is_eq (compare (eval e l' (R l')) 0)))) l)` (found), both beneath the binder `l`
+  expected type `not_taken_word (mask_of active) (mask_of (cond_ballot e R)) ≡ mask_of (not_taken_set active e R)`
+  but this has type `mask_of (λ l. lane_bit (mask_of active) l && not (lane_bit (mask_of (cond_ballot e R)) l)) ≡ mask_of (not_taken_set active e R)`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:699:5: note: the last of 2 trial runs of this declaration was refused too. (in `not_taken_word_model`)
+  That run had the line `unfolding not_taken_word test_bit mask_bits` under its signature.
+  antt tried what this refusal may wait on.
+  What that run's refusal may wait on and no module but its own may unfold: `compare` (`Prim.Native.Nat.compare`), `◌+◌` (`Prim.Native.Nat.◌+◌`).
+  What to do: look first for a lemma about a definition in the two types as written, since they reach the operation only through one.
+  Else: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`.
+  A native operation computes only at literals.
+  That set serves `a + suc n`.
+  For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it, `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves.
+  That run's refusal: as printed, the two types differ only where one has `not_taken_word (mask_of active) (mask_of (cond_ballot e R))`
+  (expected), at the start, and the other has `mask_of (λ l. lane_bit (mask_of active) l && not (lane_bit (mask_of (cond_ballot e R)) l))` (found)
+  what the two types compute to is not shown, because neither could be computed (expected: computing it took more than 200000 steps; found: computing it took more than 200000 steps)
+  expected type `not_taken_word (mask_of active) (mask_of (cond_ballot e R)) ≡ mask_of (not_taken_set active e R)`
+  but this has type `mask_of (λ l. lane_bit (mask_of active) l && not (lane_bit (mask_of (cond_ballot e R)) l)) ≡ mask_of (not_taken_set active e R)`.
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 160 declaration(s) admitted, 10 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 160 declaration(s) admitted, 10 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 921 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 160 declaration(s) admitted, 10 not, in 6.07 s

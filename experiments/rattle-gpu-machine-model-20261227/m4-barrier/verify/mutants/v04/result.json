@@ -1,0 +1,13 @@
+{
+  "id": "v04",
+  "breaks": "valid_count: compares b with the unrounded CTA size (rejects b = 64 for a 33-thread CTA)",
+  "old": "    let rounded: u64 = (((cta_size as u64) + 31) / 32) * 32;",
+  "new": "    let rounded: u64 = (cta_size as u64);",
+  "mutated_rt_sha256": "fec052be1f22dd816da4a352626698646df69e7c94c4334b92d155d0397ece7b",
+  "original_rt_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/verify/mutants/v04/run --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 20.5,
+  "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m065",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-drop-profile",
+ "original_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, true, false ]",
+ "mutated_statement": "pub w2fsc-drop-profile : dropProfile pW2fsc oW2fsc 3 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, false, false, true, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for a decisive axiom",
+ "file": "m065/mutant.antt",
+ "check_module": "M065"
+}

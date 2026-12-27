@@ -1,0 +1,14 @@
+{
+ "id": "m095",
+ "module": "AxiomCoverage",
+ "theorem": "sb-fsc-drop-profile",
+ "original_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub sb-fsc-drop-profile : dropProfile pSBfsc oSBfsc 0 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for the decisive axiom",
+ "file": "m095/mutant.antt",
+ "check_module": "M095"
+}

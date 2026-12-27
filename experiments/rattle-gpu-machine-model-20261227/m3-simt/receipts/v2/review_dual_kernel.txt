@@ -1,0 +1,10 @@
+date: 2026-12-27T04:43:06Z
+command: /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/gram-upgrade.4WrPYF/corebuild/release/antt-core --kernel both --allow-native-ext nat --hashes /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231": 52 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231": 52 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/review/cache-fresh-1798345029882063231/records"
+checked: 6181 items
+native extensions enabled: nat; items that took an answer from native code: 1278
+passed
+ANTT_CORE_DUAL_RC=0

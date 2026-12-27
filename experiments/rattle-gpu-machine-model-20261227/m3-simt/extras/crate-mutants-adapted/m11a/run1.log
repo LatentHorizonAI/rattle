@@ -1,0 +1,13 @@
+[theorem] rc=1 elapsed=584.054s
+
+error: expected type `true && false ≡ true && not false`, but this has type `true && false ≡ true && false`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/extras/crate-mutants-adapted/m11a/Lib.antt:27:36
+   |
+27 | not_taken_bit_attempt true false = refl
+   |                                    ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+
+found 1 error
+
+
+EXIT=1

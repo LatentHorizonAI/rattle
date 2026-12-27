@@ -1,0 +1,71 @@
+{
+  "total": 5,
+  "rejected": 5,
+  "mutants": [
+    {
+      "id": "v01",
+      "description": "warps_per_cta computes (nt + 31) / 32 directly: overflows for nt > 2^64 - 32 (wraps to 0 at nt = 2^64 - 1 instead of 2^59)",
+      "original": "    if nt % 32 == 0 { nt / 32 } else { nt / 32 + 1 }",
+      "mutated": "    (nt + 31) / 32",
+      "counterexample": "nt = 2^64 - 1: nt + 31 overflows u64",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v01 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v01/run --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `gpu_mm_grid_warps_per_cta` has goals that its tactic doesn't prove",
+      "seconds": 205.5,
+      "mutated_rt_sha256": "e7ed1a32b1474469be0e311991c7e11d343a100445d77c3afb15219e2e086b5c"
+    },
+    {
+      "id": "v02",
+      "description": "thread_linear range guard off by one at the validity boundary (>= instead of >): rejects T = 2^64 - 1 exactly",
+      "original": "    if (ntx as u64) * (nty as u64) > 18446744073709551615 / (ntz as u64) {",
+      "mutated": "    if (ntx as u64) * (nty as u64) >= 18446744073709551615 / (ntz as u64) {",
+      "counterexample": "(tx,ty,tz,ntx,nty,ntz) = (0,0,0,3570783445,1722007169,3): T = 2^64 - 1, contract 0, mutant 0xFFFFFFFFFFFFFFFF",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/run --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: expected type `?1 this_target known / known.args.ntz < ?2 this_target known`, but this has type `18446744073709551615 / known.args.ntz \u2264 known.args.ntx * known.args.nty`",
+      "seconds": 179.1,
+      "mutated_rt_sha256": "6028882b46a7029c45af0300cb13d268e3807683bc9b630cb6b0e92665e9f5ed"
+    },
+    {
+      "id": "v03",
+      "description": "sm75_block_ok uses the x/y limit 1024 for the z dimension (sm_75 z limit is 64)",
+      "original": "ntz < 1 || ntz > 64 {",
+      "mutated": "ntz < 1 || ntz > 1024 {",
+      "counterexample": "(1,1,65): contract 0, mutant 1",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v03 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v03/run --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `gpu_mm_grid_sm75_block_ok` has goals that its tactic doesn't prove",
+      "seconds": 35.6,
+      "mutated_rt_sha256": "1f58c670e9e0aee7d13bd79f6eae2215670da4790d8eec50c436ebe147e582bc"
+    },
+    {
+      "id": "v04",
+      "description": "thread_x drops the nty == 0 part of its zero guard: divides by nty = 0",
+      "original": "(thread_x t ntx) 4294967295 }\n{\n    if ntx == 0 || nty == 0 {",
+      "mutated": "(thread_x t ntx) 4294967295 }\n{\n    if ntx == 0 {",
+      "counterexample": "(t,ntx,nty,ntz) = (0,1,0,1): t / ntx / nty divides by zero; contract 0xFFFFFFFF",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v04 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v04/run --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `gpu_mm_grid_thread_x` has goals that its tactic doesn't prove",
+      "seconds": 1213.9,
+      "mutated_rt_sha256": "e3bc59f55454c47c253709df9d134dbd43bf12500e048a4be093362385a78b2a"
+    },
+    {
+      "id": "v05",
+      "description": "stride_trips returns 0 instead of the sentinel when p == 0 or n == 2^64 - 1 (out-of-range branch left wrong)",
+      "original": "    if p == 0 || n == 18446744073709551615 {\n        return 18446744073709551615;\n    }",
+      "mutated": "    if p == 0 || n == 18446744073709551615 {\n        return 0;\n    }",
+      "counterexample": "(n,p,g) = (5,0,0): contract 0xFFFFFFFFFFFFFFFF, mutant 0",
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v05 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v05/run --upto theorem",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "first_error_line": "error: `gpu_mm_grid_stride_trips` has goals that its tactic doesn't prove",
+      "seconds": 257.0,
+      "mutated_rt_sha256": "4f7a24cf4e77617a0e5993e418357a9991f7c0f15d84cd93a32ae6cab48ec1c4"
+    }
+  ]
+}

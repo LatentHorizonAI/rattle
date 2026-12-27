@@ -1,0 +1,1563 @@
+{
+ "schema": "cc-gpu-machine-model.extras_mutants.v1",
+ "module": "m5-atomics",
+ "project": "extras/slots_census",
+ "antt": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt",
+ "base_sha256": {
+  "Lib.antt": "62b5c36c630284a3eda1bc71a6ebe9a6e66f9fe811d8550515dd40bbae69df7f",
+  "GpuAtomics.antt": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe",
+  "Slots.antt": "0d12eaaacde4107023ac6c535a32f518db3e0b52f1e6795c7bcd7d1fcedf1d42",
+  "Census.antt": "858d22bf57dcfe008b3fa733e414ec4e980b7300bcd66eabec4f207afbc9f0a1"
+ },
+ "total": 35,
+ "rejected": 35,
+ "target_refused": 32,
+ "mutants": [
+  {
+   "id": "m01",
+   "file": "src/Slots.antt",
+   "target_theorem": "lt_of_get_elem",
+   "kind": "off-by-one conclusion",
+   "edit": {
+    "old": "get_elem? s k ≡ some t → k < length s\n",
+    "new": "get_elem? s k ≡ some t → suc k < length s\n"
+   },
+   "why_false": "s = [5], k = 0, t = 5: get_elem? s 0 = some 5 but 1 < 1 fails",
+   "command": "cd extras/slots_census-mutants/m01 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "lt_of_get_elem"
+   ],
+   "first_error": "src/Slots.antt:23:36: TacticRefused: in `lt_of_get_elem`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `length xs` = 0. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "9ed0e73f46d7db1a23dc26dc2c5234e46d03e1b65e77c9ea03c7e5c8996602ef",
+   "elapsed_s": 5.99
+  },
+  {
+   "id": "m02",
+   "file": "src/Slots.antt",
+   "target_theorem": "lt_of_get_elem",
+   "kind": "hypothesis dropped (replaced by t ≡ t)",
+   "edit": {
+    "old": "(k t : ℕ) → get_elem? s k ≡ some t → k < length s\n",
+    "new": "(k t : ℕ) → t ≡ t → k < length s\n"
+   },
+   "why_false": "s = [], k = 0: 0 < 0 fails",
+   "command": "cd extras/slots_census-mutants/m02 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "lt_of_get_elem"
+   ],
+   "first_error": "src/Slots.antt:22:50: TypeMismatch: in `lt_of_get_elem`: expected type `std.Path.Path (Option ℕ) none (some t)`, but this has type `t ≡ t`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "321ca3e7f8650477b334365a886a95d5e401aec4f6cc089a8766deee4263e73c",
+   "elapsed_s": 6.15
+  },
+  {
+   "id": "m03",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_suc",
+   "kind": "off-by-one conclusion",
+   "edit": {
+    "old": "    → sum (map v (take (suc k) s)) ≡ sum (map v (take k s)) + v t\n",
+    "new": "    → sum (map v (take (suc k) s)) ≡ sum (map v (take k s)) + v t + 1\n"
+   },
+   "why_false": "s = [5], k = 0, t = 5, v = id: v 5 = 0 + v 5 + 1 fails",
+   "command": "cd extras/slots_census-mutants/m03 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_suc"
+   ],
+   "first_error": "src/Slots.antt:32:3: TacticRefused: in `sum_take_suc`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `v x` = 0, `v t` = 0. It read 2 hypotheses about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "3c7c8ada2eef91aa69c692b686a6d0e72a56eb160ddab22e8aa39e48d80bd781",
+   "elapsed_s": 6.68
+  },
+  {
+   "id": "m04",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_suc",
+   "kind": "hypothesis dropped (replaced by t ≡ t)",
+   "edit": {
+    "old": "(k t : ℕ) → get_elem? s k ≡ some t\n    → sum",
+    "new": "(k t : ℕ) → t ≡ t\n    → sum"
+   },
+   "why_false": "s = [], k = 0, t = 0, v = 1: 0 = 0 + 1 fails",
+   "command": "cd extras/slots_census-mutants/m04 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_suc"
+   ],
+   "first_error": "src/Slots.antt:29:50: TypeMismatch: in `sum_take_suc`: expected type `std.Path.Path (Option ℕ) none (some t)`, but this has type `t ≡ t`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "182bf2c80d923a1a0282f279b19d5065af0cfe4f80d4bd48e1f93d903a6d4897",
+   "elapsed_s": 6.53
+  },
+  {
+   "id": "m05",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_mono",
+   "kind": "hypothesis reversed (k ≤ j)",
+   "edit": {
+    "old": "(j k : ℕ) → j ≤ k\n",
+    "new": "(j k : ℕ) → k ≤ j\n"
+   },
+   "why_false": "v = 1, s = [0], j = 1, k = 0: 1 ≤ 0 fails",
+   "command": "cd extras/slots_census-mutants/m05 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_mono"
+   ],
+   "first_error": "src/Slots.antt:40:50: TacticRefused: in `sum_take_mono`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `j` = 0. It read 1 hypothesis about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "cdcc5cf9cd4e18a5f01ef3a51d534716a9e056696099531ba07adc5e39b8ad9b",
+   "elapsed_s": 6.31
+  },
+  {
+   "id": "m06",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_mono",
+   "kind": "strict conclusion",
+   "edit": {
+    "old": "    → sum (map v (take j s)) ≤ sum (map v (take k s))\n",
+    "new": "    → sum (map v (take j s)) < sum (map v (take k s))\n"
+   },
+   "why_false": "j = k = 0: 0 < 0 fails",
+   "command": "cd extras/slots_census-mutants/m06 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_mono"
+   ],
+   "first_error": "src/Slots.antt:38:30: TacticRefused: in `sum_take_mono`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v (take k s))` = 0. These values may be no real counterexample: `omega` takes `sum (map v (take k s))` for a number of its own, and may not know how it depends on `k`. It read 1 hypothesis about numbers. 1 of them has no atom in common with the goal, directly or through others, and is not absurd by itself. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "05644e6fef34d3d5ae486713630dcafedd13f3bea31ec2f74d40d8e9b17f5458",
+   "elapsed_s": 6.67
+  },
+  {
+   "id": "m07",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_le",
+   "kind": "strict conclusion",
+   "edit": {
+    "old": "→ sum (map v (take k s)) ≤ sum (map v s)\n",
+    "new": "→ sum (map v (take k s)) < sum (map v s)\n"
+   },
+   "why_false": "s = [], k = 0: 0 < 0 fails",
+   "command": "cd extras/slots_census-mutants/m07 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_le"
+   ],
+   "first_error": "src/Slots.antt:44:24: TacticRefused: in `sum_take_le`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v s)` = 0. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "b3643ce1fb1c8f1d6bc96367f0f6aa02f1b3232120508503da4c213e8173eba4",
+   "elapsed_s": 6.27
+  },
+  {
+   "id": "m08",
+   "file": "src/Slots.antt",
+   "target_theorem": "sum_take_le",
+   "kind": "conclusion reversed",
+   "edit": {
+    "old": "→ sum (map v (take k s)) ≤ sum (map v s)\n",
+    "new": "→ sum (map v s) ≤ sum (map v (take k s))\n"
+   },
+   "why_false": "v = 1, s = [0], k = 0: 1 ≤ 0 fails",
+   "command": "cd extras/slots_census-mutants/m08 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "sum_take_le"
+   ],
+   "first_error": "src/Slots.antt:44:24: TacticRefused: in `sum_take_le`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v s)` = 1. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 6,
+     "rejected": 2,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "6854c44c8df3ef84eff463d3f7eb7369bde3ee9c488fc0664a49c78c6bc1e044",
+   "elapsed_s": 7.08
+  },
+  {
+   "id": "m09",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_disjoint",
+   "kind": "bound hypothesis dropped (replaced by init ≡ init)",
+   "edit": {
+    "old": "    → init + sum (map v s) ≤ 4294967296\n    → j < k\n",
+    "new": "    → init ≡ init\n    → j < k\n"
+   },
+   "why_false": "v = wrap_v (2^31, 2^31, 1), init 0, s = [0,1,2], j = 0, k = 2, a = 0: slots [0, 2^31) and [0, 1) meet at 0",
+   "command": "cd extras/slots_census-mutants/m09 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_disjoint"
+   ],
+   "first_error": "src/Slots.antt:77:9: TacticRefused: in `add_slots_disjoint`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v (take k s))` = 4294967296, `(init + sum (map v (take k s))) / 4294967296` = 1, `v tk` = 1, `v tj` = 1, `sum (map v (take (suc k) s))` = 4294967297, `sum (map v s)` = 4294967297, `sum (map v (take (suc j) s))` = 1, and 0 for every other atom. These values may be no real counterexample: `omega` takes `sum (map v (take k s))` for a number of its own, and may not know how it depends on `k`. It read 18 hypotheses about numbers, 4 of ",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "a326a149d109091bba9b38d63dbcbb3aff7a499d1e47569e93b9bbfd02526eed",
+   "elapsed_s": 6.82
+  },
+  {
+   "id": "m10",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_disjoint",
+   "kind": "bound one past (≤ 2^32 + 1)",
+   "edit": {
+    "old": "    → init + sum (map v s) ≤ 4294967296\n    → j < k\n",
+    "new": "    → init + sum (map v s) ≤ 4294967297\n    → j < k\n"
+   },
+   "why_false": "the wrap_v witness has init + Σv = 2^32 + 1 and overlapping slots",
+   "command": "cd extras/slots_census-mutants/m10 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_disjoint"
+   ],
+   "first_error": "src/Slots.antt:77:9: TacticRefused: in `add_slots_disjoint`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `sum (map v (take k s))` = 4294967296, `(init + sum (map v (take k s))) / 4294967296` = 1, `v tk` = 1, `v tj` = 1, `sum (map v (take (suc k) s))` = 4294967297, `sum (map v s)` = 4294967297, `sum (map v (take (suc j) s))` = 1, and 0 for every other atom. These values may be no real counterexample: `omega` takes `sum (map v (take k s))` for a number of its own, and may not know how it depends on `k`. It read 18 hypotheses about numbers, 4 of ",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "f77e87161348f41fe779209afb2b2864b2ef85bb0fb27e3c8423a7a9b3549029",
+   "elapsed_s": 6.25
+  },
+  {
+   "id": "m11",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_disjoint",
+   "kind": "j < k weakened to j ≤ k",
+   "edit": {
+    "old": "\n    → j < k\n",
+    "new": "\n    → j ≤ k\n"
+   },
+   "why_false": "j = k = 0, s = [0], v = 1, init 0: a = 0 lies in slot [0, 1) 'twice'",
+   "command": "cd extras/slots_census-mutants/m11 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": false,
+   "refused_declarations": [],
+   "first_error": "src/Slots.antt:60:96: TypeMismatch: expected type `suc j ≤ k`, but this has type `j ≤ k` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `add_slots_disjoint`)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "d4febbf97980048bee4fbd15c0f0a9ba62d44bb8bc5f822a501b4544c3f52f9e",
+   "elapsed_s": 6.53
+  },
+  {
+   "id": "m12",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_overlap_on_wrap",
+   "kind": "wrong returned value (no wrap)",
+   "edit": {
+    "old": "≡ 0 ∷ 2147483648 ∷ 0 ∷ [])",
+    "new": "≡ 0 ∷ 2147483648 ∷ 1 ∷ [])"
+   },
+   "why_false": "the third atom.add returns (2^31 + 2^31) % 2^32 = 0, not 1",
+   "command": "cd extras/slots_census-mutants/m12 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_overlap_on_wrap"
+   ],
+   "first_error": "src/Slots.antt:87:30: TypeMismatch: in `add_slots_overlap_on_wrap`: computed as far as they go, the two types differ only where one has `1` (expected) and the other has `0` (found)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "9a02cdeaaf293e797538690916c1b52ff792cf90ccf9b8bfcd4768d87841bdc8",
+   "elapsed_s": 6.66
+  },
+  {
+   "id": "m13",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_overlap_on_wrap",
+   "kind": "wrong total (exactly at the bound)",
+   "edit": {
+    "old": "≡ 4294967297)",
+    "new": "≡ 4294967296)"
+   },
+   "why_false": "2^31 + 2^31 + 1 = 2^32 + 1",
+   "command": "cd extras/slots_census-mutants/m13 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_overlap_on_wrap"
+   ],
+   "first_error": "src/Slots.antt:87:36: TypeMismatch: in `add_slots_overlap_on_wrap`: as printed, the two types differ only where one has `4294967296` (expected), right after `0 + sum (map wrap_v (0 ∷ 1 ∷ 2 ∷ [])) ≡`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "16eb1fa354936c8880eef288fa470c876fa2c90ea3ec902b332bc33ceb02f9a5",
+   "elapsed_s": 6.26
+  },
+  {
+   "id": "m14",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_bound_needed",
+   "kind": "the bound put back into the negated statement",
+   "edit": {
+    "old": "(j k tj tk rj rk : ℕ)\n        → j < k\n",
+    "new": "(j k tj tk rj rk : ℕ)\n        → init + sum (map v s) ≤ 4294967296\n        → j < k\n"
+   },
+   "why_false": "with the bound the inner statement is add_slots_disjoint, which holds, so its negation is false",
+   "command": "cd extras/slots_census-mutants/m14 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_bound_needed"
+   ],
+   "first_error": "src/Slots.antt:99:45: TacticRefused: in `add_slots_bound_needed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails: it has no unknown, and computes to `0 + sum (map wrap_v (0 ∷ 1 ∷ 2 ∷ [])) ≤ 4294967296`. It read 0 hypotheses about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "f8bac7b1676b6eabf9b805e80022e46668bb3515b45628b679f5294489b4c704",
+   "elapsed_s": 6.92
+  },
+  {
+   "id": "m15",
+   "file": "src/Slots.antt",
+   "target_theorem": "add_slots_bound_needed",
+   "kind": "inner slot j made empty ([rj, rj))",
+   "edit": {
+    "old": "        → (a : ℕ) → ¬ ((rj ≤ a) × (a < rj + v tj) × (rk ≤ a) × (a < rk + v tk)))",
+    "new": "        → (a : ℕ) → ¬ ((rj ≤ a) × (a < rj) × (rk ≤ a) × (a < rk + v tk)))"
+   },
+   "why_false": "rj ≤ a < rj is impossible, so the inner statement holds and its negation is false",
+   "command": "cd extras/slots_census-mutants/m15 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "add_slots_bound_needed"
+   ],
+   "first_error": "src/Slots.antt:98:81: TacticRefused: in `add_slots_bound_needed`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails: it has no unknown, and computes to `1 ≤ 0`. It read 0 hypotheses about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 13,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 7,
+     "rejected": 1,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "7e2dec6da2065b621cf738dfdb3b771b976500fe502bac596e2fffaa70db4674",
+   "elapsed_s": 6.63
+  },
+  {
+   "id": "m16",
+   "file": "src/Census.antt",
+   "target_theorem": "list_eqb_refl",
+   "kind": "definition: list_eqb [] [] = false",
+   "edit": {
+    "old": "list_eqb [] [] = true\n",
+    "new": "list_eqb [] [] = false\n"
+   },
+   "why_false": "a = []: list_eqb [] [] would be false",
+   "command": "cd extras/slots_census-mutants/m16 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "list_eqb_refl",
+    "seqs01_exactly_once"
+   ],
+   "first_error": "src/Census.antt:39:20: TypeMismatch: in `list_eqb_refl`: expected type `list_eqb [] [] ≡ true`, but this has type `list_eqb [] [] ≡ list_eqb [] []`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "e517846faecf15efbd357139d8802aecfd25ed4dc2bf3db01716383425b4f152",
+   "elapsed_s": 6.71
+  },
+  {
+   "id": "m17",
+   "file": "src/Census.antt",
+   "target_theorem": "list_eqb_refl",
+   "kind": "conclusion compares a with 0 ∷ a",
+   "edit": {
+    "old": "→ list_eqb a a ≡ true\n",
+    "new": "→ list_eqb a (0 ∷ a) ≡ true\n"
+   },
+   "why_false": "a = []: list_eqb [] [0] = false",
+   "command": "cd extras/slots_census-mutants/m17 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "list_eqb_refl"
+   ],
+   "first_error": "src/Census.antt:39:20: TypeMismatch: in `list_eqb_refl`: expected type `list_eqb [] (0 ∷ []) ≡ true`, but this has type `list_eqb [] (0 ∷ []) ≡ list_eqb [] (0 ∷ [])`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 12,
+     "rejected": 1,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "670ef4500e61e52f57e6e48f0611d495aebdbeebbe918d92b89d33a099c4b1ac",
+   "elapsed_s": 7.46
+  },
+  {
+   "id": "m18",
+   "file": "src/Census.antt",
+   "target_theorem": "list_eqb_sound",
+   "kind": "definition: list_eqb (x ∷ xs) [] = true",
+   "edit": {
+    "old": "list_eqb (x ∷ xs) [] = false\n",
+    "new": "list_eqb (x ∷ xs) [] = true\n"
+   },
+   "why_false": "a = [0], b = []: list_eqb is true but [0] ≠ []",
+   "command": "cd extras/slots_census-mutants/m18 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "list_eqb_sound",
+    "occ_map_cons_nil"
+   ],
+   "first_error": "src/Census.antt:47:51: TypeMismatch: in `list_eqb_sound`: expected type `false ≡ true`, but this has type `list_eqb (x ∷ xs) [] ≡ true`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 10,
+     "rejected": 3,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "c2abef2527fb13fe0524a092c4882cce3c62dcf667af7680814681b348d0de0a",
+   "elapsed_s": 7.03
+  },
+  {
+   "id": "m19",
+   "file": "src/Census.antt",
+   "target_theorem": "list_eqb_sound",
+   "kind": "definition: || in place of &&",
+   "edit": {
+    "old": "list_eqb (x ∷ xs) (y ∷ ys) = eqb x y && list_eqb xs ys\n",
+    "new": "list_eqb (x ∷ xs) (y ∷ ys) = eqb x y || list_eqb xs ys\n"
+   },
+   "why_false": "a = [0, 1], b = [1, 1]: list_eqb is true but a ≠ b",
+   "command": "cd extras/slots_census-mutants/m19 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "list_eqb_refl",
+    "list_eqb_sound",
+    "occ_map_cons_cons"
+   ],
+   "first_error": "src/Census.antt:42:3: TypeMismatch: in `list_eqb_refl`: expected type `list_eqb (x ∷ xs) (x ∷ xs) ≡ true`, but this has type `eqb x x && list_eqb xs xs ≡ true`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 9,
+     "rejected": 4,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "380106262055d619b5e3188c8d549bb0e5cdadf1a17167f64bf9ce25db55996e",
+   "elapsed_s": 6.49
+  },
+  {
+   "id": "m20",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_append",
+   "kind": "off-by-one conclusion",
+   "edit": {
+    "old": "≡ occ l xs + occ l ys\n",
+    "new": "≡ occ l xs + occ l ys + 1\n"
+   },
+   "why_false": "xs = ys = []: 0 = 1 fails",
+   "command": "cd extras/slots_census-mutants/m20 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_append"
+   ],
+   "first_error": "src/Census.antt:56:22: TacticRefused: in `occ_append`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `occ l ([] ++ ys)` = 0. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "c5344f84dfad6e6120c0857bf577850c84f0e39929eaa8c41df570c8adf4c932",
+   "elapsed_s": 7.11
+  },
+  {
+   "id": "m21",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_append",
+   "kind": "second list not counted",
+   "edit": {
+    "old": "≡ occ l xs + occ l ys\n",
+    "new": "≡ occ l xs\n"
+   },
+   "why_false": "l = [], xs = [], ys = [[]]: 1 = 0 fails",
+   "command": "cd extras/slots_census-mutants/m21 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_append"
+   ],
+   "first_error": "src/Census.antt:56:22: TacticRefused: in `occ_append`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `occ l ([] ++ ys)` = 1. It read 0 hypotheses about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "d2a31cb85d41e1c064b11feaa9b3c9a2891088203df8c475e415d8fcea90dc4d",
+   "elapsed_s": 7.75
+  },
+  {
+   "id": "m22",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_map_cons_nil",
+   "kind": "wrong count",
+   "edit": {
+    "old": "→ occ [] (map (λ m. c ∷ m) S) ≡ 0\n",
+    "new": "→ occ [] (map (λ m. c ∷ m) S) ≡ 1\n"
+   },
+   "why_false": "S = []: 0 = 1 fails",
+   "command": "cd extras/slots_census-mutants/m22 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_map_cons_nil"
+   ],
+   "first_error": "src/Census.antt:60:25: TypeMismatch: in `occ_map_cons_nil`: as printed, the two types differ only where one has `1` (expected), right after `occ [] (map {A = List ℕ} {B = List ℕ} (λ m. c ∷ m) []) ≡`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "5f0ff9da9c6148f1a29a44b9965df8f60994ae62359046029128d48d6cf2b626",
+   "elapsed_s": 6.55
+  },
+  {
+   "id": "m23",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_map_cons_nil",
+   "kind": "the map dropped",
+   "edit": {
+    "old": "→ occ [] (map (λ m. c ∷ m) S) ≡ 0\n",
+    "new": "→ occ [] S ≡ 0\n"
+   },
+   "why_false": "S = [[]]: occ [] [[]] = 1",
+   "command": "cd extras/slots_census-mutants/m23 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_map_cons_nil"
+   ],
+   "first_error": "src/Census.antt:61:31: TacticRefused: in `occ_map_cons_nil`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cond {A = ℕ} (list_eqb m []) 1 0` = 1, `occ [] ms` = 0. It read 1 hypothesis about numbers. It passed over 2 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "f032df260aabaceb3b7cd6604485d327dc4f57186c1156f2a129ecb5f24dba03",
+   "elapsed_s": 6.28
+  },
+  {
+   "id": "m24",
+   "file": "src/Census.antt",
+   "target_theorem": "cond_and_step",
+   "kind": "wrong else value",
+   "edit": {
+    "old": "    → cond (b1 && b2) 1 0 + A ≡ cond b1 (cond b2 1 0 + C) 0\n",
+    "new": "    → cond (b1 && b2) 1 0 + A ≡ cond b1 (cond b2 1 0 + C) 1\n"
+   },
+   "why_false": "b1 = false, A = 0: 0 = 1 fails",
+   "command": "cd extras/slots_census-mutants/m24 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "cond_and_step"
+   ],
+   "first_error": "src/Census.antt:66:32: TacticRefused: in `cond_and_step`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 0. It read 1 hypothesis about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [
+    "src/Census.antt:68:5: DependsOnUnadmitted: 2 declarations that depend on `cond_and_step`, which was rejected, were not checked: occ_map_cons_cons, seqs01_exactly_once (via occ_map_cons_cons)"
+   ],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 10,
+     "rejected": 3,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "598eeec36073a0ecb1bcb76037f60ea71e6de253c029215e48b8bc821a864820",
+   "elapsed_s": 6.32
+  },
+  {
+   "id": "m25",
+   "file": "src/Census.antt",
+   "target_theorem": "cond_and_step",
+   "kind": "|| in place of &&",
+   "edit": {
+    "old": "    → cond (b1 && b2) 1 0 + A ≡",
+    "new": "    → cond (b1 || b2) 1 0 + A ≡"
+   },
+   "why_false": "b1 = false, b2 = true, A = 0: 1 = 0 fails",
+   "command": "cd extras/slots_census-mutants/m25 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "cond_and_step"
+   ],
+   "first_error": "src/Census.antt:66:32: TacticRefused: in `cond_and_step`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `cond {A = ℕ} (false || b2) 1 0` = 1, `A` = 0. It read 1 hypothesis about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+   "not_checked_dependents": [
+    "src/Census.antt:68:5: DependsOnUnadmitted: 2 declarations that depend on `cond_and_step`, which was rejected, were not checked: occ_map_cons_cons, seqs01_exactly_once (via occ_map_cons_cons)"
+   ],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 10,
+     "rejected": 3,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "9d66830f5e0c4dcccfe05f868ec9108466810d8adb2c2a89eca94066fb75b9ca",
+   "elapsed_s": 6.51
+  },
+  {
+   "id": "m26",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_map_cons_cons",
+   "kind": "branches swapped",
+   "edit": {
+    "old": "≡ cond (eqb c x) (occ xs S) 0\n",
+    "new": "≡ cond (eqb c x) 0 (occ xs S)\n"
+   },
+   "why_false": "c = x = 0, xs = [], S = [[]]: 1 = 0 fails",
+   "command": "cd extras/slots_census-mutants/m26 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_map_cons_cons"
+   ],
+   "first_error": "src/Census.antt:73:8: TypeMismatch: in `occ_map_cons_cons`: as printed, the two types differ only where one has `cond (eqb c x) (occ xs ms) 0`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "ee69aa9bdfc11b7a4cf77f3b2eba6239221f3e7354e435348c81a1f668500c5a",
+   "elapsed_s": 7.52
+  },
+  {
+   "id": "m27",
+   "file": "src/Census.antt",
+   "target_theorem": "occ_map_cons_cons",
+   "kind": "head not removed",
+   "edit": {
+    "old": "≡ cond (eqb c x) (occ xs S) 0\n",
+    "new": "≡ cond (eqb c x) (occ (x ∷ xs) S) 0\n"
+   },
+   "why_false": "c = x = 0, xs = [], S = [[]]: occ [0] [[0]] = 1 but occ [0] [[]] = 0",
+   "command": "cd extras/slots_census-mutants/m27 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "occ_map_cons_cons"
+   ],
+   "first_error": "src/Census.antt:73:8: TypeMismatch: in `occ_map_cons_cons`: as printed, the two types differ only where one has `xs` (expected), right after `occ (x ∷ xs) (map {B = List ℕ} (λ m'. c ∷ m') ms) ≡ cond (eqb c x) (occ`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "e0c87b68a025761bb1f463e21acf5f2887d4cbc7e322571f7dcab23d243846ea",
+   "elapsed_s": 6.9
+  },
+  {
+   "id": "m28",
+   "file": "src/Census.antt",
+   "target_theorem": "eqb_suc",
+   "kind": "only one side shifted",
+   "edit": {
+    "old": "pub eqb_suc : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a b\n",
+    "new": "pub eqb_suc : (a b : ℕ) → eqb (suc a) b ≡ eqb a b\n"
+   },
+   "why_false": "a = b = 0: eqb 1 0 = false but eqb 0 0 = true",
+   "command": "cd extras/slots_census-mutants/m28 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": false,
+   "refused_declarations": [],
+   "first_error": "src/Census.antt:77:15: TypeMismatch: expected type `eqb (suc a) b ≡ eqb a b`, but this has type `eqb (suc a) (suc b) ≡ eqb a b` (in `eqb_suc`)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "103949ddd5642eb373274d3acd50d5ee501618f4177a502e15f1a22f6e4be6fb",
+   "elapsed_s": 6.51
+  },
+  {
+   "id": "m29",
+   "file": "src/Census.antt",
+   "target_theorem": "eqb_suc",
+   "kind": "wrong right side",
+   "edit": {
+    "old": "pub eqb_suc : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a b\n",
+    "new": "pub eqb_suc : (a b : ℕ) → eqb (suc a) (suc b) ≡ eqb a (suc b)\n"
+   },
+   "why_false": "a = b = 0: eqb 1 1 = true but eqb 0 1 = false",
+   "command": "cd extras/slots_census-mutants/m29 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": false,
+   "refused_declarations": [],
+   "first_error": "src/Census.antt:77:15: TypeMismatch: expected type `eqb (suc a) (suc b) ≡ eqb a (suc b)`, but this has type `eqb (suc a) (suc b) ≡ eqb a b` (in `eqb_suc`)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "9dd9ab828ce6c5ebc6846a192ed0322b55e020173a652c594a937893d25086c2",
+   "elapsed_s": 6.61
+  },
+  {
+   "id": "m30",
+   "file": "src/Census.antt",
+   "target_theorem": "and_false",
+   "kind": "|| in place of &&",
+   "edit": {
+    "old": "pub and_false : (b : Bool) → b && false ≡ false\n",
+    "new": "pub and_false : (b : Bool) → b || false ≡ false\n"
+   },
+   "why_false": "b = true: true || false = true",
+   "command": "cd extras/slots_census-mutants/m30 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "and_false"
+   ],
+   "first_error": "src/Census.antt:84:18: TypeMismatch: in `and_false`: expected type `true || false ≡ false`, but this has type `true || false ≡ true || false`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "1f413e602cbe2af4c14db3c13dbfac8ab13677202a8df5499a97eff0ea83dac3",
+   "elapsed_s": 7.02
+  },
+  {
+   "id": "m31",
+   "file": "src/Census.antt",
+   "target_theorem": "and_false",
+   "kind": "wrong right side",
+   "edit": {
+    "old": "pub and_false : (b : Bool) → b && false ≡ false\n",
+    "new": "pub and_false : (b : Bool) → b && false ≡ b\n"
+   },
+   "why_false": "b = true: true && false = false ≠ true",
+   "command": "cd extras/slots_census-mutants/m31 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "and_false"
+   ],
+   "first_error": "src/Census.antt:84:18: TypeMismatch: in `and_false`: expected type `true && false ≡ true`, but this has type `true && false ≡ true && false`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 11,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "a6ea7bb8eb46cdf5304555817e5515b54ea1bbfcddd5524fc20533ebd3f1221f",
+   "elapsed_s": 6.39
+  },
+  {
+   "id": "m32",
+   "file": "src/Census.antt",
+   "target_theorem": "seqs01_exactly_once",
+   "kind": "every schedule claimed twice",
+   "edit": {
+    "old": "≡ cond (is01 n l) 1 0\n",
+    "new": "≡ cond (is01 n l) 2 0\n"
+   },
+   "why_false": "n = 0, l = []: occ [] [[]] = 1 ≠ 2",
+   "command": "cd extras/slots_census-mutants/m32 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "seqs01_exactly_once"
+   ],
+   "first_error": "src/Census.antt:89:31: TypeMismatch: in `seqs01_exactly_once`: expected type `occ [] (seqs01 0) ≡ cond {A = ℕ} (is01 0 []) 2 0`, but this has type `occ [] (seqs01 0) ≡ occ [] (seqs01 0)`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 12,
+     "rejected": 1,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "1a38f16b0d10f0ebbf997d644e226c977b0d4e349687dff9e96ebd2acd654f1c",
+   "elapsed_s": 6.0
+  },
+  {
+   "id": "m33",
+   "file": "src/Census.antt",
+   "target_theorem": "seqs01_exactly_once",
+   "kind": "definition: is01 without the length test",
+   "edit": {
+    "old": "is01 n l = eqb (length l) n && all01 l\n",
+    "new": "is01 n l = all01 l\n"
+   },
+   "why_false": "n = 1, l = []: occ [] (seqs01 1) = 0 but cond (all01 []) 1 0 = 1",
+   "command": "cd extras/slots_census-mutants/m33 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "seqs01_exactly_once"
+   ],
+   "first_error": "src/Census.antt:92:8: TypeMismatch: in `seqs01_exactly_once`: as printed, the two types first differ where one has `is01 0 (x ∷ xs)` (expected), right after `cond {A = ℕ} (`, and the other has `eqb (suc (length xs)) 0 && all01 (x ∷ xs)`",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 12,
+     "rejected": 1,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "7885b2dfbe8cbc5c78d967ec283720d432f891c8793936e81b0d37d2103d2d6f",
+   "elapsed_s": 6.75
+  },
+  {
+   "id": "m34",
+   "file": "src/Census.antt",
+   "target_theorem": "seqs01_exactly_once",
+   "kind": "definition: all01 accepts 2 instead of 1",
+   "edit": {
+    "old": "all01 (x ∷ xs) = (eqb x 0 || eqb x 1) && all01 xs\n",
+    "new": "all01 (x ∷ xs) = (eqb x 0 || eqb x 2) && all01 xs\n"
+   },
+   "why_false": "n = 1, l = [1]: occ [1] (seqs01 1) = 1 but is01 1 [1] would be false",
+   "command": "cd extras/slots_census-mutants/m34 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "seqs01_exactly_once"
+   ],
+   "first_error": "src/Census.antt:118:8: TypeMismatch: in `seqs01_exactly_once`: computed as far as they go, the two types differ only where one has `false` (expected) and the other has `all01 xs` (found)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 119,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 12,
+     "rejected": 1,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "2ea8248e5d88bc79613a89dbf14117cf813fa5da763fcc48cbf495bcd1980993",
+   "elapsed_s": 6.98
+  },
+  {
+   "id": "m35",
+   "file": "src/GpuAtomics.antt",
+   "target_theorem": "seqs01_exactly_once",
+   "kind": "theory copy: seqs01 lists the 0-branch twice, the 1-branch never",
+   "edit": {
+    "old": "seqs01 (suc n) = map (λ l. 0 ∷ l) (seqs01 n) ++ map (λ l. 1 ∷ l) (seqs01 n)\n",
+    "new": "seqs01 (suc n) = map (λ l. 0 ∷ l) (seqs01 n) ++ map (λ l. 0 ∷ l) (seqs01 n)\n"
+   },
+   "why_false": "n = 1, l = [0]: [0] occurs twice in the mutated seqs01 1 = [[0], [0]]",
+   "command": "cd extras/slots_census-mutants/m35 && antt check -j 1 --no-cache src",
+   "exit_code": 1,
+   "rejected": true,
+   "target_refused": true,
+   "refused_declarations": [
+    "interleavings_census",
+    "lost_update_census",
+    "seqs01_exactly_once"
+   ],
+   "first_error": "src/GpuAtomics.antt:564:25: TypeMismatch: in `interleavings_census`: computed as far as they go, the two types are `Path ℕ 0 20` (expected) and `Path ℕ 0 0` (found)",
+   "not_checked_dependents": [],
+   "per_file": {
+    "src/GpuAtomics.antt": {
+     "admitted": 117,
+     "rejected": 2,
+     "holes": 0
+    },
+    "src/Census.antt": {
+     "admitted": 12,
+     "rejected": 1,
+     "holes": 0
+    },
+    "src/Lib.antt": {
+     "admitted": 0,
+     "rejected": 0,
+     "holes": 0
+    },
+    "src/Slots.antt": {
+     "admitted": 8,
+     "rejected": 0,
+     "holes": 0
+    }
+   },
+   "mutated_file_sha256": "2a2c382111998cf24311bce8de4f8e6ee7b711cf64ac9ca5c3ad9119d11e96a2",
+   "elapsed_s": 7.04
+  }
+ ],
+ "elapsed_s": 233.7,
+ "finished_at_utc": "2026-12-27T05:01:07Z"
+}

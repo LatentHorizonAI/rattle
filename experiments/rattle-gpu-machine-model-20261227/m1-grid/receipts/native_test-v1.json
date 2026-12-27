@@ -1,0 +1,107 @@
+{
+  "schema": "cc-gpu-machine-model.native-test.v1",
+  "module": "M1 grid (gpu_mm_grid)",
+  "library": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/runs/final/gpu_mm_grid_proved.so",
+  "library_sha256": "2977bb8798d085674ef145864ea683adbb87d56a8881ecb962154ca460fae733",
+  "python": "3.12.3",
+  "random_cases_per_group": 1000000,
+  "seed": 20261227,
+  "exhaustive_seconds": 11.38,
+  "random_seconds": 91.31,
+  "total_cases": 15649331,
+  "total_mismatches": 0,
+  "exports_tested": 15,
+  "per_export": {
+    "gpu_mm_grid_thread_linear": {
+      "exhaustive_cases": 175616,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_cta_linear": {
+      "exhaustive_cases": 175616,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_thread_x": {
+      "exhaustive_cases": 10633,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_thread_y": {
+      "exhaustive_cases": 10633,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_thread_z": {
+      "exhaustive_cases": 10633,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_global_id": {
+      "exhaustive_cases": 114375,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_warp": {
+      "exhaustive_cases": 74221,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_lane": {
+      "exhaustive_cases": 74221,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_warps_per_cta": {
+      "exhaustive_cases": 2101,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_active_lanes": {
+      "exhaustive_cases": 76263,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_lane_mask": {
+      "exhaustive_cases": 76263,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_stride_owner": {
+      "exhaustive_cases": 815900,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_stride_iter": {
+      "exhaustive_cases": 815900,
+      "random_cases": 1000000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_sm75_block_ok": {
+      "exhaustive_cases": 15625,
+      "random_cases": 100000,
+      "mismatches": 0,
+      "examples": []
+    },
+    "gpu_mm_grid_sm75_grid_ok": {
+      "exhaustive_cases": 1331,
+      "random_cases": 100000,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "reference": "independent Python reference from the CUDA C++ Programming Guide definitions (see test_native.py docstring)"
+}

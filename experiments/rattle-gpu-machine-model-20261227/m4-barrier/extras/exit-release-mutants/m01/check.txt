@@ -1,0 +1,11 @@
+src/ExitRelease.antt:195:29: ExpectedFunctionType: in `ep_release_iff`: this pattern needs a function (or path) type to bind, but the signature at this point is `(waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ true → (u : ℕ) → u < n → (ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u) ≡ true) × (((u : ℕ) → u < n → (ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u) ≡ true) → (ep_run n xc n beh s (ep_init g)).bar.0 ≡ 0 × (ep_run n xc n beh s (ep_init g)).bar.1 ≡ suc g)`
+src/ExitRelease.antt:205:5: DependsOnUnadmitted: 4 declarations that depend on `ep_release_iff`, which was rejected, were not checked: ep_release_iff_sched, ep_all_arrive_releases, ep_exits_counted_releases and 1 more
+
+--- stderr ---
+src/GpuBarrier.antt: 226 declaration(s) admitted, 0 rejected, 0 with holes
+src/ExitRelease.antt: 43 declaration(s) admitted, 5 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors), 269 declaration(s) admitted, 5 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 287 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 269 declaration(s) admitted, 5 not, in 6.51 s
+
+RC=1

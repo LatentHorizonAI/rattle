@@ -1,0 +1,14 @@
+{
+ "id": "m120",
+ "module": "ScplSubsumed",
+ "theorem": "eqb-sym",
+ "original_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ true → eqb b a ≡ true",
+ "mutated_statement": "pub eqb-sym : (a b : ℕ) → eqb a b ≡ false → eqb b a ≡ true",
+ "edit": {
+  "old": "eqb a b ≡ true →",
+  "new": "eqb a b ≡ false →"
+ },
+ "why_wrong": "a = 0, b = 1",
+ "file": "m120/mutant.antt",
+ "check_module": "M120"
+}

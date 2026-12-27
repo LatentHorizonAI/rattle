@@ -1,0 +1,14 @@
+{
+ "id": "m044",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-candidates",
+ "original_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 8",
+ "mutated_statement": "pub w2fsc-candidates : nWF tW2fsc ≡ 4",
+ "edit": {
+  "old": "nWF tW2fsc ≡ 8",
+  "new": "nWF tW2fsc ≡ 4"
+ },
+ "why_wrong": "wrong count",
+ "file": "m044/mutant.antt",
+ "check_module": "M044"
+}

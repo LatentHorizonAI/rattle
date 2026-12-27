@@ -1,0 +1,14 @@
+{
+ "id": "m170",
+ "module": "ScplSubsumed",
+ "theorem": "j-irr",
+ "original_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x x → ⊥",
+ "mutated_statement": "pub j-irr : (es : List Ev) (rfm cm : Mat) (n : ℕ) → ((x : ℕ) → mget cm x x ≡ true → ⊥) → (x : ℕ) → JRel es rfm cm n x (suc x) → ⊥",
+ "edit": {
+  "old": "JRel es rfm cm n x x → ⊥",
+  "new": "JRel es rfm cm n x (suc x) → ⊥"
+ },
+ "why_wrong": "co x (suc x) can hold",
+ "file": "m170/mutant.antt",
+ "check_module": "M170"
+}

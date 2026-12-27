@@ -1,0 +1,14 @@
+{
+ "id": "m191",
+ "module": "ScplSubsumed",
+ "theorem": "src-ex",
+ "original_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+ "mutated_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) r w ≡ true)",
+ "edit": {
+  "old": "(mget (rfM es c) w r ≡ true)",
+  "new": "(mget (rfM es c) r w ≡ true)"
+ },
+ "why_wrong": "a read is no rf source",
+ "file": "m191/mutant.antt",
+ "check_module": "M191"
+}

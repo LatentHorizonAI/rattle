@@ -1,0 +1,14 @@
+{
+ "id": "m205",
+ "module": "ScplSubsumed",
+ "theorem": "fr-i",
+ "original_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) s w ≡ true → mget (frM es c) r w ≡ true",
+ "mutated_statement": "pub fr-i : (es : List Ev) (c : List (ℕ × ℕ)) (r w s : ℕ) → r < nE es → w < nE es → s < nE es → isR es r ≡ true → isW es w ≡ true → mget (rfM es c) s r ≡ true → mget (coM es c) s w ≡ true → mget (frM es c) w r ≡ true",
+ "edit": {
+  "old": "→ mget (frM es c) r w ≡ true",
+  "new": "→ mget (frM es c) w r ≡ true"
+ },
+ "why_wrong": "fr goes from reads to writes",
+ "file": "m205/mutant.antt",
+ "check_module": "M205"
+}

@@ -1,0 +1,68 @@
+{
+ "mutants": [
+  {
+   "id": "m233",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel allOn es c",
+   "edit": {
+    "old": "→ AxSel s es c",
+    "new": "→ AxSel allOn es c"
+   },
+   "why_wrong": "the checker of a subset does not give every axiom",
+   "file": "m233/mutant.antt",
+   "check_module": "M233",
+   "replaces": "m003",
+   "form": "full copy of AxiomCoverage"
+  },
+  {
+   "id": "m234",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel (dropSel 0) es c ≡ true → AxSel s es c",
+   "edit": {
+    "old": "judgeSel s es c ≡ true →",
+    "new": "judgeSel (dropSel 0) es c ≡ true →"
+   },
+   "why_wrong": "the checker without SC per location does not give AxSel s when s keeps it (a cyclic po-loc candidate)",
+   "file": "m234/mutant.antt",
+   "check_module": "M234",
+   "replaces": "m004",
+   "form": "full copy of AxiomCoverage"
+  },
+  {
+   "id": "m235",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel allOn es c ≡ true",
+   "edit": {
+    "old": "→ judgeSel s es c ≡ true",
+    "new": "→ judgeSel allOn es c ≡ true"
+   },
+   "why_wrong": "AxSel of a subset does not make the full checker pass",
+   "file": "m235/mutant.antt",
+   "check_module": "M235",
+   "replaces": "m005",
+   "form": "full copy of AxiomCoverage"
+  },
+  {
+   "id": "m236",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel (dropSel 3) es c → judgeSel s es c ≡ true",
+   "edit": {
+    "old": "AxSel s es c →",
+    "new": "AxSel (dropSel 3) es c →"
+   },
+   "why_wrong": "four axioms without Coherence do not make every checker pass",
+   "file": "m236/mutant.antt",
+   "check_module": "M236",
+   "replaces": "m006",
+   "form": "full copy of AxiomCoverage"
+  }
+ ]
+}

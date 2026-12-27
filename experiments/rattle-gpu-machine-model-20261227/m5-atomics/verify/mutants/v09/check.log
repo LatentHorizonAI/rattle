@@ -1,0 +1,75 @@
+[theorem] rc=1 elapsed=315.957s
+
+error: `gpu_mm_atomics_max` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v09/atomics.rt:35:1
+   |
+35 | pub extern "C" fn gpu_mm_atomics_max(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+      if-old-v : { value : ℕ; branch :
+      | inl way
+        if-old-v : { is : args.old < args.v; }
+        value-is : if-old-v.value ≡ args.v
+      | inr way
+        if-old-v : { is : args.v ≤ args.old; }
+        value-is : if-old-v.value ≡ args.old
+      }
+      ranges-if-old-v : { value : if-old-v.value < (2 ^ 32); }
+    goal returns-clause-exact, line 39 : ⟦result ≡ max_new old v⟧ where old = args.old, v = args.v, result = if-old-v.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_max-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.v known.if-old-v.value`
+      -- at `Prim.Native.Nat.min known.args.old known.args.v` = `0`, `known.args.v` = `1`, `known.args.old` = `0`, `known.if-old-v.value` = `1`
+    goal returns-clause-model, line 39 : ⟦result ≡ atom_new (amax v) old⟧ where old = args.old, v = args.v, result = if-old-v.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_max-ensures-model {𝓁} record {} known.this-call known.args.old known.args.v known.if-old-v.value`
+      -- at `Prim.Native.Nat.min known.args.old known.args.v` = `0`, `known.args.v` = `1`, `known.args.old` = `0`, `known.if-old-v.value` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_max-returns-clause-exact-goal
+      pub gpu_mm_atomics_max-returns-clause-exact {𝓁} : gpu_mm_atomics_max-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_max-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+----- theorem.stderr -----
+error: `gpu_mm_atomics_max` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v09/atomics.rt:35:1
+   |
+35 | pub extern "C" fn gpu_mm_atomics_max(old: u32, v: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; v : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); v : args.v < (2 ^ 32); }
+      if-old-v : { value : ℕ; branch :
+      | inl way
+        if-old-v : { is : args.old < args.v; }
+        value-is : if-old-v.value ≡ args.v
+      | inr way
+        if-old-v : { is : args.v ≤ args.old; }
+        value-is : if-old-v.value ≡ args.old
+      }
+      ranges-if-old-v : { value : if-old-v.value < (2 ^ 32); }
+    goal returns-clause-exact, line 39 : ⟦result ≡ max_new old v⟧ where old = args.old, v = args.v, result = if-old-v.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_max-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.v known.if-old-v.value`
+      -- at `Prim.Native.Nat.min known.args.old known.args.v` = `0`, `known.args.v` = `1`, `known.args.old` = `0`, `known.if-old-v.value` = `1`
+    goal returns-clause-model, line 39 : ⟦result ≡ atom_new (amax v) old⟧ where old = args.old, v = args.v, result = if-old-v.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_max-ensures-model {𝓁} record {} known.this-call known.args.old known.args.v known.if-old-v.value`
+      -- at `Prim.Native.Nat.min known.args.old known.args.v` = `0`, `known.args.v` = `1`, `known.args.old` = `0`, `known.if-old-v.value` = `1`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_max-returns-clause-exact-goal
+      pub gpu_mm_atomics_max-returns-clause-exact {𝓁} : gpu_mm_atomics_max-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_max-returns-clause-exact known = grind_qf
+
+found 1 error

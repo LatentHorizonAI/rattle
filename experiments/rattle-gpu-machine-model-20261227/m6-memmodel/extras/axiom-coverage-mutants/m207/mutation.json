@@ -1,0 +1,14 @@
+{
+ "id": "m207",
+ "module": "ScplSubsumed",
+ "theorem": "co-anc",
+ "original_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+ "mutated_statement": "pub co-anc : (es : List Ev) (c : List (ℕ × ℕ)) (x y u v : ℕ) → ancC es c x ≡ u → ancC es c y ≡ v → mget (coM es c) u v ≡ true → mget (coM es c) (ancC es c y) (ancC es c x) ≡ true",
+ "edit": {
+  "old": "→ mget (coM es c) (ancC es c x) (ancC es c y) ≡ true",
+  "new": "→ mget (coM es c) (ancC es c y) (ancC es c x) ≡ true"
+ },
+ "why_wrong": "co is not symmetric",
+ "file": "m207/mutant.antt",
+ "check_module": "M207"
+}

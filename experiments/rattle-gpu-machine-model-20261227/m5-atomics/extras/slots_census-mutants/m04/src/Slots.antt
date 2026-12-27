@@ -1,0 +1,98 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Review fix for m5-atomics (2026-12-27): when do atom.add offsets give disjoint slots?
+-- Thread t of a schedule s runs atom.add (v t) on one word that starts at init. The k-th executed atomic
+-- returns r_k = (init + sum of v over the first k threads) % 2^32 (add_returns_prefix_sum, GpuAtomics.antt),
+-- and a kernel that uses r_k as an offset owns the slot [r_k, r_k + v (s_k)).
+-- add_slots_disjoint: if init + (sum of v over s) <= 2^32, no address lies in two different slots.
+-- add_slots_bound_needed / add_slots_overlap_on_wrap: without that bound slots can overlap; init 0 with
+-- increments 2^31, 2^31, 1 (one past the bound) returns 0, 2^31, 0, and address 0 is in the first and third slot.
+-- The theory is imported unchanged: src/GpuAtomics.antt is a byte copy of ../../GpuAtomics.antt.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Bool use eqb
+from native.List use length, take, get_elem?
+from std.Bool use cond
+from std.List use List, [], ◌∷◌, map
+from std.Logic use inl, inr, ◌⊎◌
+from std.Option use some, none-ne-some, some-injective
+from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌
+from gpumodel.GpuAtomics use aadd, returned, sum, add_returns_prefix_sum
+
+-- A position that holds a thread id is in range.
+pub lt_of_get_elem : (s : List ℕ) (k t : ℕ) → get_elem? s k ≡ some t → k < length s
+lt_of_get_elem [] k t e = absurd (none-ne-some t e)
+lt_of_get_elem (x ∷ xs) zero t e = omega
+lt_of_get_elem (x ∷ xs) (suc k) t e = omega (lt_of_get_elem xs k t e)
+
+-- The prefix of length k + 1 adds the increment of the thread at position k.
+pub sum_take_suc : (v : ℕ → ℕ) (s : List ℕ) (k t : ℕ) → t ≡ t
+    → sum (map v (take (suc k) s)) ≡ sum (map v (take k s)) + v t
+sum_take_suc v [] k t e = absurd (none-ne-some t e)
+sum_take_suc v (x ∷ xs) zero t e =
+  let p : x ≡ t = some-injective x t e in
+  omega (ap v p)
+sum_take_suc v (x ∷ xs) (suc k) t e = omega (sum_take_suc v xs k t e)
+
+-- Prefix sums grow with the prefix, and stay below the whole sum.
+pub sum_take_mono : (v : ℕ → ℕ) (s : List ℕ) (j k : ℕ) → j ≤ k
+    → sum (map v (take j s)) ≤ sum (map v (take k s))
+sum_take_mono v s zero k h = omega
+sum_take_mono v [] (suc j) k h = omega
+sum_take_mono v (x ∷ xs) (suc j) zero h = absurd omega
+sum_take_mono v (x ∷ xs) (suc j) (suc k) h = omega (sum_take_mono v xs j k omega)
+
+pub sum_take_le : (v : ℕ → ℕ) (s : List ℕ) (k : ℕ) → sum (map v (take k s)) ≤ sum (map v s)
+sum_take_le v s zero = omega
+sum_take_le v [] (suc k) = omega
+sum_take_le v (x ∷ xs) (suc k) = omega (sum_take_le v xs k)
+
+-- Disjoint slots: positions j < k of the schedule hold threads tj and tk, which got back rj and rk.
+-- If init + (sum of v over s) <= 2^32, no address a lies in both [rj, rj + v tj) and [rk, rk + v tk).
+pub add_slots_disjoint : (v : ℕ → ℕ) (init : ℕ) (s : List ℕ) (j k tj tk rj rk : ℕ)
+    → init + sum (map v s) ≤ 4294967296
+    → j < k
+    → get_elem? s j ≡ some tj
+    → get_elem? s k ≡ some tk
+    → get_elem? (returned (λ t. aadd (v t)) init s) j ≡ some rj
+    → get_elem? (returned (λ t. aadd (v t)) init s) k ≡ some rk
+    → (a : ℕ) → ¬ ((rj ≤ a) × (a < rj + v tj) × (rk ≤ a) × (a < rk + v tk))
+add_slots_disjoint v init s j k tj tk rj rk hb hjk ej ek erj erk a w =
+  let f1 : sum (map v (take (suc j) s)) ≡ sum (map v (take j s)) + v tj = sum_take_suc v s j tj ej in
+  let f2 : sum (map v (take (suc j) s)) ≤ sum (map v (take k s)) = sum_take_mono v s (suc j) k hjk in
+  let f3 : sum (map v (take (suc k) s)) ≡ sum (map v (take k s)) + v tk = sum_take_suc v s k tk ek in
+  let f4 : sum (map v (take (suc k) s)) ≤ sum (map v s) = sum_take_le v s (suc k) in
+  let hk : k < length s = lt_of_get_elem s k tk ek in
+  let a1 : rj ≤ a = w.0 in
+  let a2 : a < rj + v tj = w.1 in
+  let a3 : rk ≤ a = w.2 in
+  let a4 : a < rk + v tk = w.3 in
+  let cases : (init < 4294967296) ⊎ (4294967296 ≤ init) = omega in
+  elim cases
+    [ inl hi ↦
+        let pj : get_elem? (returned (λ t. aadd (v t)) init s) j ≡ some ((init + sum (map v (take j s))) % 4294967296)
+               = add_returns_prefix_sum v init s j hi omega in
+        let pk : get_elem? (returned (λ t. aadd (v t)) init s) k ≡ some ((init + sum (map v (take k s))) % 4294967296)
+               = add_returns_prefix_sum v init s k hi hk in
+        let qj : rj ≡ (init + sum (map v (take j s))) % 4294967296 = some-injective _ _ (sym erj ∙ pj) in
+        let qk : rk ≡ (init + sum (map v (take k s))) % 4294967296 = some-injective _ _ (sym erk ∙ pk) in
+        omega
+    | inr hge ↦ omega ]
+
+-- The bound is needed: one past it, slots overlap.
+abbrev pub wrap_v : ℕ → ℕ
+wrap_v t = cond (eqb t 2) 1 2147483648
+
+pub add_slots_overlap_on_wrap :
+    (returned (λ t. aadd (wrap_v t)) 0 (0 ∷ 1 ∷ 2 ∷ []) ≡ 0 ∷ 2147483648 ∷ 0 ∷ [])
+    × (0 + sum (map wrap_v (0 ∷ 1 ∷ 2 ∷ [])) ≡ 4294967297)
+add_slots_overlap_on_wrap = (refl, refl)
+
+pub add_slots_bound_needed :
+    ¬ ((v : ℕ → ℕ) (init : ℕ) (s : List ℕ) (j k tj tk rj rk : ℕ)
+        → j < k
+        → get_elem? s j ≡ some tj
+        → get_elem? s k ≡ some tk
+        → get_elem? (returned (λ t. aadd (v t)) init s) j ≡ some rj
+        → get_elem? (returned (λ t. aadd (v t)) init s) k ≡ some rk
+        → (a : ℕ) → ¬ ((rj ≤ a) × (a < rj + v tj) × (rk ≤ a) × (a < rk + v tk)))
+add_slots_bound_needed h =
+    h wrap_v 0 (0 ∷ 1 ∷ 2 ∷ []) 0 2 0 2 0 0 omega refl refl refl refl 0 (omega, omega, omega, omega)

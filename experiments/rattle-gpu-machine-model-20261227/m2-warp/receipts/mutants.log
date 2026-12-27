@@ -1,0 +1,16 @@
+m01 REJECTED 1 src/Lib.antt:215:14: TypeMismatch: in `cf_down_ok`: as printed, the two types differ only where one has `true` (expected), right after `… 6 (λ k. all_below 32 (
+m02 REJECTED 1 src/Lib.antt:130:13: TypeMismatch: in `seg_up_ok`: expected type `false ≡ true`, but this has type `false ≡ false`
+m03 REJECTED 1 src/Lib.antt:479:15: TypeMismatch: in `xor_coef_ok`: as printed, the two types differ only where one has `true` (expected), right after `all_below 32 (λ l. all_
+m04 REJECTED 1 src/Lib.antt:586:14: TypeMismatch: in `ks_coef_ok`: expected type `false ≡ true`, but this has type `false ≡ false`
+m05 REJECTED 1 src/Lib.antt:143:15: TypeMismatch: in `seg_bfly_ok`: expected type `false ≡ true`, but this has type `false ≡ false`
+m06 REJECTED 1 src/Lib.antt:790:3: TypeMismatch: in `vote_all_ballot`: as printed, the two types first differ where one has `vote_all a p` (expected), at the start, and the ot
+m07 REJECTED 1 src/Lib.antt:232:13: TypeMismatch: in `cf_idx_ok`: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (λ k. all_bel
+m08 REJECTED 1 src/Lib.antt:688:20: TypeMismatch: in `ballot_bit`: as printed, the two types first differ where one has `ballot` (expected), right after `test_bit (`, and the 
+m09 REJECTED 1 src/Lib.antt:130:13: TypeMismatch: in `seg_up_ok`: expected type `false ≡ true`, but this has type `false ≡ false`
+m10 REJECTED 1 error: as printed, the two types first differ where one has `bit_or known.raw_j_fn-j.result 16` (expected), at the start, and the other has `cond true (bit_or k
+m11 REJECTED 1 error: expected type `known.seg.result ≡ known.args.c / 256 % 32`, but this has type `Equal {𝓁} ℕ known.seg.result (known.args.c / 512 % 32)`
+m12 REJECTED 1 error: as printed, the two types differ only where one has `known.args.active` (expected), right after `bit_and known.args.active known.args.pred ≡`, and the ot
+m13 REJECTED 1 error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.loop-i.i` = 31, `known.loop-i.count` = 0, `popc_upt
+c01 ACCEPTED (expected, control) 0 
+{"total": 13, "rejected": 13, "controls_accepted": 1}
+EXIT=0

@@ -1,0 +1,15 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/antt-shared/cache
+src/Lib.antt:513:47: TypeMismatch: in `stride_trips_spec`: expected type `suc j * p ≤ n - g + p - 1`, but this has type `suc j * p ≤ n - g + p`
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:514:56: TypeMismatch: in `stride_trips_spec`: expected type `j < stride_trips n p g`, but this has type `suc j ≤ (n - g + p - 1) / p`
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+src/Lib.antt:521:3: TypeMismatch: in `stride_trips_none`: expected type `stride_trips n p g ≡ 0`, but this has type `(n - g + p - 1) / p ≡ 0`
+  computed as far as they go, the two types are `Path ℕ ((n - g + p) / p) 0` (expected) and `Path ℕ ((n - g + p - 1) / p) 0` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+    more (`native.Nat` and the modules beside it)
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 98 declaration(s) admitted, 2 rejected, 0 with holes; 94 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 98 declaration(s) admitted, 2 not, with 23 module(s) of its dependencies (23 loaded from the cache (elaboration taken from it)); 2855 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 94 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 9 of the unchanged module(s) not opened: this run's kernel saw none of their 456 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 4 kernel item(s) of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 98 declaration(s) admitted, 2 not, in 0.35 s

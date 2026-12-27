@@ -1,0 +1,14 @@
+{
+ "id": "m007",
+ "module": "AxiomCoverage",
+ "theorem": "verdictSel-complete",
+ "original_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel s p o k ≡ true",
+ "mutated_statement": "pub verdictSel-complete : (s : Sel) (p : List (List Ins)) (o : List Obs) (k : ℕ) → AllowedSel s p o k → verdictSel allOn p o k ≡ true",
+ "edit": {
+  "old": "→ verdictSel s p o k ≡ true",
+  "new": "→ verdictSel allOn p o k ≡ true"
+ },
+ "why_wrong": "allowed by a subset is not allowed by all axioms (S+rel+acq code 3)",
+ "file": "m007/mutant.antt",
+ "check_module": "M007"
+}

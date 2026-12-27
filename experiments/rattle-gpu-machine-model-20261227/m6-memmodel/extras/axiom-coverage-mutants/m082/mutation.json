@@ -1,0 +1,14 @@
+{
+ "id": "m082",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-no-coherence-allows",
+ "original_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 3) pRfsc oRfsc 3",
+ "mutated_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 4) pRfsc oRfsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pRfsc oRfsc 3",
+  "new": "AllowedSel (dropSel 4) pRfsc oRfsc 3"
+ },
+ "why_wrong": "dropping Fence-SC keeps code 3 forbidden",
+ "file": "m082/mutant.antt",
+ "check_module": "M082"
+}

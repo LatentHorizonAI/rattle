@@ -1,0 +1,1075 @@
+{
+ "cases": [
+  {
+   "detail": {
+    "interp": 0,
+    "ref": 0
+   },
+   "name": "shfl: silicon_ref == check_results.ref_shfl == ptx_interp.shfl_rule over the full domain (4194304)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "disagreements": 0,
+    "so_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb"
+   },
+   "name": "shfl: m2 gpu_mm_warp_shfl_src == reference over the full domain (4194304)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": null,
+   "name": "shfl: CUDA-documented cases (__shfl_down/up/xor/idx with width 32/16/8)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "bad": 0
+   },
+   "name": "ballot: m2 gpu_mm_warp_ballot(active, pred) == active & pred (20000 random)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "bad": 0
+   },
+   "name": "atomics: m5 add/max/min/cas == mod-2^32 reference (20000 random)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "bad": 0
+   },
+   "name": "grid: m1 thread_linear/lane/warp == reference (20000 random)",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "m6_present": true,
+    "tests": 15
+   },
+   "name": "litmus: weak codes not SC-reachable; m6 allows every SC outcome and matches the catalogue verdicts",
+   "ok": true,
+   "stage": "A"
+  },
+  {
+   "detail": {
+    "rc": 0,
+    "tail": [
+     "[m7] T5   completed                1.9s ",
+     "[m7] GPU phase finished in 8.8 s; results in /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/selftest_runs/20261227T041116Z/20261227T041149Z_interp_GETH_123214",
+     "[m7] transfer /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/selftest_runs/20261227T041116Z/20261227T041149Z_interp_GETH_123214/transfer.tar.xz  16884 bytes  sha256 34b8f07e28f5fa457b7c95b498447056a2ba0ba141dcdb786d0fb6a7d50b5292  (77 arrays, codec residual 3316 nonzero bytes, 0.9 s)",
+     "[m7] all requested tests completed: True"
+    ]
+   },
+   "name": "run_gpu.py --backend interp --profile mini: all tests completed (10 s)",
+   "ok": true,
+   "stage": "B"
+  },
+  {
+   "detail": {
+    "tests": {
+     "T1": "PASS",
+     "T2": "PASS",
+     "T3": "PASS",
+     "T4": "PASS",
+     "T5": "PASS",
+     "T6": "PASS",
+     "T7": "PASS"
+    },
+    "verdict": "PASS",
+    "warnings": [
+     [
+      "provenance",
+      "results come from real silicon (backend cuda)"
+     ]
+    ]
+   },
+   "name": "check_results.py on the interpreter run: verdict PASS (interp data, NOT silicon)",
+   "ok": true,
+   "stage": "B"
+  },
+  {
+   "detail": {
+    "arrays": 122,
+    "codec_residual_nonzero_bytes": 437943,
+    "transfer_bytes": 95872
+   },
+   "name": "synthetic correct full-profile result set built through run_gpu.pack() (53 s)",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "oracles_not_checked": [
+     "m5 .s32 atom.max/min vs the oracle"
+    ],
+    "tests": {
+     "T1": "PASS",
+     "T2": "PASS",
+     "T3": "PASS",
+     "T4": "PASS",
+     "T5": "PASS",
+     "T6": "PASS",
+     "T7": "PASS"
+    },
+    "warnings": [
+     [
+      "provenance",
+      "results come from real silicon (backend cuda)"
+     ]
+    ]
+   },
+   "name": "check_results on correct synthetic data: verdict PASS (43 s)",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "observed_allowed_weak": [
+     [
+      "MP",
+      90
+     ],
+     [
+      "SB",
+      84
+     ],
+     [
+      "SB+F.ar",
+      90
+     ],
+     [
+      "LB",
+      87
+     ],
+     [
+      "2+2W",
+      83
+     ],
+     [
+      "IRIW",
+      83
+     ],
+     [
+      "WRC",
+      91
+     ]
+    ]
+   },
+   "name": "allowed weak litmus outcomes that were observed are reported and accepted",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T1 observed (source lane, predicate) == SHFL_SPEC reference for every lane (4210688 lanes)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C01 T1 idx: one lane received the value of the wrong source lane -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T1 observed (source lane, predicate) == SHFL_SPEC reference for every lane (4210688 lanes)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C02 T1 down: one predicate bit wrong -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T1 observed (source lane, predicate) == SHFL_SPEC reference for every lane (4210688 lanes)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C03 T1 up: a lane received a value from another warp -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T1.bfly configuration (b,c per lane) regenerates to the sha256 recorded at launch"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C04 T1 bfly: launch configuration differs from the regenerated one -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 ballot/any/all/uni/match.any/match.all/laneid/path == reference for every lane (65536 l"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C05 T2 ballot: one bit flipped -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 ballot/any/all/uni/match.any/match.all/laneid/path == reference for every lane (65536 l"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C06 T2 vote.all flag wrong for one lane -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 ballot/any/all/uni/match.any/match.all/laneid/path == reference for every lane (65536 l"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C07 T2 match.any mask wrong -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 activemask contains own lane and only participating lanes"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C08 T2 activemask contains a lane outside the participating set -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 activemask == full participating set (SIMT-stack expectation)"
+    ],
+    "test_status": "WARN",
+    "verdict": "PASS"
+   },
+   "name": "C09 T2 activemask a proper subset containing self (allowed by PTX): WARN only -> PASS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T2 ballot/any/all/uni/match.any/match.all/laneid/path == reference for every lane (65536 l"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C10 T2 an exited lane wrote a vote record -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T3 prodcons bar.arrive/bar.sync named barriers 1,2 (count 256) launch 0: every thread saw "
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C11 T3 a consumer saw a value the producers had not written (device mismatch counter) -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T3 t3_scan identical on every one of 3 launches"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C12 T3 race-free scan differs between launches -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T3 two named barriers 3,4 with thread count 128 launch 2: every thread saw every value it "
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C13 T3 named barrier: a thread read a stale partner value (checksum) -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 atom.add 1 by 16384 threads in 64 CTAs: final == total (launch 0)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C14 T4 atom.add: final counter one short -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 returned tickets are a permutation of 0..16383 (launch 1)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C15 T4 atom.add: two threads got the same ticket -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 atom.add returned values form one linearisation chain init -> ... -> final (launch 0)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C16 T4 atom.add returned values do not form a chain -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 atom.cas: exactly one winner per word (64 words x 256 contenders), all others see the w"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C17 T4 atom.cas: two winners on one word -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 CAS spinlock (one lane per warp): non-atomic counter == successful acquisitions, no mut"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C18 T4 spinlock: lost update of the non-atomic counter -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 CAS spinlock (all 32 lanes of each warp (ITS)): non-atomic counter == successful acquis"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C19 T4 spinlock: mutual-exclusion violation recorded -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 atom.max/min .u32/.s32 finals == reference (launch 0)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C20 T4 atom.max final wrong -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 spinlock one lane per warp: no bounded-retry timeouts (launch 0)"
+    ],
+    "test_status": "WARN",
+    "verdict": "PASS"
+   },
+   "name": "C21 T4 spinlock: one bounded-retry timeout reported (consistent counter): WARN only -> PASS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 MP+rel+acq: no observed outcome is forbidden by the model"
+    ],
+    "test_status": "FINDING",
+    "verdict": "FINDINGS"
+   },
+   "name": "C22 T5 MP+rel+acq: forbidden weak outcome (r0=1, r1=0) observed once -> FINDINGS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 CoRR: no observed outcome is forbidden by the model"
+    ],
+    "test_status": "FINDING",
+    "verdict": "FINDINGS"
+   },
+   "name": "C23 T5 CoRR: coherence violation (r0=1, r1=0) observed once -> FINDINGS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 SB: histogram covers launches x instances (128 x 3584)"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C24 T5 SB: histogram lost an instance -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 MP: every instance has well-formed registers and final values"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C25 T5 MP: impossible register value 7 -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 MP: raw records of launch 0 reproduce that launch histogram"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C26 T5 MP: raw records disagree with the reported histogram -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T6 per-lane results of 20 divergent if/while programs == per-thread interpreter (40960 thr"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C27 T6 one lane of a divergent program computed a wrong value -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T6 per-lane results of 20 divergent if/while programs == per-thread interpreter (40960 thr"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C28 T6 post-reconvergence ballot wrong for one warp -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T7 grid [3, 5, 7] block [5, 7, 3]: 11025 records, ctr ok, every slot filled exactly by the"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C29 T7 two threads wrote the same slot (duplicate record) -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T7 grid [7, 1, 3] block [1, 9, 7]: 1323 records, ctr ok, every slot filled exactly by the "
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C30 T7 one slot never written (missing thread) -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T7 grid [5, 3, 2] block [31, 1, 33]: 30690 records, ctr ok, every slot filled exactly by t"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C31 T7 laneid != linear tid % 32 -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T7 grid [3, 5, 7] block [5, 7, 3]: %smid uniform within each CTA"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C32 T7 %smid not uniform inside one CTA -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "transfer integrity: every raw array decoded and matched its GPU-side sha256"
+    ],
+    "test_status": "ERROR",
+    "verdict": "INCOMPLETE_OR_INTEGRITY_ERROR"
+   },
+   "name": "C33 transfer damaged in transit (decoded bytes no longer match the GPU-side sha256) -> INCOMPLETE_OR_INTEGRITY_ERROR",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T4 completed on the device"
+    ],
+    "test_status": "ERROR",
+    "verdict": "INCOMPLETE_OR_INTEGRITY_ERROR"
+   },
+   "name": "C34 a test did not complete on the device (timeout) -> INCOMPLETE_OR_INTEGRITY_ERROR",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "PTX regenerated from this kernels.py == PTX that was JIT-compiled on the device (sha256 of"
+    ],
+    "test_status": "PASS",
+    "verdict": "FAIL"
+   },
+   "name": "C35 PTX provenance: the JIT-compiled PTX differs from this kernels.py -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 MP: aggregate histogram (the one the verdicts use) == sum of the 128 per-launch histogr"
+    ],
+    "test_status": "FAIL",
+    "verdict": "FAIL"
+   },
+   "name": "C36 T5 MP: aggregate histogram != sum of the per-launch histograms, total unchanged (v1 accepted this) -> FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "T5 SB: no soft-barrier timeouts (every testing thread saw all 2 roles of its instance arri"
+    ],
+    "test_status": "WARN",
+    "verdict": "PASS"
+   },
+   "name": "C37 T5 SB: 7 soft-barrier timeouts in one launch: WARN only (v1 kept them in info) -> PASS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "flagged": [
+     "harness scripts on geth == scripts that ran (sha256)"
+    ],
+    "test_status": "PASS",
+    "verdict": "PASS"
+   },
+   "name": "C38 provenance: the run used a checker that is neither this one nor a preserved check_results_v1.py: WARN only -> PASS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "oracle_statuses": [
+     "NOT_CHECKED"
+    ],
+    "verdict": "PASS"
+   },
+   "name": "missing oracles are reported NOT_CHECKED (never PASS); reference checks still decide",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": [
+    "FAIL",
+    "FAIL"
+   ],
+   "name": "an oracle that disagrees with silicon and reference (fake m2 ballot) makes T2 FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "findings": [
+     {
+      "by": "m6 oracle",
+      "observed_forbidden_codes": {
+       "1": 90
+      },
+      "test": "MP"
+     }
+    ],
+    "verdict": "FAIL+FINDINGS"
+   },
+   "name": "a model that forbids an observed outcome (fake m6: MP weak forbidden, contradicting the catalogue) yields FAIL+FINDINGS",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "binding": [
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS",
+     "PASS"
+    ],
+    "cas": [
+     [
+      "PASS",
+      {
+       "first": null,
+       "launches": 3,
+       "oracle_calls": 49536,
+       "words": 192,
+       "words_disagreeing": 0
+      }
+     ]
+    ],
+    "s32": [
+     [
+      "NOT_CHECKED",
+      {
+       "optional_symbols": {
+        "gpu_mm_atomics_max_s32": "absent",
+        "gpu_mm_atomics_min_s32": "absent"
+       },
+       "reason": "the loaded m5 oracle exports no .s32 max/min: m5 models the .u32 forms only (m5-atomics/README.md); the .s32 finals and returned old values are checked against the independent reference only"
+      }
+     ]
+    ],
+    "t5_hist_rows": 15,
+    "t5_spin_rows": 15
+   },
+   "name": "v2 rows on correct data: 15 T5 aggregate==sum(per_launch) PASS, 15 soft-barrier PASS, the m5 CAS oracle row PASS, the .s32 row NOT_CHECKED, 8 oracle-binding rows",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "cas_row": {
+     "first": {
+      "final": 9281,
+      "launch": 0,
+      "oracle_final": 16321,
+      "winner": 9280,
+      "word": 0
+     },
+     "launches": 3,
+     "oracle_calls": 49536,
+     "words": 192,
+     "words_disagreeing": 192
+    },
+    "verdict": "FAIL"
+   },
+   "name": "a wrong m5 CAS oracle (ignores the compare value) gives a FAIL row -> T4 FAIL",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "error_rows": [
+     "m5 gpu_mm_atomics_cas vs the observed CAS words",
+     "oracle m5_atomics: exports every required symbol (gpu_mm_atomics_add, gpu_mm_atomics_cas, gpu_mm_atomics_max, gpu_mm_atomics_min)"
+    ],
+    "verdict": "INCOMPLETE_OR_INTEGRITY_ERROR"
+   },
+   "name": "a required symbol missing from a LOADED oracle (m5 cas removed) is an ERROR in T4 and in provenance -> INCOMPLETE_OR_INTEGRITY_ERROR (v1 stayed silent)",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": [
+    [
+     "correct .s32",
+     "PASS",
+     [
+      "PASS"
+     ]
+    ],
+    [
+     "unsigned max posing as .s32",
+     "FAIL",
+     [
+      "FAIL"
+     ]
+    ]
+   ],
+   "name": "an oracle that exports .s32 max/min is compared with the .s32 reference: a correct one PASSes, an unsigned max posing as .s32 FAILs",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "binding": {
+     "m1_grid": "NOT_CHECKED",
+     "m2_warp": "NOT_CHECKED",
+     "m5_atomics": "ERROR",
+     "m6_memmodel": "NOT_CHECKED"
+    },
+    "m5_binding": [
+     "ERROR"
+    ],
+    "others": [
+     "NOT_CHECKED"
+    ],
+    "verdict": "INCOMPLETE_OR_INTEGRITY_ERROR"
+   },
+   "name": "oracle binding: a loaded m5 .so with a wrong library_sha256 in its build receipt is an ERROR -> INCOMPLETE_OR_INTEGRITY_ERROR (v1 never compared); the oracles absent from that root are NOT_CHECKED",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "binding": {
+     "m1_grid": "NOT_CHECKED",
+     "m2_warp": "NOT_CHECKED",
+     "m5_atomics": "ERROR",
+     "m6_memmodel": "NOT_CHECKED"
+    },
+    "m5_binding": [
+     "ERROR"
+    ],
+    "others": [
+     "NOT_CHECKED"
+    ],
+    "verdict": "INCOMPLETE_OR_INTEGRITY_ERROR"
+   },
+   "name": "oracle binding: a loaded m5 .so with no build receipt is an ERROR -> INCOMPLETE_OR_INTEGRITY_ERROR (v1 never compared); the oracles absent from that root are NOT_CHECKED",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": {
+    "detail": {
+     "differences": {},
+     "superseded_checker": {
+      "check_results.py": {
+       "geth_now": "18f32a12d470689f21a47fa49b3be9aba896b11264bd702b89590d9a83bdafcb",
+       "run": "c916fab20cc58d2ded627d113316bbf1c79298dfc9de3750e57ce444e3e812a2",
+       "run_copy_preserved_as": "check_results_v1.py"
+      }
+     }
+    },
+    "row": "PASS"
+   },
+   "name": "provenance: a run made with check_results v1 (preserved byte-identical as check_results_v1.py) is accepted and recorded as superseded",
+   "ok": true,
+   "stage": "C"
+  },
+  {
+   "detail": null,
+   "name": "compile stub libcuda (gcc)",
+   "ok": true,
+   "stage": "D"
+  },
+  {
+   "detail": [
+    "[m7] INFO completed                0.3s ",
+    "[m7] T7   completed                0.3s ",
+    "[m7] T1   completed                0.3s ",
+    "[m7] GPU phase finished in 0.8 s; results in /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/selftest_runs/20261227T041116Z/20261227T041701Z_cuda_GETH_075c3a",
+    "[m7] transfer /mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/selftest_runs/20261227T041116Z/20261227T041701Z_cuda_GETH_075c3a/transfer.tar.xz  10648 bytes  sha256 dd9fca434e08e4d8c3ba468d1cd31432e42402aa8e07c5b0f62bb866b7759a64  (18 arrays, codec residual 32740 nonzero bytes, 0.2 s)",
+    "[m7] all requested tests completed: True"
+   ],
+   "name": "run_gpu.py --backend cuda against the stub: INFO/smoke, T7 and T1 complete through ctypes",
+   "ok": true,
+   "stage": "D"
+  },
+  {
+   "detail": {
+    "recorded": [
+     [
+      "t1_shfl_up",
+      [
+       23,
+       1,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       2768240640,
+       46
+      ]
+     ],
+     [
+      "t1_shfl_down",
+      [
+       23,
+       1,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       2770337792,
+       46
+      ]
+     ]
+    ],
+    "stub_saw": [
+     [
+      "t1_shfl_up",
+      [
+       23,
+       1,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       2768240640,
+       46
+      ]
+     ],
+     [
+      "t1_shfl_down",
+      [
+       23,
+       1,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       2770337792,
+       46
+      ]
+     ]
+    ]
+   },
+   "name": "kernel parameters marshalled by ctypes == launch records (stub log of the u32 args, grids, blocks)",
+   "ok": true,
+   "stage": "D"
+  },
+  {
+   "detail": {
+    "jit": {
+     "error_log": "",
+     "host_ms": 0.027894973754882812,
+     "info_log": "stub JIT: 1467 bytes of PTX accepted",
+     "wall_ms": 1.25
+    }
+   },
+   "name": "JIT log buffers / wall time / device attributes read back through ctypes",
+   "ok": true,
+   "stage": "D"
+  },
+  {
+   "detail": {
+    "T1": "FAIL",
+    "T7": "PASS"
+   },
+   "name": "checker: T7 (emulated by the stub) PASS, T1 (kernel not executed by the stub) FAIL -> verdict FAIL",
+   "ok": true,
+   "stage": "D"
+  }
+ ],
+ "checker_version": "m7-check-2",
+ "files_sha256": {
+  "check_results.py": "18f32a12d470689f21a47fa49b3be9aba896b11264bd702b89590d9a83bdafcb",
+  "kernels.py": "8d47cabcc898f24b0c72391d154d1a96d2a2302841db2756f1b89e0f729a67b7",
+  "litmus_catalogue.json": "8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3",
+  "ptx_interp.py": "98173a67734cf8c1e03e9e26603e4d4574799d25a5411a3f5d6e73a81a6eefcc",
+  "run_gpu.py": "28716650c1d04983aa9e2027366f015dd63546e8b9c4004c179c645d2e206bf6",
+  "selftest.py": "21f491f4a20932af83f72a3dc8331ddccaeb09d08ffdcee977775883292a60a7",
+  "silicon_ref.py": "53bbaf8096f88e204de0461c96739f016b411f6e1a0a37023a1182e2849ee44a",
+  "stub/libcuda_stub.c": "518b4610686df6bd5a22978ef7d8a150975f93883380537ca3a863ace0668eb9"
+ },
+ "ok": true,
+ "oracles": {
+  "m1_grid": {
+   "binding": {
+    "bound": true,
+    "build_receipt": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/runs/final/build_receipt.json",
+    "library_sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+    "receipt_present": true,
+    "sha256_matches_library_sha256": true,
+    "status": "passed",
+    "unproved_option_used": false
+   },
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_grid",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "missing_required_symbols": [],
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/runs/final/gpu_mm_grid_proved.so",
+   "sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+   "symbols": {
+    "gpu_mm_grid_lane": "present",
+    "gpu_mm_grid_thread_linear": "present",
+    "gpu_mm_grid_warp": "present"
+   }
+  },
+  "m2_warp": {
+   "binding": {
+    "bound": true,
+    "build_receipt": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/runs/final/build_receipt.json",
+    "library_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+    "receipt_present": true,
+    "sha256_matches_library_sha256": true,
+    "status": "passed",
+    "unproved_option_used": false
+   },
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_warp",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "missing_required_symbols": [],
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/runs/final/gpu_mm_warp_proved.so",
+   "sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+   "symbols": {
+    "gpu_mm_warp_ballot": "present",
+    "gpu_mm_warp_shfl_src": "present"
+   }
+  },
+  "m5_atomics": {
+   "binding": {
+    "bound": true,
+    "build_receipt": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/runs/final/build_receipt.json",
+    "library_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+    "receipt_present": true,
+    "sha256_matches_library_sha256": true,
+    "status": "passed",
+    "unproved_option_used": false
+   },
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_atomics",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "missing_required_symbols": [],
+   "optional_symbols": {
+    "gpu_mm_atomics_max_s32": "absent",
+    "gpu_mm_atomics_min_s32": "absent"
+   },
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/runs/final/gpu_mm_atomics_proved.so",
+   "sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+   "symbols": {
+    "gpu_mm_atomics_add": "present",
+    "gpu_mm_atomics_cas": "present",
+    "gpu_mm_atomics_max": "present",
+    "gpu_mm_atomics_min": "present"
+   }
+  },
+  "m6_memmodel": {
+   "binding": {
+    "bound": true,
+    "build_receipt": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/runs/final/build_receipt.json",
+    "library_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+    "receipt_present": true,
+    "sha256_matches_library_sha256": true,
+    "status": "passed",
+    "unproved_option_used": false
+   },
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_memmodel",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "missing_required_symbols": [],
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/runs/final/gpu_mm_memmodel_proved.so",
+   "sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+   "symbols": {
+    "gpu_mm_memmodel_allowed": "present"
+   }
+  }
+ },
+ "preserved_v1_sha256": {
+  "check_results_v1.py": "c916fab20cc58d2ded627d113316bbf1c79298dfc9de3750e57ce444e3e812a2",
+  "selftest_v1.py": "c3ef8f4ea6dc7dbf3a6acf53ede956d6b5f3278d0733db68ff4ad847c6a624aa"
+ },
+ "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+ "root": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/selftest_runs/20261227T041116Z",
+ "schema": "cc-gpu-machine-model.silicon.v1.selftest",
+ "shared_catalogue_sha256": "8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3",
+ "skipped_stages": [],
+ "stage_seconds": {
+  "A": 32.1,
+  "B": 10.7,
+  "C": 301.8,
+  "D": 1.8
+ },
+ "total_seconds": 346.4,
+ "utc": "20261227T041116Z"
+}

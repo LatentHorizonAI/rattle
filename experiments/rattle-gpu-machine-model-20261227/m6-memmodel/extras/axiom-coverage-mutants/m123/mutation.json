@@ -1,0 +1,14 @@
+{
+ "id": "m123",
+ "module": "ScplSubsumed",
+ "theorem": "sl-sym",
+ "original_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → sameLoc es y x ≡ true",
+ "mutated_statement": "pub sl-sym : (es : List Ev) (x y : ℕ) → sameLoc es x y ≡ true → sameLoc es y x ≡ false",
+ "edit": {
+  "old": "→ sameLoc es y x ≡ true",
+  "new": "→ sameLoc es y x ≡ false"
+ },
+ "why_wrong": "same location",
+ "file": "m123/mutant.antt",
+ "check_module": "M123"
+}

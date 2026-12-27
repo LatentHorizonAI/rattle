@@ -1,0 +1,14 @@
+{
+ "id": "m216",
+ "module": "ScplSubsumed",
+ "theorem": "case-ww",
+ "original_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "mutated_statement": "pub case-ww : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCoherence (rfM es c) (baseM es c) (frM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isW es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "edit": {
+  "old": "AxCoherence (rfM es c) (baseM es c) (coM es c)",
+  "new": "AxCoherence (rfM es c) (baseM es c) (frM es c)"
+ },
+ "why_wrong": "without Coherence (as in verify/mutants/w01) a W->W po-loc edge may go backwards in co",
+ "file": "m216/mutant.antt",
+ "check_module": "M216"
+}

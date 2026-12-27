@@ -1,0 +1,14 @@
+{
+ "id": "m097",
+ "module": "AxiomCoverage",
+ "theorem": "lb-acq-rel-drop-profile",
+ "original_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]",
+ "mutated_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, false, true, false, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for the decisive axiom",
+ "file": "m097/mutant.antt",
+ "check_module": "M097"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m019",
+ "module": "AxiomCoverage",
+ "theorem": "sra-weak-forbidden",
+ "original_statement": "pub sra-weak-forbidden : Allowed tSra 3 → ⊥",
+ "mutated_statement": "pub sra-weak-forbidden : Allowed tSra 2 → ⊥",
+ "edit": {
+  "old": "Allowed tSra 3 → ⊥",
+  "new": "Allowed tSra 2 → ⊥"
+ },
+ "why_wrong": "code 2 is allowed",
+ "file": "m019/mutant.antt",
+ "check_module": "M019"
+}

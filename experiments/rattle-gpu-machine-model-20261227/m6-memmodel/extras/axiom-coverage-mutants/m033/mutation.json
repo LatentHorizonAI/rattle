@@ -1,0 +1,14 @@
+{
+ "id": "m033",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-weak-verdict",
+ "original_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ false",
+ "mutated_statement": "pub w2fsc-weak-verdict : verdict tW2fsc 3 ≡ true",
+ "edit": {
+  "old": "verdict tW2fsc 3 ≡ false",
+  "new": "verdict tW2fsc 3 ≡ true"
+ },
+ "why_wrong": "the weak code is forbidden",
+ "file": "m033/mutant.antt",
+ "check_module": "M033"
+}

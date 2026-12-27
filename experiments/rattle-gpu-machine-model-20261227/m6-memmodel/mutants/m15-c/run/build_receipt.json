@@ -1,0 +1,40 @@
+{
+  "schema": "cc-gpu-machine-model.build.v1",
+  "crate": "gpu_mm_memmodel",
+  "upto": "theorem",
+  "status": "failed",
+  "started_at_unix": 1798335995.3801384,
+  "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "source": {
+    "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m15-c/memmodel.rt": "2a493ec6c589a80849899e11f2aa77e502a37627c3564a05a73052895788780d"
+  },
+  "specs": {
+    "Lib.antt": "6606c6345f8330c88edaaa6504125554e91a4d76ed42e3f3df943e799a87adc5",
+    "GpuMemoryModel.antt": "b519010522448dc9c2c303d3dfbeb6de93628773bbd2bdb89519ebad1f61ac4a"
+  },
+  "proofs": {
+    "Lib.antt": "1bf218a6362d36c4f46c6d7a69db9fd6a07f463f7ce9509c79ed5b8aed5491ab"
+  },
+  "core_inputs": {
+    "core.rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "core.rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "core.rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "core.contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183",
+    "core.theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e"
+  },
+  "profile_sha256": "abb3fa2d838ae1b247c02ed0e3d44008d77479449ef09c7969bb422a091c5801",
+  "logic_hashes_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "forbidden_token_scan": [],
+  "steps": [
+    {
+      "stage": "theorem",
+      "returncode": 1,
+      "elapsed_s": 15.986,
+      "stdout_tail": "",
+      "stderr_tail": "lue < (2 ^ 32); }\n                          value-is : if-test_id-eq10.value \u2261 if-test_id-eq11.value\n                        }\n                        ranges-if-test_id-eq10 : { value : if-test_id-eq10.value < (2 ^ 32); }\n                        value-is : if-test_id-eq9.value \u2261 if-test_id-eq10.value\n                      }\n                      ranges-if-test_id-eq9 : { value : if-test_id-eq9.value < (2 ^ 32); }\n                      value-is : if-test_id-eq8.value \u2261 if-test_id-eq9.value\n                    }\n                    ranges-if-test_id-eq8 : { value : if-test_id-eq8.value < (2 ^ 32); }\n                    value-is : if-test_id-eq7.value \u2261 if-test_id-eq8.value\n                  }\n                  ranges-if-test_id-eq7 : { value : if-test_id-eq7.value < (2 ^ 32); }\n                  value-is : if-test_id-eq6.value \u2261 if-test_id-eq7.value\n                }\n                ranges-if-test_id-eq6 : { value : if-test_id-eq6.value < (2 ^ 32); }\n                value-is : if-test_id-eq5.value \u2261 if-test_id-eq6.value\n              }\n              ranges-if-test_id-eq5 : { value : if-test_id-eq5.value < (2 ^ 32); }\n              value-is : if-test_id-eq4.value \u2261 if-test_id-eq5.value\n            }\n            ranges-if-test_id-eq4 : { value : if-test_id-eq4.value < (2 ^ 32); }\n            value-is : if-test_id-eq3.value \u2261 if-test_id-eq4.value\n          }\n          ranges-if-test_id-eq3 : { value : if-test_id-eq3.value < (2 ^ 32); }\n          value-is : if-test_id-eq2.value \u2261 if-test_id-eq3.value\n        }\n        ranges-if-test_id-eq2 : { value : if-test_id-eq2.value < (2 ^ 32); }\n        value-is : if-test_id-eq1.value \u2261 if-test_id-eq2.value\n      }\n      ranges-if-test_id-eq1 : { value : if-test_id-eq1.value < (2 ^ 32); }\n    goal returns-clause-exact, line 139 : \u27e6result \u2261 tweak test_id\u27e7 where test_id = args.test_id, result = if-test_id-eq1.value\n    if a goal is false, fix the code, its contract or an invariant\n    otherwise answer each goal in proofs/, like this:\n      from RattleGenerated.Prelude use ThisTarget\n      mod proofs \u2983this_target : ThisTarget\u2984 where\n      from Rattle.gpu_mm_memmodel.crate.needs use gpu_mm_memmodel_weak_code-returns-clause-exact-goal\n      pub gpu_mm_memmodel_weak_code-returns-clause-exact {\ud835\udcc1} : gpu_mm_memmodel_weak_code-returns-clause-exact-goal {\ud835\udcc1}\n      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.\n      gpu_mm_memmodel_weak_code-returns-clause-exact known = grind_qf\n\nfound 1 error\n"
+    }
+  ],
+  "scope": "Checks the crate's AnTT specs/proofs and Rattle contracts with this compiler build. Does not prove the compiler, the CUDA driver, ptxas, or GPU hardware.",
+  "failed_stage": "theorem",
+  "finished_at_unix": 1798336011.9581099
+}

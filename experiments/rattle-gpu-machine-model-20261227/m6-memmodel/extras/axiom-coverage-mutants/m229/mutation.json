@@ -1,0 +1,14 @@
+{
+ "id": "m229",
+ "module": "ScplSubsumed",
+ "theorem": "drop-scpl-allowed",
+ "original_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+ "mutated_statement": "pub drop-scpl-allowed : (p : List (List Ins)) (o : List Obs) (k : ℕ) → saneAll (mkT p o) ≡ true → AllowedSel (dropSel 3) p o k → Allowed (mkT p o) k",
+ "edit": {
+  "old": "AllowedSel (dropSel 0) p o k → Allowed (mkT p o) k",
+  "new": "AllowedSel (dropSel 3) p o k → Allowed (mkT p o) k"
+ },
+ "why_wrong": "dropping Coherence does change verdicts (S+rel+acq)",
+ "file": "m229/mutant.antt",
+ "check_module": "M229"
+}

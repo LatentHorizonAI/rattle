@@ -1,0 +1,14 @@
+{
+ "id": "m005",
+ "module": "AxiomCoverage",
+ "theorem": "judgeSel-complete",
+ "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+ "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel allOn es c ≡ true",
+ "edit": {
+  "old": "→ judgeSel s es c ≡ true",
+  "new": "→ judgeSel allOn es c ≡ true"
+ },
+ "why_wrong": "AxSel of a subset does not make the full checker pass",
+ "file": "m005/mutant.antt",
+ "check_module": "M005"
+}

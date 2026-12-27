@@ -1,0 +1,151 @@
+error: as printed, the two types first differ where one has `m` (expected), right after `get_elem? (rets`, and the other has `(atom_new op m)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:114:34
+    |
+114 | rets_at m (op ∷ ops) (suc k) h = rets_at (atom_new op m) ops k omega
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `atom_new op (exec m (take k ops))` (expected) and the other has `exec (atom_new op m) (take k ops)` (found)
+      expected type `get_elem? (rets m (op ∷ ops)) (suc k) ≡ some (exec m (take (suc k) (op ∷ ops)))`
+      but this has type `get_elem? (rets (atom_new op m) ops) k ≡ some (exec (atom_new op m) (take k ops))`
+      `atom_new op m` computes no further: `atom_new` matches on `op`; `rets (atom_new op m) ops` computes no further: `rets` matches on `ops`
+
+error: computed as far as they go, the two types differ only where one has `atom_new (prog t) (exec init (map prog s))` (expected) and the other has `exec (atom_new (prog t) init) (map prog s)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:145:37
+    |
+145 | final_word prog hw init (t ∷ s) h = final_word prog hw (atom_new (prog t) init) s (word_closed (prog t) init h (hw t))
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `final prog init (t ∷ s) < 4294967296`, but this has type `final prog (atom_new (prog t) init) s < 4294967296`
+
+error: as printed, the two types first differ where one has `m` (expected), right after `final prog`, and the other has `(atom_new (prog t) m)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:165:5
+    |
+165 |     final_is_fold prog hc (atom_new (prog t) m) s ∙ fold_effect_shift prog hc t m s
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `atom_new (prog t) (exec m (foldr {B = List AtomOp} (λ x' hxs. prog x' ∷ hxs) [] s))`
+      (expected) and the other has `exec (atom_new (prog t) m) (foldr {B = List AtomOp} (λ x' hxs. prog x' ∷ hxs) [] s)` (found)
+      expected type `final prog m (t ∷ s) ≡ fold_effect prog m (t ∷ s)`, but this has type `final prog (atom_new (prog t) m) s ≡ atom_new (prog t) (fold_effect prog m s)`
+
+error: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. amax (v t'))`, and the other has `(max init (v t))` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:255:35
+    |
+255 | max_final_closed v init (t ∷ s) = max_final_closed v (max init (v t)) s ∙ omega
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `final (λ t'. amax (v t')) init (t ∷ s) ≡ max init (foldr max 0 (map v (t ∷ s)))`, but this has type `final (λ t'. amax (v t')) (max init (v t)) s ≡ ?0 v t s init`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 255:35)
+
+error: as printed, the two types first differ where one has `init` (expected), right after `exec`, and the other has `((init + v) % 4294967296)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:267:35
+    |
+267 | add_list_closed init (v ∷ vs) h = add_list_closed ((init + v) % 4294967296) vs omega ∙ omega
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `exec init (map {B = AtomOp} (λ x. aadd x) (v ∷ vs)) ≡ ?0 v vs init h`
+      but this has type `exec ((init + v) % 4294967296) (map {B = AtomOp} (λ x. aadd x) vs) ≡ ((init + v) % 4294967296 + sum vs) % 4294967296`
+      here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 267:35)
+
+error: as printed, the two types first differ where one has `init` (expected), right after `final (λ t'. aadd (v t'))`, and the other has `((init + v t) % 4294967296)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:280:37
+    |
+280 | add_final_closed v init (t ∷ s) h = add_final_closed v ((init + v t) % 4294967296) s omega ∙ omega
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `final (λ t'. aadd (v t')) init (t ∷ s) ≡ ?0 v t s init h`
+      but this has type `final (λ t'. aadd (v t')) ((init + v t) % 4294967296) s ≡ ((init + v t) % 4294967296 + sum (map v s)) % 4294967296`
+      here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 280:37)
+
+error: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `((m + 1) % 4294967296)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:296:29
+    |
+296 | exec_add_ones m (suc k) h = exec_add_ones ((m + 1) % 4294967296) k omega ∙ omega
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `exec m (replicate (suc k) (aadd 1)) ≡ ?0 k m h`, but this has type `exec ((m + 1) % 4294967296) (replicate k (aadd 1)) ≡ ((m + 1) % 4294967296 + k) % 4294967296`
+      here `?0` is the implicit argument {b} of `◌∙◌` (introduced at 296:29)
+
+error: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `(cas_new m c n)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:370:33
+    |
+370 |     cas_final m c n (u ∷ s) e = cas_final (cas_new m c n) c n s (grind)
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `cond (is_eq (compare (exec m (map {B = AtomOp} (λ x. acas c n) s)) c)) n (exec m (map {B = AtomOp} (λ x. acas c n) s))`
+      (expected) and the other has `exec (cas_new m c n) (map {B = AtomOp} (λ x. acas c n) s)` (found)
+      expected type `exec m (map {B = AtomOp} (λ u'. acas c n) (u ∷ s)) ≡ n`, but this has type `exec (cas_new m c n) (map {B = AtomOp} (λ u'. acas c n) s) ≡ n`
+      (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+
+error: expected type `final (λ u'. aexch (v u')) init (u ∷ s ++ t ∷ []) ≡ v t`, but this has type `final (λ u'. aexch (v u')) (v u) (s ++ t ∷ []) ≡ v t`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:377:35
+    |
+377 | exch_last_wins v init (u ∷ s) t = exch_last_wins v (v u) s t
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (v u) (v t)` (expected) and `Path ℕ (exec (v u) (map {B = AtomOp} (λ x. aexch (v x)) (s ++ t ∷ []))) (v t)` (found)
+      `s ++ t ∷ []` computes no further: `◌++◌` matches on `s`
+
+error: as printed, the two types differ only where one has `2` (expected), right after `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡`, and the other has `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ [])`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:384:43
+    |
+384 | exch_order_dependent = (Perm.swap 1 0 [], refl, refl)
+    |                                           ^^^^
+      (found)
+      computed as far as they go, the two types are `Path ℕ 1 2` (expected) and `Path ℕ 1 1` (found)
+      expected type `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡ 2`, but this has type `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡ final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ [])`
+
+error: as printed, the two types differ only where one has `1` (expected), right after `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡`, and the other has `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:384:49
+    |
+384 | exch_order_dependent = (Perm.swap 1 0 [], refl, refl)
+    |                                                 ^^^^
+      (found)
+      `◌+◌` (of `Prim.Native.Nat`) does not unfold here: write `simp unary_clauses at h` to rewrite the type of a term `h`, or `simp unary_clauses t` to rewrite the goal for `t` to prove, with `from native.Numerals use unary_clauses`. A native operation computes only at literals. That set serves `a + suc n`. For `0 + n` and `suc a + n` put `zero-add` and `suc-add` of `native.Nat` beside it,
+        `simp (unary_clauses, zero-add, suc-add) t`, or rewrite by an equation that `omega` proves
+      expected type `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡ 1`, but this has type `final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ []) ≡ final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])`
+
+error: expected type `◌≡◌ {A = ℕ} 2 1`, but this has type `final (λ u. aexch (u + 1)) 0 (0 ∷ 1 ∷ []) ≡ final (λ u. aexch (u + 1)) 0 (1 ∷ 0 ∷ [])`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:390:29
+    |
+390 |   let e : ◌≡◌ {A = ℕ} 2 1 = h (λ u. u + 1) 0 (0 ∷ 1 ∷ []) (1 ∷ 0 ∷ []) (Perm.swap 1 0 []) in
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ 2 1` (expected) and `Path ℕ 1 2` (found)
+
+error: as printed, the two types first differ where one has `j % (b + 1)` (expected), right after `exec (`, and the other has `inc_new (j % (b + 1)) b` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:461:5
+    |
+461 |     ap (λ x. exec x (replicate k (ainc b))) (inc_step_mod j b) ∙ inc_wraps b (j + 1) k ∙ grind
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `exec (j % (b + 1)) (replicate (suc k) (ainc b)) ≡ (j + suc k) % (b + 1)`, but this has type `exec (inc_new (j % (b + 1)) b) (replicate k (ainc b)) ≡ ?0 b k j`
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 461:5)
+
+error: expected type `exec 0 (aand 0 ∷ aor 1 ∷ []) ≡ 1`, but this has type `exec 0 (aand 0 ∷ aor 1 ∷ []) ≡ exec 0 (aand 0 ∷ aor 1 ∷ [])`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:507:33
+    |
+507 | mixed_and_or_order_dependent = (refl, refl)
+    |                                 ^^^^
+      computed as far as they go, the two types are `Path ℕ 0 1` (expected) and `Path ℕ 0 0` (found)
+
+error: expected type `exec 0 (aor 1 ∷ aand 0 ∷ []) ≡ 0`, but this has type `exec 0 (aor 1 ∷ aand 0 ∷ []) ≡ exec 0 (aor 1 ∷ aand 0 ∷ [])`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:507:39
+    |
+507 | mixed_and_or_order_dependent = (refl, refl)
+    |                                       ^^^^
+
+error: as printed, the two types first differ where one has `j % (b + 1)` (expected), right after `exec (`, and the other has `dec_new (j % (b + 1)) b` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:539:3
+    |
+539 |   ap (λ x. exec x (replicate k (adec b))) (dec_step_mod j b) ∙ dec_wraps b (j + b) k ∙ ap (λ x. x % (b + 1)) e
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types differ only where one has `cond (is_eq (compare (exec (j % (b + 1)) (replicate k (adec b))) 0) || is_le (compare (suc b) (exec …[29 bytes]…dec b))))) b (exec (j % (b + 1)) (replicate k (adec b)) - 1)`
+      (expected) and the other has `exec (dec_new (j % (b + 1)) b) (replicate k (adec b))` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      expected type `exec (j % (b + 1)) (replicate (suc k) (adec b)) ≡ (j + suc k * b) % (b + 1)`, but this has type `exec (dec_new (j % (b + 1)) b) (replicate k (adec b)) ≡ (j + suc k * b) % (b + 1)`
+      `replicate k (adec b)` computes no further: `replicate` matches on `k`
+      (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq, is_le)
+
+error: as printed, the two types first differ where one has `m` (expected), right after `exec`, and the other has `(atom_new op m)` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/verify/mutants/v08/GpuAtomics.antt:569:30
+    |
+569 | exec_append m (op ∷ xs) ys = exec_append (atom_new op m) xs ys
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (atom_new op (exec m (xs ++ ys))) (exec (exec m (op ∷ xs)) ys)`
+      (expected) and `Path ℕ (exec (atom_new op m) (xs ++ ys)) (exec (exec (atom_new op m) xs) ys)` (found)
+      expected type `exec m (op ∷ xs ++ ys) ≡ exec (exec m (op ∷ xs)) ys`, but this has type `exec (atom_new op m) (xs ++ ys) ≡ exec (exec (atom_new op m) xs) ys`
+      `xs ++ ys` computes no further: `◌++◌` matches on `xs`; `exec (exec m (op ∷ xs)) ys` computes no further: `exec` matches on `ys`
+
+found 17 errors

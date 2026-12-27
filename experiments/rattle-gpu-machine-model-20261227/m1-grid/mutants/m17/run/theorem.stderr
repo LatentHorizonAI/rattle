@@ -1,0 +1,36 @@
+error: computed as far as they go, the two types differ only where one has `(known.args.w + 1)` (expected) and the other has `known.args.w` (found)
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m17/Lib.antt:128:3
+    |
+128 |   ap (λ v. v - 1) p.2 ∙ (ap (λ v. 2 ^ v - 1) known.r.is ∙ sym m)
+    |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `gpu_mm_grid_lane_mask-ensures-exact {𝓁} record {} known.this-call known.args.nt known.args.w (1 * 2 ^ known.r.result % 2 ^ 32 - 1)`
+      but this has type `1 * 2 ^ known.r.result % 2 ^ 32 - 1 ≡ lane_mask known.args.nt known.args.w`
+      (to paste this, add: from Rattle.gpu_mm_grid.contracts use gpu_mm_grid_lane_mask-ensures-exact)
+
+error: `gpu_mm_grid_lane_mask` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m17/gpu_mm_grid.rt:173:1
+    |
+173 | pub extern "C" fn gpu_mm_grid_lane_mask(nt: u64, w: u64) -> u32
+    | ^
+      this-call : ThisCall
+      args : { nt : ℕ; w : ℕ; }
+      ranges : { nt : args.nt < (2 ^ 64); w : args.w < (2 ^ 64); }
+      full : { result : ℕ; is : full.result ≡ args.nt / 32; range : full.result < (2 ^ 64); }
+      if-w-full : { is : args.w < full.result; }
+    goal returns-then-w-full-clause-exact, line 178 : ⟦result ≡ lane_mask nt (w + 1)⟧ where nt = args.nt, w = args.w, result = 4294967295
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_lane_mask-ensures-exact {𝓁} record {} known.this-call known.args.nt known.args.w 4294967295`
+      -- at `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.◌^◌ 2 (Prim.Native.Nat.min 32 (Prim.Native.Nat.◌-◌ known.args.nt (Prim.Native.Nat.◌*◌ 32 (Prim.Native.Nat.◌+◌ known.args.w 1))))) 1`
+      -- = `0`, `Prim.Native.Nat.◌^◌ 2 (Prim.Native.Nat.min 32 (Prim.Native.Nat.◌-◌ known.args.nt (Prim.Native.Nat.◌*◌ 32 (Prim.Native.Nat.◌+◌ known.args.w 1))))` = `1`
+      -- `Prim.Native.Nat.◌-◌ known.args.nt (Prim.Native.Nat.◌*◌ 32 (Prim.Native.Nat.◌+◌ known.args.w 1))` = `0`, `known.args.nt` = `32`, `known.args.w` = `0`, `known.full.result` = `1`
+      -- `Prim.Native.Nat.◌/◌ known.args.nt 32` = `1`, `Prim.Native.Nat.◌%◌ known.args.nt 32` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact-goal
+      pub gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact {𝓁} : gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_lane_mask-returns-then-w-full-clause-exact known = grind_qf
+
+found 2 errors

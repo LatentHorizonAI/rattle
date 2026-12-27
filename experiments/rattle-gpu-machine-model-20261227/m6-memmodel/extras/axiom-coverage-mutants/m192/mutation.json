@@ -1,0 +1,14 @@
+{
+ "id": "m192",
+ "module": "ScplSubsumed",
+ "theorem": "src-ex",
+ "original_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isR es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+ "mutated_statement": "pub src-ex : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r : ℕ) → r < nE es → isW es r ≡ true → (w : ℕ) × (w < nE es) × (mget (rfM es c) w r ≡ true)",
+ "edit": {
+  "old": "isR es r ≡ true →",
+  "new": "isW es r ≡ true →"
+ },
+ "why_wrong": "a write has no source",
+ "file": "m192/mutant.antt",
+ "check_module": "M192"
+}

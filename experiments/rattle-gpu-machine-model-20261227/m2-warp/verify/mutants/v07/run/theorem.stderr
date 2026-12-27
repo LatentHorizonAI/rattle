@@ -1,0 +1,39 @@
+error: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:206:12
+    |
+206 | cf_up_ok = refl
+    |            ^^^^
+      and the other has `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x)))` (found)
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      expected type `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡ true`
+      but this has type `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡ all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x)))`
+
+error: computed as far as they go, the two types are `Path ℕ 31 0` (expected) and `Path ℕ 31 31` (found): expected type `cuda_c 0 32 ≡ 0`, but this has type `cuda_c 0 32 ≡ cuda_c 0 32`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:275:16
+    |
+275 | cuda_c_full = (refl, refl, refl, refl)
+    |                ^^^^
+
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:586:14
+    |
+586 | ks_coef_ok = refl
+    |              ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+error: `rw`: no occurrence of the path's left endpoint in the goal. Write the family yourself and transport, `subst (λ x. …) (sym e) t`. The search is in what the goal computes to. A call of which no clause has fired shows only its arguments, unless the list names its definition, as in `rw (e, d) t`. Looked for `eqb (mode % 4) 0` in the goal `r ≡ cuda_c (mode % 4) width` (looked inside `◌≡◌`, `cuda_c`, `◌+◌`)
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:1025:13
+     |
+1025 |     inl t ↦ rw ((eqb-eq-true_iff (mode % 4) 0).1 t.0) (omega (t.1, es))
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v07/GpuWarp.antt:1125:15
+     |
+1125 | seg_scan_ok = refl
+     |               ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+found 5 errors

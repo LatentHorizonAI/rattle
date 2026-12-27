@@ -1,0 +1,40 @@
+[theorem] rc=1 elapsed=7.561s
+
+error: `gpu_mm_atomics_cas` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m15/atomics.rt:55:1
+   |
+55 | pub extern "C" fn gpu_mm_atomics_cas(old: u32, cmp: u32, val: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { old : ℕ; cmp : ℕ; val : ℕ; }
+      ranges : { old : args.old < (2 ^ 32); cmp : args.cmp < (2 ^ 32); val : args.val < (2 ^ 32); }
+      if-old-cmp : { value : ℕ; branch :
+      | inl way
+        if-old-cmp : { is : ¬ (args.old ≡ args.cmp); }
+        value-is : if-old-cmp.value ≡ args.val
+      | inr way
+        if-old-cmp : { is : args.old ≡ args.cmp; }
+        value-is : if-old-cmp.value ≡ args.old
+      }
+      ranges-if-old-cmp : { value : if-old-cmp.value < (2 ^ 32); }
+    goal returns-clause-exact, line 59 : ⟦result ≡ cas_new old cmp val⟧ where old = args.old, cmp = args.cmp, val = args.val, result = if-old-cmp.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_cas-ensures-exact {𝓁} record {} known.this-call known.args.old known.args.cmp known.args.val known.if-old-cmp.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.cas_new known.args.old known.args.cmp known.args.val` = `0`, `known.if-old-cmp.value` = `1`, `known.args.cmp` = `1`
+      -- `Prim.Native.Nat.compare known.args.old known.args.cmp` = `Prim.Native.Nat.lt`, `native.Bool.eqb known.args.old known.args.cmp` = `std.Bool.false`, `known.args.val` = `1`, `known.args.old` = `0`
+    goal returns-clause-model, line 59 : ⟦result ≡ atom_new (acas cmp val) old⟧ where old = args.old, cmp = args.cmp, val = args.val, result = if-old-cmp.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_atomics.contracts.gpu_mm_atomics_cas-ensures-model {𝓁} record {} known.this-call known.args.old known.args.cmp known.args.val known.if-old-cmp.value`
+      -- at `Rattle.gpu_mm_atomics.specs.GpuAtomics.atom_new (Rattle.gpu_mm_atomics.specs.GpuAtomics.acas known.args.cmp known.args.val) known.args.old` = `0`, `known.if-old-cmp.value` = `1`
+      -- `known.args.cmp` = `1`, `Prim.Native.Nat.compare known.args.old known.args.cmp` = `Prim.Native.Nat.lt`, `native.Bool.eqb known.args.old known.args.cmp` = `std.Bool.false`, `known.args.val` = `1`, `known.args.old` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_atomics.crate.needs use gpu_mm_atomics_cas-returns-clause-exact-goal
+      pub gpu_mm_atomics_cas-returns-clause-exact {𝓁} : gpu_mm_atomics_cas-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_atomics_cas-returns-clause-exact known = grind_qf
+
+found 1 error
+

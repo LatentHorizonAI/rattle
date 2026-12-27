@@ -1,0 +1,432 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- ExitRelease: review additions to module M4 (crate gpu_mm_barrier), written 2026-12-27 after the independent review.
+-- The frozen theory is imported unchanged: src/GpuBarrier.antt is a byte copy of ../../GpuBarrier.antt
+-- (sha256 d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b). No definition of it is changed here.
+--
+-- 1. Episode model (ep_run with expected count E = n), for EITHER value of the exit parameter xc:
+--    ep_release_iff / ep_release_iff_sched: a bar.sync waiter of generation g is released exactly when every
+--      participant u < n has acted (is in the schedule) and is counted (it arrives, or it exits and xc = true);
+--      once released the barrier state is (0, g + 1).
+--    ep_all_arrive_releases: every schedule in which all participants arrive releases the barrier (either xc).
+--    ep_exits_counted_releases (xc = true): an exited participant does not hold the barrier up. This is the model
+--      of NVIDIA's documented rule for the barrier on all threads of the CTA (PTX ISA, `exit`).
+--    exit_counting_decides: for every n, an exiting participant t0 and every schedule in which all participants
+--      act, the barrier never releases with xc = false and releases with xc = true (general form of the concrete
+--      2-thread exit_counting_matters).
+--    ep_absent_participant_blocks: a participant that never acts holds the barrier up, for either xc.
+-- 2. Part C barrier machine (c_run, E = n, no exits), any programs, no race freedom needed:
+--    c_release_iff_all_arrived: for EVERY schedule, the barrier has released exactly when every thread has
+--      arrived, and the generation is always g0 or g0 + 1.
+--    c_fair_schedule_releases: EVERY schedule that gives each thread t < n more than len (p1 t) events (its
+--      phase-1 operations plus one arrival) makes every thread arrive and releases the barrier.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌
+from native.Bool use ltb, eqb, eqb-eq-true_iff, ltb-eq-true_iff, ltb-eq-false_iff
+from std.Bool use Bool, cond, false, true, ◌&&◌, not
+from std.List use List, [], ◌∷◌
+from std.Option use Option, none, some
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+from gpumodel.GpuBarrier use
+    arrive, waiter_released, arrive_lt, arrive_ge, Behav, Arrives, Exits, counted, Episode, updb, ep_step, ep_run,
+    ep_init, count_below, count_le, count_set, count_ext, count_full, count_zero, bool_cases, tf, eqb_self,
+    and_true, not_true, and_false_r, lt_ge_cases, divergent_barrier_deadlock,
+    Op, CState, with2, view1, view2, exec_next, op_at, c_arrive, c_act, c_step, c_run, c_init,
+    len, exec_op_pc, upd_same, upd_other, op_at_some_lt
+
+-- ===== helpers =====
+-- membership and number of occurrences of a thread id in a schedule
+abbrev pub occurs : ℕ → List ℕ → Bool
+occurs u [] = false
+occurs u (t ∷ s) = cond (eqb u t) true (occurs u s)
+
+abbrev pub occ : ℕ → List ℕ → ℕ
+occ u [] = 0
+occ u (t ∷ s) = cond (eqb u t) (suc (occ u s)) (occ u s)
+
+pub count_all : (m : ℕ) (p : ℕ → Bool) → ((u : ℕ) → u < m → p u ≡ true) → count_below m p ≡ m
+count_all zero p h = refl
+count_all (suc m) p h = rw (h m omega, count_all m p (λ u l. h u omega)) refl
+
+pub counted_true : (b : Behav) → counted true b ≡ true
+counted_true Arrives = refl
+counted_true Exits = refl
+
+pub counted_of_arrives : (xc : Bool) (b : Behav) → b ≡ Arrives → counted xc b ≡ true
+counted_of_arrives xc b h = rw h refl
+
+pub and_tt : (x y : Bool) → x ≡ true → y ≡ true → (x && y) ≡ true
+and_tt x y hx hy = rw (hx, hy) refl
+
+pub and_not_false : (x y : Bool) → x ≡ true → (x && not y) ≡ false → y ≡ true
+and_not_false true true hx h = refl
+and_not_false true false hx h = absurd (tf h)
+and_not_false false y hx h = absurd (tf (sym hx))
+
+pub updb_keep : (f : ℕ → Bool) (t u : ℕ) → f u ≡ true → updb f t u ≡ true
+updb_keep f t u h = elim (bool_cases (eqb u t)) [
+  | inl e1 ↦ rw e1 refl
+  | inr e1 ↦ rw e1 h ]
+
+pub updb_self : (f : ℕ → Bool) (t : ℕ) → updb f t t ≡ true
+updb_self f t = rw (eqb_self t) refl
+
+pub updb_miss_b : (f : ℕ → Bool) (t u : ℕ) → eqb u t ≡ false → updb f t u ≡ f u
+updb_miss_b f t u ne = rw ne refl
+
+-- ===== 1. Episode model, either xc =====
+-- which threads have acted: exactly the scheduled participants
+pub ep_step_acted_keep : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (t u : ℕ) (st : Episode) → st.acted u ≡ true →
+    (b : Bool) → (ltb t n && not (st.acted t)) ≡ b →
+    (cond b (record { bar = cond (counted xc (beh t)) (arrive e st.bar) st.bar; acted = updb st.acted t }) st).acted u ≡ true
+ep_step_acted_keep n e xc beh t u st h false hb = h
+ep_step_acted_keep n e xc beh t u st h true hb = updb_keep st.acted t u h
+
+pub ep_run_acted_keep : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (u : ℕ) (s : List ℕ) (st : Episode) → st.acted u ≡ true →
+    (ep_run n xc e beh s st).acted u ≡ true
+ep_run_acted_keep n e xc beh u [] st h = h
+ep_run_acted_keep n e xc beh u (t ∷ s) st h =
+  ep_run_acted_keep n e xc beh u s (ep_step n xc e beh t st) (ep_step_acted_keep n e xc beh t u st h (ltb t n && not (st.acted t)) refl)
+
+pub ep_step_acted_self : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (t : ℕ) (st : Episode) → t < n →
+    (b : Bool) → (ltb t n && not (st.acted t)) ≡ b →
+    (cond b (record { bar = cond (counted xc (beh t)) (arrive e st.bar) st.bar; acted = updb st.acted t }) st).acted t ≡ true
+ep_step_acted_self n e xc beh t st lt true hb = updb_self st.acted t
+ep_step_acted_self n e xc beh t st lt false hb = and_not_false (ltb t n) (st.acted t) ((ltb-eq-true_iff t n).1 lt) hb
+
+pub ep_run_acted_occurs : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (u : ℕ) (s : List ℕ) (st : Episode) → u < n →
+    occurs u s ≡ true → (ep_run n xc e beh s st).acted u ≡ true
+ep_run_acted_occurs n e xc beh u [] st l h = absurd (tf (sym h))
+ep_run_acted_occurs n e xc beh u (t ∷ s) st l h = elim (bool_cases (eqb u t)) [
+  | inl e1 ↦
+      let ut : u ≡ t = (eqb-eq-true_iff u t).0 e1 in
+      let lt : t < n = omega (ut, l) in
+      let hs : (ep_step n xc e beh t st).acted t ≡ true =
+            ep_step_acted_self n e xc beh t st lt (ltb t n && not (st.acted t)) refl in
+      ep_run_acted_keep n e xc beh u s (ep_step n xc e beh t st)
+        (ap (λ v. (ep_step n xc e beh t st).acted v) ut ∙ hs)
+  | inr e1 ↦ ep_run_acted_occurs n e xc beh u s (ep_step n xc e beh t st) l (rw e1 at h) ]
+
+pub ep_step_acted_other : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (t u : ℕ) (st : Episode) → eqb u t ≡ false →
+    (b : Bool) → (ltb t n && not (st.acted t)) ≡ b →
+    (cond b (record { bar = cond (counted xc (beh t)) (arrive e st.bar) st.bar; acted = updb st.acted t }) st).acted u ≡ st.acted u
+ep_step_acted_other n e xc beh t u st ne false hb = refl
+ep_step_acted_other n e xc beh t u st ne true hb = updb_miss_b st.acted t u ne
+
+pub ep_run_acted_absent : (n e : ℕ) (xc : Bool) (beh : ℕ → Behav) (u : ℕ) (s : List ℕ) (st : Episode) →
+    occurs u s ≡ false → (ep_run n xc e beh s st).acted u ≡ st.acted u
+ep_run_acted_absent n e xc beh u [] st h = refl
+ep_run_acted_absent n e xc beh u (t ∷ s) st h = elim (bool_cases (eqb u t)) [
+  | inl e1 ↦ absurd (tf (rw e1 at h))
+  | inr e1 ↦ ep_run_acted_absent n e xc beh u s (ep_step n xc e beh t st) (rw e1 at h)
+               ∙ ep_step_acted_other n e xc beh t u st e1 (ltb t n && not (st.acted t)) refl ]
+
+-- from the initial episode, a participant has acted exactly when it occurs in the schedule
+pub ep_acted_is_occurs : (n e g : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) (u : ℕ) → u < n →
+    (ep_run n xc e beh s (ep_init g)).acted u ≡ occurs u s
+ep_acted_is_occurs n e g xc beh s u l = elim (bool_cases (occurs u s)) [
+  | inl h ↦ ep_run_acted_occurs n e xc beh u s (ep_init g) l h ∙ sym h
+  | inr h ↦ ep_run_acted_absent n e xc beh u s (ep_init g) h ∙ sym h ]
+
+-- Invariant (expected count E = n, either xc): before the release the counter equals the number of counted
+-- participants that have acted, and that number is below n; after it the state is (0, g + 1) and every
+-- participant has acted and was counted.
+abbrev pub XInv : ℕ → Bool → (ℕ → Behav) → ℕ → Episode → Type 0
+XInv n xc beh g st =
+    ((st.bar.1 ≡ g) × (st.bar.0 ≡ count_below n (λ u. st.acted u && counted xc (beh u)))
+       × (count_below n (λ u. st.acted u && counted xc (beh u)) < n))
+  ⊎ ((st.bar.1 ≡ suc g) × (st.bar.0 ≡ 0) × ((u : ℕ) → u < n → (st.acted u && counted xc (beh u)) ≡ true))
+
+pub x_count_case : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (t : ℕ) (st : Episode) →
+    (st.bar.1 ≡ g) × (st.bar.0 ≡ count_below n (λ u. st.acted u && counted xc (beh u)))
+      × (count_below n (λ u. st.acted u && counted xc (beh u)) < n) →
+    t < n → st.acted t ≡ false → (c : Bool) → counted xc (beh t) ≡ c →
+    XInv n xc beh g (record { bar = cond c (arrive n st.bar) st.bar; acted = updb st.acted t })
+x_count_case n g xc beh t st c0 lt na true hc =
+  let cQ : count_below n (λ u. updb st.acted t u && counted xc (beh u)) ≡ suc (count_below n (λ u. st.acted u && counted xc (beh u)))
+         = count_set n t (λ u. st.acted u && counted xc (beh u)) (λ u. updb st.acted t u && counted xc (beh u)) lt
+             (rw na refl) (rw (eqb_self t, hc) refl) (λ u lu e1. rw e1 refl) in
+  let le : count_below n (λ u. updb st.acted t u && counted xc (beh u)) ≤ n = count_le n (λ u. updb st.acted t u && counted xc (beh u)) in
+  elim (lt_ge_cases (suc st.bar.0) n) [
+    | inl l ↦
+        let al = arrive_lt n st.bar l in
+        let lt2 : count_below n (λ u. updb st.acted t u && counted xc (beh u)) < n = omega (cQ, c0.1, l) in
+        inl (al.1 ∙ c0.0, al.0 ∙ ap suc c0.1 ∙ sym cQ, lt2)
+    | inr ge ↦ let ag = arrive_ge n st.bar ge in
+        inr (ag.1 ∙ ap suc c0.0, ag.0, count_full n (λ u. updb st.acted t u && counted xc (beh u)) (omega (cQ, le, c0.1, ge))) ]
+x_count_case n g xc beh t st c0 lt na false hc =
+  let ce : count_below n (λ u. st.acted u && counted xc (beh u)) ≡ count_below n (λ u. updb st.acted t u && counted xc (beh u))
+         = sym (count_ext n (λ u. st.acted u && counted xc (beh u)) (λ u. updb st.acted t u && counted xc (beh u))
+             (λ u lu. elim (bool_cases (eqb u t)) [
+                | inl e1 ↦ rw ((eqb-eq-true_iff u t).0 e1, hc, and_false_r (updb st.acted t t), and_false_r (st.acted t)) refl
+                | inr e1 ↦ rw e1 refl ])) in
+  let lt2 : count_below n (λ u. updb st.acted t u && counted xc (beh u)) < n = omega (ce, c0.2) in
+  inl (c0.0, c0.1 ∙ ce, lt2)
+
+pub x_step_b : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (t : ℕ) (st : Episode) → XInv n xc beh g st →
+    (b : Bool) → (ltb t n && not (st.acted t)) ≡ b →
+    XInv n xc beh g (cond b (record { bar = cond (counted xc (beh t)) (arrive n st.bar) st.bar; acted = updb st.acted t }) st)
+x_step_b n g xc beh t st inv false h = inv
+x_step_b n g xc beh t st inv true h =
+  let hh = and_true (ltb t n) (not (st.acted t)) h in
+  let lt : t < n = (ltb-eq-true_iff t n).0 hh.0 in
+  let na : st.acted t ≡ false = not_true (st.acted t) hh.1 in
+  elim inv [
+    | inl c ↦ x_count_case n g xc beh t st c lt na (counted xc (beh t)) refl
+    | inr c ↦ absurd (tf (sym ((and_true (st.acted t) (counted xc (beh t)) (c.2 t lt)).0) ∙ na)) ]
+
+pub x_run_inv : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) (st : Episode) → XInv n xc beh g st →
+    XInv n xc beh g (ep_run n xc n beh s st)
+x_run_inv n g xc beh [] st inv = inv
+x_run_inv n g xc beh (t ∷ s) st inv =
+  x_run_inv n g xc beh s (ep_step n xc n beh t st) (x_step_b n g xc beh t st inv (ltb t n && not (st.acted t)) refl)
+
+pub x_init : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) → 1 ≤ n → XInv n xc beh g (ep_init g)
+x_init n g xc beh n1 =
+  let z : count_below n (λ u. false) < n = omega (count_zero n) in
+  inl (refl, sym (count_zero n), z)
+
+-- NEW THEOREM E1. Episode with expected count E = n >= 1, either xc, any schedule: a bar.sync waiter of generation g
+-- is released iff every participant u < n has acted and is counted; once released the state is (0, g + 1).
+pub ep_release_iff : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) → 1 ≤ n →
+    ((waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ true) →
+        (u : ℕ) → u < n → ((ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u)) ≡ true)
+  × (((u : ℕ) → u < n → ((ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u)) ≡ true) →
+        ((ep_run n xc n beh s (ep_init g)).bar.0 ≡ 0) × ((ep_run n xc n beh s (ep_init g)).bar.1 ≡ suc g))
+ep_release_iff n g xc beh s n1 =
+  let inv = x_run_inv n g xc beh s (ep_init g) (x_init n g xc beh n1) in
+  ( (λ rel u l. elim inv [
+        | inl c ↦ absurd (omega ((ltb-eq-true_iff g (ep_run n xc n beh s (ep_init g)).bar.1).0 rel, c.0))
+        | inr c ↦ c.2 u l ])
+  , (λ hall. elim inv [
+        | inl c ↦ absurd (omega (c.2, count_all n (λ u. (ep_run n xc n beh s (ep_init g)).acted u && counted xc (beh u)) hall))
+        | inr c ↦ (c.1, c.0) ]) )
+
+-- NEW THEOREM E2. The same in terms of the schedule: released iff every participant occurs in s and is counted.
+pub ep_release_iff_sched : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) → 1 ≤ n →
+    ((waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ true) →
+        (u : ℕ) → u < n → (occurs u s && counted xc (beh u)) ≡ true)
+  × (((u : ℕ) → u < n → (occurs u s && counted xc (beh u)) ≡ true) →
+        waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ true)
+ep_release_iff_sched n g xc beh s n1 =
+  let r = ep_release_iff n g xc beh s n1 in
+  ( (λ rel u l. ap (λ x. x && counted xc (beh u)) (sym (ep_acted_is_occurs n n g xc beh s u l)) ∙ r.0 rel u l)
+  , (λ hall.
+       let q = r.1 (λ u l. ap (λ x. x && counted xc (beh u)) (ep_acted_is_occurs n n g xc beh s u l) ∙ hall u l) in
+       rw q.1 ((ltb-eq-true_iff g (suc g)).1 omega)) )
+
+-- NEW THEOREM E3. Every schedule in which all participants arrive releases the barrier (either xc).
+pub ep_all_arrive_releases : (n g : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) → 1 ≤ n →
+    ((u : ℕ) → u < n → beh u ≡ Arrives) →
+    ((ep_run n xc n beh s (ep_init g)).bar.0 ≡ 0) × ((ep_run n xc n beh s (ep_init g)).bar.1 ≡ suc g)
+  × (waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ true)
+ep_all_arrive_releases n g xc beh s n1 ha ho =
+  let r = (ep_release_iff n g xc beh s n1).1
+            (λ u l. and_tt ((ep_run n xc n beh s (ep_init g)).acted u) (counted xc (beh u))
+                      (ep_run_acted_occurs n n xc beh u s (ep_init g) l (ho u l)) (counted_of_arrives xc (beh u) (ha u l))) in
+  (r.0, r.1, rw r.1 ((ltb-eq-true_iff g (suc g)).1 omega))
+
+-- NEW THEOREM E4 (xc = true: exits count as arrivals). Every schedule in which all participants act, whether they
+-- arrive or exit, releases the barrier: an exited participant does not hold it up.
+pub ep_exits_counted_releases : (n g : ℕ) (beh : ℕ → Behav) (s : List ℕ) → 1 ≤ n →
+    ((u : ℕ) → u < n → occurs u s ≡ true) →
+    ((ep_run n true n beh s (ep_init g)).bar.0 ≡ 0) × ((ep_run n true n beh s (ep_init g)).bar.1 ≡ suc g)
+  × (waiter_released g (ep_run n true n beh s (ep_init g)).bar ≡ true)
+ep_exits_counted_releases n g beh s n1 ho =
+  let r = (ep_release_iff n g true beh s n1).1
+            (λ u l. and_tt ((ep_run n true n beh s (ep_init g)).acted u) (counted true (beh u))
+                      (ep_run_acted_occurs n n true beh u s (ep_init g) l (ho u l)) (counted_true (beh u))) in
+  (r.0, r.1, rw r.1 ((ltb-eq-true_iff g (suc g)).1 omega))
+
+-- NEW THEOREM E5 (general form of exit_counting_matters). With E = n, a participant t0 < n that exits, and a
+-- schedule in which every participant acts: the barrier never releases if exits are not counted (Theorem 6)
+-- and it releases if they are.
+pub exit_counting_decides : (n g t0 : ℕ) (beh : ℕ → Behav) → t0 < n → beh t0 ≡ Exits → (s : List ℕ) →
+    ((u : ℕ) → u < n → occurs u s ≡ true) →
+    (waiter_released g (ep_run n false n beh s (ep_init g)).bar ≡ false)
+  × (waiter_released g (ep_run n true n beh s (ep_init g)).bar ≡ true)
+exit_counting_decides n g t0 beh l0 b0 s ho =
+  ( (divergent_barrier_deadlock n n g t0 beh omega l0 b0 s).2
+  , (ep_exits_counted_releases n g beh s (omega l0) ho).2 )
+
+-- NEW THEOREM E6. A participant that never acts (it is still running and never reaches this barrier in the episode)
+-- holds the barrier up for either xc: the generation stays g and no waiter is released.
+pub ep_absent_participant_blocks : (n g t0 : ℕ) (xc : Bool) (beh : ℕ → Behav) (s : List ℕ) → t0 < n →
+    occurs t0 s ≡ false →
+    ((ep_run n xc n beh s (ep_init g)).bar.1 ≡ g) × (waiter_released g (ep_run n xc n beh s (ep_init g)).bar ≡ false)
+ep_absent_participant_blocks n g t0 xc beh s l0 h0 =
+  let inv = x_run_inv n g xc beh s (ep_init g) (x_init n g xc beh (omega l0)) in
+  let a0 : (ep_run n xc n beh s (ep_init g)).acted t0 ≡ false = ep_run_acted_absent n n xc beh t0 s (ep_init g) h0 in
+  elim inv [
+    | inl c ↦ (c.0, rw c.0 ((ltb-eq-false_iff g g).1 omega))
+    | inr c ↦ absurd (tf (sym ((and_true ((ep_run n xc n beh s (ep_init g)).acted t0) (counted xc (beh t0)) (c.2 t0 l0)).0) ∙ a0)) ]
+
+-- ===== 2. Part C barrier machine (E = n, no exits): any programs, any schedule, no race freedom needed =====
+abbrev pub KInv : ℕ → ℕ → CState → Type 0
+KInv n g0 c =
+    ((c.bar.1 ≡ g0) × (c.bar.0 ≡ count_below n c.arrived) × (count_below n c.arrived < n))
+  ⊎ ((c.bar.1 ≡ suc g0) × ((t : ℕ) → t < n → c.arrived t ≡ true))
+
+pub k_arrive : (n g0 t : ℕ) (c : CState) → KInv n g0 c → t < n → c.arrived t ≡ false → KInv n g0 (c_arrive n t c)
+k_arrive n g0 t c inv lt af = elim inv [
+  | inl a ↦
+      let cnt : count_below n (updb c.arrived t) ≡ suc (count_below n c.arrived) =
+            count_set n t c.arrived (updb c.arrived t) lt af (rw (eqb_self t) refl) (λ u lu e1. rw e1 refl) in
+      elim (lt_ge_cases (suc c.bar.0) n) [
+        | inl l ↦
+            let al = arrive_lt n c.bar l in
+            let lt2 : count_below n (updb c.arrived t) < n = omega (cnt, a.1, l) in
+            inl (al.1 ∙ a.0, al.0 ∙ ap suc a.1 ∙ sym cnt, lt2)
+        | inr ge ↦ let ag = arrive_ge n c.bar ge in
+            inr (ag.1 ∙ ap suc a.0, count_full n (updb c.arrived t) (omega (cnt, count_le n (updb c.arrived t), a.1, ge))) ]
+  | inr b ↦ absurd (tf (sym (b.1 t lt) ∙ af)) ]
+
+pub k_wait : (n : ℕ) (p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → KInv n g0 c → (b : Bool) → ltb g0 c.bar.1 ≡ b →
+    KInv n g0 (cond b (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c)
+k_wait n p2 g0 t c inv true h = inv
+k_wait n p2 g0 t c inv false h = inv
+
+pub k_none : (n : ℕ) (p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → KInv n g0 c → t < n → (b : Bool) → c.arrived t ≡ b →
+    KInv n g0 (cond b (cond (ltb g0 c.bar.1) (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c) (c_arrive n t c))
+k_none n p2 g0 t c inv lt true e = k_wait n p2 g0 t c inv (ltb g0 c.bar.1) refl
+k_none n p2 g0 t c inv lt false e = k_arrive n g0 t c inv lt e
+
+pub k_act : (n : ℕ) (p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → KInv n g0 c → t < n → (o : Option Op) →
+    KInv n g0 (c_act n p2 g0 t c o)
+k_act n p2 g0 t c inv lt (some o) = inv
+k_act n p2 g0 t c inv lt none = k_none n p2 g0 t c inv lt (c.arrived t) refl
+
+pub k_step_b : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → KInv n g0 c → (b : Bool) → ltb t n ≡ b →
+    KInv n g0 (cond b (c_act n p2 g0 t c (op_at (p1 t) (c.pc1 t))) c)
+k_step_b n p1 p2 g0 t c inv true h = k_act n p2 g0 t c inv ((ltb-eq-true_iff t n).0 h) (op_at (p1 t) (c.pc1 t))
+k_step_b n p1 p2 g0 t c inv false h = inv
+
+pub k_run : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 : ℕ) (s : List ℕ) (c : CState) → KInv n g0 c → KInv n g0 (c_run n p1 p2 g0 s c)
+k_run n p1 p2 g0 [] c inv = inv
+k_run n p1 p2 g0 (t ∷ s) c inv = k_run n p1 p2 g0 s (c_step n p1 p2 g0 t c) (k_step_b n p1 p2 g0 t c inv (ltb t n) refl)
+
+pub k_init : (n : ℕ) (m0 : ℕ → ℕ) (r0 : ℕ → ℕ → ℕ) (g0 : ℕ) → 1 ≤ n → KInv n g0 (c_init m0 r0 g0)
+k_init n m0 r0 g0 n1 =
+  let z : count_below n (λ u. false) < n = omega (count_zero n) in
+  inl (refl, sym (count_zero n), z)
+
+-- NEW THEOREM C1. Part C machine with n >= 1 threads, any phase programs, any initial state, ANY schedule:
+-- the barrier has released (generation g0 + 1) exactly when every thread t < n has arrived; and the generation
+-- is always g0 or g0 + 1 (it never advances twice).
+pub c_release_iff_all_arrived : (n : ℕ) (p1 p2 : ℕ → List Op) (m0 : ℕ → ℕ) (r0 : ℕ → ℕ → ℕ) (g0 : ℕ) (s : List ℕ) →
+    1 ≤ n →
+    (((c_run n p1 p2 g0 s (c_init m0 r0 g0)).bar.1 ≡ suc g0) →
+        (t : ℕ) → t < n → (c_run n p1 p2 g0 s (c_init m0 r0 g0)).arrived t ≡ true)
+  × (((t : ℕ) → t < n → (c_run n p1 p2 g0 s (c_init m0 r0 g0)).arrived t ≡ true) →
+        (c_run n p1 p2 g0 s (c_init m0 r0 g0)).bar.1 ≡ suc g0)
+  × (((c_run n p1 p2 g0 s (c_init m0 r0 g0)).bar.1 ≡ g0) ⊎ ((c_run n p1 p2 g0 s (c_init m0 r0 g0)).bar.1 ≡ suc g0))
+c_release_iff_all_arrived n p1 p2 m0 r0 g0 s n1 =
+  let inv = k_run n p1 p2 g0 s (c_init m0 r0 g0) (k_init n m0 r0 g0 n1) in
+  ( (λ rel t l. elim inv [
+        | inl a ↦ absurd (omega (a.0, rel))
+        | inr b ↦ b.1 t l ])
+  , (λ hall. elim inv [
+        | inl a ↦ absurd (omega (a.2, count_all n (c_run n p1 p2 g0 s (c_init m0 r0 g0)).arrived hall))
+        | inr b ↦ b.0 ])
+  , elim inv [
+        | inl a ↦ inl a.0
+        | inr b ↦ inr b.0 ] )
+
+-- ----- progress for every sufficiently fair schedule -----
+-- an arrival flag, once set, stays set
+pub ca_none_keep : (n : ℕ) (p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → c.arrived u ≡ true → (b w : Bool) →
+    (cond b (cond w (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c) (c_arrive n t c)).arrived u ≡ true
+ca_none_keep n p2 g0 t u c h true true = h
+ca_none_keep n p2 g0 t u c h true false = h
+ca_none_keep n p2 g0 t u c h false w = updb_keep c.arrived t u h
+
+pub ca_keep : (n : ℕ) (p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → c.arrived u ≡ true → (o : Option Op) →
+    (c_act n p2 g0 t c o).arrived u ≡ true
+ca_keep n p2 g0 t u c h (some o) = h
+ca_keep n p2 g0 t u c h none = ca_none_keep n p2 g0 t u c h (c.arrived t) (ltb g0 c.bar.1)
+
+pub cs_keep : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → c.arrived u ≡ true → (b : Bool) →
+    (cond b (c_act n p2 g0 t c (op_at (p1 t) (c.pc1 t))) c).arrived u ≡ true
+cs_keep n p1 p2 g0 t u c h true = ca_keep n p2 g0 t u c h (op_at (p1 t) (c.pc1 t))
+cs_keep n p1 p2 g0 t u c h false = h
+
+pub c_run_arrived_keep : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 u : ℕ) (s : List ℕ) (c : CState) → c.arrived u ≡ true →
+    (c_run n p1 p2 g0 s c).arrived u ≡ true
+c_run_arrived_keep n p1 p2 g0 u [] c h = h
+c_run_arrived_keep n p1 p2 g0 u (t ∷ s) c h =
+  c_run_arrived_keep n p1 p2 g0 u s (c_step n p1 p2 g0 t c) (cs_keep n p1 p2 g0 t u c h (ltb t n))
+
+-- another thread's event leaves pc1 u unchanged
+pub ca_none_pc1 : (n : ℕ) (p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → (b w : Bool) →
+    (cond b (cond w (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c) (c_arrive n t c)).pc1 u ≡ c.pc1 u
+ca_none_pc1 n p2 g0 t u c true true = refl
+ca_none_pc1 n p2 g0 t u c true false = refl
+ca_none_pc1 n p2 g0 t u c false w = refl
+
+pub ca_pc1_other : (n : ℕ) (p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → eqb u t ≡ false → (o : Option Op) →
+    (c_act n p2 g0 t c o).pc1 u ≡ c.pc1 u
+ca_pc1_other n p2 g0 t u c ne (some o) = ap (λ k. k u) (exec_op_pc t (view1 c) o) ∙ upd_other c.pc1 t (suc (c.pc1 t)) u ne
+ca_pc1_other n p2 g0 t u c ne none = ca_none_pc1 n p2 g0 t u c (c.arrived t) (ltb g0 c.bar.1)
+
+pub cs_pc1_other : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 t u : ℕ) (c : CState) → eqb u t ≡ false → (b : Bool) →
+    (cond b (c_act n p2 g0 t c (op_at (p1 t) (c.pc1 t))) c).pc1 u ≡ c.pc1 u
+cs_pc1_other n p1 p2 g0 t u c ne true = ca_pc1_other n p2 g0 t u c ne (op_at (p1 t) (c.pc1 t))
+cs_pc1_other n p1 p2 g0 t u c ne false = refl
+
+-- a thread's own event: it arrives (or has arrived), or it runs one more phase-1 operation
+pub ca_none_self : (n : ℕ) (p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → (b : Bool) → c.arrived t ≡ b → (w : Bool) →
+    (cond b (cond w (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c) (c_arrive n t c)).arrived t ≡ true
+ca_none_self n p2 g0 t c true h true = h
+ca_none_self n p2 g0 t c true h false = h
+ca_none_self n p2 g0 t c false h w = updb_self c.arrived t
+
+pub cs_self_b : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 t : ℕ) (c : CState) → t < n → (b : Bool) → ltb t n ≡ b →
+    (o : Option Op) → op_at (p1 t) (c.pc1 t) ≡ o →
+    ((cond b (c_act n p2 g0 t c o) c).arrived t ≡ true)
+  ⊎ (((cond b (c_act n p2 g0 t c o) c).pc1 t ≡ suc (c.pc1 t)) × (c.pc1 t < len (p1 t)))
+cs_self_b n p1 p2 g0 t c lt false hb o ho = absurd (tf (sym ((ltb-eq-true_iff t n).1 lt) ∙ hb))
+cs_self_b n p1 p2 g0 t c lt true hb (some o) ho =
+  inr (ap (λ k. k t) (exec_op_pc t (view1 c) o) ∙ upd_same c.pc1 t (suc (c.pc1 t)), op_at_some_lt (p1 t) (c.pc1 t) o ho)
+cs_self_b n p1 p2 g0 t c lt true hb none ho = inl (ca_none_self n p2 g0 t c (c.arrived t) refl (ltb g0 c.bar.1))
+
+-- a thread with more events left than phase-1 operations left arrives
+pub fair_arrives : (n : ℕ) (p1 p2 : ℕ → List Op) (g0 t : ℕ) (s : List ℕ) (c : CState) → t < n →
+    c.pc1 t ≤ len (p1 t) → len (p1 t) < c.pc1 t + occ t s →
+    (c_run n p1 p2 g0 s c).arrived t ≡ true
+fair_arrives n p1 p2 g0 t [] c lt hle hocc =
+  let z : occ t [] ≡ 0 = refl in absurd (omega (hle, hocc, z))
+fair_arrives n p1 p2 g0 t (u ∷ s) c lt hle hocc = elim (bool_cases (eqb t u)) [
+  | inl e1 ↦
+      let ut : t ≡ u = (eqb-eq-true_iff t u).0 e1 in
+      let oq : occ t (u ∷ s) ≡ suc (occ t s) = rw e1 refl in
+      elim (cs_self_b n p1 p2 g0 t c lt (ltb t n) refl (op_at (p1 t) (c.pc1 t)) refl) [
+        | inl ar ↦
+            let ar2 : (c_step n p1 p2 g0 u c).arrived t ≡ true = sym (ap (λ v. (c_step n p1 p2 g0 v c).arrived t) ut) ∙ ar in
+            c_run_arrived_keep n p1 p2 g0 t s (c_step n p1 p2 g0 u c) ar2
+        | inr hp ↦
+            let pq : (c_step n p1 p2 g0 u c).pc1 t ≡ suc (c.pc1 t) = sym (ap (λ v. (c_step n p1 p2 g0 v c).pc1 t) ut) ∙ hp.0 in
+            let b1 : c.pc1 t < len (p1 t) = hp.1 in
+            let h1 : (c_step n p1 p2 g0 u c).pc1 t ≤ len (p1 t) = omega (pq, b1) in
+            let h2 : len (p1 t) < (c_step n p1 p2 g0 u c).pc1 t + occ t s = omega (pq, hocc, oq) in
+            fair_arrives n p1 p2 g0 t s (c_step n p1 p2 g0 u c) lt h1 h2 ]
+  | inr e1 ↦
+      let pq : (c_step n p1 p2 g0 u c).pc1 t ≡ c.pc1 t = cs_pc1_other n p1 p2 g0 u t c e1 (ltb u n) in
+      let oq : occ t (u ∷ s) ≡ occ t s = rw e1 refl in
+      let h1 : (c_step n p1 p2 g0 u c).pc1 t ≤ len (p1 t) = omega (pq, hle) in
+      let h2 : len (p1 t) < (c_step n p1 p2 g0 u c).pc1 t + occ t s = omega (pq, hocc, oq) in
+      fair_arrives n p1 p2 g0 t s (c_step n p1 p2 g0 u c) lt h1 h2 ]
+
+-- NEW THEOREM C2 (progress for every fair-enough schedule). If every thread t < n occurs in the schedule more than
+-- len (p1 t) times, every thread arrives and the barrier releases (n >= 1, any programs, any initial state).
+pub c_fair_schedule_releases : (n : ℕ) (p1 p2 : ℕ → List Op) (m0 : ℕ → ℕ) (r0 : ℕ → ℕ → ℕ) (g0 : ℕ) (s : List ℕ) →
+    1 ≤ n → ((t : ℕ) → t < n → len (p1 t) < occ t s) →
+    ((t : ℕ) → t < n → (c_run n p1 p2 g0 s (c_init m0 r0 g0)).arrived t ≡ true)
+  × ((c_run n p1 p2 g0 s (c_init m0 r0 g0)).bar.1 ≡ suc g0)
+c_fair_schedule_releases n p1 p2 m0 r0 g0 s n1 hf =
+  let arr : (t : ℕ) → t < n → (c_run n p1 p2 g0 s (c_init m0 r0 g0)).arrived t ≡ true =
+        λ t l.
+          let z : (c_init m0 r0 g0).pc1 t ≡ 0 = refl in
+          let f : len (p1 t) < occ t s = hf t l in
+          let h1 : (c_init m0 r0 g0).pc1 t ≤ len (p1 t) = omega z in
+          let h2 : len (p1 t) < (c_init m0 r0 g0).pc1 t + occ t s = omega (z, f) in
+          fair_arrives n p1 p2 g0 t s (c_init m0 r0 g0) l h1 h2 in
+  (arr, (c_release_iff_all_arrived n p1 p2 m0 r0 g0 s n1).1 arr)

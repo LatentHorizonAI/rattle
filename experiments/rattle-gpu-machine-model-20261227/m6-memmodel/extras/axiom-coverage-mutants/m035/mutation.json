@@ -1,0 +1,14 @@
+{
+ "id": "m035",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-weak-forbidden",
+ "original_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 3 → ⊥",
+ "mutated_statement": "pub w2fsc-weak-forbidden : Allowed tW2fsc 0 → ⊥",
+ "edit": {
+  "old": "Allowed tW2fsc 3 → ⊥",
+  "new": "Allowed tW2fsc 0 → ⊥"
+ },
+ "why_wrong": "code 0 is allowed",
+ "file": "m035/mutant.antt",
+ "check_module": "M035"
+}

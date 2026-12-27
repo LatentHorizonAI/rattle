@@ -1,0 +1,1 @@
+{"crate": "cc_gpu_smoke", "source": "smoke.rt", "specs": {"Lib.antt": "SpecLib.antt", "GpuSmoke.antt": "GpuSmoke.antt"}, "proofs": {"Lib.antt": "Lib.antt"}}

@@ -1,0 +1,14 @@
+{
+ "id": "m219",
+ "module": "ScplSubsumed",
+ "theorem": "case-rw",
+ "original_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c x y",
+ "mutated_statement": "pub case-rw : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → poF es x y ≡ true → isR es x ≡ true → isW es y ≡ true → sameLoc es x y ≡ true → JC es c y x",
+ "edit": {
+  "old": "→ JC es c x y",
+  "new": "→ JC es c y x"
+ },
+ "why_wrong": "po-loc R->W goes forward",
+ "file": "m219/mutant.antt",
+ "check_module": "M219"
+}

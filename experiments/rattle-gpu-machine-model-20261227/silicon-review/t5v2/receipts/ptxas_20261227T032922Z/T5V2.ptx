@@ -1,0 +1,4861 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t5v2_lit01(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V01_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V01_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V01_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V01_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V01_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V01_PRE;
+V01_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V01_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V01_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V01_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V01_REL;
+V01_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V01_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V01_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V01_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V01_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V01_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V01_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V01_DLY;
+V01_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V01_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V01_R1;
+	bra V01_RDONE;
+V01_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V01_RDONE;
+V01_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V01_RDONE;
+V01_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V01_ROUND;
+V01_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V01_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V01_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V01_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V01_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V01_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V01_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V01_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V01_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V01_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V01_SNEXT;
+V01_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V01_SNEXT;
+V01_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V01_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V01_SLOOP;
+V01_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit02(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V02_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V02_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V02_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V02_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V02_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V02_PRE;
+V02_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V02_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V02_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V02_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V02_REL;
+V02_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V02_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V02_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V02_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V02_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V02_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V02_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V02_DLY;
+V02_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V02_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V02_R1;
+	bra V02_RDONE;
+V02_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r30, 1;
+	st.release.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V02_RDONE;
+V02_R1:
+	ld.acquire.gpu.global.u32 %q0, [%rd13];
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V02_RDONE;
+V02_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V02_ROUND;
+V02_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V02_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V02_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V02_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V02_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V02_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V02_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V02_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V02_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V02_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V02_SNEXT;
+V02_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V02_SNEXT;
+V02_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V02_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V02_SLOOP;
+V02_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit03(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V03_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V03_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V03_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V03_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V03_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V03_PRE;
+V03_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V03_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V03_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V03_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V03_REL;
+V03_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V03_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V03_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V03_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V03_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V03_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V03_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V03_DLY;
+V03_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V03_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V03_R1;
+	bra V03_RDONE;
+V03_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	fence.acq_rel.gpu;
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V03_RDONE;
+V03_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	fence.acq_rel.gpu;
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V03_RDONE;
+V03_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V03_ROUND;
+V03_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V03_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V03_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V03_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V03_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V03_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V03_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V03_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V03_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V03_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V03_SNEXT;
+V03_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V03_SNEXT;
+V03_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V03_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V03_SLOOP;
+V03_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit04(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V04_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V04_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V04_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V04_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V04_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V04_PRE;
+V04_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V04_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V04_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V04_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V04_REL;
+V04_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V04_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V04_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V04_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V04_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V04_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V04_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V04_DLY;
+V04_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V04_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V04_R1;
+	bra V04_RDONE;
+V04_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	fence.sc.gpu;
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V04_RDONE;
+V04_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	fence.sc.gpu;
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V04_RDONE;
+V04_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V04_ROUND;
+V04_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V04_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V04_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V04_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V04_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V04_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V04_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V04_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V04_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V04_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V04_SNEXT;
+V04_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V04_SNEXT;
+V04_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V04_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V04_SLOOP;
+V04_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit05(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V05_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V05_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V05_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V05_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V05_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V05_PRE;
+V05_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V05_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V05_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V05_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V05_REL;
+V05_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V05_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V05_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V05_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V05_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V05_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V05_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V05_DLY;
+V05_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V05_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V05_R1;
+	bra V05_RDONE;
+V05_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V05_RDONE;
+V05_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	bra V05_RDONE;
+V05_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V05_ROUND;
+V05_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V05_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V05_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V05_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V05_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V05_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V05_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V05_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V05_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V05_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V05_SNEXT;
+V05_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V05_SNEXT;
+V05_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V05_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V05_SLOOP;
+V05_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit06(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V06_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V06_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V06_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V06_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V06_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V06_PRE;
+V06_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V06_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V06_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V06_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V06_REL;
+V06_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V06_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V06_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V06_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V06_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V06_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V06_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V06_DLY;
+V06_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V06_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V06_R1;
+	bra V06_RDONE;
+V06_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	fence.sc.gpu;
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V06_RDONE;
+V06_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	fence.sc.gpu;
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	bra V06_RDONE;
+V06_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V06_ROUND;
+V06_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V06_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V06_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V06_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V06_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V06_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V06_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V06_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V06_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V06_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V06_SNEXT;
+V06_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V06_SNEXT;
+V06_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V06_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V06_SLOOP;
+V06_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit07(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V07_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V07_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V07_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V07_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V07_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V07_PRE;
+V07_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V07_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V07_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V07_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V07_REL;
+V07_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V07_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V07_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V07_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V07_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V07_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V07_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V07_DLY;
+V07_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V07_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V07_R1;
+	bra V07_RDONE;
+V07_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	fence.acq_rel.gpu;
+	ld.relaxed.gpu.global.u32 %q0, [%rd13];
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V07_RDONE;
+V07_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	fence.acq_rel.gpu;
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	bra V07_RDONE;
+V07_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V07_ROUND;
+V07_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V07_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V07_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V07_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V07_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V07_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V07_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V07_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V07_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V07_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V07_SNEXT;
+V07_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V07_SNEXT;
+V07_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V07_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V07_SLOOP;
+V07_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit08(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V08_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V08_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V08_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V08_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V08_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V08_PRE;
+V08_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V08_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V08_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V08_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V08_REL;
+V08_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V08_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V08_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V08_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V08_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V08_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V08_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V08_DLY;
+V08_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V08_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V08_R1;
+	bra V08_RDONE;
+V08_R0:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V08_RDONE;
+V08_R1:
+	ld.relaxed.gpu.global.u32 %q1, [%rd13];
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	bra V08_RDONE;
+V08_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V08_ROUND;
+V08_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V08_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V08_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V08_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V08_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V08_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V08_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V08_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V08_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V08_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V08_SNEXT;
+V08_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V08_SNEXT;
+V08_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V08_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V08_SLOOP;
+V08_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit09(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V09_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V09_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V09_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V09_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V09_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V09_PRE;
+V09_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V09_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V09_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V09_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V09_REL;
+V09_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V09_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V09_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V09_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V09_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V09_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V09_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V09_DLY;
+V09_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V09_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V09_R1;
+	bra V09_RDONE;
+V09_R0:
+	ld.acquire.gpu.global.u32 %q0, [%rd12];
+	mov.u32 %r30, 1;
+	st.release.gpu.global.u32 [%rd13], %r30;
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V09_RDONE;
+V09_R1:
+	ld.acquire.gpu.global.u32 %q1, [%rd13];
+	mov.u32 %r30, 1;
+	st.release.gpu.global.u32 [%rd12], %r30;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	bra V09_RDONE;
+V09_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V09_ROUND;
+V09_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V09_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V09_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V09_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V09_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V09_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V09_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V09_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V09_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V09_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V09_SNEXT;
+V09_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V09_SNEXT;
+V09_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V09_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V09_SLOOP;
+V09_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit10(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V10_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V10_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V10_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V10_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V10_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V10_PRE;
+V10_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V10_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V10_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V10_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V10_REL;
+V10_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V10_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V10_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V10_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V10_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V10_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V10_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V10_DLY;
+V10_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V10_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V10_R1;
+	bra V10_RDONE;
+V10_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V10_RDONE;
+V10_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	ld.relaxed.gpu.global.u32 %q1, [%rd12];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V10_RDONE;
+V10_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V10_ROUND;
+V10_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V10_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V10_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V10_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V10_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V10_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V10_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V10_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V10_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V10_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V10_SNEXT;
+V10_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V10_SNEXT;
+V10_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V10_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V10_SLOOP;
+V10_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit11(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V11_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V11_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V11_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V11_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V11_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V11_PRE;
+V11_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V11_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V11_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V11_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V11_REL;
+V11_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V11_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V11_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V11_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V11_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V11_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V11_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V11_DLY;
+V11_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V11_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V11_R1;
+	bra V11_RDONE;
+V11_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r30, 2;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V11_RDONE;
+V11_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r30, 2;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V11_RDONE;
+V11_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V11_ROUND;
+V11_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V11_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V11_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V11_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V11_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V11_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V11_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V11_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V11_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V11_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V11_SNEXT;
+V11_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V11_SNEXT;
+V11_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V11_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V11_SLOOP;
+V11_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit12(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V12_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V12_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V12_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V12_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V12_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V12_PRE;
+V12_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V12_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V12_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V12_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V12_REL;
+V12_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V12_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V12_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V12_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V12_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V12_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V12_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V12_DLY;
+V12_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V12_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V12_R1;
+	setp.eq.u32 %p4, %r9, 2;
+	@%p4 bra V12_R2;
+	setp.eq.u32 %p4, %r9, 3;
+	@%p4 bra V12_R3;
+	bra V12_RDONE;
+V12_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V12_RDONE;
+V12_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V12_RDONE;
+V12_R2:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	ld.relaxed.gpu.global.u32 %q1, [%rd13];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V12_RDONE;
+V12_R3:
+	ld.relaxed.gpu.global.u32 %q2, [%rd13];
+	ld.relaxed.gpu.global.u32 %q3, [%rd12];
+	min.u32 %r102, %q2, 255;
+	min.u32 %r103, %q3, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+2], %r102;
+	st.global.u8 [%rd14+3], %r103;
+	bra V12_RDONE;
+V12_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V12_ROUND;
+V12_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V12_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V12_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V12_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V12_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V12_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V12_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V12_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V12_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V12_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V12_SNEXT;
+V12_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V12_SNEXT;
+V12_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V12_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V12_SLOOP;
+V12_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit13(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V13_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V13_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V13_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V13_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V13_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V13_PRE;
+V13_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V13_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V13_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V13_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V13_REL;
+V13_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V13_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V13_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V13_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V13_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V13_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V13_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V13_DLY;
+V13_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V13_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V13_R1;
+	setp.eq.u32 %p4, %r9, 2;
+	@%p4 bra V13_R2;
+	setp.eq.u32 %p4, %r9, 3;
+	@%p4 bra V13_R3;
+	bra V13_RDONE;
+V13_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V13_RDONE;
+V13_R1:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	mov.u32 %r39, %clock;
+	bra V13_RDONE;
+V13_R2:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	fence.sc.gpu;
+	ld.relaxed.gpu.global.u32 %q1, [%rd13];
+	min.u32 %r100, %q0, 255;
+	min.u32 %r101, %q1, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	st.global.u8 [%rd14+1], %r101;
+	bra V13_RDONE;
+V13_R3:
+	ld.relaxed.gpu.global.u32 %q2, [%rd13];
+	fence.sc.gpu;
+	ld.relaxed.gpu.global.u32 %q3, [%rd12];
+	min.u32 %r102, %q2, 255;
+	min.u32 %r103, %q3, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+2], %r102;
+	st.global.u8 [%rd14+3], %r103;
+	bra V13_RDONE;
+V13_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V13_ROUND;
+V13_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V13_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V13_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V13_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V13_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V13_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V13_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V13_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V13_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V13_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V13_SNEXT;
+V13_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V13_SNEXT;
+V13_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V13_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V13_SLOOP;
+V13_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit14(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V14_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V14_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V14_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V14_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V14_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V14_PRE;
+V14_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V14_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V14_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V14_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V14_REL;
+V14_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V14_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V14_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V14_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V14_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V14_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V14_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V14_DLY;
+V14_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V14_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V14_R1;
+	setp.eq.u32 %p4, %r9, 2;
+	@%p4 bra V14_R2;
+	bra V14_RDONE;
+V14_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V14_RDONE;
+V14_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	mov.u32 %r30, 1;
+	st.release.gpu.global.u32 [%rd13], %r30;
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V14_RDONE;
+V14_R2:
+	ld.acquire.gpu.global.u32 %q1, [%rd13];
+	ld.relaxed.gpu.global.u32 %q2, [%rd12];
+	min.u32 %r101, %q1, 255;
+	min.u32 %r102, %q2, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	st.global.u8 [%rd14+2], %r102;
+	bra V14_RDONE;
+V14_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V14_ROUND;
+V14_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V14_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V14_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V14_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V14_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V14_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V14_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V14_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V14_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V14_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V14_SNEXT;
+V14_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V14_SNEXT;
+V14_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V14_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V14_SLOOP;
+V14_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_lit15(
+	.param .u64 p_loc,
+	.param .u64 p_assign,
+	.param .u64 p_regs,
+	.param .u64 p_tim,
+	.param .u64 p_sync,
+	.param .u64 p_stat,
+	.param .u64 p_scratch,
+	.param .u32 p_nroles,
+	.param .u32 p_rounds,
+	.param .u32 p_ninst,
+	.param .u32 p_ntw,
+	.param .u32 p_spinmax,
+	.param .u32 p_tspinmax,
+	.param .u32 p_margin,
+	.param .u32 p_seed,
+	.param .u32 p_dm0,
+	.param .u32 p_dm1,
+	.param .u32 p_dm2,
+	.param .u32 p_dm3,
+	.param .u32 p_smode,
+	.param .u32 p_spat,
+	.param .u32 p_tn,
+	.param .u32 p_tstride,
+	.param .u32 p_smask,
+	.param .u32 p_siters,
+	.param .u32 p_pre,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+.maxnreg 64
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_assign];
+	ld.param.u64 %rd3, [p_regs];
+	ld.param.u64 %rd4, [p_tim];
+	ld.param.u64 %rd5, [p_sync];
+	ld.param.u64 %rd6, [p_stat];
+	ld.param.u64 %rd7, [p_scratch];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	cvta.to.global.u64 %rd4, %rd4;
+	cvta.to.global.u64 %rd5, %rd5;
+	cvta.to.global.u64 %rd6, %rd6;
+	cvta.to.global.u64 %rd7, %rd7;
+	ld.param.u32 %r40, [p_nroles];
+	ld.param.u32 %r41, [p_rounds];
+	ld.param.u32 %r42, [p_ninst];
+	ld.param.u32 %r43, [p_ntw];
+	ld.param.u32 %r44, [p_spinmax];
+	ld.param.u32 %r45, [p_tspinmax];
+	ld.param.u32 %r46, [p_margin];
+	ld.param.u32 %r47, [p_seed];
+	ld.param.u32 %r48, [p_dm0];
+	ld.param.u32 %r49, [p_dm1];
+	ld.param.u32 %r50, [p_dm2];
+	ld.param.u32 %r51, [p_dm3];
+	ld.param.u32 %r52, [p_smode];
+	ld.param.u32 %r53, [p_spat];
+	ld.param.u32 %r54, [p_tn];
+	ld.param.u32 %r55, [p_tstride];
+	ld.param.u32 %r56, [p_smask];
+	ld.param.u32 %r57, [p_siters];
+	ld.param.u32 %r58, [p_pre];
+	ld.param.u32 %r90, [p_bsz];
+	ld.param.u32 %r91, [p_yoff];
+	cvt.u64.u32 %rd25, %r91;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	mov.u32 %r5, %laneid;
+	mov.u32 %r6, %smid;
+	setp.eq.u32 %p10, %r5, 0;
+	mul.wide.u32 %rd18, %r41, 256;
+	add.s64 %rd18, %rd5, %rd18;
+	add.s64 %rd19, %rd18, 128;
+	add.s64 %rd20, %rd18, 256;
+	mul.lo.u32 %r12, %r4, 0x9E3779B1;
+	xor.b32 %r12, %r12, %r47;
+	mul.wide.u32 %rd10, %r4, 4;
+	add.s64 %rd10, %rd2, %rd10;
+	ld.global.u32 %r7, [%rd10];
+	setp.eq.u32 %p1, %r7, 0xffffffff;
+	@%p1 bra V15_STRESS;
+	shr.u32 %r8, %r7, 2;
+	and.b32 %r9, %r7, 3;
+	shr.u32 %r10, %r8, 5;
+	sub.u32 %r21, %r43, 1;
+	mov.u32 %r11, 0;
+V15_ROUND:
+	setp.ge.u32 %p2, %r11, %r41;
+	@%p2 bra V15_FINISH;
+	mad.lo.u32 %r13, %r11, %r42, %r8;
+	mul.wide.u32 %rd11, %r13, %r90;
+	add.s64 %rd12, %rd1, %rd11;
+	add.s64 %rd13, %rd12, %rd25;
+	mul.wide.u32 %rd11, %r13, 4;
+	add.s64 %rd14, %rd3, %rd11;
+	mad.lo.u32 %r14, %r13, %r40, %r9;
+	mul.wide.u32 %rd11, %r14, 16;
+	add.s64 %rd15, %rd4, %rd11;
+	mul.wide.u32 %rd11, %r11, 256;
+	add.s64 %rd16, %rd5, %rd11;
+	add.s64 %rd17, %rd16, 128;
+	mov.u32 %r15, 0;
+V15_PRE:
+	setp.ge.u32 %p3, %r15, %r58;
+	@%p3 bra V15_ARRIVE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r16, %r12, 8;
+	and.b32 %r16, %r16, %r56;
+	mul.wide.u32 %rd21, %r16, 4;
+	add.s64 %rd21, %rd7, %rd21;
+	ld.volatile.global.u32 %r17, [%rd21];
+	add.u32 %r17, %r17, 1;
+	st.volatile.global.u32 [%rd21], %r17;
+	add.u32 %r15, %r15, 1;
+	bra V15_PRE;
+V15_ARRIVE:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd16], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	@%p11 mov.u32 %r22, %globaltimer_lo;
+	@%p11 add.u32 %r22, %r22, %r46;
+	@%p11 or.b32 %r22, %r22, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd20], %r11;
+	@%p11 st.relaxed.gpu.global.u32 [%rd17], %r22;
+	mov.u32 %r23, 0;
+V15_POLL:
+	ld.relaxed.gpu.global.u32 %r24, [%rd17];
+	setp.ne.u32 %p12, %r24, 0;
+	@%p12 bra V15_GOT;
+	add.u32 %r23, %r23, 1;
+	setp.lt.u32 %p13, %r23, %r44;
+	@%p13 bra V15_POLL;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6], 1;
+	mov.u32 %r25, 1;
+	mov.u32 %r26, 0;
+	mov.u32 %r27, %globaltimer_lo;
+	bra V15_REL;
+V15_GOT:
+	mov.u32 %r25, 0;
+	mov.u32 %r26, 0;
+V15_TSPIN:
+	mov.u32 %r27, %globaltimer_lo;
+	sub.u32 %r28, %r27, %r24;
+	setp.ge.s32 %p14, %r28, 0;
+	@%p14 bra V15_REL;
+	add.u32 %r26, %r26, 1;
+	setp.lt.u32 %p15, %r26, %r45;
+	@%p15 bra V15_TSPIN;
+	or.b32 %r25, %r25, 4;
+	@%p10 red.relaxed.gpu.global.add.u32 [%rd6+4], 1;
+V15_REL:
+	mov.u32 %r29, %clock;
+	setp.eq.u32 %p16, %r26, 0;
+	@%p16 or.b32 %r25, %r25, 2;
+	and.pred %p17, %p16, %p10;
+	@%p17 red.relaxed.gpu.global.add.u32 [%rd6+20], 1;
+	mul.lo.u32 %r31, %r11, 0x9E3779B1;
+	xor.b32 %r31, %r31, %r47;
+	mul.lo.u32 %r32, %r10, 0x85EBCA77;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r32, %r9, 0xC2B2AE3D;
+	xor.b32 %r31, %r31, %r32;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x7FEB352D;
+	shr.u32 %r32, %r31, 15;
+	xor.b32 %r31, %r31, %r32;
+	mul.lo.u32 %r31, %r31, 0x846CA68B;
+	shr.u32 %r32, %r31, 16;
+	xor.b32 %r31, %r31, %r32;
+	and.b32 %r33, %r11, 3;
+	setp.eq.u32 %p18, %r33, 1;
+	selp.u32 %r34, %r49, %r48, %p18;
+	setp.eq.u32 %p18, %r33, 2;
+	selp.u32 %r34, %r50, %r34, %p18;
+	setp.eq.u32 %p18, %r33, 3;
+	selp.u32 %r34, %r51, %r34, %p18;
+	and.b32 %r34, %r31, %r34;
+	mov.u32 %r35, 0;
+V15_DLY:
+	mov.u32 %r36, %clock;
+	sub.u32 %r37, %r36, %r29;
+	setp.ge.u32 %p19, %r37, %r34;
+	@%p19 bra V15_GO;
+	add.u32 %r35, %r35, 1;
+	setp.lt.u32 %p20, %r35, 8192;
+	@%p20 bra V15_DLY;
+V15_GO:
+	mov.u32 %r38, %clock;
+	mov.u32 %r39, %r38;
+	setp.eq.u32 %p4, %r9, 0;
+	@%p4 bra V15_R0;
+	setp.eq.u32 %p4, %r9, 1;
+	@%p4 bra V15_R1;
+	setp.eq.u32 %p4, %r9, 2;
+	@%p4 bra V15_R2;
+	bra V15_RDONE;
+V15_R0:
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd12], %r30;
+	mov.u32 %r39, %clock;
+	bra V15_RDONE;
+V15_R1:
+	ld.relaxed.gpu.global.u32 %q0, [%rd12];
+	mov.u32 %r30, 1;
+	st.relaxed.gpu.global.u32 [%rd13], %r30;
+	min.u32 %r100, %q0, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+0], %r100;
+	bra V15_RDONE;
+V15_R2:
+	ld.relaxed.gpu.global.u32 %q1, [%rd13];
+	ld.relaxed.gpu.global.u32 %q2, [%rd12];
+	min.u32 %r101, %q1, 255;
+	min.u32 %r102, %q2, 255;
+	mov.u32 %r39, %clock;
+	st.global.u8 [%rd14+1], %r101;
+	st.global.u8 [%rd14+2], %r102;
+	bra V15_RDONE;
+V15_RDONE:
+	sub.u32 %r60, %r38, %r29;
+	sub.u32 %r61, %r39, %r38;
+	min.u32 %r61, %r61, 65535;
+	shl.b32 %r62, %r6, 24;
+	and.b32 %r63, %r25, 255;
+	shl.b32 %r63, %r63, 16;
+	or.b32 %r62, %r62, %r63;
+	or.b32 %r62, %r62, %r61;
+	st.global.v4.u32 [%rd15], {%r27, %r29, %r60, %r62};
+	add.u32 %r11, %r11, 1;
+	bra V15_ROUND;
+V15_FINISH:
+	mov.u32 %r20, 0xffffffff;
+	@%p10 atom.relaxed.gpu.global.add.u32 %r20, [%rd18], 1;
+	setp.eq.u32 %p11, %r20, %r21;
+	mov.u32 %r64, 1;
+	@%p11 st.relaxed.gpu.global.u32 [%rd19], %r64;
+	red.relaxed.gpu.global.add.u32 [%rd6+8], %r64;
+	ret;
+V15_STRESS:
+	mov.u32 %r70, 0;
+	setp.eq.u32 %p21, %r52, 3;
+	@%p21 bra V15_SDONE;
+	mov.u32 %r71, 0;
+	shr.u32 %r72, %r4, 5;
+	rem.u32 %r73, %r72, %r54;
+	mul.lo.u32 %r73, %r73, %r55;
+	add.u32 %r73, %r73, %r5;
+	mul.wide.u32 %rd22, %r73, 4;
+	add.s64 %rd22, %rd7, %rd22;
+	and.b32 %r74, %r5, 15;
+	shl.b32 %r74, %r74, 2;
+	add.u32 %r74, %r74, 64;
+V15_SLOOP:
+	setp.ge.u32 %p22, %r70, %r57;
+	@%p22 bra V15_SDONE;
+	and.b32 %r75, %r70, 7;
+	setp.ne.u32 %p23, %r75, 0;
+	@%p23 bra V15_SBODY;
+	ld.relaxed.gpu.global.u32 %r76, [%rd19];
+	setp.ne.u32 %p24, %r76, 0;
+	@%p24 bra V15_SDONE;
+	ld.relaxed.gpu.global.u32 %r71, [%rd20];
+	min.u32 %r71, %r71, %r41;
+V15_SBODY:
+	setp.eq.u32 %p25, %r52, 1;
+	@%p25 bra V15_STGT;
+	setp.eq.u32 %p25, %r52, 2;
+	@%p25 bra V15_SLINE;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	and.b32 %r77, %r77, %r56;
+	mul.wide.u32 %rd23, %r77, 4;
+	add.s64 %rd23, %rd7, %rd23;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+	bra V15_SNEXT;
+V15_STGT:
+	and.b32 %r79, %r53, 2;
+	setp.ne.u32 %p26, %r79, 0;
+	@%p26 st.volatile.global.u32 [%rd22], %r70;
+	@!%p26 ld.volatile.global.u32 %r78, [%rd22];
+	and.b32 %r79, %r53, 1;
+	setp.ne.u32 %p27, %r79, 0;
+	@%p27 st.volatile.global.u32 [%rd22], %r70;
+	@!%p27 ld.volatile.global.u32 %r78, [%rd22];
+	bra V15_SNEXT;
+V15_SLINE:
+	setp.ge.u32 %p28, %r71, %r41;
+	@%p28 mov.u32 %r71, 0;
+	mad.lo.u32 %r12, %r12, 1664525, 1013904223;
+	shr.u32 %r77, %r12, 8;
+	rem.u32 %r77, %r77, %r42;
+	mad.lo.u32 %r77, %r71, %r42, %r77;
+	mul.wide.u32 %rd23, %r77, %r90;
+	add.s64 %rd23, %rd1, %rd23;
+	and.b32 %r79, %r70, 1;
+	mul.lo.u32 %r79, %r79, %r91;
+	add.u32 %r79, %r79, %r74;
+	cvt.u64.u32 %rd24, %r79;
+	add.s64 %rd23, %rd23, %rd24;
+	ld.volatile.global.u32 %r78, [%rd23];
+	add.u32 %r78, %r78, 1;
+	st.volatile.global.u32 [%rd23], %r78;
+V15_SNEXT:
+	add.u32 %r70, %r70, 1;
+	bra V15_SLOOP;
+V15_SDONE:
+	red.relaxed.gpu.global.add.u32 [%rd6+12], %r70;
+	mov.u32 %r64, 1;
+	red.relaxed.gpu.global.add.u32 [%rd6+16], %r64;
+	ret;
+}
+
+.visible .entry t5v2_gather(
+	.param .u64 p_loc,
+	.param .u64 p_regs,
+	.param .u64 p_keys,
+	.param .u32 p_n,
+	.param .u32 p_bsz,
+	.param .u32 p_yoff
+)
+{
+	.reg .pred %p<40>;
+	.reg .b32 %r<128>;
+	.reg .b64 %rd<48>;
+	.reg .b32 %q<4>;
+
+	ld.param.u64 %rd1, [p_loc];
+	ld.param.u64 %rd2, [p_regs];
+	ld.param.u64 %rd3, [p_keys];
+	ld.param.u32 %r9, [p_n];
+	ld.param.u32 %r13, [p_bsz];
+	ld.param.u32 %r14, [p_yoff];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	cvta.to.global.u64 %rd3, %rd3;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r9;
+	@%p1 bra G_DONE;
+	mul.wide.u32 %rd5, %r4, %r13;
+	add.s64 %rd6, %rd1, %rd5;
+	cvt.u64.u32 %rd9, %r14;
+	add.s64 %rd9, %rd6, %rd9;
+	ld.relaxed.gpu.global.u32 %r10, [%rd6];
+	ld.relaxed.gpu.global.u32 %r11, [%rd9];
+	min.u32 %r10, %r10, 255;
+	min.u32 %r11, %r11, 255;
+	shl.b32 %r11, %r11, 8;
+	or.b32 %r10, %r10, %r11;
+	mul.wide.u32 %rd7, %r4, 4;
+	add.s64 %rd7, %rd2, %rd7;
+	ld.global.u32 %r12, [%rd7];
+	mul.wide.u32 %rd8, %r4, 8;
+	add.s64 %rd8, %rd3, %rd8;
+	st.global.v2.u32 [%rd8], {%r12, %r10};
+G_DONE:
+	ret;
+}

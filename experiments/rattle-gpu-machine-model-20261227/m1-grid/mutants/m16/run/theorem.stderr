@@ -1,0 +1,36 @@
+error: `gpu_mm_grid_thread_x` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m16/gpu_mm_grid.rt:59:1
+   |
+59 | pub extern "C" fn gpu_mm_grid_thread_x(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { t : ℕ; ntx : ℕ; nty : ℕ; ntz : ℕ; }
+      ranges : { t : args.t < (2 ^ 64); ntx : args.ntx < (2 ^ 32); nty : args.nty < (2 ^ 32); ntz : args.ntz < (2 ^ 32); }
+      after-if-ntx-eq0-2 : { branch :
+      | inl way
+        if-ntx-eq0 : { is : args.ntx ≡ 0; }
+      | inr way
+        if-ntx-eq0 : { is : ¬ (args.ntx ≡ 0); }
+        if-nty-eq0 : { is : args.nty ≡ 0; }
+      }
+      -- no longer known: after-if-ntx-eq0-2
+      if-ntx-eq0 : { is : ¬ (args.ntx ≡ 0); }
+      if-nty-eq0 : { is : ¬ (args.nty ≡ 0); }
+    goal returns-clause-exact, line 65 : ⟦result ≡ cond (ltb t (cta_threads ntx nty ntz)) (thread_x t ntx) 4294967295⟧ where t = args.t, ntx = args.ntx, nty = args.nty, ntz = args.ntz, result = args.t % args.ntx
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_grid.contracts.gpu_mm_grid_thread_x-ensures-exact {𝓁} record {} known.this-call known.args.t known.args.ntx known.args.nty known.args.ntz (Prim.Native.Nat.◌%◌ known.args.t known.args.ntx)`
+      -- at `std.Bool.cond (native.Bool.ltb known.args.t (Rattle.gpu_mm_grid.specs.GpuGrid.cta_threads known.args.ntx known.args.nty known.args.ntz)) (Rattle.gpu_mm_grid.specs.GpuGrid.thread_x known.args.t known.args.ntx) 4294967295`
+      -- = `4294967295`, `known.args.ntx` = `1`, `known.args.nty` = `1`, `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.t) (Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌*◌ known.args.ntx known.args.nty) known.args.ntz)`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.ltb known.args.t (Rattle.gpu_mm_grid.specs.GpuGrid.cta_threads known.args.ntx known.args.nty known.args.ntz)` = `std.Bool.false`, `known.args.t` = `0`
+      -- `Prim.Native.Nat.◌%◌ known.args.t known.args.ntx` = `0`, `known.args.ntz` = `0`, `Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌*◌ known.args.ntx known.args.nty) known.args.ntz` = `0`
+      -- `Prim.Native.Nat.◌*◌ known.args.ntx (Prim.Native.Nat.◌/◌ known.args.t known.args.ntx)` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_thread_x-returns-clause-exact-goal
+      pub gpu_mm_grid_thread_x-returns-clause-exact {𝓁} : gpu_mm_grid_thread_x-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_thread_x-returns-clause-exact known = grind_qf
+
+found 1 error

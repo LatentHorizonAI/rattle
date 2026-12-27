@@ -1,0 +1,14 @@
+{
+ "id": "m087",
+ "module": "AxiomCoverage",
+ "theorem": "catalogue-programs",
+ "original_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+ "mutated_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPfar oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+ "edit": {
+  "old": "(tMPra ≡ mkT pMPra oMPra)",
+  "new": "(tMPra ≡ mkT pMPfar oMPra)"
+ },
+ "why_wrong": "MP+rel+acq has no fences",
+ "file": "m087/mutant.antt",
+ "check_module": "M087"
+}

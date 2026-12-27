@@ -1,0 +1,11 @@
+src/ExitRelease.antt:237:81: TypeMismatch: expected type `suc u < n`, but this has type `u < n` — `omega` may prove what is wanted; `omega h` also reads a term `h` (in `ep_exits_counted_releases`)
+src/ExitRelease.antt:243:5: DependsOnUnadmitted: 1 declaration that depends on `ep_exits_counted_releases`, which was rejected, was not checked: exit_counting_decides
+
+--- stderr ---
+src/GpuBarrier.antt: 226 declaration(s) admitted (unchanged since it was last checked: loaded from the cache, its elaboration taken from it; 603 kernel item(s) admitted on trust, not checked again)
+src/ExitRelease.antt: 46 declaration(s) admitted, 2 rejected, 0 with holes; 46 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+src/Lib.antt: 0 declaration(s) admitted (unchanged since it was last checked, and nothing that it uses has changed; its cached file was not opened, so its 0 kernel item(s) were not checked again)
+antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted, 2 not, with 36 module(s) of its dependencies (36 loaded from the cache (elaboration taken from it)); 3994 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 46 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 8 of the unchanged module(s) not opened: this run's kernel saw none of their 225 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in none of the checks by which this session admitted an item of this library or of what it reaches, and the items admitted on trust had no check in it; 3 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 3 module(s), 1 with errors, 272 declaration(s) admitted, 2 not, in 0.35 s
+
+RC=1

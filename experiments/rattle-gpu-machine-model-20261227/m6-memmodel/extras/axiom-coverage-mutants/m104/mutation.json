@@ -1,0 +1,14 @@
+{
+ "id": "m104",
+ "module": "AxiomCoverage",
+ "theorem": "wrc-rel-acq-drop-profile",
+ "original_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub wrc-rel-acq-drop-profile : dropProfile pWRCra oWRCra 3 ≡ [ false, true, false, true, false ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, true, false, true, false ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m104/mutant.antt",
+ "check_module": "M104"
+}

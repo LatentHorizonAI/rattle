@@ -1,0 +1,42 @@
+error: `gpu_mm_barrier_arrive` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m11/barrier.rt:14:1
+   |
+14 | pub extern "C" fn gpu_mm_barrier_arrive(arrived: u32, expected: u32, generation: u32) -> u64
+   | ^
+      this-call : ThisCall
+      args : { arrived : ℕ; expected : ℕ; generation : ℕ; }
+      ranges : { arrived : args.arrived < (2 ^ 32); expected : args.expected < (2 ^ 32); generation : args.generation < (2 ^ 32); }
+      a : { result : ℕ; is : a.result ≡ args.arrived + 1; range : a.result < (2 ^ 64); }
+      if-a-expected : { is : a.result < args.expected; }
+      -- no longer known: if-a-expected
+      if-a-expected : { is : args.expected ≤ a.result; }
+      -- no longer known: if-a-expected
+      if-a-expected : { value : ℕ; branch :
+      | inl way
+        if-a-expected : { is : a.result < args.expected; }
+        value-is : if-a-expected.value ≡ (args.generation * 4294967296) + a.result
+      | inr way
+        if-a-expected : { is : args.expected ≤ a.result; }
+        value-is : if-a-expected.value ≡ (args.generation % 4294967296) * 4294967296
+      }
+      ranges-if-a-expected : { value : if-a-expected.value < (2 ^ 64); }
+    goal returns-clause-exact, line 22 : ⟦result ≡ arrive_packed expected arrived generation⟧ where arrived = args.arrived, expected = args.expected, generation = args.generation, result = if-a-expected.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_arrive-ensures-exact {𝓁} record {} known.this-call known.args.arrived known.args.expected known.args.generation known.if-a-expected.value`
+      -- at `Prim.Native.Nat.◌%◌ (Rattle.gpu_mm_barrier.specs.GpuBarrier.arrive known.args.expected (known.args.arrived, known.args.generation)).1 4294967296` = `0`
+      -- `(Rattle.gpu_mm_barrier.specs.GpuBarrier.arrive known.args.expected (known.args.arrived, known.args.generation)).1` = `4294967296`
+      -- `(Rattle.gpu_mm_barrier.specs.GpuBarrier.arrive known.args.expected (known.args.arrived, known.args.generation)).0` = `0`, `known.if-a-expected.value` = `18446744069414584320`
+      -- `Prim.Native.Nat.compare (Prim.Native.Nat.suc (Prim.Native.Nat.suc known.args.arrived)) known.args.expected` = `Prim.Native.Nat.gt`
+      -- `native.Bool.ltb (Prim.Native.Nat.suc known.args.arrived) known.args.expected` = `std.Bool.false`, `known.args.generation` = `4294967295`, `known.args.arrived` = `0`, `known.args.expected` = `0`
+      -- `Prim.Native.Nat.◌/◌ (Rattle.gpu_mm_barrier.specs.GpuBarrier.arrive known.args.expected (known.args.arrived, known.args.generation)).1 4294967296` = `1`, `known.a.result` = `1`
+      -- `Prim.Native.Nat.◌%◌ known.args.generation 4294967296` = `4294967295`, `Prim.Native.Nat.◌/◌ known.args.generation 4294967296` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_arrive-returns-clause-exact-goal
+      pub gpu_mm_barrier_arrive-returns-clause-exact {𝓁} : gpu_mm_barrier_arrive-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_arrive-returns-clause-exact known = grind_qf
+
+found 1 error

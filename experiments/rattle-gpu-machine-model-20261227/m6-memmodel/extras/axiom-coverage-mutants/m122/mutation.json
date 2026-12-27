@@ -1,0 +1,14 @@
+{
+ "id": "m122",
+ "module": "ScplSubsumed",
+ "theorem": "eqb-trans",
+ "original_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ true → eqb a d ≡ true",
+ "mutated_statement": "pub eqb-trans : (a b d : ℕ) → eqb a b ≡ true → eqb b d ≡ false → eqb a d ≡ true",
+ "edit": {
+  "old": "eqb b d ≡ true →",
+  "new": "eqb b d ≡ false →"
+ },
+ "why_wrong": "a = b = 0, d = 1",
+ "file": "m122/mutant.antt",
+ "check_module": "M122"
+}

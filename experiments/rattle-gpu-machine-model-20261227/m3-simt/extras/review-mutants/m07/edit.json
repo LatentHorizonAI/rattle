@@ -1,0 +1,11 @@
+{
+ "id": "m07",
+ "target": "branch_cost_splits",
+ "what": "the taken half's branch issue left out of the left side, same omega proof",
+ "edits": [
+  [
+   "  cost (If e s t) active R + issue (taken_set active e R) + issue (not_taken_set active e R)\n  ≡ issue active",
+   "  cost (If e s t) active R + issue (not_taken_set active e R)\n  ≡ issue active"
+  ]
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m068",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-only-profile",
+ "original_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ true, true, true, false, true ]",
+ "mutated_statement": "pub w2fsc-only-profile : onlyProfile pW2fsc oW2fsc 3 ≡ [ false, true, true, false, true ]",
+ "edit": {
+  "old": "[ true, true, true, false, true ]",
+  "new": "[ false, true, true, false, true ]"
+ },
+ "why_wrong": "wrong entry for another single axiom",
+ "file": "m068/mutant.antt",
+ "check_module": "M068"
+}

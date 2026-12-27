@@ -1,0 +1,14 @@
+{
+ "id": "m141",
+ "module": "ScplSubsumed",
+ "theorem": "lt-irr",
+ "original_statement": "pub lt-irr : (p : ℕ) → p < p → ⊥",
+ "mutated_statement": "pub lt-irr : (p : ℕ) → p ≤ p → ⊥",
+ "edit": {
+  "old": "p < p → ⊥",
+  "new": "p ≤ p → ⊥"
+ },
+ "why_wrong": "p ≤ p holds",
+ "file": "m141/mutant.antt",
+ "check_module": "M141"
+}

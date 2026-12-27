@@ -1,0 +1,14 @@
+{
+ "id": "m080",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-coherence-alone-forbids",
+ "original_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+ "mutated_statement": "pub w2fsc-coherence-alone-forbids : AllowedSel (onlySel 3) pW2fsc oW2fsc 1 → ⊥",
+ "edit": {
+  "old": "AllowedSel (onlySel 3) pW2fsc oW2fsc 3 → ⊥",
+  "new": "AllowedSel (onlySel 3) pW2fsc oW2fsc 1 → ⊥"
+ },
+ "why_wrong": "Coherence alone allows that code",
+ "file": "m080/mutant.antt",
+ "check_module": "M080"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "m02",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "release resets the count but keeps the generation; breaks barrier_counts / release_frees_waiters",
+  "old": "arrive e s = cond (ltb (suc s.0) e) (suc s.0, s.1) (0, suc s.1)",
+  "new": "arrive e s = cond (ltb (suc s.0) e) (suc s.0, s.1) (0, s.1)",
+  "mutated_sha256": "6d6919a436aef849effcf20ab08239dca033cb831690e418ab6d52d2dd1e8b61",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m02/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m02/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.11,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:73:66: TypeMismatch: in `arrive_ge`: as printed, the two types differ only where one has `suc s.1` (expected), right after `(cond {A = \u2115 \u00d7 \u2115} false (suc s.0, s.1) (0, s.1)).1 \u2261`",
+  "verdict": "REJECTED"
+}

@@ -1,0 +1,351 @@
+{
+ "schema": "cc-gpu-machine-model.mutants.v1",
+ "module": "m6-memmodel",
+ "tag": "c",
+ "total": 17,
+ "rejected": 17,
+ "survived": [],
+ "mutants": [
+  {
+   "id": "m01",
+   "kind": "theory",
+   "description": "relpat-no-fence: drop pattern 3 (fence then strong write) from release patterns",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "((isRel es w && eqb a w) || ((isW es a && (isRel es a && (sameLoc es a w && poF es a w))) || (isFence es a && poF es a w)))",
+     "new": "((isRel es w && eqb a w) || (isW es a && (isRel es a && (sameLoc es a w && poF es a w))))",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m01-c/antt mutants/m01-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1095:16: TypeMismatch: in `mp-far-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMPfar) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 12.78,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m01-c/check.log"
+  },
+  {
+   "id": "m02",
+   "kind": "theory",
+   "description": "acqpat-no-acquire-load: an ld.acquire alone is no acquire pattern",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "((isAcq es r && eqb r b) || ",
+     "new": "((false && eqb r b) || ",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m02-c/antt mutants/m02-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1025:15: TypeMismatch: in `mp-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 24.26,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m02-c/check.log"
+  },
+  {
+   "id": "m03",
+   "kind": "theory",
+   "description": "sw-without-S: fence.sc order S no longer synchronizes",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "swOf n sm rr aq = tab n (λ a b. mget sm a b || anyb n (λ r. mget rr a r && mget aq r b))",
+     "new": "swOf n sm rr aq = tab n (λ a b. anyb n (λ r. mget rr a r && mget aq r b))",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m03-c/antt mutants/m03-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1266:16: TypeMismatch: in `sb-fsc-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tSBfsc) (1 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 18.84,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m03-c/check.log"
+  },
+  {
+   "id": "m04",
+   "kind": "theory",
+   "description": "fr-co-reversed: fr = rf⁻¹ ; co⁻¹ instead of rf⁻¹ ; co",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "anyb n (λ w. mget rfm w a && mget cm w b)",
+     "new": "anyb n (λ w. mget rfm w a && mget cm b w)",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m04-c/antt mutants/m04-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 18.06,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m04-c/check.log"
+  },
+  {
+   "id": "m05",
+   "kind": "theory",
+   "description": "checker-drops-fence-sc: the Boolean checker skips the Fence-SC axiom",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "fscB n es ca sm = allb n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b)))",
+     "new": "fscB n es ca sm = true",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m05-c/antt mutants/m05-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:567:10: TypeMismatch: in `checkM-complete`: as printed, the two types differ only where one has `fscB n es (causOf n rfm (clo n 4 bm)) sm`",
+   "status": "REJECTED",
+   "elapsed_s": 11.73,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m05-c/check.log"
+  },
+  {
+   "id": "m06",
+   "kind": "theory",
+   "description": "closure-one-squaring: closures by 1 squaring (paths <= 2) instead of 4",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "clo n 4",
+     "new": "clo n 1",
+     "occurrences": 44
+    },
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "clo-sound n 4",
+     "new": "clo-sound n 1",
+     "occurrences": 3
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m06-c/antt mutants/m06-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1025:15: TypeMismatch: in `mp-ra-is-sc`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL (upRA tMP)) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 18.97,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m06-c/check.log"
+  },
+  {
+   "id": "m07",
+   "kind": "theory",
+   "description": "po-off-by-one: program order uses pos a <= pos b (reflexive)",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "ltb (ev es a).pos (ev es b).pos",
+     "new": "ltb (ev es a).pos (suc (ev es b).pos)",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m07-c/antt mutants/m07-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 13.49,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m07-c/check.log"
+  },
+  {
+   "id": "m08",
+   "kind": "theory",
+   "description": "outcome-weight-off-by-one: observable i weighted 2^(i+1)",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "(nE (evsOf t.prog)) t.obs 1",
+     "new": "(nE (evsOf t.prog)) t.obs 2",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m08-c/antt mutants/m08-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:985:12: TypeMismatch: in `mp-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMP) (0 ∷ 1 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 29.77,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m08-c/check.log"
+  },
+  {
+   "id": "m09",
+   "kind": "theory",
+   "description": "wrong-expected-verdict: claim the SB weak outcome is forbidden",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "pub sb-weak-verdict : verdict tSB 0 ≡ true",
+     "new": "pub sb-weak-verdict : verdict tSB 0 ≡ false",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m09-c/antt mutants/m09-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1214:19: TypeMismatch: in `sb-weak-verdict`: expected type `verdict tSB 0 ≡ false`, but this has type `verdict tSB 0 ≡ memN 0 (0 ∷ 1 ∷ 2 ∷ 3 ∷ [])`",
+   "status": "REJECTED",
+   "elapsed_s": 11.86,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m09-c/check.log"
+  },
+  {
+   "id": "m10",
+   "kind": "theory",
+   "description": "dropped-hypothesis: verdict-sound without the closure certificate",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "(t : Test) (k : ℕ) → closedAll t ≡ true → verdict t k ≡ true → Allowed t k",
+     "new": "(t : Test) (k : ℕ) → verdict t k ≡ true → Allowed t k",
+     "occurrences": 1
+    },
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "verdict-sound t k hc h = vs-up",
+     "new": "verdict-sound t k h = vs-up",
+     "occurrences": 1
+    },
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "(closedC (evsOf t.prog)) c hc ip) q.1)",
+     "new": "(closedC (evsOf t.prog)) c refl ip) q.1)",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m10-c/antt mutants/m10-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:811:133: TypeMismatch: in `verdict-sound`: as printed, the two types differ only where one has `true` (expected), right after `allProd (opts (evsOf t.prog)) (closedC (evsOf t.prog)) ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 11.85,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m10-c/check.log"
+  },
+  {
+   "id": "m11",
+   "kind": "theory",
+   "description": "table-wrong-mask: export table row 13 (IRIW+F.sc) claims code 5 allowed",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "cond (eqb t 13) 65503",
+     "new": "cond (eqb t 13) 65535",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m11-c/antt mutants/m11-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1713:95: TypeMismatch: in `iriw-fsc-table`: expected type `false ≡ true`, but this has type `false ≡ false`",
+   "status": "REJECTED",
+   "elapsed_s": 10.79,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m11-c/check.log"
+  },
+  {
+   "id": "m12",
+   "kind": "theory",
+   "description": "sc-machine-reads-zero: the SC interleaving machine's loads always return 0",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "stepReg es e mem regs i = cond (isR es e && eqb i e) (mem (ev es e).loc) (regs i)",
+     "new": "stepReg es e mem regs i = cond (isR es e && eqb i e) 0 (regs i)",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m12-c/antt mutants/m12-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1014:13: TypeMismatch: in `mp-sc-set`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (scCodes tMP) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 11.77,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m12-c/check.log"
+  },
+  {
+   "id": "m17",
+   "kind": "theory",
+   "description": "transcription-error: MP+rel+acq transcribed with ld.relaxed y instead of ld.acquire y",
+   "edits": [
+    {
+     "file": "GpuMemoryModel.antt",
+     "old": "tMPra = mkT [ [ ST rlx 0 1, ST rel 1 1 ], [ LD acq 1, LD rlx 0 ] ]",
+     "new": "tMPra = mkT [ [ ST rlx 0 1, ST rel 1 1 ], [ LD rlx 1, LD rlx 0 ] ]",
+     "occurrences": 1
+    }
+   ],
+   "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh mutants/m17-c/antt mutants/m17-c/GpuMemoryModel.antt",
+   "exit_code": 1,
+   "first_error_line": "src/Lib.antt:1040:20: TypeMismatch: in `mp-rel-acq-codes`: as printed, the two types differ only where one has `true` (expected), right after `codesMatch (allowedL tMPra) (0 ∷ 2 ∷ 3 ∷ []) 4 ≡`",
+   "status": "REJECTED",
+   "elapsed_s": 15.65,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m17-c/check.log"
+  },
+  {
+   "id": "m13",
+   "kind": "crate",
+   "description": "rt-inverted-bit: gpu_mm_memmodel_allowed returns 1 - bit",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "(mask_of(test_id) >> code) % 2",
+     "new": "1 - (mask_of(test_id) >> code) % 2",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m13-c /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m13-c/run --upto theorem",
+   "exit_code": 1,
+   "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove",
+   "status": "REJECTED",
+   "elapsed_s": 16.69,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m13-c/check.log"
+  },
+  {
+   "id": "m14",
+   "kind": "crate",
+   "description": "rt-off-by-one-bound: code <= count instead of code < count",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "if code < n {",
+     "new": "if code <= n {",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m14-c /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m14-c/run --upto theorem",
+   "exit_code": 1,
+   "first_error_line": "error: `gpu_mm_memmodel_allowed` has goals that its tactic doesn't prove",
+   "status": "REJECTED",
+   "elapsed_s": 17.13,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m14-c/check.log"
+  },
+  {
+   "id": "m15",
+   "kind": "crate",
+   "description": "rt-wrong-weak-code: weak_code(13) returns 3 instead of 5",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "if test_id == 13 {\n        5\n",
+     "new": "if test_id == 13 {\n        3\n",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m15-c /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m15-c/run --upto theorem",
+   "exit_code": 1,
+   "first_error_line": "error: `gpu_mm_memmodel_weak_code` has goals that its tactic doesn't prove",
+   "status": "REJECTED",
+   "elapsed_s": 16.7,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m15-c/check.log"
+  },
+  {
+   "id": "m16",
+   "kind": "crate",
+   "description": "rt-wrong-mask: mask_of(6) (SB+F.sc) returns 15 instead of 14",
+   "edits": [
+    {
+     "file": "memmodel.rt",
+     "old": "if t == 6 {\n        14\n",
+     "new": "if t == 6 {\n        15\n",
+     "occurrences": 1
+    }
+   ],
+   "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m16-c /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m16-c/run --upto theorem",
+   "exit_code": 1,
+   "first_error_line": "error: `mask_of` has goals that its tactic doesn't prove",
+   "status": "REJECTED",
+   "elapsed_s": 16.39,
+   "log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/mutants/m16-c/check.log"
+  }
+ ]
+}

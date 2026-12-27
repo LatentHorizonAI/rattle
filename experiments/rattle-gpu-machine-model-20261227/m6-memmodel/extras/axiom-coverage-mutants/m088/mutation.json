@@ -1,0 +1,14 @@
+{
+ "id": "m088",
+ "module": "AxiomCoverage",
+ "theorem": "catalogue-programs",
+ "original_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oLBar) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+ "mutated_statement": "pub catalogue-programs : (tMPra ≡ mkT pMPra oMPra) × (tMPfar ≡ mkT pMPfar oMPfar) × (tMPfsc ≡ mkT pMPfsc oMPfsc) × (tSBfsc ≡ mkT pSBfsc oSBfsc) × (tLBar ≡ mkT pLBar oSBfsc) × (tCoRR ≡ mkT pCoRR oCoRR) × (tIRIWfsc ≡ mkT pIRIWfsc oIRIWfsc) × (tWRCra ≡ mkT pWRCra oWRCra)",
+ "edit": {
+  "old": "(tLBar ≡ mkT pLBar oLBar)",
+  "new": "(tLBar ≡ mkT pLBar oSBfsc)"
+ },
+ "why_wrong": "LB+acq+rel observes positions 0, not 2",
+ "file": "m088/mutant.antt",
+ "check_module": "M088"
+}

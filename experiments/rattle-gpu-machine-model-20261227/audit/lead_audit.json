@@ -1,0 +1,200 @@
+{
+ "modules": {
+  "m1-grid": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "100 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m1-grid/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 20,
+   "mutants_rejected": 20,
+   "native": {
+    "total_cases": 16837931,
+    "total_mismatches": 0
+   },
+   "v2_receipts": 6,
+   "v2_dual_rc0": [
+    "tilemap_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  },
+  "m2-warp": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "191 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m2-warp/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 13,
+   "mutants_rejected": 13,
+   "native": {
+    "total_cases": 41080632,
+    "total_mismatches": 0,
+    "status": "passed"
+   },
+   "v2_receipts": 8,
+   "v2_dual_rc0": [
+    "extras_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  },
+  "m3-simt": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "1c15f7821ec337111b849388ae9b9f687b3c984b39320bb0a2dc8d16e66b7a36",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "964a4c42eb3f7149484336877428d216ba34373383ca96005a816f6c05d87d49",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "174 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m3-simt/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 18,
+   "mutants_rejected": 18,
+   "native": {
+    "total_cases": 5349302,
+    "total_mismatches": 0,
+    "status": "pass"
+   },
+   "v2_receipts": 5,
+   "v2_dual_rc0": [
+    "review_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  },
+  "m4-barrier": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "52a879ac99c051c0b0c8a4a9124fdf2ed58941ada60a41fca7c23e9222fdc4c4",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "226 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m4-barrier/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 23,
+   "mutants_rejected": 23,
+   "native": {
+    "total_cases": 4697906,
+    "total_mismatches": 0
+   },
+   "v2_receipts": 11,
+   "v2_dual_rc0": [
+    "exit_release_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  },
+  "m5-atomics": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "53a5fd1f0eceb96752cf2559f7db1b16b6291893b2e80b7cdbbe2809b1757abe",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "119 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m5-atomics/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 17,
+   "mutants_rejected": 17,
+   "native": {
+    "cases": 11043198,
+    "mismatches": 0
+   },
+   "v2_receipts": 8,
+   "v2_dual_rc0": [
+    "extras_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  },
+  "m6-memmodel": {
+   "build_status": "passed",
+   "forbidden": 0,
+   "unproved": false,
+   "axioms_file_present": true,
+   "so_sha_matches_receipt": true,
+   "so_sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+   "theory_sha_matches_build": true,
+   "theory_sha256": "b519010522448dc9c2c303d3dfbeb6de93628773bbd2bdb89519ebad1f61ac4a",
+   "source_sha_matches_build": true,
+   "dual_rc0": true,
+   "decls": "466 declaration(s) admitted, 0 rejected, 0 with holes",
+   "verify_dual_rc0": [
+    "m6-memmodel/verify/dual_kernel.txt"
+   ],
+   "verify_rebuild": [
+    "passed",
+    true
+   ],
+   "mutants_total": 17,
+   "mutants_rejected": 17,
+   "native": {
+    "cases": 242492,
+    "mismatches": 0
+   },
+   "v2_receipts": 11,
+   "v2_dual_rc0": [
+    "extras_dual_kernel.txt"
+   ],
+   "v2_dual_files_with_rc_nonzero": []
+  }
+ },
+ "problems": [],
+ "silicon": {
+  "run1": "PASS",
+  "run1_recheck_v2": "PASS",
+  "run2_t5v2": "PASS",
+  "run1_findings": [],
+  "run2_findings": []
+ }
+}

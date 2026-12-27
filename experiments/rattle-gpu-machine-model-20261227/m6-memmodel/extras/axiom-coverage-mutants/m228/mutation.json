@@ -1,0 +1,14 @@
+{
+ "id": "m228",
+ "module": "ScplSubsumed",
+ "theorem": "scpl-subsumed",
+ "original_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (scplM es c)",
+ "mutated_statement": "pub scpl-subsumed : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → wfB es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → AxScPerLoc (baseM es c)",
+ "edit": {
+  "old": "→ AxScPerLoc (scplM es c)",
+  "new": "→ AxScPerLoc (baseM es c)"
+ },
+ "why_wrong": "base causality can be cyclic (F.sc; F.sc with S against po) while the other axioms hold",
+ "file": "m228/mutant.antt",
+ "check_module": "M228"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m223",
+ "module": "ScplSubsumed",
+ "theorem": "e-poloc",
+ "original_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c x y",
+ "mutated_statement": "pub e-poloc : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → AxCausalityFr (rfM es c) (baseM es c) (frM es c) → AxCausalityRf (rfM es c) (baseM es c) → AxCoherence (rfM es c) (baseM es c) (coM es c) → (x y : ℕ) → x < nE es → y < nE es → mget (polocM es) x y ≡ true → JC es c y x",
+ "edit": {
+  "old": "→ JC es c x y",
+  "new": "→ JC es c y x"
+ },
+ "why_wrong": "po-loc goes forward",
+ "file": "m223/mutant.antt",
+ "check_module": "M223"
+}

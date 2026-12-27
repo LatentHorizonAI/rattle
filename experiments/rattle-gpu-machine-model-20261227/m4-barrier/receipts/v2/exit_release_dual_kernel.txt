@@ -1,0 +1,11 @@
+# command: /mnt/geth-vol1/gram-upgrade.4WrPYF/corebuild/release/antt-core --kernel both --allow-native-ext nat --hashes /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908   (same gate slot)
+# started 2026-12-27T05:13:09Z
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908": 39 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908": 39 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908/records"
+checked: 4360 items
+native extensions enabled: nat; items that took an answer from native code: 519
+passed
+ANTT_CORE_DUAL_RC=0
+# finished 2026-12-27T05:13:10Z

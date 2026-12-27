@@ -1,0 +1,14 @@
+{
+ "id": "m187",
+ "module": "ScplSubsumed",
+ "theorem": "sane-2",
+ "original_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ true",
+ "mutated_statement": "pub sane-2 : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → sA2 es c ≡ false",
+ "edit": {
+  "old": "→ sA2 es c ≡ true",
+  "new": "→ sA2 es c ≡ false"
+ },
+ "why_wrong": "sane candidates exist",
+ "file": "m187/mutant.antt",
+ "check_module": "M187"
+}

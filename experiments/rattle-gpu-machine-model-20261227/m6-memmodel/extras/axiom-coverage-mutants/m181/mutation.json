@@ -1,0 +1,14 @@
+{
+ "id": "m181",
+ "module": "ScplSubsumed",
+ "theorem": "co-irr",
+ "original_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x x ≡ true → ⊥",
+ "mutated_statement": "pub co-irr : (es : List Ev) (c : List (ℕ × ℕ)) (x : ℕ) → mget (coM es c) x x ≡ false → ⊥",
+ "edit": {
+  "old": "mget (coM es c) x x ≡ true → ⊥",
+  "new": "mget (coM es c) x x ≡ false → ⊥"
+ },
+ "why_wrong": "co x x is false",
+ "file": "m181/mutant.antt",
+ "check_module": "M181"
+}

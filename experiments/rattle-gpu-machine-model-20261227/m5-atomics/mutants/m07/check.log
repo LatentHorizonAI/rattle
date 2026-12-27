@@ -1,0 +1,36 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/mutants/m07/antt/cache-fresh-1798334832627721713
+src/Lib.antt:140:31: TypeMismatch: in `word_closed`: expected type `atom_new (axor b) m < 4294967296`, but this has type `bit_xor m b < 2 ^ 32`
+  computed as far as they go, the two types are `suc (bit_or m b) ≤ 4294967296` (expected) and `suc (bit_xor m b) ≤ 4294967296` (found)
+  `omega` may prove what is wanted; `omega h` also reads a term `h`
+  (to paste this, add: from Prim.Native.Nat use ◌^◌)
+src/Lib.antt:130:5: note: the two sides may simply be different. (in `word_closed`)
+  If they should be equal, what stands between them may be `bit_or` (`Prim.Native.Nat.bit_or`) or `bit_xor` (`Prim.Native.Nat.bit_xor`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:142:5: DependsOnUnadmitted: 2 declarations that depend on `word_closed`, which was rejected, were not checked: final_word, returned_words (via final_word)
+src/Lib.antt:192:21: TypeMismatch: in `xor_commute`: as printed, the two types first differ where one has `atom_new` (expected), at the start, and the other has `bit_xor` (found)
+  computed as far as they go, the two types are `Path ℕ (bit_or (bit_or m a) b) (bit_or (bit_or m b) a)` (expected) and `Path ℕ (bit_xor (bit_xor m a) b) (bit_xor (bit_xor m b) a)` (found)
+  expected type `atom_new (axor b) (atom_new (axor a) m) ≡ atom_new (axor a) (atom_new (axor b) m)`, but this has type `bit_xor (bit_xor m a) b ≡ bit_xor (bit_xor m b) a`
+src/Lib.antt:191:5: note: the two sides may simply be different. (in `xor_commute`)
+  If they should be equal, what stands between them may be `bit_or` (`Prim.Native.Nat.bit_or`) or `bit_xor` (`Prim.Native.Nat.bit_xor`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:215:5: DependsOnUnadmitted: 1 declaration that depends on `xor_commute`, which was rejected, was not checked: xor_order_independent
+src/Lib.antt:239:19: TypeMismatch: in `xor_laws`: expected type `xor_new a b ≡ xor_new b a`, but this has type `bit_xor a b ≡ bit_xor b a`
+  computed as far as they go, the two types are `Path ℕ (bit_or a b) (bit_or b a)` (expected) and `Path ℕ (bit_xor a b) (bit_xor b a)` (found)
+src/Lib.antt:239:37: TypeMismatch: expected type `xor_new (xor_new a b) c ≡ xor_new a (xor_new b c)`, but this has type `bit_xor (bit_xor a b) c ≡ bit_xor a (bit_xor b c)` (in `xor_laws`)
+src/Lib.antt:239:58: TypeMismatch: expected type `xor_new (xor_new a b) b ≡ a`, but this has type `bit_xor (bit_xor a b) b ≡ a` (in `xor_laws`)
+src/Lib.antt:237:5: note: the two sides may simply be different. (in `xor_laws`)
+  If they should be equal, what stands between them may be `bit_or` (`Prim.Native.Nat.bit_or`) or `bit_xor` (`Prim.Native.Nat.bit_xor`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt:249:30: TypeMismatch: in `xor_atom_twice_cancels`: expected type `exec m (axor v ∷ axor v ∷ []) ≡ m`, but this has type `bit_xor (bit_xor m v) v ≡ m`
+  computed as far as they go, the two types are `Path ℕ (bit_or (bit_or m v) v) m` (expected) and `Path ℕ (bit_xor (bit_xor m v) v) m` (found)
+src/Lib.antt:248:5: note: the two sides may simply be different. (in `xor_atom_twice_cancels`)
+  If they should be equal, what stands between them may be `bit_or` (`Prim.Native.Nat.bit_or`) or `bit_xor` (`Prim.Native.Nat.bit_xor`).
+  Then: a native operation computes only at literals.
+  Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves more (`native.Nat` and the modules beside it).
+src/Lib.antt: 112 declaration(s) admitted, 7 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 112 declaration(s) admitted, 7 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1002 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 112 declaration(s) admitted, 7 not, in 8.44 s
+ANTT_CHECK_RC=1

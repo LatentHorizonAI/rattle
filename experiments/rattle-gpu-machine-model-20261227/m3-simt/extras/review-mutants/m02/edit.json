@@ -1,0 +1,11 @@
+{
+ "id": "m02",
+ "target": "uniform_else_then_side_noop",
+ "what": "dropped uniformity hypothesis; the per-lane emptiness of the taken set is asked of grind",
+ "edits": [
+  [
+   "  ((l : ℕ) → active l ≡ true → nz (eval e l (R l)) ≡ false) →\n  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 h =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l (uniform_else_no_divergence e active R h l))",
+   "  wexec s (taken_set active e R) R2 ≡ R2\nuniform_else_then_side_noop e s active R R2 =\n  fun_ext (λ l. inactive_untouched s (taken_set active e R) R2 l grind)"
+  ]
+ ]
+}

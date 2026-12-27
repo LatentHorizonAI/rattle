@@ -1,0 +1,14 @@
+{
+ "id": "m069",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-drop-profile",
+ "original_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, true, false, true, false ]",
+ "mutated_statement": "pub rfsc-drop-profile : dropProfile pRfsc oRfsc 3 ≡ [ false, false, false, true, false ]",
+ "edit": {
+  "old": "[ false, true, false, true, false ]",
+  "new": "[ false, false, false, true, false ]"
+ },
+ "why_wrong": "wrong entry for a decisive axiom",
+ "file": "m069/mutant.antt",
+ "check_module": "M069"
+}

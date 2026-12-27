@@ -1,0 +1,22 @@
+# receipts/v2/theory_copy_sha256.txt -- the frozen theory and every copy of it checked during the review work (2026-12-27)
+# frozen theory (certified by receipts/dual_kernel.txt and the build receipt):
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  GpuGrid.antt
+# copies (each must equal the frozen theory byte for byte):
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/sentinels/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/control/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m01/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m02/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m03/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m04/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m05/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m06/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/control-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m01-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m02-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m03-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m04-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m05-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  extras/tilemap-mutants/m06-r2/src/GpuGrid.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  verify/antt/src/Lib.antt  EQUAL
+1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659  verify/sentinels/src/GpuGrid.antt  EQUAL

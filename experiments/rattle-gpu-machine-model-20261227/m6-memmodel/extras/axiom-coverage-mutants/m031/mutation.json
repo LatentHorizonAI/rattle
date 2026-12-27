@@ -1,0 +1,14 @@
+{
+ "id": "m031",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-closed",
+ "original_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ true",
+ "mutated_statement": "pub w2fsc-closed : closedAll tW2fsc ≡ false",
+ "edit": {
+  "old": "closedAll tW2fsc ≡ true",
+  "new": "closedAll tW2fsc ≡ false"
+ },
+ "why_wrong": "the certificate holds",
+ "file": "m031/mutant.antt",
+ "check_module": "M031"
+}

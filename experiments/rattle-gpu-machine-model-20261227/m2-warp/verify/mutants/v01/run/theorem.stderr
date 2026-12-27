@@ -1,0 +1,9 @@
+error: expected type `gpu_mm_warp_popc-ensures-exact {𝓁} record {} known.this-call known.args.x (known.loop-i.count % 32)`, but this has type `known.loop-i.count ≡ popc known.args.x`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v01/Lib.antt:98:3
+   |
+98 |   inv.1 ∙ ap (popc_upto known.args.x) e32 ∙ sym (popc_def known.args.x)
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (known.loop-i.count % 32) (popc known.args.x)` (expected) and `Path ℕ known.loop-i.count (popc known.args.x)` (found)
+      (to paste this, add: from Prim.Native.Nat use ℕ; from Rattle.gpu_mm_warp.contracts use gpu_mm_warp_popc-ensures-exact; from Rattle.gpu_mm_warp.specs.GpuWarp use popc)
+
+found 1 error

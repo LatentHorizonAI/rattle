@@ -1,0 +1,14 @@
+{
+ "id": "m098",
+ "module": "AxiomCoverage",
+ "theorem": "lb-acq-rel-drop-profile",
+ "original_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, false, false ]",
+ "mutated_statement": "pub lb-acq-rel-drop-profile : dropProfile pLBar oLBar 3 ≡ [ false, false, true, true, false ]",
+ "edit": {
+  "old": "[ false, false, true, false, false ]",
+  "new": "[ false, false, true, true, false ]"
+ },
+ "why_wrong": "wrong entry for a non-decisive axiom",
+ "file": "m098/mutant.antt",
+ "check_module": "M098"
+}

@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: Apache-2.0
+//! gpu_mm_grid: the proved oracle of module M1 (execution hierarchy: grid, CTA,
+//! warp, lane) of the cc-gpu-machine-model suite. Each export's `ensures` gives
+//! its exact result in terms of the AnTT theory GpuGrid (GpuGrid.antt), so the
+//! code below is proved against the model. Inputs outside the stated ranges give
+//! a documented sentinel: 0xFFFFFFFFFFFFFFFF (u64 results) or 0xFFFFFFFF (u32
+//! results). On valid inputs a result never equals its sentinel.
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.gpu_mm_grid.specs.GpuGrid use thread_linear, cta_linear, cta_threads, grid_ctas, thread_x, thread_y, thread_z, global_id, warp_of, lane_of, warps_per_cta, active_lanes, lane_mask, stride_owner, stride_iter, stride_trips, sm75_block_ok, sm75_grid_ok };
+
+/// Linear thread id t = tx + ntx * (ty + nty * tz) of thread (tx, ty, tz) in a CTA
+/// of ntx * nty * ntz threads. Valid iff tx < ntx, ty < nty, tz < ntz and
+/// ntx * nty * ntz <= 2^64 - 1; otherwise 0xFFFFFFFFFFFFFFFF.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_thread_linear(tx: u32, ty: u32, tz: u32, ntx: u32, nty: u32, ntz: u32) -> u64
+    ensures exact {
+        result ≡ cond (ltb tx ntx && ltb ty nty && ltb tz ntz && leb (cta_threads ntx nty ntz) 18446744073709551615)
+                      (thread_linear tx ty tz ntx nty) 18446744073709551615
+    }
+{
+    if tx >= ntx || ty >= nty || tz >= ntz {
+        return 18446744073709551615;
+    }
+    if (ntx as u64) * (nty as u64) > 18446744073709551615 / (ntz as u64) {
+        return 18446744073709551615;
+    }
+    (tx as u64) + (ntx as u64) * ((ty as u64) + (nty as u64) * (tz as u64))
+}
+
+/// Linear CTA id c = cx + ncx * (cy + ncy * cz) in a grid of ncx * ncy * ncz CTAs.
+/// Valid iff cx < ncx, cy < ncy, cz < ncz and ncx * ncy * ncz <= 2^64 - 1.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_cta_linear(cx: u32, cy: u32, cz: u32, ncx: u32, ncy: u32, ncz: u32) -> u64
+    ensures exact {
+        result ≡ cond (ltb cx ncx && ltb cy ncy && ltb cz ncz && leb (grid_ctas ncx ncy ncz) 18446744073709551615)
+                      (cta_linear cx cy cz ncx ncy) 18446744073709551615
+    }
+{
+    if cx >= ncx || cy >= ncy || cz >= ncz {
+        return 18446744073709551615;
+    }
+    if (ncx as u64) * (ncy as u64) > 18446744073709551615 / (ncz as u64) {
+        return 18446744073709551615;
+    }
+    (cx as u64) + (ncx as u64) * ((cy as u64) + (ncy as u64) * (cz as u64))
+}
+
+/// x coordinate t % ntx of linear thread id t. Valid iff t < ntx * nty * ntz;
+/// otherwise 0xFFFFFFFF.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_thread_x(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32
+    ensures exact { result ≡ cond (ltb t (cta_threads ntx nty ntz)) (thread_x t ntx) 4294967295 }
+{
+    if ntx == 0 || nty == 0 {
+        return 4294967295;
+    }
+    if t / (ntx as u64) / (nty as u64) >= (ntz as u64) {
+        return 4294967295;
+    }
+    (t % (ntx as u64)) as u32
+}
+
+/// y coordinate (t / ntx) % nty. Valid iff t < ntx * nty * ntz.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_thread_y(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32
+    ensures exact { result ≡ cond (ltb t (cta_threads ntx nty ntz)) (thread_y t ntx nty) 4294967295 }
+{
+    if ntx == 0 || nty == 0 {
+        return 4294967295;
+    }
+    if t / (ntx as u64) / (nty as u64) >= (ntz as u64) {
+        return 4294967295;
+    }
+    ((t / (ntx as u64)) % (nty as u64)) as u32
+}
+
+/// z coordinate t / (ntx * nty). Valid iff t < ntx * nty * ntz.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_thread_z(t: u64, ntx: u32, nty: u32, ntz: u32) -> u32
+    ensures exact { result ≡ cond (ltb t (cta_threads ntx nty ntz)) (thread_z t ntx nty) 4294967295 }
+{
+    if ntx == 0 || nty == 0 {
+        return 4294967295;
+    }
+    if t / (ntx as u64) / (nty as u64) >= (ntz as u64) {
+        return 4294967295;
+    }
+    (t / (ntx as u64) / (nty as u64)) as u32
+}
+
+/// Global linear id g = c * nt + t of thread t of CTA c. Valid iff t < nt and
+/// c * nt + t <= 2^64 - 2; otherwise 0xFFFFFFFFFFFFFFFF.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_global_id(c: u64, t: u64, nt: u64) -> u64
+    ensures exact {
+        result ≡ cond (ltb t nt && leb (global_id c t nt) 18446744073709551614) (global_id c t nt) 18446744073709551615
+    }
+{
+    if t >= nt {
+        return 18446744073709551615;
+    }
+    if c > (18446744073709551614 - t) / nt {
+        return 18446744073709551615;
+    }
+    c * nt + t
+}
+
+/// Warp index t / 32 of linear thread id t (total).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_warp(t: u64) -> u64
+    ensures exact { result ≡ warp_of t }
+{
+    t / 32
+}
+
+/// Lane t % 32 of linear thread id t (total).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_lane(t: u64) -> u32
+    ensures exact { result ≡ lane_of t }
+{
+    (t % 32) as u32
+}
+
+/// Warps per CTA (nt + 31) / 32 (total; computed without overflow).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_warps_per_cta(nt: u64) -> u64
+    ensures exact { result ≡ warps_per_cta nt }
+{
+    if nt % 32 == 0 { nt / 32 } else { nt / 32 + 1 }
+}
+
+/// Number of existing threads in warp w of a CTA of nt threads: min(32, nt - 32 w) (total).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_active_lanes(nt: u64, w: u64) -> u32
+    ensures exact { result ≡ active_lanes nt w }
+{
+    let full: u64 = nt / 32;
+    if w < full {
+        return 32;
+    }
+    if w > full {
+        return 0;
+    }
+    (nt % 32) as u32
+}
+
+/// Launch lane mask of warp w: bit l set iff 32 w + l < nt (total).
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_lane_mask(nt: u64, w: u64) -> u32
+    ensures exact { result ≡ lane_mask nt w }
+{
+    let full: u64 = nt / 32;
+    if w < full {
+        return 4294967295;
+    }
+    if w > full {
+        return 0;
+    }
+    let r: u32 = (nt % 32) as u32;
+    let one: u32 = 1;
+    (one << r) - 1
+}
+
+/// Owner thread k % p of index k in a grid-stride loop over p threads.
+/// Valid iff p >= 1 and k <= 2^64 - 2; otherwise 0xFFFFFFFFFFFFFFFF.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_stride_owner(k: u64, p: u64) -> u64
+    ensures exact { result ≡ cond (leb 1 p && ltb k 18446744073709551615) (stride_owner k p) 18446744073709551615 }
+{
+    if p == 0 || k == 18446744073709551615 {
+        return 18446744073709551615;
+    }
+    k % p
+}
+
+/// Iteration k / p at which the owner visits index k. Valid iff p >= 1 and k <= 2^64 - 2.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_stride_iter(k: u64, p: u64) -> u64
+    ensures exact { result ≡ cond (leb 1 p && ltb k 18446744073709551615) (stride_iter k p) 18446744073709551615 }
+{
+    if p == 0 || k == 18446744073709551615 {
+        return 18446744073709551615;
+    }
+    k / p
+}
+
+/// Trip count of thread g in the grid-stride loop for (k = g; k < n; k += p):
+/// ceil((n - g) / p), and 0 if g >= n. Valid iff p >= 1 and n <= 2^64 - 2;
+/// otherwise 0xFFFFFFFFFFFFFFFF.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_stride_trips(n: u64, p: u64, g: u64) -> u64
+    ensures exact { result ≡ cond (leb 1 p && ltb n 18446744073709551615) (stride_trips n p g) 18446744073709551615 }
+{
+    if p == 0 || n == 18446744073709551615 {
+        return 18446744073709551615;
+    }
+    if g >= n {
+        return 0;
+    }
+    let r: u64 = n - g;
+    if r % p == 0 { r / p } else { r / p + 1 }
+}
+
+/// 1 iff (ntx, nty, ntz) is a valid sm_75 block shape, else 0.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_sm75_block_ok(ntx: u32, nty: u32, ntz: u32) -> u32
+    ensures exact { result ≡ cond (sm75_block_ok ntx nty ntz) 1 0 }
+{
+    if ntx < 1 || ntx > 1024 || nty < 1 || nty > 1024 || ntz < 1 || ntz > 64 {
+        return 0;
+    }
+    if (ntx as u64) * (nty as u64) * (ntz as u64) > 1024 {
+        return 0;
+    }
+    1
+}
+
+/// 1 iff (ncx, ncy, ncz) is a valid sm_75 grid shape, else 0.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_grid_sm75_grid_ok(ncx: u32, ncy: u32, ncz: u32) -> u32
+    ensures exact { result ≡ cond (sm75_grid_ok ncx ncy ncz) 1 0 }
+{
+    if ncx < 1 || ncx > 2147483647 || ncy < 1 || ncy > 65535 || ncz < 1 || ncz > 65535 {
+        return 0;
+    }
+    1
+}
+
+// The cdylib verdict driver requires a Program/main claim; it does nothing.
+#[total]
+pub fn main() {}

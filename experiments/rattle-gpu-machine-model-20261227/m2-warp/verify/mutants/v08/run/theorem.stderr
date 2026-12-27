@@ -1,0 +1,8 @@
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.width` = 31, `known.if-width-lt31.s` = 0, `known.args.mode` = 0, `known.if-mode-eq0.value` = 0, `known.args.mode / 4` = 0, `known.args.mode % 4` = 0. It read 11 hypotheses about numbers, 10 of them from the fields of hypotheses that are records. 2 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v08/Lib.antt:76:23
+   |
+76 |      | inr way ↦ inr (omega (way.if-width-lt31.is), way.s-is) ])
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+
+found 1 error

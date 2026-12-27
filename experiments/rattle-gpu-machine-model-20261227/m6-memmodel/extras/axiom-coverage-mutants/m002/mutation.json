@@ -1,0 +1,14 @@
+{
+ "id": "m002",
+ "module": "AxiomCoverage",
+ "theorem": "sel-all-iff",
+ "original_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (Consistent es c → AxSel allOn es c)",
+ "mutated_statement": "pub sel-all-iff : (es : List Ev) (c : List (ℕ × ℕ)) → (AxSel allOn es c → Consistent es c) × (AxSel (onlySel 3) es c → AxSel allOn es c)",
+ "edit": {
+  "old": "(Consistent es c → AxSel allOn es c)",
+  "new": "(AxSel (onlySel 3) es c → AxSel allOn es c)"
+ },
+ "why_wrong": "Coherence alone does not give all five axioms",
+ "file": "m002/mutant.antt",
+ "check_module": "M002"
+}

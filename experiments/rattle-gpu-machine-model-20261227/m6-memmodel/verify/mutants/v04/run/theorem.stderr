@@ -1,0 +1,34 @@
+error: `gpu_mm_memmodel_outcome_count` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/verify/mutants/v04/memmodel.rt:95:1
+   |
+95 | pub extern "C" fn gpu_mm_memmodel_outcome_count(test_id: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { test_id : ℕ; }
+      ranges : { test_id : args.test_id < (2 ^ 32); }
+      if-test_id-eq14 : { value : ℕ; branch :
+      | inl way
+        if-test_id-eq14 : { is : args.test_id ≡ 14; }
+        value-is : if-test_id-eq14.value ≡ 4
+      | inr way
+        if-test_id-eq14 : { is : ¬ (args.test_id ≡ 14); }
+        count_of : { result : ℕ; ensures : ⟦exact : result ≡ tcount t; small : result ≤ 16⟧ where t = args.test_id, result = count_of.result; range : count_of.result < (2 ^ 32); }
+        value-is : if-test_id-eq14.value ≡ count_of.result
+      }
+      ranges-if-test_id-eq14 : { value : if-test_id-eq14.value < (2 ^ 32); }
+    goal returns-clause-exact, line 102 : ⟦result ≡ tcount test_id⟧ where test_id = args.test_id, result = if-test_id-eq14.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_memmodel.contracts.gpu_mm_memmodel_outcome_count-ensures-exact {𝓁} record {} known.this-call known.args.test_id known.if-test_id-eq14.value`
+      -- at `Rattle.gpu_mm_memmodel.specs.GpuMemoryModel.tcount known.args.test_id` = `8`, `known.if-test_id-eq14.value` = `4`, `known.args.test_id` = `14`, `Prim.Native.Nat.compare known.args.test_id 1`
+      -- = `Prim.Native.Nat.gt`, `native.Bool.eqb known.args.test_id 1` = `std.Bool.false`, `Prim.Native.Nat.compare known.args.test_id 2` = `Prim.Native.Nat.gt`, `native.Bool.eqb known.args.test_id 2` = `std.Bool.false`, `Prim.Native.Nat.compare known.args.test_id 3` = `Prim.Native.Nat.gt`, `native.Bool.eqb known.args.test_id 3` = `std.Bool.false`, `Prim.Native.Nat.compare known.args.test_id 4` =
+      -- `Prim.Native.Nat.gt`, `native.Bool.eqb known.args.test_id 4` = `std.Bool.false`, `Prim.Native.Nat.compare known.args.test_id 5` = `Prim.Native.Nat.gt`, and 32 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_memmodel.crate.needs use gpu_mm_memmodel_outcome_count-returns-clause-exact-goal
+      pub gpu_mm_memmodel_outcome_count-returns-clause-exact {𝓁} : gpu_mm_memmodel_outcome_count-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_memmodel_outcome_count-returns-clause-exact known = grind_qf
+
+found 1 error

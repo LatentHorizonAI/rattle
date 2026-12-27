@@ -1,0 +1,169 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Corollaries of the M2 theory GpuWarp, added after the independent review of 2026-12-27.
+-- src/GpuWarp.antt is a byte copy of ../../GpuWarp.antt (sha256 cc96caff2ee02cd7ebe17f4cc0e2deb5bf835834045a3e19c77642afe5886581),
+-- imported unchanged through the library name gpumodel; nothing of it is restated or re-proved here.
+--  (a) masked closed forms. GpuWarp's full-width and segmented closed forms assume b < 32 (b < 2^k for bfly).
+--      Through shfl_j_bmod and shfl_pval_bmod they hold for every b with b % 32 in place of b (PTX: bval = b & 0x1f).
+--  (b) the brief's literal butterfly x_l := (x_l + x_(l xor b)) % 2^32, b = 16, 8, 4, 2, 1, equals the model's
+--      xor_allreduce on every lane l < 32, so it leaves every lane holding the warp sum.
+--  (c) facts the README states in words: bfly's source map is onto (with shfl_bfly_injective, a permutation of the
+--      lanes); a full-width down stage whose source is out of range adds the lane's own value; two width-4 bfly
+--      sources with b >= w (an earlier segment can be reached, a later one is not).
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌, bit_xor
+from native.Bits use bit_xor-lt-two-pow
+from std.Bool use true, false
+from std.Path use refl, sym, ap, ◌≡◌, ◌∙◌
+from std.Logic use inl, inr, ◌⊎◌
+from gpumodel.GpuWarp use
+    not5, max_lane, min_lane, raw_j, raw_p, shfl_j, shfl_pval, cuda_c, shfl, lane_sum,
+    shfl_src_lane_lt, shfl_j_bmod, shfl_pval_bmod,
+    shfl_up_full, shfl_down_full, shfl_bfly_full, shfl_up_closed, shfl_down_closed, shfl_bfly_closed, shfl_idx_closed,
+    shfl_bfly_involution, xor_step, xor_allreduce, xor_allreduce_sum, down_step
+
+-- (a) masked closed forms -----------------------------------------------------------------------
+
+-- 2^k divides 32 for k ≤ 5, so taking b mod 32 first does not change b mod 2^k
+pub mod32_pow : (b k : ℕ) → k ≤ 5 → b % 32 % 2 ^ k ≡ b % 2 ^ k
+mod32_pow b k hk =
+  let cases : (k ≡ 0) ⊎ ((k ≡ 1) ⊎ ((k ≡ 2) ⊎ ((k ≡ 3) ⊎ ((k ≡ 4) ⊎ (k ≡ 5))))) = omega in
+  elim cases [
+    inl e ↦ rw e (let q : b % 32 % 1 ≡ b % 1 = omega in q)
+  | inr r1 ↦ elim r1 [
+      inl e ↦ rw e (let q : b % 32 % 2 ≡ b % 2 = omega in q)
+    | inr r2 ↦ elim r2 [
+        inl e ↦ rw e (let q : b % 32 % 4 ≡ b % 4 = omega in q)
+      | inr r3 ↦ elim r3 [
+          inl e ↦ rw e (let q : b % 32 % 8 ≡ b % 8 = omega in q)
+        | inr r4 ↦ elim r4 [
+            inl e ↦ rw e (let q : b % 32 % 16 ≡ b % 16 = omega in q)
+          | inr e ↦ rw e (let q : b % 32 % 32 ≡ b % 32 = omega in q) ] ] ] ] ]
+
+-- full width, every b: up reads lane - b % 32 when b % 32 ≤ lane, else its own lane with pval false
+pub shfl_up_full_mod : (lane b : ℕ) → lane < 32 →
+  (b % 32 ≤ lane → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane - b % 32) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ true)) ×
+  (lane < b % 32 → (shfl_j 0 lane b (cuda_c 0 32) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 32) ≡ false))
+shfl_up_full_mod lane b hl =
+  let s = shfl_up_full lane (b % 32) hl omega in
+  let ej : shfl_j 0 lane b (cuda_c 0 32) ≡ shfl_j 0 lane (b % 32) (cuda_c 0 32) = shfl_j_bmod 0 lane b (cuda_c 0 32) in
+  let ep : shfl_pval 0 lane b (cuda_c 0 32) ≡ shfl_pval 0 lane (b % 32) (cuda_c 0 32) = shfl_pval_bmod 0 lane b (cuda_c 0 32) in
+  (λ h. let t = s.0 h in (ej ∙ t.0, ep ∙ t.1),
+   λ h. let t = s.1 h in (ej ∙ t.0, ep ∙ t.1))
+
+-- full width, every b: down reads lane + b % 32 when that is a lane, else its own lane with pval false
+pub shfl_down_full_mod : (lane b : ℕ) → lane < 32 →
+  (lane + b % 32 ≤ 31 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane + b % 32) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ true)) ×
+  (31 < lane + b % 32 → (shfl_j 1 lane b (cuda_c 1 32) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 32) ≡ false))
+shfl_down_full_mod lane b hl =
+  let s = shfl_down_full lane (b % 32) hl omega in
+  let ej : shfl_j 1 lane b (cuda_c 1 32) ≡ shfl_j 1 lane (b % 32) (cuda_c 1 32) = shfl_j_bmod 1 lane b (cuda_c 1 32) in
+  let ep : shfl_pval 1 lane b (cuda_c 1 32) ≡ shfl_pval 1 lane (b % 32) (cuda_c 1 32) = shfl_pval_bmod 1 lane b (cuda_c 1 32) in
+  (λ h. let t = s.0 h in (ej ∙ t.0, ep ∙ t.1),
+   λ h. let t = s.1 h in (ej ∙ t.0, ep ∙ t.1))
+
+-- full width, every b: bfly reads lane xor (b % 32), pval true
+pub shfl_bfly_full_mod : (lane b : ℕ) → lane < 32 →
+  (shfl_j 2 lane b (cuda_c 2 32) ≡ bit_xor lane (b % 32)) × (shfl_pval 2 lane b (cuda_c 2 32) ≡ true)
+shfl_bfly_full_mod lane b hl =
+  let s = shfl_bfly_full lane (b % 32) hl omega in
+  (shfl_j_bmod 2 lane b (cuda_c 2 32) ∙ s.0, shfl_pval_bmod 2 lane b (cuda_c 2 32) ∙ s.1)
+
+-- width w = 2^k, every b: up reads lane - b % 32 when b % 32 ≤ lane % w, else its own lane with pval false
+pub shfl_up_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+  (b % 32 ≤ lane % 2 ^ k → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane - b % 32) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ true)) ×
+  (lane % 2 ^ k < b % 32 → (shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ lane) × (shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ false))
+shfl_up_closed_mod k lane b hk hl =
+  let s = shfl_up_closed k lane (b % 32) hk hl omega in
+  let ej : shfl_j 0 lane b (cuda_c 0 (2 ^ k)) ≡ shfl_j 0 lane (b % 32) (cuda_c 0 (2 ^ k)) = shfl_j_bmod 0 lane b (cuda_c 0 (2 ^ k)) in
+  let ep : shfl_pval 0 lane b (cuda_c 0 (2 ^ k)) ≡ shfl_pval 0 lane (b % 32) (cuda_c 0 (2 ^ k)) = shfl_pval_bmod 0 lane b (cuda_c 0 (2 ^ k)) in
+  (λ h. let t = s.0 h in (ej ∙ t.0, ep ∙ t.1),
+   λ h. let t = s.1 h in (ej ∙ t.0, ep ∙ t.1))
+
+-- width w = 2^k, every b: down reads lane + b % 32 when lane % w + b % 32 < w, else its own lane with pval false
+pub shfl_down_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+  (lane % 2 ^ k + b % 32 < 2 ^ k → (shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane + b % 32) × (shfl_pval 1 lane b (cuda_c 1 (2 ^ k)) ≡ true)) ×
+  (2 ^ k ≤ lane % 2 ^ k + b % 32 → (shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ lane) × (shfl_pval 1 lane b (cuda_c 1 (2 ^ k)) ≡ false))
+shfl_down_closed_mod k lane b hk hl =
+  let s = shfl_down_closed k lane (b % 32) hk hl omega in
+  let ej : shfl_j 1 lane b (cuda_c 1 (2 ^ k)) ≡ shfl_j 1 lane (b % 32) (cuda_c 1 (2 ^ k)) = shfl_j_bmod 1 lane b (cuda_c 1 (2 ^ k)) in
+  let ep : shfl_pval 1 lane b (cuda_c 1 (2 ^ k)) ≡ shfl_pval 1 lane (b % 32) (cuda_c 1 (2 ^ k)) = shfl_pval_bmod 1 lane b (cuda_c 1 (2 ^ k)) in
+  (λ h. let t = s.0 h in (ej ∙ t.0, ep ∙ t.1),
+   λ h. let t = s.1 h in (ej ∙ t.0, ep ∙ t.1))
+
+-- width w = 2^k, every b with b % 32 < w: bfly reads lane xor (b % 32), pval true
+pub shfl_bfly_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 → b % 32 < 2 ^ k →
+  (shfl_j 2 lane b (cuda_c 2 (2 ^ k)) ≡ bit_xor lane (b % 32)) × (shfl_pval 2 lane b (cuda_c 2 (2 ^ k)) ≡ true)
+shfl_bfly_closed_mod k lane b hk hl hb =
+  let s = shfl_bfly_closed k lane (b % 32) hk hl hb in
+  (shfl_j_bmod 2 lane b (cuda_c 2 (2 ^ k)) ∙ s.0, shfl_pval_bmod 2 lane b (cuda_c 2 (2 ^ k)) ∙ s.1)
+
+-- width w = 2^k, every b: idx reads lane (lane / w) * w + b % w, pval true
+pub shfl_idx_closed_mod : (k lane b : ℕ) → k ≤ 5 → lane < 32 →
+  (shfl_j 3 lane b (cuda_c 3 (2 ^ k)) ≡ lane / 2 ^ k * 2 ^ k + b % 2 ^ k) × (shfl_pval 3 lane b (cuda_c 3 (2 ^ k)) ≡ true)
+shfl_idx_closed_mod k lane b hk hl =
+  let s = shfl_idx_closed k lane (b % 32) hk hl omega in
+  (shfl_j_bmod 3 lane b (cuda_c 3 (2 ^ k)) ∙ s.0 ∙ ap (λ z. lane / 2 ^ k * 2 ^ k + z) (mod32_pow b k hk),
+   shfl_pval_bmod 3 lane b (cuda_c 3 (2 ^ k)) ∙ s.1)
+
+-- (b) the brief's literal butterfly program ------------------------------------------------------
+
+-- one stage as the brief writes it: x_l := (x_l + x_(l xor b)) % 2^32
+unfoldable pub lit_xor_step : ℕ → (ℕ → ℕ) → ℕ → ℕ
+lit_xor_step b x l = (x l + x (bit_xor l b)) % 4294967296
+
+-- the five stages b = 16, 8, 4, 2, 1
+unfoldable pub lit_xor_allreduce : (ℕ → ℕ) → ℕ → ℕ
+lit_xor_allreduce v = lit_xor_step 1 (lit_xor_step 2 (lit_xor_step 4 (lit_xor_step 8 (lit_xor_step 16 v))))
+
+-- one stage, b < 32: if x and y agree on the 32 lanes, the model's stage on x (shfl.bfly with CUDA's c for
+-- width 32) and the literal stage on y agree on the 32 lanes; shfl_bfly_full gives the source l xor b, a lane
+pub xor_step_agree : (b : ℕ) (x y : ℕ → ℕ) → b < 32 → ((l : ℕ) → l < 32 → x l ≡ y l) →
+    (l : ℕ) → l < 32 → xor_step b x l ≡ lit_xor_step b y l
+unfolding xor_step shfl lit_xor_step
+xor_step_agree b x y hb h l hl =
+  let s = shfl_bfly_full l b hl hb in
+  let lt : bit_xor l b < 32 = bit_xor-lt-two-pow 5 l b hl hb in
+  let e1 : x l ≡ y l = h l hl in
+  let e2 : x (shfl_j 2 l b (cuda_c 2 32)) ≡ y (bit_xor l b) = ap x s.0 ∙ h (bit_xor l b) lt in
+  ap (λ z. z % 4294967296) (ap (λ z. z + x (shfl_j 2 l b (cuda_c 2 32))) e1 ∙ ap (λ z. y l + z) e2)
+
+-- the literal program equals the model's xor_allreduce on every lane l < 32, for every v : ℕ → ℕ
+pub lit_xor_allreduce_eq : (v : ℕ → ℕ) (l : ℕ) → l < 32 → lit_xor_allreduce v l ≡ xor_allreduce v l
+unfolding lit_xor_allreduce xor_allreduce
+lit_xor_allreduce_eq v l hl =
+  let a0 : (q : ℕ) → q < 32 → v q ≡ v q = λ q hq. refl in
+  let a1 = xor_step_agree 16 v v omega a0 in
+  let a2 = xor_step_agree 8 (xor_step 16 v) (lit_xor_step 16 v) omega a1 in
+  let a3 = xor_step_agree 4 (xor_step 8 (xor_step 16 v)) (lit_xor_step 8 (lit_xor_step 16 v)) omega a2 in
+  let a4 = xor_step_agree 2 (xor_step 4 (xor_step 8 (xor_step 16 v)))
+             (lit_xor_step 4 (lit_xor_step 8 (lit_xor_step 16 v))) omega a3 in
+  let a5 = xor_step_agree 1 (xor_step 2 (xor_step 4 (xor_step 8 (xor_step 16 v))))
+             (lit_xor_step 2 (lit_xor_step 4 (lit_xor_step 8 (lit_xor_step 16 v)))) omega a4 in
+  sym (a5 l hl)
+
+-- Theorem 4 for the literal program: every lane l < 32 ends holding (Σ_{k<32} v k) % 2^32, for every v
+pub lit_xor_allreduce_sum : (v : ℕ → ℕ) (l : ℕ) → l < 32 → lit_xor_allreduce v l ≡ lane_sum v 32 % 4294967296
+lit_xor_allreduce_sum v l hl = lit_xor_allreduce_eq v l hl ∙ xor_allreduce_sum v l hl
+
+-- (c) facts the README states in words -----------------------------------------------------------
+
+-- bfly's source map is onto the lanes: for w = 2^k and b < w every lane m < 32 is the source of a lane l < 32 (l = j(m))
+pub shfl_bfly_onto : (k m b : ℕ) → k ≤ 5 → m < 32 → b < 32 →
+  (l : ℕ) × (l < 32) × (shfl_j 2 l b (cuda_c 2 (2 ^ k)) ≡ m)
+shfl_bfly_onto k m b hk hm hb =
+  (shfl_j 2 m b (cuda_c 2 (2 ^ k)), (shfl_src_lane_lt 2 m b (cuda_c 2 (2 ^ k)) hm).0, shfl_bfly_involution k m b hk hm hb)
+
+-- a full-width down stage whose source lane + b is out of range reads the lane's own value: x_l := (x_l + x_l) % 2^32
+pub down_step_out_of_range : (b : ℕ) (x : ℕ → ℕ) (l : ℕ) → l < 32 → b < 32 → 31 < l + b →
+    down_step b x l ≡ (x l + x l) % 4294967296
+unfolding down_step shfl
+down_step_out_of_range b x l hl hb h =
+  let s = (shfl_down_full l b hl hb).1 h in
+  ap (λ z. (x l + x z) % 4294967296) s.0
+
+-- width 4 (k = 2), b = 6 ≥ w: lane 5 (segment 1) reads lane 3 (segment 0) with pval true; lane 1 (segment 0)
+-- would read lane 7 (segment 1), so its pval is false and it reads itself
+pub shfl_bfly_wide_examples :
+  (shfl_j 2 5 6 (cuda_c 2 (2 ^ 2)) ≡ 3) × (shfl_pval 2 5 6 (cuda_c 2 (2 ^ 2)) ≡ true) ×
+  (shfl_j 2 1 6 (cuda_c 2 (2 ^ 2)) ≡ 1) × (shfl_pval 2 1 6 (cuda_c 2 (2 ^ 2)) ≡ false)
+unfolding shfl_j shfl_pval raw_j raw_p max_lane min_lane not5 cuda_c
+shfl_bfly_wide_examples = (refl, refl, refl, refl)

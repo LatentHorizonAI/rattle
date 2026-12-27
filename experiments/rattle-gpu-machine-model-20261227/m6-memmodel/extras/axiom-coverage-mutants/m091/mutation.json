@@ -1,0 +1,14 @@
+{
+ "id": "m091",
+ "module": "AxiomCoverage",
+ "theorem": "mp-far-drop-profile",
+ "original_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, true, false, false, false ]",
+ "mutated_statement": "pub mp-far-drop-profile : dropProfile pMPfar oMPfar 1 ≡ [ false, false, false, false, false ]",
+ "edit": {
+  "old": "[ false, true, false, false, false ]",
+  "new": "[ false, false, false, false, false ]"
+ },
+ "why_wrong": "wrong entry for the decisive axiom",
+ "file": "m091/mutant.antt",
+ "check_module": "M091"
+}

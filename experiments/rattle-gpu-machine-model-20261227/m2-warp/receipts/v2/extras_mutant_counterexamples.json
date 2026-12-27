@@ -1,0 +1,138 @@
+{
+ "counterexamples": {
+  "m01": {
+   "lhs": 0,
+   "rhs": 32
+  },
+  "m02": {
+   "lhs": 0,
+   "rhs": 16
+  },
+  "m03": {
+   "claim": "pval false",
+   "pval": true,
+   "j": 0
+  },
+  "m04": {
+   "claim": "pval true",
+   "pval": false,
+   "j": 0
+  },
+  "m05": {
+   "claim": "pval false",
+   "pval": true,
+   "j": 0
+  },
+  "m06": {
+   "claim": "j 32, pval true",
+   "pval": false,
+   "j": 1
+  },
+  "m07": {
+   "claim": "j 32",
+   "j": 0
+  },
+  "m08": {
+   "claim": "pval false",
+   "pval": true
+  },
+  "m09": {
+   "claim": "pval false",
+   "pval": true,
+   "j": 0
+  },
+  "m10": {
+   "claim": "j 0, pval true",
+   "pval": false,
+   "j": 1
+  },
+  "m11": {
+   "claim": "j 33",
+   "j": 1
+  },
+  "m12": {
+   "claim": "j 2, pval true",
+   "pval": false,
+   "j": 0
+  },
+  "m13": {
+   "claim": "j 7, pval true",
+   "pval": false,
+   "j": 1
+  },
+  "m14": {
+   "claim": "j 5, pval true",
+   "pval": false,
+   "j": 1
+  },
+  "m15": {
+   "claim": "j 5",
+   "j": 1
+  },
+  "m16": {
+   "claim": "j 0",
+   "j": 1
+  },
+  "m17": {
+   "model_stage": 0,
+   "literal_stage": 1
+  },
+  "m18": {
+   "model_stage": 1,
+   "or_stage": 0
+  },
+  "m19": {
+   "model": 1,
+   "wrong_program": 0
+  },
+  "m20": {
+   "model_lane32": 32,
+   "literal_lane32": 1
+  },
+  "m21": {
+   "program": 1,
+   "lane_sum_31": 0
+  },
+  "m22": {
+   "program": 0,
+   "lane_sum_32": 4294967296
+  },
+  "m23": {
+   "preimages_of_7": []
+  },
+  "m24": {
+   "preimages_of_31": [
+    31
+   ]
+  },
+  "m25": {
+   "stage": 1,
+   "claim": 0
+  },
+  "m26": {
+   "stage": 0,
+   "claim": 1
+  },
+  "m27": {
+   "j": 3
+  },
+  "m28": {
+   "pval": false
+  },
+  "m29": {
+   "model_stage_x0": 0,
+   "literal_stage_y": 2
+  },
+  "m30": {
+   "literal": 1,
+   "four_model_stages": 0
+  }
+ },
+ "corrected_statements_hold_at_same_points": {
+  "up_full_mod(0,32)": true,
+  "down_full_mod(0,32)": true,
+  "bfly_full_mod(0,32)": true,
+  "idx_closed_mod(k=2,0,5)": true,
+  "lit_eq_model_all_lanes(v=ind(7))": true
+ }
+}

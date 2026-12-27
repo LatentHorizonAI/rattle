@@ -1,0 +1,8 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/sentinels/cache-fresh-1798335921040068329
+src/GpuGrid.antt: 100 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Sentinels.antt:6:29: warning: 3 names that this file's `use` lines bring in are used by nothing in it: `zero`, `suc`, `◌*◌`: take them off those lines (`antt check src/Sentinels.antt` says where)
+src/Sentinels.antt: 7 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 107 declaration(s) admitted, 0 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 883 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 107 declaration(s) admitted, 0 not, in 4.12 s
+ANTT_CHECK_RC=0

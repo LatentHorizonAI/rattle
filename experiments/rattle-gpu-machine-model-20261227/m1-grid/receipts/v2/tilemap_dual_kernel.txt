@@ -1,0 +1,12 @@
+# receipts/v2/tilemap_dual_kernel.txt -- antt-core, both kernels, over the cache of receipts/v2/tilemap_check.txt (review follow-up, 2026-12-27)
+# command: cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap && /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/gate.sh antt /mnt/geth-vol1/gram-upgrade.4WrPYF/corebuild/release/antt-core --kernel both --allow-native-ext nat --hashes /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev
+# logs/gate.log: 2026-12-27T04:39:47Z open kind=antt slot=1 pid=3732078 waited=1934s :: ... | 2026-12-27T04:39:48Z close kind=antt slot=1 pid=3732078 rc=0
+# raw output: extras/tilemap/dual_kernel_01.txt, copied below unchanged (its last line is the exit status)
+kernel: new
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev": 26 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev/records"
+kernel: proved
+"/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev": 26 modules checked; not checked: 0 files with statements alone, 0 second files with the same items; not read: 1 other file, the folder "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap/cache-dev/records"
+checked: 3556 items
+native extensions enabled: nat; items that took an answer from native code: 1129
+passed
+ANTT_CORE_DUAL_RC=0

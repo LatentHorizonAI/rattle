@@ -1,0 +1,14 @@
+{
+ "id": "m024",
+ "module": "AxiomCoverage",
+ "theorem": "sra-sc-allowed",
+ "original_statement": "pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ true → Allowed tSra k",
+ "mutated_statement": "pub sra-sc-allowed : (k : ℕ) → memN k (scCodes tSra) ≡ false → Allowed tSra k",
+ "edit": {
+  "old": "memN k (scCodes tSra) ≡ true",
+  "new": "memN k (scCodes tSra) ≡ false"
+ },
+ "why_wrong": "code 3 is not SC and not allowed",
+ "file": "m024/mutant.antt",
+ "check_module": "M024"
+}

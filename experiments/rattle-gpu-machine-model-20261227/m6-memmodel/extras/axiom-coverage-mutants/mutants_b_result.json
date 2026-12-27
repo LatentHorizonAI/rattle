@@ -1,0 +1,93 @@
+{
+ "check_log": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/receipts/v2/extras_mutants_b_check.txt",
+ "mutants": [
+  {
+   "id": "m233",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel allOn es c",
+   "edit": {
+    "old": "→ AxSel s es c",
+    "new": "→ AxSel allOn es c"
+   },
+   "why_wrong": "the checker of a subset does not give every axiom",
+   "file": "m233/mutant.antt",
+   "check_module": "M233",
+   "replaces": "m003",
+   "form": "full copy of AxiomCoverage",
+   "status": "REJECTED",
+   "admitted": 86,
+   "rejected": 6,
+   "first_error_line": "src/M233.antt:78:62: TypeMismatch: in `judgeSel-sound`: expected type `s.kScpl ≡ true`, but this has type `allOn.kScpl ≡ true`",
+   "error_kind": "TypeMismatch",
+   "error_names_mutated_theorem": true
+  },
+  {
+   "id": "m234",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-sound",
+   "original_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel s es c ≡ true → AxSel s es c",
+   "mutated_statement": "pub judgeSel-sound : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeSel (dropSel 0) es c ≡ true → AxSel s es c",
+   "edit": {
+    "old": "judgeSel s es c ≡ true →",
+    "new": "judgeSel (dropSel 0) es c ≡ true →"
+   },
+   "why_wrong": "the checker without SC per location does not give AxSel s when s keeps it (a cyclic po-loc candidate)",
+   "file": "m234/mutant.antt",
+   "check_module": "M234",
+   "replaces": "m004",
+   "form": "full copy of AxiomCoverage",
+   "status": "REJECTED",
+   "admitted": 86,
+   "rejected": 6,
+   "first_error_line": "src/M234.antt:107:115: TypeMismatch: in `judgeSel-sound`: computed as far as they go, the two types differ only where one has `(not s.kScpl || allb (nE es) (λ a. not (getB (getRow (rows (λ a' b. mget (sq (nE es) (sq (nE es) (…[1743 bytes]…getB (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b))))))`",
+   "error_kind": "TypeMismatch",
+   "error_names_mutated_theorem": true
+  },
+  {
+   "id": "m235",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel allOn es c ≡ true",
+   "edit": {
+    "old": "→ judgeSel s es c ≡ true",
+    "new": "→ judgeSel allOn es c ≡ true"
+   },
+   "why_wrong": "AxSel of a subset does not make the full checker pass",
+   "file": "m235/mutant.antt",
+   "check_module": "M235",
+   "replaces": "m005",
+   "form": "full copy of AxiomCoverage",
+   "status": "REJECTED",
+   "admitted": 87,
+   "rejected": 5,
+   "first_error_line": "src/M235.antt:141:31: TypeMismatch: in `judgeSel-complete`: computed as far as they go, the two types differ only where one has `allb (nE es) (λ a. not (getB (getRow (rows (λ a' b. mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) a' b || anyb (nE es) (λ z. mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) a' z && mget (sq (nE es) (sq (nE es) (sq (nE es) (scplM es c)))) z b)) (nE es) 0 (nE es)) a) a)) && (allb (nE es) (λ a. allb (nE es) (λ b. not…[1416 bytes]… getB (getRow (rows (scoF es c) (nE es) 0 (nE es)) a) b)))))`",
+   "error_kind": "TypeMismatch",
+   "error_names_mutated_theorem": true
+  },
+  {
+   "id": "m236",
+   "module": "AxiomCoverage",
+   "theorem": "judgeSel-complete",
+   "original_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel s es c → judgeSel s es c ≡ true",
+   "mutated_statement": "pub judgeSel-complete : (s : Sel) (es : List Ev) (c : List (ℕ × ℕ)) → AxSel (dropSel 3) es c → judgeSel s es c ≡ true",
+   "edit": {
+    "old": "AxSel s es c →",
+    "new": "AxSel (dropSel 3) es c →"
+   },
+   "why_wrong": "four axioms without Coherence do not make every checker pass",
+   "file": "m236/mutant.antt",
+   "check_module": "M236",
+   "replaces": "m006",
+   "form": "full copy of AxiomCoverage",
+   "status": "REJECTED",
+   "admitted": 87,
+   "rejected": 5,
+   "first_error_line": "src/M236.antt:141:169: TypeMismatch: in `judgeSel-complete`: expected type `(dropSel 3).kScpl ≡ true`, but this has type `s.kScpl ≡ true`",
+   "error_kind": "TypeMismatch",
+   "error_names_mutated_theorem": true
+  }
+ ]
+}

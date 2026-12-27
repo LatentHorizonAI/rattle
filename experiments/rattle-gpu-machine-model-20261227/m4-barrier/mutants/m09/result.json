@@ -1,0 +1,16 @@
+{
+  "id": "m09",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "pair_race checker misses the case where thread 1 stores; breaks pair_race_complete",
+  "old": "pair_race k0 a0 k1 a1 = eqb a0 a1 && ((eqb k0 1 && ltb k1 2) || (eqb k1 1 && ltb k0 2))",
+  "new": "pair_race k0 a0 k1 a1 = eqb a0 a1 && (eqb k0 1 && ltb k1 2)",
+  "mutated_sha256": "f2c26398438749504d67758bce9749eb5716be96d3d370c1beadfdeb15f208ec",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m09/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m09/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.34,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:953:53: NoProofFound: in `pair_race_complete`: change the statement, or bring in a hypothesis that rules out the values shown \u2014 `grind`: the goal does not follow.",
+  "verdict": "REJECTED"
+}

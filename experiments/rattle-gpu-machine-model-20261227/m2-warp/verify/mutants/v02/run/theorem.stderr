@@ -1,0 +1,8 @@
+error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_cuda_c-known-7` has no field `if-width-lt32` (did you mean `if-width-lt31`?)
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v02/Lib.antt:74:16
+   |
+74 |     (elim known.if-width-lt32.branch [
+   |                ^^^^^^^^^^^^^^
+      the fields that can be named here are `before`, `ranges-if-mode-eq0`, `if-mode-eq0`, `ranges-if-width-lt31`, `if-width-lt31`, `this-call`, `args`, `ranges`
+
+found 1 error

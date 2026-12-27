@@ -1,0 +1,16 @@
+{
+  "id": "m10",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "a named-barrier arrival also advances every other barrier id; breaks named_other",
+  "old": "bar_arrive id e bs j = cond (eqb j id) (arrive e (bs id)) (bs j)",
+  "new": "bar_arrive id e bs j = cond (eqb j id) (arrive e (bs id)) (arrive e (bs j))",
+  "mutated_sha256": "9b677698f4c69fa92d352371b639ea575ae945be48e1178cd19af92f7c5fb9ff",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m10/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m10/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.39,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:153:62: TypeMismatch: in `named_other`: as printed, the two types differ only where one has `bs j` (expected), right after `cond false (arrive e (bs id)) (arrive e (bs j)) \u2261`",
+  "verdict": "REJECTED"
+}

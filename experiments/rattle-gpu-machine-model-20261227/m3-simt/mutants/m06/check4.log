@@ -1,0 +1,10 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/antt-shared/cache
+src/Lib.antt:463:51: NoProofFound: in `lane_bit_mask_of`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `ltb l 31 && p (0 + l) ≡ p l`, at `ltb l 31 && p (0 + l)` = `false`, `p l` = `true`, `l` = `31`, `compare (suc l) 31` = `gt`, `ltb l 31` = `false`, `p (0 + l)` = `true`
+  (to paste this, add: from Prim.Native.Nat use compare, gt)
+src/Lib.antt:472:5: DependsOnUnadmitted: 26 declarations that depend on `lane_bit_mask_of`, which was rejected, were not checked: mask_of_ext, mask_of_bits, taken_word_bit and 23 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 143 declaration(s) admitted, 27 rejected, 0 with holes; 136 from the cache ON TRUST, neither elaborated nor checked again (--no-cache checks everything)
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 143 declaration(s) admitted, 27 not, with 23 module(s) of its dependencies (23 loaded from the cache (elaboration taken from it)); 2409 kernel item(s) of the loaded modules admitted on trust, not checked again (--no-cache checks everything); 136 unchanged declaration(s) of 1 module(s) elaborated this run installed from their records with their kernel items admitted on trust; 13 of the unchanged module(s) not opened: this run's kernel saw none of their 902 item(s) (--no-cache checks everything); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 13 kernel item(s) of this library or of what it reaches, and the items admitted on trust had no check in it; 8 module(s) taken from the cache import an extension's module themselves: the runs that cached them, and those that cached what rests on them, checked with native code enabled
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 143 declaration(s) admitted, 27 not, in 0.54 s

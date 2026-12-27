@@ -1,0 +1,14 @@
+{
+ "id": "m162",
+ "module": "ScplSubsumed",
+ "theorem": "srcIx-is",
+ "original_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ s",
+ "mutated_statement": "pub srcIx-is : (rfm : Mat) (r s k : ℕ) → ((w : ℕ) → mget rfm w r ≡ true → w ≡ s) → s < k → mget rfm s r ≡ true → srcIx rfm r k ≡ suc s",
+ "edit": {
+  "old": "→ srcIx rfm r k ≡ s",
+  "new": "→ srcIx rfm r k ≡ suc s"
+ },
+ "why_wrong": "off by one",
+ "file": "m162/mutant.antt",
+ "check_module": "M162"
+}

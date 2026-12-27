@@ -1,0 +1,13 @@
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m02/antt1/cache
+src/Lib.antt:192:48: TypeMismatch: in `simt_refines_threads`: as printed, the two types differ only where one has `cond (active l) (exec (Assign r e) l (R l)) (R l)`
+  (expected), right after `wexec (Assign r e) active R l ≡`, and the other has `wexec (Assign r e) active R l` (found)
+  computed as far as they go, the two types differ only where one has `cond {A = ℕ → ℕ} (active l) (λ k. cond (is_eq (compare k r)) (eval e l (R l)) (R l k)) (R l)`
+  (expected) and the other has `λ k. cond (is_eq (compare k r)) (eval e l (R l)) (R l k)` (found)
+  expected type `wexec (Assign r e) active R l ≡ cond (active l) (exec (Assign r e) l (R l)) (R l)`, but this has type `wexec (Assign r e) active R l ≡ wexec (Assign r e) active R l`
+  (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_eq)
+src/Lib.antt:205:5: DependsOnUnadmitted: 13 declarations that depend on `simt_refines_threads`, which was rejected, were not checked: simt_refines_threads_warp, branch_order_irrelevant, wexec_is_then_first and 10 more
+ANTT_CHECK_RC=1
+
+src/Lib.antt: 149 declaration(s) admitted, 14 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 1 module(s) (1 with errors), 149 declaration(s) admitted, 14 not, with 23 module(s) of its dependencies (23 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 935 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 1 module(s), 1 with errors, 149 declaration(s) admitted, 14 not, in 5.20 s

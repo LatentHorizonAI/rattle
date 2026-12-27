@@ -1,0 +1,14 @@
+{
+ "id": "m115",
+ "module": "ScplSubsumed",
+ "theorem": "eq-dec",
+ "original_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ b → ⊥)",
+ "mutated_statement": "pub eq-dec : (a b : ℕ) → (a ≡ b) ⊎ (a ≡ suc b)",
+ "edit": {
+  "old": "(a ≡ b) ⊎ (a ≡ b → ⊥)",
+  "new": "(a ≡ b) ⊎ (a ≡ suc b)"
+ },
+ "why_wrong": "a = 0, b = 5",
+ "file": "m115/mutant.antt",
+ "check_module": "M115"
+}

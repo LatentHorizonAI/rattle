@@ -1,0 +1,262 @@
+{
+  "schema": "cc-gpu-machine-model.extras-mutants.v1",
+  "module": "M1 grid (gpu_mm_grid)",
+  "project": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap",
+  "batch": "one gate slot for the whole batch: tools/gate.sh antt python3 -I run_mutants.py --inside-gate",
+  "cache": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/cache-shared",
+  "control": {
+    "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/control",
+    "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+    "exit_code": 0,
+    "tilemap_counts": [
+      2,
+      0,
+      0
+    ],
+    "seconds": 3.9,
+    "verdict": "ACCEPTED"
+  },
+  "total": 6,
+  "rejected": 6,
+  "accepted": 0,
+  "per_theorem": {
+    "tile_map_into": {
+      "total": 3,
+      "rejected": 3
+    },
+    "tile_map_decode_encode": {
+      "total": 3,
+      "rejected": 3
+    }
+  },
+  "original_sha256": {
+    "antt-project.json": "c0aadd4aaec3c21c77609c33f3de3a4d3df6dff33c6682da46afc09f72aa8b57",
+    "src/Lib.antt": "d46a02f3eaf60177dc4e6cf67c20d5c309d532ef8e05c629ff9e5e6b333f8cef",
+    "src/GpuGrid.antt": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659",
+    "src/TileMap.antt": "433abfbce3a69a18d02ea7ac64993bc892a700e8213247fb801f09877753048f"
+  },
+  "frozen_theory_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659",
+  "mutants": [
+    {
+      "id": "m01",
+      "theorem": "tile_map_into",
+      "description": "off-by-one in a bound: cy ≤ ncy instead of cy < ncy",
+      "original": "pub tile_map_into : (ntx nty ncx ncy cx cy tx ty : ℕ) → cx < ncx → cy < ncy → tx < ntx → ty < nty →\n",
+      "mutated": "pub tile_map_into : (ntx nty ncx ncy cx cy tx ty : ℕ) → cx < ncx → cy ≤ ncy → tx < ntx → ty < nty →\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 1,
+          "ncx": 1,
+          "ncy": 1,
+          "cx": 0,
+          "cy": 1,
+          "tx": 0,
+          "ty": 0
+        },
+        "hypotheses_hold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m01",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:17:71: Scope: in `tile_map_into`: `≤` is not in scope; it is a name part of the operator `◌≤◌`, which module `Prim.Native.Nat` has but no `use` line brings in: add `from Prim.Native.Nat use ◌≤◌`",
+      "seconds": 0.2,
+      "mutated_file_sha256": "c512eb22202c07c4e435b34dab3b87edc6f79e193661fd9955681fcb69cc71c0",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    },
+    {
+      "id": "m02",
+      "theorem": "tile_map_into",
+      "description": "wrong extent: the row bound uses ncy * ntx instead of ncy * nty",
+      "original": "    (tile_coord nty cy ty < ncy * nty) × (tile_coord ntx cx tx < ncx * ntx)\n",
+      "mutated": "    (tile_coord nty cy ty < ncy * ntx) × (tile_coord ntx cx tx < ncx * ntx)\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 2,
+          "ncx": 1,
+          "ncy": 1,
+          "cx": 0,
+          "cy": 0,
+          "tx": 0,
+          "ty": 1
+        },
+        "hypotheses_hold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m02",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:22:4: TacticRefused: in `tile_map_into`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `nty` = 1, `ncy` = 1, `ntx` = 1, `ncx` = 1, `ncx * ntx` = 1, `ncy * nty` = 1, and 0 for every other atom. These values may be no real counterexample: `omega` takes `nty * cy` for a number of its own, and may not know how it depends on `nty`. It read 6 hypotheses about numbers. A fact that it needs may stand in no hypothesis: hand it over in the ",
+      "seconds": 0.2,
+      "mutated_file_sha256": "1ed1c0aecd205041d3a92a7252e5351a4306a8a802d536d7eaca7702f3b62d5e",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    },
+    {
+      "id": "m03",
+      "theorem": "tile_map_into",
+      "description": "dropped hypothesis: no tx < ntx (the proof must now derive it)",
+      "original": "pub tile_map_into : (ntx nty ncx ncy cx cy tx ty : ℕ) → cx < ncx → cy < ncy → tx < ntx → ty < nty →\n    (tile_coord nty cy ty < ncy * nty) × (tile_coord ntx cx tx < ncx * ntx)\ntile_map_into ntx nty ncx ncy cx cy tx ty hcx hcy htx hty =\n",
+      "mutated": "pub tile_map_into : (ntx nty ncx ncy cx cy tx ty : ℕ) → cx < ncx → cy < ncy → ty < nty →\n    (tile_coord nty cy ty < ncy * nty) × (tile_coord ntx cx tx < ncx * ntx)\ntile_map_into ntx nty ncx ncy cx cy tx ty hcx hcy hty = let htx : tx < ntx = omega in\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 1,
+          "ncx": 1,
+          "ncy": 1,
+          "cx": 0,
+          "cy": 0,
+          "tx": 1,
+          "ty": 0
+        },
+        "hypotheses_hold": [
+          true,
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m03",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:19:78: TacticRefused: in `tile_map_into`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `tx` = 0, `ntx` = 0. It read 3 hypotheses about numbers. 3 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`",
+      "seconds": 0.2,
+      "mutated_file_sha256": "463801c7d40eb588d199cc37390dbc26d087af2f746701a5a6d1405691cbe73e",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    },
+    {
+      "id": "m04",
+      "theorem": "tile_map_decode_encode",
+      "description": "off-by-one in a bound: ty ≤ nty instead of ty < nty",
+      "original": "pub tile_map_decode_encode : (ntx nty cx cy tx ty : ℕ) → tx < ntx → ty < nty →\n",
+      "mutated": "pub tile_map_decode_encode : (ntx nty cx cy tx ty : ℕ) → tx < ntx → ty ≤ nty →\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 1,
+          "cx": 0,
+          "cy": 0,
+          "tx": 0,
+          "ty": 1
+        },
+        "hypotheses_hold": [
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m04",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:25:72: Scope: in `tile_map_decode_encode`: `≤` is not in scope; it is a name part of the operator `◌≤◌`, which module `Prim.Native.Nat` has but no `use` line brings in: add `from Prim.Native.Nat use ◌≤◌`",
+      "seconds": 0.2,
+      "mutated_file_sha256": "fc7e5ddfeabdadeff8fd44d6adf536745e43993f028520dba7617c981b44584f",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    },
+    {
+      "id": "m05",
+      "theorem": "tile_map_decode_encode",
+      "description": "wrong extent: the row is divided by ntx instead of nty",
+      "original": "    (tile_coord nty cy ty / nty ≡ cy) × (tile_coord nty cy ty % nty ≡ ty)\n",
+      "mutated": "    (tile_coord nty cy ty / ntx ≡ cy) × (tile_coord nty cy ty % nty ≡ ty)\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 2,
+          "cx": 0,
+          "cy": 0,
+          "tx": 0,
+          "ty": 1
+        },
+        "hypotheses_hold": [
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m05",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:33:5: TypeMismatch: in `tile_map_decode_encode`: expected type `tile_coord nty cy ty / ntx ≡ cy`, but this has type `tile_coord nty cy ty / nty ≡ cy`",
+      "seconds": 0.2,
+      "mutated_file_sha256": "d1d80dd7d990e70c0002f882282220dae11a3c52f0e2895c357e018af9162ce0",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    },
+    {
+      "id": "m06",
+      "theorem": "tile_map_decode_encode",
+      "description": "swapped components: row / nty ≡ ty and row % nty ≡ cy",
+      "original": "    (tile_coord nty cy ty / nty ≡ cy) × (tile_coord nty cy ty % nty ≡ ty)\n",
+      "mutated": "    (tile_coord nty cy ty / nty ≡ ty) × (tile_coord nty cy ty % nty ≡ cy)\n",
+      "counterexample": {
+        "values": {
+          "ntx": 1,
+          "nty": 2,
+          "cx": 0,
+          "cy": 0,
+          "tx": 0,
+          "ty": 1
+        },
+        "hypotheses_hold": [
+          true,
+          true
+        ],
+        "conclusion_holds": false
+      },
+      "folder": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/extras/tilemap-mutants/m06",
+      "command": "/mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src",
+      "exit_code": 1,
+      "verdict": "REJECTED",
+      "tilemap_counts_admitted_rejected_holes": [
+        1,
+        1,
+        0
+      ],
+      "first_error_line": "src/TileMap.antt:33:5: TypeMismatch: in `tile_map_decode_encode`: expected type `tile_coord nty cy ty / nty ≡ ty`, but this has type `tile_coord nty cy ty / nty ≡ cy`",
+      "seconds": 0.2,
+      "mutated_file_sha256": "0447aa785bc21a53b0b629c3249916386af82fa5efe2b867d744b705ee680a13",
+      "theory_copy_sha256": "1dbcc2004098640c3ce40fe99c8bdef57a41c9f83ce6e0399f55cf9c9729f659"
+    }
+  ]
+}

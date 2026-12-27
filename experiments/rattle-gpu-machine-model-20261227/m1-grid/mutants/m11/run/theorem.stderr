@@ -1,0 +1,30 @@
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.nty` = 1, `known.args.ntx` = 1, `known.args.nty * (known.args.ty + known.args.ntx * known.args.tz)`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/Lib.antt:42:3
+   |
+42 |   omega
+   |   ^^^^^
+      = 18446744073709551616, `known.args.ntz` = 1, `known.args.ntx * known.args.nty * known.args.ntz` = 1, `known.args.nty * known.args.ntz` = 1, and 0 for every other atom. It read 16 hypotheses about numbers, 14 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 2 of them have no atom in common with the goal, directly or through others, and are
+        not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.nty` = 1, `known.args.ntx` = 1, `known.args.nty * (known.args.ty + known.args.ntx * known.args.tz)`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/Lib.antt:51:3
+   |
+51 |   omega
+   |   ^^^^^
+      = 18446744073709551616, `known.args.ntz` = 1, `known.args.ntx * known.args.nty * known.args.ntz` = 1, `known.args.nty * known.args.ntz` = 1, and 0 for every other atom. It read 16 hypotheses about numbers, 14 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 2 of them have no atom in common with the goal, directly or through others, and are
+        not absurd by themselves. It passed over 3 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/mutants/m11/Lib.antt:58:3
+   |
+58 |   grind_qf
+   |   ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `gpu_mm_grid_thread_linear-ensures-exact {𝓁} record {} known.this-call known.args.tx known.args.ty known.args.tz known.args.ntx known.args.nty known.args.ntz (known.args.tx + known.args.nty * (known.args.ty + known.args.ntx * known.args.tz))`
+      at `cond (ltb known.args.tx known.args.ntx && ltb known.args.ty known.args.nty && ltb known.args.tz known.args.ntz && leb (cta_threads known.args.ntx known.args.nty known.args.ntz) 18446744073709551615) (known.args.tx + known.args.ntx * (known.args.ty + known.args.nty * known.args.tz)) 18446744073709551…`
+      = `5`, `known.args.nty * (known.args.ty + known.args.ntx * known.args.tz)` = `6`, `known.args.ntx * known.args.tz` = `2`, `known.args.ntx` = `1`, `known.args.nty` = `2`
+      `known.args.ntx * known.args.nty` = `2`, `known.args.ntz` = `3`, `known.args.ntx * known.args.nty * known.args.ntz` = `6`, `known.args.ty` = `1`, `known.args.tz` = `2`, `ltb known.args.tx known.args.ntx` = `true`, `ltb known.args.ty known.args.nty` = `true`, and 13 more terms
+      (to paste this, add: from Rattle.gpu_mm_grid.contracts use gpu_mm_grid_thread_linear-ensures-exact; from Rattle.gpu_mm_grid.specs.GpuGrid use cta_threads; from RattleGenerated.Prelude use cond, leb, ltb, true, ◌&&◌)
+
+found 3 errors

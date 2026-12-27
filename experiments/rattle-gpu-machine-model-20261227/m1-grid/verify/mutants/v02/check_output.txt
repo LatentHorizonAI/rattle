@@ -1,0 +1,106 @@
+[theorem] rc=1 elapsed=178.54s
+
+error: expected type `?1 this_target known / known.args.ntz < ?2 this_target known`, but this has type `18446744073709551615 / known.args.ntz ≤ known.args.ntx * known.args.nty`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:32:30
+   |
+32 |     (div-lt_iff_lt-mul pc).0 known.if-ntx-ntz.is in
+   |                              ^^^^^^^^^^^^^^^^^^^
+      here `?1` is the implicit argument {x} of `div-lt_iff_lt-mul` (introduced at 32:6), `?2` is the implicit argument {y} of `div-lt_iff_lt-mul` (introduced at 32:6)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:39:95
+   |
+39 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:48:95
+   |
+48 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:57:95
+   |
+57 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+found 4 errors
+
+
+
+error: expected type `?1 this_target known / known.args.ntz < ?2 this_target known`, but this has type `18446744073709551615 / known.args.ntz ≤ known.args.ntx * known.args.nty`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:32:30
+   |
+32 |     (div-lt_iff_lt-mul pc).0 known.if-ntx-ntz.is in
+   |                              ^^^^^^^^^^^^^^^^^^^
+      here `?1` is the implicit argument {x} of `div-lt_iff_lt-mul` (introduced at 32:6), `?2` is the implicit argument {y} of `div-lt_iff_lt-mul` (introduced at 32:6)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:39:95
+   |
+39 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:48:95
+   |
+48 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: as printed, the two types differ only where one has `known.args.nty ≤ 18446744073709551615 / known.args.ntz` (expected), right after `known.args.ntx *`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v02/Lib.antt:57:95
+   |
+57 |     (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+   |                                                                                               ^^^^^^^^^^^^^^^^^^^
+      and the other has `known.args.nty < 18446744073709551615 / known.args.ntz` (found)
+      computed as far as they go, the two types are `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`
+      (expected) and `suc (known.args.ntx * known.args.nty) ≤ 18446744073709551615 / known.args.ntz` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      `◌/◌` (of `Prim.Native.Nat`) does not unfold here: a native operation computes only at literals. Rewrite by its laws: the modules below `Prim.Native.Nat` state the clauses of the operations (`use Prim.Native.Nat.compare`, then `compare.suc-suc`; likewise `div` and `mod`; `bit_and-bitwise`, `shift_right-div` and their kin stand in `Prim.Native.Nat` itself), and the library `native` proves
+        more (`native.Nat` and the modules beside it)
+      expected type `known.args.ntx * known.args.nty ≤ 18446744073709551615 / known.args.ntz`, but this has type `known.args.ntx * known.args.nty < 18446744073709551615 / known.args.ntz`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+found 4 errors
+

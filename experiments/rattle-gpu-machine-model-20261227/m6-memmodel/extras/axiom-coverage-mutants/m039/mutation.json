@@ -1,0 +1,14 @@
+{
+ "id": "m039",
+ "module": "AxiomCoverage",
+ "theorem": "w2fsc-sc-allowed",
+ "original_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k (scCodes tW2fsc) ≡ true → Allowed tW2fsc k",
+ "mutated_statement": "pub w2fsc-sc-allowed : (k : ℕ) → memN k [ 0, 1, 2, 3 ] ≡ true → Allowed tW2fsc k",
+ "edit": {
+  "old": "memN k (scCodes tW2fsc) ≡ true",
+  "new": "memN k [ 0, 1, 2, 3 ] ≡ true"
+ },
+ "why_wrong": "code 3 is not allowed",
+ "file": "m039/mutant.antt",
+ "check_module": "M039"
+}

@@ -1,0 +1,14 @@
+{
+ "id": "m022",
+ "module": "AxiomCoverage",
+ "theorem": "sra-sc-set",
+ "original_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 0, 1, 2 ] 4 ≡ true",
+ "mutated_statement": "pub sra-sc-set : codesMatch (scCodes tSra) [ 1, 2 ] 4 ≡ true",
+ "edit": {
+  "old": "[ 0, 1, 2 ] 4",
+  "new": "[ 1, 2 ] 4"
+ },
+ "why_wrong": "drops an SC code",
+ "file": "m022/mutant.antt",
+ "check_module": "M022"
+}

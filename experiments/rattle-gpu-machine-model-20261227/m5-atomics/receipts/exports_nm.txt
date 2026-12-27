@@ -1,0 +1,11 @@
+# nm -D --defined-only runs/final/gpu_mm_atomics_proved.so | grep gpu_mm_atomics   (2026-12-27T01:32:08Z)
+000000000000112d T gpu_mm_atomics_add
+0000000000001155 T gpu_mm_atomics_and
+000000000000117d T gpu_mm_atomics_cas
+00000000000011a5 T gpu_mm_atomics_dec
+00000000000011ce T gpu_mm_atomics_exch
+00000000000011f6 T gpu_mm_atomics_inc
+000000000000121e T gpu_mm_atomics_max
+0000000000001246 T gpu_mm_atomics_min
+000000000000126d T gpu_mm_atomics_or
+0000000000001295 T gpu_mm_atomics_xor

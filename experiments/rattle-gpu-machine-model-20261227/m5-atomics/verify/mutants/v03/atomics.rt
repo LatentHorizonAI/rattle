@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: Apache-2.0
+// gpu_mm_atomics: executable oracle for PTX atom.{add,min,max,exch,cas,inc,dec,and,or,xor}.u32.
+// Each export takes the old value of the 32-bit word (and the instruction's operands) and returns
+// the new value that the atomic stores; the returned (old) value of the instruction is `old` itself.
+// Every ensures clause states the result as the model function of GpuAtomics.antt.
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.gpu_mm_atomics.specs.GpuAtomics use add_new, min_new, max_new, exch_new, cas_new, inc_new, dec_new, and_new, or_new, xor_new, atom_new, aadd, amin, amax, aexch, acas, ainc, adec, aand, aor, axor };
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_add(old: u32, v: u32) -> u32
+    ensures exact { result ≡ add_new old v }
+    ensures model { result ≡ atom_new (aadd v) old }
+{
+    let wide: u64 = (old as u64) + (v as u64);
+    (wide % 4294967296) as u32
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_min(old: u32, v: u32) -> u32
+    ensures exact { result ≡ min_new old v }
+    ensures model { result ≡ atom_new (amin v) old }
+{
+    if v < old { v } else { old }
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_max(old: u32, v: u32) -> u32
+    ensures exact { result ≡ max_new old v }
+    ensures model { result ≡ atom_new (amax v) old }
+{
+    if old < v { v } else { old }
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_exch(old: u32, v: u32) -> u32
+    ensures exact { result ≡ exch_new old v }
+    ensures model { result ≡ atom_new (aexch v) old }
+{
+    v
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_cas(old: u32, cmp: u32, val: u32) -> u32
+    ensures exact { result ≡ cas_new old cmp val }
+    ensures model { result ≡ atom_new (acas cmp val) old }
+{
+    if old == cmp { val } else { old }
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_inc(old: u32, b: u32) -> u32
+    ensures exact { result ≡ inc_new old b }
+    ensures model { result ≡ atom_new (ainc b) old }
+{
+    if old >= b { b } else { old + 1 }
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_dec(old: u32, b: u32) -> u32
+    ensures exact { result ≡ dec_new old b }
+    ensures model { result ≡ atom_new (adec b) old }
+{
+    if old == 0 { b } else if old > b { b } else { old - 1 }
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_and(old: u32, v: u32) -> u32
+    ensures exact { result ≡ and_new old v }
+    ensures model { result ≡ atom_new (aand v) old }
+{
+    old & v
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_or(old: u32, v: u32) -> u32
+    ensures exact { result ≡ or_new old v }
+    ensures model { result ≡ atom_new (aor v) old }
+{
+    old | v
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn gpu_mm_atomics_xor(old: u32, v: u32) -> u32
+    ensures exact { result ≡ xor_new old v }
+    ensures model { result ≡ atom_new (axor v) old }
+{
+    old ^ v
+}
+
+// The cdylib verdict driver requires a Program/main claim; it does nothing.
+#[total]
+pub fn main() {}

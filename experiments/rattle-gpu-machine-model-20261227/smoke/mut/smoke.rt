@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.cc_gpu_smoke.specs.GpuSmoke use lane_of, warp_of };
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn cc_smoke_lane(t: u32) -> u32
+    ensures exact { result ≡ lane_of t }
+{
+    t % 31
+}
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn cc_smoke_warp(t: u32) -> u32
+    ensures exact { result ≡ warp_of t }
+{
+    t / 32
+}
+
+// The cdylib verdict driver requires a Program/main claim; it does nothing.
+#[total]
+pub fn main() {}

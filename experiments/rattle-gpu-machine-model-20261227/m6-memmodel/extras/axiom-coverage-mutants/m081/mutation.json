@@ -1,0 +1,14 @@
+{
+ "id": "m081",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-no-coherence-allows",
+ "original_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 3) pRfsc oRfsc 3",
+ "mutated_statement": "pub rfsc-no-coherence-allows : AllowedSel (dropSel 0) pRfsc oRfsc 3",
+ "edit": {
+  "old": "AllowedSel (dropSel 3) pRfsc oRfsc 3",
+  "new": "AllowedSel (dropSel 0) pRfsc oRfsc 3"
+ },
+ "why_wrong": "dropping SC per location keeps code 3 forbidden",
+ "file": "m081/mutant.antt",
+ "check_module": "M081"
+}

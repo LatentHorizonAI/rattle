@@ -1,0 +1,14 @@
+# command: cd /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release && ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908 /mnt/geth-vol1/dot-rattle-core-prep.ZVlEyG/source/rattle/build/cargo/release/antt check -j 1 src   (inside one gate slot, see extras/run_all_in_one_slot.sh)
+# theory copy:   d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b  src/GpuBarrier.antt
+# frozen theory: d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b  /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/GpuBarrier.antt
+# lemmas:        d109097d68b643966c8e933911d8ebbd83cf4778740093bfa6db99fc1a517262  src/ExitRelease.antt
+# project file:  c0aadd4aaec3c21c77609c33f3de3a4d3df6dff33c6682da46afc09f72aa8b57  antt-project.json
+# started 2026-12-27T05:13:01Z
+ANTT_CACHE_DIR=/mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/extras/exit-release/cache-fresh-1798348381799283908
+src/GpuBarrier.antt: 226 declaration(s) admitted, 0 rejected, 0 with holes
+src/ExitRelease.antt: 48 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 3 module(s), 274 declaration(s) admitted, 0 not, with 36 module(s) of its dependencies (36 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 296 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 3 module(s), 274 declaration(s) admitted, 0 not, in 7.14 s
+ANTT_CHECK_RC=0
+# finished 2026-12-27T05:13:08Z

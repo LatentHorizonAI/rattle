@@ -1,0 +1,50 @@
+[theorem] rc=1 elapsed=204.893s
+
+error: `gpu_mm_grid_warps_per_cta` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v01/gpu_mm_grid.rt:146:1
+    |
+146 | pub extern "C" fn gpu_mm_grid_warps_per_cta(nt: u64) -> u64
+    | ^
+      this-call : ThisCall
+      args : { nt : ℕ; }
+      ranges : { nt : args.nt < (2 ^ 64); }
+    goal overflow_add-result, line 149 : (args.nt + 31) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.nt 31) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.args.nt`
+      -- = `18446744073709551585`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_warps_per_cta-overflow_add-result-goal
+      pub gpu_mm_grid_warps_per_cta-overflow_add-result {𝓁} : gpu_mm_grid_warps_per_cta-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_warps_per_cta-overflow_add-result known = grind_qf
+
+found 1 error
+
+
+
+error: `gpu_mm_grid_warps_per_cta` has goals that its tactic doesn't prove
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/verify/mutants/v01/gpu_mm_grid.rt:146:1
+    |
+146 | pub extern "C" fn gpu_mm_grid_warps_per_cta(nt: u64) -> u64
+    | ^
+      this-call : ThisCall
+      args : { nt : ℕ; }
+      ranges : { nt : args.nt < (2 ^ 64); }
+    goal overflow_add-result, line 149 : (args.nt + 31) < (2 ^ 64)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.nt 31) (Prim.Native.Nat.◌^◌ 2 64)`, at `known.args.nt`
+      -- = `18446744073709551585`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_grid.crate.needs use gpu_mm_grid_warps_per_cta-overflow_add-result-goal
+      pub gpu_mm_grid_warps_per_cta-overflow_add-result {𝓁} : gpu_mm_grid_warps_per_cta-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_grid_warps_per_cta-overflow_add-result known = grind_qf
+
+found 1 error
+

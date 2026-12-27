@@ -1,0 +1,16 @@
+{
+  "id": "m06",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "deadlock theorem stated with exited threads counted as arrived (xc = true); false by exit_counting_matters",
+  "old": "    ((ep_run n false e beh s (ep_init g)).bar.1 \u2261 g)\n  \u00d7 ((ep_run n false e beh s (ep_init g)).bar.0 < n)\n  \u00d7 (waiter_released g (ep_run n false e beh s (ep_init g)).bar \u2261 false)",
+  "new": "    ((ep_run n true e beh s (ep_init g)).bar.1 \u2261 g)\n  \u00d7 ((ep_run n true e beh s (ep_init g)).bar.0 < n)\n  \u00d7 (waiter_released g (ep_run n true e beh s (ep_init g)).bar \u2261 false)",
+  "mutated_sha256": "d8fe390fac1b21a0408c25f3475d0bfb5fbc1d45dec1cf2a2b5c46faeedd0547",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m06/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m06/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 7.23,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:297:5: TypeMismatch: in `divergent_barrier_deadlock`: expected type `(ep_run n true e beh s (ep_init g)).bar.1 \u2261 g`, but this has type `(ep_run n false e beh s (ep_init g)).bar.1 \u2261 g`",
+  "verdict": "REJECTED"
+}

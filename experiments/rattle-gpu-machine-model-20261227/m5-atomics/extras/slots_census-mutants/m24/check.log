@@ -1,0 +1,11 @@
+src/GpuAtomics.antt: 119 declaration(s) admitted, 0 rejected, 0 with holes
+src/Census.antt:66:32: TacticRefused: in `cond_and_step`: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `A` = 0. It read 1 hypothesis about numbers. It passed over 1 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+  `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors
+src/Census.antt:68:5: DependsOnUnadmitted: 2 declarations that depend on `cond_and_step`, which was rejected, were not checked: occ_map_cons_cons, seqs01_exactly_once (via occ_map_cons_cons)
+src/Census.antt: 10 declaration(s) admitted, 3 rejected, 0 with holes
+src/Lib.antt: 0 declaration(s) admitted, 0 rejected, 0 with holes
+src/Slots.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+antt-project.json: library `gpumodel`: 4 module(s) (1 with errors), 137 declaration(s) admitted, 3 not, with 50 module(s) of its dependencies (50 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 1047 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 4 module(s), 1 with errors, 137 declaration(s) admitted, 3 not, in 6.30 s
+
+exit=1

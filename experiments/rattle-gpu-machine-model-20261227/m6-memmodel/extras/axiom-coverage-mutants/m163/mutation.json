@@ -1,0 +1,14 @@
+{
+ "id": "m163",
+ "module": "ScplSubsumed",
+ "theorem": "q-trans",
+ "original_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es x z",
+ "mutated_statement": "pub q-trans : (es : List Ev) (x y z : ℕ) → QRel es x y → QRel es y z → QRel es z x",
+ "edit": {
+  "old": "→ QRel es x z",
+  "new": "→ QRel es z x"
+ },
+ "why_wrong": "write before read is not read before write",
+ "file": "m163/mutant.antt",
+ "check_module": "M163"
+}

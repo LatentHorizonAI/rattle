@@ -1,0 +1,24 @@
+slot opened 2026-12-27T05:13:01Z
+check rc=0 2026-12-27T05:13:08Z
+dual ANTT_CORE_DUAL_RC=0 2026-12-27T05:13:10Z
+m01 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors), 269 declaration(s) admitted, 5 not, with 36 module(s) of its dependencies (36 elaborated); n
+m02 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 269 declaration(s) admitted,
+m03 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 269 declaration(s) admitted,
+m04 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m05 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m06 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m07 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m08 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted,
+m09 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted,
+m10 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m11 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m12 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m13 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m14 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted,
+m15 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted,
+m16 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 272 declaration(s) admitted,
+m17 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+m18 1 antt-project.json: library `gpumodel`: 3 module(s) (1 with errors; 2 unchanged, loaded from the cache (elaboration taken from it)), 273 declaration(s) admitted,
+total 18 rejected 18
+refutations ANTT_CHECK_RC=0 2026-12-27T05:13:30Z
+slot closed 2026-12-27T05:13:30Z

@@ -1,0 +1,26 @@
+{
+ "id": "m11a",
+ "builder_mutant": "m11",
+ "export": "gpu_mm_simt_not_taken",
+ "what": "gpu_mm_simt_not_taken body computes the taken lanes (active & cnd); Lib.antt proves the contract bit by bit (word_eq_of_bits), so the refused step is the per-lane identity (x && y) = (x && not y)",
+ "simt.rt": [
+  {
+   "old": "    active & !cnd\n",
+   "new": "    active & cnd\n"
+  }
+ ],
+ "Lib.antt": [
+  {
+   "old": "from std.Path use sym, ap, ◌∙◌\n",
+   "new": "from std.Path use refl, sym, ap, ◌∙◌, ◌≡◌\nfrom Prim.Native.Nat use bit_and\nfrom native.Bits use test_bit, test_bit-bit_and, bit_and-le_left\nfrom std.Bool use Bool, false, true, not, ◌&&◌, ◌||◌\n"
+  },
+  {
+   "old": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled\n",
+   "new": "    any_active_word, any_active_zero, any_active_nonzero, demo_iter, demo_exec_unrolled,\n    not_taken_word, not_taken_word_bit, not_taken_word_lt, word_eq_of_bits\n"
+  },
+  {
+   "old": "pub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_not_taken-returns-clause-exact known =\n  sym (not_taken_word_hw known.args.active known.args.cnd known.ranges.active known.ranges.cnd)\n",
+   "new": "-- adapted proof (mutant m11a): lane l of the body's word `active & cnd` must be lane l of the\n-- not-taken word; a Bool identity, proved case by case (each case by evaluation)\nnot_taken_bit_attempt : (x y : Bool) → (x && y) ≡ (x && not y)\nnot_taken_bit_attempt true true = refl\nnot_taken_bit_attempt true false = refl\nnot_taken_bit_attempt false true = refl\nnot_taken_bit_attempt false false = refl\n\npub gpu_mm_simt_not_taken-returns-clause-exact {𝓁} : gpu_mm_simt_not_taken-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_not_taken-returns-clause-exact known =\n  word_eq_of_bits (bit_and known.args.active known.args.cnd) (not_taken_word known.args.active known.args.cnd)\n    (omega (bit_and-le_left known.args.active known.args.cnd, known.ranges.active))\n    (not_taken_word_lt known.args.active known.args.cnd)\n    (λ l hl. test_bit-bit_and known.args.active known.args.cnd l\n             ∙ not_taken_bit_attempt (test_bit known.args.active l) (test_bit known.args.cnd l)\n             ∙ sym (not_taken_word_bit known.args.active known.args.cnd l hl))\n"
+  }
+ ]
+}

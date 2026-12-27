@@ -1,0 +1,36 @@
+error: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v06/GpuWarp.antt:206:12
+    |
+206 | cf_up_ok = refl
+    |            ^^^^
+      and the other has `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x)))` (found)
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      expected type `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡ true`
+      but this has type `all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x))) ≡ all_below 6 (λ k. all_below 32 (λ l. all_below 32 (λ x. cf_up_p k l x)))`
+
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+   --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v06/GpuWarp.antt:586:14
+    |
+586 | ks_coef_ok = refl
+    |              ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+error: expected type `leb mx (l - bv) ≡ is_le (compare mx (l - bv))`, but this has type `leb mx (l - bv) ≡ leb (bv + mx) l`
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v06/GpuWarp.antt:1049:23
+     |
+1049 |         inl u ↦ u.1 ∙ bool_ext (leb mx (l - bv)) (leb (bv + mx) l)
+     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types first differ where one has `mx` (expected) and the other has `(bv + mx)` (found)
+      `is_le (compare mx (l - bv))` computes no further: `is_le` matches on `compare mx (l - bv)`
+      (to paste this, add: from Prim.Native.Nat use compare; from native.Bool use is_le)
+
+error: expected type `false ≡ true`, but this has type `false ≡ false`
+    --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/verify/mutants/v06/GpuWarp.antt:1125:15
+     |
+1125 | seg_scan_ok = refl
+     |               ^^^^
+      computed as far as they go, the two types are `Path Bool false true` (expected) and `Path Bool false false` (found)
+      both types are shown computed, as a hole's goal is
+
+found 4 errors

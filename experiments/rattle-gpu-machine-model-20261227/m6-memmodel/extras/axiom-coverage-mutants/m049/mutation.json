@@ -1,0 +1,14 @@
+{
+ "id": "m049",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-weak-verdict",
+ "original_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ false",
+ "mutated_statement": "pub rfsc-weak-verdict : verdict tRfsc 3 ≡ true",
+ "edit": {
+  "old": "verdict tRfsc 3 ≡ false",
+  "new": "verdict tRfsc 3 ≡ true"
+ },
+ "why_wrong": "the weak code is forbidden",
+ "file": "m049/mutant.antt",
+ "check_module": "M049"
+}

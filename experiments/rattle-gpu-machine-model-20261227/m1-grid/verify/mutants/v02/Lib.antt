@@ -1,0 +1,128 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from native.List use lengths
+from Prim.Native.Nat use ℕ, zero, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌^◌, ◌<◌, ◌≤◌
+from std.Path use ap, sym, ◌∙◌, ◌≡◌
+from native.Nat use div-lt_iff_lt-mul
+from Rattle.gpu_mm_grid.specs.GpuGrid use
+    lane_mask, linear3_steps, mul_fits_iff, in_volume_iff, div_div_volume, pow2_below_32, lane_mask_partial
+from Rattle.gpu_mm_grid.crate.needs use
+    gpu_mm_grid_thread_linear-returns-then-ntx-ntz-clause-exact-goal,
+    gpu_mm_grid_thread_linear-overflow_mul-result-2-goal,
+    gpu_mm_grid_thread_linear-overflow_add-result-2-goal,
+    gpu_mm_grid_thread_linear-returns-clause-exact-goal,
+    gpu_mm_grid_cta_linear-returns-then-ncx-ncz-clause-exact-goal,
+    gpu_mm_grid_cta_linear-overflow_mul-result-2-goal,
+    gpu_mm_grid_cta_linear-overflow_add-result-2-goal,
+    gpu_mm_grid_cta_linear-returns-clause-exact-goal,
+    gpu_mm_grid_thread_z-returns-then-t-ntz-clause-exact-goal,
+    gpu_mm_grid_thread_z-returns-clause-exact-goal,
+    gpu_mm_grid_lane_mask-overflow_sub-result-goal,
+    gpu_mm_grid_lane_mask-returns-clause-exact-goal
+
+pub from native.List use lengths as default_tactic
+
+-- gpu_mm_grid_thread_linear ------------------------------------------------
+-- the check ntx * nty > (2^64 - 1) / ntz failed: the CTA's thread count exceeds 2^64 - 1
+pub gpu_mm_grid_thread_linear-returns-then-ntx-ntz-clause-exact {𝓁} :
+    gpu_mm_grid_thread_linear-returns-then-ntx-ntz-clause-exact-goal {𝓁}
+gpu_mm_grid_thread_linear-returns-then-ntx-ntz-clause-exact known =
+  let pc : zero < known.args.ntz = omega in
+  let big : 18446744073709551615 < known.args.ntx * known.args.nty * known.args.ntz =
+    (div-lt_iff_lt-mul pc).0 known.if-ntx-ntz.is in
+  grind_qf
+
+pub gpu_mm_grid_thread_linear-overflow_mul-result-2 {𝓁} : gpu_mm_grid_thread_linear-overflow_mul-result-2-goal {𝓁}
+gpu_mm_grid_thread_linear-overflow_mul-result-2 known =
+  let pc : zero < known.args.ntz = omega in
+  let fit : known.args.ntx * known.args.nty * known.args.ntz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+  let st = linear3_steps known.args.tx known.args.ty known.args.tz known.args.ntx known.args.nty known.args.ntz
+             known.if-tx-ntx.is known.if-ty-nty.is known.if-tz-ntz.is in
+  omega
+
+pub gpu_mm_grid_thread_linear-overflow_add-result-2 {𝓁} : gpu_mm_grid_thread_linear-overflow_add-result-2-goal {𝓁}
+gpu_mm_grid_thread_linear-overflow_add-result-2 known =
+  let pc : zero < known.args.ntz = omega in
+  let fit : known.args.ntx * known.args.nty * known.args.ntz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+  let st = linear3_steps known.args.tx known.args.ty known.args.tz known.args.ntx known.args.nty known.args.ntz
+             known.if-tx-ntx.is known.if-ty-nty.is known.if-tz-ntz.is in
+  omega
+
+pub gpu_mm_grid_thread_linear-returns-clause-exact {𝓁} : gpu_mm_grid_thread_linear-returns-clause-exact-goal {𝓁}
+gpu_mm_grid_thread_linear-returns-clause-exact known =
+  let pc : zero < known.args.ntz = omega in
+  let fit : known.args.ntx * known.args.nty * known.args.ntz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ntx * known.args.nty) known.args.ntz 18446744073709551615 pc).0 known.if-ntx-ntz.is in
+  grind_qf
+
+-- gpu_mm_grid_cta_linear (the same map over the grid) -------------------
+pub gpu_mm_grid_cta_linear-returns-then-ncx-ncz-clause-exact {𝓁} :
+    gpu_mm_grid_cta_linear-returns-then-ncx-ncz-clause-exact-goal {𝓁}
+gpu_mm_grid_cta_linear-returns-then-ncx-ncz-clause-exact known =
+  let pc : zero < known.args.ncz = omega in
+  let big : 18446744073709551615 < known.args.ncx * known.args.ncy * known.args.ncz =
+    (div-lt_iff_lt-mul pc).0 known.if-ncx-ncz.is in
+  grind_qf
+
+pub gpu_mm_grid_cta_linear-overflow_mul-result-2 {𝓁} : gpu_mm_grid_cta_linear-overflow_mul-result-2-goal {𝓁}
+gpu_mm_grid_cta_linear-overflow_mul-result-2 known =
+  let pc : zero < known.args.ncz = omega in
+  let fit : known.args.ncx * known.args.ncy * known.args.ncz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ncx * known.args.ncy) known.args.ncz 18446744073709551615 pc).0 known.if-ncx-ncz.is in
+  let st = linear3_steps known.args.cx known.args.cy known.args.cz known.args.ncx known.args.ncy known.args.ncz
+             known.if-cx-ncx.is known.if-cy-ncy.is known.if-cz-ncz.is in
+  omega
+
+pub gpu_mm_grid_cta_linear-overflow_add-result-2 {𝓁} : gpu_mm_grid_cta_linear-overflow_add-result-2-goal {𝓁}
+gpu_mm_grid_cta_linear-overflow_add-result-2 known =
+  let pc : zero < known.args.ncz = omega in
+  let fit : known.args.ncx * known.args.ncy * known.args.ncz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ncx * known.args.ncy) known.args.ncz 18446744073709551615 pc).0 known.if-ncx-ncz.is in
+  let st = linear3_steps known.args.cx known.args.cy known.args.cz known.args.ncx known.args.ncy known.args.ncz
+             known.if-cx-ncx.is known.if-cy-ncy.is known.if-cz-ncz.is in
+  omega
+
+pub gpu_mm_grid_cta_linear-returns-clause-exact {𝓁} : gpu_mm_grid_cta_linear-returns-clause-exact-goal {𝓁}
+gpu_mm_grid_cta_linear-returns-clause-exact known =
+  let pc : zero < known.args.ncz = omega in
+  let fit : known.args.ncx * known.args.ncy * known.args.ncz ≤ 18446744073709551615 =
+    (mul_fits_iff (known.args.ncx * known.args.ncy) known.args.ncz 18446744073709551615 pc).0 known.if-ncx-ncz.is in
+  grind_qf
+
+-- gpu_mm_grid_thread_z -------------------------------------------------
+pub gpu_mm_grid_thread_z-returns-then-t-ntz-clause-exact {𝓁} : gpu_mm_grid_thread_z-returns-then-t-ntz-clause-exact-goal {𝓁}
+gpu_mm_grid_thread_z-returns-then-t-ntz-clause-exact known =
+  let px : zero < known.args.ntx = omega in
+  let py : zero < known.args.nty = omega in
+  let nv : known.args.t < known.args.ntx * known.args.nty * known.args.ntz → ⊥ =
+    λ h. let c : known.args.t / known.args.ntx / known.args.nty < known.args.ntz =
+             (in_volume_iff known.args.t known.args.ntx known.args.nty known.args.ntz px py).1 h in omega in
+  grind_qf
+
+pub gpu_mm_grid_thread_z-returns-clause-exact {𝓁} : gpu_mm_grid_thread_z-returns-clause-exact-goal {𝓁}
+gpu_mm_grid_thread_z-returns-clause-exact known =
+  let px : zero < known.args.ntx = omega in
+  let py : zero < known.args.nty = omega in
+  let inv : known.args.t < known.args.ntx * known.args.nty * known.args.ntz =
+    (in_volume_iff known.args.t known.args.ntx known.args.nty known.args.ntz px py).0 known.if-t-ntz.is in
+  let e : known.args.t / known.args.ntx / known.args.nty ≡ known.args.t / (known.args.ntx * known.args.nty) =
+    div_div_volume known.args.t known.args.ntx known.args.nty in
+  grind_qf
+
+-- gpu_mm_grid_lane_mask: the partial warp w = nt / 32 ------------------
+pub gpu_mm_grid_lane_mask-overflow_sub-result {𝓁} : gpu_mm_grid_lane_mask-overflow_sub-result-goal {𝓁}
+gpu_mm_grid_lane_mask-overflow_sub-result known =
+  let rl : known.r.result < 32 = omega in
+  let p = pow2_below_32 known.r.result rl in
+  omega
+
+pub gpu_mm_grid_lane_mask-returns-clause-exact {𝓁} : gpu_mm_grid_lane_mask-returns-clause-exact-goal {𝓁}
+gpu_mm_grid_lane_mask-returns-clause-exact known =
+  let rl : known.r.result < 32 = omega in
+  let p = pow2_below_32 known.r.result rl in
+  let weq : known.args.w ≡ known.args.nt / 32 = omega in
+  let m : lane_mask known.args.nt known.args.w ≡ 2 ^ (known.args.nt % 32) - 1 =
+    lane_mask_partial known.args.nt known.args.w weq in
+  ap (λ v. v - 1) p.2 ∙ (ap (λ v. 2 ^ v - 1) known.r.is ∙ sym m)

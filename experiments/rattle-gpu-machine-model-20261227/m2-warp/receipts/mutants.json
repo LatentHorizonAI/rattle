@@ -1,0 +1,348 @@
+{
+  "schema": "cc-gpu-machine-model.m2.mutants.v1",
+  "generated_at_unix": 1798335921.4538512,
+  "total": 13,
+  "rejected": 13,
+  "controls_total": 1,
+  "controls_accepted": 1,
+  "mutants": [
+    {
+      "id": "m01",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m01/GpuWarp.antt",
+      "description": "pval boundary off by one: down/bfly/idx use j < maxLane instead of j <= maxLane (definition and the T1 proof step that reads it)",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "    (leb (raw_j mode lane bv seg) (max_lane lane seg cv))",
+          "new": "    (ltb (raw_j mode lane bv seg) (max_lane lane seg cv))",
+          "occurrences": 1
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "      let hp2 : leb (raw_j mode lane bv seg) (max_lane lane seg cv) \u2261 true = rw e at hp in\n      omega ((leb-eq-true_iff _ _).0 hp2,",
+          "new": "      let hp2 : ltb (raw_j mode lane bv seg) (max_lane lane seg cv) \u2261 true = rw e at hp in\n      omega ((ltb-eq-true_iff _ _).0 hp2,",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m01/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m01/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.44,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:215:14: TypeMismatch: in `cf_down_ok`: as printed, the two types differ only where one has `true` (expected), right after `\u2026 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_down_p k l x))) \u2261`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m02",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m02/GpuWarp.antt",
+      "description": "segmask decoded from c >> 7 instead of c >> 8 (everywhere, consistently)",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "c / 256 % 32",
+          "new": "c / 128 % 32",
+          "occurrences": 12
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m02/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m02/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.52,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:130:13: TypeMismatch: in `seg_up_ok`: expected type `false \u2261 true`, but this has type `false \u2261 false`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m03",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m03/GpuWarp.antt",
+      "description": "butterfly all-reduce with the last stage wrong (offsets 16, 8, 4, 2, 2: bit 0 never combined), consistently in program, table and proof",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "(bfly_src 1)",
+          "new": "(bfly_src 2)",
+          "occurrences": 4
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "(bfly_src_lt 1)",
+          "new": "(bfly_src_lt 2)",
+          "occurrences": 1
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "xor_allreduce v = xor_step 1 (",
+          "new": "xor_allreduce v = xor_step 2 (",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m03/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m03/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.8,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:479:15: TypeMismatch: in `xor_coef_ok`: as printed, the two types differ only where one has `true` (expected), right after `all_below 32 (\u03bb l. all_below 32 (\u03bb k. eqb (xor_coef l k) 1)) \u2261`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m04",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m04/GpuWarp.antt",
+      "description": "Kogge-Stone scan without the pval gate (always adds the shfl.up value)",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "up_gate b l = shfl_pval 0 l b (cuda_c 0 32)",
+          "new": "up_gate b l = true",
+          "occurrences": 1
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "up_step b x l = (x l + cond (shfl_pval 0 l b (cuda_c 0 32)) (shfl 0 x l b (cuda_c 0 32)) 0) % 4294967296",
+          "new": "up_step b x l = (x l + cond true (shfl 0 x l b (cuda_c 0 32)) 0) % 4294967296",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m04/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m04/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.43,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:586:14: TypeMismatch: in `ks_coef_ok`: expected type `false \u2261 true`, but this has type `false \u2261 false`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m05",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m05/GpuWarp.antt",
+      "description": "dropped hypothesis: bfly segment containment claimed for every b < 32 (not only b < w)",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "seg_bfly_ok : all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cond (ltb x (2 ^ k)) (seg_ok_p 2 k l x) true))) \u2261 true",
+          "new": "seg_bfly_ok : all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. seg_ok_p 2 k l x))) \u2261 true",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m05/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m05/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.35,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:143:15: TypeMismatch: in `seg_bfly_ok`: expected type `false \u2261 true`, but this has type `false \u2261 false`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m06",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m06/GpuWarp.antt",
+      "description": "wrong vote.all: true when no active lane has its predicate",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "vote_all a p = not (any_upto (\u03bb l. test_bit a l && not (test_bit p l)) 32)",
+          "new": "vote_all a p = not (any_upto (\u03bb l. test_bit a l && test_bit p l) 32)",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m06/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m06/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.35,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:790:3: TypeMismatch: in `vote_all_ballot`: as printed, the two types first differ where one has `vote_all a p` (expected), at the start, and the other has `not (any_upto (\u03bb i. test_bit a i && not (test_bit p i)) 32)`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m07",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m07/GpuWarp.antt",
+      "description": "wrong idx source: bval & segmask instead of bval & ~segmask",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "        (bit_or (min_lane lane seg) (bit_and bv (not5 seg)))))",
+          "new": "        (bit_or (min_lane lane seg) (bit_and bv seg))))",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m07/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m07/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.39,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:232:13: TypeMismatch: in `cf_idx_ok`: as printed, the two types differ only where one has `true` (expected), right after `all_below 6 (\u03bb k. all_below 32 (\u03bb l. all_below 32 (\u03bb x. cf_idx_p k l x))) \u2261`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m08",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m08/GpuWarp.antt",
+      "description": "off-by-one lane bound: ballot over 31 lanes",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "ballot active pred = mask_upto (\u03bb l. test_bit active l && test_bit pred l) 32",
+          "new": "ballot active pred = mask_upto (\u03bb l. test_bit active l && test_bit pred l) 31",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m08/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m08/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.33,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:688:20: TypeMismatch: in `ballot_bit`: as printed, the two types first differ where one has `ballot` (expected), right after `test_bit (`, and the other has `mask_upto` (found)",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m09",
+      "kind": "theory",
+      "control": false,
+      "file": "mutants/m09/GpuWarp.antt",
+      "description": "CUDA width encoding with << 7 instead of << 8",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "cuda_c mode w = (32 - w) * 256 + cond (eqb mode 0) 0 31",
+          "new": "cuda_c mode w = (32 - w) * 128 + cond (eqb mode 0) 0 31",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m09/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m09/GpuWarp.antt",
+      "exit_code": 1,
+      "elapsed_s": 0.33,
+      "failed_stage": null,
+      "first_error_line": "src/Lib.antt:130:13: TypeMismatch: in `seg_up_ok`: expected type `false \u2261 true`, but this has type `false \u2261 false`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m10",
+      "kind": "crate",
+      "control": false,
+      "file": "mutants/m10/gpu_mm_warp.rt",
+      "description": "wrong export body: packs pval at bit 4 (j | 16)",
+      "edits": [
+        {
+          "file": "gpu_mm_warp.rt",
+          "old": "    if p { j | 32 } else { l }",
+          "new": "    if p { j | 16 } else { l }",
+          "occurrences": 1
+        }
+      ],
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m10 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m10/run-014434 --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 9.36,
+      "failed_stage": "theorem",
+      "first_error_line": "error: as printed, the two types first differ where one has `bit_or known.raw_j_fn-j.result 16` (expected), at the start, and the other has `cond true (bit_or known.raw_j_fn-j.result 32) known.l.result`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m11",
+      "kind": "crate",
+      "control": false,
+      "file": "mutants/m11/gpu_mm_warp.rt",
+      "description": "wrong export body: segmask from c >> 9",
+      "edits": [
+        {
+          "file": "gpu_mm_warp.rt",
+          "old": "    let seg = (c / 256) % 32;\n    let j = raw_j_fn",
+          "new": "    let seg = (c / 512) % 32;\n    let j = raw_j_fn",
+          "occurrences": 1
+        }
+      ],
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m11 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m11/run-014443 --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 9.54,
+      "failed_stage": "theorem",
+      "first_error_line": "error: expected type `known.seg.result \u2261 known.args.c / 256 % 32`, but this has type `Equal {\ud835\udcc1} \u2115 known.seg.result (known.args.c / 512 % 32)`",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m12",
+      "kind": "crate",
+      "control": false,
+      "file": "mutants/m12/gpu_mm_warp.rt",
+      "description": "wrong export body: vote.all compares the ballot with pred instead of active (proof script follows the renamed branch)",
+      "edits": [
+        {
+          "file": "gpu_mm_warp.rt",
+          "old": "    if (active & pred) == active { 1 } else { 0 }",
+          "new": "    if (active & pred) == pred { 1 } else { 0 }",
+          "occurrences": 1
+        },
+        {
+          "file": "Lib.antt",
+          "old": "if-active-active",
+          "new": "if-active-pred",
+          "occurrences": 3
+        }
+      ],
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12/run-014453 --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 10.38,
+      "failed_stage": "theorem",
+      "first_error_line": "error: as printed, the two types differ only where one has `known.args.active` (expected), right after `bit_and known.args.active known.args.pred \u2261`, and the other has `known.args.pred` (found)",
+      "verdict": "REJECTED"
+    },
+    {
+      "id": "m13",
+      "kind": "crate",
+      "control": false,
+      "file": "mutants/m13/gpu_mm_warp.rt",
+      "description": "off-by-one loop bound: popc counts only 31 bits",
+      "edits": [
+        {
+          "file": "gpu_mm_warp.rt",
+          "old": "    while i < 32 {",
+          "new": "    while i < 31 {",
+          "occurrences": 1
+        }
+      ],
+      "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m13 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m13/run-014503 --upto theorem",
+      "exit_code": 1,
+      "elapsed_s": 9.98,
+      "failed_stage": "theorem",
+      "first_error_line": "error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.loop-i.i` = 31, `known.loop-i.count` = 0, `popc_upto known.args.x known.loop-i.i` = 0. It read 14 hypotheses about numbers, 12 of them from the fields of hypotheses that are records. 3 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves",
+      "verdict": "REJECTED"
+    }
+  ],
+  "controls": [
+    {
+      "id": "c01",
+      "kind": "theory",
+      "control": true,
+      "file": "mutants/c01/GpuWarp.antt",
+      "description": "control (correct): butterfly offsets 16, 8, 4, 3, 1 still all-reduce, since {16, 8, 4, 3, 1} is a basis of GF(2)^5",
+      "edits": [
+        {
+          "file": "GpuWarp.antt",
+          "old": "bfly_src 2",
+          "new": "bfly_src 3",
+          "occurrences": 5
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "bfly_src_lt 2",
+          "new": "bfly_src_lt 3",
+          "occurrences": 1
+        },
+        {
+          "file": "GpuWarp.antt",
+          "old": "xor_step 2 ",
+          "new": "xor_step 3 ",
+          "occurrences": 1
+        }
+      ],
+      "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/c01/antt /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/c01/GpuWarp.antt",
+      "exit_code": 0,
+      "elapsed_s": 7.79,
+      "failed_stage": null,
+      "first_error_line": null,
+      "verdict": "ACCEPTED (expected, control)"
+    }
+  ]
+}

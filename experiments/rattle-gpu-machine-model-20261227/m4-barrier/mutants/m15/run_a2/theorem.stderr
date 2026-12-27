@@ -1,0 +1,32 @@
+error: `gpu_mm_barrier_valid_id` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m15/barrier.rt:54:1
+   |
+54 | pub extern "C" fn gpu_mm_barrier_valid_id(id: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { id : ℕ; }
+      ranges : { id : args.id < (2 ^ 32); }
+      if-id-lt17 : { value : ℕ; branch :
+      | inl way
+        if-id-lt17 : { is : args.id < 17; }
+        value-is : if-id-lt17.value ≡ 1
+      | inr way
+        if-id-lt17 : { is : 17 ≤ args.id; }
+        value-is : if-id-lt17.value ≡ 0
+      }
+      ranges-if-id-lt17 : { value : if-id-lt17.value < (2 ^ 32); }
+    goal returns-clause-exact, line 57 : ⟦result ≡ b2n (valid_bar_id id)⟧ where id = args.id, result = if-id-lt17.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.gpu_mm_barrier.contracts.gpu_mm_barrier_valid_id-ensures-exact {𝓁} record {} known.this-call known.args.id known.if-id-lt17.value`
+      -- at `Rattle.gpu_mm_barrier.specs.GpuBarrier.b2n (Rattle.gpu_mm_barrier.specs.GpuBarrier.valid_bar_id known.args.id)` = `0`, `known.if-id-lt17.value` = `1`, `known.args.id` = `16`
+      -- `Prim.Native.Nat.compare (Prim.Native.Nat.suc known.args.id) 16` = `Prim.Native.Nat.gt`, `Rattle.gpu_mm_barrier.specs.GpuBarrier.valid_bar_id known.args.id` = `std.Bool.false`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_barrier.crate.needs use gpu_mm_barrier_valid_id-returns-clause-exact-goal
+      pub gpu_mm_barrier_valid_id-returns-clause-exact {𝓁} : gpu_mm_barrier_valid_id-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      gpu_mm_barrier_valid_id-returns-clause-exact known = grind_qf
+
+found 1 error

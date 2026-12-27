@@ -1,0 +1,2622 @@
+{
+ "backend": "cuda",
+ "check_seconds": 62.21,
+ "checked_utc": "2026-12-27T02:30:38Z",
+ "findings": [],
+ "input": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/silicon/results/20261227T022848Z_cuda_a36477304b98_9f6d86.transfer.tar.xz",
+ "oracles": {
+  "m1_grid": {
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_grid",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m1-grid/runs/final/gpu_mm_grid_proved.so",
+   "sha256": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+   "symbols": {
+    "gpu_mm_grid_lane": "present",
+    "gpu_mm_grid_thread_linear": "present",
+    "gpu_mm_grid_warp": "present"
+   }
+  },
+  "m2_warp": {
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_warp",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/runs/final/gpu_mm_warp_proved.so",
+   "sha256": "a9d5f0c14006b30e1283da7557620a4cb0524abbb7b3c53d23de842d6b26dbbb",
+   "symbols": {
+    "gpu_mm_warp_ballot": "present",
+    "gpu_mm_warp_shfl_src": "present"
+   }
+  },
+  "m5_atomics": {
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_atomics",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m5-atomics/runs/final/gpu_mm_atomics_proved.so",
+   "sha256": "172482844b80a3a58a0ec94f42cb84314f9467714fca2cdedd98e141dbdcbff5",
+   "symbols": {
+    "gpu_mm_atomics_add": "present",
+    "gpu_mm_atomics_cas": "present",
+    "gpu_mm_atomics_max": "present",
+    "gpu_mm_atomics_min": "present"
+   }
+  },
+  "m6_memmodel": {
+   "build_receipt": {
+    "compiler_sha256": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+    "crate": "gpu_mm_memmodel",
+    "status": "passed",
+    "upto": "verdict"
+   },
+   "loaded": true,
+   "path": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/m6-memmodel/runs/final/gpu_mm_memmodel_proved.so",
+   "sha256": "53db2faba81a527654dcd66fc29a52604dcbd4f48043d03f9e494e146fcba9ad",
+   "symbols": {
+    "gpu_mm_memmodel_allowed": "present"
+   }
+  }
+ },
+ "oracles_not_checked": [],
+ "profile": "full",
+ "provenance": {
+  "checks": [
+   {
+    "detail": {
+     "differences": {}
+    },
+    "name": "PTX regenerated from this kernels.py == PTX that was JIT-compiled on the device (sha256 of 7 modules)",
+    "status": "PASS"
+   },
+   {
+    "detail": [],
+    "name": "every worker loaded exactly the PTX recorded by the driver",
+    "status": "PASS"
+   },
+   {
+    "detail": {},
+    "name": "harness scripts on geth == scripts that ran (sha256)",
+    "status": "PASS"
+   },
+   {
+    "detail": {
+     "errors": [],
+     "status": "completed"
+    },
+    "name": "INFO/smoke stage completed",
+    "status": "PASS"
+   },
+   {
+    "detail": [],
+    "name": "transfer integrity: every raw array decoded and matched its GPU-side sha256",
+    "status": "PASS"
+   }
+  ],
+  "info": {
+   "backend": "cuda",
+   "device": {
+    "attributes": {
+     "cc_major": 7,
+     "cc_minor": 5,
+     "clock_rate_khz": 1755000,
+     "compute_mode": 0,
+     "concurrent_kernels": 1,
+     "ecc_enabled": 0,
+     "global_memory_bus_width": 128,
+     "integrated": 0,
+     "kernel_exec_timeout": 0,
+     "l2_cache_size": 1048576,
+     "max_blocks_per_sm": 16,
+     "max_regs_per_sm": 65536,
+     "max_shared_per_block": 49152,
+     "max_shared_per_sm": 65536,
+     "max_threads_per_block": 1024,
+     "max_threads_per_sm": 1024,
+     "memory_clock_rate_khz": 6001000,
+     "pci_bus_id": 5,
+     "pci_device_id": 0,
+     "pci_domain_id": 0,
+     "regs_per_block": 65536,
+     "sm_count": 14,
+     "warp_size": 32
+    },
+    "backend": "cuda",
+    "compute_capability": [
+     7,
+     5
+    ],
+    "cuda_driver_api_version": 13020,
+    "device_count": 1,
+    "mem_free_bytes_at_start": 3836608512,
+    "name": "NVIDIA GeForce GTX 1650",
+    "ordinal": 0,
+    "sm_count": 14,
+    "total_mem_bytes": 3895132160,
+    "uuid": "7f692e31ff89ebbe285014a2789c704f"
+   },
+   "scripts_absent_on_gpu_host": [
+    "selftest.py"
+   ],
+   "smoke": {
+    "config": [
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      33,
+      1,
+      1
+     ]
+    ],
+    "ctr": [
+     0,
+     66,
+     0,
+     0
+    ],
+    "mismatched_words": 0,
+    "ok": true
+   }
+  },
+  "oracle_checks": [],
+  "status": "PASS"
+ },
+ "run_id": "20261227T022848Z_cuda_a36477304b98_9f6d86",
+ "schema": "cc-gpu-machine-model.silicon.v1.check_report",
+ "scope": "One device, one driver, sampled executions: conformance evidence for the model, never a proof.",
+ "seed": 1360117982,
+ "tests": {
+  "T1": {
+   "checks": [
+    {
+     "detail": null,
+     "name": "T1.up configuration (b,c per lane) regenerates to the sha256 recorded at launch",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "recorded": [
+       2768240640,
+       32896
+      ]
+     },
+     "name": "T1.up launch scalars (salt, nwarps)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T1.down configuration (b,c per lane) regenerates to the sha256 recorded at launch",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "recorded": [
+       2770337792,
+       32896
+      ]
+     },
+     "name": "T1.down launch scalars (salt, nwarps)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T1.bfly configuration (b,c per lane) regenerates to the sha256 recorded at launch",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "recorded": [
+       2772434944,
+       32896
+      ]
+     },
+     "name": "T1.bfly launch scalars (salt, nwarps)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T1.idx configuration (b,c per lane) regenerates to the sha256 recorded at launch",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "recorded": [
+       2774532096,
+       32896
+      ]
+     },
+     "name": "T1.idx launch scalars (salt, nwarps)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "mismatches": 0
+     },
+     "name": "T1 observed (source lane, predicate) == SHFL_SPEC reference for every lane (4210688 lanes)",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 32.5,
+    "lanes_checked": 4210688
+   },
+   "oracle_checks": [
+    {
+     "detail": {
+      "disagreements": 0,
+      "first": []
+     },
+     "name": "m2 gpu_mm_warp_shfl_src == independent reference (4210688 lanes)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "disagreements": 0
+     },
+     "name": "m2 gpu_mm_warp_shfl_src == observed silicon (4210688 lanes)",
+     "status": "PASS"
+    }
+   ],
+   "status": "PASS"
+  },
+  "T2": {
+   "checks": [
+    {
+     "detail": null,
+     "name": "T2 configurations satisfy the safety invariants (A subset M subset A|exited; warp-sync only without exited lanes)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T2.a configuration regenerates to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T2.b configuration regenerates to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "mismatches_by_field": {}
+     },
+     "name": "T2 ballot/any/all/uni/match.any/match.all/laneid/path == reference for every lane (65536 lanes, 48837 participating)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "equal_to_participating_set": 48837
+     },
+     "name": "T2 activemask contains own lane and only participating lanes",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "activemask": {
+     "equal_to_participating_set": 48837
+    },
+    "check_seconds": 35.85,
+    "lanes_checked": 65536,
+    "participating_lanes": 48837
+   },
+   "oracle_checks": [
+    {
+     "detail": {
+      "disagreements": 0
+     },
+     "name": "m2 gpu_mm_warp_ballot(active, pred) == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "disagreements": 0
+     },
+     "name": "m2 gpu_mm_warp_ballot(active, pred) == observed ballot words",
+     "status": "PASS"
+    }
+   ],
+   "status": "PASS"
+  },
+  "T3": {
+   "checks": [
+    {
+     "detail": null,
+     "name": "T3 plan regenerates to the recorded plan",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 prodcons bar.arrive/bar.sync named barriers 1,2 (count 256) launch 0: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 two named barriers 3,4 with thread count 128 launch 0: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (256 threads) launch 0: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (1024 threads) launch 0: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 race-free scan/reduction launch 0 == reference prefix sums and totals",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 prodcons bar.arrive/bar.sync named barriers 1,2 (count 256) launch 1: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 two named barriers 3,4 with thread count 128 launch 1: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (256 threads) launch 1: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (1024 threads) launch 1: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 race-free scan/reduction launch 1 == reference prefix sums and totals",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 prodcons bar.arrive/bar.sync named barriers 1,2 (count 256) launch 2: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 two named barriers 3,4 with thread count 128 launch 2: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (256 threads) launch 2: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": [],
+      "sum_of_device_mismatch_counters": 0
+     },
+     "name": "T3 bar.sync 0 in a loop (1024 threads) launch 2: every thread saw every value it checked; records == reference",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 race-free scan/reduction launch 2 == reference prefix sums and totals",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_pc identical on every one of 3 launches",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_nm identical on every one of 3 launches",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_lp256 identical on every one of 3 launches",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_lp1024 identical on every one of 3 launches",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_scan identical on every one of 3 launches",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T3 t3_tot identical on every one of 3 launches",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 49.15
+   },
+   "oracle_checks": [],
+   "status": "PASS"
+  },
+  "T4": {
+   "checks": [
+    {
+     "detail": null,
+     "name": "T4 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 16384,
+      "final": 16384
+     },
+     "name": "T4 atom.add 1 by 16384 threads in 64 CTAs: final == total (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "distinct": 16384,
+      "max": 16383,
+      "min": 0
+     },
+     "name": "T4 returned tickets are a permutation of 0..16383 (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "final": 16384
+     },
+     "name": "T4 red.add 1 by every thread: final == total (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 3824404168,
+      "final": 3824404168
+     },
+     "name": "T4 atom.add of 2048 values (wrapping mod 2^32): final == sum (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "chained": 2048,
+      "of": 2048
+     },
+     "name": "T4 atom.add returned values form one linearisation chain init -> ... -> final (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ],
+      "final": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ]
+     },
+     "name": "T4 atom.max/min .u32/.s32 finals == reference (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 every returned old value of atom.max/min is a prior value and bounded by the final (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 atom.cas: exactly one winner per word (64 words x 256 contenders), all others see the winner (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 8192,
+      "cas_attempts": 2273198,
+      "counter": 8192,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (one lane per warp): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 2048,
+      "cas_attempts": 544376,
+      "counter": 2048,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (all 32 lanes of each warp (ITS)): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 0)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 16384,
+      "final": 16384
+     },
+     "name": "T4 atom.add 1 by 16384 threads in 64 CTAs: final == total (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "distinct": 16384,
+      "max": 16383,
+      "min": 0
+     },
+     "name": "T4 returned tickets are a permutation of 0..16383 (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "final": 16384
+     },
+     "name": "T4 red.add 1 by every thread: final == total (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 3824404168,
+      "final": 3824404168
+     },
+     "name": "T4 atom.add of 2048 values (wrapping mod 2^32): final == sum (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "chained": 2048,
+      "of": 2048
+     },
+     "name": "T4 atom.add returned values form one linearisation chain init -> ... -> final (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ],
+      "final": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ]
+     },
+     "name": "T4 atom.max/min .u32/.s32 finals == reference (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 every returned old value of atom.max/min is a prior value and bounded by the final (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 atom.cas: exactly one winner per word (64 words x 256 contenders), all others see the winner (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 8192,
+      "cas_attempts": 2317744,
+      "counter": 8192,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (one lane per warp): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 2048,
+      "cas_attempts": 543134,
+      "counter": 2048,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (all 32 lanes of each warp (ITS)): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 1)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 16384,
+      "final": 16384
+     },
+     "name": "T4 atom.add 1 by 16384 threads in 64 CTAs: final == total (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "distinct": 16384,
+      "max": 16383,
+      "min": 0
+     },
+     "name": "T4 returned tickets are a permutation of 0..16383 (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "final": 16384
+     },
+     "name": "T4 red.add 1 by every thread: final == total (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": 3824404168,
+      "final": 3824404168
+     },
+     "name": "T4 atom.add of 2048 values (wrapping mod 2^32): final == sum (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "chained": 2048,
+      "of": 2048
+     },
+     "name": "T4 atom.add returned values form one linearisation chain init -> ... -> final (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ],
+      "final": [
+       4294954811,
+       1872945,
+       2146899334,
+       2148520334
+      ]
+     },
+     "name": "T4 atom.max/min .u32/.s32 finals == reference (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 every returned old value of atom.max/min is a prior value and bounded by the final (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T4 atom.cas: exactly one winner per word (64 words x 256 contenders), all others see the winner (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 8192,
+      "cas_attempts": 2305534,
+      "counter": 8192,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (one lane per warp): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 2)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "acquisitions": 2048,
+      "cas_attempts": 545609,
+      "counter": 2048,
+      "lock_word": 0,
+      "participants": 512,
+      "timeouts": 0,
+      "violations": 0
+     },
+     "name": "T4 CAS spinlock (all 32 lanes of each warp (ITS)): non-atomic counter == successful acquisitions, no mutual-exclusion violation, lock released (launch 2)",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 49.89
+   },
+   "oracle_checks": [
+    {
+     "detail": null,
+     "name": "m5 gpu_mm_atomics_add fold == reference chain total",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "m5 gpu_mm_atomics_max/min (u32) fold == reference",
+     "status": "PASS"
+    }
+   ],
+   "status": "PASS"
+  },
+  "T5": {
+   "checks": [
+    {
+     "detail": {
+      "geth_side": "8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3",
+      "gpu_side": "8f3b208673bfa9998842ffa1291a20dc5abf480eadc794a918b26ad8b20aeab3"
+     },
+     "name": "T5 catalogue used on the GPU host == /mnt/geth-vol1/cc-gpu-machine-model-20261227/shared/litmus_catalogue.json",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 MP: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 MP: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: catalogue weak code 1 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 MP+rel+acq: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 MP+rel+acq: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: catalogue weak code 1 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+rel+acq: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 MP+F.ar: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 MP+F.ar: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: catalogue weak code 1 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.ar: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 MP+F.sc: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 MP+F.sc: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: catalogue weak code 1 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 MP+F.sc: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 SB: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 SB: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: catalogue weak code 0 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 SB+F.sc: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 SB+F.sc: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: catalogue weak code 0 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.sc: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 SB+F.ar: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 SB+F.ar: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: catalogue weak code 0 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 SB+F.ar: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 LB: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 LB: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: catalogue weak code 3 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 LB+acq+rel: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 LB+acq+rel: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: catalogue weak code 3 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 LB+acq+rel: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 CoRR: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 CoRR: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: catalogue weak code 1 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 CoRR: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: histogram covers launches x instances (128 x 3584)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 2+2W: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: placement (launch 0) puts the 2 roles of every instance in 2 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 2+2W: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: catalogue weak code 3 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 2+2W: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: histogram covers launches x instances (128 x 1792)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 IRIW: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: placement (launch 0) puts the 4 roles of every instance in 4 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 IRIW: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: catalogue weak code 5 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: histogram covers launches x instances (128 x 1792)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 7168
+     },
+     "name": "T5 IRIW+F.sc: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: placement (launch 0) puts the 4 roles of every instance in 4 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 IRIW+F.sc: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: catalogue weak code 5 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 IRIW+F.sc: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: histogram covers launches x instances (128 x 2304)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 6912
+     },
+     "name": "T5 WRC+rel+acq: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: placement (launch 0) puts the 3 roles of every instance in 3 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 WRC+rel+acq: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: catalogue weak code 3 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC+rel+acq: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: histogram covers launches x instances (128 x 2304)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "expected_per_launch": 6912
+     },
+     "name": "T5 WRC: every testing thread finished in every launch",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: layout regenerates",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: placement (launch 0) puts the 3 roles of every instance in 3 distinct CTAs",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: raw records of launch 0 reproduce that launch histogram",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "invalid_instances": 0
+     },
+     "name": "T5 WRC: every instance has well-formed registers and final values",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: catalogue weak code 3 is not SC-reachable (catalogue sanity)",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T5 WRC: no observed outcome is forbidden by the model (m6)",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 50.49,
+    "findings": [],
+    "litmus_table": [
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "0": 249237,
+       "2": 21377,
+       "3": 188138
+      },
+      "id": 1,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "MP",
+      "sc_codes": [
+       0,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 1,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 211947,
+       "2": 80229,
+       "3": 166576
+      },
+      "id": 2,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "forbidden",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "MP+rel+acq",
+      "sc_codes": [
+       0,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 1,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 202827,
+       "2": 96240,
+       "3": 159685
+      },
+      "id": 3,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "forbidden",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "MP+F.ar",
+      "sc_codes": [
+       0,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 1,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 204117,
+       "2": 94802,
+       "3": 159833
+      },
+      "id": 4,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "forbidden",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "MP+F.sc",
+      "sc_codes": [
+       0,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 1,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "1": 222198,
+       "2": 222874,
+       "3": 13680
+      },
+      "id": 5,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "SB",
+      "sc_codes": [
+       1,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 0,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "1": 185867,
+       "2": 186636,
+       "3": 86249
+      },
+      "id": 6,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "forbidden",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "SB+F.sc",
+      "sc_codes": [
+       1,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 0,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "1": 186459,
+       "2": 186963,
+       "3": 85330
+      },
+      "id": 7,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "SB+F.ar",
+      "sc_codes": [
+       1,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 0,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "0": 26266,
+       "1": 216087,
+       "2": 216399
+      },
+      "id": 8,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "LB",
+      "sc_codes": [
+       0,
+       1,
+       2
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 3,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 129737,
+       "1": 164070,
+       "2": 164945
+      },
+      "id": 9,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "forbidden"
+      },
+      "name": "LB+acq+rel",
+      "sc_codes": [
+       0,
+       1,
+       2
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 3,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 253162,
+       "2": 14400,
+       "3": 191190
+      },
+      "id": 10,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "forbidden",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "CoRR",
+      "sc_codes": [
+       0,
+       2,
+       3
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 1,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "0": 17100,
+       "1": 220807,
+       "2": 220845
+      },
+      "id": 11,
+      "instances": 458752,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed"
+      },
+      "name": "2+2W",
+      "sc_codes": [
+       0,
+       1,
+       2
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 3,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "0": 46043,
+       "1": 9163,
+       "10": 22,
+       "11": 10001,
+       "12": 19406,
+       "13": 7146,
+       "14": 9641,
+       "15": 30070,
+       "2": 12534,
+       "3": 19344,
+       "4": 9252,
+       "6": 18424,
+       "7": 7184,
+       "8": 12411,
+       "9": 18735
+      },
+      "id": 12,
+      "instances": 229376,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "10": "allowed",
+       "11": "allowed",
+       "12": "allowed",
+       "13": "allowed",
+       "14": "allowed",
+       "15": "allowed",
+       "2": "allowed",
+       "3": "allowed",
+       "4": "allowed",
+       "5": "allowed",
+       "6": "allowed",
+       "7": "allowed",
+       "8": "allowed",
+       "9": "allowed"
+      },
+      "name": "IRIW",
+      "sc_codes": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 5,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 42780,
+       "1": 5235,
+       "10": 622,
+       "11": 15361,
+       "12": 16560,
+       "13": 4828,
+       "14": 15211,
+       "15": 30883,
+       "2": 16703,
+       "3": 16230,
+       "4": 5261,
+       "6": 18961,
+       "7": 4865,
+       "8": 17116,
+       "9": 18760
+      },
+      "id": 13,
+      "instances": 229376,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "10": "allowed",
+       "11": "allowed",
+       "12": "allowed",
+       "13": "allowed",
+       "14": "allowed",
+       "15": "allowed",
+       "2": "allowed",
+       "3": "allowed",
+       "4": "allowed",
+       "5": "forbidden",
+       "6": "allowed",
+       "7": "allowed",
+       "8": "allowed",
+       "9": "allowed"
+      },
+      "name": "IRIW+F.sc",
+      "sc_codes": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 5,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "forbidden",
+      "codes": {
+       "0": 82271,
+       "1": 37909,
+       "2": 29416,
+       "4": 7947,
+       "5": 59647,
+       "6": 52683,
+       "7": 25039
+      },
+      "id": 14,
+      "instances": 294912,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "forbidden",
+       "4": "allowed",
+       "5": "allowed",
+       "6": "allowed",
+       "7": "allowed"
+      },
+      "name": "WRC+rel+acq",
+      "sc_codes": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6,
+       7
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 3,
+      "weak_observed": 0
+     },
+     {
+      "catalogue_weak_verdict": "allowed",
+      "codes": {
+       "0": 64377,
+       "1": 48170,
+       "2": 46088,
+       "4": 1067,
+       "5": 48482,
+       "6": 51032,
+       "7": 35696
+      },
+      "id": 15,
+      "instances": 294912,
+      "model_verdicts": {
+       "0": "allowed",
+       "1": "allowed",
+       "2": "allowed",
+       "3": "allowed",
+       "4": "allowed",
+       "5": "allowed",
+       "6": "allowed",
+       "7": "allowed"
+      },
+      "name": "WRC",
+      "sc_codes": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6,
+       7
+      ],
+      "soft_barrier_timeouts": 0,
+      "verdict_source": "m6 oracle",
+      "weak_code": 3,
+      "weak_observed": 0
+     }
+    ],
+    "soft_barrier_timeouts": {
+     "2+2W": 0,
+     "CoRR": 0,
+     "IRIW": 0,
+     "IRIW+F.sc": 0,
+     "LB": 0,
+     "LB+acq+rel": 0,
+     "MP": 0,
+     "MP+F.ar": 0,
+     "MP+F.sc": 0,
+     "MP+rel+acq": 0,
+     "SB": 0,
+     "SB+F.ar": 0,
+     "SB+F.sc": 0,
+     "WRC": 0,
+     "WRC+rel+acq": 0
+    }
+   },
+   "oracle_checks": [
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of MP",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of MP == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of MP+rel+acq",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of MP+rel+acq == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of MP+F.ar",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of MP+F.ar == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of MP+F.sc",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of MP+F.sc == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of SB",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of SB == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of SB+F.sc",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of SB+F.sc == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of SB+F.ar",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of SB+F.ar == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of LB",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of LB == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of LB+acq+rel",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of LB+acq+rel == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of CoRR",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of CoRR == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of 2+2W",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of 2+2W == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of IRIW",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of IRIW == catalogue (allowed)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of IRIW+F.sc",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of IRIW+F.sc == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of WRC+rel+acq",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 0
+     },
+     "name": "m6 verdict of the weak outcome of WRC+rel+acq == catalogue (forbidden)",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "codes": []
+     },
+     "name": "m6 allows every SC-reachable outcome of WRC",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "model": 1
+     },
+     "name": "m6 verdict of the weak outcome of WRC == catalogue (allowed)",
+     "status": "PASS"
+    }
+   ],
+   "status": "PASS"
+  },
+  "T6": {
+   "checks": [
+    {
+     "detail": null,
+     "name": "T6 h1_nested_if inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 h2_while_break inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 h3_continue inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 h4_nested_loops inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand00 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand01 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand02 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand03 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand04 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand05 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand06 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand07 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand08 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand09 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand10 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand11 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand12 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand13 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand14 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": null,
+     "name": "T6 rand15 inputs regenerate to the recorded sha256",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "bad_threads": 0,
+      "first": []
+     },
+     "name": "T6 per-lane results of 20 divergent if/while programs == per-thread interpreter (40960 threads)",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 59.34,
+    "per_program_bad_threads": {
+     "h1_nested_if": 0,
+     "h2_while_break": 0,
+     "h3_continue": 0,
+     "h4_nested_loops": 0,
+     "rand00": 0,
+     "rand01": 0,
+     "rand02": 0,
+     "rand03": 0,
+     "rand04": 0,
+     "rand05": 0,
+     "rand06": 0,
+     "rand07": 0,
+     "rand08": 0,
+     "rand09": 0,
+     "rand10": 0,
+     "rand11": 0,
+     "rand12": 0,
+     "rand13": 0,
+     "rand14": 0,
+     "rand15": 0
+    }
+   },
+   "oracle_checks": [],
+   "status": "PASS"
+  },
+  "T7": {
+   "checks": [
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 11025
+     },
+     "name": "T7 grid [3, 5, 7] block [5, 7, 3]: 11025 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [3, 5, 7] block [5, 7, 3]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 1
+     },
+     "name": "T7 grid [1, 1, 1] block [1, 1, 1]: 1 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [1, 1, 1] block [1, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 198
+     },
+     "name": "T7 grid [2, 3, 1] block [33, 1, 1]: 198 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [2, 3, 1] block [33, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 1323
+     },
+     "name": "T7 grid [7, 1, 3] block [1, 9, 7]: 1323 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [7, 1, 3] block [1, 9, 7]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 3510
+     },
+     "name": "T7 grid [1, 2, 65] block [3, 3, 3]: 3510 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [1, 2, 65] block [3, 3, 3]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 30690
+     },
+     "name": "T7 grid [5, 3, 2] block [31, 1, 33]: 30690 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [5, 3, 2] block [31, 1, 33]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 300
+     },
+     "name": "T7 grid [1, 300, 1] block [1, 1, 1]: 300 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [1, 300, 1] block [1, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 2368
+     },
+     "name": "T7 grid [37, 1, 1] block [1, 1, 64]: 2368 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [37, 1, 1] block [1, 1, 64]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 8192
+     },
+     "name": "T7 grid [2, 2, 2] block [32, 32, 1]: 8192 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [2, 2, 2] block [32, 32, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 1000
+     },
+     "name": "T7 grid [1, 1, 1000] block [1, 1, 1]: 1000 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [1, 1, 1000] block [1, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 70000
+     },
+     "name": "T7 grid [70000, 1, 1] block [1, 1, 1]: 70000 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [70000, 1, 1] block [1, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 3072
+     },
+     "name": "T7 grid [3, 1, 1] block [1024, 1, 1]: 3072 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [3, 1, 1] block [1024, 1, 1]: %smid uniform within each CTA",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "first": [],
+      "overflow": 0,
+      "problems": {},
+      "records": 1470
+     },
+     "name": "T7 grid [2, 7, 3] block [7, 1, 5]: 1470 records, ctr ok, every slot filled exactly by the thread whose (ctaid,tid) linearises to it, laneid == linear tid % 32",
+     "status": "PASS"
+    },
+    {
+     "detail": {
+      "ctas_with_several_smids": 0
+     },
+     "name": "T7 grid [2, 7, 3] block [7, 1, 5]: %smid uniform within each CTA",
+     "status": "PASS"
+    }
+   ],
+   "info": {
+    "check_seconds": 62.04,
+    "distinct_smids": {
+     "grid [1, 1, 1000] block [1, 1, 1]": 14,
+     "grid [1, 1, 1] block [1, 1, 1]": 1,
+     "grid [1, 2, 65] block [3, 3, 3]": 14,
+     "grid [1, 300, 1] block [1, 1, 1]": 14,
+     "grid [2, 2, 2] block [32, 32, 1]": 8,
+     "grid [2, 3, 1] block [33, 1, 1]": 6,
+     "grid [2, 7, 3] block [7, 1, 5]": 14,
+     "grid [3, 1, 1] block [1024, 1, 1]": 3,
+     "grid [3, 5, 7] block [5, 7, 3]": 14,
+     "grid [37, 1, 1] block [1, 1, 64]": 14,
+     "grid [5, 3, 2] block [31, 1, 33]": 14,
+     "grid [7, 1, 3] block [1, 9, 7]": 14,
+     "grid [70000, 1, 1] block [1, 1, 1]": 14
+    },
+    "warpid_nonuniform_warps": {
+     "grid [1, 1, 1000] block [1, 1, 1]": 0,
+     "grid [1, 1, 1] block [1, 1, 1]": 0,
+     "grid [1, 2, 65] block [3, 3, 3]": 0,
+     "grid [1, 300, 1] block [1, 1, 1]": 0,
+     "grid [2, 2, 2] block [32, 32, 1]": 0,
+     "grid [2, 3, 1] block [33, 1, 1]": 0,
+     "grid [2, 7, 3] block [7, 1, 5]": 0,
+     "grid [3, 1, 1] block [1024, 1, 1]": 0,
+     "grid [3, 5, 7] block [5, 7, 3]": 0,
+     "grid [37, 1, 1] block [1, 1, 64]": 0,
+     "grid [5, 3, 2] block [31, 1, 33]": 0,
+     "grid [7, 1, 3] block [1, 9, 7]": 0,
+     "grid [70000, 1, 1] block [1, 1, 1]": 0
+    }
+   },
+   "oracle_checks": [
+    {
+     "detail": {
+      "disagreements": 0
+     },
+     "name": "m1 gpu_mm_grid_thread_linear/lane/warp == observed silicon (133149 records)",
+     "status": "PASS"
+    }
+   ],
+   "status": "PASS"
+  }
+ },
+ "tests_requested": [
+  "T1",
+  "T2",
+  "T3",
+  "T4",
+  "T5",
+  "T6",
+  "T7"
+ ],
+ "verdict": "PASS",
+ "warnings": []
+}

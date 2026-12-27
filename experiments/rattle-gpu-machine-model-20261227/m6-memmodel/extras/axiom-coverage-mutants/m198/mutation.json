@@ -1,0 +1,14 @@
+{
+ "id": "m198",
+ "module": "ScplSubsumed",
+ "theorem": "anc-W",
+ "original_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ w",
+ "mutated_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ suc w",
+ "edit": {
+  "old": "→ ancC es c w ≡ w",
+  "new": "→ ancC es c w ≡ suc w"
+ },
+ "why_wrong": "off by one",
+ "file": "m198/mutant.antt",
+ "check_module": "M198"
+}

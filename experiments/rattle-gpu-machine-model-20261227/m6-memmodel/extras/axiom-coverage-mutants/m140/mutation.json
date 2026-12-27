@@ -1,0 +1,14 @@
+{
+ "id": "m140",
+ "module": "ScplSubsumed",
+ "theorem": "lt-tr",
+ "original_statement": "pub lt-tr : (p q r : ℕ) → p < q → q < r → p < r",
+ "mutated_statement": "pub lt-tr : (p q r : ℕ) → p < q → r < q → p < r",
+ "edit": {
+  "old": "q < r →",
+  "new": "r < q →"
+ },
+ "why_wrong": "p = 0, q = 2, r = 1 gives 0 < 1 true; p = 1, q = 2, r = 0 false",
+ "file": "m140/mutant.antt",
+ "check_module": "M140"
+}

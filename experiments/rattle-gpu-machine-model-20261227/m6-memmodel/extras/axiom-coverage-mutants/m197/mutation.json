@@ -1,0 +1,14 @@
+{
+ "id": "m197",
+ "module": "ScplSubsumed",
+ "theorem": "anc-W",
+ "original_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isW es w ≡ true → ancC es c w ≡ w",
+ "mutated_statement": "pub anc-W : (es : List Ev) (c : List (ℕ × ℕ)) (w : ℕ) → isR es w ≡ true → ancC es c w ≡ w",
+ "edit": {
+  "old": "isW es w ≡ true → ancC es c w ≡ w",
+  "new": "isR es w ≡ true → ancC es c w ≡ w"
+ },
+ "why_wrong": "a read's anchor is its source",
+ "file": "m197/mutant.antt",
+ "check_module": "M197"
+}

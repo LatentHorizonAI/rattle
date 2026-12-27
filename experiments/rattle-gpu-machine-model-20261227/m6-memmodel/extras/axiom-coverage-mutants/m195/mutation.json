@@ -1,0 +1,14 @@
+{
+ "id": "m195",
+ "module": "ScplSubsumed",
+ "theorem": "anc-R",
+ "original_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → ancC es c r ≡ w",
+ "mutated_statement": "pub anc-R : (es : List Ev) (c : List (ℕ × ℕ)) → saneC es c ≡ true → (r w : ℕ) → r < nE es → isR es r ≡ true → mget (rfM es c) w r ≡ true → ancC es c r ≡ r",
+ "edit": {
+  "old": "→ ancC es c r ≡ w",
+  "new": "→ ancC es c r ≡ r"
+ },
+ "why_wrong": "a read's anchor is its source",
+ "file": "m195/mutant.antt",
+ "check_module": "M195"
+}

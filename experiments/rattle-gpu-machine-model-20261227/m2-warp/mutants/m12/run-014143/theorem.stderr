@@ -1,0 +1,8 @@
+error: record `Rattle.gpu_mm_warp.crate.needs.gpu_mm_warp_all-known-2` has no field `if-active-active`
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m2-warp/mutants/m12/Lib.antt:59:54
+   |
+59 |   vote_all_word _ _ _ known.ranges.active (elim known.if-active-active.branch [
+   |                                                      ^^^^^^^^^^^^^^^^^
+      the fields that can be named here are `before`, `ranges-if-active-pred`, `if-active-pred`, `this-call`, `args`, `ranges`
+
+found 1 error

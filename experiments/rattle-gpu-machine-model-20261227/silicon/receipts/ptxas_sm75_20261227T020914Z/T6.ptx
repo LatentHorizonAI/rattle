@@ -1,0 +1,2661 @@
+.version 7.5
+.target sm_75
+.address_size 64
+
+.visible .entry t6_h1_nested_if(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<19>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_H1_NESTED_IF_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	shr.u32 %t0, %r5, 0;
+	and.b32 %t0, %t0, 1;
+	setp.ne.u32 %c0, %t0, 0;
+	@!%c0 bra T6_H1_NESTED_IF_ELSE1;
+	mov.u32 %t1, 4369;
+	add.u32 %t2, %v2, %t1;
+	mov.u32 %v2, %t2;
+	shr.u32 %t3, %r5, 1;
+	and.b32 %t3, %t3, 1;
+	setp.ne.u32 %c1, %t3, 0;
+	@!%c1 bra T6_H1_NESTED_IF_ELSE3;
+	xor.b32 %t4, %v3, %r5;
+	mov.u32 %v3, %t4;
+	shr.u32 %t5, %r6, 2;
+	and.b32 %t5, %t5, 1;
+	setp.ne.u32 %c2, %t5, 0;
+	@!%c2 bra T6_H1_NESTED_IF_ELSE5;
+	shl.b32 %t7, %v0, 5;
+	shr.u32 %t8, %v0, 27;
+	or.b32 %t6, %t7, %t8;
+	mov.u32 %v0, %t6;
+	bra T6_H1_NESTED_IF_ENDIF6;
+T6_H1_NESTED_IF_ELSE5:
+	mov.u32 %t9, 625341585;
+	mul.lo.u32 %t10, %v0, %t9;
+	mov.u32 %v0, %t10;
+T6_H1_NESTED_IF_ENDIF6:
+	bra T6_H1_NESTED_IF_ENDIF4;
+T6_H1_NESTED_IF_ELSE3:
+	sub.u32 %t11, %v3, %r6;
+	mov.u32 %v3, %t11;
+T6_H1_NESTED_IF_ENDIF4:
+	bra T6_H1_NESTED_IF_ENDIF2;
+T6_H1_NESTED_IF_ELSE1:
+	mov.u32 %t12, 255;
+	and.b32 %t13, %r5, %t12;
+	mov.u32 %t14, 100;
+	setp.lt.u32 %c3, %t13, %t14;
+	@!%c3 bra T6_H1_NESTED_IF_ELSE7;
+	mov.u32 %t15, 2147483648;
+	or.b32 %t16, %v1, %t15;
+	mov.u32 %v1, %t16;
+	bra T6_H1_NESTED_IF_ENDIF8;
+T6_H1_NESTED_IF_ELSE7:
+	and.b32 %t17, %v1, %r5;
+	mov.u32 %v1, %t17;
+T6_H1_NESTED_IF_ENDIF8:
+T6_H1_NESTED_IF_ENDIF2:
+	add.u32 %t18, %v0, %v1;
+	mov.u32 %v0, %t18;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_H1_NESTED_IF_EXIT:
+	ret;
+}
+
+.visible .entry t6_h2_while_break(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<16>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_H2_WHILE_BREAK_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 15;
+	and.b32 %t1, %r5, %t0;
+	mov.u32 %v3, %t1;
+	mov.u32 %g0, 0;
+T6_H2_WHILE_BREAK_HEAD1:
+	mov.u32 %t2, 0;
+	setp.ne.u32 %c0, %v3, %t2;
+	@!%c0 bra T6_H2_WHILE_BREAK_ENDW3;
+	setp.ge.u32 %c1, %g0, 16;
+	@%c1 bra T6_H2_WHILE_BREAK_ENDW3;
+	mov.u32 %t3, 3;
+	mul.lo.u32 %t4, %v0, %t3;
+	add.u32 %t5, %t4, %v3;
+	mov.u32 %v0, %t5;
+	shr.u32 %t6, %v0, 4;
+	and.b32 %t6, %t6, 1;
+	setp.ne.u32 %c2, %t6, 0;
+	@!%c2 bra T6_H2_WHILE_BREAK_ELSE4;
+	shr.u32 %t7, %r5, 3;
+	xor.b32 %t8, %v2, %t7;
+	mov.u32 %v2, %t8;
+	bra T6_H2_WHILE_BREAK_ENDIF5;
+T6_H2_WHILE_BREAK_ELSE4:
+	mov.u32 %t9, 7;
+	add.u32 %t10, %v2, %t9;
+	mov.u32 %v2, %t10;
+T6_H2_WHILE_BREAK_ENDIF5:
+	mov.u32 %t11, 7;
+	and.b32 %t12, %v0, %t11;
+	mov.u32 %t13, 5;
+	setp.eq.u32 %c3, %t12, %t13;
+	@!%c3 bra T6_H2_WHILE_BREAK_ELSE6;
+	bra T6_H2_WHILE_BREAK_ENDW3;
+	bra T6_H2_WHILE_BREAK_ENDIF7;
+T6_H2_WHILE_BREAK_ELSE6:
+T6_H2_WHILE_BREAK_ENDIF7:
+	mov.u32 %t14, 1;
+	sub.u32 %t15, %v3, %t14;
+	mov.u32 %v3, %t15;
+T6_H2_WHILE_BREAK_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_H2_WHILE_BREAK_HEAD1;
+T6_H2_WHILE_BREAK_ENDW3:
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_H2_WHILE_BREAK_EXIT:
+	ret;
+}
+
+.visible .entry t6_h3_continue(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<10>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_H3_CONTINUE_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 0;
+	mov.u32 %v3, %t0;
+	mov.u32 %g0, 0;
+T6_H3_CONTINUE_HEAD1:
+	mov.u32 %t1, 12;
+	setp.lt.u32 %c0, %v3, %t1;
+	@!%c0 bra T6_H3_CONTINUE_ENDW3;
+	setp.ge.u32 %c1, %g0, 12;
+	@%c1 bra T6_H3_CONTINUE_ENDW3;
+	mov.u32 %t2, 1;
+	add.u32 %t3, %v3, %t2;
+	mov.u32 %v3, %t3;
+	xor.b32 %t4, %r5, %v3;
+	shr.u32 %t5, %t4, 0;
+	and.b32 %t5, %t5, 1;
+	setp.ne.u32 %c2, %t5, 0;
+	@!%c2 bra T6_H3_CONTINUE_ELSE4;
+	bra T6_H3_CONTINUE_CONT2;
+	bra T6_H3_CONTINUE_ENDIF5;
+T6_H3_CONTINUE_ELSE4:
+T6_H3_CONTINUE_ENDIF5:
+	shl.b32 %t7, %v0, 3;
+	shr.u32 %t8, %v0, 29;
+	or.b32 %t6, %t7, %t8;
+	xor.b32 %t9, %t6, %v3;
+	mov.u32 %v0, %t9;
+	setp.gt.u32 %c3, %v3, %r6;
+	@!%c3 bra T6_H3_CONTINUE_ELSE6;
+	bra T6_H3_CONTINUE_ENDW3;
+	bra T6_H3_CONTINUE_ENDIF7;
+T6_H3_CONTINUE_ELSE6:
+T6_H3_CONTINUE_ENDIF7:
+T6_H3_CONTINUE_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_H3_CONTINUE_HEAD1;
+T6_H3_CONTINUE_ENDW3:
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_H3_CONTINUE_EXIT:
+	ret;
+}
+
+.visible .entry t6_h4_nested_loops(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<14>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_H4_NESTED_LOOPS_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 0;
+	mov.u32 %v3, %t0;
+	mov.u32 %g0, 0;
+T6_H4_NESTED_LOOPS_HEAD1:
+	mov.u32 %t1, 7;
+	and.b32 %t2, %r6, %t1;
+	setp.lt.u32 %c0, %v3, %t2;
+	@!%c0 bra T6_H4_NESTED_LOOPS_ENDW3;
+	setp.ge.u32 %c1, %g0, 8;
+	@%c1 bra T6_H4_NESTED_LOOPS_ENDW3;
+	mov.u32 %t3, 0;
+	mov.u32 %v4, %t3;
+	mov.u32 %g1, 0;
+T6_H4_NESTED_LOOPS_HEAD4:
+	mov.u32 %t4, 3;
+	and.b32 %t5, %r5, %t4;
+	setp.lt.u32 %c2, %v4, %t5;
+	@!%c2 bra T6_H4_NESTED_LOOPS_ENDW6;
+	setp.ge.u32 %c3, %g1, 4;
+	@%c3 bra T6_H4_NESTED_LOOPS_ENDW6;
+	mul.lo.u32 %t6, %v3, %v4;
+	add.u32 %t7, %v0, %t6;
+	mov.u32 %v0, %t7;
+	mov.u32 %t8, 1;
+	add.u32 %t9, %v4, %t8;
+	mov.u32 %v4, %t9;
+T6_H4_NESTED_LOOPS_CONT5:
+	add.u32 %g1, %g1, 1;
+	bra T6_H4_NESTED_LOOPS_HEAD4;
+T6_H4_NESTED_LOOPS_ENDW6:
+	shl.b32 %t10, %v0, 1;
+	xor.b32 %t11, %v2, %t10;
+	mov.u32 %v2, %t11;
+	mov.u32 %t12, 1;
+	add.u32 %t13, %v3, %t12;
+	mov.u32 %v3, %t13;
+T6_H4_NESTED_LOOPS_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_H4_NESTED_LOOPS_HEAD1;
+T6_H4_NESTED_LOOPS_ENDW3:
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_H4_NESTED_LOOPS_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand00(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<78>;
+	.reg .b32 %g<5>;
+	.reg .pred %c<21>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND00_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	and.b32 %t0, %r6, %r5;
+	xor.b32 %t1, %t0, %r5;
+	mov.u32 %v4, %t1;
+	xor.b32 %t2, %v2, %v4;
+	sub.u32 %t3, %t2, %r6;
+	mov.u32 %v1, %t3;
+	mov.u32 %v5, %v2;
+	mov.u32 %g0, 0;
+T6_RAND00_HEAD1:
+	shr.u32 %t4, %r6, 2;
+	and.b32 %t4, %t4, 1;
+	setp.ne.u32 %c0, %t4, 0;
+	@!%c0 bra T6_RAND00_ENDW3;
+	setp.ge.u32 %c1, %g0, 1;
+	@%c1 bra T6_RAND00_ENDW3;
+	shl.b32 %t6, %r5, 8;
+	shr.u32 %t7, %r5, 24;
+	or.b32 %t5, %t6, %t7;
+	or.b32 %t8, %r5, %v1;
+	sub.u32 %t9, %t5, %t8;
+	mov.u32 %v1, %t9;
+T6_RAND00_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND00_HEAD1;
+T6_RAND00_ENDW3:
+	mov.u32 %g1, 0;
+T6_RAND00_HEAD4:
+	mov.u32 %t10, 15;
+	and.b32 %t11, %v2, %t10;
+	mov.u32 %t12, 0;
+	setp.lt.u32 %c2, %t11, %t12;
+	@!%c2 bra T6_RAND00_ENDW6;
+	setp.ge.u32 %c3, %g1, 1;
+	@%c3 bra T6_RAND00_ENDW6;
+	xor.b32 %t13, %r6, %r5;
+	xor.b32 %t14, %t13, %r5;
+	mov.u32 %v0, %t14;
+	mov.u32 %t15, 2749981236;
+	sub.u32 %t16, %v4, %t15;
+	mul.lo.u32 %t17, %r5, %v3;
+	add.u32 %t18, %t16, %t17;
+	mov.u32 %v5, %t18;
+T6_RAND00_CONT5:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND00_HEAD4;
+T6_RAND00_ENDW6:
+	shr.u32 %t19, %r6, 1;
+	and.b32 %t19, %t19, 1;
+	setp.ne.u32 %c4, %t19, 0;
+	@!%c4 bra T6_RAND00_ELSE7;
+	mov.u32 %t20, 15;
+	and.b32 %t21, %v1, %t20;
+	mov.u32 %t22, 10;
+	setp.lt.u32 %c5, %t21, %t22;
+	@!%c5 bra T6_RAND00_ELSE9;
+	shr.u32 %t23, %v4, 2;
+	and.b32 %t23, %t23, 1;
+	setp.ne.u32 %c6, %t23, 0;
+	not.pred %c7, %c6;
+	@!%c7 bra T6_RAND00_ELSE11;
+	mov.u32 %t24, 2927819202;
+	shr.u32 %t25, %t24, 3;
+	shl.b32 %t26, %t25, 28;
+	mov.u32 %v2, %t26;
+	or.b32 %t27, %r5, %r6;
+	mul.lo.u32 %t28, %t27, %v4;
+	mov.u32 %v3, %t28;
+	mov.u32 %v3, %r6;
+	bra T6_RAND00_ENDIF12;
+T6_RAND00_ELSE11:
+T6_RAND00_ENDIF12:
+	mul.lo.u32 %t29, %r5, %v3;
+	shl.b32 %t31, %t29, 13;
+	shr.u32 %t32, %t29, 19;
+	or.b32 %t30, %t31, %t32;
+	mov.u32 %v5, %t30;
+	bra T6_RAND00_ENDIF10;
+T6_RAND00_ELSE9:
+	or.b32 %t33, %v2, %r6;
+	add.u32 %t34, %t33, %v2;
+	mov.u32 %v2, %t34;
+T6_RAND00_ENDIF10:
+	shr.u32 %t35, %r6, 0;
+	and.b32 %t35, %t35, 1;
+	setp.ne.u32 %c8, %t35, 0;
+	@!%c8 bra T6_RAND00_ELSE13;
+	shr.u32 %t36, %v1, 5;
+	and.b32 %t36, %t36, 1;
+	setp.ne.u32 %c9, %t36, 0;
+	not.pred %c10, %c9;
+	@!%c10 bra T6_RAND00_ELSE15;
+	mov.u32 %v5, %r6;
+	bra T6_RAND00_ENDIF16;
+T6_RAND00_ELSE15:
+	mov.u32 %v0, %r6;
+	mov.u32 %t37, 1642680258;
+	shr.u32 %t38, %t37, 25;
+	and.b32 %t39, %r5, %t38;
+	mov.u32 %v3, %t39;
+T6_RAND00_ENDIF16:
+	shr.u32 %t40, %r6, 1;
+	and.b32 %t40, %t40, 1;
+	setp.ne.u32 %c11, %t40, 0;
+	@!%c11 bra T6_RAND00_ELSE17;
+	mov.u32 %v1, %r6;
+	mov.u32 %t41, 2880156564;
+	and.b32 %t42, %v0, %v1;
+	or.b32 %t43, %t41, %t42;
+	mov.u32 %v0, %t43;
+	bra T6_RAND00_ENDIF18;
+T6_RAND00_ELSE17:
+	and.b32 %t44, %v3, %r5;
+	xor.b32 %t45, %t44, %v5;
+	mov.u32 %v5, %t45;
+	mov.u32 %v4, %r5;
+T6_RAND00_ENDIF18:
+	mov.u32 %g2, 0;
+T6_RAND00_HEAD19:
+	shr.u32 %t46, %r5, 15;
+	and.b32 %t46, %t46, 1;
+	setp.ne.u32 %c12, %t46, 0;
+	@!%c12 bra T6_RAND00_ENDW21;
+	setp.ge.u32 %c13, %g2, 5;
+	@%c13 bra T6_RAND00_ENDW21;
+	mov.u32 %v2, %r6;
+T6_RAND00_CONT20:
+	add.u32 %g2, %g2, 1;
+	bra T6_RAND00_HEAD19;
+T6_RAND00_ENDW21:
+	bra T6_RAND00_ENDIF14;
+T6_RAND00_ELSE13:
+	mov.u32 %g3, 0;
+T6_RAND00_HEAD22:
+	mov.u32 %t47, 12;
+	xor.b32 %t48, %r5, %t47;
+	setp.eq.u32 %c14, %v0, %t48;
+	@!%c14 bra T6_RAND00_ENDW24;
+	setp.ge.u32 %c15, %g3, 6;
+	@%c15 bra T6_RAND00_ENDW24;
+	shl.b32 %t49, %v1, 27;
+	mov.u32 %t50, 15;
+	mov.u32 %t51, 999508946;
+	add.u32 %t52, %t50, %t51;
+	setp.ne.u32 %c16, %t49, %t52;
+	@!%c16 bra T6_RAND00_ELSE25;
+	bra T6_RAND00_CONT23;
+	bra T6_RAND00_ENDIF26;
+T6_RAND00_ELSE25:
+T6_RAND00_ENDIF26:
+	mov.u32 %v5, %r5;
+T6_RAND00_CONT23:
+	add.u32 %g3, %g3, 1;
+	bra T6_RAND00_HEAD22;
+T6_RAND00_ENDW24:
+T6_RAND00_ENDIF14:
+	mov.u32 %t53, 15;
+	and.b32 %t54, %v5, %t53;
+	mov.u32 %t55, 12;
+	setp.lt.u32 %c17, %t54, %t55;
+	@!%c17 bra T6_RAND00_ELSE27;
+	mov.u32 %v3, %r5;
+	mov.u32 %g4, 0;
+T6_RAND00_HEAD29:
+	shr.u32 %t56, %r6, 4;
+	and.b32 %t56, %t56, 1;
+	setp.ne.u32 %c18, %t56, 0;
+	@!%c18 bra T6_RAND00_ENDW31;
+	setp.ge.u32 %c19, %g4, 4;
+	@%c19 bra T6_RAND00_ENDW31;
+	add.u32 %t57, %r5, %r6;
+	and.b32 %t58, %v0, %t57;
+	mov.u32 %v4, %t58;
+	mov.u32 %v2, %v0;
+T6_RAND00_CONT30:
+	add.u32 %g4, %g4, 1;
+	bra T6_RAND00_HEAD29;
+T6_RAND00_ENDW31:
+	bra T6_RAND00_ENDIF28;
+T6_RAND00_ELSE27:
+	shr.u32 %t59, %r6, 3;
+	and.b32 %t59, %t59, 1;
+	setp.ne.u32 %c20, %t59, 0;
+	@!%c20 bra T6_RAND00_ELSE32;
+	mov.u32 %t60, 1223485072;
+	or.b32 %t61, %v5, %t60;
+	sub.u32 %t62, %v0, %t61;
+	mov.u32 %v3, %t62;
+	mov.u32 %v3, %r6;
+	bra T6_RAND00_ENDIF33;
+T6_RAND00_ELSE32:
+	mov.u32 %t63, 3469520329;
+	mov.u32 %t64, 11;
+	or.b32 %t65, %t63, %t64;
+	mov.u32 %t66, 2156894548;
+	add.u32 %t67, %t65, %t66;
+	mov.u32 %v4, %t67;
+	mov.u32 %t68, 10;
+	shr.u32 %t69, %t68, 25;
+	shr.u32 %t70, %t69, 22;
+	mov.u32 %v4, %t70;
+T6_RAND00_ENDIF33:
+	mov.u32 %v5, %r5;
+T6_RAND00_ENDIF28:
+	bra T6_RAND00_ENDIF8;
+T6_RAND00_ELSE7:
+T6_RAND00_ENDIF8:
+	shl.b32 %t72, %v5, 7;
+	shr.u32 %t73, %v5, 25;
+	or.b32 %t71, %t72, %t73;
+	xor.b32 %t74, %v0, %t71;
+	mov.u32 %v0, %t74;
+	mov.u32 %t75, 2654435761;
+	mul.lo.u32 %t76, %v4, %t75;
+	add.u32 %t77, %v1, %t76;
+	mov.u32 %v1, %t77;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND00_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand01(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<16>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<1>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND01_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	shl.b32 %t0, %r6, 20;
+	shl.b32 %t2, %t0, 9;
+	shr.u32 %t3, %t0, 23;
+	or.b32 %t1, %t2, %t3;
+	mov.u32 %v2, %t1;
+	mov.u32 %v0, %v3;
+	shr.u32 %t4, %v2, 5;
+	setp.gt.u32 %c0, %r6, %t4;
+	@!%c0 bra T6_RAND01_ELSE1;
+	mul.lo.u32 %t5, %r5, %r6;
+	xor.b32 %t6, %v4, %t5;
+	mov.u32 %v0, %t6;
+	shr.u32 %t7, %v0, 28;
+	and.b32 %t8, %t7, %v0;
+	mov.u32 %v3, %t8;
+	bra T6_RAND01_ENDIF2;
+T6_RAND01_ELSE1:
+T6_RAND01_ENDIF2:
+	shl.b32 %t10, %v5, 7;
+	shr.u32 %t11, %v5, 25;
+	or.b32 %t9, %t10, %t11;
+	xor.b32 %t12, %v0, %t9;
+	mov.u32 %v0, %t12;
+	mov.u32 %t13, 2654435761;
+	mul.lo.u32 %t14, %v4, %t13;
+	add.u32 %t15, %v1, %t14;
+	mov.u32 %v1, %t15;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND01_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand02(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<38>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<12>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND02_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	shr.u32 %t0, %v3, 6;
+	and.b32 %t0, %t0, 1;
+	setp.ne.u32 %c0, %t0, 0;
+	not.pred %c1, %c0;
+	@!%c1 bra T6_RAND02_ELSE1;
+	or.b32 %t1, %r5, %r6;
+	add.u32 %t2, %v4, %t1;
+	mov.u32 %v5, %t2;
+	mov.u32 %t3, 2007057761;
+	mov.u32 %v3, %t3;
+	bra T6_RAND02_ENDIF2;
+T6_RAND02_ELSE1:
+	mul.lo.u32 %t4, %v0, %r6;
+	mul.lo.u32 %t5, %t4, %r5;
+	mov.u32 %v1, %t5;
+T6_RAND02_ENDIF2:
+	mov.u32 %t6, 7;
+	shr.u32 %t7, %v1, 9;
+	setp.ne.u32 %c2, %t6, %t7;
+	@!%c2 bra T6_RAND02_ELSE3;
+	xor.b32 %t8, %v2, %v3;
+	add.u32 %t9, %v5, %v3;
+	or.b32 %t10, %t8, %t9;
+	mov.u32 %v2, %t10;
+	bra T6_RAND02_ENDIF4;
+T6_RAND02_ELSE3:
+	mov.u32 %v0, %v4;
+	mov.u32 %v2, %r6;
+T6_RAND02_ENDIF4:
+	mov.u32 %v0, %v5;
+	mov.u32 %v2, %v1;
+	mov.u32 %g0, 0;
+T6_RAND02_HEAD5:
+	shr.u32 %t11, %v4, 3;
+	and.b32 %t11, %t11, 1;
+	setp.ne.u32 %c3, %t11, 0;
+	not.pred %c4, %c3;
+	@!%c4 bra T6_RAND02_ENDW7;
+	setp.ge.u32 %c5, %g0, 5;
+	@%c5 bra T6_RAND02_ENDW7;
+	mov.u32 %t12, 15;
+	and.b32 %t13, %v5, %t12;
+	mov.u32 %t14, 2;
+	setp.lt.u32 %c6, %t13, %t14;
+	@!%c6 bra T6_RAND02_ELSE8;
+	mov.u32 %t15, 802909967;
+	add.u32 %t16, %t15, %r5;
+	mov.u32 %t17, 2;
+	or.b32 %t18, %t16, %t17;
+	mov.u32 %v3, %t18;
+	shr.u32 %t19, %r6, 0;
+	and.b32 %t19, %t19, 1;
+	setp.ne.u32 %c7, %t19, 0;
+	@!%c7 bra T6_RAND02_ELSE10;
+	mov.u32 %v4, %r5;
+	bra T6_RAND02_ENDIF11;
+T6_RAND02_ELSE10:
+T6_RAND02_ENDIF11:
+	shl.b32 %t20, %v3, 6;
+	shr.u32 %t21, %r5, 10;
+	or.b32 %t22, %t20, %t21;
+	mov.u32 %v4, %t22;
+	bra T6_RAND02_ENDIF9;
+T6_RAND02_ELSE8:
+	mov.u32 %v3, %r6;
+	mov.u32 %g1, 0;
+T6_RAND02_HEAD12:
+	shr.u32 %t23, %v1, 3;
+	and.b32 %t23, %t23, 1;
+	setp.ne.u32 %c8, %t23, 0;
+	not.pred %c9, %c8;
+	@!%c9 bra T6_RAND02_ENDW14;
+	setp.ge.u32 %c10, %g1, 4;
+	@%c10 bra T6_RAND02_ENDW14;
+	mov.u32 %v4, %r5;
+	mov.u32 %t24, 3266059345;
+	shr.u32 %t25, %t24, 15;
+	shl.b32 %t27, %t25, 8;
+	shr.u32 %t28, %t25, 24;
+	or.b32 %t26, %t27, %t28;
+	mov.u32 %v3, %t26;
+T6_RAND02_CONT13:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND02_HEAD12;
+T6_RAND02_ENDW14:
+T6_RAND02_ENDIF9:
+	mov.u32 %t29, 2679924107;
+	shr.u32 %t30, %t29, 0;
+	and.b32 %t30, %t30, 1;
+	setp.ne.u32 %c11, %t30, 0;
+	@!%c11 bra T6_RAND02_ELSE15;
+	mov.u32 %v1, %v0;
+	mov.u32 %v4, %r5;
+	bra T6_RAND02_ENDIF16;
+T6_RAND02_ELSE15:
+T6_RAND02_ENDIF16:
+T6_RAND02_CONT6:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND02_HEAD5;
+T6_RAND02_ENDW7:
+	mov.u32 %v0, %r5;
+	shl.b32 %t32, %v5, 7;
+	shr.u32 %t33, %v5, 25;
+	or.b32 %t31, %t32, %t33;
+	xor.b32 %t34, %v0, %t31;
+	mov.u32 %v0, %t34;
+	mov.u32 %t35, 2654435761;
+	mul.lo.u32 %t36, %v4, %t35;
+	add.u32 %t37, %v1, %t36;
+	mov.u32 %v1, %t37;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND02_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand03(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<36>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<10>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND03_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 2138534866;
+	mov.u32 %v3, %t0;
+	shr.u32 %t1, %v0, 1;
+	and.b32 %t1, %t1, 1;
+	setp.ne.u32 %c0, %t1, 0;
+	not.pred %c1, %c0;
+	@!%c1 bra T6_RAND03_ELSE1;
+	xor.b32 %t2, %r6, %v2;
+	mov.u32 %v4, %t2;
+	shl.b32 %t4, %r5, 5;
+	shr.u32 %t5, %r5, 27;
+	or.b32 %t3, %t4, %t5;
+	mov.u32 %t6, 3;
+	and.b32 %t7, %r5, %t6;
+	and.b32 %t8, %t3, %t7;
+	mov.u32 %v0, %t8;
+	bra T6_RAND03_ENDIF2;
+T6_RAND03_ELSE1:
+T6_RAND03_ENDIF2:
+	shr.u32 %t9, %r6, 3;
+	and.b32 %t9, %t9, 1;
+	setp.ne.u32 %c2, %t9, 0;
+	@!%c2 bra T6_RAND03_ELSE3;
+	mov.u32 %t10, 10;
+	mov.u32 %v3, %t10;
+	xor.b32 %t11, %v3, %r6;
+	add.u32 %t12, %t11, %v1;
+	mov.u32 %v1, %t12;
+	bra T6_RAND03_ENDIF4;
+T6_RAND03_ELSE3:
+	mov.u32 %g0, 0;
+T6_RAND03_HEAD5:
+	shl.b32 %t14, %r5, 4;
+	shr.u32 %t15, %r5, 28;
+	or.b32 %t13, %t14, %t15;
+	shr.u32 %t16, %r5, 22;
+	setp.eq.u32 %c3, %t13, %t16;
+	@!%c3 bra T6_RAND03_ENDW7;
+	setp.ge.u32 %c4, %g0, 5;
+	@%c4 bra T6_RAND03_ENDW7;
+	shr.u32 %t17, %v0, 0;
+	and.b32 %t17, %t17, 1;
+	setp.ne.u32 %c5, %t17, 0;
+	@!%c5 bra T6_RAND03_ELSE8;
+	mov.u32 %v3, %v1;
+	bra T6_RAND03_ENDIF9;
+T6_RAND03_ELSE8:
+T6_RAND03_ENDIF9:
+T6_RAND03_CONT6:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND03_HEAD5;
+T6_RAND03_ENDW7:
+	mov.u32 %t18, 404876596;
+	and.b32 %t19, %v0, %t18;
+	xor.b32 %t20, %t19, %v4;
+	mov.u32 %v2, %t20;
+T6_RAND03_ENDIF4:
+	mov.u32 %t21, 1108983939;
+	xor.b32 %t22, %t21, %r5;
+	mov.u32 %v3, %t22;
+	mov.u32 %v4, %v2;
+	mov.u32 %g1, 0;
+T6_RAND03_HEAD10:
+	shr.u32 %t23, %v5, 7;
+	and.b32 %t23, %t23, 1;
+	setp.ne.u32 %c6, %t23, 0;
+	not.pred %c7, %c6;
+	@!%c7 bra T6_RAND03_ENDW12;
+	setp.ge.u32 %c8, %g1, 6;
+	@%c8 bra T6_RAND03_ENDW12;
+	mov.u32 %v4, %v2;
+	shl.b32 %t24, %v3, 8;
+	sub.u32 %t25, %t24, %r5;
+	mov.u32 %v5, %t25;
+	mov.u32 %t26, 15;
+	and.b32 %t27, %v0, %t26;
+	mov.u32 %t28, 0;
+	setp.lt.u32 %c9, %t27, %t28;
+	@!%c9 bra T6_RAND03_ELSE13;
+	bra T6_RAND03_ENDW12;
+	bra T6_RAND03_ENDIF14;
+T6_RAND03_ELSE13:
+T6_RAND03_ENDIF14:
+T6_RAND03_CONT11:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND03_HEAD10;
+T6_RAND03_ENDW12:
+	shl.b32 %t30, %v5, 7;
+	shr.u32 %t31, %v5, 25;
+	or.b32 %t29, %t30, %t31;
+	xor.b32 %t32, %v0, %t29;
+	mov.u32 %v0, %t32;
+	mov.u32 %t33, 2654435761;
+	mul.lo.u32 %t34, %v4, %t33;
+	add.u32 %t35, %v1, %t34;
+	mov.u32 %v1, %t35;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND03_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand04(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<60>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<15>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND04_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %v1, %v0;
+	mov.u32 %v5, %v5;
+	shr.u32 %t0, %r6, 2;
+	and.b32 %t0, %t0, 1;
+	setp.ne.u32 %c0, %t0, 0;
+	@!%c0 bra T6_RAND04_ELSE1;
+	shr.u32 %t1, %v3, 1;
+	and.b32 %t1, %t1, 1;
+	setp.ne.u32 %c1, %t1, 0;
+	not.pred %c2, %c1;
+	@!%c2 bra T6_RAND04_ELSE3;
+	sub.u32 %t2, %r6, %v1;
+	and.b32 %t3, %t2, %v4;
+	mov.u32 %v2, %t3;
+	sub.u32 %t4, %r6, %r6;
+	xor.b32 %t5, %r5, %r5;
+	setp.le.u32 %c3, %t4, %t5;
+	@!%c3 bra T6_RAND04_ELSE5;
+	mov.u32 %v5, %r6;
+	mov.u32 %t6, 3650543240;
+	shr.u32 %t7, %r6, 12;
+	add.u32 %t8, %t6, %t7;
+	mov.u32 %v3, %t8;
+	mov.u32 %v4, %r6;
+	bra T6_RAND04_ENDIF6;
+T6_RAND04_ELSE5:
+	mov.u32 %v1, %v3;
+	mov.u32 %t9, 5;
+	mov.u32 %v5, %t9;
+T6_RAND04_ENDIF6:
+	bra T6_RAND04_ENDIF4;
+T6_RAND04_ELSE3:
+	mov.u32 %g0, 0;
+T6_RAND04_HEAD7:
+	mov.u32 %t10, 15;
+	and.b32 %t11, %v0, %t10;
+	mov.u32 %t12, 5;
+	setp.lt.u32 %c4, %t11, %t12;
+	@!%c4 bra T6_RAND04_ENDW9;
+	setp.ge.u32 %c5, %g0, 3;
+	@%c5 bra T6_RAND04_ENDW9;
+	mov.u32 %v2, %v5;
+T6_RAND04_CONT8:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND04_HEAD7;
+T6_RAND04_ENDW9:
+	shr.u32 %t13, %v5, 0;
+	and.b32 %t13, %t13, 1;
+	setp.ne.u32 %c6, %t13, 0;
+	not.pred %c7, %c6;
+	@!%c7 bra T6_RAND04_ELSE10;
+	add.u32 %t14, %v5, %r6;
+	mov.u32 %v0, %t14;
+	mul.lo.u32 %t15, %r6, %r6;
+	add.u32 %t16, %r6, %v3;
+	mul.lo.u32 %t17, %t15, %t16;
+	mov.u32 %v1, %t17;
+	bra T6_RAND04_ENDIF11;
+T6_RAND04_ELSE10:
+T6_RAND04_ENDIF11:
+T6_RAND04_ENDIF4:
+	mov.u32 %t18, 15;
+	and.b32 %t19, %v1, %t18;
+	mov.u32 %t20, 3;
+	setp.lt.u32 %c8, %t19, %t20;
+	@!%c8 bra T6_RAND04_ELSE12;
+	mov.u32 %v3, %r6;
+	bra T6_RAND04_ENDIF13;
+T6_RAND04_ELSE12:
+T6_RAND04_ENDIF13:
+	mov.u32 %g1, 0;
+T6_RAND04_HEAD14:
+	setp.lt.u32 %c9, %r5, %v3;
+	@!%c9 bra T6_RAND04_ENDW16;
+	setp.ge.u32 %c10, %g1, 6;
+	@%c10 bra T6_RAND04_ENDW16;
+	shr.u32 %t21, %v3, 3;
+	and.b32 %t21, %t21, 1;
+	setp.ne.u32 %c11, %t21, 0;
+	not.pred %c12, %c11;
+	@!%c12 bra T6_RAND04_ELSE17;
+	mov.u32 %t22, 3645101182;
+	sub.u32 %t23, %r5, %t22;
+	shl.b32 %t25, %t23, 31;
+	shr.u32 %t26, %t23, 1;
+	or.b32 %t24, %t25, %t26;
+	mov.u32 %v0, %t24;
+	mov.u32 %v3, %v2;
+	mov.u32 %v0, %v4;
+	bra T6_RAND04_ENDIF18;
+T6_RAND04_ELSE17:
+T6_RAND04_ENDIF18:
+	shl.b32 %t28, %r5, 5;
+	shr.u32 %t29, %r5, 27;
+	or.b32 %t27, %t28, %t29;
+	sub.u32 %t30, %v5, %v2;
+	xor.b32 %t31, %t27, %t30;
+	mov.u32 %v2, %t31;
+	mov.u32 %t32, 1590470690;
+	shl.b32 %t34, %t32, 30;
+	shr.u32 %t35, %t32, 2;
+	or.b32 %t33, %t34, %t35;
+	setp.lt.u32 %c13, %t33, %v3;
+	@!%c13 bra T6_RAND04_ELSE19;
+	mov.u32 %v5, %r6;
+	mov.u32 %t36, 1850414761;
+	add.u32 %t37, %t36, %r6;
+	mov.u32 %t38, 4180199124;
+	xor.b32 %t39, %r5, %t38;
+	sub.u32 %t40, %t37, %t39;
+	mov.u32 %v1, %t40;
+	mov.u32 %v2, %r5;
+	bra T6_RAND04_ENDIF20;
+T6_RAND04_ELSE19:
+	mov.u32 %v5, %v0;
+T6_RAND04_ENDIF20:
+T6_RAND04_CONT15:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND04_HEAD14;
+T6_RAND04_ENDW16:
+	bra T6_RAND04_ENDIF2;
+T6_RAND04_ELSE1:
+	mov.u32 %v1, %v0;
+	mov.u32 %v3, %v5;
+T6_RAND04_ENDIF2:
+	mov.u32 %t41, 2;
+	setp.eq.u32 %c14, %r6, %t41;
+	@!%c14 bra T6_RAND04_ELSE21;
+	or.b32 %t42, %v2, %v5;
+	mov.u32 %t43, 824115064;
+	mul.lo.u32 %t44, %t43, %r6;
+	or.b32 %t45, %t42, %t44;
+	mov.u32 %v4, %t45;
+	mov.u32 %t46, 1306764444;
+	or.b32 %t47, %v5, %t46;
+	shl.b32 %t49, %t47, 26;
+	shr.u32 %t50, %t47, 6;
+	or.b32 %t48, %t49, %t50;
+	mov.u32 %v1, %t48;
+	bra T6_RAND04_ENDIF22;
+T6_RAND04_ELSE21:
+	mov.u32 %v2, %v5;
+	add.u32 %t51, %r5, %r6;
+	shl.b32 %t52, %t51, 12;
+	mov.u32 %v4, %t52;
+T6_RAND04_ENDIF22:
+	shl.b32 %t54, %v5, 7;
+	shr.u32 %t55, %v5, 25;
+	or.b32 %t53, %t54, %t55;
+	xor.b32 %t56, %v0, %t53;
+	mov.u32 %v0, %t56;
+	mov.u32 %t57, 2654435761;
+	mul.lo.u32 %t58, %v4, %t57;
+	add.u32 %t59, %v1, %t58;
+	mov.u32 %v1, %t59;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND04_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand05(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<31>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND05_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 2479575587;
+	shl.b32 %t2, %t0, 18;
+	shr.u32 %t3, %t0, 14;
+	or.b32 %t1, %t2, %t3;
+	shr.u32 %t4, %t1, 12;
+	and.b32 %t4, %t4, 1;
+	setp.ne.u32 %c0, %t4, 0;
+	@!%c0 bra T6_RAND05_ELSE1;
+	mov.u32 %v3, %r6;
+	add.u32 %t5, %r6, %r5;
+	shl.b32 %t6, %t5, 28;
+	mov.u32 %v1, %t6;
+	bra T6_RAND05_ENDIF2;
+T6_RAND05_ELSE1:
+	shl.b32 %t7, %r5, 21;
+	mov.u32 %v5, %t7;
+T6_RAND05_ENDIF2:
+	mov.u32 %t8, 4199470967;
+	mov.u32 %v2, %t8;
+	mov.u32 %v5, %r5;
+	mul.lo.u32 %t9, %r6, %r5;
+	setp.ne.u32 %c1, %t9, %v1;
+	@!%c1 bra T6_RAND05_ELSE3;
+	sub.u32 %t10, %r6, %r6;
+	mov.u32 %t11, 7;
+	xor.b32 %t12, %t10, %t11;
+	mov.u32 %v5, %t12;
+	mov.u32 %v2, %v5;
+	bra T6_RAND05_ENDIF4;
+T6_RAND05_ELSE3:
+	shr.u32 %t13, %v0, 6;
+	and.b32 %t13, %t13, 1;
+	setp.ne.u32 %c2, %t13, 0;
+	not.pred %c3, %c2;
+	@!%c3 bra T6_RAND05_ELSE5;
+	mov.u32 %v3, %v5;
+	bra T6_RAND05_ENDIF6;
+T6_RAND05_ELSE5:
+	mov.u32 %t14, 1;
+	and.b32 %t15, %r6, %t14;
+	shl.b32 %t17, %t15, 24;
+	shr.u32 %t18, %t15, 8;
+	or.b32 %t16, %t17, %t18;
+	mov.u32 %v1, %t16;
+	and.b32 %t19, %v2, %r5;
+	mov.u32 %v3, %t19;
+T6_RAND05_ENDIF6:
+	mov.u32 %t20, 1;
+	xor.b32 %t21, %t20, %r6;
+	sub.u32 %t22, %v3, %r5;
+	add.u32 %t23, %t21, %t22;
+	mov.u32 %v1, %t23;
+T6_RAND05_ENDIF4:
+	shl.b32 %t25, %v5, 7;
+	shr.u32 %t26, %v5, 25;
+	or.b32 %t24, %t25, %t26;
+	xor.b32 %t27, %v0, %t24;
+	mov.u32 %v0, %t27;
+	mov.u32 %t28, 2654435761;
+	mul.lo.u32 %t29, %v4, %t28;
+	add.u32 %t30, %v1, %t29;
+	mov.u32 %v1, %t30;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND05_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand06(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<40>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<10>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND06_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mul.lo.u32 %t0, %v5, %r5;
+	add.u32 %t1, %r6, %t0;
+	mov.u32 %v1, %t1;
+	shr.u32 %t2, %v2, 5;
+	and.b32 %t2, %t2, 1;
+	setp.ne.u32 %c0, %t2, 0;
+	not.pred %c1, %c0;
+	@!%c1 bra T6_RAND06_ELSE1;
+	shr.u32 %t3, %v1, 1;
+	and.b32 %t3, %t3, 1;
+	setp.ne.u32 %c2, %t3, 0;
+	not.pred %c3, %c2;
+	@!%c3 bra T6_RAND06_ELSE3;
+	mov.u32 %t4, 15;
+	and.b32 %t5, %v4, %t4;
+	mov.u32 %t6, 1;
+	setp.lt.u32 %c4, %t5, %t6;
+	@!%c4 bra T6_RAND06_ELSE5;
+	mov.u32 %v4, %v4;
+	mov.u32 %t7, 2098229204;
+	or.b32 %t8, %v3, %t7;
+	mov.u32 %v2, %t8;
+	mov.u32 %v5, %v5;
+	bra T6_RAND06_ENDIF6;
+T6_RAND06_ELSE5:
+	mov.u32 %v0, %r6;
+	mov.u32 %t9, 3250591977;
+	mov.u32 %t10, 4162698272;
+	or.b32 %t11, %t9, %t10;
+	add.u32 %t12, %r6, %t11;
+	mov.u32 %v1, %t12;
+T6_RAND06_ENDIF6:
+	mov.u32 %t13, 15;
+	and.b32 %t14, %v3, %t13;
+	mov.u32 %t15, 15;
+	setp.lt.u32 %c5, %t14, %t15;
+	@!%c5 bra T6_RAND06_ELSE7;
+	mov.u32 %v0, %r6;
+	mov.u32 %v0, %v3;
+	bra T6_RAND06_ENDIF8;
+T6_RAND06_ELSE7:
+T6_RAND06_ENDIF8:
+	mov.u32 %t16, 1432617025;
+	and.b32 %t17, %v3, %t16;
+	shl.b32 %t19, %t17, 10;
+	shr.u32 %t20, %t17, 22;
+	or.b32 %t18, %t19, %t20;
+	mov.u32 %v4, %t18;
+	bra T6_RAND06_ENDIF4;
+T6_RAND06_ELSE3:
+T6_RAND06_ENDIF4:
+	bra T6_RAND06_ENDIF2;
+T6_RAND06_ELSE1:
+	mov.u32 %v1, %r6;
+T6_RAND06_ENDIF2:
+	shr.u32 %t21, %v1, 5;
+	and.b32 %t21, %t21, 1;
+	setp.ne.u32 %c6, %t21, 0;
+	not.pred %c7, %c6;
+	@!%c7 bra T6_RAND06_ELSE9;
+	mov.u32 %t22, 4092081824;
+	shl.b32 %t23, %t22, 19;
+	shl.b32 %t25, %t23, 10;
+	shr.u32 %t26, %t23, 22;
+	or.b32 %t24, %t25, %t26;
+	mov.u32 %v4, %t24;
+	bra T6_RAND06_ENDIF10;
+T6_RAND06_ELSE9:
+	mov.u32 %v0, %r6;
+	mov.u32 %g0, 0;
+T6_RAND06_HEAD11:
+	shr.u32 %t27, %r6, 13;
+	and.b32 %t27, %t27, 1;
+	setp.ne.u32 %c8, %t27, 0;
+	@!%c8 bra T6_RAND06_ENDW13;
+	setp.ge.u32 %c9, %g0, 1;
+	@%c9 bra T6_RAND06_ENDW13;
+	shr.u32 %t28, %r5, 29;
+	mov.u32 %v1, %t28;
+	shl.b32 %t29, %v1, 11;
+	mov.u32 %v1, %t29;
+	mov.u32 %v2, %r5;
+T6_RAND06_CONT12:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND06_HEAD11;
+T6_RAND06_ENDW13:
+T6_RAND06_ENDIF10:
+	mov.u32 %v1, %r6;
+	mov.u32 %v4, %r6;
+	shl.b32 %t30, %r6, 21;
+	mov.u32 %t31, 15;
+	sub.u32 %t32, %t30, %t31;
+	mov.u32 %v3, %t32;
+	shl.b32 %t34, %v5, 7;
+	shr.u32 %t35, %v5, 25;
+	or.b32 %t33, %t34, %t35;
+	xor.b32 %t36, %v0, %t33;
+	mov.u32 %v0, %t36;
+	mov.u32 %t37, 2654435761;
+	mul.lo.u32 %t38, %v4, %t37;
+	add.u32 %t39, %v1, %t38;
+	mov.u32 %v1, %t39;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND06_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand07(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<29>;
+	.reg .b32 %g<4>;
+	.reg .pred %c<15>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND07_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	shr.u32 %t0, %r6, 3;
+	and.b32 %t0, %t0, 1;
+	setp.ne.u32 %c0, %t0, 0;
+	@!%c0 bra T6_RAND07_ELSE1;
+	mov.u32 %t1, 4;
+	mov.u32 %v4, %t1;
+	setp.lt.u32 %c1, %v0, %v5;
+	@!%c1 bra T6_RAND07_ELSE3;
+	mov.u32 %v3, %v3;
+	shl.b32 %t2, %v1, 14;
+	mov.u32 %v3, %t2;
+	bra T6_RAND07_ENDIF4;
+T6_RAND07_ELSE3:
+	mov.u32 %t3, 3;
+	shr.u32 %t4, %t3, 9;
+	mov.u32 %v2, %t4;
+	mov.u32 %v4, %v0;
+T6_RAND07_ENDIF4:
+	bra T6_RAND07_ENDIF2;
+T6_RAND07_ELSE1:
+	mov.u32 %g0, 0;
+T6_RAND07_HEAD5:
+	shr.u32 %t5, %r5, 11;
+	and.b32 %t5, %t5, 1;
+	setp.ne.u32 %c2, %t5, 0;
+	@!%c2 bra T6_RAND07_ENDW7;
+	setp.ge.u32 %c3, %g0, 1;
+	@%c3 bra T6_RAND07_ENDW7;
+	shr.u32 %t6, %r6, 3;
+	and.b32 %t6, %t6, 1;
+	setp.ne.u32 %c4, %t6, 0;
+	@!%c4 bra T6_RAND07_ELSE8;
+	mov.u32 %v4, %v4;
+	mov.u32 %v4, %v2;
+	bra T6_RAND07_ENDIF9;
+T6_RAND07_ELSE8:
+	mov.u32 %v4, %r6;
+T6_RAND07_ENDIF9:
+	mov.u32 %t7, 14;
+	shr.u32 %t8, %t7, 13;
+	and.b32 %t8, %t8, 1;
+	setp.ne.u32 %c5, %t8, 0;
+	@!%c5 bra T6_RAND07_ELSE10;
+	bra T6_RAND07_ENDW7;
+	bra T6_RAND07_ENDIF11;
+T6_RAND07_ELSE10:
+T6_RAND07_ENDIF11:
+T6_RAND07_CONT6:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND07_HEAD5;
+T6_RAND07_ENDW7:
+	mov.u32 %t9, 945546106;
+	shl.b32 %t10, %t9, 25;
+	shl.b32 %t12, %t10, 12;
+	shr.u32 %t13, %t10, 20;
+	or.b32 %t11, %t12, %t13;
+	mov.u32 %v1, %t11;
+T6_RAND07_ENDIF2:
+	mov.u32 %v3, %r5;
+	mov.u32 %g1, 0;
+T6_RAND07_HEAD12:
+	mov.u32 %t14, 4;
+	setp.le.u32 %c6, %t14, %r5;
+	@!%c6 bra T6_RAND07_ENDW14;
+	setp.ge.u32 %c7, %g1, 4;
+	@%c7 bra T6_RAND07_ENDW14;
+	shr.u32 %t15, %r5, 19;
+	and.b32 %t15, %t15, 1;
+	setp.ne.u32 %c8, %t15, 0;
+	@!%c8 bra T6_RAND07_ELSE15;
+	mov.u32 %g2, 0;
+T6_RAND07_HEAD17:
+	mov.u32 %t16, 15;
+	and.b32 %t17, %v3, %t16;
+	mov.u32 %t18, 9;
+	setp.lt.u32 %c9, %t17, %t18;
+	@!%c9 bra T6_RAND07_ENDW19;
+	setp.ge.u32 %c10, %g2, 1;
+	@%c10 bra T6_RAND07_ENDW19;
+	mov.u32 %v4, %r5;
+T6_RAND07_CONT18:
+	add.u32 %g2, %g2, 1;
+	bra T6_RAND07_HEAD17;
+T6_RAND07_ENDW19:
+	shr.u32 %t19, %v2, 4;
+	and.b32 %t19, %t19, 1;
+	setp.ne.u32 %c11, %t19, 0;
+	not.pred %c12, %c11;
+	@!%c12 bra T6_RAND07_ELSE20;
+	bra T6_RAND07_ENDW14;
+	bra T6_RAND07_ENDIF21;
+T6_RAND07_ELSE20:
+T6_RAND07_ENDIF21:
+	mov.u32 %v0, %r6;
+	bra T6_RAND07_ENDIF16;
+T6_RAND07_ELSE15:
+	mov.u32 %g3, 0;
+T6_RAND07_HEAD22:
+	shr.u32 %t20, %v1, 19;
+	and.b32 %t20, %t20, 1;
+	setp.ne.u32 %c13, %t20, 0;
+	@!%c13 bra T6_RAND07_ENDW24;
+	setp.ge.u32 %c14, %g3, 3;
+	@%c14 bra T6_RAND07_ENDW24;
+	mov.u32 %v0, %v5;
+	shr.u32 %t21, %r6, 25;
+	mov.u32 %v5, %t21;
+T6_RAND07_CONT23:
+	add.u32 %g3, %g3, 1;
+	bra T6_RAND07_HEAD22;
+T6_RAND07_ENDW24:
+T6_RAND07_ENDIF16:
+T6_RAND07_CONT13:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND07_HEAD12;
+T6_RAND07_ENDW14:
+	shl.b32 %t23, %v5, 7;
+	shr.u32 %t24, %v5, 25;
+	or.b32 %t22, %t23, %t24;
+	xor.b32 %t25, %v0, %t22;
+	mov.u32 %v0, %t25;
+	mov.u32 %t26, 2654435761;
+	mul.lo.u32 %t27, %v4, %t26;
+	add.u32 %t28, %v1, %t27;
+	mov.u32 %v1, %t28;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND07_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand08(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<15>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<6>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND08_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	and.b32 %t0, %v5, %r5;
+	mul.lo.u32 %t1, %t0, %r6;
+	mov.u32 %v3, %t1;
+	shr.u32 %t2, %r6, 30;
+	mov.u32 %v5, %t2;
+	mov.u32 %g0, 0;
+T6_RAND08_HEAD1:
+	shr.u32 %t3, %r6, 1;
+	and.b32 %t3, %t3, 1;
+	setp.ne.u32 %c0, %t3, 0;
+	@!%c0 bra T6_RAND08_ENDW3;
+	setp.ge.u32 %c1, %g0, 3;
+	@%c1 bra T6_RAND08_ENDW3;
+	mov.u32 %g1, 0;
+T6_RAND08_HEAD4:
+	shr.u32 %t4, %v3, 5;
+	and.b32 %t4, %t4, 1;
+	setp.ne.u32 %c2, %t4, 0;
+	not.pred %c3, %c2;
+	@!%c3 bra T6_RAND08_ENDW6;
+	setp.ge.u32 %c4, %g1, 2;
+	@%c4 bra T6_RAND08_ENDW6;
+	mov.u32 %t5, 15;
+	and.b32 %t6, %v4, %t5;
+	mov.u32 %t7, 4;
+	setp.lt.u32 %c5, %t6, %t7;
+	@!%c5 bra T6_RAND08_ELSE7;
+	bra T6_RAND08_CONT5;
+	bra T6_RAND08_ENDIF8;
+T6_RAND08_ELSE7:
+T6_RAND08_ENDIF8:
+T6_RAND08_CONT5:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND08_HEAD4;
+T6_RAND08_ENDW6:
+	mov.u32 %v2, %r6;
+T6_RAND08_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND08_HEAD1;
+T6_RAND08_ENDW3:
+	shl.b32 %t9, %v5, 7;
+	shr.u32 %t10, %v5, 25;
+	or.b32 %t8, %t9, %t10;
+	xor.b32 %t11, %v0, %t8;
+	mov.u32 %v0, %t11;
+	mov.u32 %t12, 2654435761;
+	mul.lo.u32 %t13, %v4, %t12;
+	add.u32 %t14, %v1, %t13;
+	mov.u32 %v1, %t14;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND08_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand09(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<36>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<9>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND09_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %v4, %r5;
+	mov.u32 %t0, 2600222385;
+	mov.u32 %v2, %t0;
+	mov.u32 %g0, 0;
+T6_RAND09_HEAD1:
+	xor.b32 %t1, %r5, %r6;
+	setp.gt.u32 %c0, %t1, %r5;
+	@!%c0 bra T6_RAND09_ENDW3;
+	setp.ge.u32 %c1, %g0, 5;
+	@%c1 bra T6_RAND09_ENDW3;
+	add.u32 %t2, %r6, %r5;
+	shr.u32 %t3, %t2, 5;
+	mov.u32 %v3, %t3;
+	mov.u32 %t4, 2;
+	sub.u32 %t5, %v3, %t4;
+	mov.u32 %v3, %t5;
+	shl.b32 %t6, %r6, 8;
+	shr.u32 %t7, %t6, 21;
+	and.b32 %t7, %t7, 1;
+	setp.ne.u32 %c2, %t7, 0;
+	@!%c2 bra T6_RAND09_ELSE4;
+	mov.u32 %t8, 15;
+	and.b32 %t9, %v4, %t8;
+	mov.u32 %t10, 1;
+	setp.lt.u32 %c3, %t9, %t10;
+	@!%c3 bra T6_RAND09_ELSE6;
+	bra T6_RAND09_ENDW3;
+	bra T6_RAND09_ENDIF7;
+T6_RAND09_ELSE6:
+T6_RAND09_ENDIF7:
+	mov.u32 %v5, %v4;
+	mov.u32 %t11, 12;
+	shr.u32 %t12, %t11, 21;
+	setp.ne.u32 %c4, %t12, %v0;
+	@!%c4 bra T6_RAND09_ELSE8;
+	mov.u32 %t13, 3;
+	xor.b32 %t14, %t13, %r5;
+	add.u32 %t15, %v5, %t14;
+	mov.u32 %v1, %t15;
+	bra T6_RAND09_ENDIF9;
+T6_RAND09_ELSE8:
+	shr.u32 %t16, %r6, 11;
+	and.b32 %t16, %t16, 1;
+	setp.ne.u32 %c5, %t16, 0;
+	@!%c5 bra T6_RAND09_ELSE10;
+	bra T6_RAND09_ENDW3;
+	bra T6_RAND09_ENDIF11;
+T6_RAND09_ELSE10:
+T6_RAND09_ENDIF11:
+	or.b32 %t17, %r5, %v2;
+	shr.u32 %t18, %t17, 26;
+	mov.u32 %v3, %t18;
+T6_RAND09_ENDIF9:
+	bra T6_RAND09_ENDIF5;
+T6_RAND09_ELSE4:
+	mov.u32 %t19, 15;
+	and.b32 %t20, %v1, %t19;
+	mov.u32 %t21, 14;
+	setp.lt.u32 %c6, %t20, %t21;
+	@!%c6 bra T6_RAND09_ELSE12;
+	shr.u32 %t22, %r6, 0;
+	and.b32 %t22, %t22, 1;
+	setp.ne.u32 %c7, %t22, 0;
+	@!%c7 bra T6_RAND09_ELSE14;
+	bra T6_RAND09_CONT2;
+	bra T6_RAND09_ENDIF15;
+T6_RAND09_ELSE14:
+T6_RAND09_ENDIF15:
+	bra T6_RAND09_ENDIF13;
+T6_RAND09_ELSE12:
+T6_RAND09_ENDIF13:
+	shr.u32 %t23, %r6, 0;
+	and.b32 %t23, %t23, 1;
+	setp.ne.u32 %c8, %t23, 0;
+	@!%c8 bra T6_RAND09_ELSE16;
+	mov.u32 %t24, 14;
+	mov.u32 %v3, %t24;
+	mov.u32 %v0, %v2;
+	mov.u32 %v0, %v4;
+	bra T6_RAND09_ENDIF17;
+T6_RAND09_ELSE16:
+	xor.b32 %t25, %r6, %r5;
+	shr.u32 %t26, %t25, 6;
+	mov.u32 %v2, %t26;
+	add.u32 %t27, %r6, %r6;
+	xor.b32 %t28, %v3, %t27;
+	mov.u32 %v1, %t28;
+T6_RAND09_ENDIF17:
+T6_RAND09_ENDIF5:
+T6_RAND09_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND09_HEAD1;
+T6_RAND09_ENDW3:
+	shl.b32 %t30, %v5, 7;
+	shr.u32 %t31, %v5, 25;
+	or.b32 %t29, %t30, %t31;
+	xor.b32 %t32, %v0, %t29;
+	mov.u32 %v0, %t32;
+	mov.u32 %t33, 2654435761;
+	mul.lo.u32 %t34, %v4, %t33;
+	add.u32 %t35, %v1, %t34;
+	mov.u32 %v1, %t35;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND09_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand10(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<27>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<6>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND10_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %g0, 0;
+T6_RAND10_HEAD1:
+	mov.u32 %t0, 0;
+	and.b32 %t1, %t0, %r6;
+	setp.eq.u32 %c0, %t1, %v3;
+	@!%c0 bra T6_RAND10_ENDW3;
+	setp.ge.u32 %c1, %g0, 4;
+	@%c1 bra T6_RAND10_ENDW3;
+	mov.u32 %t2, 4;
+	mov.u32 %t3, 6;
+	and.b32 %t4, %t3, %r6;
+	setp.ne.u32 %c2, %t2, %t4;
+	@!%c2 bra T6_RAND10_ELSE4;
+	mov.u32 %t5, 15;
+	and.b32 %t6, %v3, %t5;
+	mov.u32 %t7, 2;
+	setp.lt.u32 %c3, %t6, %t7;
+	@!%c3 bra T6_RAND10_ELSE6;
+	and.b32 %t8, %v4, %r6;
+	mov.u32 %v3, %t8;
+	sub.u32 %t9, %r6, %v0;
+	mov.u32 %v5, %t9;
+	bra T6_RAND10_ENDIF7;
+T6_RAND10_ELSE6:
+T6_RAND10_ENDIF7:
+	shr.u32 %t10, %v4, 1;
+	and.b32 %t10, %t10, 1;
+	setp.ne.u32 %c4, %t10, 0;
+	not.pred %c5, %c4;
+	@!%c5 bra T6_RAND10_ELSE8;
+	mov.u32 %t11, 1372467230;
+	sub.u32 %t12, %t11, %v1;
+	add.u32 %t13, %v0, %t12;
+	mov.u32 %v2, %t13;
+	bra T6_RAND10_ENDIF9;
+T6_RAND10_ELSE8:
+	shl.b32 %t14, %r5, 8;
+	mov.u32 %t15, 56450067;
+	add.u32 %t16, %r5, %t15;
+	and.b32 %t17, %t14, %t16;
+	mov.u32 %v3, %t17;
+	shr.u32 %t18, %r6, 21;
+	mul.lo.u32 %t19, %t18, %v1;
+	mov.u32 %v5, %t19;
+T6_RAND10_ENDIF9:
+	bra T6_RAND10_ENDIF5;
+T6_RAND10_ELSE4:
+	mov.u32 %v1, %r5;
+T6_RAND10_ENDIF5:
+T6_RAND10_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND10_HEAD1;
+T6_RAND10_ENDW3:
+	mov.u32 %v3, %r5;
+	mov.u32 %v3, %v2;
+	shl.b32 %t21, %v5, 7;
+	shr.u32 %t22, %v5, 25;
+	or.b32 %t20, %t21, %t22;
+	xor.b32 %t23, %v0, %t20;
+	mov.u32 %v0, %t23;
+	mov.u32 %t24, 2654435761;
+	mul.lo.u32 %t25, %v4, %t24;
+	add.u32 %t26, %v1, %t25;
+	mov.u32 %v1, %t26;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND10_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand11(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<21>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<5>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND11_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %g0, 0;
+T6_RAND11_HEAD1:
+	mov.u32 %t0, 15;
+	and.b32 %t1, %v1, %t0;
+	mov.u32 %t2, 8;
+	setp.lt.u32 %c0, %t1, %t2;
+	@!%c0 bra T6_RAND11_ENDW3;
+	setp.ge.u32 %c1, %g0, 5;
+	@%c1 bra T6_RAND11_ENDW3;
+	shl.b32 %t4, %v0, 22;
+	shr.u32 %t5, %v0, 10;
+	or.b32 %t3, %t4, %t5;
+	sub.u32 %t6, %t3, %r5;
+	mov.u32 %v2, %t6;
+	mov.u32 %g1, 0;
+T6_RAND11_HEAD4:
+	setp.ne.u32 %c2, %v2, %v3;
+	@!%c2 bra T6_RAND11_ENDW6;
+	setp.ge.u32 %c3, %g1, 6;
+	@%c3 bra T6_RAND11_ENDW6;
+	mov.u32 %v0, %r5;
+	shr.u32 %t7, %r6, 3;
+	and.b32 %t7, %t7, 1;
+	setp.ne.u32 %c4, %t7, 0;
+	@!%c4 bra T6_RAND11_ELSE7;
+	mov.u32 %v2, %r6;
+	mov.u32 %t8, 3726909776;
+	mov.u32 %v0, %t8;
+	mov.u32 %t9, 5;
+	mov.u32 %v0, %t9;
+	bra T6_RAND11_ENDIF8;
+T6_RAND11_ELSE7:
+	mov.u32 %t10, 8;
+	shr.u32 %t11, %t10, 24;
+	sub.u32 %t12, %t11, %v3;
+	mov.u32 %v1, %t12;
+T6_RAND11_ENDIF8:
+T6_RAND11_CONT5:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND11_HEAD4;
+T6_RAND11_ENDW6:
+T6_RAND11_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND11_HEAD1;
+T6_RAND11_ENDW3:
+	mov.u32 %v1, %v1;
+	mov.u32 %v1, %v4;
+	sub.u32 %t13, %v5, %r6;
+	mov.u32 %v1, %t13;
+	shl.b32 %t15, %v5, 7;
+	shr.u32 %t16, %v5, 25;
+	or.b32 %t14, %t15, %t16;
+	xor.b32 %t17, %v0, %t14;
+	mov.u32 %v0, %t17;
+	mov.u32 %t18, 2654435761;
+	mul.lo.u32 %t19, %v4, %t18;
+	add.u32 %t20, %v1, %t19;
+	mov.u32 %v1, %t20;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND11_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand12(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<24>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<3>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND12_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %v3, %r5;
+	mov.u32 %g0, 0;
+T6_RAND12_HEAD1:
+	mov.u32 %t0, 15;
+	and.b32 %t1, %v4, %t0;
+	mov.u32 %t2, 13;
+	setp.lt.u32 %c0, %t1, %t2;
+	@!%c0 bra T6_RAND12_ENDW3;
+	setp.ge.u32 %c1, %g0, 6;
+	@%c1 bra T6_RAND12_ENDW3;
+	mov.u32 %t3, 421308134;
+	xor.b32 %t4, %v0, %r5;
+	xor.b32 %t5, %t3, %t4;
+	mov.u32 %v3, %t5;
+	mov.u32 %t6, 15;
+	and.b32 %t7, %v3, %t6;
+	mov.u32 %t8, 4;
+	setp.lt.u32 %c2, %t7, %t8;
+	@!%c2 bra T6_RAND12_ELSE4;
+	bra T6_RAND12_CONT2;
+	bra T6_RAND12_ENDIF5;
+T6_RAND12_ELSE4:
+T6_RAND12_ENDIF5:
+T6_RAND12_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND12_HEAD1;
+T6_RAND12_ENDW3:
+	mov.u32 %t9, 9;
+	mov.u32 %v0, %t9;
+	mov.u32 %t10, 11;
+	and.b32 %t11, %t10, %r6;
+	or.b32 %t12, %t11, %r6;
+	mov.u32 %v4, %t12;
+	mov.u32 %t13, 1390585138;
+	mov.u32 %t14, 1827022867;
+	shr.u32 %t15, %t14, 18;
+	or.b32 %t16, %t13, %t15;
+	mov.u32 %v1, %t16;
+	shl.b32 %t18, %v5, 7;
+	shr.u32 %t19, %v5, 25;
+	or.b32 %t17, %t18, %t19;
+	xor.b32 %t20, %v0, %t17;
+	mov.u32 %v0, %t20;
+	mov.u32 %t21, 2654435761;
+	mul.lo.u32 %t22, %v4, %t21;
+	add.u32 %t23, %v1, %t22;
+	mov.u32 %v1, %t23;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND12_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand13(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<28>;
+	.reg .b32 %g<2>;
+	.reg .pred %c<7>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND13_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 3;
+	mov.u32 %v5, %t0;
+	mov.u32 %g0, 0;
+T6_RAND13_HEAD1:
+	shr.u32 %t1, %r6, 2;
+	and.b32 %t1, %t1, 1;
+	setp.ne.u32 %c0, %t1, 0;
+	@!%c0 bra T6_RAND13_ENDW3;
+	setp.ge.u32 %c1, %g0, 2;
+	@%c1 bra T6_RAND13_ENDW3;
+	mov.u32 %v5, %v0;
+T6_RAND13_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND13_HEAD1;
+T6_RAND13_ENDW3:
+	shr.u32 %t2, %v1, 2;
+	and.b32 %t2, %t2, 1;
+	setp.ne.u32 %c2, %t2, 0;
+	@!%c2 bra T6_RAND13_ELSE4;
+	mov.u32 %v2, %r5;
+	mov.u32 %g1, 0;
+T6_RAND13_HEAD6:
+	shr.u32 %t3, %r5, 29;
+	and.b32 %t3, %t3, 1;
+	setp.ne.u32 %c3, %t3, 0;
+	@!%c3 bra T6_RAND13_ENDW8;
+	setp.ge.u32 %c4, %g1, 1;
+	@%c4 bra T6_RAND13_ENDW8;
+	and.b32 %t4, %r6, %r6;
+	shl.b32 %t5, %t4, 1;
+	mov.u32 %v4, %t5;
+	mov.u32 %t6, 3221376591;
+	mov.u32 %v4, %t6;
+	shr.u32 %t7, %r6, 0;
+	and.b32 %t7, %t7, 1;
+	setp.ne.u32 %c5, %t7, 0;
+	@!%c5 bra T6_RAND13_ELSE9;
+	bra T6_RAND13_ENDW8;
+	bra T6_RAND13_ENDIF10;
+T6_RAND13_ELSE9:
+T6_RAND13_ENDIF10:
+T6_RAND13_CONT7:
+	add.u32 %g1, %g1, 1;
+	bra T6_RAND13_HEAD6;
+T6_RAND13_ENDW8:
+	bra T6_RAND13_ENDIF5;
+T6_RAND13_ELSE4:
+	xor.b32 %t8, %v2, %v1;
+	xor.b32 %t9, %r5, %r6;
+	xor.b32 %t10, %t8, %t9;
+	mov.u32 %v2, %t10;
+	shr.u32 %t11, %v4, 19;
+	and.b32 %t11, %t11, 1;
+	setp.ne.u32 %c6, %t11, 0;
+	@!%c6 bra T6_RAND13_ELSE11;
+	shl.b32 %t13, %v1, 28;
+	shr.u32 %t14, %v1, 4;
+	or.b32 %t12, %t13, %t14;
+	mov.u32 %t15, 2286183811;
+	sub.u32 %t16, %t12, %t15;
+	mov.u32 %v0, %t16;
+	mov.u32 %v1, %r6;
+	bra T6_RAND13_ENDIF12;
+T6_RAND13_ELSE11:
+	mov.u32 %v4, %r5;
+	mov.u32 %t17, 5;
+	shl.b32 %t19, %t17, 6;
+	shr.u32 %t20, %t17, 26;
+	or.b32 %t18, %t19, %t20;
+	mov.u32 %v5, %t18;
+T6_RAND13_ENDIF12:
+T6_RAND13_ENDIF5:
+	mov.u32 %v1, %v0;
+	mov.u32 %v4, %v4;
+	shl.b32 %t22, %v5, 7;
+	shr.u32 %t23, %v5, 25;
+	or.b32 %t21, %t22, %t23;
+	xor.b32 %t24, %v0, %t21;
+	mov.u32 %v0, %t24;
+	mov.u32 %t25, 2654435761;
+	mul.lo.u32 %t26, %v4, %t25;
+	add.u32 %t27, %v1, %t26;
+	mov.u32 %v1, %t27;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND13_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand14(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<36>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<8>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND14_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %v2, %r6;
+	shl.b32 %t1, %r6, 13;
+	shr.u32 %t2, %r6, 19;
+	or.b32 %t0, %t1, %t2;
+	xor.b32 %t3, %t0, %r6;
+	mov.u32 %v2, %t3;
+	mov.u32 %g0, 0;
+T6_RAND14_HEAD1:
+	shl.b32 %t5, %r5, 15;
+	shr.u32 %t6, %r5, 17;
+	or.b32 %t4, %t5, %t6;
+	mov.u32 %t7, 3938959473;
+	setp.eq.u32 %c0, %t4, %t7;
+	@!%c0 bra T6_RAND14_ENDW3;
+	setp.ge.u32 %c1, %g0, 1;
+	@%c1 bra T6_RAND14_ENDW3;
+	mov.u32 %t8, 15;
+	and.b32 %t9, %v0, %t8;
+	mov.u32 %t10, 13;
+	setp.lt.u32 %c2, %t9, %t10;
+	@!%c2 bra T6_RAND14_ELSE4;
+	mov.u32 %t11, 3947425556;
+	mov.u32 %v4, %t11;
+	bra T6_RAND14_ENDIF5;
+T6_RAND14_ELSE4:
+	mov.u32 %v4, %v1;
+	shr.u32 %t12, %r6, 2;
+	and.b32 %t12, %t12, 1;
+	setp.ne.u32 %c3, %t12, 0;
+	@!%c3 bra T6_RAND14_ELSE6;
+	bra T6_RAND14_CONT2;
+	bra T6_RAND14_ENDIF7;
+T6_RAND14_ELSE6:
+T6_RAND14_ENDIF7:
+T6_RAND14_ENDIF5:
+	shr.u32 %t13, %v4, 3;
+	and.b32 %t13, %t13, 1;
+	setp.ne.u32 %c4, %t13, 0;
+	not.pred %c5, %c4;
+	@!%c5 bra T6_RAND14_ELSE8;
+	bra T6_RAND14_ENDW3;
+	bra T6_RAND14_ENDIF9;
+T6_RAND14_ELSE8:
+T6_RAND14_ENDIF9:
+	shr.u32 %t14, %r6, 6;
+	sub.u32 %t15, %t14, %r6;
+	mov.u32 %v5, %t15;
+T6_RAND14_CONT2:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND14_HEAD1;
+T6_RAND14_ENDW3:
+	mov.u32 %v4, %r5;
+	mov.u32 %t16, 4178633667;
+	mov.u32 %t17, 9;
+	setp.ne.u32 %c6, %t16, %t17;
+	@!%c6 bra T6_RAND14_ELSE10;
+	mov.u32 %v4, %r6;
+	shr.u32 %t18, %v1, 27;
+	mul.lo.u32 %t19, %r6, %t18;
+	mov.u32 %v0, %t19;
+	shl.b32 %t20, %r6, 9;
+	setp.lt.s32 %c7, %r6, %t20;
+	@!%c7 bra T6_RAND14_ELSE12;
+	and.b32 %t21, %r6, %v2;
+	mov.u32 %t22, 1368868722;
+	mul.lo.u32 %t23, %t21, %t22;
+	mov.u32 %v2, %t23;
+	bra T6_RAND14_ENDIF13;
+T6_RAND14_ELSE12:
+	shl.b32 %t25, %r5, 31;
+	shr.u32 %t26, %r5, 1;
+	or.b32 %t24, %t25, %t26;
+	mov.u32 %v0, %t24;
+T6_RAND14_ENDIF13:
+	bra T6_RAND14_ENDIF11;
+T6_RAND14_ELSE10:
+	sub.u32 %t27, %r6, %r6;
+	and.b32 %t28, %t27, %r6;
+	mov.u32 %v3, %t28;
+T6_RAND14_ENDIF11:
+	shl.b32 %t30, %v5, 7;
+	shr.u32 %t31, %v5, 25;
+	or.b32 %t29, %t30, %t31;
+	xor.b32 %t32, %v0, %t29;
+	mov.u32 %v0, %t32;
+	mov.u32 %t33, 2654435761;
+	mul.lo.u32 %t34, %v4, %t33;
+	add.u32 %t35, %v1, %t34;
+	mov.u32 %v1, %t35;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND14_EXIT:
+	ret;
+}
+
+.visible .entry t6_rand15(
+	.param .u64 p_in,
+	.param .u64 p_out,
+	.param .u32 p_n
+)
+{
+	.reg .pred %p<32>;
+	.reg .b32 %r<96>;
+	.reg .b64 %rd<40>;
+	.reg .b32 %v<6>;
+	.reg .b32 %t<17>;
+	.reg .b32 %g<1>;
+	.reg .pred %c<4>;
+
+	ld.param.u64 %rd1, [p_in];
+	ld.param.u64 %rd2, [p_out];
+	ld.param.u32 %r30, [p_n];
+	cvta.to.global.u64 %rd1, %rd1;
+	cvta.to.global.u64 %rd2, %rd2;
+	mov.u32 %r1, %ctaid.x;
+	mov.u32 %r2, %ntid.x;
+	mov.u32 %r3, %tid.x;
+	mad.lo.u32 %r4, %r1, %r2, %r3;
+	setp.ge.u32 %p1, %r4, %r30;
+	@%p1 bra T6_RAND15_EXIT;
+	mul.wide.u32 %rd3, %r4, 4;
+	add.s64 %rd3, %rd1, %rd3;
+	ld.global.u32 %r5, [%rd3];
+	mov.u32 %r6, %laneid;
+	mov.u32 %v0, %r5;
+	mov.u32 %v1, %r6;
+	xor.b32 %v2, %r5, 0x9E3779B9;
+	mov.u32 %v3, 0;
+	mul.lo.u32 %v4, %r6, 0x01000193;
+	mov.u32 %v5, 0x12345678;
+	mov.u32 %t0, 15;
+	and.b32 %t1, %v3, %t0;
+	mov.u32 %t2, 5;
+	setp.lt.u32 %c0, %t1, %t2;
+	@!%c0 bra T6_RAND15_ELSE1;
+	shl.b32 %t3, %r5, 9;
+	and.b32 %t4, %r5, %v0;
+	and.b32 %t5, %t3, %t4;
+	mov.u32 %v0, %t5;
+	mov.u32 %g0, 0;
+T6_RAND15_HEAD3:
+	setp.lt.s32 %c1, %r5, %v2;
+	@!%c1 bra T6_RAND15_ENDW5;
+	setp.ge.u32 %c2, %g0, 5;
+	@%c2 bra T6_RAND15_ENDW5;
+	shr.u32 %t6, %r6, 0;
+	and.b32 %t6, %t6, 1;
+	setp.ne.u32 %c3, %t6, 0;
+	@!%c3 bra T6_RAND15_ELSE6;
+	bra T6_RAND15_ENDW5;
+	bra T6_RAND15_ENDIF7;
+T6_RAND15_ELSE6:
+T6_RAND15_ENDIF7:
+	shl.b32 %t7, %v0, 7;
+	mov.u32 %v2, %t7;
+T6_RAND15_CONT4:
+	add.u32 %g0, %g0, 1;
+	bra T6_RAND15_HEAD3;
+T6_RAND15_ENDW5:
+	bra T6_RAND15_ENDIF2;
+T6_RAND15_ELSE1:
+T6_RAND15_ENDIF2:
+	shl.b32 %t8, %v2, 9;
+	shr.u32 %t9, %t8, 28;
+	mov.u32 %v0, %t9;
+	mov.u32 %v5, %r6;
+	shl.b32 %t11, %v5, 7;
+	shr.u32 %t12, %v5, 25;
+	or.b32 %t10, %t11, %t12;
+	xor.b32 %t13, %v0, %t10;
+	mov.u32 %v0, %t13;
+	mov.u32 %t14, 2654435761;
+	mul.lo.u32 %t15, %v4, %t14;
+	add.u32 %t16, %v1, %t15;
+	mov.u32 %v1, %t16;
+	xor.b32 %r7, %v0, %v1;
+	xor.b32 %r7, %r7, %v2;
+	xor.b32 %r7, %r7, %v3;
+	xor.b32 %r7, %r7, %v4;
+	xor.b32 %r7, %r7, %v5;
+	and.b32 %r7, %r7, 1;
+	setp.ne.u32 %p2, %r7, 0;
+	bar.warp.sync 0xffffffff;
+	vote.sync.ballot.b32 %r8, %p2, 0xffffffff;
+	mov.u32 %r9, 49374;
+	mul.wide.u32 %rd4, %r4, 32;
+	add.s64 %rd4, %rd2, %rd4;
+	st.global.v4.u32 [%rd4], {%v0, %v1, %v2, %v3};
+	st.global.v4.u32 [%rd4+16], {%r8, %v4, %v5, %r9};
+T6_RAND15_EXIT:
+	ret;
+}

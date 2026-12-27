@@ -1,0 +1,16 @@
+{
+  "id": "m18",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "barrier machine without waiting: an arrived thread starts phase 2 before the release",
+  "old": "    (cond (ltb g0 c.bar.1) (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t)))) c)\n    (c_arrive n t c)",
+  "new": "    (with2 c (exec_next t (view2 c) (op_at (p2 t) (c.pc2 t))))\n    (c_arrive n t c)",
+  "mutated_sha256": "b02252379ffe37f0cc1fc7d51d6ea3372a40b481965ba82a515d44cf9a157368",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m18/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m18/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.95,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:1203:50: TypeMismatch: in `j_act`: as printed, the two types differ only where one has `c_act n p2 g0 t c none` (expected), right after `J n p1 p2 m0 r0 g0 (`",
+  "verdict": "REJECTED"
+}

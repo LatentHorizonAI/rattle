@@ -1,0 +1,26 @@
+{
+ "id": "m17a",
+ "builder_mutant": "m17",
+ "export": "gpu_mm_simt_demo",
+ "what": "gpu_mm_simt_demo repeats loop step 6 as its last step; Lib.antt chains the step contracts as before and asks grind for the one remaining equation demo_iter lane V 6 = demo_iter lane V 7, which is false exactly when lane & 7 = 7",
+ "simt.rt": [
+  {
+   "old": "    let s8 = demo_step_impl(lane, s7, 7);\n",
+   "new": "    let s8 = demo_step_impl(lane, s7, 6);\n"
+  }
+ ],
+ "Lib.antt": [
+  {
+   "old": "from std.Path use sym, ap, ◌∙◌\n",
+   "new": "from std.Path use sym, ap, ◌∙◌, ◌≡◌\nfrom Prim.Native.Nat use ℕ\nfrom native.Bits use bit_and-le_right\n"
+  },
+  {
+   "old": "pub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_demo-returns-clause-exact known =\n  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 7)\n",
+   "new": "-- adapted proof (mutant m17a): the body's 8th step runs with counter 6, the model's with 7, so\n-- the chain needs step 6 to equal step 7 on the value after seven steps; grind is asked for\n-- it, with the bound (lane & 7) <= 7\nlast_step_attempt : (lane V : ℕ) → demo_iter lane V 6 ≡ demo_iter lane V 7\nlast_step_attempt lane V = grind (bit_and-le_right lane 7)\n\npub gpu_mm_simt_demo-returns-clause-exact {𝓁} : gpu_mm_simt_demo-returns-clause-exact-goal {𝓁}\ngpu_mm_simt_demo-returns-clause-exact known =\n  known.demo_step_impl-s8.ensures.exact ∙ ap (λ v. demo_iter known.args.lane v 6)\n"
+  },
+  {
+   "old": "   known.demo_init_impl-s0.ensures.exact)))))))\n  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)\n",
+   "new": "   known.demo_init_impl-s0.ensures.exact)))))))\n  ∙ last_step_attempt known.args.lane _\n  ∙ sym (demo_exec_unrolled known.args.lane known.args.x known.ranges.lane known.ranges.x)\n"
+  }
+ ]
+}

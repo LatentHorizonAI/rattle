@@ -1,0 +1,137 @@
+this verdict is conditional: the program's MIR keeps `main`'s contract if these axioms hold
+
+proved C-ABI exports (unconditional safe Rattle bodies; foreign caller must uphold C ABI & pointer/slice validity)
+
+export gpu_mm_atomics::gpu_mm_atomics_add, as symbol `gpu_mm_atomics_add`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_add(old: u32, v: u32) -> u32
+        ensures exact { result ≡ add_new old v }
+        ensures model { result ≡ atom_new (aadd v) old }
+    {
+        let wide: u64 = (old as u64) + (v as u64);
+        (wide % 4294967296) as u32
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_min, as symbol `gpu_mm_atomics_min`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_min(old: u32, v: u32) -> u32
+        ensures exact { result ≡ min_new old v }
+        ensures model { result ≡ atom_new (amin v) old }
+    {
+        if v < old { v } else { old }
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_max, as symbol `gpu_mm_atomics_max`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_max(old: u32, v: u32) -> u32
+        ensures exact { result ≡ max_new old v }
+        ensures model { result ≡ atom_new (amax v) old }
+    {
+        if old < v { v } else { old }
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_exch, as symbol `gpu_mm_atomics_exch`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_exch(old: u32, v: u32) -> u32
+        ensures exact { result ≡ exch_new old v }
+        ensures model { result ≡ atom_new (aexch v) old }
+    {
+        v
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_cas, as symbol `gpu_mm_atomics_cas`
+    // Its type is `fn(u32, u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_cas(old: u32, cmp: u32, val: u32) -> u32
+        ensures exact { result ≡ cas_new old cmp val }
+        ensures model { result ≡ atom_new (acas cmp val) old }
+    {
+        if old == cmp { val } else { old }
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_inc, as symbol `gpu_mm_atomics_inc`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_inc(old: u32, b: u32) -> u32
+        ensures exact { result ≡ inc_new old b }
+        ensures model { result ≡ atom_new (ainc b) old }
+    {
+        if old >= b { 0 } else { old + 1 }
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_dec, as symbol `gpu_mm_atomics_dec`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_dec(old: u32, b: u32) -> u32
+        ensures exact { result ≡ dec_new old b }
+        ensures model { result ≡ atom_new (adec b) old }
+    {
+        if old == 0 { b } else if old > b { b } else { old - 1 }
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_and, as symbol `gpu_mm_atomics_and`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_and(old: u32, v: u32) -> u32
+        ensures exact { result ≡ and_new old v }
+        ensures model { result ≡ atom_new (aand v) old }
+    {
+        old & v
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_or, as symbol `gpu_mm_atomics_or`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_or(old: u32, v: u32) -> u32
+        ensures exact { result ≡ or_new old v }
+        ensures model { result ≡ atom_new (aor v) old }
+    {
+        old | v
+    }
+
+export gpu_mm_atomics::gpu_mm_atomics_xor, as symbol `gpu_mm_atomics_xor`
+    // Its type is `fn(u32, u32) -> u32`.
+    // A clause can assume more than it reads. See "With foreign code" in docs/THREAT_MODEL.md.
+    #[unsafe(no_mangle)]
+    #[inline(never)]
+    #[total]
+    pub extern "C" fn gpu_mm_atomics_xor(old: u32, v: u32) -> u32
+        ensures exact { result ≡ xor_new old v }
+        ensures model { result ≡ atom_new (axor v) old }
+    {
+        old ^ v
+    }
+
+Each also says that what it gives is valid at its type, and that it doesn't exit unless it is unconfined.
+No theorem covers the executable. It also trusts the backend, the link, libc and all other code in the image.

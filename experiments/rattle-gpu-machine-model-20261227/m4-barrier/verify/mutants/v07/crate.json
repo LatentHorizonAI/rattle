@@ -1,0 +1,1 @@
+{"crate": "gpu_mm_barrier", "source": "barrier.rt", "specs": {"Lib.antt": "SpecLib.antt", "GpuBarrier.antt": "GpuBarrier.antt"}, "proofs": {"Lib.antt": "Lib.antt"}}

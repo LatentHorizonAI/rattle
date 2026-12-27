@@ -1,0 +1,96 @@
+noCycB n m1 m2 = allb n (λ a. allb n (λ b. not (mget m1 a b && mget m2 b a)))
+
+abbrev pub fscB : ℕ → List Ev → Mat → Mat → Bool
+fscB n es ca sm = allb n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b)))
+
+abbrev pub judgeCA : ℕ → List Ev → Mat → Mat → Mat → Mat → Mat → Mat → Bool
+judgeCA n es scpl rfm cm frm sm ca = irrB n (clo n 4 scpl) && (noCycB n ca frm && (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm)))
+
+-- the checker: 4 squarings cover paths of length <= 16 (every test has at most 10 events);
+-- closedM below certifies, per candidate, that the closures reached their fixed point
+abbrev pub checkM : ℕ → List Ev → Mat → Mat → Mat → Mat → Mat → Mat → Bool
+checkM n es scpl rfm cm frm sm bm = judgeCA n es scpl rfm cm frm sm (causOf n rfm (clo n 4 bm))
+
+abbrev pub closedM : ℕ → Mat → Mat → Bool
+closedM n scpl bm = closedB n scpl (clo n 4 scpl) && closedB n bm (clo n 4 bm)
+
+pub ca-caus : (n : ℕ) (rfm bm : Mat) (a b : ℕ) → mget (causOf n rfm (clo n 4 bm)) a b ≡ true → CausM rfm bm a b
+ca-caus n rfm bm a b h = elim (or-e (mget (clo n 4 bm) a b) (anyb n (λ z. mget rfm a z && mget (clo n 4 bm) z b)) (tab-e n (λ x y. mget (clo n 4 bm) x y || anyb n (λ z. mget rfm x z && mget (clo n 4 bm) z y)) a b h).2) [ inl e1 ↦ inl (clo-sound n 4 bm a b e1) | inr e2 ↦ inr (ca-mid (anyb-e n (λ z. mget rfm a z && mget (clo n 4 bm) z b) e2)) ]
+  where
+    ca-mid : (z : ℕ) × (z < n) × ((mget rfm a z && mget (clo n 4 bm) z b) ≡ true) → (z : ℕ) × (mget rfm a z ≡ true) × TC (mget bm) z b
+    ca-mid w = (w.0, and-l (mget rfm a w.0) (mget (clo n 4 bm) w.0 b) w.2, clo-sound n 4 bm w.0 b (and-r (mget rfm a w.0) (mget (clo n 4 bm) w.0 b) w.2))
+
+pub caus-rng : (n : ℕ) (rfm bm : Mat) → ((x y : ℕ) → mget rfm x y ≡ true → (x < n) × (y < n)) → ((x y : ℕ) → mget bm x y ≡ true → (x < n) × (y < n)) → (a b : ℕ) → CausM rfm bm a b → (a < n) × (b < n)
+caus-rng n rfm bm rr rb a b (inl p) = tc-range rb p
+caus-rng n rfm bm rr rb a b (inr w) = ((rr a w.0 w.1).0, (tc-range rb w.2).1)
+
+pub caus-ca : (n : ℕ) (rfm bm : Mat) → ((x y : ℕ) → mget rfm x y ≡ true → (x < n) × (y < n)) → ((x y : ℕ) → mget bm x y ≡ true → (x < n) × (y < n)) → closedB n bm (clo n 4 bm) ≡ true → (a b : ℕ) → CausM rfm bm a b → mget (causOf n rfm (clo n 4 bm)) a b ≡ true
+caus-ca n rfm bm rr rb hc a b (inl p) = tab-i n (λ x y. mget (clo n 4 bm) x y || anyb n (λ z. mget rfm x z && mget (clo n 4 bm) z y)) a b (tc-range rb p).0 (tc-range rb p).1 (or-il (mget (clo n 4 bm) a b) (anyb n (λ z. mget rfm a z && mget (clo n 4 bm) z b)) (clo-complete n bm (clo n 4 bm) rb hc p))
+caus-ca n rfm bm rr rb hc a b (inr w) = tab-i n (λ x y. mget (clo n 4 bm) x y || anyb n (λ z. mget rfm x z && mget (clo n 4 bm) z y)) a b (rr a w.0 w.1).0 (tc-range rb w.2).1 (or-ir (mget (clo n 4 bm) a b) (anyb n (λ z. mget rfm a z && mget (clo n 4 bm) z b)) (anyb-i n (λ z. mget rfm a z && mget (clo n 4 bm) z b) w.0 (rr a w.0 w.1).1 (and-i (mget rfm a w.0) (mget (clo n 4 bm) w.0 b) w.1 (clo-complete n bm (clo n 4 bm) rb hc w.2))))
+
+-- axioms => checker (no side condition)
+pub checkM-complete : (n : ℕ) (es : List Ev) (scpl rfm cm frm sm bm : Mat) → AxiomsM es scpl rfm cm frm sm bm → checkM n es scpl rfm cm frm sm bm ≡ true
+checkM-complete n es scpl rfm cm frm sm bm ax = and-i (irrB n (clo n 4 scpl)) (noCycB n ca frm && (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm))) k0 (and-i (noCycB n ca frm) (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm)) k1 (and-i (noCycB n ca rfm) (noCycB n ca cm && fscB n es ca sm) k2 (and-i (noCycB n ca cm) (fscB n es ca sm) k3 k4)))
+  where
+    ca : Mat
+    ca = causOf n rfm (clo n 4 bm)
+    k0 : irrB n (clo n 4 scpl) ≡ true
+    k0 = allb-i n (λ a. not (mget (clo n 4 scpl) a a)) (λ a l. not-i (mget (clo n 4 scpl) a a) (λ e. ax.0 a (clo-sound n 4 scpl a a e)))
+    nc : (m2 : Mat) → ((a b : ℕ) → CausM rfm bm a b → mget m2 b a ≡ true → ⊥) → noCycB n ca m2 ≡ true
+    nc m2 hx = allb-i n (λ a. allb n (λ b. not (mget ca a b && mget m2 b a))) (λ a la. allb-i n (λ b. not (mget ca a b && mget m2 b a)) (λ b lb. not-i (mget ca a b && mget m2 b a) (λ e. hx a b (ca-caus n rfm bm a b (and-l (mget ca a b) (mget m2 b a) e)) (and-r (mget ca a b) (mget m2 b a) e))))
+    k1 : noCycB n ca frm ≡ true
+    k1 = nc frm ax.1
+    k2 : noCycB n ca rfm ≡ true
+    k2 = nc rfm ax.2
+    k3 : noCycB n ca cm ≡ true
+    k3 = nc cm ax.3
+    k4 : fscB n es ca sm ≡ true
+    k4 = allb-i n (λ a. allb n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b))) (λ a la. allb-i n (λ b. impB (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b)) (λ b lb. imp-i (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b) (λ e. ax.4 a b (and-l (isFsc es a) (isFsc es b && mget ca a b) e) (and-l (isFsc es b) (mget ca a b) (and-r (isFsc es a) (isFsc es b && mget ca a b) e)) (ca-caus n rfm bm a b (and-r (isFsc es b) (mget ca a b) (and-r (isFsc es a) (isFsc es b && mget ca a b) e))))))
+
+-- checker and closure certificate => axioms
+pub checkM-sound : (n : ℕ) (es : List Ev) (scpl rfm cm frm sm bm : Mat) → ((x y : ℕ) → mget scpl x y ≡ true → (x < n) × (y < n)) → ((x y : ℕ) → mget rfm x y ≡ true → (x < n) × (y < n)) → ((x y : ℕ) → mget bm x y ≡ true → (x < n) × (y < n)) → closedM n scpl bm ≡ true → checkM n es scpl rfm cm frm sm bm ≡ true → AxiomsM es scpl rfm cm frm sm bm
+checkM-sound n es scpl rfm cm frm sm bm rs rr rb hc hk = (ax0, nc frm k1, nc rfm k2, nc cm k3, ax4)
+  where
+    ca : Mat
+    ca = causOf n rfm (clo n 4 bm)
+    hcb : closedB n bm (clo n 4 bm) ≡ true
+    hcb = and-r (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc
+    k0 : irrB n (clo n 4 scpl) ≡ true
+    k0 = and-l (irrB n (clo n 4 scpl)) (noCycB n ca frm && (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm))) hk
+    kr1 : (noCycB n ca frm && (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm))) ≡ true
+    kr1 = and-r (irrB n (clo n 4 scpl)) (noCycB n ca frm && (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm))) hk
+    k1 : noCycB n ca frm ≡ true
+    k1 = and-l (noCycB n ca frm) (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm)) kr1
+    kr2 : (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm)) ≡ true
+    kr2 = and-r (noCycB n ca frm) (noCycB n ca rfm && (noCycB n ca cm && fscB n es ca sm)) kr1
+    k2 : noCycB n ca rfm ≡ true
+    k2 = and-l (noCycB n ca rfm) (noCycB n ca cm && fscB n es ca sm) kr2
+    kr3 : (noCycB n ca cm && fscB n es ca sm) ≡ true
+    kr3 = and-r (noCycB n ca rfm) (noCycB n ca cm && fscB n es ca sm) kr2
+    k3 : noCycB n ca cm ≡ true
+    k3 = and-l (noCycB n ca cm) (fscB n es ca sm) kr3
+    k4 : fscB n es ca sm ≡ true
+    k4 = and-r (noCycB n ca cm) (fscB n es ca sm) kr3
+    ax0 : AxScPerLoc scpl
+    ax0 a p = not-e (mget (clo n 4 scpl) a a) (allb-e n (λ z. not (mget (clo n 4 scpl) z z)) k0 a (tc-range rs p).0) (clo-complete n scpl (clo n 4 scpl) rs (and-l (closedB n scpl (clo n 4 scpl)) (closedB n bm (clo n 4 bm)) hc) p)
+    nc : (m2 : Mat) → noCycB n ca m2 ≡ true → (a b : ℕ) → CausM rfm bm a b → mget m2 b a ≡ true → ⊥
+    nc m2 hk2 a b cz e = not-e (mget ca a b && mget m2 b a) (allb-e n (λ y. not (mget ca a y && mget m2 y a)) (allb-e n (λ x. allb n (λ y. not (mget ca x y && mget m2 y x))) hk2 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (mget ca a b) (mget m2 b a) (caus-ca n rfm bm rr rb hcb a b cz) e)
+    ax4 : AxFenceSc es rfm bm sm
+    ax4 a b fa fb cz = imp-e (isFsc es a && (isFsc es b && mget ca a b)) (mget sm a b) (allb-e n (λ y. impB (isFsc es a && (isFsc es y && mget ca a y)) (mget sm a y)) (allb-e n (λ x. allb n (λ y. impB (isFsc es x && (isFsc es y && mget ca x y)) (mget sm x y))) k4 a (caus-rng n rfm bm rr rb a b cz).0) b (caus-rng n rfm bm rr rb a b cz).1) (and-i (isFsc es a) (isFsc es b && mget ca a b) fa (and-i (isFsc es b) (mget ca a b) fb (caus-ca n rfm bm rr rb hcb a b cz)))
+
+abbrev pub judgeC : List Ev → List (ℕ × ℕ) → Bool
+judgeC es c = checkM (nE es) es (scplM es c) (rfM es c) (coM es c) (frM es c) (sM es c) (baseM es c)
+
+abbrev pub closedC : List Ev → List (ℕ × ℕ) → Bool
+closedC es c = closedM (nE es) (scplM es c) (baseM es c)
+
+pub judgeC-complete : (es : List Ev) (c : List (ℕ × ℕ)) → Consistent es c → judgeC es c ≡ true
+judgeC-complete es c ax = checkM-complete (nE es) es (scplM es c) (rfM es c) (coM es c) (frM es c) (sM es c) (baseM es c) ax
+
+pub judgeC-sound : (es : List Ev) (c : List (ℕ × ℕ)) → closedC es c ≡ true → judgeC es c ≡ true → Consistent es c
+judgeC-sound es c hc hk = checkM-sound (nE es) es (scplM es c) (rfM es c) (coM es c) (frM es c) (sM es c) (baseM es c) (tab-rng (nE es) (λ a b. mget (polocM es) a b || (mget (rfM es c) a b || (mget (coM es c) a b || mget (frM es c) a b)))) (tab-rng (nE es) (rfF es c)) (tab-rng (nE es) (λ a b. mget (poM es) a b || mget (swM es c) a b)) hc hk
+
+------------------------------------------------------------------------------------------------
+-- 5. Candidate executions, their enumeration, outcomes and verdicts
+------------------------------------------------------------------------------------------------
+

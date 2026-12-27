@@ -1,0 +1,11 @@
+{
+ "id": "m04",
+ "target": "issue_busy",
+ "what": "off-by-one lane bound l < 33 (lane 32 is not a hardware lane and is not counted by issue); the proof passes the bound on through omega",
+ "edits": [
+  [
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 32 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l hl hp)",
+   "pub issue_busy : (p : ℕ → Bool) (l : ℕ) → l < 33 → p l ≡ true → issue p ≡ 1\nissue_busy p l hl hp = ap (λ b. cond b 1 0) (any_below_of_lane p l (omega hl) hp)"
+  ]
+ ]
+}

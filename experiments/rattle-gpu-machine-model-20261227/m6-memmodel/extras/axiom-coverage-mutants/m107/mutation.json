@@ -1,0 +1,14 @@
+{
+ "id": "m107",
+ "module": "ScplSubsumed",
+ "theorem": "rw-kind",
+ "original_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindW k ≡ true → ⊥",
+ "mutated_statement": "pub rw-kind : (k : Kind) → kindR k ≡ true → kindR k ≡ true → ⊥",
+ "edit": {
+  "old": "kindW k ≡ true → ⊥",
+  "new": "kindR k ≡ true → ⊥"
+ },
+ "why_wrong": "kR is a read",
+ "file": "m107/mutant.antt",
+ "check_module": "M107"
+}

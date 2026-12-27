@@ -1,0 +1,14 @@
+{
+ "id": "m159",
+ "module": "ScplSubsumed",
+ "theorem": "tc-inv",
+ "original_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J a b",
+ "mutated_statement": "pub tc-inv : (r : ℕ → ℕ → Bool) (J : ℕ → ℕ → Type 0) → ((x y : ℕ) → r x y ≡ true → J x y) → ((x y z : ℕ) → J x y → J y z → J x z) → {a b : ℕ} → TC r a b → J b a",
+ "edit": {
+  "old": "→ J a b",
+  "new": "→ J b a"
+ },
+ "why_wrong": "J = r, a non-symmetric step",
+ "file": "m159/mutant.antt",
+ "check_module": "M159"
+}

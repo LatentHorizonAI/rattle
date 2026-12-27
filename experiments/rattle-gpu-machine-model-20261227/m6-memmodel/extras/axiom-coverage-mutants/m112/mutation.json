@@ -1,0 +1,14 @@
+{
+ "id": "m112",
+ "module": "ScplSubsumed",
+ "theorem": "bool-false",
+ "original_statement": "pub bool-false : (b : Bool) → (b ≡ true → ⊥) → b ≡ false",
+ "mutated_statement": "pub bool-false : (b : Bool) → (b ≡ false → ⊥) → b ≡ false",
+ "edit": {
+  "old": "(b ≡ true → ⊥)",
+  "new": "(b ≡ false → ⊥)"
+ },
+ "why_wrong": "b = true",
+ "file": "m112/mutant.antt",
+ "check_module": "M112"
+}

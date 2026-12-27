@@ -1,0 +1,69 @@
+[theorem] rc=1 elapsed=7.053s
+
+error: `demo_body_impl` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m14/simt.rt:82:1
+   |
+82 | fn demo_body_impl(r1: u32, k: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { r1 : ℕ; k : ℕ; }
+      ranges : { r1 : args.r1 < (2 ^ 32); k : args.k < (2 ^ 32); }
+      if-r1-eq1 : { is : bit_and args.r1 1 ≡ 1; }
+      -- no longer known: if-r1-eq1
+      if-r1-eq1 : { is : ¬ (bit_and args.r1 1 ≡ 1); }
+      -- no longer known: if-r1-eq1
+      if-r1-eq1 : { value : ℕ; branch :
+      | inl way
+        if-r1-eq1 : { is : bit_and args.r1 1 ≡ 1; }
+        value-is : if-r1-eq1.value ≡ (((args.r1 * 3) % 4294967296) + 2) % 4294967296
+      | inr way
+        if-r1-eq1 : { is : ¬ (bit_and args.r1 1 ≡ 1); }
+        value-is : if-r1-eq1.value ≡ ((args.r1 + 4294967296) - args.k) % 4294967296
+      }
+      ranges-if-r1-eq1 : { value : if-r1-eq1.value < (2 ^ 32); }
+    goal returns-clause-exact, line 89 : ⟦result ≡ demo_body_r1 r1 k⟧ where r1 = args.r1, k = args.k, result = if-r1-eq1.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_simt.crate.needs use demo_body_impl-returns-clause-exact-goal
+      pub demo_body_impl-returns-clause-exact {𝓁} : demo_body_impl-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      demo_body_impl-returns-clause-exact known = grind_qf
+
+found 1 error
+
+
+
+error: `demo_body_impl` has goals that its tactic doesn't prove
+  --> /mnt/geth-vol1/cc-gpu-machine-model-20261227/m3-simt/mutants/m14/simt.rt:82:1
+   |
+82 | fn demo_body_impl(r1: u32, k: u32) -> u32
+   | ^
+      this-call : ThisCall
+      args : { r1 : ℕ; k : ℕ; }
+      ranges : { r1 : args.r1 < (2 ^ 32); k : args.k < (2 ^ 32); }
+      if-r1-eq1 : { is : bit_and args.r1 1 ≡ 1; }
+      -- no longer known: if-r1-eq1
+      if-r1-eq1 : { is : ¬ (bit_and args.r1 1 ≡ 1); }
+      -- no longer known: if-r1-eq1
+      if-r1-eq1 : { value : ℕ; branch :
+      | inl way
+        if-r1-eq1 : { is : bit_and args.r1 1 ≡ 1; }
+        value-is : if-r1-eq1.value ≡ (((args.r1 * 3) % 4294967296) + 2) % 4294967296
+      | inr way
+        if-r1-eq1 : { is : ¬ (bit_and args.r1 1 ≡ 1); }
+        value-is : if-r1-eq1.value ≡ ((args.r1 + 4294967296) - args.k) % 4294967296
+      }
+      ranges-if-r1-eq1 : { value : if-r1-eq1.value < (2 ^ 32); }
+    goal returns-clause-exact, line 89 : ⟦result ≡ demo_body_r1 r1 k⟧ where r1 = args.r1, k = args.k, result = if-r1-eq1.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.gpu_mm_simt.crate.needs use demo_body_impl-returns-clause-exact-goal
+      pub demo_body_impl-returns-clause-exact {𝓁} : demo_body_impl-returns-clause-exact-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      demo_body_impl-returns-clause-exact known = grind_qf
+
+found 1 error

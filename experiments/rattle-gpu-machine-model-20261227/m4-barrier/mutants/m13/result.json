@@ -1,0 +1,16 @@
+{
+  "id": "m13",
+  "kind": "code",
+  "file": "barrier.rt",
+  "breaks": "gpu_mm_barrier_valid_count accepts multiples of 16",
+  "old": "if b % 32 != 0 { return 0; }",
+  "new": "if b % 16 != 0 { return 0; }",
+  "mutated_sha256": "191c981f388128017189513b1f41049a947b4f590046538e1d3893c7e1aecdfc",
+  "original_sha256": "54a4532d06b7516dd880c497954c18d643df0ade4f5f1a03b6db3315bf14a54a",
+  "command": "python3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/build_crate.py /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m13 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m13/run_a3 --upto theorem",
+  "exit_code": 1,
+  "elapsed_s": 8.08,
+  "attempts": 1,
+  "first_error_line": "error: `gpu_mm_barrier_valid_count` has goals that its tactic doesn't prove",
+  "verdict": "REJECTED"
+}

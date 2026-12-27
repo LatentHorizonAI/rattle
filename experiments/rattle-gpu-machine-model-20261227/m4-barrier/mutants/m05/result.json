@@ -1,0 +1,16 @@
+{
+  "id": "m05",
+  "kind": "theory",
+  "file": "GpuBarrier.antt",
+  "breaks": "off-by-one participant bound: thread n also runs (step tests t < n + 1)",
+  "old": "step n prog t \u03c3 = cond (ltb t n) (exec_next t \u03c3 (op_at (prog t) (\u03c3.pc t))) \u03c3",
+  "new": "step n prog t \u03c3 = cond (ltb t (suc n)) (exec_next t \u03c3 (op_at (prog t) (\u03c3.pc t))) \u03c3",
+  "mutated_sha256": "f10a842e2c88a7071b1a88d70cdc32e1076562e2dd08a2a84175b703167e9c02",
+  "original_sha256": "d2f05d97a65eceeea12fce9858918748730fedb20371f15f89164600e28e8d1b",
+  "command": "/mnt/geth-vol1/cc-gpu-machine-model-20261227/tools/antt_check.sh /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m05/antt_r3 /mnt/geth-vol1/cc-gpu-machine-model-20261227/m4-barrier/mutants/m05/GpuBarrier.antt",
+  "exit_code": 1,
+  "elapsed_s": 6.25,
+  "attempts": 1,
+  "first_error_line": "src/Lib.antt:677:36: TypeMismatch: in `inv_step`: computed as far as they go, the two types differ only where one has `suc n` (expected) and the other has `n` (found), in 5 places",
+  "verdict": "REJECTED"
+}

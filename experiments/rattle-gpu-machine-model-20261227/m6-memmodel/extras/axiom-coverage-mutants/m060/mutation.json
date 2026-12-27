@@ -1,0 +1,14 @@
+{
+ "id": "m060",
+ "module": "AxiomCoverage",
+ "theorem": "rfsc-candidates",
+ "original_statement": "pub rfsc-candidates : nWF tRfsc ≡ 8",
+ "mutated_statement": "pub rfsc-candidates : nWF tRfsc ≡ 4",
+ "edit": {
+  "old": "nWF tRfsc ≡ 8",
+  "new": "nWF tRfsc ≡ 4"
+ },
+ "why_wrong": "wrong count",
+ "file": "m060/mutant.antt",
+ "check_module": "M060"
+}
