@@ -1,0 +1,30 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> overlap-tiles/Geometry.antt:19:33
+   |
+19 | vector_index tile group tid k = grind_qf
+   |                                 ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `index tile group tid k ≡ 4 * vector tile group tid + k`, at `tile` = `1`, `group` = `2049`, `tid` = `2050`, `k` = `2051`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> overlap-tiles/Geometry.antt:30:6
+   |
+30 |     (grind_qf (h1,h2,h3,h4,h5,h6,eq),grind_qf (h1,h2,h3,h4,h5,h6,eq),
+   |      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `t1 ≡ t2`, at `t1` = `1`, `t2` = `0`, `g2` = `2`, `g1` = `0`, `l1` = `0`, `l2` = `0`, `k1` = `0`, `k2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> overlap-tiles/Geometry.antt:30:38
+   |
+30 |     (grind_qf (h1,h2,h3,h4,h5,h6,eq),grind_qf (h1,h2,h3,h4,h5,h6,eq),
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `g1 ≡ g2`, at `g1` = `2`, `g2` = `0`, `t2` = `1`, `t1` = `0`, `l1` = `0`, `l2` = `0`, `k1` = `0`, `k2` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> overlap-tiles/Geometry.antt:39:5
+   |
+39 |     grind_qf (div-add-mod' i 4096,div-add-mod' (i % 4096) 1024,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `index (decode i).0 (decode i).1 (decode i).2 (decode i).3 ≡ i`, at `i % 4096 % 1024 / 4` = `0`, `i % 4096 % 1024 % 4` = `0`
+      `i % 4096 / 1024` = `0`, `i % 4096 % 1024` = `0`, `i / 4096` = `1`, `i % 4096` = `0`, `i` = `4096`
+
+found 4 errors
