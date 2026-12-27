@@ -1,0 +1,30 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> partial-vector/Geometry.antt:65:38
+   |
+65 | full_vector_safe n v k full hk = (hk,grind_qf (full,hk))
+   |                                      ^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `4 * v + k < n`, at `n` = `1`, `k` = `1`, `v` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> partial-vector/Geometry.antt:68:42
+   |
+68 | tail_not_vector n v lo hi full = absurd (grind_qf (hi,full))
+   |                                          ^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `1`, `v` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> partial-vector/Geometry.antt:85:39
+   |
+85 | no_extra_vector n v hv full = absurd (grind_qf (hv,full,(vector_prefix_partition n).0,(vector_prefix_partition n).1))
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `1`, `n % 4` = `1`, `v` = `0`, `n / 4` = `0`
+
+error: expected type `4 * v + 3 < n`, but this has type `FullVector n v`
+   --> partial-vector/Geometry.antt:108:80
+    |
+108 |     grind_qf (scalar_address_safe base B n stride row (4 * v + 3) extent hb hs hv he)
+    |                                                                                ^^
+      computed as far as they go, the two types are `suc (4 * v + 3) ≤ n` (expected) and `suc (4 * v) ≤ n` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+found 4 errors
