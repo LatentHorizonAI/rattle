@@ -1,0 +1,68 @@
+error: `main` has goals that its tactic doesn't prove
+  --> bad-align-guard/sass_fields.rt:67:1
+   |
+67 | fn main()->u8{
+   | ^
+      this-call : ThisCall
+      lock_limit : main-lock_limit ≤ this-call.lock_limit
+      getchar-mode : { result : ℕ; range : getchar-mode.result < (2 ^ 32); }
+      read32-a : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-a.result; }; range : read32-a.result < (2 ^ 64); }
+      read32-b : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-b.result; }; range : read32-b.result < (2 ^ 64); }
+      read32-c : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-c.result; }; range : read32-c.result < (2 ^ 64); }
+      read32-d : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-d.result; }; range : read32-d.result < (2 ^ 64); }
+      read32-e : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-e.result; }; range : read32-e.result < (2 ^ 64); }
+      read32-f : { result : ℕ; ensures : { value : ⟦result ≤ 4294967296⟧ where result = read32-f.result; }; range : read32-f.result < (2 ^ 64); }
+      if-a-ge4294967296 : { is : read32-a.result < 4294967296; }
+      if-b-ge4294967296 : { is : read32-b.result < 4294967296; }
+      if-c-ge4294967296 : { is : read32-c.result < 4294967296; }
+      if-d-ge4294967296 : { is : read32-d.result < 4294967296; }
+      if-e-ge4294967296 : { is : read32-e.result < 4294967296; }
+      if-f-ge4294967296 : { is : read32-f.result < 4294967296; }
+      getchar : { result : ℕ; range : getchar.result < (2 ^ 32); }
+      if-getchar-lt256 : { is : 256 ≤ getchar.result; }
+      if-mode-eq0 : { is : getchar-mode.result ≡ 0; }
+      if-d-ge512 : { is : read32-d.result < 512; }
+      if-e-ge8388608 : { is : read32-e.result < 8388608; }
+      if-f-ne0 : { is : read32-f.result ≡ 0; }
+      join32 : { result : ℕ; ensures : { value : ⟦result % 4294967296 ≡ lo × result / 4294967296 ≡ hi⟧ where lo = read32-a.result, hi = read32-b.result, result = join32.result; }; range : join32.result < (2 ^ 64); }
+      join32-then-mode-eq0 : { result : ℕ; ensures : { value : ⟦result % 4294967296 ≡ lo × result / 4294967296 ≡ hi⟧ where lo = read32-c.result, hi = read32-d.result, result = join32-then-mode-eq0.result; }; range : join32-then-mode-eq0.result < (2 ^ 64); }
+      -- no longer known: if-mode-eq0, if-d-ge512, if-e-ge8388608, if-f-ne0, join32, join32-then-mode-eq0
+      if-mode-eq0 : { is : ¬ (getchar-mode.result ≡ 0); }
+      if-e-ne0 : { is : read32-e.result ≡ 0; }
+      if-f-ne0-else-e-ne0 : { is : read32-f.result ≡ 0; }
+      after-if-mode-eq1-2 : { branch :
+      | inl way
+        if-mode-eq1 : { is : getchar-mode.result ≡ 1; }
+      | inr way
+        if-mode-eq1 : { is : ¬ (getchar-mode.result ≡ 1); }
+        if-mode-eq2 : { is : getchar-mode.result ≡ 2; }
+      }
+      if-a-ge253 : { is : read32-a.result < 253; }
+      if-b-ge255 : { is : read32-b.result < 255; }
+      if-b-ne0 : { is : read32-b.result % 2 ≡ 0; }
+      if-c-ge8388608 : { is : read32-c.result < 8388608; }
+      if-d-ne0 : { is : read32-d.result ≡ 0; }
+      if-mode-eq1-then-mode-eq2 : { is : getchar-mode.result ≡ 1; }
+    goal ldg128-requires, line 75 : ⟦rd < 253 × rd % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0⟧ where rd = read32-a.result, addr = read32-b.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ known.read32-a.result 4) 0`, at `Prim.Native.Nat.◌%◌ known.read32-a.result 4` = `1`
+      -- `known.read32-a.result` = `1`, `known.getchar-mode.result` = `1`, `known.getchar.result` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.read32-d.result` = `0`, `known.read32-c.result` = `0`, `known.read32-b.result` = `0`, `Prim.Native.Nat.◌%◌ known.read32-b.result 2` = `0`, `Prim.Native.Nat.◌/◌ known.read32-b.result 2` = `0`,
+      -- `Prim.Native.Nat.◌/◌ known.read32-a.result 4` = `0`, `known.read32-f.result` = `0`, `known.read32-e.result` = `0`
+      ldg128 : { result : ℕ; ensures : ⟦value : result % 65536 ≡ 29569; (result / 65536) % 256 ≡ rd × (result / 16777216) % 256 ≡ addr × result / 4294967296 ≡ 0⟧ where rd = read32-a.result, addr = read32-b.result, result = ldg128.result; range : ldg128.result < (2 ^ 64); }
+      -- no longer known: if-mode-eq1-then-mode-eq2, ldg128
+      if-mode-eq1-then-mode-eq2 : { is : ¬ (getchar-mode.result ≡ 1); }
+    goal stg128-requires, line 76 : ⟦src < 253 × src % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0⟧ where src = read32-a.result, addr = read32-b.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ known.read32-a.result 4) 0`, at `Prim.Native.Nat.◌%◌ known.read32-a.result 4` = `1`
+      -- `known.read32-a.result` = `1`, `known.getchar-mode.result` = `2`, `known.getchar.result` = `256`, `known.this-call.lock_limit` = `4294967296`, `known.read32-d.result` = `0`, `known.read32-c.result` = `0`, `known.read32-b.result` = `0`, `Prim.Native.Nat.◌%◌ known.read32-b.result 2` = `0`, `Prim.Native.Nat.◌/◌ known.read32-b.result 2` = `0`,
+      -- `Prim.Native.Nat.◌/◌ known.read32-a.result 4` = `0`, `known.read32-f.result` = `0`, `known.read32-e.result` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_sass_fields.crate.needs use main-ldg128-requires-goal
+      pub main-ldg128-requires {𝓁} : main-ldg128-requires-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      main-ldg128-requires known = grind_qf
+
+found 1 error
