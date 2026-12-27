@@ -1,0 +1,282 @@
+{
+  "scope": "Exact actual host dispatch and peer GEMM plan, CPU memory + primitive arithmetic simulation only; no real GPU, SASS numerical validation or timing",
+  "data_sha256": "48fec69d454170857a3e3af4f5fe2af84ad5b636f8e4da1f5888695e4684d432",
+  "data_kind": "frozen public corpus, first actual per-seed training batch",
+  "gemm_cases": [
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "max_abs": 6.694061971401766e-12
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "max_abs": 4.5647870372533816e-08
+    },
+    {
+      "shape": [
+        16,
+        32,
+        24
+      ],
+      "max_abs": 1.0393491189919501e-07
+    },
+    {
+      "shape": [
+        129,
+        3,
+        5
+      ],
+      "max_abs": 1.2028523427298765e-08
+    },
+    {
+      "shape": [
+        1,
+        1024,
+        3
+      ],
+      "max_abs": 2.143536873555618e-06
+    },
+    {
+      "shape": [
+        17,
+        31,
+        4
+      ],
+      "max_abs": 6.839756833132427e-08
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "max_abs": 1.1554122769652508e-08
+    }
+  ],
+  "same_readonly_input": true,
+  "malformed_controls_rejected": 15,
+  "full_steps": [
+    {
+      "seed": 97021,
+      "nodes": 341,
+      "params": 6352,
+      "arrays": 22,
+      "loss_abs": 1.5190872204584593e-07,
+      "logits": {
+        "max_abs": 5.142700125748689e-07,
+        "rel_l2": 3.184375918861953e-07
+      },
+      "grads": {
+        "max_abs": 3.2782554626464844e-07,
+        "rel_l2": 3.908125953210316e-07
+      },
+      "weights": {
+        "max_abs": 5.960464477539063e-08,
+        "rel_l2": 1.668472662174646e-08
+      },
+      "launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "copy_bytes": 1661964,
+      "mock_peak_allocated_bytes": 1006744,
+      "correct_update_lower_loss": true,
+      "sampled_sfu_domains": {
+        "rsqrt_arg": {
+          "min": 0.014055349864065647,
+          "max": 0.301861435174942,
+          "n": 80
+        },
+        "swiglu_exp2_arg": {
+          "min": -3.2306947708129883,
+          "max": 2.7355000972747803,
+          "n": 1024
+        },
+        "swiglu_rcp_arg": {
+          "min": 1.1065280437469482,
+          "max": 7.659897804260254,
+          "n": 1024
+        },
+        "log2_arg": {
+          "min": 0.009292082861065865,
+          "max": 0.11841162294149399,
+          "n": 16
+        },
+        "exp2_arg": {
+          "min": -3.2306947708129883,
+          "max": 2.7355000972747803,
+          "n": 2048
+        },
+        "rcp_arg": {
+          "min": 1.1065280437469482,
+          "max": 7.659897804260254,
+          "n": 2048
+        }
+      }
+    },
+    {
+      "seed": 97022,
+      "nodes": 341,
+      "params": 6352,
+      "arrays": 22,
+      "loss_abs": 5.517743439931166e-07,
+      "logits": {
+        "max_abs": 4.966797662042666e-07,
+        "rel_l2": 1.9988647247941793e-07
+      },
+      "grads": {
+        "max_abs": 1.9371509552001953e-07,
+        "rel_l2": 3.929806878722994e-07
+      },
+      "weights": {
+        "max_abs": 5.960464477539063e-08,
+        "rel_l2": 1.3852812973569503e-08
+      },
+      "launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "copy_bytes": 1661964,
+      "mock_peak_allocated_bytes": 1006744,
+      "correct_update_lower_loss": true,
+      "sampled_sfu_domains": {
+        "rsqrt_arg": {
+          "min": 0.018313175067305565,
+          "max": 0.1975894719362259,
+          "n": 80
+        },
+        "swiglu_exp2_arg": {
+          "min": -2.31758975982666,
+          "max": 3.2983272075653076,
+          "n": 1024
+        },
+        "swiglu_rcp_arg": {
+          "min": 1.2006022930145264,
+          "max": 10.83774185180664,
+          "n": 1024
+        },
+        "log2_arg": {
+          "min": 0.01075865887105465,
+          "max": 0.0655352771282196,
+          "n": 16
+        },
+        "exp2_arg": {
+          "min": -2.31758975982666,
+          "max": 3.2983272075653076,
+          "n": 2048
+        },
+        "rcp_arg": {
+          "min": 1.2006022930145264,
+          "max": 10.83774185180664,
+          "n": 2048
+        }
+      }
+    },
+    {
+      "seed": 97023,
+      "nodes": 341,
+      "params": 6352,
+      "arrays": 22,
+      "loss_abs": 1.963293430051749e-07,
+      "logits": {
+        "max_abs": 3.788720788211464e-07,
+        "rel_l2": 1.761076238154245e-07
+      },
+      "grads": {
+        "max_abs": 1.341104507446289e-07,
+        "rel_l2": 3.484934529414308e-07
+      },
+      "weights": {
+        "max_abs": 1.1920928955078125e-07,
+        "rel_l2": 1.403651946989108e-08
+      },
+      "launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "copy_bytes": 1661964,
+      "mock_peak_allocated_bytes": 1006744,
+      "correct_update_lower_loss": true,
+      "sampled_sfu_domains": {
+        "rsqrt_arg": {
+          "min": 0.014826176688075066,
+          "max": 0.27954626083374023,
+          "n": 80
+        },
+        "swiglu_exp2_arg": {
+          "min": -2.737952709197998,
+          "max": 2.4969894886016846,
+          "n": 1024
+        },
+        "swiglu_rcp_arg": {
+          "min": 1.1498973369598389,
+          "max": 6.645062446594238,
+          "n": 1024
+        },
+        "log2_arg": {
+          "min": 0.013595247641205788,
+          "max": 0.11162414401769638,
+          "n": 16
+        },
+        "exp2_arg": {
+          "min": -2.737952709197998,
+          "max": 2.4969894886016846,
+          "n": 2048
+        },
+        "rcp_arg": {
+          "min": 1.1498973369598389,
+          "max": 6.645062446594238,
+          "n": 2048
+        }
+      }
+    }
+  ],
+  "exact_mode_formula_checks": {
+    "mode0": 0.0,
+    "mode1": 0.0,
+    "mode4": 0.0,
+    "mode5": 2.9802322387695312e-08,
+    "mode7": 0.0,
+    "mode9": 1.1920928955078125e-07,
+    "swiglu_sm75": 4.76837158203125e-07
+  },
+  "wrong_ignored_z_rejected": true,
+  "wrong_swapped_coeff_rejected": true
+}
