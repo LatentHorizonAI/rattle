@@ -1,0 +1,7 @@
+error: expected type `gen dst ≡ gen src`, but this has type `gen dst ≡ gen dst`
+   --> mixed-generation/Field.antt:232:72
+    |
+232 | shuffle_generation_reject n member active dst src gen tag bad ok = bad ok.4
+    |                                                                        ^^^^
+
+found 1 error
