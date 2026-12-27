@@ -1,0 +1,17 @@
+error: write the implicit argument {n} of `mul-le-mul_right` at 96:15, which no tactic chooses; give that argument as `mul-le-mul_right {n = …}` ({m} beside it is not determined yet either, and may need the same)
+  --> Geometry.antt:96:40
+   |
+96 |     grind_qf (mul-le-mul_right stride (grind_qf hb),suc-mul row stride,hs,hc)
+   |                                        ^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {n} of `mul-le-mul_right`)
+
+error: write the implicit argument {n} of `mul-le-mul_right` at 125:15, which no tactic chooses; give that argument as `mul-le-mul_right {n = …}` ({m} beside it is not determined yet either, and may need the same)
+   --> Geometry.antt:125:40
+    |
+125 |     grind_qf (mul-le-mul_right stride (grind_qf hr),suc-mul r stride,hi)
+    |                                        ^^^^^^^^^^^
+      `grind_qf`: the goal is not yet determined
+      it mentions ?1 (the implicit argument {n} of `mul-le-mul_right`)
+
+found 2 errors
