@@ -1,0 +1,55 @@
+STAGE=<isolated-stage>
+41a29a46b03415a0de161413577b80b87a4d3fbe1f4f797543d64ad149d9fdc5  candidate.ptx
+1d31e19329260446ab306bf5f7152e36ae86bc398afa15690c7749bf4f3a0fcc  audit_ptx.py
+dcf0ca156326de5fdc1762987d181637b8be06c166db84dc01e5cc9771de5a11  reference_pipeline.py
+{
+  "ptx_sha256": "41a29a46b03415a0de161413577b80b87a4d3fbe1f4f797543d64ad149d9fdc5",
+  "load_groups": 8,
+  "store_groups": 8,
+  "exact_elements": 8192,
+  "normal_source_barriers": 4,
+  "normal_source_shuffle_count": 16,
+  "source_ex2": 32,
+  "scope": "source structural only; assembler/physical checks pending",
+  "negative_controls": {
+    "missing_vector": true,
+    "wrong_vector_offset": true,
+    "wrong_causal_mask": true,
+    "wrong_shuffle": true,
+    "missing_reuse_bar": true,
+    "wrong_output": true,
+    "wrong_exp_source": true,
+    "wrong_all_masked": true
+  }
+}
+RC=1
+Traceback (most recent call last):
+  File "<isolated-stage>/reference_pipeline.py", line 146, in <module>
+    ns=p.parse_args();run_oracle(ns) if ns.mode=="assemble" else finalize(ns)
+                      ^^^^^^^^^^^^^^
+  File "<isolated-stage>/reference_pipeline.py", line 125, in run_oracle
+    edges,reach,order=cfg(rows,labels);counts=candidate_paths(rows,edges,reach,order)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-stage>/reference_pipeline.py", line 92, in candidate_paths
+    need(state[0]<=allowed and normal in state[0] and masked in state[0],"candidate path shape requires review "+str(sorted(state[0])))
+  File "<isolated-stage>/reference_pipeline.py", line 10, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: candidate path shape requires review [(8, 8, 2, 0, 0, 8), (8, 8, 2, 0, 1, 8), (8, 8, 4, 32, 1, 16), (8, 8, 4, 32, 2, 16)]
+total 120
+-rw------- 1 root root    191 Dec 27 01:58 blocked.json
+-rw------- 1 root root    360 Dec 27 01:58 ptxas.log
+-rw------- 1 root root   9376 Dec 27 01:58 reference.cubin
+-rw------- 1 root root 102056 Dec 27 01:58 reference.disasm.txt
+{
+  "status": "blocked before emitter qualification",
+  "error": "candidate path shape requires review [(8, 8, 2, 0, 0, 8), (8, 8, 2, 0, 1, 8), (8, 8, 4, 32, 1, 16), (8, 8, 4, 32, 2, 16)]"
+}
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'fwd_r6_blk256_v8_8192' for 'sm_75'
+ptxas info    : Function properties for fwd_r6_blk256_v8_8192
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 1 barriers, 32 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 9.989 ms
+107b6050ef015e9cf6b58e4cf072f911aeef99a97f4b54d0c609a6c5769c7a75  result/reference.cubin
+e7aed4bf2cd722537966c80d6b54372e696a25a1fe4515bce495647ed6e56807  result/reference.disasm.txt
