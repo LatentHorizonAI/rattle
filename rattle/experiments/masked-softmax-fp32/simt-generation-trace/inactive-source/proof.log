@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> inactive-source/Field.antt:228:74
+    |
+228 | shuffle_inactive_reject n member active dst src gen tag bad ok = absurd (grind_qf (bad,ok.3))
+    |                                                                          ^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `2`, `dst` = `1`, `active src` = `false`, `active dst` = `true`, `member dst` = `true`, `member src` = `true`, `src` = `0`
+
+found 1 error
