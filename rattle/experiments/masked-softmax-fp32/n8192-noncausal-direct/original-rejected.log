@@ -1,0 +1,34 @@
+STAGE=<isolated-stage>
+1f8fa1b4c7c28219c8c3d3d0ba9e983eb2e6041a5f8018abfb2ee337d9e22898  candidate.ptx
+d3d4bad8f292cde2e4ed483c0710f1bb87c85dd08fa08d9e8e339c16685b9d70  audit_ptx.py
+dcf0ca156326de5fdc1762987d181637b8be06c166db84dc01e5cc9771de5a11  reference_pipeline.py
+RC=1
+Traceback (most recent call last):
+  File "<isolated-stage>/reference_pipeline.py", line 146, in <module>
+    ns=p.parse_args();run_oracle(ns) if ns.mode=="assemble" else finalize(ns)
+                      ^^^^^^^^^^^^^^
+  File "<isolated-stage>/reference_pipeline.py", line 125, in run_oracle
+    edges,reach,order=cfg(rows,labels);counts=candidate_paths(rows,edges,reach,order)
+                      ^^^^^^^^^^^^^^^^
+  File "<isolated-stage>/reference_pipeline.py", line 72, in cfg
+    bad=[x for x in unsupported if x[0] in reach];need(not bad,"unsupported reachable control form "+str(bad[:3]))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-stage>/reference_pipeline.py", line 10, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: unsupported reachable control form [(5344, 'WARPSYNC'), (6560, 'CALL.REL.NOINC'), (6656, 'CALL.REL.NOINC')]
+total 144
+-rw------- 1 root root    177 Dec 27 01:57 blocked.json
+-rw------- 1 root root    361 Dec 27 01:57 ptxas.log
+-rw------- 1 root root  10656 Dec 27 01:57 reference.cubin
+-rw------- 1 root root 124591 Dec 27 01:57 reference.disasm.txt
+{
+  "status": "blocked before emitter qualification",
+  "error": "unsupported reachable control form [(5344, 'WARPSYNC'), (6560, 'CALL.REL.NOINC'), (6656, 'CALL.REL.NOINC')]"
+}
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'fwd_r6_blk256_v8_8192' for 'sm_75'
+ptxas info    : Function properties for fwd_r6_blk256_v8_8192
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 32 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 12.194 ms
