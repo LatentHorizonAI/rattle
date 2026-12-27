@@ -1,0 +1,30 @@
+{
+  "schema": "rln-dynamic-c-reference-v1",
+  "date": "2026-12-27T14:13:00Z",
+  "source_sha256": "963df9b2d61fc47963ce885fea2e1bb5db6de63164a9020e4f8e91461285f921",
+  "test_sha256": "8842de90793a60038e8d28ca944abbc361a6721730ea60d85c85345e4edd6cda",
+  "native_so_sha256": "ca1e6b6d29bcda350496292f9bcb5a65c32f5324191c075a24b56b35f3454503",
+  "counts": {
+    "add": 1200,
+    "sub": 1200,
+    "mul": 1200,
+    "divmod": 652,
+    "gcd": 98
+  },
+  "malformed": 60,
+  "resource_domain_output_fail": 22,
+  "alias": 144,
+  "max_input_bits": 16384,
+  "max_product_bits": 32768,
+  "sanitizers": {
+    "address": true,
+    "undefined": true,
+    "returncode": 0
+  },
+  "mutants": {
+    "carry_rc": 1,
+    "skip_equal_rc": 1
+  },
+  "rattle_native": false,
+  "rattle_theorem": false
+}
