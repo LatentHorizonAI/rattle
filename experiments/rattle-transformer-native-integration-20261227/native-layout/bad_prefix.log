@@ -1,0 +1,26 @@
+error: `prefix_width` has goals that its tactic doesn't prove
+  --> <stage>/native-layout/bad_prefix.rt:23:1
+   |
+23 | pub fn prefix_width(query:u64) -> u64
+   | ^
+      this-call : ThisCall
+      args : { query : ℕ; }
+      requires : ⟦query ≤ 7⟧ where query = args.query
+      ranges : { query : args.query < (2 ^ 64); }
+    goal returns-clause-bound, line 27 : ⟦1 ≤ result × result ≤ 8⟧ where result = args.query
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ 1 known.args.query`, at `known.args.query` = `0`
+    goal returns-clause-exact, line 27 : ⟦result ≡ query + 1⟧ where query = args.query, result = args.query
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.full_transformer_layout.contracts.prefix_width-ensures-exact {𝓁} record {} known.this-call known.args.query known.args.query`
+      -- at `known.args.query` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.full_transformer_layout.crate.needs use prefix_width-returns-clause-bound-goal
+      pub prefix_width-returns-clause-bound {𝓁} : prefix_width-returns-clause-bound-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      prefix_width-returns-clause-bound known = grind_qf
+
+found 1 error
