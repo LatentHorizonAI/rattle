@@ -1,0 +1,9 @@
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one — `grind_qf` finds no proof from the facts alone.
+   --> underestimate-span/Field.antt:112:5
+    |
+112 |     grind_qf (span_upper b k,ap value (add-suc b k),adjacent_value (b + k),local,scaled,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      As far as they tell, the goal fails, where it asks for `value (b + suc k) ≤ value b + suc k * spacing (exponent b)`, at `suc k * spacing (exponent b)` = `16777217`, `value (b + suc k)` = `25165825`, `spacing (exponent b)` = `1`, `value b` = `8388607`, `b` = `8388607`, `k` = `16777216`, `b % 8388608` = `8388607`, `(b + suc k) / 8388608` = `3`, `b / 8388608` = `0`, `(b + suc k) % 8388608` =
+        `0`, `(b + k) / 8388608` = `2`, `(b + k) % 8388608` = `8388607`, and 10 more terms. It knows nothing more about `k * spacing (exponent (b + k))`, `k * spacing (exponent (b + suc k))`, `suc k * spacing (exponent (b + suc k))`
+
+found 1 error
