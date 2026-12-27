@@ -1,0 +1,62 @@
+#![dialect(Rattle)]
+// Bounded dynamic geometry/experimental eligibility guard only.
+// No GPU execution, FP32 numerical kernel or deployed dispatch.
+#[total]
+pub fn col(tile:u64,group:u64,lane:u64,k:u64)->u64
+ requires {tile < 2 × group < 4 × lane < 256 × k < 4}
+ ensures {result ≡ tile * 4096 + group * 1024 + lane * 4 + k}
+ ensures {result < 8192}
+{tile*4096+group*1024+lane*4+k}
+
+#[total]
+pub fn decoded(i:u64,field:u64)->u64
+ requires {i < 8192 × field < 4}
+ ensures {field ≡ 0 → result ≡ i / 4096 × result < 2}
+ ensures {field ≡ 1 → result ≡ (i % 4096) / 1024 × result < 4}
+ ensures {field ≡ 2 → result ≡ ((i % 4096) % 1024) / 4 × result < 256}
+ ensures {field ≡ 3 → result ≡ ((i % 4096) % 1024) % 4 × result < 4}
+{if field==0{i/4096}else if field==1{(i%4096)/1024}else if field==2{((i%4096)%1024)/4}else{((i%4096)%1024)%4}}
+
+#[total]
+pub fn full(n:u64,v:u64)->bool
+ requires {n ≤ 8192 × v ≤ 2048}
+ ensures {result ≡ true → 4 * v + 3 < n}
+ ensures {4 * v + 3 < n → result ≡ true}
+{4*v+3<n}
+
+#[total]
+pub fn scalar(n:u64,v:u64,k:u64)->bool
+ requires {n ≤ 8192 × v ≤ 2048 × k < 4}
+ ensures {result ≡ true → 4 * v + k < n}
+ ensures {4 * v + k < n → result ≡ true}
+{4*v+k<n}
+
+#[total]
+pub fn candidate(n:u64,stride:u64,aligned:bool)->bool
+ ensures {result ≡ true → 4096 < n × n ≤ 8192 × n % 4 ≡ 0 × n ≤ stride × stride % 4 ≡ 0 × aligned ≡ true}
+ ensures {4096 < n × n ≤ 8192 × n % 4 ≡ 0 × n ≤ stride × stride % 4 ≡ 0 × aligned ≡ true → result ≡ true}
+{n>4096&&n<=8192&&n%4==0&&n<=stride&&stride%4==0&&aligned}
+
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read32()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn out32(v:u64)->u8
+ requires {v < 4294967296}
+{let _0=putchar((v%256) as u32);let _1=putchar(((v/256)%256) as u32);
+ let _2=putchar(((v/65536)%256) as u32);let _3=putchar(((v/16777216)%256) as u32);0}
+
+fn main()->u8 {
+ let mode=getchar();let a=read32();let b=read32();let c=read32();let d=read32();
+ if a>=4294967296||b>=4294967296||c>=4294967296||d>=4294967296||getchar()<256{return 1;}
+ if mode==0{if a>=2||b>=4||c>=256||d>=4{return 1;}return out32(col(a,b,c,d));}
+ if mode==1{if a>=8192||b>=4||c!=0||d!=0{return 1;}return out32(decoded(a,b));}
+ if mode==2{if a>8192||b>2048||c!=0||d!=0{return 1;}return out32(if full(a,b){1}else{0});}
+ if mode==3{if a>8192||b>2048||c>=4||d!=0{return 1;}return out32(if scalar(a,b,c){1}else{0});}
+ if mode==4{if c>1||d!=0{return 1;}return out32(if candidate(a,b,c==1){1}else{0});}
+ 1
+}
+
