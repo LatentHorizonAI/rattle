@@ -1,0 +1,43 @@
+{
+  "source_sha256": "c52fc67bde5b09d98266fe05d712db63245e80a99938937e4f1c946b41d7d5d3",
+  "theorem_sha256": "3c65684c3459b4ea067bbdc44428ff02e05ce1f17d3dc7e0aa6d61ed3fae0514",
+  "typing_sha256": "8e15a874a59a40879c803666742c6b57e680ac959539c63af623360928e47c8e",
+  "elf_sha256": "d129fe529bba0cd1569f3f7365d7a9b44cb4fddedc9656e643d3ccdf25c93a5d",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "collective_dependency_sha256": "f96c5c3d5dd1933d1dbb27b7c2a6c5a8d0155efe6e44397c92f1466e2793673c",
+  "generation_dependency_sha256": "99e40a45e08f2a0c423efaca9ae2b7f015f67859c13dac0b5d1d17db09ebf132",
+  "original_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "original_cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "witness_rc": 42,
+  "witness": "constant-folded mov eax,42; ret",
+  "final_mutants": {
+    "missing-reuse-barrier": 1,
+    "colliding-site-tag": 1,
+    "admit-duplicate": 1,
+    "wrong-register": 1,
+    "wrong-mask": 1,
+    "early-barrier": 1,
+    "wrong-reader-event": 1
+  },
+  "historical_signature_only_mutant_rc": 0,
+  "oracle": {
+    "words": 88,
+    "relevantSites": 36,
+    "shflSites": 24,
+    "siteTags": 192,
+    "certs": 1536,
+    "arrivals": 49152,
+    "returns": 49152,
+    "modeledBarriers": 576,
+    "modeledReads": 73728,
+    "modeledWrites": 2304,
+    "wrongReaderCases": 128,
+    "controls": 11
+  },
+  "scope": "conditional exact decoded block256 site-level collective and generation trace integration; physical SASS execution, register witness and memory visibility remain separate"
+}
