@@ -7,6 +7,11 @@
 
 [Our additions on main](#included-on-main) · [Research highlights](#research-highlights) · [All experiment branches](#experiment-branch-catalog) · [Original Anthropic README](#rattle)
 
+## Latest experiment updates (27 December 2026)
+
+- [SFU evidence admission and coverage audit](https://github.com/Marxist-Leninist/rattle/tree/e8cb9ced688edb47553972d555dd9ce680b30432/rattle/experiments/masked-softmax-fp32/sfu-evidence-admission): native CPU theorem/typing/verdict, 7,667 externally driven frames with zero mismatches, six false variants rejected; independently check 14 published special tuples (42 words), reconstruct probe input coverage, reject falsely promoted evidence. Raw active GPU output arrays are absent; finite sampled maxima do not certify a universal device error.
+- [Conditional positive binary32 SFU mathematical envelope](https://github.com/Marxist-Leninist/rattle/tree/5a7ca412a5e61d3f27de9061e893857f598a65ec/rattle/experiments/masked-softmax-fp32/sfu-lattice-envelope): exact ordered encoding-distance-to-absolute-error bounds across binades, zero/subnormal, reference rounding, FTZ and reciprocal range; six false variants rejected and theorem/typing/verdict passed. Native smoke is a constant witness, not a parameterized runtime; real transcendental/reference enclosures remain conditional. A finite sample cannot determine an unseen point without full coverage or a justified external assumption.
+
 ## Included on main
 
 | Latest addition | What passed |
