@@ -1,0 +1,11 @@
+{
+  "adjacent": 2291,
+  "spans": 18746,
+  "roundingEnvelope": 5000,
+  "ftz": 1000,
+  "rcp": 1000,
+  "expinteger": 288,
+  "zeros": 2,
+  "countermodels": 128,
+  "negativeControls": 7
+}
