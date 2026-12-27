@@ -1,0 +1,9 @@
+error: expected type `decode out ≡ decode p.0`, but this has type `Trace (suc f) p q 0 out`
+   --> <workspace>/bostan-rat-integration-v2.iYxKKD/wrong-terminal/Integration.antt:423:33
+    |
+423 |     terminal_correct p q out uq h
+    |                                 ^
+      computed as far as they go, the two types differ only where one has `mk record {plus = M.pos_part p.0.sg p.0.n; minus = M.neg_part p.0.sg p.0.n; den = p.0.d; den-pos = p.0.positive}`
+      (expected) and the other has `neg (mk record {plus = M.pos_part p.0.sg p.0.n; minus = M.neg_part p.0.sg p.0.n; den = p.0.d; den-pos = p.0.positive})` (found)
+
+found 1 error
