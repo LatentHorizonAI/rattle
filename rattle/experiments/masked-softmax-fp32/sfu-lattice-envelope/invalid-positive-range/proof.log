@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> invalid-positive-range/Field.antt:194:29
+    |
+194 |     (grind_qf lo,grind_qf a,grind_qf b)
+    |                             ^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `pow2 298 ≤ pow2 274 * v`, at `v` = `8388608`
+
+found 1 error
