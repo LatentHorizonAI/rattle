@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> scratch-overlap/Geometry.antt:141:36
+    |
+141 | scratch_backward_safe i j hi hj = (grind_qf hi,grind_qf hj)
+    |                                    ^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `scratch_p i + 4 ≤ scratch_g j`, at `i` = `2048`, `j` = `0`
+
+found 1 error
