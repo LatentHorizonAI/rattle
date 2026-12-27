@@ -1,0 +1,39 @@
+{
+  "source_sha256": "99e40a45e08f2a0c423efaca9ae2b7f015f67859c13dac0b5d1d17db09ebf132",
+  "theorem_sha256": "c325e58b744982d0cdfa7c13f676aa95800f563ddb54a64453147316a9162681",
+  "typing_sha256": "6b8e26f9d2943d9070c952d5daf997e8624039d73770c96171066bbeb286edd2",
+  "elf_sha256": "cac1553bcdd80b5f82b15c6988a6857446835392dca1775e96abf0851c4a6292",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "witness_rc": 42,
+  "witness": "constant-folded mov eax,42; ret",
+  "prior_kernel_public": "658f68c65b9492b86aba0c8e90f0774317302835",
+  "prior_geometry_public": "aa5c936fb00f291bc708c4db2fd9a3e1ed94f3a5",
+  "mutants": {
+    "early-release": 1,
+    "skip-arrival": 1,
+    "mixed-phase": 1,
+    "wrong-writer": 1,
+    "waiting-reader": 1,
+    "inactive-source": 1,
+    "mixed-generation": 1
+  },
+  "oracle": {
+    "states": 1489,
+    "edges": 296600,
+    "accepted": 17160,
+    "rejected": 279440,
+    "validations": 18649,
+    "noSkip": 27606,
+    "shuffle": 10000,
+    "modeledReads": 122880,
+    "modeledWrites": 3840,
+    "modeledReleases": 960,
+    "controls": 10
+  },
+  "scope": "conditional fixed-cohort barrier generation trace; no physical SASS, NVIDIA hardware, visibility, progress, or full GPU proof"
+}
