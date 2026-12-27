@@ -1,0 +1,341 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact decoded block256 synchronization/collective integration.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, true, false
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌⊎◌, inl, inr
+from std.Path use ◌≡◌, ◌∙◌, refl, sym, subst, ap
+use Rattle.block_collective_integration.specs.Collective as C
+use Rattle.block_collective_integration.specs.Generation as G
+
+abbrev pub Word : Type 0
+Word = ℕ × ℕ
+-- pc, generation (# prior BARs), kind, encoded destination/source,
+-- encoded shuffle delta and clamp. Relevant kind: SHFL=1,BAR=2,STS=3,LDS=4.
+abbrev pub Site : Type 0
+Site = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub exact_words : List Word
+exact_words = (10995116374530,4472813301796608) ∷
+    (358681,3978033069302016) ∷
+    (34359769090,4444225999474432) ∷
+    (96757107291685,8954422823354368) ∷
+    (33715073,4118770559675136) ∷
+    (133244614674,292703189579383039) ∷
+    (8674244633,4442026976216831) ∷
+    (120360171538,4470614405341951) ∷
+    (1008840401425497993,21994630602948608) ∷
+    (30098813449,8954422822436864) ∷
+    (936782807471259529,3980232093466624) ∷
+    (17297863177,8954422822436864) ∷
+    (900754010469400457,3980232093466624) ∷
+    (38789542409,8954422822436864) ∷
+    (882739611976368009,3980232093466624) ∷
+    (17331548681,8976413054992384) ∷
+    (25753319449,4442026976286213) ∷
+    (8657336345,4472813301794559) ∷
+    (873732412738862985,3980232093466624) ∷
+    (47413162505,8954422822436864) ∷
+    (47311782792,4477211348305920) ∷
+    (31517,4479410371559424) ∷
+    (101153156,3984630139066368) ∷
+    (900754010452557705,8483831720837120) ∷
+    (34477732361,8954422822436864) ∷
+    (882739611959918473,3980232093466624) ∷
+    (38789542409,8954422822436864) ∷
+    (873732412722020233,3980232093466624) ∷
+    (43101549065,8947825752670208) ∷
+    (9223372092723786273,4442026976215040) ∷
+    (4591606990702999584,4446425026920448) ∷
+    (55835456264,3980232092551168) ∷
+    (1008840401609719689,8483831720837120) ∷
+    (8808198689,8954422696607744) ∷
+    (936782807387570057,3980232093466624) ∷
+    (30098813473,8976412929163264) ∷
+    (31517,4481609394814976) ∷
+    (900754010452557705,3980232093466624) ∷
+    (34477732385,8954422696607744) ∷
+    (882739611959918473,3980232093466624) ∷
+    (38789542433,8954422696607744) ∷
+    (873732412722020233,3980232093466624) ∷
+    (43101418017,8954422696607744) ∷
+    (47311782792,4477211348305920) ∷
+    (31517,4479410371559424) ∷
+    (100825476,3984630139066368) ∷
+    (31517,4479410371559424) ∷
+    (900754010369130377,8483831720837120) ∷
+    (64459076129,8954422696607744) ∷
+    (882739612077424521,3980232093466624) ∷
+    (43202015777,8954422696607744) ∷
+    (873732412738600841,3980232093466624) ∷
+    (30233031201,8950024650096640) ∷
+    (30065324808,3980232092553216) ∷
+    (34578395680,8945626607779840) ∷
+    (34410689056,4450823073431552) ∷
+    (1008840401543266185,3980232093466624) ∷
+    (51691418145,8954422696607744) ∷
+    (936782807555604361,3980232093466624) ∷
+    (47446716961,8954422696607744) ∷
+    (900754010519273353,3980232093466624) ∷
+    (8774644257,8954422696607744) ∷
+    (882739611859517321,3980232093466624) ∷
+    (55869010465,8954422696607744) ∷
+    (873732412789129097,3980232093466624) ∷
+    (43168264737,8954422696607744) ∷
+    (30131913608,4477211348305920) ∷
+    (31517,4479410371559424) ∷
+    (101087620,3984630139066368) ∷
+    (900754010435846025,8483831720837120) ∷
+    (38756053537,8954422696607744) ∷
+    (882739611993472905,3980232093466624) ∷
+    (38823227937,8954422696607744) ∷
+    (873732412755050377,3980232093466624) ∷
+    (8774644257,8945626603585536) ∷
+    (9223372045495661089,4472813301792768) ∷
+    (98956130547237,4442027102961664) ∷
+    (38789542432,4470614282731520) ∷
+    (31517,4483808418070528) ∷
+    (34393322374,4470614279645952) ∷
+    (31053,4479410430279680) ∷
+    (18446744004990105927,4433230942175231) ∷
+    (31000,4433230883192832) ∷
+    (31000,4433230883192832) ∷
+    (31000,4433230883192832) ∷
+    (31000,4433230883192832) ∷
+    (31000,4433230883192832) ∷
+    (31000,4433230883192832) ∷ []
+
+abbrev pub kind : ℕ → ℕ
+kind lo = C.pick (C.eqnat (lo % 65536) 32649) 1
+    (C.pick (C.eqnat (lo % 65536) 31517) 2
+      (C.pick (C.eqnat (lo % 65536) 33672) 3
+        (C.pick (C.eqnat (lo % 65536) 31108) 4 0)))
+
+abbrev pub push : ℕ → Site → List Site → List Site
+push zero s tail = tail
+push (suc k) s tail = s ∷ tail
+
+abbrev pub scan : ℕ → ℕ → List Word → List Site
+scan pc g [] = []
+scan pc g ((lo,hi) ∷ rest) =
+    let k = kind lo in
+    push k (pc,g,k,(lo / 65536) % 256,(lo / 16777216) % 256,
+      (lo / 9007199254740992) % 32,(lo / 1099511627776) % 32)
+      (scan (suc pc) (g + C.pick (C.eqnat k 2) 1 0) rest)
+
+abbrev pub expected_sites : List Site
+expected_sites = (8,0,1,7,2,16,31) ∷
+    (10,0,1,4,7,8,31) ∷
+    (12,0,1,9,8,4,31) ∷
+    (14,0,1,4,9,2,31) ∷
+    (18,0,1,11,10,1,31) ∷
+    (20,0,3,0,4,0,0) ∷
+    (21,0,2,0,0,0,0) ∷
+    (22,1,4,7,6,0,0) ∷
+    (23,1,1,8,7,4,31) ∷
+    (25,1,1,9,8,2,31) ∷
+    (27,1,1,10,9,1,31) ∷
+    (32,1,1,2,13,16,31) ∷
+    (34,1,1,7,2,8,31) ∷
+    (36,1,2,0,0,0,0) ∷
+    (37,2,1,8,7,4,31) ∷
+    (39,2,1,9,8,2,31) ∷
+    (41,2,1,10,9,1,31) ∷
+    (43,2,3,0,4,0,0) ∷
+    (44,2,2,0,0,0,0) ∷
+    (45,3,4,2,6,0,0) ∷
+    (46,3,2,0,0,0,0) ∷
+    (47,4,1,15,2,4,31) ∷
+    (49,4,1,10,15,2,31) ∷
+    (51,4,1,7,10,1,31) ∷
+    (56,4,1,12,9,16,31) ∷
+    (58,4,1,11,12,8,31) ∷
+    (60,4,1,2,11,4,31) ∷
+    (62,4,1,13,2,2,31) ∷
+    (64,4,1,10,13,1,31) ∷
+    (66,4,3,0,4,0,0) ∷
+    (67,4,2,0,0,0,0) ∷
+    (68,5,4,6,6,0,0) ∷
+    (69,5,1,9,6,4,31) ∷
+    (71,5,1,9,10,2,31) ∷
+    (73,5,1,2,11,1,31) ∷
+    (78,5,2,0,0,0,0) ∷ []
+
+pub decoded_exact : scan 0 0 exact_words ≡ expected_sites
+decoded_exact = refl
+
+abbrev pub SiteGuard : Site → Type 0
+SiteGuard s = (s.0 < 80) ×
+    (s.2 ≡ 1 → (0 < s.5) × (s.5 ≤ 16) × (s.6 ≡ 31) × (s.3 < 255) × (s.4 < 255)) ×
+    (s.2 ≡ 2 → s.1 < 6) ×
+    (s.2 ≡ 3 → s.1 % 2 ≡ 0) ×
+    (s.2 ≡ 4 → s.1 % 2 ≡ 1)
+
+abbrev pub AllSites : List Site → Type 0
+AllSites [] = zero ≡ zero
+AllSites (s ∷ ss) = (SiteGuard s) × (AllSites ss)
+
+pub expected_guards : AllSites expected_sites
+expected_guards = ((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),((grind_qf,λ h. (grind_qf h,grind_qf h,grind_qf h,grind_qf h,grind_qf h),λ h. grind_qf h,λ h. grind_qf h,λ h. grind_qf h),refl))))))))))))))))))))))))))))))))))))
+
+pub scanned_guards : AllSites (scan 0 0 exact_words)
+scanned_guards = subst AllSites (sym decoded_exact) expected_guards
+
+abbrev pub Located : Site → List Site → Type 0
+Located s [] = ¬ (zero ≡ zero)
+Located s (t ∷ ts) = (s ≡ t) ⊎ (Located s ts)
+
+pub guard_at : (s : Site) (ss : List Site) → Located s ss → AllSites ss → SiteGuard s
+guard_at s [] at all = absurd (at refl)
+guard_at s (t ∷ ts) at all = elim at [
+    inl eq ↦ subst SiteGuard (sym eq) all.0
+  | inr tail ↦ guard_at s ts tail all.1
+  ]
+
+pub actual_guard : (s : Site) → Located s (scan 0 0 exact_words) → SiteGuard s
+actual_guard s loc = guard_at s (scan 0 0 exact_words) loc scanned_guards
+
+-- No tag collision across represented sites or warps within the SAME
+-- externally identified CTA invocation. Dynamic invocation is supplied.
+abbrev pub site_tag : ℕ → ℕ → ℕ
+site_tag pc warp = 8 * pc + warp
+
+pub site_tag_unique : (a b wa wb : ℕ) → wa < 8 → wb < 8 →
+    site_tag a wa ≡ site_tag b wb → (a ≡ b) × (wa ≡ wb)
+site_tag_unique a b wa wb ha hb eq =
+    (grind_qf (ha,hb,eq),grind_qf (ha,hb,eq))
+
+-- Substantive converse bridge: from exact per-event evidence and an
+-- at-most-once occurrence certificate derive the actual checked Run.
+abbrev pub Good : ℕ → C.Mask → ℕ → ℕ → C.Clock → C.Arrival → Type 0
+Good n M g tag input e =
+    (C.Member n M e.0) × (e.4 e.0 ≡ true) × (e.1 ≡ g) × (e.2 ≡ tag) ×
+    (C.MaskAgreement n e.3 M) × (e.5 ≡ input e.0)
+
+abbrev pub Goods : ℕ → C.Mask → ℕ → ℕ → C.Clock → List C.Arrival → Type 0
+Goods n M g tag input [] = zero ≡ zero
+Goods n M g tag input (e ∷ es) = (Good n M g tag input e) × (Goods n M g tag input es)
+
+abbrev pub AtMost : C.Clock → List C.Arrival → Type 0
+AtMost count es = (t : ℕ) → count t + C.occurrences t es ≤ 1
+
+pub head_pending : (count : C.Clock) (e : C.Arrival) (es : List C.Arrival) →
+    AtMost count (e ∷ es) → count e.0 ≡ 0
+head_pending count e es bound =
+    grind_qf (bound e.0,ap (λ b. C.pick b 1 0) (C.eqnat_refl e.0))
+
+pub run_from_certificate : (n : ℕ) (M : C.Mask) (g tag : ℕ)
+    (input count : C.Clock) (es : List C.Arrival) →
+    Goods n M g tag input es → AtMost count es →
+    C.Run n M g tag input count es
+run_from_certificate n M g tag input count [] good bound = refl
+run_from_certificate n M g tag input count (e ∷ es) good bound =
+    let h = good.0 in
+    let admitted : C.Admit n M g tag input count e =
+        (h.0,h.1,h.2,h.3,h.4,head_pending count e es bound,h.5) in
+    let tail_bound : AtMost (C.nextcount count e) es =
+      λ t. grind_qf (C.one_capture_count n M g tag input count e t admitted,bound t) in
+    (admitted,run_from_certificate n M g tag input (C.nextcount count e) es good.1 tail_bound)
+
+abbrev pub Once : ℕ → C.Mask → List C.Arrival → Type 0
+Once n M es = (t : ℕ) → C.Member n M t → C.occurrences t es ≡ 1
+
+pub complete_from_certificate : (n : ℕ) (M : C.Mask) (g tag : ℕ)
+    (input : C.Clock) (es : List C.Arrival) →
+    Goods n M g tag input es → AtMost (λ t. 0) es → Once n M es →
+    C.Complete n M (C.endcount (λ t. 0) es)
+complete_from_certificate n M g tag input es good bound once t ht =
+    grind_qf (once t ht,C.exact_occurrences n M g tag input (λ u. 0) es t
+       (run_from_certificate n M g tag input (λ u. 0) es good bound))
+
+abbrev pub full : ℕ → Bool
+full t = true
+-- Register witness keyed by decoded pc, warp, register ID, lane.
+abbrev pub Registers : Type 0
+Registers = ℕ → ℕ → ℕ → ℕ → ℕ
+
+abbrev pub incoming : Site → ℕ → Registers → C.Clock
+incoming s warp reg t = reg s.0 warp s.4 t
+
+pub actual_shuffle_return : (s : Site) (warp invocation : ℕ) (reg : Registers)
+    (active : C.Mask) (es : List C.Arrival) (base off : ℕ) (side : Bool) →
+    Located s (scan 0 0 exact_words) → s.2 ≡ 1 → warp < 8 →
+    off < s.5 → base + 2 * s.5 ≤ 32 →
+    Goods 32 full invocation (site_tag s.0 warp) (incoming s warp reg) es →
+    AtMost (λ t. 0) es → Once 32 full es →
+    active (C.local_lane base off s.5 side) ≡ true →
+    active (C.bfly_source base off s.5 side) ≡ true →
+    C.return_value (C.endvalue (λ t. 0) es) (C.bfly_source base off s.5 side) ≡
+       reg s.0 warp s.4 (C.local_lane base off s.5 (C.flip side))
+actual_shuffle_return s warp invocation reg active es base off side located shfl hw ho hg good bound once active_dst active_src =
+    let sg = (actual_guard s located).1 shfl in
+    let lanes = C.bfly_bounds base off s.5 side sg.0 ho hg in
+    let run = run_from_certificate 32 full invocation (site_tag s.0 warp) (incoming s warp reg) (λ t. 0) es good bound in
+    let complete = complete_from_certificate 32 full invocation (site_tag s.0 warp) (incoming s warp reg) es good bound once in
+    C.bfly_collective_return full active invocation (site_tag s.0 warp) (incoming s warp reg)
+       es base off s.5 side sg.0 ho hg run (complete,(lanes.0,refl),(lanes.1,refl),active_dst,active_src)
+
+-- The mathematical address is slot index 0..7 (not byte address):
+-- actual prior geometry proof supplies STS base4*w and LDS byte4*(t%8).
+abbrev pub owner : ℕ → ℕ
+owner a = 32 * a
+
+pub actual_write_guard : (s : Site) (warp : ℕ) (active : G.Mask) (clock : G.Clock) →
+    Located s (scan 0 0 exact_words) → s.2 ≡ 3 → warp < 8 →
+    clock (32 * warp) ≡ s.1 → active (32 * warp) ≡ true →
+    G.StepOK 256 full owner s.1 clock (3,32 * warp,warp,active)
+actual_write_guard s warp active clock loc store hw pending act =
+    (((grind_qf hw,refl),act),pending,(actual_guard s loc).3 store,refl)
+
+pub actual_read_guard : (s : Site) (t : ℕ) (active : G.Mask) (clock : G.Clock) →
+    Located s (scan 0 0 exact_words) → s.2 ≡ 4 → t < 256 →
+    clock t ≡ s.1 → active t ≡ true →
+    G.StepOK 256 full owner s.1 clock (2,t,t % 8,active)
+actual_read_guard s t active clock loc load ht pending act =
+    (((ht,refl),act),pending,(actual_guard s loc).4 load)
+
+pub actual_barrier_guard : (s : Site) (active : G.Mask) (clock : G.Clock) →
+    Located s (scan 0 0 exact_words) → s.2 ≡ 2 → G.All 256 full s.1 clock →
+    (s.1 < 6) × (G.StepOK 256 full owner s.1 clock (1,0,0,active))
+actual_barrier_guard s active clock loc bar all = ((actual_guard s loc).2 bar,all)
+
+pub actual_barrier_pending_reject : (s : Site) (t : ℕ) (active : G.Mask) (clock : G.Clock) →
+    Located s (scan 0 0 exact_words) → s.2 ≡ 2 → t < 256 → clock t ≡ s.1 →
+    ¬ (G.StepOK 256 full owner s.1 clock (1,0,0,active))
+actual_barrier_pending_reject s t active clock loc bar ht pending =
+    G.no_early_release 256 full s.1 clock t (ht,refl) pending
+
+-- Actual same-slot write→read and read→next-write cases instantiate the
+-- general arbitrary-trace generation separation, not just static PC order.
+-- The caller supplies admitted intervening trace and the exact site epoch
+-- correspondence; actual memory visibility remains the previous premise.
+pub actual_shared_write_read : (ws rs : Site) (warp t : ℕ)
+    (wa ra : G.Mask) (clock : G.Clock) (middle : List G.Event) →
+    Located ws (scan 0 0 exact_words) → Located rs (scan 0 0 exact_words) →
+    ws.2 ≡ 3 → rs.2 ≡ 4 → warp < 8 → t < 256 → t % 8 ≡ warp →
+    clock (32 * warp) ≡ ws.1 → wa (32 * warp) ≡ true →
+    G.Valid 256 full ws.1 clock →
+    G.Run 256 full owner ws.1 clock middle → G.endg ws.1 middle ≡ rs.1 →
+    G.endc ws.1 clock middle t ≡ rs.1 → ra t ≡ true →
+    (ws.1 < G.endg ws.1 middle) × ¬ (G.NoArrival (32 * warp) middle)
+actual_shared_write_read ws rs warp t wa ra clock middle wl rl wk rk hw ht same pending act valid run endeq later active =
+    let wr = actual_write_guard ws warp wa clock wl wk hw pending act in
+    let rd0 = actual_read_guard rs t ra (G.endc ws.1 clock middle) rl rk ht later active in
+    let rd1 = subst (λ a. G.StepOK 256 full owner rs.1 (G.endc ws.1 clock middle) (2,t,a,ra)) same rd0 in
+    let rd = subst (λ e. G.StepOK 256 full owner e (G.endc ws.1 clock middle) (2,t,warp,ra)) (sym endeq) rd1 in
+    G.write_read_separated 256 full owner ws.1 clock (32 * warp) t warp wa ra middle valid wr run rd
+
+pub actual_shared_reuse : (rs ws : Site) (t warp : ℕ)
+    (ra wa : G.Mask) (clock : G.Clock) (middle : List G.Event) →
+    Located rs (scan 0 0 exact_words) → Located ws (scan 0 0 exact_words) →
+    rs.2 ≡ 4 → ws.2 ≡ 3 → t < 256 → warp < 8 → t % 8 ≡ warp →
+    clock t ≡ rs.1 → ra t ≡ true → G.Valid 256 full rs.1 clock →
+    G.Run 256 full owner rs.1 clock middle → G.endg rs.1 middle ≡ ws.1 →
+    G.endc rs.1 clock middle (32 * warp) ≡ ws.1 → wa (32 * warp) ≡ true →
+    (rs.1 < G.endg rs.1 middle) × ¬ (G.NoArrival t middle)
+actual_shared_reuse rs ws t warp ra wa clock middle rl wl rk wk ht hw same pending act valid run endeq later active =
+    let rd0 = actual_read_guard rs t ra clock rl rk ht pending act in
+    let rd = subst (λ a. G.StepOK 256 full owner rs.1 clock (2,t,a,ra)) same rd0 in
+    let wr0 = actual_write_guard ws warp wa (G.endc rs.1 clock middle) wl wk hw later active in
+    let wr = subst (λ e. G.StepOK 256 full owner e (G.endc rs.1 clock middle) (3,32 * warp,warp,wa)) (sym endeq) wr0 in
+    G.read_write_separated 256 full owner rs.1 clock t (32 * warp) warp ra wa middle valid rd run wr
