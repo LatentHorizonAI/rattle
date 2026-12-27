@@ -1,0 +1,1 @@
+{"classification": {"accepted": 750, "invalid": 220, "nonrepresentable": 8, "representable_reject": 28}, "direct_small_recurrence": 619, "frames": 1006, "large_matrix_or_polynomial": 167, "max_accepted_index": 18446744073709551615, "semantic_odd_sign_counterexample_rejected": 1, "source_assignment_groups": 7, "source_rational_calls": 19, "successful_halving_steps": 8148}
