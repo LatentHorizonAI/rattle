@@ -1,0 +1,24 @@
+error: `col` has goals that its tactic doesn't prove
+ --> native-tile-overlap/geometry_native.rt:5:1
+  |
+5 | pub fn col(tile:u64,group:u64,lane:u64,k:u64)->u64
+  | ^
+      this-call : ThisCall
+      args : { tile : ℕ; group : ℕ; lane : ℕ; k : ℕ; }
+      requires : ⟦tile < 2 × group < 4 × lane < 256 × k < 4⟧ where tile = args.tile, group = args.group, lane = args.lane, k = args.k
+      ranges : { tile : args.tile < (2 ^ 64); group : args.group < (2 ^ 64); lane : args.lane < (2 ^ 64); k : args.k < (2 ^ 64); }
+    goal returns, line 9 : ⟦result ≡ tile * 4096 + group * 1024 + lane * 4 + k⟧ where tile = args.tile, group = args.group, lane = args.lane, k = args.k, result = (((args.tile * 2048) + (args.group * 1024)) + (args.lane * 4)) + args.k
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for
+      -- `Rattle.n8192_guard.contracts.col-ensures-value {𝓁} record {} known.this-call known.args.tile known.args.group known.args.lane known.args.k (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ known.args.tile 2048) (Prim.Native.Nat.◌*◌ known.args.group 1024)) (Prim.Native.Nat.◌*◌ known.args.lane 4)) known.args.k)`
+      -- at `known.args.tile` = `1`, `known.args.group` = `0`, `known.args.lane` = `0`, `known.args.k` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_guard.crate.needs use col-returns-goal
+      pub col-returns {𝓁} : col-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      col-returns known = grind_qf
+
+found 1 error
