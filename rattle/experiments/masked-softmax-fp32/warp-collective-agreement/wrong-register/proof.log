@@ -1,0 +1,8 @@
+error: expected type `nextvalue captured e e.0 ≡ input e.0`, but this has type `replace captured e.0 e.5 e.0 ≡ e.5`
+  --> wrong-register/Field.antt:98:25
+   |
+98 |           λ seen. (ok.0,replace_own captured e.0 e.5 ∙ ok.6))
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (pick (eqnat e.0 e.0) e.5 (captured e.0)) (input e.0)` (expected) and `Path ℕ (pick (eqnat e.0 e.0) e.5 (captured e.0)) e.5` (found)
+
+found 1 error
