@@ -1,0 +1,16 @@
+{
+  "base_source_sha256": "7792db28a2086d8ca37e0752fce685b724c4974de42fda020510238e71342ffe",
+  "mutant_source_sha256": "630dbd156932e74fcaa66af4f203c8553b1f2e74ddea37b50e50a64f095ddaef",
+  "mutant_theorem_sha256": "2d1fcba7dfdaf844155a6b5b1fb5f6dbdd485504b7cbcc4325a048518e99b6d2",
+  "mutant_typing_sha256": "5d8a9d4fe26f1370a6af94cd52bfbf32372a5d0b56e0f33f76a22b6c12534752",
+  "mutant_elf_sha256": "d129fe529bba0cd1569f3f7365d7a9b44cb4fddedc9656e643d3ccdf25c93a5d",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "witness_rc": 42,
+  "mutation": {
+    "before": "G.StepOK 256 full owner s.1 clock (2,t,t % 8,active)",
+    "after": "G.StepOK 256 full owner s.1 clock (2,t,t % 4,active)"
+  },
+  "reason": "StepOK read relation erases address; signature-only modification was definitionally equal. Not a runtime GPU mutation. Explicit event address projection now separately required."
+}
