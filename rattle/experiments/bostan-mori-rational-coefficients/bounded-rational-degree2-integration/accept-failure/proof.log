@@ -1,0 +1,9 @@
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> <workspace>/bostan-rat-integration-v2.iYxKKD/accept-failure/Integration.antt:436:40
+    |
+436 | failed_outcome f p q n out h = absurd (grind_qf h)
+    |                                        ^^^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `BR`, `M.Coprime out.n out.d`, `M.Coprime q.0.n q.0.d`, and more: 5. By the other facts alone, the goal fails, where it asks for `⊥`, at `out.d` = `1`, `out.sg` = `false`, `q.0.d` = `1`, `q.0.sg` = `false`, `q.1.d` = `1`, `q.1.sg` = `false`, `q.2.d` = `1`, `q.2.sg` =
+        `false`, `p.0.d` = `1`, `p.0.sg` = `false`, `p.1.d` = `1`, `p.1.sg` = `false`, and 9 more terms
+
+found 1 error
