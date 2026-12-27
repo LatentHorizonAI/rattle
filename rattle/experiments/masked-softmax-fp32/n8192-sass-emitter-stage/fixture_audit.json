@@ -1,0 +1,18 @@
+{
+  "fixture_scope": "prior block256 direct cubin only; not candidate",
+  "fixture_cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+  "fixture_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+  "decoded_slots": 88,
+  "reachable_slots": 81,
+  "generated_emitter_sha256": "f9fb6de84bf48cfaa889981bbde44424d6af0375bf9db50dcf135b8f3025b5a4",
+  "emitter_source_static_roundtrip_slots": 88,
+  "negative_controls": {
+    "wrong_fixture_cannot_pass_candidate": true,
+    "truncated_elf": true,
+    "corrupt_word": true,
+    "unresolved_target": true,
+    "reachable_cycle": true,
+    "missing_tool": true,
+    "wrong_tool_hash": true
+  }
+}
