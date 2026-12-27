@@ -1,0 +1,9 @@
+error: expected type `All n M g clock`, but this has type `StepOK n M owner g clock (1, t, a, m)`
+   --> early-release/Field.antt:123:86
+    |
+123 | step_preserve n M owner g clock (suc zero,t,a,m) h ok = release_preserve n M g clock ok
+    |                                                                                      ^^
+      computed as far as they go, the two types differ only where one has `Path ℕ (clock t') (suc g)` (expected) and the other has `g ≤ clock t' × clock t' ≤ suc g`
+      (found), both beneath the binder `t'`
+
+found 1 error
