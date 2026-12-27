@@ -1,0 +1,13 @@
+error: expected type `e.2 ≡ tag`, but this has type `e.2 ≡ e.2`
+   --> wrong-qualifier/Field.antt:117:61
+    |
+117 | wrong_qualifier_reject n M g tag input count e bad ok = bad ok.3
+    |                                                             ^^^^
+
+error: expected type `e.2 ≡ tag`, but this has type `e.2 ≡ e.2`
+   --> wrong-qualifier/Field.antt:246:30
+    |
+246 |     (run.0.0,run.0.1,run.0.2,run.0.3,run.0.4,
+    |                              ^^^^^^^
+
+found 2 errors
