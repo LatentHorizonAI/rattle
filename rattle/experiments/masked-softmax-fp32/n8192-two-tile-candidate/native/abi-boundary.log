@@ -1,0 +1,5 @@
+error: the program needs `n8192_guard::getchar`, which is foreign or which its crate's theorem leaves out
+
+error: the program needs `n8192_guard::putchar`, which is foreign or which its crate's theorem leaves out
+
+found 2 errors
