@@ -1,0 +1,206 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Two-level float4 geometry and logical cache/scratch resource model.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Nat use div-add-mod', div-lt_iff_lt-mul, mod-lt, mul-le-mul_right,
+  mul-le-mul_left, mul_assoc, mul_comm, mul-add, add-mul, suc-mul
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌, ◌∙◌, refl, sym, ap
+
+-- r4 exact geometry: group q<4, thread(tid)<256, component k<4.
+-- Add independent 4096-element tile t<2; equivalent to 8 float4/lane.
+abbrev pub index : ℕ → ℕ → ℕ → ℕ → ℕ
+index tile group tid k = tile * 4096 + group * 1024 + tid * 4 + k
+
+abbrev pub vector : ℕ → ℕ → ℕ → ℕ
+vector tile group tid = tile * 1024 + group * 256 + tid
+
+pub vector_index : (tile group tid k : ℕ) →
+    index tile group tid k ≡ 4 * vector tile group tid + k
+vector_index tile group tid k = grind_qf
+
+pub index_bound : (tile group tid k : ℕ) →
+    tile < 2 → group < 4 → tid < 256 → k < 4 → index tile group tid k < 8192
+index_bound tile group tid k ht hg hl hk = grind_qf (ht,hg,hl,hk)
+
+pub index_injective : (t1 t2 g1 g2 l1 l2 k1 k2 : ℕ) →
+    g1 < 4 → g2 < 4 → l1 < 256 → l2 < 256 → k1 < 4 → k2 < 4 →
+    index t1 g1 l1 k1 ≡ index t2 g2 l2 k2 →
+    (t1 ≡ t2) × (g1 ≡ g2) × (l1 ≡ l2) × (k1 ≡ k2)
+index_injective t1 t2 g1 g2 l1 l2 k1 k2 h1 h2 h3 h4 h5 h6 eq =
+    (grind_qf (h1,h2,h3,h4,h5,h6,eq),grind_qf (h1,h2,h3,h4,h5,h6,eq),
+     grind_qf (h1,h2,h3,h4,h5,h6,eq),grind_qf (h1,h2,h3,h4,h5,h6,eq))
+
+abbrev pub decode : ℕ → ℕ × ℕ × ℕ × ℕ
+decode i = (i / 4096,(i % 4096) / 1024,((i % 4096) % 1024) / 4,((i % 4096) % 1024) % 4)
+
+pub decode_reconstruct : (i : ℕ) →
+    index (decode i).0 (decode i).1 (decode i).2 (decode i).3 ≡ i
+decode_reconstruct i =
+    grind_qf (div-add-mod' i 4096,div-add-mod' (i % 4096) 1024,
+      div-add-mod' ((i % 4096) % 1024) 4)
+
+pub decode_bounds : (i : ℕ) → i < 8192 →
+    ((decode i).0 < 2) × ((decode i).1 < 4) × ((decode i).2 < 256) × ((decode i).3 < 4)
+decode_bounds i hi =
+    ((div-lt_iff_lt-mul {k = 4096} {x = i} {y = 2} grind_qf).1 hi,
+     (div-lt_iff_lt-mul {k = 1024} {x = i % 4096} {y = 4} grind_qf).1 (mod-lt i {m = 4096} grind_qf),
+     (div-lt_iff_lt-mul {k = 4} {x = (i % 4096) % 1024} {y = 256} grind_qf).1
+       (mod-lt (i % 4096) {m = 1024} grind_qf),
+     mod-lt ((i % 4096) % 1024) {m = 4} grind_qf)
+
+pub arbitrary_row_coverage : (n i : ℕ) → n ≤ 8192 → i < n →
+    (((decode i).0 < 2) × ((decode i).1 < 4) × ((decode i).2 < 256) × ((decode i).3 < 4)) ×
+    (index (decode i).0 (decode i).1 (decode i).2 (decode i).3 ≡ i)
+arbitrary_row_coverage n i hn hi = (decode_bounds i (grind_qf (hn,hi)),decode_reconstruct i)
+
+-- Full vector only if all four components are in range. A scalar tail
+-- must test each component; padded allocation never authorizes masked loads.
+abbrev pub FullVector : ℕ → ℕ → Type 0
+FullVector n v = 4 * v + 3 < n
+
+abbrev pub ScalarValid : ℕ → ℕ → ℕ → Type 0
+ScalarValid n v k = (k < 4) × (4 * v + k < n)
+
+pub full_vector_safe : (n v k : ℕ) → FullVector n v → k < 4 → ScalarValid n v k
+full_vector_safe n v k full hk = (hk,grind_qf (full,hk))
+
+pub tail_not_vector : (n v : ℕ) → 4 * v < n → n ≤ 4 * v + 3 → ¬ (FullVector n v)
+tail_not_vector n v lo hi full = absurd (grind_qf (hi,full))
+
+pub vector_prefix_partition : (n : ℕ) →
+    (n ≡ 4 * (n / 4) + n % 4) × (n % 4 < 4)
+vector_prefix_partition n = (grind_qf (div-add-mod' n 4),mod-lt n {m = 4} grind_qf)
+
+pub whole_prefix_safe : (n v : ℕ) → v < n / 4 → FullVector n v
+whole_prefix_safe n v hv = grind_qf (hv,(vector_prefix_partition n).0)
+
+pub scalar_tail_safe : (n k : ℕ) → k < n % 4 → ScalarValid n (n / 4) k
+scalar_tail_safe n k hk =
+    (grind_qf (hk,(vector_prefix_partition n).1),grind_qf (hk,(vector_prefix_partition n).0))
+
+pub scalar_tail_complete : (n k : ℕ) → ScalarValid n (n / 4) k → k < n % 4
+scalar_tail_complete n k h = grind_qf (h.1,(vector_prefix_partition n).0)
+
+pub no_extra_vector : (n v : ℕ) → n / 4 ≤ v → ¬ (FullVector n v)
+no_extra_vector n v hv full = absurd (grind_qf (hv,full,(vector_prefix_partition n).0,(vector_prefix_partition n).1))
+
+-- Row stride in elements, which may be padded for guarded scalar tail.
+-- extent is an exclusive byte bound for a real allocated region (external).
+abbrev pub address : ℕ → ℕ → ℕ → ℕ → ℕ
+address base stride row col = base + 4 * (row * stride + col)
+
+pub row_element_extent : (B n stride row col : ℕ) →
+    row < B → n ≤ stride → col < n →
+    row * stride + col + 1 ≤ B * stride
+row_element_extent B n stride row col hb hs hc =
+    grind_qf (mul-le-mul_right {m = suc row} {n = B} stride (grind_qf hb),suc-mul row stride,hs,hc)
+
+pub scalar_address_safe : (base B n stride row col extent : ℕ) →
+    row < B → n ≤ stride → col < n → base + 4 * (B * stride) ≤ extent →
+    address base stride row col + 4 ≤ extent
+scalar_address_safe base B n stride row col extent hb hs hc he =
+    grind_qf (mul-le-mul_left 4 (row_element_extent B n stride row col hb hs hc),he)
+
+pub vector_address_safe : (base B n stride row v extent : ℕ) →
+    row < B → n ≤ stride → FullVector n v → base + 4 * (B * stride) ≤ extent →
+    address base stride row (4 * v) + 16 ≤ extent
+vector_address_safe base B n stride row v extent hb hs hv he =
+    grind_qf (scalar_address_safe base B n stride row (4 * v + 3) extent hb hs hv he)
+
+pub row_stride_factor : (row q : ℕ) → row * (4 * q) ≡ 4 * (row * q)
+row_stride_factor row q =
+    sym (mul_assoc row 4 q) ∙ ap (λ x. x * q) (mul_comm row 4) ∙ mul_assoc 4 row q
+
+pub vector_aligned : (base_q stride_q row v : ℕ) →
+    address (16 * base_q) (4 * stride_q) row (4 * v) ≡ 16 * (base_q + row * stride_q + v)
+vector_aligned base_q stride_q row v = grind_qf (row_stride_factor row stride_q)
+
+pub vector_nonoverlap : (base stride row v w : ℕ) → v < w →
+    address base stride row (4 * v) + 16 ≤ address base stride row (4 * w)
+vector_nonoverlap base stride row v w hv = grind_qf hv
+
+pub row_nonoverlap : (base stride r s i j : ℕ) → 0 < stride → r < s →
+    i < stride → j < stride → address base stride r i + 4 ≤ address base stride s j
+row_nonoverlap base stride r s i j hp hr hi hj =
+    grind_qf (mul-le-mul_right {m = suc r} {n = s} stride (grind_qf hr),suc-mul r stride,hi)
+
+-- Exact scratch allocation: first tile's 4096 local weights, summary
+-- starts after 16384B. Backward stores P and G in disjoint 16KiB lanes.
+abbrev pub scratch_f : ℕ → ℕ
+scratch_f i = 4 * i
+abbrev pub scratch_p : ℕ → ℕ
+scratch_p i = 4 * i
+abbrev pub scratch_g : ℕ → ℕ
+scratch_g i = 16384 + 4 * i
+
+pub scratch_forward_safe : (i : ℕ) → i < 4096 → scratch_f i + 4 ≤ 16384
+scratch_forward_safe i hi = grind_qf hi
+
+pub scratch_backward_safe : (i j : ℕ) → i < 4096 → j < 4096 →
+    (scratch_p i + 4 ≤ scratch_g j) × (scratch_g j + 4 ≤ 32768)
+scratch_backward_safe i j hi hj = (grind_qf hi,grind_qf hj)
+
+pub scratch_nonoverlap : (i j : ℕ) → i < j → scratch_f i + 4 ≤ scratch_f j
+scratch_nonoverlap i j h = grind_qf h
+
+pub scratch_owned_unique : (g1 g2 t1 t2 k1 k2 : ℕ) →
+    g1 < 4 → g2 < 4 → t1 < 256 → t2 < 256 → k1 < 4 → k2 < 4 →
+    scratch_f (index 0 g1 t1 k1) ≡ scratch_f (index 0 g2 t2 k2) →
+    (g1 ≡ g2) × (t1 ≡ t2) × (k1 ≡ k2)
+scratch_owned_unique g1 g2 t1 t2 k1 k2 h1 h2 h3 h4 h5 h6 eq =
+    let x = index_injective 0 0 g1 g2 t1 t2 k1 k2 h1 h2 h3 h4 h5 h6 (grind_qf eq) in
+    (x.1,x.2,x.3)
+
+-- Logical cache payload only, not actual machine register allocation.
+abbrev pub all_cache_f : ℕ
+all_cache_f = 8 * 4
+abbrev pub split_cache_f : ℕ
+split_cache_f = 4 * 4
+abbrev pub all_cache_b : ℕ
+all_cache_b = 2 * all_cache_f
+abbrev pub split_cache_b : ℕ
+split_cache_b = 2 * split_cache_f
+
+pub payload_comparison : (all_cache_f ≡ 32) × (split_cache_f ≡ 16) ×
+    (all_cache_b ≡ 64) × (split_cache_b ≡ 32)
+payload_comparison = (refl,refl,refl,refl)
+
+abbrev pub global_f_bytes : ℕ → ℕ
+global_f_bytes n = 8 * n
+abbrev pub global_b_bytes : ℕ → ℕ
+global_b_bytes n = 12 * n
+abbrev pub scratch_f_bytes : ℕ → ℕ
+scratch_f_bytes n0 = 8 * n0
+abbrev pub scratch_b_bytes : ℕ → ℕ
+scratch_b_bytes n0 = 16 * n0
+
+-- A first-tile GLOBAL temporary would incur an extra write+read. An
+-- on-chip scratch variant has the same logical extra payload moved but
+-- not through global buffers; no statement about actual DRAM/cache.
+abbrev pub global_temp_f_bytes : ℕ → ℕ → ℕ
+global_temp_f_bytes n n0 = 8 * n + 8 * n0
+
+pub scratch_traffic_bound : (n n0 : ℕ) → n0 ≤ 4096 → n0 ≤ n →
+    (scratch_f_bytes n0 ≤ 32768) × (scratch_b_bytes n0 ≤ 65536) ×
+    (global_f_bytes n ≤ global_temp_f_bytes n n0)
+scratch_traffic_bound n n0 h0 hn = (grind_qf h0,grind_qf h0,grind_qf)
+
+-- Aligned vector-only candidate is an experimental dispatch guard.
+-- Scalar-tail extension requires explicit padded row stride and separate
+-- scalar loads; arbitrary nonmultiple contiguous N remains old fallback.
+abbrev pub Candidate : ℕ → ℕ → Bool → Type 0
+Candidate n stride aligned =
+    (4096 < n) × (n ≤ 8192) × (n % 4 ≡ 0) ×
+    (n ≤ stride) × (stride % 4 ≡ 0) × (aligned ≡ true)
+
+pub exact_8192_candidate : Candidate 8192 8192 true
+exact_8192_candidate = (grind_qf,grind_qf,refl,grind_qf,refl,refl)
+
+pub reject_unaligned : (n stride : ℕ) → ¬ (Candidate n stride false)
+reject_unaligned n stride h = absurd (grind_qf h.5)
+
+pub reject_excess : (n stride : ℕ) → 8192 < n → ¬ (Candidate n stride true)
+reject_excess n stride hi h = absurd (grind_qf (hi,h.1))
+
+pub reject_partial : (n stride : ℕ) → 0 < n % 4 → ¬ (Candidate n stride true)
+reject_partial n stride hi h = absurd (grind_qf (hi,h.2))
