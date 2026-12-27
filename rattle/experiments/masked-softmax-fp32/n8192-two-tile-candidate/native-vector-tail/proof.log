@@ -1,0 +1,23 @@
+error: `full` has goals that its tactic doesn't prove
+  --> native-vector-tail/geometry_native.rt:21:1
+   |
+21 | pub fn full(n:u64,v:u64)->bool
+   | ^
+      this-call : ThisCall
+      args : { n : ℕ; v : ℕ; }
+      requires : ⟦n ≤ 8192 × v ≤ 2048⟧ where n = args.n, v = args.v
+      ranges : { n : args.n < (2 ^ 64); v : args.v < (2 ^ 64); }
+    goal returns, line 25 : ⟦result ≡ true → 4 * v + 3 < n⟧ where n = args.n, v = args.v, result = ltb (4 * args.v) args.n
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ (Prim.Native.Nat.◌*◌ 4 known.args.v) 3) known.args.n`, at `known.args.n` = `1`
+      -- `known.args.v` = `0`, `native.Bool.ltb (Prim.Native.Nat.◌*◌ 4 known.args.v) known.args.n` = `std.Bool.true`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_guard.crate.needs use full-returns-goal
+      pub full-returns {𝓁} : full-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      full-returns known = grind_qf
+
+found 1 error
