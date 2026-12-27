@@ -1,0 +1,307 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact positive binary32 grid in units U = 2^-149.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌
+from native.Nat use add-suc, suc-add, mul-suc, suc-mul, add-mul, mul-add, mul_assoc, mul_comm, le-suc_iff, le_of_suc-le-suc, not-suc-le-zero, div-add-mod', div-eq_of_lt-le, mod-eq_of_lt, div-eq_of_lt, div-lt_iff_lt-mul, mod-lt, div-mul-le_self, le-div_iff_mul-le, mul-le-mul_left, mul-le-mul_right
+from std.Bool use Bool, true, false
+from std.Logic use ◌⊎◌, inl, inr
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+
+abbrev pub base : ℕ
+base = 8388608
+abbrev pub maxfinite : ℕ
+maxfinite = 2139095039
+
+abbrev pub pow2 : ℕ → ℕ
+pow2 zero = 1
+pow2 (suc e) = 2 * pow2 e
+
+pub pow2_positive : (e : ℕ) → 0 < pow2 e
+pow2_positive zero = grind_qf
+pow2_positive (suc e) = grind_qf (pow2_positive e)
+
+pub pow2_mono : (e f : ℕ) → e ≤ f → pow2 e ≤ pow2 f
+pow2_mono zero f h = grind_qf (pow2_positive f)
+pow2_mono (suc e) zero h = absurd (not-suc-le-zero h)
+pow2_mono (suc e) (suc f) h = grind_qf (pow2_mono e f (le_of_suc-le-suc h))
+
+abbrev pub spacing : ℕ → ℕ
+spacing zero = 1
+spacing (suc e) = pow2 e
+
+pub spacing_mono : (e f : ℕ) → e ≤ f → spacing e ≤ spacing f
+spacing_mono zero zero h = grind_qf
+spacing_mono zero (suc f) h = grind_qf (pow2_positive f)
+spacing_mono (suc e) zero h = absurd (not-suc-le-zero h)
+spacing_mono (suc e) (suc f) h = pow2_mono e f (le_of_suc-le-suc h)
+
+abbrev pub code : ℕ → ℕ → ℕ
+code e m = e * base + m
+
+abbrev pub exponent : ℕ → ℕ
+exponent b = b / base
+abbrev pub fracbits : ℕ → ℕ
+fracbits b = b % base
+
+abbrev pub lattice : ℕ → ℕ → ℕ
+lattice zero m = m
+lattice (suc e) m = (base + m) * pow2 e
+
+abbrev pub value : ℕ → ℕ
+value b = lattice (exponent b) (fracbits b)
+
+pub canonical_code : (e m : ℕ) → m < base →
+    (exponent (code e m) ≡ e) × (fracbits (code e m) ≡ m)
+canonical_code e m hm =
+    let q = div-eq_of_lt-le {k = e} base {m = code e m}
+      grind_qf (grind_qf (hm,add-mul e 1 base)) in
+    (q,grind_qf (div-add-mod' (code e m) base,ap (λ t. t * base + fracbits (code e m)) q))
+
+pub code_value : (e m : ℕ) → m < base → value (code e m) ≡ lattice e m
+code_value e m h =
+    let qr = canonical_code e m h in
+    ap (λ t. lattice t (fracbits (code e m))) qr.0 ∙ ap (lattice e) qr.1
+
+pub digits_reconstruct : (b : ℕ) → code (exponent b) (fracbits b) ≡ b
+digits_reconstruct b = div-add-mod' b base
+
+pub canonical_fields_value : (b : ℕ) →
+    value b ≡ lattice (exponent b) (fracbits b)
+canonical_fields_value b = refl
+
+pub exponent_mono : (a b : ℕ) → a ≤ b → exponent a ≤ exponent b
+exponent_mono a b h =
+    (le-div_iff_mul-le {k = base} {x = exponent a} {y = b} grind_qf).1
+       (grind_qf (div-mul-le_self a base,h))
+
+-- Every adjacent positive grid point changes by the spacing of the
+-- LOWER binade, even when crossing a normal exponent boundary.
+pub same_binade_step : (e m : ℕ) → lattice e (suc m) ≡ lattice e m + spacing e
+same_binade_step zero m = grind_qf
+same_binade_step (suc e) m = grind_qf (add-mul (base + m) 1 (pow2 e))
+
+pub boundary_step : (e : ℕ) → lattice (suc e) zero ≡ lattice e (base - 1) + spacing e
+boundary_step zero = grind_qf
+boundary_step (suc e) = grind_qf
+
+pub adjacent_value : (b : ℕ) → value (suc b) ≡ value b + spacing (exponent b)
+adjacent_value b =
+    let e = exponent b in let m = fracbits b in
+    let mr : m ≤ suc 8388606 = grind_qf (mod-lt b {m = base} grind_qf) in
+    elim ((le-suc_iff {m = m} {n = 8388606}).0 mr) [
+      inl small ↦
+        let eq : suc b ≡ code e (suc m) = grind_qf (digits_reconstruct b) in
+        ap value eq ∙ code_value e (suc m) (grind_qf small) ∙ same_binade_step e m
+    | inr edge ↦
+        let eq : suc b ≡ code (suc e) zero = grind_qf (digits_reconstruct b,edge,suc-mul e base) in
+        ap value eq ∙ code_value (suc e) zero grind_qf ∙ boundary_step e
+        ∙ ap (λ t. lattice e t + spacing e) (sym edge)
+    ]
+
+pub span_monotone : (b k : ℕ) → value b ≤ value (b + k)
+span_monotone b zero = grind_qf
+span_monotone b (suc k) =
+    grind_qf (span_monotone b k,ap value (add-suc b k),adjacent_value (b + k))
+
+pub span_upper : (b k : ℕ) →
+    value (b + k) ≤ value b + k * spacing (exponent (b + k))
+span_upper b zero = grind_qf
+span_upper b (suc k) =
+    let local = spacing_mono (exponent (b + k)) (exponent (b + suc k))
+      (exponent_mono (b + k) (b + suc k) grind_qf) in
+    let scaled = mul-le-mul_left k local in
+    grind_qf (span_upper b k,ap value (add-suc b k),adjacent_value (b + k),local,scaled,
+      suc-mul k (spacing (exponent (b + suc k))))
+
+abbrev pub Within : ℕ → ℕ → ℕ → Type 0
+Within a b k = (a ≤ b + k) × (b ≤ a + k)
+
+pub ordered_grid_error : (a b k : ℕ) → a ≤ b → b ≤ a + k →
+    Within (value a) (value b) (k * spacing (exponent b))
+ordered_grid_error a b k h hd =
+    let delta = b - a in
+    let join : a + delta ≡ b = grind_qf h in
+    let e = ap value join in
+    let sp = ap (λ t. spacing (exponent t)) join in
+    let mon = span_monotone a delta in
+    let bd = span_upper a delta in
+    let mul = mul-le-mul_right {m = delta} {n = k} (spacing (exponent b)) (grind_qf (h,hd)) in
+    let eq = ap (λ t. delta * t) sp in
+    (grind_qf (e,mon),grind_qf (e,bd,eq,mul))
+
+pub reverse_grid_error : (a b k : ℕ) → b ≤ a → a ≤ b + k →
+    Within (value a) (value b) (k * spacing (exponent a))
+reverse_grid_error a b k h hd =
+    let p = ordered_grid_error b a k h hd in (p.1,p.0)
+
+-- Absolute bounds compose with exact rational units. For ideal numerator N
+-- over D in min-subnormal units, caller supplies correct-reference rounding
+-- enclosure in doubled units. No transcendental or SFU proof is assumed.
+pub within_scale : (a b e scale : ℕ) → Within a b e →
+    Within (a * scale) (b * scale) (e * scale)
+within_scale a b e scale h =
+    (grind_qf (mul-le-mul_right scale h.0,add-mul b e scale),
+     grind_qf (mul-le-mul_right scale h.1,add-mul a e scale))
+
+pub within_triangle : (a b c e f : ℕ) → Within a b e → Within b c f →
+    Within a c (e + f)
+within_triangle a b c e f h k = (grind_qf (h.0,k.0),grind_qf (h.1,k.1))
+
+pub reference_plus_approx : (observed reference numerator den stepError referenceSpacing : ℕ) →
+    0 < den → Within (value observed) (value reference) stepError →
+    Within (value reference * (2 * den)) (2 * numerator) (referenceSpacing * den) →
+    Within (value observed * (2 * den)) (2 * numerator) (stepError * (2 * den) + referenceSpacing * den)
+reference_plus_approx observed reference numerator den stepError referenceSpacing hd a r =
+    within_triangle (value observed * (2 * den)) (value reference * (2 * den))
+      (2 * numerator) (stepError * (2 * den)) (referenceSpacing * den)
+      (within_scale (value observed) (value reference) stepError (2 * den) a) r
+
+-- A correctly rounded reference is within half the larger adjacent
+-- step when the midpoint inequalities hold. The maximum finite value
+-- may use the virtual next power of two, not a finite observed output.
+pub midpoint_reference : (prev cur next numerator den step : ℕ) →
+    prev ≤ cur → cur ≤ next → cur ≤ prev + step → next ≤ cur + step →
+    (prev + cur) * den ≤ 2 * numerator → 2 * numerator ≤ (cur + next) * den →
+    Within (cur * (2 * den)) (2 * numerator) (step * den)
+midpoint_reference prev cur next numerator den step p q ep en low high =
+    let pm = mul-le-mul_right den ep in let nm = mul-le-mul_right den en in
+    let cur2 = nat_assoc_helper cur den in
+    (grind_qf (pm,low,add-mul prev cur den,add-mul prev step den,cur2),
+     grind_qf (nm,high,add-mul cur next den,add-mul cur step den,cur2))
+  where
+    nat_assoc_helper : (c d : ℕ) → c * (2 * d) ≡ c * d + c * d
+    nat_assoc_helper c d = let eq : 2 * d ≡ d + d = grind_qf (add-mul 1 1 d) in ap (λ t. c * t) eq ∙ mul-add c d d
+
+-- FTZ output branch: if the unflushed approximation was a subnormal,
+-- absolute error is bounded by its actual size plus its prior error.
+pub subnormal_value : (b : ℕ) → b < base → value b ≡ b
+subnormal_value b hb =
+    ap (λ e. lattice e (fracbits b)) (div-eq_of_lt hb) ∙ mod-eq_of_lt hb
+
+pub ftz_absolute : (unflushed numerator den preError : ℕ) →
+    unflushed < base → Within (value unflushed * den) numerator preError →
+    numerator ≤ (base - 1) * den + preError
+ftz_absolute unflushed numerator den preError h e =
+    let m = mul-le-mul_right {m = unflushed} {n = base - 1} den (grind_qf h) in
+    grind_qf (ap (λ t. t * den) (subnormal_value unflushed h),e.1,m)
+
+-- Positive normal RCP input x between 2^-126 and 2^126, inclusive,
+-- has exact ideal units 2^298/value(x) and stays within normal finite range.
+pub reciprocal_normal_range : (v : ℕ) → base ≤ v → v ≤ pow2 275 →
+    (0 < v) × (base * v ≤ pow2 298) × (pow2 298 ≤ pow2 275 * v)
+reciprocal_normal_range v lo hi =
+    let a = mul-le-mul_left base hi in
+    let b = mul-le-mul_left (pow2 275) lo in
+    (grind_qf lo,grind_qf a,grind_qf b)
+
+-- Accept positive finite encodings and either signed representation of
+-- zero, normalized to positive zero. Reject negative nonzero or exponent255.
+abbrev pub ValidBits : ℕ → ℕ → Type 0
+ValidBits raw canonical =
+    ((raw ≤ maxfinite) × (canonical ≡ raw)) ⊎ ((raw ≡ 2147483648) × (canonical ≡ zero))
+
+pub positive_zero_admitted : ValidBits zero zero
+positive_zero_admitted = inl (grind_qf,refl)
+pub negative_zero_admitted : ValidBits 2147483648 zero
+negative_zero_admitted = inr (refl,refl)
+
+pub positive_nonfinite_reject : (raw canonical : ℕ) → 2139095040 ≤ raw → raw < 2147483648 →
+    ¬ (ValidBits raw canonical)
+positive_nonfinite_reject raw c lo hi h = elim h [
+    inl p ↦ absurd (grind_qf (lo,p.0))
+  | inr p ↦ absurd (grind_qf (hi,p.0))
+  ]
+
+pub negative_nonzero_reject : (raw canonical : ℕ) → 2147483648 < raw → ¬ (ValidBits raw canonical)
+negative_nonzero_reject raw c hi h = elim h [
+    inl p ↦ absurd (grind_qf (hi,p.0))
+  | inr p ↦ absurd (grind_qf (hi,p.0))
+  ]
+
+pub finite_exponent : (b : ℕ) → b ≤ maxfinite → exponent b < 255
+finite_exponent b h =
+    (div-lt_iff_lt-mul {k = base} {x = b} {y = 255} grind_qf).1 (grind_qf h)
+
+-- Analytic exp2 oracle is an explicit enclosure assumption. If x=-a/b,
+-- exp2(x) = exp(-a*ln2/b). Earlier verified rational exp tail construction
+-- can enclose these endpoints if a sound ln2 bracket and real monotonicity
+-- are supplied. This theorem propagates EVERY value in the enclosure;
+-- it does not assert the device instruction implements real exp2.
+pub interval_reference : (lo hi actual center radius : ℕ) → lo ≤ actual → actual ≤ hi →
+    Within center lo radius → Within center hi radius → Within center actual radius
+interval_reference lo hi actual center radius hl hh a b =
+    (grind_qf (hl,a.0),grind_qf (hh,b.1))
+
+pub enclosed_reference_plus_approx : (observed reference lo hi actual den err radius : ℕ) →
+    0 < den → lo ≤ 2 * actual → 2 * actual ≤ hi →
+    Within (value observed) (value reference) err →
+    Within (value reference * (2 * den)) lo (radius * den) →
+    Within (value reference * (2 * den)) hi (radius * den) →
+    Within (value observed * (2 * den)) (2 * actual) (err * (2 * den) + radius * den)
+enclosed_reference_plus_approx obs ref lo hi actual den err radius hd hl hh e rl rh =
+    reference_plus_approx obs ref actual den err radius hd e
+      (interval_reference lo hi (2 * actual) (value ref * (2 * den)) (radius * den) hl hh rl rh)
+
+-- Finite sample maximum is not a universal error envelope. Keep the
+-- tested outputs identical; change only one genuinely unprobed input.
+abbrev pub eq_nat : ℕ → ℕ → Bool
+eq_nat zero zero = true
+eq_nat zero (suc b) = false
+eq_nat (suc a) zero = false
+eq_nat (suc a) (suc b) = eq_nat a b
+
+pub eq_nat_refl : (a : ℕ) → eq_nat a a ≡ true
+eq_nat_refl zero = refl
+eq_nat_refl (suc a) = eq_nat_refl a
+
+pub eq_nat_false : (a b : ℕ) → ¬ (a ≡ b) → eq_nat a b ≡ false
+eq_nat_false zero zero h = absurd (h refl)
+eq_nat_false zero (suc b) h = refl
+eq_nat_false (suc a) zero h = refl
+eq_nat_false (suc a) (suc b) h = eq_nat_false a b (λ e. h (ap suc e))
+
+abbrev pub pick : Bool → ℕ → ℕ → ℕ
+pick true a b = a
+pick false a b = b
+
+abbrev pub override : (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ
+override f omitted bad x = pick (eq_nat x omitted) bad (f x)
+
+pub override_same : (f : ℕ → ℕ) (omitted bad x : ℕ) → ¬ (x ≡ omitted) →
+    override f omitted bad x ≡ f x
+override_same f omitted bad x h = ap (λ t. pick t bad (f x)) (eq_nat_false x omitted h)
+
+pub override_changed : (f : ℕ → ℕ) (omitted bad : ℕ) →
+    override f omitted bad omitted ≡ bad
+override_changed f omitted bad = ap (λ t. pick t bad (f omitted)) (eq_nat_refl omitted)
+
+pub unprobed_countermodel : (Sampled : ℕ → Type 0) (ideal observed : ℕ → ℕ)
+    (omitted bad k : ℕ) → ¬ (Sampled omitted) → ¬ (Within bad (ideal omitted) k) →
+    ((x : ℕ) → Sampled x → override observed omitted bad x ≡ observed x) ×
+    ¬ (Within (override observed omitted bad omitted) (ideal omitted) k)
+unprobed_countermodel Sampled ideal observed omitted bad k unseen outside =
+    (λ x hs. override_same observed omitted bad x (λ e. unseen (subst_sample Sampled e hs)),
+     λ h. outside (subst_within (override_changed observed omitted bad) h))
+  where
+    subst_sample : (P : ℕ → Type 0) {a b : ℕ} → a ≡ b → P a → P b
+    subst_sample P e h = subst P e h
+    subst_within : {a b c k : ℕ} → a ≡ b → Within a c k → Within b c k
+    subst_within {c = c}{k = k} e h = subst (λ t. Within t c k) e h
+
+-- If only the sampled values are supplied and an admissible omitted
+-- input/output pair can violate the bound, the sampled maximum cannot
+-- logically imply universal validity. The alternative is even finite.
+pub endpoint_bad_above : (ref k : ℕ) → ref + k < maxfinite →
+    ¬ (Within maxfinite ref k)
+endpoint_bad_above ref k h w = absurd (grind_qf (h,w.0))
+
+pub endpoint_bad_below : (ref k : ℕ) → k < ref → ¬ (Within zero ref k)
+endpoint_bad_below ref k h w = absurd (grind_qf (h,w.1))
+
+pub pick_finite : (c : Bool) (a b : ℕ) → a ≤ maxfinite → b ≤ maxfinite → pick c a b ≤ maxfinite
+pick_finite true a b p q = p
+pick_finite false a b p q = q
+
+pub override_finite : (f : ℕ → ℕ) (omitted bad x : ℕ) →
+    ((u : ℕ) → f u ≤ maxfinite) → bad ≤ maxfinite → override f omitted bad x ≤ maxfinite
+override_finite f omitted bad x h hb = pick_finite (eq_nat x omitted) bad (f x) hb (h x)
+
