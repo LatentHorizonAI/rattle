@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+  --> wrong-binade/Field.antt:84:25
+   |
+84 | boundary_step (suc e) = grind_qf
+   |                         ^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `lattice (suc (suc e)) 0 ≡ lattice (suc e) (base - 1) + spacing (suc (suc e))`, at `pow2 e` = `1`, `e` = `0`
+
+found 1 error
