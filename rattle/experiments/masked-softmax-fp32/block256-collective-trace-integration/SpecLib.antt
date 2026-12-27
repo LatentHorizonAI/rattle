@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use ThisTarget
+mod specs ⦃this_target : ThisTarget⦄ where
+pub mod Collective
+pub mod Generation
+pub mod Integration
