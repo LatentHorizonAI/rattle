@@ -1,0 +1,304 @@
+{
+  "scope": "Actual peer plan ctypes ABI and selected hashes; CPU widened binary32 numerical simulation only, not physical SASS/DSO/TCB or timing",
+  "data_sha256": "48fec69d454170857a3e3af4f5fe2af84ad5b636f8e4da1f5888695e4684d432",
+  "policy": "C3_smem16_fused",
+  "standalone_cases": [
+    {
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "max_abs": 6.33837871077958e-10
+    },
+    {
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "max_abs": 4.9658513134875903e-08
+    },
+    {
+      "shape": [
+        16,
+        32,
+        24
+      ],
+      "max_abs": 1.8259056244751548e-07
+    },
+    {
+      "shape": [
+        17,
+        31,
+        4
+      ],
+      "max_abs": 6.024942755811225e-08
+    },
+    {
+      "shape": [
+        2,
+        8,
+        16
+      ],
+      "max_abs": 2.476844668253264e-08
+    },
+    {
+      "shape": [
+        5,
+        7,
+        3
+      ],
+      "max_abs": 1.2959335660145399e-08
+    },
+    {
+      "shape": [
+        16,
+        8,
+        32
+      ],
+      "max_abs": 7.81153094431275e-08
+    },
+    {
+      "shape": [
+        32,
+        16,
+        1
+      ],
+      "max_abs": 3.586154434520594e-08
+    },
+    {
+      "shape": [
+        1,
+        32,
+        16
+      ],
+      "max_abs": 4.845064116576481e-08
+    },
+    {
+      "shape": [
+        3,
+        17,
+        19
+      ],
+      "max_abs": 3.827775435505387e-08
+    }
+  ],
+  "malformed_controls_rejected": 11,
+  "same_readonly_and_joint_duplicate_parent": true,
+  "full_first_steps": [
+    {
+      "seed": 97021,
+      "nodes": 341,
+      "loss_abs": 1.5190872204584593e-07,
+      "logits": {
+        "max_abs": 5.142700125748689e-07,
+        "rel_l2": 3.184375918861953e-07
+      },
+      "gradients": {
+        "max_abs": 3.2782554626464844e-07,
+        "rel_l2": 3.908125953210316e-07
+      },
+      "weights": {
+        "max_abs": 5.960464477539063e-08,
+        "rel_l2": 1.668472662174646e-08
+      },
+      "old_mock_gradients": {
+        "max_abs": 0.0,
+        "rel_l2": 0.0
+      },
+      "launches": {
+        "k4_smem_16x16x16": 69,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "k8_fused_bwd_smem16": 31,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "old_mock_launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "layout_payload_bytes": 36224,
+      "old_mock_layout_payload_bytes": 1661964,
+      "mock_peak_bytes": 662284,
+      "old_mock_peak_bytes": 1006744,
+      "proof_oracle_calls": [
+        100,
+        193
+      ]
+    },
+    {
+      "seed": 97022,
+      "nodes": 341,
+      "loss_abs": 5.517743439931166e-07,
+      "logits": {
+        "max_abs": 4.966797662042666e-07,
+        "rel_l2": 1.9988647247941793e-07
+      },
+      "gradients": {
+        "max_abs": 1.9371509552001953e-07,
+        "rel_l2": 3.929806878722994e-07
+      },
+      "weights": {
+        "max_abs": 5.960464477539063e-08,
+        "rel_l2": 1.3852812973569503e-08
+      },
+      "old_mock_gradients": {
+        "max_abs": 0.0,
+        "rel_l2": 0.0
+      },
+      "launches": {
+        "k4_smem_16x16x16": 69,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "k8_fused_bwd_smem16": 31,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "old_mock_launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "layout_payload_bytes": 36224,
+      "old_mock_layout_payload_bytes": 1661964,
+      "mock_peak_bytes": 662284,
+      "old_mock_peak_bytes": 1006744,
+      "proof_oracle_calls": [
+        100,
+        193
+      ]
+    },
+    {
+      "seed": 97023,
+      "nodes": 341,
+      "loss_abs": 1.963293430051749e-07,
+      "logits": {
+        "max_abs": 3.788720788211464e-07,
+        "rel_l2": 1.761076238154245e-07
+      },
+      "gradients": {
+        "max_abs": 1.341104507446289e-07,
+        "rel_l2": 3.484934529414308e-07
+      },
+      "weights": {
+        "max_abs": 1.1920928955078125e-07,
+        "rel_l2": 1.403651946989108e-08
+      },
+      "old_mock_gradients": {
+        "max_abs": 0.0,
+        "rel_l2": 0.0
+      },
+      "launches": {
+        "k4_smem_16x16x16": 69,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "k8_fused_bwd_smem16": 31,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "old_mock_launches": {
+        "mode12": 1725,
+        "mode0": 158,
+        "mode1": 74,
+        "mode9": 5,
+        "soft5": 48,
+        "soft0": 17,
+        "swiglu_sm75": 2,
+        "mode5": 1,
+        "mode4": 4,
+        "mode7": 4,
+        "soft6": 16,
+        "soft11": 48
+      },
+      "layout_payload_bytes": 36224,
+      "old_mock_layout_payload_bytes": 1661964,
+      "mock_peak_bytes": 662284,
+      "old_mock_peak_bytes": 1006744,
+      "proof_oracle_calls": [
+        100,
+        193
+      ]
+    }
+  ],
+  "matched_16_step_mock": [
+    {
+      "seed": 97021,
+      "steps": 16,
+      "initial_test_bits": 5.0458716549627365,
+      "final_test_bits": 4.474722329405794,
+      "reference_final_bits": 4.4747223344941185,
+      "final_weight_diff": {
+        "max_abs": 1.1920928955078125e-07,
+        "rel_l2": 5.6368581396917835e-08
+      },
+      "checkpoint_replay_bit_exact": true
+    },
+    {
+      "seed": 97022,
+      "steps": 16,
+      "initial_test_bits": 5.1868118545706325,
+      "final_test_bits": 4.608425434158454,
+      "reference_final_bits": 4.608425434280824,
+      "final_weight_diff": {
+        "max_abs": 1.1920928955078125e-07,
+        "rel_l2": 4.836343765958883e-08
+      },
+      "checkpoint_replay_bit_exact": true
+    },
+    {
+      "seed": 97023,
+      "steps": 16,
+      "initial_test_bits": 5.144008219891408,
+      "final_test_bits": 4.551646909887514,
+      "reference_final_bits": 4.5516469083209845,
+      "final_weight_diff": {
+        "max_abs": 1.1920928955078125e-07,
+        "rel_l2": 6.021116303603891e-08
+      },
+      "checkpoint_replay_bit_exact": true
+    }
+  ],
+  "physical_gate_closed": true
+}

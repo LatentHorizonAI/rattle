@@ -1,0 +1,46 @@
+{
+  "scope": "Whole tiny Transformer matched FP32 and exact original gates; no rank without all parity/quality/replay",
+  "data_sha256": "48fec69d454170857a3e3af4f5fe2af84ad5b636f8e4da1f5888695e4684d432",
+  "base_manifest_sha256": "570366d626c7191bd550d611627abd00fa229610b8f64364c0c145fe3b7ce65e",
+  "candidate": {
+    "peer_commit": "1acb5bc448cb89e559049ad6126b8d9a30a40f80",
+    "peer_source_sha256": "bd33e3d5346225d94292838c6149db17f173a2913e040e154bcb714ee7879df5",
+    "meta_sha256": "986fb05129d12f89ea1e95d21d32a7c0b045271e5699b3abd4cdbc58ddae9bbb",
+    "proved_so_sha256": "7160456b264c83bfeac0a960e18ba3031c6292a0bc51e8ea55c2f1dd59e74281",
+    "selected_cubins": {
+      "k4_smem_16x16x16": "3b2fe27454e82fd72c6676231a2d5439f04d7b29ed9e58d2ce7c637f2780667b",
+      "k8_fused_bwd_smem16": "086fd8a85c682d9fae0aa45adc3d2a8cf4390e63913ea1ca838bd97e46bc107b"
+    },
+    "policy": "C3_smem16_fused",
+    "scope": "Tiny fixed graph, one existing guarded CUDA context/stream; CPU ABI/numerical simulation only until exact independent TCB and physical clearance",
+    "tcb_receipt_sha256": null
+  },
+  "tolerances": {
+    "initial_logits_atol": 5e-05,
+    "initial_logits_rtol": 0.002,
+    "initial_loss_abs": 5e-05,
+    "initial_grad_rel_l2": 0.001,
+    "initial_grad_atol": 0.0001,
+    "initial_grad_rtol": 0.003,
+    "one_update_atol": 0.0001,
+    "one_update_rtol": 0.003,
+    "final_test_bits_delta": 0.03,
+    "minimum_test_improvement": 0.01,
+    "final_parameter_rel_l2": 0.03
+  },
+  "seeds": [
+    97021,
+    97022,
+    97023
+  ],
+  "steps": 16,
+  "arms": [
+    "torch_eager",
+    "torch_sdpa",
+    "rattle_selfopt"
+  ],
+  "physical_executed": false,
+  "initial_gates": [],
+  "runs": [],
+  "comparisons": []
+}
