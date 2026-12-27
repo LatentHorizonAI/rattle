@@ -1,0 +1,17 @@
+{
+  "candidate_reference_assembled": false,
+  "candidate_sass_emitted": false,
+  "candidate_cfg_checked": false,
+  "candidate_resource_metadata": null,
+  "physical_launch": false,
+  "new_spend": false,
+  "available": {
+    "cloud_ptxas": false,
+    "cloud_nvdisasm": false,
+    "official_nvidia_https_head": "connection timeout after 12 seconds",
+    "configured_python_index": "no matching nvidia-cuda-nvcc-cu12 distribution",
+    "prior_approved_geth_toolkit": "read-only discovery found nvdisasm12.8, no ptxas in bounded known paths",
+    "library_title_lookup": "no existing ptxas/nvdisasm artifact found"
+  },
+  "required_next": "Use existing idle authorized CPU assembler and independent nvdisasm exact SHA-pinned; no fees or active GPU interference. Build candidate reference; fail closed if CFG/path/resource checks not passed. No new performance claim."
+}
