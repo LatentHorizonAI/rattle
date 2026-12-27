@@ -1,0 +1,26 @@
+error: `stg128` has goals that its tactic doesn't prove
+  --> bad-store-field/sass_fields.rt:30:1
+   |
+30 | pub fn stg128(src:u64,addr:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { src : ℕ; addr : ℕ; }
+      requires : ⟦src < 253 × src % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0⟧ where src = args.src, addr = args.addr
+      ranges : { src : args.src < (2 ^ 64); addr : args.addr < (2 ^ 64); }
+      pack_lo : { result : ℕ; ensures : ⟦value : result % 65536 ≡ op; (result / 65536) % 256 ≡ rd; (result / 16777216) % 256 ≡ rs; result / 4294967296 ≡ imm⟧ where op = 29574, rd = args.src, rs = args.addr, imm = 0, result = pack_lo.result; range : pack_lo.result < (2 ^ 64); }
+    goal returns-clause-unnamed-2, line 34 : ⟦(result / 65536) % 256 ≡ 0 × (result / 16777216) % 256 ≡ addr × result / 4294967296 ≡ src⟧ where src = args.src, addr = args.addr, result = pack_lo.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ (Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.pack_lo.result 65536) 256) 0`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.pack_lo.result 65536) 256` = `4`, `Prim.Native.Nat.◌/◌ known.pack_lo.result 65536` = `4`, `known.pack_lo.result` = `291718`
+      -- `Prim.Native.Nat.◌%◌ known.pack_lo.result 65536` = `29574`, `known.args.src` = `4`, `Prim.Native.Nat.◌/◌ known.args.src 4` = `1`, `Prim.Native.Nat.◌%◌ known.pack_lo.result 16777216` = `291718`, `Prim.Native.Nat.◌%◌ known.pack_lo.result 4294967296` = `291718`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌/◌ known.pack_lo.result 65536) 256`
+      -- = `0`, `Prim.Native.Nat.◌%◌ known.args.src 4` = `0`, `known.args.addr` = `0`, `Prim.Native.Nat.◌%◌ known.args.addr 2` = `0`, and 5 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_sass_fields.crate.needs use stg128-returns-clause-unnamed-2-goal
+      pub stg128-returns-clause-unnamed-2 {𝓁} : stg128-returns-clause-unnamed-2-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      stg128-returns-clause-unnamed-2 known = grind_qf
+
+found 1 error
