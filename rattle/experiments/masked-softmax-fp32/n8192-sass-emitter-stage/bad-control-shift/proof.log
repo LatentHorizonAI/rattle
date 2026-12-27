@@ -1,0 +1,29 @@
+error: `pack_hi` has goals that its tactic doesn't prove
+  --> bad-control-shift/sass_fields.rt:13:1
+   |
+13 | pub fn pack_hi(body:u64,ctrl:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { body : ℕ; ctrl : ℕ; }
+      requires : ⟦body < 2199023255552 × ctrl < 8388608⟧ where body = args.body, ctrl = args.ctrl
+      ranges : { body : args.body < (2 ^ 64); ctrl : args.ctrl < (2 ^ 64); }
+    goal returns, line 17 : ⟦result % 2199023255552 ≡ body⟧ where body = args.body, result = args.body + (args.ctrl * 1099511627776)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n8192_sass_fields.contracts.pack_hi-ensures-value {𝓁} record {} known.this-call known.args.body known.args.ctrl (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776))`
+      -- at `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776)) 2199023255552` = `1099511627776`, `known.args.ctrl` = `1`
+      -- `known.args.body` = `0`, `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776)) 2199023255552` = `0`
+    goal returns-clause-unnamed-2, line 17 : ⟦result / 2199023255552 ≡ ctrl⟧ where ctrl = args.ctrl, result = args.body + (args.ctrl * 1099511627776)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n8192_sass_fields.contracts.pack_hi-ensures-unnamed-2 {𝓁} record {} known.this-call known.args.body known.args.ctrl (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776))`
+      -- at `Prim.Native.Nat.◌/◌ (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776)) 2199023255552` = `0`, `known.args.ctrl` = `1`, `known.args.body` = `0`
+      -- `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌+◌ known.args.body (Prim.Native.Nat.◌*◌ known.args.ctrl 1099511627776)) 2199023255552` = `1099511627776`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_sass_fields.crate.needs use pack_hi-returns-goal
+      pub pack_hi-returns {𝓁} : pack_hi-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      pack_hi-returns known = grind_qf
+
+found 1 error
