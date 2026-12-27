@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "encode": 8192,
+    "decode": 2048,
+    "full": 684,
+    "scalar": 2736,
+    "dispatch": 1018,
+    "malformed": 30
+  },
+  "frames": 14708,
+  "transcript_sha256": "dd7adbeb6fee410d4d68ebcd02082b0df3b6907f1c19a63a13ab371f46a7c969",
+  "elapsed_seconds": 27.81247099000001,
+  "scope": "actual native bounded geometry/dispatch only, not GPU softmax or benchmark"
+}
