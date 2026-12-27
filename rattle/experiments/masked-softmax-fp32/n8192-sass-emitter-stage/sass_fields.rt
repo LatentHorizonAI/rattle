@@ -1,0 +1,90 @@
+#![dialect(Rattle)]
+// Scoped direct sm75 word constructors, based on exact V2 r4 observed
+// forms. No scoreboard scheduling or full candidate executable claim.
+#[total]
+pub fn pack_lo(op:u64,rd:u64,rs:u64,imm:u64)->u64
+ requires {op < 65536 × rd < 256 × rs < 256 × imm < 4294967296}
+ ensures {result % 65536 ≡ op}
+ ensures {(result / 65536) % 256 ≡ rd}
+ ensures {(result / 16777216) % 256 ≡ rs}
+ ensures {result / 4294967296 ≡ imm}
+{op+rd*65536+rs*16777216+imm*4294967296}
+#[total]
+pub fn pack_hi(body:u64,ctrl:u64)->u64
+ requires {body < 2199023255552 × ctrl < 8388608}
+ ensures {result % 2199023255552 ≡ body}
+ ensures {result / 2199023255552 ≡ ctrl}
+{body+ctrl*2199023255552}
+#[total]
+pub fn join32(lo:u64,hi:u64)->u64
+ requires {lo < 4294967296 × hi < 4294967296}
+ ensures {result % 4294967296 ≡ lo × result / 4294967296 ≡ hi}
+{lo+hi*4294967296}
+#[total]
+pub fn ldg128(rd:u64,addr:u64)->u64
+ requires {rd < 253 × rd % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0}
+ ensures {result % 65536 ≡ 29569}
+ ensures {(result / 65536) % 256 ≡ rd × (result / 16777216) % 256 ≡ addr × result / 4294967296 ≡ 0}
+{pack_lo(29569,rd,addr,0)}
+#[total]
+pub fn stg128(src:u64,addr:u64)->u64
+ requires {src < 253 × src % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0}
+ ensures {result % 65536 ≡ 29574}
+ ensures {(result / 65536) % 256 ≡ 0 × (result / 16777216) % 256 ≡ addr × result / 4294967296 ≡ src}
+{pack_lo(29574,0,addr,src)}
+#[total]
+pub fn shfl(rd:u64,rs:u64,d:u64)->u64
+ requires {rd < 255 × rs < 255 × d < 32}
+ ensures {result % 65536 ≡ 32649}
+ ensures {(result / 65536) % 256 ≡ rd × (result / 16777216) % 256 ≡ rs}
+ ensures {(result / 9007199254740992) % 32 ≡ d × (result / 1099511627776) % 32 ≡ 31}
+{864725213315628937+rd*65536+rs*16777216+d*9007199254740992}
+#[total]
+pub fn mufu(rd:u64,src:u64)->u64
+ requires {rd < 255 × src < 255}
+ ensures {result % 65536 ≡ 29448 × (result / 65536) % 256 ≡ rd × (result / 16777216) % 256 ≡ 0 × result / 4294967296 ≡ src}
+{pack_lo(29448,rd,0,src)}
+#[total]
+pub fn alu(op:u64,rd:u64,a:u64,b:u64)->u64
+ requires {op < 65536 × rd < 255 × a < 255 × b < 255}
+ ensures {result % 65536 ≡ op × (result / 65536) % 256 ≡ rd × (result / 16777216) % 256 ≡ a × result / 4294967296 ≡ b}
+{pack_lo(op,rd,a,b)}
+
+unsafe extern "C" {#[total] safe fn getchar()->u32; #[total] safe fn putchar(c:u32)->u32;}
+#[total]
+fn read32()->u64
+ ensures {result ≤ 4294967296}
+{let a=getchar() as u64;let b=getchar() as u64;let c=getchar() as u64;let d=getchar() as u64;
+ if a<256&&b<256&&c<256&&d<256{a*16777216+b*65536+c*256+d}else{4294967296}}
+#[total]
+fn out64(v:u64)->u8{
+ let _0=putchar((v%256) as u32);let _1=putchar(((v/256)%256) as u32);
+ let _2=putchar(((v/65536)%256) as u32);let _3=putchar(((v/16777216)%256) as u32);
+ let _4=putchar(((v/4294967296)%256) as u32);let _5=putchar(((v/1099511627776)%256) as u32);
+ let _6=putchar(((v/281474976710656)%256) as u32);let _7=putchar(((v/72057594037927936)%256) as u32);0}
+#[total]
+fn slot(lo:u64,hi:u64)->u8{let _a=out64(lo);let _b=out64(hi);0}
+fn main()->u8{
+ let mode=getchar();let a=read32();let b=read32();let c=read32();let d=read32();let e=read32();let f=read32();
+ if a>=4294967296||b>=4294967296||c>=4294967296||d>=4294967296||e>=4294967296||f>=4294967296||getchar()<256{return 1;}
+ // Raw V2 exact word replay: lo halves, body halves, ctrl, reserved.
+ if mode==0{if d>=512||e>=8388608||f!=0{return 1;}return slot(join32(a,b),pack_hi(join32(c,d),e));}
+ // All other modes reject unknown fields. ctrl is PROVIDED, not scheduled.
+ if e!=0||f!=0{return 1;}
+ if mode==1||mode==2{if a>=253||a%4!=0||b>=255||b%2!=0||c>=8388608||d!=0{return 1;}
+   if mode==1{return slot(ldg128(a,b),pack_hi(2026752,c));}
+   return slot(stg128(a,b),pack_hi(1109248,c));}
+ if mode==3{if a>=255||b>=255||c>=32||d>=8388608||c!=1&&c!=2&&c!=4&&c!=8&&c!=16{return 1;}
+   return slot(shfl(a,b,c),pack_hi(917504,d));}
+ if mode==4||mode==5{if a>=255||b>=255||c>=8388608||d!=0{return 1;}
+   return slot(mufu(a,b),pack_hi(if mode==4{2048}else{4096},c));}
+ if mode==6||mode==7||mode==8{if a>=255||b>=255||c>=255||d>=8388608{return 1;}
+   if mode==6{return slot(alu(29217,a,b,c),pack_hi(0,d));}
+   if mode==7{return slot(alu(29216,a,b,c),pack_hi(4194304,d));}
+   return slot(alu(29193,a,b,c),pack_hi(125829120,d));}
+ if mode==9{if a>=8388608||b!=0||c!=0||d!=0{return 1;}return slot(31517,pack_hi(0,a));}
+ if mode==10{if a>=255||b>=255||c>=8388608||d!=0{return 1;}
+   return slot(pack_lo(30752,a,b,1069066811),pack_hi(4194304,c));}
+ 1
+}
+
