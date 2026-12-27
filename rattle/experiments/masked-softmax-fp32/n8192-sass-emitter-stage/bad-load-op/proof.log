@@ -1,0 +1,26 @@
+error: `ldg128` has goals that its tactic doesn't prove
+  --> bad-load-op/sass_fields.rt:24:1
+   |
+24 | pub fn ldg128(rd:u64,addr:u64)->u64
+   | ^
+      this-call : ThisCall
+      args : { rd : ℕ; addr : ℕ; }
+      requires : ⟦rd < 253 × rd % 4 ≡ 0 × addr < 255 × addr % 2 ≡ 0⟧ where rd = args.rd, addr = args.addr
+      ranges : { rd : args.rd < (2 ^ 64); addr : args.addr < (2 ^ 64); }
+      pack_lo : { result : ℕ; ensures : ⟦value : result % 65536 ≡ op; (result / 65536) % 256 ≡ rd; (result / 16777216) % 256 ≡ rs; result / 4294967296 ≡ imm⟧ where op = 29574, rd = args.rd, rs = args.addr, imm = 0, result = pack_lo.result; range : pack_lo.result < (2 ^ 64); }
+    goal returns, line 28 : ⟦result % 65536 ≡ 29569⟧ where result = pack_lo.result
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.n8192_sass_fields.contracts.ldg128-ensures-value {𝓁} record {} known.this-call known.args.rd known.args.addr known.pack_lo.result`
+      -- at `Prim.Native.Nat.◌%◌ known.pack_lo.result 65536` = `29574`, `known.pack_lo.result` = `29574`, `Prim.Native.Nat.◌%◌ known.pack_lo.result 16777216` = `29574`, `Prim.Native.Nat.◌%◌ known.pack_lo.result 4294967296` = `29574`, `Prim.Native.Nat.◌/◌ known.pack_lo.result 65536` = `0`, `known.args.rd` = `0`, `Prim.Native.Nat.◌%◌ known.args.rd 4` = `0`, `known.args.addr` = `0`,
+      -- `Prim.Native.Nat.◌/◌ known.args.rd 4` = `0`, `Prim.Native.Nat.◌%◌ known.args.addr 2` = `0`, `Prim.Native.Nat.◌/◌ known.args.addr 2` = `0`, `Prim.Native.Nat.◌%◌ (Prim.Native.Nat.◌/◌ known.pack_lo.result 65536) 256`
+      -- = `0`, and 5 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_sass_fields.crate.needs use ldg128-returns-goal
+      pub ldg128-returns {𝓁} : ldg128-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      ldg128-returns known = grind_qf
+
+found 1 error
