@@ -1,0 +1,79 @@
+{
+  "scope": "bounded degree2 rational canonical field binding, exact accepted mathematical trace, arbitrary Nat coefficient identity",
+  "source": "bde96155c5a566729de0a6b5c84a4c6dd8487088c4ab74431b2c6b9f4267e1d8",
+  "theorem": "f17761e32f624feb40f7f67119007377ccc56562783efb5ea5f918f58e90a849",
+  "typing": "b33a32722654b1335db32a2557550bf123ced128d8dbb66c214cea5a853358a1",
+  "elf": "88b5785fa1edc0ad69b46c5a44bd23cb4771f87e6102e386ee09e28b8bd279ce",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "constant_smoke_exit": 42,
+  "mutants": [
+    {
+      "name": "accept-failure",
+      "rc": 1
+    },
+    {
+      "name": "omit-halving",
+      "rc": 1
+    },
+    {
+      "name": "wrong-denominator-sign",
+      "rc": 1
+    },
+    {
+      "name": "wrong-normalization",
+      "rc": 1
+    },
+    {
+      "name": "wrong-odd-sign",
+      "rc": 1
+    },
+    {
+      "name": "wrong-terminal",
+      "rc": 1
+    },
+    {
+      "name": "zero-denominator-unit",
+      "rc": 1
+    }
+  ],
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "dependency_field": "64bbcbdccb125a04e8940ac9b027d77de981d49c57c00653ced4bd50da9d826a",
+  "dependency_field_public": "d509c2df3e976bcf0d1261a60352a59e9aa7fd13",
+  "dependency_counted": "bafdeefdd10861f29a5391498f2bbbf1451d53f22f24ff9b0b5bfbe9ab66bcdf",
+  "dependency_counted_public": "f7c936bc849a05291daf98339d35613e19b4339e",
+  "native_source": "b22162b373ee0304f617fe925406c953463e89105398f38945b6d296b7b7e1f7",
+  "native_elf": "73df796374ddaafc521d73198146ec215210d4e6fbc7d66e5cf68735d482c979",
+  "native_frames": "68737e4929263e7962c0f636e7e61783b370b709e9eb68b65a1c1db12b784566",
+  "native_targeted": "495a3c8e68af3113d684dd95496fac720537559026082ffe1a1a91d73827ffa4",
+  "native_public": "70095224dbb5fdb21239fa36e9f457b29544629a",
+  "native_private": "4cccb5fb0c3fbbbe1e23b41127fac023e489a125",
+  "native_map": {
+    "classification": {
+      "accepted": 750,
+      "invalid": 220,
+      "nonrepresentable": 8,
+      "representable_reject": 28
+    },
+    "direct_small_recurrence": 619,
+    "frames": 1006,
+    "large_matrix_or_polynomial": 167,
+    "max_accepted_index": 18446744073709552000,
+    "semantic_odd_sign_counterexample_rejected": 1,
+    "source_assignment_groups": 7,
+    "source_rational_calls": 19,
+    "successful_halving_steps": 8148
+  },
+  "oracle": {
+    "cancellation_early_overflow_squarings": 7,
+    "exact_halving_steps": 39134,
+    "huge_geometric_periodic_repeated": 88,
+    "independent_prefix_coefficients": 19576,
+    "largest_query_bits": 4096,
+    "negative_controls": 7,
+    "small": 480
+  }
+}
