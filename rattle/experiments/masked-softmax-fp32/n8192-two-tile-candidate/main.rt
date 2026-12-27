@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.n8192_two_tile.specs.Geometry use arbitrary_row_coverage, index_injective, full_vector_safe, scalar_tail_safe, scalar_tail_complete, no_extra_vector, vector_address_safe, vector_aligned, row_nonoverlap, scratch_forward_safe, scratch_backward_safe, scratch_owned_unique, payload_comparison, scratch_traffic_bound, exact_8192_candidate, reject_unaligned, reject_excess, reject_partial };
+ghost { from Rattle.n8192_two_tile.specs.TileMath use mass_exact, staged_forward_exact, staged_sum_one, all_masked_mass_zero, empty_left_mass, empty_right_mass, masked_forward_zero, combined_backward_exact, combined_backward_zero, positive_mass_left, positive_mass_right };
+#[total]
+pub fn main() -> u8 { 42 }
