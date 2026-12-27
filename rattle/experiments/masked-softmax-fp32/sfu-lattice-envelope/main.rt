@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.sfu_lattice.specs.Field use adjacent_value, ordered_grid_error, reference_plus_approx, midpoint_reference, ftz_absolute, reciprocal_normal_range, finite_exponent, enclosed_reference_plus_approx, unprobed_countermodel, override_finite };
+#[total]
+pub fn main() -> u8 { 42 }
+
