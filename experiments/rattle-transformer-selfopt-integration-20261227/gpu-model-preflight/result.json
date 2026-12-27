@@ -1,0 +1,15 @@
+{
+  "native_DSO_grid": "628de1d89a7dab8cd5a632dd3c4ad9ba0367f59109893807d1f56d7c6648b32a",
+  "native_DSO_barrier": "52a879ac99c051c0b0c8a4a9124fdf2ed58941ada60a41fca7c23e9222fdc4c4",
+  "admitted_shapes": 153344,
+  "distinct_geometry_cases": 86,
+  "grid_cta_bijection": true,
+  "thread_lane_checks": 256,
+  "tile_output_cases": 3195,
+  "tile_cells": 2383186,
+  "conditional_barrier_arrivals": 768,
+  "negative_geometry_controls": 12,
+  "validated_plan_cases": 306688,
+  "physical_cuda": false,
+  "scope": "Host geometry and model-conditional barrier, not actual SASS control flow or DRF proof"
+}
