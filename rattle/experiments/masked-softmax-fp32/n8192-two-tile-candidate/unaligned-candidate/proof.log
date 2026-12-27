@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> unaligned-candidate/Geometry.antt:200:39
+    |
+200 | reject_unaligned n stride h = absurd (grind_qf h.5)
+    |                                       ^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `n` = `4100`, `stride` = `4100`, `n / 4` = `1025`, `stride / 4` = `1025`, `n % 4` = `0`, `stride % 4` = `0`
+
+found 1 error
