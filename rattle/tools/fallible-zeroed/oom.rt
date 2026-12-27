@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+use std::vec::Vec;
+fn main() {
+    // Run only with a 512 MiB address-space limit; never actually allocate 768 MiB.
+    assert!(Vec::<u8>::try_zeroed(768 * 1024 * 1024).is_err());
+    let bytes = Vec::<u8>::try_zeroed(4096).unwrap();
+    assert!(bytes.len() == 4096 && bytes[0] == 0 && bytes[4095] == 0);
+    println!("allocation failure returned Err; subsequent allocation succeeded");
+}
