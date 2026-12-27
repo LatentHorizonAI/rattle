@@ -1,0 +1,19 @@
+{
+  "scope": "Independent layout arithmetic oracle; Rattle contract stage NOT compiled",
+  "head_element_cases": 256,
+  "prefix_cases": 36,
+  "future_cases_excluded": 28,
+  "false_mutant_witnesses": {
+    "wrong_row_stride": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "future_off_by_one": [
+      0,
+      1
+    ],
+    "omit_right_guard": 1
+  }
+}
