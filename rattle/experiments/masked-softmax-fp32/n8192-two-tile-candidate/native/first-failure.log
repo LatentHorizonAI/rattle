@@ -1,0 +1,97 @@
+error: `tile<2` is not in scope: it was read as one name; if the `<` in it belongs to the operator in scope, write `tile < 2`
+ --> geometry_native.rt:6:12
+  |
+6 |  requires {tile<2 × group<4 × lane<256 × k<4}
+  |            ^^^^^^
+
+error: `tile*4096+group*1024+lane*4+k` is not in scope: it was read as one name; if the signs in it are the operators in scope, write `tile * 4096 + group * 1024 + lane * 4 + k`
+ --> geometry_native.rt:7:20
+  |
+7 |  ensures {result ≡ tile*4096+group*1024+lane*4+k}
+  |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `result<8192` is not in scope: it was read as one name; if the `<` in it belongs to the operator in scope, write `result < 8192`
+ --> geometry_native.rt:8:11
+  |
+8 |  ensures {result<8192}
+  |           ^^^^^^^^^^^
+
+error: `i<8192` is not in scope: it was read as one name; if the `<` in it belongs to the operator in scope, write `i < 8192`
+  --> geometry_native.rt:13:12
+   |
+13 |  requires {i<8192 × field<4}
+   |            ^^^^^^
+
+error: `field≡0` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `field ≡ 0`
+  --> geometry_native.rt:14:11
+   |
+14 |  ensures {field≡0 → result≡i/4096 × result<2}
+   |           ^^^^^^^
+
+error: `field≡1` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `field ≡ 1`
+  --> geometry_native.rt:15:11
+   |
+15 |  ensures {field≡1 → result≡(i%4096)/1024 × result<4}
+   |           ^^^^^^^
+
+error: `field≡2` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `field ≡ 2`
+  --> geometry_native.rt:16:11
+   |
+16 |  ensures {field≡2 → result≡((i%4096)%1024)/4 × result<256}
+   |           ^^^^^^^
+
+error: `field≡3` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `field ≡ 3`
+  --> geometry_native.rt:17:11
+   |
+17 |  ensures {field≡3 → result≡((i%4096)%1024)%4 × result<4}
+   |           ^^^^^^^
+
+error: `n<=8192` is not in scope
+  --> geometry_native.rt:22:12
+   |
+22 |  requires {n<=8192 × v<=2048}
+   |            ^^^^^^^
+
+error: `result≡true` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `result ≡ true`
+  --> geometry_native.rt:23:11
+   |
+23 |  ensures {result≡true → 4*v+3<n}
+   |           ^^^^^^^^^^^
+
+error: `4*v+3<n` is not in scope: it was read as one name; if the signs in it are the operators in scope, write `4 * v + 3 < n`
+  --> geometry_native.rt:24:11
+   |
+24 |  ensures {4*v+3<n → result≡true}
+   |           ^^^^^^^
+
+error: `n<=8192` is not in scope
+  --> geometry_native.rt:29:12
+   |
+29 |  requires {n<=8192 × v<=2048 × k<4}
+   |            ^^^^^^^
+
+error: `result≡true` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `result ≡ true`
+  --> geometry_native.rt:30:11
+   |
+30 |  ensures {result≡true → 4*v+k<n}
+   |           ^^^^^^^^^^^
+
+error: `4*v+k<n` is not in scope: it was read as one name; if the signs in it are the operators in scope, write `4 * v + k < n`
+  --> geometry_native.rt:31:11
+   |
+31 |  ensures {4*v+k<n → result≡true}
+   |           ^^^^^^^
+
+error: `result≡true` is not in scope: it was read as one name; if the `≡` in it belongs to the operator in scope, write `result ≡ true`
+  --> geometry_native.rt:36:11
+   |
+36 |  ensures {result≡true → 4096<n × n<=8192 × n%4≡0 × n<=stride × stride%4≡0 × aligned≡true}
+   |           ^^^^^^^^^^^
+
+error: `4096<n` is not in scope: it was read as one name; if the `<` in it belongs to the operator in scope, write `4096 < n`
+  --> geometry_native.rt:37:11
+   |
+37 |  ensures {4096<n × n<=8192 × n%4≡0 × n<=stride × stride%4≡0 × aligned≡true → result≡true}
+   |           ^^^^^^
+
+found 16 errors
