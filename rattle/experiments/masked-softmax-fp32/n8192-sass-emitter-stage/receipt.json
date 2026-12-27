@@ -1,0 +1,95 @@
+{
+  "scope": "candidate A PTX source and actual bounded native direct word encoders; V2 replay, prior fixture CFG; candidate assembler and GPU pending",
+  "native_source_sha256": "2490d22605486490a23f12a55abc363177ebad40f3b34c3d986ef8f4cfad1498",
+  "native_theorem_sha256": "a9ff07d3c60c23d137a4d3546ea997c2017492926fcee723542adb920078e79c",
+  "native_typing_sha256": "e22e77af2c1766ef30cff69f5f7327b308812358f7a9c608f5689a36dda4129b",
+  "native_elf_sha256": "dbc59f8d2c223e2cac91b7b89dd9766f00ecbd23adfaec8789047e0c0982e596",
+  "native_axioms_sha256": "c9a33edc2047a28032133c61efdbda8feede047904408b70069b5957f3ba4ff4",
+  "native_theorem_rc": 0,
+  "native_typing_rc": 0,
+  "native_verdict_rc": 0,
+  "verdict_scope": "conditional MIR, 2 stdio axioms; backend/link/libc/image trusted",
+  "mutants": {
+    "bad-control-shift": 1,
+    "bad-load-op": 1,
+    "bad-store-field": 1,
+    "bad-shuffle-shift": 1,
+    "bad-align-guard": 1
+  },
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "v2_source_git_blob": "e1c36ad179ea3838399ae2e84e503ef38a94e66b",
+  "v2_source_exact_bytes": 135243,
+  "v2_replay": {
+    "counts": {
+      "v2_raw_replay": 392,
+      "v2_typed_forms": 113,
+      "proposal_load_fields": 8,
+      "proposal_store_fields": 8,
+      "synthetic_fields": 800,
+      "rejected": 37
+    },
+    "frames": 1358,
+    "typed_modes": {
+      "1": 4,
+      "2": 1,
+      "3": 16,
+      "4": 16,
+      "5": 2,
+      "6": 25,
+      "7": 4,
+      "8": 25,
+      "9": 4,
+      "10": 16
+    },
+    "v2_r4_text_sha256": "d15b5677d5e487df7125d8567f490ebc5fc73e5d2d5ddd221744b1a3c2382ed7",
+    "transcript_sha256": "699ff786c339959b57db2bca2daf11352a40ef7ae495c9c4d3eebd54bb1e0882",
+    "wall_seconds": 2.483072956000001,
+    "scope": "actual CPU Rattle encoding only, V2 replay and field templates; candidate SASS program unavailable"
+  },
+  "ptx_structural": {
+    "ptx_sha256": "1f8fa1b4c7c28219c8c3d3d0ba9e983eb2e6041a5f8018abfb2ee337d9e22898",
+    "load_groups": 8,
+    "store_groups": 8,
+    "exact_elements": 8192,
+    "normal_source_barriers": 4,
+    "normal_source_shuffle_count": 16,
+    "source_ex2": 32,
+    "scope": "source structural only; assembler/physical checks pending",
+    "negative_controls": {
+      "missing_vector": true,
+      "wrong_vector_offset": true,
+      "wrong_causal_mask": true,
+      "wrong_shuffle": true,
+      "missing_reuse_bar": true,
+      "wrong_output": true,
+      "wrong_exp_source": true,
+      "wrong_all_masked": true
+    }
+  },
+  "prior_fixture": {
+    "fixture_scope": "prior block256 direct cubin only; not candidate",
+    "fixture_cubin_sha256": "408e3117afe993325eb9f1397751607fed7db50eea4d50b7b37fb8be97406a36",
+    "fixture_text_sha256": "b75bf73f5b3f1a4d6c3c68b48641c63033553fe7211de9c64945a2cc5f027be8",
+    "decoded_slots": 88,
+    "reachable_slots": 81,
+    "generated_emitter_sha256": "f9fb6de84bf48cfaa889981bbde44424d6af0375bf9db50dcf135b8f3025b5a4",
+    "emitter_source_static_roundtrip_slots": 88,
+    "negative_controls": {
+      "wrong_fixture_cannot_pass_candidate": true,
+      "truncated_elf": true,
+      "corrupt_word": true,
+      "unresolved_target": true,
+      "reachable_cycle": true,
+      "missing_tool": true,
+      "wrong_tool_hash": true
+    }
+  },
+  "candidate_assembled": false,
+  "candidate_cfg_checked": false,
+  "candidate_resource_metadata": null,
+  "candidate_gpu_executed": false,
+  "candidate_benchmark": null,
+  "new_spend": false
+}
