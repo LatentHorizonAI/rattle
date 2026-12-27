@@ -1,0 +1,13 @@
+error: expected type `t ≡ u`, but this has type `owner a ≡ owner a`
+   --> wrong-writer/Field.antt:204:58
+    |
+204 | same_address_owner n M owner g clock t u a ma mb w1 w2 = sym w1.3 ∙ w2.3
+    |                                                          ^^^^^^^^^^^^^^^
+
+error: expected type `t ≡ u`, but this has type `owner a ≡ owner a`
+   --> wrong-writer/Field.antt:248:5
+    |
+248 |     sym w1.3 ∙ w2.3
+    |     ^^^^^^^^^^^^^^^
+
+found 2 errors
