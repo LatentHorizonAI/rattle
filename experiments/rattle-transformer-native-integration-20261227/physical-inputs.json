@@ -1,0 +1,155 @@
+{
+  "model": "B2-T8-W16-H2-I32-V32-L2-SGD",
+  "files": [
+    {
+      "path": "data_rebuild/data.npz",
+      "bytes": 164310,
+      "sha256": "48fec69d454170857a3e3af4f5fe2af84ad5b636f8e4da1f5888695e4684d432"
+    },
+    {
+      "path": "gemm_bridge.py",
+      "bytes": 4531,
+      "sha256": "2c6c37b6729d3fea18d263db7371bbf316dcd43cf8e0a386e57489eb42c0fdc9"
+    },
+    {
+      "path": "gpu_backend.py",
+      "bytes": 13842,
+      "sha256": "35f61a63252848fd59b7a9f7ffe7b8698e226b727a113a00c3b7530edca1a7fc"
+    },
+    {
+      "path": "graph.py",
+      "bytes": 8995,
+      "sha256": "c22192f7ed82cec964b506798dcdb889d456e92f087faada6d04ef4d269b35d0"
+    },
+    {
+      "path": "inputs/elt/mode0.cubin",
+      "bytes": 2984,
+      "sha256": "3487c71db563e7176b633321f8215b6144482b83177bdafe079727cefcbf1a2a"
+    },
+    {
+      "path": "inputs/elt/mode1.cubin",
+      "bytes": 2984,
+      "sha256": "63ecca1350ee740c39e843e244c8059857d6bc6deda2c7d98ae78473d155c00f"
+    },
+    {
+      "path": "inputs/elt/mode12.cubin",
+      "bytes": 2984,
+      "sha256": "e04c6e9f4e74410cc192c0e2adb7b6ed277df148282879cb695a121817014702"
+    },
+    {
+      "path": "inputs/elt/mode4.cubin",
+      "bytes": 2984,
+      "sha256": "b4b5011d4c81cc3574ac1f5c527ba6a715d6d233a05b61f76c3285ca62e0f535"
+    },
+    {
+      "path": "inputs/elt/mode5.cubin",
+      "bytes": 2984,
+      "sha256": "4b6ce12ebfafa4444f92499ad77c1cdd7af4cbea82ba3946263f1ca73fd40b46"
+    },
+    {
+      "path": "inputs/elt/mode7.cubin",
+      "bytes": 2984,
+      "sha256": "085c52abb240ba803fcb0c556f7ce05e5a79a49609a0d3ff6807f8d85b59dace"
+    },
+    {
+      "path": "inputs/elt/mode9.cubin",
+      "bytes": 2984,
+      "sha256": "e1a79032168c08b819c6365e50986f0b478e61197688ab0dee6c227cd6aa7f41"
+    },
+    {
+      "path": "inputs/elt/swiglu_sm75.cubin",
+      "bytes": 2984,
+      "sha256": "71ea1ddbe75a0188c35e076e8449efca0b2b499dd8b058fb86023004c8c74c62"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r0_subwarp8_v4.cubin",
+      "bytes": 4136,
+      "sha256": "87ad26b5782a0b749384dece0a94d3765fb9fd6ad5b2dbbbaf3dc24b06d5b28f"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r1_subwarp16_v4.cubin",
+      "bytes": 4648,
+      "sha256": "7c524431a2c0b708d17fe8e914d246fe6ea1cb37150089dfd1d7ccb1e1acd6ef"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r2_warp32_v4_256.cubin",
+      "bytes": 4904,
+      "sha256": "303ff69f13d3ccbce52369fe63fdc0886bbe59d63b1d90f6bbd79a4257bdffcb"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r3_warp32_v4_512.cubin",
+      "bytes": 6056,
+      "sha256": "558204f0a93be4180ec86cb1f734f776a6cae3baa6dbd910bc7346cb4ac01ed9"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r4_blk256_v4_4096.cubin",
+      "bytes": 7072,
+      "sha256": "952f9640b818557a6a0b94f0b71dfa66c391598169fd2b44dd47ff5bed1b9b16"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_bwd_r5_stream_v2.cubin",
+      "bytes": 6816,
+      "sha256": "fac3d28d2323d646724311b89fd0642f5f98696dde92ec7a54963c4c71d40e4b"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r0_subwarp8_v4.cubin",
+      "bytes": 5032,
+      "sha256": "bfd51d1640bffd3bc5ed4ef9b89950e83295e6b985f48f604c28ad32877f2239"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r1_subwarp16_v4.cubin",
+      "bytes": 6056,
+      "sha256": "d809f4e6203f8778047ff363510aecb6adeb79b7183fb14d97d4b620978df7b0"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r2_warp32_v4_256.cubin",
+      "bytes": 6056,
+      "sha256": "80d38daf64e859358939590681e5e28d6a3c4c3ce53f229276540138062d6791"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r3_warp32_v4_512.cubin",
+      "bytes": 8104,
+      "sha256": "e175e3647e6cd53eefa23fe9bd7b0c76b1c1078b062c41415eeefb4a1a2af225"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r4_blk256_v4_4096.cubin",
+      "bytes": 10016,
+      "sha256": "deb2c3778cb2f983d843224384fee6c17295386cef05c94c7688daaf419acd0f"
+    },
+    {
+      "path": "inputs/softmax/cubins/rattle_v2_fwd_r5_stream_online.cubin",
+      "bytes": 8224,
+      "sha256": "33cfe407da2bb286f366c6fd1e8f40de1c8a5fff8220d8a3b800be3a4540049f"
+    },
+    {
+      "path": "inputs/softmax/rattle_emitted_v2_meta.json",
+      "bytes": 10230,
+      "sha256": "3979440ce55f3b3fb7a5f9eea33f94849f83eb90e402cd4d792db28347c3b000"
+    },
+    {
+      "path": "oracle.py",
+      "bytes": 8009,
+      "sha256": "c92f8728b315f19db06bc7de1413309bf74e6cd78818ec1c6a86d4a8d41526c5"
+    },
+    {
+      "path": "pinned_softmax_adapter.py",
+      "bytes": 14507,
+      "sha256": "148bfb2279b3318a32ca9918eef6fdab14aeb6eb30b7375c0d8627bcb014ed0f"
+    },
+    {
+      "path": "rattle_batched_gemm.py",
+      "bytes": 9006,
+      "sha256": "a9d3470fc95a84e3a73049be450d25bd3721d4bb2b9a6a13e3f27dbc94a70942"
+    },
+    {
+      "path": "run_candidate.py",
+      "bytes": 3077,
+      "sha256": "198f6099117bb14e4a4b6a6110df8fedf78908ce573162c97afb048ac9ec37f4"
+    },
+    {
+      "path": "train_gpu.py",
+      "bytes": 11969,
+      "sha256": "6b01adbfbb857cb39e877d6c75b1d07972fc3f34d2ea71938a9010c1a14ce51a"
+    }
+  ]
+}
