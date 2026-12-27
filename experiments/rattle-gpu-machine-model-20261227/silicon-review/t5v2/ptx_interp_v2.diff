@@ -1,0 +1,31 @@
+2c2
+< """ptx_interp.py -- interpreter for the PTX subset emitted by kernels.py (review host-side testing only).
+---
+> """ptx_interp_v2.py (t5v2: + %globaltimer_lo/%clock, entry directives) -- interpreter for the PTX subset emitted by kernels.py (review host-side testing only).
+23c23,34
+<          'nctaid.x', 'nctaid.y', 'nctaid.z', 'laneid', 'warpid', 'smid', 'nwarpid', 'nsmid'}
+---
+>          'nctaid.x', 'nctaid.y', 'nctaid.z', 'laneid', 'warpid', 'smid', 'nwarpid', 'nsmid',
+>          'globaltimer_lo', 'clock'}
+> 
+> 
+> class _SR(dict):
+>     """per-thread special registers; the timer registers read the engine's instruction count"""
+>     def __missing__(self, k):
+>         if k == 'globaltimer_lo':
+>             return (self.eng.executed >> 12 << 12) & 0xFFFFFFFF   # coarse ticks, like the GPU's ~1 us update
+>         if k == 'clock':
+>             return self.eng.executed & 0xFFFFFFFF
+>         raise KeyError(k)
+211a223,224
+>             while re.match(r'^\.(maxnreg|maxntid|minnctapersm)\b', lines[i].strip()):
+>                 i += 1
+692c705
+<                                 th.sr = {'tid.x': tx, 'tid.y': ty, 'tid.z': tz, 'ntid.x': bx, 'ntid.y': by,
+---
+>                                 th.sr = _SR({'tid.x': tx, 'tid.y': ty, 'tid.z': tz, 'ntid.x': bx, 'ntid.y': by,
+696c709,710
+<                                          'nsmid': self.nsm}
+---
+>                                          'nsmid': self.nsm})
+>                                 th.sr.eng = self

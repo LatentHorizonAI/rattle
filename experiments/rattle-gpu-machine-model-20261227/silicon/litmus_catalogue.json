@@ -1,0 +1,27 @@
+{
+  "schema": "cc-gpu-machine-model.litmus.v1",
+  "notes": [
+    "Locations x, y start at 0. Every access is .gpu scope; each thread of a test runs in a different CTA (inter-CTA).",
+    "rlx = ld/st.relaxed.gpu, acq = ld.acquire.gpu, rel = st.release.gpu, F.ar = fence.acq_rel.gpu, F.sc = fence.sc.gpu.",
+    "Outcome code = sum over listed observables o_i of (o_i == hit_i) << i, in the order of 'observables'.",
+    "expected_weak_verdict is the verdict intended by the PTX memory consistency model (causality order, Fence-SC, SC per location, no thin air) for the named weak outcome only; every other outcome code is sequentially consistent and so allowed.",
+    "The m6-memmodel crate computes verdicts for EVERY outcome code from its axioms; silicon checks each observed code against those computed verdicts."
+  ],
+  "tests": [
+    {"id": 1,  "name": "MP",          "threads": ["st.rlx x=1; st.rlx y=1", "r0=ld.rlx y; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 1, "expected_weak_verdict": "allowed"},
+    {"id": 2,  "name": "MP+rel+acq",  "threads": ["st.rlx x=1; st.rel y=1", "r0=ld.acq y; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 1, "expected_weak_verdict": "forbidden"},
+    {"id": 3,  "name": "MP+F.ar",     "threads": ["st.rlx x=1; F.ar; st.rlx y=1", "r0=ld.rlx y; F.ar; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 1, "expected_weak_verdict": "forbidden"},
+    {"id": 4,  "name": "MP+F.sc",     "threads": ["st.rlx x=1; F.sc; st.rlx y=1", "r0=ld.rlx y; F.sc; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 1, "expected_weak_verdict": "forbidden"},
+    {"id": 5,  "name": "SB",          "threads": ["st.rlx x=1; r0=ld.rlx y", "st.rlx y=1; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 0, "expected_weak_verdict": "allowed"},
+    {"id": 6,  "name": "SB+F.sc",     "threads": ["st.rlx x=1; F.sc; r0=ld.rlx y", "st.rlx y=1; F.sc; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 0, "expected_weak_verdict": "forbidden"},
+    {"id": 7,  "name": "SB+F.ar",     "threads": ["st.rlx x=1; F.ar; r0=ld.rlx y", "st.rlx y=1; F.ar; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 0, "expected_weak_verdict": "allowed"},
+    {"id": 8,  "name": "LB",          "threads": ["r0=ld.rlx x; st.rlx y=1", "r1=ld.rlx y; st.rlx x=1"], "observables": ["r0==1", "r1==1"], "weak_code": 3, "expected_weak_verdict": "allowed"},
+    {"id": 9,  "name": "LB+acq+rel",  "threads": ["r0=ld.acq x; st.rel y=1", "r1=ld.acq y; st.rel x=1"], "observables": ["r0==1", "r1==1"], "weak_code": 3, "expected_weak_verdict": "forbidden"},
+    {"id": 10, "name": "CoRR",        "threads": ["st.rlx x=1", "r0=ld.rlx x; r1=ld.rlx x"], "observables": ["r0==1", "r1==1"], "weak_code": 1, "expected_weak_verdict": "forbidden"},
+    {"id": 11, "name": "2+2W",        "threads": ["st.rlx x=1; st.rlx y=2", "st.rlx y=1; st.rlx x=2"], "observables": ["final x==1", "final y==1"], "weak_code": 3, "expected_weak_verdict": "allowed"},
+    {"id": 12, "name": "IRIW",        "threads": ["st.rlx x=1", "st.rlx y=1", "r0=ld.rlx x; r1=ld.rlx y", "r2=ld.rlx y; r3=ld.rlx x"], "observables": ["r0==1", "r1==1", "r2==1", "r3==1"], "weak_code": 5, "expected_weak_verdict": "allowed"},
+    {"id": 13, "name": "IRIW+F.sc",   "threads": ["st.rlx x=1", "st.rlx y=1", "r0=ld.rlx x; F.sc; r1=ld.rlx y", "r2=ld.rlx y; F.sc; r3=ld.rlx x"], "observables": ["r0==1", "r1==1", "r2==1", "r3==1"], "weak_code": 5, "expected_weak_verdict": "forbidden"},
+    {"id": 14, "name": "WRC+rel+acq", "threads": ["st.rlx x=1", "r0=ld.rlx x; st.rel y=1", "r1=ld.acq y; r2=ld.rlx x"], "observables": ["r0==1", "r1==1", "r2==1"], "weak_code": 3, "expected_weak_verdict": "forbidden"},
+    {"id": 15, "name": "WRC",         "threads": ["st.rlx x=1", "r0=ld.rlx x; st.rlx y=1", "r1=ld.rlx y; r2=ld.rlx x"], "observables": ["r0==1", "r1==1", "r2==1"], "weak_code": 3, "expected_weak_verdict": "allowed"}
+  ]
+}
