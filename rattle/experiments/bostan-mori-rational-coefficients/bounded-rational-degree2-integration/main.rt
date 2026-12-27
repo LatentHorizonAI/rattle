@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.bostan_rat_refinement.specs.Integration use decode_injective_fields, add_decode, mul_decode, sub_decode, div_decode, odd_geometric_projection, wrong_geometric_sign_reject, accepted_initial_correct, failed_outcome, query64_terminal };
+#[total]
+pub fn main() -> u8 { 42 }
