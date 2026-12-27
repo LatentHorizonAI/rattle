@@ -1,0 +1,19 @@
+{
+  "inverse": 8192,
+  "tailChecks": 16785408,
+  "alignedChecks": 5000,
+  "scratchChecks": 5000,
+  "rows": 18,
+  "exactProb": 99590,
+  "exactVjp": 99590,
+  "maskedRows": 1,
+  "controls": 9,
+  "logical8192": {
+    "forwardGlobal": 65536,
+    "backwardGlobal": 98304,
+    "forwardScratchMove": 32768,
+    "backwardScratchMove": 65536,
+    "forwardScratchCapacity": 16384,
+    "backwardScratchCapacity": 32768
+  }
+}
