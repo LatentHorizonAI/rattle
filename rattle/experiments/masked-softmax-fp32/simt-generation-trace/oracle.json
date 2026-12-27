@@ -1,0 +1,13 @@
+{
+  "states": 1489,
+  "edges": 296600,
+  "accepted": 17160,
+  "rejected": 279440,
+  "validations": 18649,
+  "noSkip": 27606,
+  "shuffle": 10000,
+  "modeledReads": 122880,
+  "modeledWrites": 3840,
+  "modeledReleases": 960,
+  "controls": 10
+}
