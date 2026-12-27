@@ -1,0 +1,16 @@
+error: expected type `(read_event t active).2 ≡ t % 8`, but this has type `(read_event t active).2 ≡ (read_event t active).2`
+   --> final-wrong-reader-event/Integration.antt:297:31
+    |
+297 | read_event_address t active = refl
+    |                               ^^^^
+      computed as far as they go, the two types are `Path ℕ (t % 4) (t % 8)` (expected) and `Path ℕ (t % 4) (t % 4)` (found)
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+
+error: computed as far as they go, the two sides are `(2, t, t % 8, active)` (left) and `(2, t, t % 4, active)` (right)
+   --> final-wrong-reader-event/Integration.antt:301:40
+    |
+301 | read_event_same_slot t a active same = ap (λ x. (2,t,x,active)) same
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `(2, t, t % 8, active)` ≟ `read_event t active`: does not hold (this comparison, made at this position, had to wait for a metavariable; it failed once that was solved, or when re-run at the end of the declaration; the two sides as the solver recorded them)
+
+found 2 errors
