@@ -1,0 +1,7 @@
+error: expected type `ℕ`, but this has type `Sampled omitted`
+   --> omit-unprobed-premise/Field.antt:282:65
+    |
+282 |     (λ x hs. override_same observed omitted bad x (λ e. unseen (subst_sample Sampled e hs)),
+    |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+found 1 error
