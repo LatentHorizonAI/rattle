@@ -1,0 +1,18 @@
+{
+  "scope": "Actual staged layout/ABI dispatch methods with CPU memory mock, no CUDA execution",
+  "layout_cases": 640,
+  "copied_value_checks": 53303,
+  "softmax_launch_frames": 104,
+  "malformed_controls_rejected": 12,
+  "metadata_sha256": "3979440ce55f3b3fb7a5f9eea33f94849f83eb90e402cd4d792db28347c3b000",
+  "pinned_modes": {
+    "mode0.cubin": "3487c71db563e7176b633321f8215b6144482b83177bdafe079727cefcbf1a2a",
+    "mode1.cubin": "63ecca1350ee740c39e843e244c8059857d6bc6deda2c7d98ae78473d155c00f",
+    "mode4.cubin": "b4b5011d4c81cc3574ac1f5c527ba6a715d6d233a05b61f76c3285ca62e0f535",
+    "mode5.cubin": "4b6ce12ebfafa4444f92499ad77c1cdd7af4cbea82ba3946263f1ca73fd40b46",
+    "mode7.cubin": "085c52abb240ba803fcb0c556f7ce05e5a79a49609a0d3ff6807f8d85b59dace",
+    "mode9.cubin": "e1a79032168c08b819c6365e50986f0b478e61197688ab0dee6c227cd6aa7f41",
+    "mode12.cubin": "e04c6e9f4e74410cc192c0e2adb7b6ed277df148282879cb695a121817014702",
+    "swiglu_sm75.cubin": "71ea1ddbe75a0188c35e076e8449efca0b2b499dd8b058fb86023004c8c74c62"
+  }
+}
