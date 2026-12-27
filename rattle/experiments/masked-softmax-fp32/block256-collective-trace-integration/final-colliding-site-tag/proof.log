@@ -1,0 +1,15 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> final-colliding-site-tag/Integration.antt:206:6
+    |
+206 |     (grind_qf (ha,hb,eq),grind_qf (ha,hb,eq))
+    |      ^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `a ≡ b`, at `a` = `1`, `b` = `0`, `wb` = `4`, `wa` = `0`
+
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> final-colliding-site-tag/Integration.antt:206:26
+    |
+206 |     (grind_qf (ha,hb,eq),grind_qf (ha,hb,eq))
+    |                          ^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `wa ≡ wb`, at `wa` = `4`, `wb` = `0`, `b` = `1`, `a` = `0`
+
+found 2 errors
