@@ -1,0 +1,16 @@
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> duplicate-arrival/Field.antt:125:60
+    |
+125 | duplicate_reject n M g tag input count e seen ok = absurd (grind_qf (seen,ok.5))
+    |                                                            ^^^^^^^^^^^^^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `MaskAgreement n e.3 M`. By the other facts alone, the goal fails, where it asks for `⊥`, at `n` = `1`, `count e.0` = `1`, `e.4 e.0` = `true`, `M e.0` = `true`, `e.0` = `0`
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> duplicate-arrival/Field.antt:162:21
+    |
+162 |         (sym same) (grind_qf (replace_own count e.0 1,ok.5,
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `MaskAgreement n e.3 M`. By the other facts alone, the goal fails, where it asks for `nextcount count e e.0 ≡ count e.0 + pick (eqnat e.0 e.0) 1 0`
+      at `pick (eqnat e.0 e.0) 1 0` = `1`, `replace count e.0 1 e.0` = `1`, `eqnat e.0 e.0` = `true`, `count e.0` = `1`, `e.0` = `0`, `n` = `1`, `e.4 e.0` = `true`, `M e.0` = `true`, `t` = `0`
+
+found 2 errors
