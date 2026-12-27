@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.warp_collective.specs.Field use trace_preserves, all_arrivals_agree, exact_occurrences, exactly_once_member, no_nonmember_capture, collective_return_exact, wrong_mask_reject, wrong_instance_reject, wrong_qualifier_reject, duplicate_reject, missing_member_reject, cannot_read_inactive, cannot_read_nonmember, bfly_bounds, bfly_opposite, bfly_collective_return };
+#[total]
+pub fn main() -> u8 { 42 }
+
