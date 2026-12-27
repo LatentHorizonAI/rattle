@@ -1,0 +1,29 @@
+#![dialect(Rattle)]
+// Candidate contracts for one dynamic-limb loop cell.
+// This file is NOT a compiler/prover receipt. Prior addcarry/subborrow
+// forms were verified in bounded-limb128-native; these new combined cells
+// still require an actual theorem, typing, native verdict and negative mutants.
+#[total]
+pub fn add_cell(a:u64,b:u64,c:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535 × c ≤ 1}
+ ensures {result ≡ a+b+c × result ≤ 131071}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ a+b+c}
+{a+b+c}
+#[total]
+pub fn sub_cell(a:u64,b:u64,c:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535 × c ≤ 1}
+ ensures {result ≡ a+65536-(b+c) × result ≤ 131071}
+ ensures {result % 65536 + b+c ≡ a + 65536 * (1-result/65536)}
+{a+65536-(b+c)}
+#[total]
+pub fn mul_cell(a:u64,b:u64,old:u64,carry:u64)->u64
+ requires {a ≤ 65535 × b ≤ 65535 × old ≤ 65535 × carry ≤ 65535}
+ ensures {result ≡ a*b+old+carry × result ≤ 4294967295}
+ ensures {result % 65536 + 65536 * (result / 65536) ≡ a*b+old+carry}
+{a*b+old+carry}
+#[total]
+pub fn shift_bit(a:u64,bit:u64)->u64
+ requires {a ≤ 65535 × bit ≤ 1}
+ ensures {result ≡ 2*a+bit × result ≤ 131071}
+ ensures {result % 65536+65536*(result/65536) ≡ 2*a+bit}
+{2*a+bit}
