@@ -1,0 +1,6 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.simt_generation.specs.Field use trace_preserve, trace_mono, no_generation_skip, no_early_release, no_duplicate_arrival, waiting_read_reject, waiting_write_reject, no_mixed_access, same_address_owner, later_generation_requires_arrival, shuffle_inactive_reject, shuffle_generation_reject, interleaved_no_mixed, interleaved_unique_writer, write_read_separated, read_write_separated };
+#[total]
+pub fn main() -> u8 { 42 }
+
