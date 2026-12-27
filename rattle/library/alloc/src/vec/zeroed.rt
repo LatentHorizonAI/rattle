@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified 2026-12-27: add a fallible zero-filled byte buffer constructor (issue #1770).
 
 use crate::alloc::allocate_zeroed;
 use super::Vec;
@@ -24,6 +25,19 @@ impl<T: Zeroable> Vec<T> {
         ensures len { length result ≡ len }
     {
         T::zeroed_vec(len)
+    }
+}
+
+impl Vec<u8> {
+    /// Allocate and initialize a byte buffer, returning an error rather than
+    /// aborting on a refused allocation. Unlike zeroed(), this eagerly fills
+    /// the storage; it does not promise lazily mapped zero pages.
+    pub fn try_zeroed(len: usize) -> Result<Vec<u8>, core::alloc::AllocError>
+        ensures { ((error : _) × result ≡ Err error) ⊎ (result ≡ Ok (specs.vec.replicate len 0)) }
+    {
+        let mut bytes = Vec::new();
+        bytes.try_resize(len, 0)?;
+        Ok(bytes)
     }
 }
 
