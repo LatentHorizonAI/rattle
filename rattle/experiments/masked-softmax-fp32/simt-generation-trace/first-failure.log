@@ -1,0 +1,15 @@
+error: match first on the argument from which the type computes: declare it earlier, or match on it in one function and do the present match in a helper; `no` is a constructor, so a variable wants another name
+   --> Field.antt:177:63
+    |
+177 | no_generation_skip n M owner g clock t trace ht pending v run no =
+    |                                                               ^^
+      a match on constructors stands here, and the type of what it matches on, `NoArrival t trace`, is stuck: it does not compute to a type former here (a type that does not compute yet is not waited for)
+
+error: match first on the argument from which the type computes: declare it earlier, or match on it in one function and do the present match in a helper; `no` is a constructor, so a variable wants another name
+   --> Field.antt:213:84
+    |
+213 | later_generation_requires_arrival n M owner g clock t trace ht pending v run later no =
+    |                                                                                    ^^
+      a match on constructors stands here, and the type of what it matches on, `NoArrival t trace`, is stuck: it does not compute to a type former here (a type that does not compute yet is not waited for)
+
+found 2 errors
