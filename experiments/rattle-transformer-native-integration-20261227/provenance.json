@@ -1,0 +1,20 @@
+{
+  "scope": "Physical source/byte identity only, no execution",
+  "upstreamStageArchive": "3509df7561b78c39b6c9f871d50c3d95bc9f2a6f958d1ca0e97b2a27e7bd8e99",
+  "gemmPeerCommit": "da4227adc226bd31d68bb102cc0f54cdd73a5d84",
+  "legacyElementwiseSourceCommit": "37228a7188d7c123352fc2dbcc874ce5d4a67540",
+  "legacySourcePath": "experiments/rattle-gpu-sass-ai-suite-20261226/rattle_gpu_ai_suite.rt",
+  "legacySourceGitBlob": "5de86ab4e4bcede090ee68d17fad25b2442d9cc9",
+  "legacySourceSHA256": "81b28077021653ea1e13bf50fa46a8097d0bee1968124c66bf105e89d65686a6",
+  "legacyModeSourceSemanticsCommit": "73cc210410241a149c566c9ee19438c51b4326e3",
+  "semanticSpecBlob": "f0299f0835a09efbdca5b3e17dedf8877e6d1537",
+  "priorPhysicalOracleBlob": "cbb390b87caab715e81c0e9a935ed5b9c8c0ef06",
+  "layout": {
+    "source": "4129408f709506bd07f5a255738591ee082a6146ebf749cd6e687de47f6a6321",
+    "theorem": "aa26b31b655c549fc3cb60fb7304f8bb169ddf7d171f9ad734352b7528be3af0",
+    "typing": "78b5ac9e7dca470ac275dbc308e1eed3397d0af764bdedd464815308989757a9",
+    "elf": "2de0b058521a5dd446ca8b9b8155c1466f1bf778b5459e417fa0191f4e096bd0",
+    "wrong_controls": 2,
+    "witness": "constant folded exit42; theorem covers parameterized local contracts, not runtime dynamic witness"
+  }
+}
