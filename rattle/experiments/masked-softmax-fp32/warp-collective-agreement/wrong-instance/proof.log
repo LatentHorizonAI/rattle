@@ -1,0 +1,13 @@
+error: expected type `e.1 ≡ g`, but this has type `e.1 ≡ e.1`
+   --> wrong-instance/Field.antt:113:60
+    |
+113 | wrong_instance_reject n M g tag input count e bad ok = bad ok.2
+    |                                                            ^^^^
+
+error: expected type `e.1 ≡ g`, but this has type `e.1 ≡ e.1`
+   --> wrong-instance/Field.antt:246:22
+    |
+246 |     (run.0.0,run.0.1,run.0.2,run.0.3,run.0.4,
+    |                      ^^^^^^^
+
+found 2 errors
