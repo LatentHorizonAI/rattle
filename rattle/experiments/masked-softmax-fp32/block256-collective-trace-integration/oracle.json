@@ -1,0 +1,14 @@
+{
+  "words": 88,
+  "relevantSites": 36,
+  "shflSites": 24,
+  "siteTags": 192,
+  "certs": 1536,
+  "arrivals": 49152,
+  "returns": 49152,
+  "modeledBarriers": 576,
+  "modeledReads": 73728,
+  "modeledWrites": 2304,
+  "wrongReaderCases": 128,
+  "controls": 11
+}
