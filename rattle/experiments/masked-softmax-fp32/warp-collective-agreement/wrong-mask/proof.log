@@ -1,0 +1,13 @@
+error: expected type `e.3 t ≡ M t`, but this has type `e.3 t ≡ e.3 t`
+   --> wrong-mask/Field.antt:109:66
+    |
+109 | wrong_mask_reject n M g tag input count e t ht wrong ok = wrong (ok.4 t ht)
+    |                                                                  ^^^^^^^^^
+
+error: expected type `MaskAgreement n e.3 M`, but this has type `MaskAgreement n e.3 e.3`
+   --> wrong-mask/Field.antt:246:38
+    |
+246 |     (run.0.0,run.0.1,run.0.2,run.0.3,run.0.4,
+    |                                      ^^^^^^^
+
+found 2 errors
