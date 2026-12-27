@@ -1,0 +1,25 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> wrong-butterfly/Field.antt:265:62
+    |
+265 |     (grind_qf (pos,lo,hi),grind_qf (pos,lo,hi),λ eq. absurd (grind_qf (pos,eq)))
+    |                                                              ^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `⊥`, at `d` = `1`, `base` = `0`, `off` = `0`
+
+error: as printed, the two types differ only where one has `local_lane base off d (flip false)` (expected), right after `bfly_source base off d false ≡`, and the other has `bfly_source base off d false`
+   --> wrong-butterfly/Field.antt:275:35
+    |
+275 | bfly_opposite base off d false = (refl,refl)
+    |                                   ^^^^
+      (found)
+      computed as far as they go, the two types are `Path ℕ (base + off + 0) (base + off + d)` (expected) and `Path ℕ (base + off + 0) (base + off + 0)` (found)
+      expected type `bfly_source base off d false ≡ local_lane base off d (flip false)`, but this has type `bfly_source base off d false ≡ bfly_source base off d false`
+
+error: as printed, the two types differ only where one has `local_lane base off d false` (expected), right after `bfly_source base off d (flip false) ≡`
+   --> wrong-butterfly/Field.antt:275:40
+    |
+275 | bfly_opposite base off d false = (refl,refl)
+    |                                        ^^^^
+      and the other has `bfly_source base off d (flip false)` (found)
+      expected type `bfly_source base off d (flip false) ≡ local_lane base off d false`, but this has type `bfly_source base off d (flip false) ≡ bfly_source base off d (flip false)`
+
+found 3 errors
