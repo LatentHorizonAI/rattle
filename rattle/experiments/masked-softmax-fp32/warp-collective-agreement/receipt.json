@@ -1,0 +1,40 @@
+{
+  "source_sha256": "f96c5c3d5dd1933d1dbb27b7c2a6c5a8d0155efe6e44397c92f1466e2793673c",
+  "theorem_sha256": "414e6ce2b9abb57184dca67cf8cf8c1f0eb1b872328478c2a64263de20b46b1b",
+  "typing_sha256": "13dd455e1b4609974a2410b3ed7efbbe94fdb197cd4c248a752e939136fc6489",
+  "elf_sha256": "5e8c2f7cd569146b316446a0d29a92f4c3f1265069b75b9c72f44d2f25f31b68",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "witness_rc": 42,
+  "witness": "constant-folded mov eax,42; ret",
+  "prior_warp_encoding_public": "0f34f51595f233068e1b7d17702745a287849fda",
+  "prior_generation_trace_public": "c4167f29ca01610fe790ba0fc554e400915f8ce5",
+  "mutants": {
+    "wrong-mask": 1,
+    "wrong-instance": 1,
+    "wrong-qualifier": 1,
+    "duplicate-arrival": 1,
+    "wrong-register": 1,
+    "incomplete-return": 1,
+    "inactive-source": 1,
+    "wrong-butterfly": 1
+  },
+  "oracle": {
+    "permutations": 409,
+    "prefixes": 1950,
+    "arrivalChecks": 111270,
+    "accepted": 3915,
+    "rejected": 107355,
+    "completeReturns": 6289,
+    "returnRejects": 129863,
+    "warpStages": 2000,
+    "warpReturns": 16004,
+    "partialReadRejects": 15961,
+    "controls": 10
+  },
+  "scope": "conditional fixed dynamic instance all-member agreement and capture provenance, not actual proprietary silicon/driver, physical register correctness or general SASS"
+}
