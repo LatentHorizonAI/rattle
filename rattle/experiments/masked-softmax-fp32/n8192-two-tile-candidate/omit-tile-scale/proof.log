@@ -1,0 +1,61 @@
+error: computed as far as they go, the two types differ only where one has `A.sum (A.weights tile1)` (expected) and the other has `b * A.sum (A.weights tile1)` (found)
+  --> omit-tile-scale/TileMath.antt:57:5
+   |
+57 |     ap A.sum (weights_join (A.rescale_rows a tile0) (A.rescale_rows b tile1))
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types first differ where one has `merged_rows a b tile0 tile1` (expected), right after `A.sum (A.weights (`
+      and the other has `join (A.rescale_rows a tile0) (A.rescale_rows b tile1)` (found)
+      `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `A.sum (A.weights (merged_rows a b tile0 tile1)) ≡ mass a b tile0 tile1`
+      but this has type `A.sum (A.weights (join (A.rescale_rows a tile0) (A.rescale_rows b tile1))) ≡ a * A.sum (A.weights tile0) + b * A.sum (A.weights tile1)`
+      `A.rescale_rows b tile1` is stuck on `tile1`; `A.rescale_rows a tile0` is stuck on `tile0`
+
+error: computed as far as they go, the two types differ only where one has `A.sum (A.weights tile1) ≤ 0 // 1 → ⊥` (expected) and the other has `b * A.sum (A.weights tile1) ≤ 0 // 1 → ⊥` (found)
+  --> omit-tile-scale/TileMath.antt:85:5
+   |
+85 |     <_of_<_of_≤ 𝟘 x (x + y) hp
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `𝟘 < mass a b tile0 tile1`, but this has type `𝟘 < a * A.sum (A.weights tile0) + b * A.sum (A.weights tile1)`
+      `A.weights tile0` is stuck on `tile0`; `A.weights tile1` is stuck on `tile1`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: computed as far as they go, the two types differ only where one has `A.sum (A.weights tile1) ≤ 0 // 1 → ⊥` (expected) and the other has `b * A.sum (A.weights tile1) ≤ 0 // 1 → ⊥` (found)
+  --> omit-tile-scale/TileMath.antt:94:5
+   |
+94 |     <_of_<_of_≤ 𝟘 y (x + y) hp
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `𝟘 < mass a b tile0 tile1`, but this has type `𝟘 < a * A.sum (A.weights tile0) + b * A.sum (A.weights tile1)`
+      `A.weights tile0` is stuck on `tile0`; `A.weights tile1` is stuck on `tile1`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: computed as far as they go, the two types differ only where one has `A.sum (A.weights tile1)` (expected) and the other has `b * A.sum (A.weights tile1)` (found)
+   --> omit-tile-scale/TileMath.antt:113:5
+    |
+113 |     ap (λ t. t + b * A.sum (A.weights tile1)) (mul-zero a) ∙
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `mass a b [] tile1 ≡ b * A.sum (A.weights tile1)`, but this has type `a * 𝟘 + b * A.sum (A.weights tile1) ≡ b * A.sum (A.weights tile1)`
+      `A.weights tile1` is stuck on `tile1`
+
+error: computed as far as they go, the two types differ only where one has `0 // 1` (expected) and the other has `b * 0 // 1` (found)
+   --> omit-tile-scale/TileMath.antt:119:5
+    |
+119 |     ap (λ t. a * A.sum (A.weights tile0) + t) (mul-zero b) ∙ add-zero (a * A.sum (A.weights tile0))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `mass a b tile0 [] ≡ a * A.sum (A.weights tile0)`, but this has type `a * A.sum (A.weights tile0) + b * 𝟘 ≡ a * A.sum (A.weights tile0)`
+      `A.weights tile0` is stuck on `tile0`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: computed as far as they go, the two types differ only where one has `A.sum (A.weights (mask_rows tile1))` (expected) and the other has `b * A.sum (A.weights (mask_rows tile1))` (found)
+   --> omit-tile-scale/TileMath.antt:143:5
+    |
+143 |     ap (λ t. a * t + b * A.sum (A.weights (mask_rows tile1))) (all_masked_zero tile0 h0)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `ℚ`, `◌*◌`, `◌+◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `mass a b (mask_rows tile0) (mask_rows tile1) ≡ 𝟘`, but this has type `a * A.sum (A.weights (mask_rows tile0)) + b * A.sum (A.weights (mask_rows tile1)) ≡ 𝟘`
+      `mask_rows tile0` is stuck on `tile0`; `mask_rows tile1` is stuck on `tile1`
+
+found 6 errors
