@@ -1,0 +1,461 @@
+-- SPDX-License-Identifier: Apache-2.0
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌≤◌, ◌<◌, ◌∣◌
+from native.Nat use mul-add, add-mul, mul_assoc as nat_assoc, mul_comm as nat_comm, eq-one_of_dvd-one
+from std.Bool use Bool, true, false, not
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌, ◌∙◌, ap, sym, refl, subst
+from native.Rat use ℚ, 𝟘, 𝟙, mk, sound, Same-of_eq, field_computes, add_assoc, add_comm, add-zero, mul-one, mul-zero, zero-mul, mul-add as q_mul_add, mul_comm, neg, inv, mul-inv, nat, nat-add
+from native.Rat use ◌+◌ as ◌+q◌, ◌*◌ as ◌*q◌
+use native.Rat.Frac as F
+use Rattle.bostan_rat_refinement.specs.Field as M
+use Rattle.bostan_rat_refinement.specs.OddCancellation as O
+
+
+-- The bounded representation has actual canonical proof obligations,
+-- distinct from the mathematical unbounded quotient.
+pub record BR : Type 0 where
+  pub sg : Bool
+  pub n : ℕ
+  pub d : ℕ
+  pub positive : 0 < d
+  pub nfit : n < M.cap128
+  pub dfit : d < M.cap128
+  pub reduced : M.Coprime n d
+  pub sign_canon : M.CanonicalSign sg n
+
+abbrev pub frac_of : BR → F.Frac
+frac_of a = record { plus = M.pos_part a.sg a.n; minus = M.neg_part a.sg a.n; den = a.d; den-pos = a.positive }
+
+abbrev pub decode : BR → ℚ
+decode a = mk (frac_of a)
+
+abbrev pub brzero : BR
+brzero = record { sg = false; n = zero; d = 1; positive = grind_qf; nfit = grind_qf; dfit = grind_qf; reduced = λ c ca cb. eq-one_of_dvd-one cb; sign_canon = tt }
+abbrev pub brone : BR
+brone = record { sg = false; n = 1; d = 1; positive = grind_qf; nfit = grind_qf; dfit = grind_qf; reduced = λ c ca cb. eq-one_of_dvd-one cb; sign_canon = tt }
+
+pub decode_zero : decode brzero ≡ 𝟘
+unfolding field_computes
+decode_zero = sound (grind_qf)
+pub decode_one : decode brone ≡ 𝟙
+unfolding field_computes
+decode_one = sound (grind_qf)
+
+pub decode_injective_fields : (a b : BR) → decode a ≡ decode b →
+    (a.sg ≡ b.sg) × (a.n ≡ b.n) × (a.d ≡ b.d)
+decode_injective_fields a b eq =
+    M.canonical_signed_unique a.sg b.sg a.n a.d b.n b.d (a.positive,a.reduced) (b.positive,b.reduced)
+       a.sign_canon b.sign_canon (grind_qf (Same-of_eq (frac_of a) (frac_of b) eq))
+
+abbrev pub AddOK : BR → BR → BR → Type 0
+AddOK a b c = M.SignedSum a.sg b.sg c.sg (a.n * b.d * c.d) (b.n * a.d * c.d) (c.n * (a.d * b.d))
+
+pub add_decode : (a b c : BR) → AddOK a b c → decode a +q decode b ≡ decode c
+unfolding field_computes
+add_decode a b c h =
+    sound (grind_qf (h,
+      M.pos_scale a.sg (a.n * b.d) c.d, M.neg_scale a.sg (a.n * b.d) c.d,
+      M.pos_scale b.sg (b.n * a.d) c.d, M.neg_scale b.sg (b.n * a.d) c.d,
+      ap (λ t. t * c.d) (M.pos_scale a.sg a.n b.d),
+      ap (λ t. t * c.d) (M.neg_scale a.sg a.n b.d),
+      ap (λ t. t * c.d) (M.pos_scale b.sg b.n a.d),
+      ap (λ t. t * c.d) (M.neg_scale b.sg b.n a.d),
+      M.pos_scale c.sg c.n (a.d * b.d),M.neg_scale c.sg c.n (a.d * b.d),
+      add-mul (M.pos_part a.sg a.n * b.d) (M.pos_part b.sg b.n * a.d) c.d,
+      add-mul (M.neg_part a.sg a.n * b.d) (M.neg_part b.sg b.n * a.d) c.d))
+
+abbrev pub MulOK : BR → BR → BR → Type 0
+MulOK a b c =
+    ((a.n * b.n) * c.d ≡ c.n * (a.d * b.d)) ×
+    (c.sg ≡ M.norm_sign (M.xor_sign a.sg b.sg) c.n)
+
+pub mul_decode : (a b c : BR) → MulOK a b c → decode a *q decode b ≡ decode c
+unfolding field_computes
+mul_decode a b c h =
+    let s = M.xor_sign a.sg b.sg in
+    let parts = M.signed_mul_parts a.sg b.sg a.n b.n in
+    let posEq = ap (M.pos_part s) h.0 in
+    let negEq = ap (M.neg_part s) h.0 in
+    let posSign = ap (λ t. M.pos_part t c.n) h.1 ∙ (M.norm_sign_value s c.n).0 in
+    let negSign = ap (λ t. M.neg_part t c.n) h.1 ∙ (M.norm_sign_value s c.n).1 in
+    sound (grind_qf (posEq,negEq,
+      M.pos_scale s (a.n * b.n) c.d,M.neg_scale s (a.n * b.n) c.d,
+      M.pos_scale s c.n (a.d * b.d),M.neg_scale s c.n (a.d * b.d),
+      ap (λ t. t * c.d) parts.0,ap (λ t. t * c.d) parts.1,
+      ap (λ t. t * (a.d * b.d)) posSign,ap (λ t. t * (a.d * b.d)) negSign))
+
+abbrev pub flip : BR → BR
+flip a = record { sg = M.norm_sign (not a.sg) a.n; n = a.n; d = a.d; positive = a.positive;
+  nfit = a.nfit; dfit = a.dfit; reduced = a.reduced; sign_canon = M.norm_sign_is_canonical (not a.sg) a.n }
+
+pub flip_decode : (a : BR) → decode (flip a) ≡ neg (decode a)
+unfolding field_computes
+flip_decode a =
+    sound (grind_qf (ap (λ t. t * a.d) ((M.norm_sign_value (not a.sg) a.n).0 ∙ (M.flip_value a.sg a.n).0),
+                      ap (λ t. t * a.d) ((M.norm_sign_value (not a.sg) a.n).1 ∙ (M.flip_value a.sg a.n).1)))
+
+abbrev pub SubOK : BR → BR → BR → Type 0
+SubOK a b c = AddOK a (flip b) c
+
+pub sub_decode : (a b c : BR) → SubOK a b c → decode a +q neg (decode b) ≡ decode c
+sub_decode a b c h =
+    ap (λ t. decode a +q t) (sym (flip_decode b)) ∙ add_decode a (flip b) c h
+
+-- For division a / b = c, an exact successful witness of c*b=a.
+abbrev pub DivOK : BR → BR → BR → Type 0
+DivOK a b c = MulOK c b a
+
+pub div_decode : (a b c : BR) → ¬ (decode b ≡ 𝟘) → DivOK a b c →
+    decode c ≡ decode a *q inv (decode b)
+div_decode a b c nz h =
+    O.mul_cancel_right_q (decode c) (decode a *q inv (decode b)) (decode b) nz
+      (mul_decode c b a h ∙ sym (O.solve_mul (decode a) (decode b) nz))
+
+abbrev pub Trio : Type 0
+Trio = BR × BR × BR
+
+abbrev pub tri : Trio → List ℚ
+tri p = decode p.0 ∷ decode p.1 ∷ decode p.2 ∷ []
+
+abbrev pub unit_q : Trio → Type 0
+unit_q q = decode q.0 ≡ 𝟙
+
+pub triple_q_nonzero : (q : Trio) → unit_q q → ¬ (O.at (tri q) zero ≡ 𝟘)
+unfolding field_computes
+triple_q_nonzero q h e =
+    let eq = sym h ∙ e in
+    absurd (grind_qf (Same-of_eq (F.frac 1 0 0) (F.frac 0 0 0) eq))
+
+abbrev pub qlist : ℚ → ℚ → List ℚ
+qlist q1 q2 = 𝟙 ∷ q1 ∷ q2 ∷ []
+abbrev pub plist : ℚ → ℚ → ℚ → List ℚ
+plist p0 p1 p2 = p0 ∷ p1 ∷ p2 ∷ []
+
+pub tri_unit : (q : Trio) → unit_q q → tri q ≡ qlist (decode q.1) (decode q.2)
+tri_unit q h = ap (λ t. t ∷ decode q.1 ∷ decode q.2 ∷ []) h
+
+-- Exact alternating Cauchy column algebra for degree <=2 and Q0=1.
+pub column0 : (a b c x y : ℚ) → O.signed_product (plist a b c) (qlist x y) zero ≡ a
+column0 a b c x y = mul-one a
+
+pub column1 : (a b c x y : ℚ) → O.signed_product (plist a b c) (qlist x y) 1 ≡ b +q neg (a *q x)
+column1 a b c x y = ap (λ t. t +q neg (a *q x)) (mul-one b)
+
+pub column2 : (a b c x y : ℚ) → O.signed_product (plist a b c) (qlist x y) 2 ≡ c +q neg (b *q x) +q a *q y
+column2 a b c x y =
+    ap (λ t. t +q (neg (b *q x) +q a *q y)) (mul-one c)
+    ∙ sym (add_assoc c (neg (b *q x)) (a *q y))
+
+pub column3 : (a b c x y : ℚ) → O.signed_product (plist a b c) (qlist x y) 3 ≡ b *q y +q neg (c *q x)
+column3 a b c x y =
+    ap (λ t. t +q (neg (c *q x) +q (b *q y +q neg (a *q 𝟘)))) (zero-mul 𝟙)
+    ∙ O.zero_add_q (neg (c *q x) +q (b *q y +q neg (a *q 𝟘)))
+    ∙ ap (λ t. neg (c *q x) +q (b *q y +q t)) (ap neg (mul-zero a) ∙ O.neg_zero_q)
+    ∙ ap (λ t. neg (c *q x) +q t) (add-zero (b *q y))
+    ∙ add_comm (neg (c *q x)) (b *q y)
+
+pub column4 : (a b c x y : ℚ) → O.signed_product (plist a b c) (qlist x y) 4 ≡ c *q y
+column4 a b c x y =
+    ap (λ t. t +q (neg (𝟘 *q x) +q (c *q y +q (neg (b *q 𝟘) +q a *q 𝟘)))) (zero-mul 𝟙)
+    ∙ O.zero_add_q (neg (𝟘 *q x) +q (c *q y +q (neg (b *q 𝟘) +q a *q 𝟘)))
+    ∙ ap (λ t. t +q (c *q y +q (neg (b *q 𝟘) +q a *q 𝟘))) (ap neg (zero-mul x) ∙ O.neg_zero_q)
+    ∙ O.zero_add_q (c *q y +q (neg (b *q 𝟘) +q a *q 𝟘))
+    ∙ ap (λ t. c *q y +q (t +q a *q 𝟘)) (ap neg (mul-zero b) ∙ O.neg_zero_q)
+    ∙ ap (λ t. c *q y +q (𝟘 +q t)) (mul-zero a)
+    ∙ ap (λ t. c *q y +q t) (O.zero_add_q 𝟘)
+    ∙ add-zero (c *q y)
+
+
+pub column_high : (a b c x y : ℚ) (k : ℕ) → 5 ≤ k →
+    O.signed_product (plist a b c) (qlist x y) k ≡ 𝟘
+column_high a b c x y k h =
+    O.signed_support (plist a b c) (qlist x y) k (grind_qf h)
+
+pub den_column2 : (x y : ℚ) →
+    O.signed_product (qlist x y) (qlist x y) 2 ≡ y +q y +q neg (x *q x)
+den_column2 x y =
+    column2 𝟙 x y x y
+    ∙ ap (λ t. y +q neg (x *q x) +q t) (mul_comm 𝟙 y ∙ mul-one y)
+    ∙ add_assoc y (neg (x *q x)) y
+    ∙ ap (λ t. y +q t) (add_comm (neg (x *q x)) y)
+    ∙ sym (add_assoc y y (neg (x *q x)))
+
+abbrev pub brtwo : BR
+brtwo = record { sg = false; n = 2; d = 1; positive = grind_qf; nfit = grind_qf; dfit = grind_qf; reduced = λ c ca cb. eq-one_of_dvd-one cb; sign_canon = tt }
+
+pub decode_two : decode brtwo ≡ 𝟙 +q 𝟙
+unfolding field_computes
+decode_two = sound (grind_qf)
+
+pub twice_mul_decode : (a b : BR) → MulOK brtwo a b →
+    decode b ≡ decode a +q decode a
+twice_mul_decode a b h =
+    sym (mul_decode brtwo a b h)
+    ∙ ap (λ t. t *q decode a) decode_two
+    ∙ mul_comm (𝟙 +q 𝟙) (decode a)
+    ∙ q_mul_add (decode a) 𝟙 𝟙
+    ∙ ap (λ t. t +q decode a *q 𝟙) (mul-one (decode a))
+    ∙ ap (λ t. decode a +q t) (mul-one (decode a))
+
+abbrev pub EvenOK : Trio → Trio → Trio → Type 0
+EvenOK p q pp = (u v w : BR) ×
+    MulOK p.1 q.1 u × SubOK p.2 u w × MulOK p.0 q.2 v × AddOK w v pp.1 ×
+    MulOK p.2 q.2 pp.2 × (decode pp.0 ≡ decode p.0)
+
+abbrev pub OddOK : Trio → Trio → Trio → Type 0
+OddOK p q pp = (u v w : BR) ×
+    MulOK p.0 q.1 u × SubOK p.1 u pp.0 × MulOK p.1 q.2 v × MulOK p.2 q.1 w ×
+    SubOK v w pp.1 × (decode pp.2 ≡ 𝟘)
+
+abbrev pub DenOK : Trio → Trio → Type 0
+DenOK q qq = (sq twice : BR) ×
+    MulOK q.1 q.1 sq × AddOK q.2 q.2 twice × SubOK twice sq qq.1 ×
+    MulOK q.2 q.2 qq.2 × unit_q qq
+
+pub even_mid : (p q pp : Trio) → EvenOK p q pp →
+    decode pp.1 ≡ decode p.2 +q neg (decode p.1 *q decode q.1) +q decode p.0 *q decode q.2
+even_mid p q pp (u,v,w,hu,hw,hv,hadd,hi,hlo) =
+    sym (add_decode w v pp.1 hadd)
+    ∙ ap (λ t. t +q decode v) (sym (sub_decode p.2 u w hw))
+    ∙ ap (λ t. decode p.2 +q neg t +q decode v) (sym (mul_decode p.1 q.1 u hu))
+    ∙ ap (λ t. decode p.2 +q neg (decode p.1 *q decode q.1) +q t) (sym (mul_decode p.0 q.2 v hv))
+
+pub odd_lo : (p q pp : Trio) → OddOK p q pp →
+    decode pp.0 ≡ decode p.1 +q neg (decode p.0 *q decode q.1)
+odd_lo p q pp (u,v,w,hu,hlo,hv,hw,hmid,hhi) =
+    sym (sub_decode p.1 u pp.0 hlo)
+    ∙ ap (λ t. decode p.1 +q neg t) (sym (mul_decode p.0 q.1 u hu))
+
+pub odd_mid : (p q pp : Trio) → OddOK p q pp →
+    decode pp.1 ≡ decode p.1 *q decode q.2 +q neg (decode p.2 *q decode q.1)
+odd_mid p q pp (u,v,w,hu,hlo,hv,hw,hmid,hhi) =
+    sym (sub_decode v w pp.1 hmid)
+    ∙ ap (λ t. t +q neg (decode w)) (sym (mul_decode p.1 q.2 v hv))
+    ∙ ap (λ t. decode p.1 *q decode q.2 +q neg t) (sym (mul_decode p.2 q.1 w hw))
+
+pub den_mid : (q qq : Trio) → DenOK q qq →
+    decode qq.1 ≡ decode q.2 +q decode q.2 +q neg (decode q.1 *q decode q.1)
+den_mid q qq (sq,t,hs,ht,hsub,hh,hlo) =
+    sym (sub_decode t sq qq.1 hsub)
+    ∙ ap (λ v. v +q neg (decode sq)) (sym (add_decode q.2 q.2 t ht))
+    ∙ ap (λ v. decode q.2 +q decode q.2 +q neg v) (sym (mul_decode q.1 q.1 sq hs))
+
+abbrev pub Projection : Trio → Trio → Trio → Bool → Type 0
+Projection p q pp side = (k : ℕ) →
+    O.at (tri pp) k ≡ O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side) k
+
+pub column_bridge : (p q : Trio) (k : ℕ) → unit_q q →
+    O.signed_product (tri p) (tri q) k ≡
+    O.signed_product (plist (decode p.0) (decode p.1) (decode p.2)) (qlist (decode q.1) (decode q.2)) k
+column_bridge p q k h = ap (λ t. O.signed_product (tri p) t k) (tri_unit q h)
+
+pub projection_high : (p q pp : Trio) (side : Bool) (k : ℕ) →
+    O.at (tri pp) (suc (suc (suc k))) ≡
+    O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side) (suc (suc (suc k)))
+projection_high p q pp side k =
+    sym (O.degree_p_support (tri p) (tri q) side (suc (suc (suc k))) (grind_qf))
+
+pub even_projection : (p q pp : Trio) → unit_q q → EvenOK p q pp → Projection p q pp false
+even_projection p q pp uq h zero =
+    let (u,v,w,hu,hw,hv,ha,hi,hlo) = h in
+    hlo ∙ sym (column_bridge p q zero uq ∙ column0 (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2))
+even_projection p q pp uq h (suc zero) =
+    even_mid p q pp h ∙ sym (column_bridge p q 2 uq ∙ column2 (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2))
+even_projection p q pp uq h (suc (suc zero)) =
+    let (u,v,w,hu,hw,hv,ha,hi,hlo) = h in
+    sym (mul_decode p.2 q.2 pp.2 hi) ∙ sym (column_bridge p q 4 uq ∙ column4 (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2))
+even_projection p q pp uq h (suc (suc (suc k))) = projection_high p q pp false k
+
+pub odd_projection : (p q pp : Trio) → unit_q q → OddOK p q pp → Projection p q pp true
+odd_projection p q pp uq h zero =
+    odd_lo p q pp h ∙ sym (column_bridge p q 1 uq ∙ column1 (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2))
+odd_projection p q pp uq h (suc zero) =
+    odd_mid p q pp h ∙ sym (column_bridge p q 3 uq ∙ column3 (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2))
+odd_projection p q pp uq h (suc (suc zero)) =
+    let (u,v,w,hu,hlo,hv,hw,hm,hhi) = h in
+    hhi ∙ sym (column_bridge p q 5 uq ∙ column_high (decode p.0) (decode p.1) (decode p.2) (decode q.1) (decode q.2) 5 grind_qf)
+odd_projection p q pp uq h (suc (suc (suc k))) = projection_high p q pp true k
+
+pub den_bridge : (q : Trio) (k : ℕ) → unit_q q →
+    O.denominator (tri q) k ≡ O.signed_product (qlist (decode q.1) (decode q.2)) (qlist (decode q.1) (decode q.2)) k
+den_bridge q k h =
+    ap (λ t. O.signed_product t (tri q) k) (tri_unit q h)
+    ∙ ap (λ t. O.signed_product (qlist (decode q.1) (decode q.2)) t k) (tri_unit q h)
+
+pub den_projection : (q qq : Trio) → unit_q q → DenOK q qq → Projection q q qq false
+den_projection q qq uq h zero =
+    let (sq,t,hs,ht,hm,hh,hlo) = h in
+    hlo ∙ sym (den_bridge q zero uq ∙ column0 𝟙 (decode q.1) (decode q.2) (decode q.1) (decode q.2))
+den_projection q qq uq h (suc zero) =
+    den_mid q qq h ∙ sym (den_bridge q 2 uq ∙ den_column2 (decode q.1) (decode q.2))
+den_projection q qq uq h (suc (suc zero)) =
+    let (sq,t,hs,ht,hm,hh,hlo) = h in
+    sym (mul_decode q.2 q.2 qq.2 hh) ∙ sym (den_bridge q 4 uq ∙ column4 𝟙 (decode q.1) (decode q.2) (decode q.1) (decode q.2))
+den_projection q qq uq h (suc (suc (suc k))) = projection_high q q qq false k
+
+abbrev pub StepOK : Trio → Trio → Trio → Trio → Bool → Type 0
+StepOK p q pp qq false = EvenOK p q pp × DenOK q qq
+StepOK p q pp qq true = OddOK p q pp × DenOK q qq
+
+pub step_projection : (p q pp qq : Trio) (side : Bool) → unit_q q → StepOK p q pp qq side →
+    Projection p q pp side × Projection q q qq false × unit_q qq
+step_projection p q pp qq false uq (hp,hq) =
+    let (sq,t,hs,ht,hm,hh,hlo) = hq in
+    (even_projection p q pp uq hp,den_projection q qq uq hq,hlo)
+step_projection p q pp qq true uq (hp,hq) =
+    let (sq,t,hs,ht,hm,hh,hlo) = hq in
+    (odd_projection p q pp uq hp,den_projection q qq uq hq,hlo)
+
+pub step_unit : (p q pp qq : Trio) (side : Bool) → unit_q q → StepOK p q pp qq side → unit_q qq
+step_unit p q pp qq side uq h = (step_projection p q pp qq side uq h).2
+
+pub reduced_solution : (G : O.Series) (p q pp qq : Trio) (k : ℕ) (side : Bool) →
+    Projection p q pp side → Projection q q qq false →
+    O.Agree (O.product_series G (O.at (tri qq))) (O.at (tri pp)) k →
+    O.Agree (O.product_series G (O.project (O.denominator (tri q)) zero))
+      (O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side)) k
+reduced_solution G p q pp qq k side hP hQ known =
+    O.agree_trans
+      (O.product_series G (O.project (O.denominator (tri q)) zero))
+      (O.product_series G (O.at (tri qq)))
+      (O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side)) k
+      (O.agree_pointwise
+        (O.product_series G (O.project (O.denominator (tri q)) zero))
+        (O.product_series G (O.at (tri qq))) k
+        (λ j. O.prod_right_ext G (O.project (O.denominator (tri q)) zero) (O.at (tri qq)) j (λ i. sym (hQ i))))
+      (O.agree_trans (O.product_series G (O.at (tri qq))) (O.at (tri pp))
+        (O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side)) k known
+        (O.agree_pointwise (O.at (tri pp)) (O.project (O.signed_product (tri p) (tri q)) (O.parity_nat side)) k hP))
+
+pub step_coeff : (p q pp qq : Trio) (k : ℕ) (side : Bool) (uq : unit_q q) (h : StepOK p q pp qq side) →
+    O.coefficient (tri p) (tri q) (O.idx k (O.parity_nat side)) (triple_q_nonzero q uq) ≡
+    O.coefficient (tri pp) (tri qq) k (triple_q_nonzero qq (step_unit p q pp qq side uq h))
+step_coeff p q pp qq k false uq h =
+    let old = O.solution_exists (O.at (tri p)) (O.at (tri q)) (O.idx k zero) (triple_q_nonzero q uq) in
+    let new = O.solution_exists (O.at (tri pp)) (O.at (tri qq)) k (triple_q_nonzero qq (step_unit p q pp qq false uq h)) in
+    let cert = step_projection p q pp qq false uq h in
+    O.bostan_even_coefficient old.0 new.0 (tri p) (tri q) k (triple_q_nonzero q uq) old.1
+      (reduced_solution new.0 p q pp qq k false cert.0 cert.1 new.1)
+step_coeff p q pp qq k true uq h =
+    let old = O.solution_exists (O.at (tri p)) (O.at (tri q)) (O.idx k 1) (triple_q_nonzero q uq) in
+    let new = O.solution_exists (O.at (tri pp)) (O.at (tri qq)) k (triple_q_nonzero qq (step_unit p q pp qq true uq h)) in
+    let cert = step_projection p q pp qq true uq h in
+    O.bostan_odd_coefficient old.0 new.0 (tri p) (tri q) k (triple_q_nonzero q uq) old.1
+      (reduced_solution new.0 p q pp qq k true cert.0 cert.1 new.1)
+
+-- Initial scaling P and Q by the inverse of the nonzero original Q0.
+abbrev pub InitOK : Trio → Trio → Trio → Trio → Type 0
+InitOK p q pp qq =
+    DivOK p.0 q.0 pp.0 × DivOK p.1 q.0 pp.1 × DivOK p.2 q.0 pp.2 ×
+    DivOK q.1 q.0 qq.1 × DivOK q.2 q.0 qq.2 × unit_q qq
+
+pub init_unit : (p q pp qq : Trio) → InitOK p q pp qq → unit_q qq
+init_unit p q pp qq (a,b,c,d,e,f) = f
+
+pub scaled_p : (p q pp qq : Trio) → InitOK p q pp qq → (k : ℕ) →
+    O.at (tri pp) k *q decode q.0 ≡ O.at (tri p) k
+scaled_p p q pp qq (a,b,c,d,e,h) zero = mul_decode pp.0 q.0 p.0 a
+scaled_p p q pp qq (a,b,c,d,e,h) (suc zero) = mul_decode pp.1 q.0 p.1 b
+scaled_p p q pp qq (a,b,c,d,e,h) (suc (suc zero)) = mul_decode pp.2 q.0 p.2 c
+scaled_p p q pp qq h (suc (suc (suc k))) = zero-mul (decode q.0)
+
+pub scaled_q : (p q pp qq : Trio) → InitOK p q pp qq → (k : ℕ) →
+    O.at (tri qq) k *q decode q.0 ≡ O.at (tri q) k
+scaled_q p q pp qq (a,b,c,d,e,h) zero =
+    ap (λ t. t *q decode q.0) h ∙ mul_comm 𝟙 (decode q.0) ∙ mul-one (decode q.0)
+scaled_q p q pp qq (a,b,c,d,e,h) (suc zero) = mul_decode qq.1 q.0 q.1 d
+scaled_q p q pp qq (a,b,c,d,e,h) (suc (suc zero)) = mul_decode qq.2 q.0 q.2 e
+scaled_q p q pp qq h (suc (suc (suc k))) = zero-mul (decode q.0)
+
+pub agree_scale : (F G : O.Series) (c : ℚ) (n : ℕ) → O.Agree F G n →
+    O.Agree (O.scale_series F c) (O.scale_series G c) n
+agree_scale F G c zero h = ap (λ t. t *q c) h
+agree_scale F G c (suc n) (h,tail) =
+    (ap (λ t. t *q c) h,agree_scale F G c n tail)
+
+pub scaled_solution : (G : O.Series) (p q pp qq : Trio) (n : ℕ) → InitOK p q pp qq →
+    O.Agree (O.product_series G (O.at (tri qq))) (O.at (tri pp)) n →
+    O.Agree (O.product_series G (O.at (tri q))) (O.at (tri p)) n
+scaled_solution G p q pp qq n h known =
+    let c = decode q.0 in
+    let eq = O.agree_pointwise (O.product_series G (O.at (tri q))) (O.scale_series (O.product_series G (O.at (tri qq))) c) n
+      (λ k. O.prod_right_ext G (O.at (tri q)) (O.scale_series (O.at (tri qq)) c) k (λ i. sym (scaled_q p q pp qq h i))
+         ∙ O.prod_scale_right G (O.at (tri qq)) c k) in
+    let scaled = agree_scale (O.product_series G (O.at (tri qq))) (O.at (tri pp)) c n known in
+    O.agree_trans (O.product_series G (O.at (tri q))) (O.scale_series (O.product_series G (O.at (tri qq))) c) (O.at (tri p)) n eq
+      (O.agree_trans (O.scale_series (O.product_series G (O.at (tri qq))) c) (O.scale_series (O.at (tri pp)) c) (O.at (tri p)) n scaled
+        (O.agree_pointwise (O.scale_series (O.at (tri pp)) c) (O.at (tri p)) n (scaled_p p q pp qq h)))
+
+pub init_coeff : (p q pp qq : Trio) (n : ℕ) (nz : ¬ (O.at (tri q) zero ≡ 𝟘)) (h : InitOK p q pp qq) →
+    O.coefficient (tri p) (tri q) n nz ≡
+    O.coefficient (tri pp) (tri qq) n (triple_q_nonzero qq (init_unit p q pp qq h))
+init_coeff p q pp qq n nz h =
+    let old = O.solution_exists (O.at (tri p)) (O.at (tri q)) n nz in
+    let new = O.solution_exists (O.at (tri pp)) (O.at (tri qq)) n (triple_q_nonzero qq (init_unit p q pp qq h)) in
+    let new_old = scaled_solution new.0 p q pp qq n h new.1 in
+    O.agree_head old.0 new.0 n
+      (O.unique_prefix old.0 new.0 (O.at (tri q)) n nz
+        (O.agree_trans (O.product_series old.0 (O.at (tri q))) (O.at (tri p)) (O.product_series new.0 (O.at (tri q))) n
+          old.1 (O.agree_sym (O.product_series new.0 (O.at (tri q))) (O.at (tri p)) n new_old)))
+
+-- Accepted-only trace, no axiom that a bounded intermediate always fits.
+-- A false status or fuel exhaustion with positive query has no witness.
+abbrev pub Trace : ℕ → Trio → Trio → ℕ → BR → Type 0
+Trace zero p q zero out = decode out ≡ decode p.0
+Trace zero p q (suc n) out = zero ≡ suc zero
+Trace (suc f) p q zero out = decode out ≡ decode p.0
+Trace (suc f) p q (suc n) out =
+    (pp qq : Trio) × StepOK p q pp qq (O.parity_bit (suc n)) × Trace f pp qq (O.half (suc n)) out
+
+pub terminal_correct : (p q : Trio) (out : BR) (uq : unit_q q) → decode out ≡ decode p.0 →
+    decode out ≡ O.coefficient (tri p) (tri q) zero (triple_q_nonzero q uq)
+terminal_correct p q out uq h =
+    O.mul_cancel_right_q (decode out) (O.coefficient (tri p) (tri q) zero (triple_q_nonzero q uq)) (decode q.0) (triple_q_nonzero q uq)
+      (ap (λ t. decode out *q t) uq ∙ mul-one (decode out) ∙ h
+       ∙ sym ((O.solution_exists (O.at (tri p)) (O.at (tri q)) zero (triple_q_nonzero q uq)).1))
+
+pub trace_correct : (f : ℕ) (p q : Trio) (n : ℕ) (out : BR) (uq : unit_q q) →
+    Trace f p q n out → decode out ≡ O.coefficient (tri p) (tri q) n (triple_q_nonzero q uq)
+trace_correct zero p q zero out uq h =
+    terminal_correct p q out uq h
+trace_correct zero p q (suc n) out uq h = absurd (grind_qf h)
+trace_correct (suc f) p q zero out uq h =
+    terminal_correct p q out uq h
+trace_correct (suc f) p q (suc n) out uq (pp,qq,h,rest) =
+    let side = O.parity_bit (suc n) in
+    let k = O.half (suc n) in
+    trace_correct f pp qq k out (step_unit p q pp qq side uq h) rest
+    ∙ sym (step_coeff p q pp qq k side uq h)
+    ∙ ap (λ t. O.coefficient (tri p) (tri q) t (triple_q_nonzero q uq)) (O.split_exact (suc n))
+
+abbrev pub Outcome : Bool → ℕ → Trio → Trio → ℕ → BR → Type 0
+Outcome false f p q n out = zero ≡ suc zero
+Outcome true f p q n out = Trace f p q n out
+
+pub failed_outcome : (f : ℕ) (p q : Trio) (n : ℕ) (out : BR) → ¬ (Outcome false f p q n out)
+failed_outcome f p q n out h = absurd (grind_qf h)
+
+pub accepted_initial_correct : (f : ℕ) (p q pp qq : Trio) (n : ℕ) (out : BR)
+    (nz : ¬ (O.at (tri q) zero ≡ 𝟘)) (h : InitOK p q pp qq) →
+    Outcome true f pp qq n out →
+    decode out ≡ O.degree_driver (tri p) (tri q) n
+accepted_initial_correct f p q pp qq n out nz h cert =
+    trace_correct f pp qq n out (init_unit p q pp qq h) cert
+    ∙ sym (init_coeff p q pp qq n nz h)
+    ∙ sym (O.degree_driver_correct (tri p) (tri q) n nz)
+
+pub query64_terminal : (n : ℕ) → n < 18446744073709551616 → O.terminal_index 64 n ≡ zero
+query64_terminal n h = O.terminal_if_below 64 n (grind_qf h)
+
+-- Exact observed semantic wrong-sign counterexample P=1,Q=1-x,n=1.
+pub odd_geometric_value : 𝟘 +q neg (𝟙 *q neg 𝟙) ≡ 𝟙
+unfolding field_computes
+odd_geometric_value = sound (grind_qf)
+
+pub odd_geometric_projection : O.signed_product (plist 𝟙 𝟘 𝟘) (qlist (neg 𝟙) 𝟘) 1 ≡ 𝟙
+odd_geometric_projection = column1 𝟙 𝟘 𝟘 (neg 𝟙) 𝟘 ∙ odd_geometric_value
+
+pub wrong_geometric_sign_reject : ¬ (neg 𝟙 ≡ 𝟙)
+unfolding field_computes
+wrong_geometric_sign_reject h =
+    absurd (grind_qf (Same-of_eq (F.neg (F.frac 1 0 0)) (F.frac 1 0 0) h))
