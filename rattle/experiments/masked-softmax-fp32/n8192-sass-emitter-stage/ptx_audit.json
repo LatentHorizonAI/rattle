@@ -1,0 +1,20 @@
+{
+  "ptx_sha256": "1f8fa1b4c7c28219c8c3d3d0ba9e983eb2e6041a5f8018abfb2ee337d9e22898",
+  "load_groups": 8,
+  "store_groups": 8,
+  "exact_elements": 8192,
+  "normal_source_barriers": 4,
+  "normal_source_shuffle_count": 16,
+  "source_ex2": 32,
+  "scope": "source structural only; assembler/physical checks pending",
+  "negative_controls": {
+    "missing_vector": true,
+    "wrong_vector_offset": true,
+    "wrong_causal_mask": true,
+    "wrong_shuffle": true,
+    "missing_reuse_bar": true,
+    "wrong_output": true,
+    "wrong_exp_source": true,
+    "wrong_all_masked": true
+  }
+}
