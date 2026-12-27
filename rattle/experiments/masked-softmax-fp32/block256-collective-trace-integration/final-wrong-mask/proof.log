@@ -1,0 +1,7 @@
+error: expected type `C.MaskAgreement n e.3 M`, but this has type `C.MaskAgreement n e.3 e.3`
+   --> final-wrong-mask/Integration.antt:235:26
+    |
+235 |         (h.0,h.1,h.2,h.3,h.4,head_pending count e es bound,h.5) in
+    |                          ^^^
+
+found 1 error
