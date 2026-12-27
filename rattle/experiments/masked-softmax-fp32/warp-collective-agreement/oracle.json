@@ -1,0 +1,13 @@
+{
+  "permutations": 409,
+  "prefixes": 1950,
+  "arrivalChecks": 111270,
+  "accepted": 3915,
+  "rejected": 107355,
+  "completeReturns": 6289,
+  "returnRejects": 129863,
+  "warpStages": 2000,
+  "warpReturns": 16004,
+  "partialReadRejects": 15961,
+  "controls": 10
+}
