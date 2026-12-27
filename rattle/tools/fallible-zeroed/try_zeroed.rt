@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+use std::vec::Vec;
+fn main() {
+    for n in [0usize, 1, 15, 16, 255, 4096, 65536] {
+        let mut bytes = Vec::<u8>::try_zeroed(n).unwrap();
+        assert!(bytes.len() == n);
+        for byte in &bytes { assert!(*byte == 0); }
+        if n != 0 { bytes[n-1] = 123; assert!(bytes[n-1] == 123); }
+    }
+    assert!(Vec::<u8>::try_zeroed(usize::MAX).is_err());
+    assert!(Vec::<u8>::try_zeroed(isize::MAX as usize + 1).is_err());
+    println!("9 byte-buffer checks passed");
+}
