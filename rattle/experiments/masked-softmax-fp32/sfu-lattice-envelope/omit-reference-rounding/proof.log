@@ -1,0 +1,13 @@
+error: as printed, the two types differ only where one has `(2 * den)` (expected), right after `Within (value observed * (2 * den)) (2 * numerator) (stepError *`
+   --> omit-reference-rounding/Field.antt:154:5
+    |
+154 |     within_triangle (value observed * (2 * den)) (value reference * (2 * den))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `(2 * den) + referenceSpacing * den` (found)
+      computed as far as they go, the two types differ only where one has `stepError * (2 * den) × 2 * numerator ≤ lattice (observed / 8388608) (observed % 8388608) * (2 * den) + stepError * (2 * den)`
+      (expected) and the other has `(stepError * (2 * den) + referenceSpacing * den) × 2 * numerator ≤ lattice (observed / 8388608) (observed % 8388608) * (2 * den) + (stepError * (2 * den) + referenceSpacing * den)`
+      (found)
+      expected type `Within (value observed * (2 * den)) (2 * numerator) (stepError * (2 * den))`
+      but this has type `Within (value observed * (2 * den)) (2 * numerator) (stepError * (2 * den) + referenceSpacing * den)`
+
+found 1 error
