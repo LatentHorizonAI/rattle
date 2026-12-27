@@ -1,0 +1,52 @@
+error: `candidate` has goals that its tactic doesn't prove
+  --> native-unaligned/geometry_native.rt:35:1
+   |
+35 | pub fn candidate(n:u64,stride:u64,aligned:bool)->bool
+   | ^
+      this-call : ThisCall
+      args : { n : ℕ; stride : ℕ; aligned : Bool; }
+      ranges : { n : args.n < (2 ^ 64); stride : args.stride < (2 ^ 64); }
+      after-if-n-gt4096 : { value : Bool; branch :
+      | inl way
+        if-n-gt4096 : { is : 4096 < args.n; }
+        if-n-le8192 : { is : args.n ≤ 8192; }
+        if-n-eq0 : { is : args.n % 4 ≡ 0; }
+        if-n-stride : { is : args.n ≤ args.stride; }
+        if-stride-eq0 : { is : args.stride % 4 ≡ 0; }
+        value-is : after-if-n-gt4096.value ≡ true
+      | inr way
+        not-then-n-gt4096 : { branch :
+        | inl way
+          if-n-gt4096 : { is : args.n ≤ 4096; }
+        | inr (inl way)
+          if-n-gt4096 : { is : 4096 < args.n; }
+          if-n-le8192 : { is : 8192 < args.n; }
+        | inr (inr (inl way))
+          -- as in the way before, through if-n-gt4096
+          if-n-le8192 : { is : args.n ≤ 8192; }
+          if-n-eq0 : { is : ¬ (args.n % 4 ≡ 0); }
+        | inr (inr (inr (inl way)))
+          -- as in the way before, through if-n-le8192
+          if-n-eq0 : { is : args.n % 4 ≡ 0; }
+          if-n-stride : { is : args.stride < args.n; }
+        | inr (inr (inr (inr way)))
+          -- as in the way before, through if-n-eq0
+          if-n-stride : { is : args.n ≤ args.stride; }
+          if-stride-eq0 : { is : ¬ (args.stride % 4 ≡ 0); }
+        }
+        value-is : after-if-n-gt4096.value ≡ false
+      }
+    goal returns, line 38 : ⟦result ≡ true → 4096 < n × n ≤ 8192 × n % 4 ≡ 0 × n ≤ stride × stride % 4 ≡ 0 × aligned ≡ true⟧ where n = args.n, stride = args.stride, aligned = args.aligned, result = after-if-n-gt4096.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.aligned std.Bool.true`, at `known.args.aligned` = `std.Bool.false`, `known.after-if-n-gt4096.value` = `std.Bool.true`, `known.args.n` = `4100`, `known.args.stride` = `4100`, `Prim.Native.Nat.◌/◌ known.args.n 4` = `1025`, `Prim.Native.Nat.◌/◌ known.args.stride 4` = `1025`,
+      -- `Prim.Native.Nat.◌%◌ known.args.n 4` = `0`, `Prim.Native.Nat.◌%◌ known.args.stride 4` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.n8192_guard.crate.needs use candidate-returns-goal
+      pub candidate-returns {𝓁} : candidate-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      candidate-returns known = grind_qf
+
+found 1 error
