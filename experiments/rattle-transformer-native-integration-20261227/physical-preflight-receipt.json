@@ -1,0 +1,34 @@
+{
+  "ready_for_physical_admission": true,
+  "gpu_executed": false,
+  "input_images": 20,
+  "physical_manifest_sha256": "570366d626c7191bd550d611627abd00fa229610b8f64364c0c145fe3b7ce65e",
+  "gemm": {
+    "source_commit": "da4227adc226bd31d68bb102cc0f54cdd73a5d84",
+    "source_blob": "9da18cc2dd1457926bd834ed70752eeb38a5b3df",
+    "source_sha256": "a9d3470fc95a84e3a73049be450d25bd3721d4bb2b9a6a13e3f27dbc94a70942",
+    "mode0": "3487c71db563e7176b633321f8215b6144482b83177bdafe079727cefcbf1a2a",
+    "mode12": "e04c6e9f4e74410cc192c0e2adb7b6ed277df148282879cb695a121817014702",
+    "launch_threads": 128,
+    "scope": "Exact peer physical GEMM plan, batch=1 bridge only; graph integration CPU mock until physical parity."
+  },
+  "softmax": {
+    "metadata_sha256": "3979440ce55f3b3fb7a5f9eea33f94849f83eb90e402cd4d792db28347c3b000",
+    "input_cubin_sha256": {
+      "rattle_v2_fwd_r0_subwarp8_v4.cubin": "bfd51d1640bffd3bc5ed4ef9b89950e83295e6b985f48f604c28ad32877f2239",
+      "rattle_v2_fwd_r1_subwarp16_v4.cubin": "d809f4e6203f8778047ff363510aecb6adeb79b7183fb14d97d4b620978df7b0",
+      "rattle_v2_fwd_r2_warp32_v4_256.cubin": "80d38daf64e859358939590681e5e28d6a3c4c3ce53f229276540138062d6791",
+      "rattle_v2_fwd_r3_warp32_v4_512.cubin": "e175e3647e6cd53eefa23fe9bd7b0c76b1c1078b062c41415eeefb4a1a2af225",
+      "rattle_v2_fwd_r4_blk256_v4_4096.cubin": "deb2c3778cb2f983d843224384fee6c17295386cef05c94c7688daaf419acd0f",
+      "rattle_v2_fwd_r5_stream_online.cubin": "33cfe407da2bb286f366c6fd1e8f40de1c8a5fff8220d8a3b800be3a4540049f",
+      "rattle_v2_bwd_r0_subwarp8_v4.cubin": "87ad26b5782a0b749384dece0a94d3765fb9fd6ad5b2dbbbaf3dc24b06d5b28f",
+      "rattle_v2_bwd_r1_subwarp16_v4.cubin": "7c524431a2c0b708d17fe8e914d246fe6ea1cb37150089dfd1d7ccb1e1acd6ef",
+      "rattle_v2_bwd_r2_warp32_v4_256.cubin": "303ff69f13d3ccbce52369fe63fdc0886bbe59d63b1d90f6bbd79a4257bdffcb",
+      "rattle_v2_bwd_r3_warp32_v4_512.cubin": "558204f0a93be4180ec86cb1f734f776a6cae3baa6dbd910bc7346cb4ac01ed9",
+      "rattle_v2_bwd_r4_blk256_v4_4096.cubin": "952f9640b818557a6a0b94f0b71dfa66c391598169fd2b44dd47ff5bed1b9b16",
+      "rattle_v2_bwd_r5_stream_v2.cubin": "fac3d28d2323d646724311b89fd0642f5f98696dde92ec7a54963c4c71d40e4b"
+    },
+    "emitter_library_sha256_from_metadata": "7f4f4507d11dd53229247c7f2a63a4baecfadff2f91430da31fc477bc8896f97",
+    "native_emitter_library_executed": false
+  }
+}
