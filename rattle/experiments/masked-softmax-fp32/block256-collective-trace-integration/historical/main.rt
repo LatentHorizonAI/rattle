@@ -1,0 +1,5 @@
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from Rattle.block_collective_integration.specs.Integration use decoded_exact, scanned_guards, site_tag_unique, run_from_certificate, complete_from_certificate, actual_shuffle_return, actual_write_guard, actual_read_guard, actual_barrier_guard, actual_barrier_pending_reject, actual_shared_write_read, actual_shared_reuse };
+#[total]
+pub fn main() -> u8 { 42 }
