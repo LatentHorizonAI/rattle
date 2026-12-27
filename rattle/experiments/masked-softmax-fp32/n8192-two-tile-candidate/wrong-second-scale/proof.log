@@ -1,0 +1,12 @@
+error: computed as far as they go, the two types differ only where one has `a` (expected) and the other has `b` (found)
+  --> wrong-second-scale/TileMath.antt:74:5
+   |
+74 |     sym (ap (λ d. A.rescale_rows (inv d) (merged_rows a b tile0 tile1)) (mass_exact a b tile0 tile1)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      as printed, the two types first differ where one has `staged_forward a b tile0 tile1`
+      (expected), at the start, and the other has `join (A.rescale_rows (inv (mass a b tile0 tile1) * a) tile0) (A.rescale_rows (inv (mass a b tile0 tile1) * b) tile1)` (found)
+      `inv`, `◌*◌` do not unfold here: if the body needs them, name them on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      expected type `staged_forward a b tile0 tile1 ≡ A.normalized_rows (merged_rows a b tile0 tile1)`
+      but this has type `join (A.rescale_rows (inv (mass a b tile0 tile1) * a) tile0) (A.rescale_rows (inv (mass a b tile0 tile1) * b) tile1) ≡ A.rescale_rows (inv (A.sum (A.weights (merged_rows a b tile0 tile1)))) (merged_rows a b tile0 tile1)`
+
+found 1 error
