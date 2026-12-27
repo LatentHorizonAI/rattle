@@ -1,0 +1,275 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Fixed-cohort, per-thread generation model. A coordinator release is a
+-- logical event, not a claim of a particular hardware scheduling mechanism.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌<◌, ◌≤◌, ◌%◌
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌, ◌∙◌, refl, sym, ap, subst
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌⊎◌, inl, inr
+
+abbrev pub Mask : Type 0
+Mask = ℕ → Bool
+
+abbrev pub Member : ℕ → Mask → ℕ → Type 0
+Member n M t = (t < n) × (M t ≡ true)
+
+abbrev pub Clock : Type 0
+Clock = ℕ → ℕ
+
+abbrev pub Valid : ℕ → Mask → ℕ → Clock → Type 0
+Valid n M g clock = (t : ℕ) → Member n M t → (g ≤ clock t) × (clock t ≤ suc g)
+
+abbrev pub All : ℕ → Mask → ℕ → Clock → Type 0
+All n M g clock = (t : ℕ) → Member n M t → clock t ≡ suc g
+
+pub initial_valid : (n : ℕ) (M : Mask) → Valid n M zero (λ t. zero)
+initial_valid n M t ht = (grind_qf,grind_qf)
+
+abbrev pub eqnat : ℕ → ℕ → Bool
+eqnat zero zero = true
+eqnat zero (suc t) = false
+eqnat (suc t) zero = false
+eqnat (suc t) (suc u) = eqnat t u
+
+pub eqnat_refl : (t : ℕ) → eqnat t t ≡ true
+eqnat_refl zero = refl
+eqnat_refl (suc t) = eqnat_refl t
+
+pub eqnat_false : (t u : ℕ) → ¬ (t ≡ u) → eqnat t u ≡ false
+eqnat_false zero zero h = absurd (h refl)
+eqnat_false zero (suc u) h = refl
+eqnat_false (suc t) zero h = refl
+eqnat_false (suc t) (suc u) h = eqnat_false t u (λ e. h (ap suc e))
+
+abbrev pub pick : Bool → ℕ → ℕ → ℕ
+pick true a b = a
+pick false a b = b
+
+abbrev pub arrive : ℕ → Clock → ℕ → Clock
+arrive g clock t u = pick (eqnat u t) (suc g) (clock u)
+
+pub own_arrival : (g : ℕ) (clock : Clock) (t : ℕ) →
+    arrive g clock t t ≡ suc g
+own_arrival g clock t = ap (λ b. pick b (suc g) (clock t)) (eqnat_refl t)
+
+pub other_arrival : (g : ℕ) (clock : Clock) (t u : ℕ) → ¬ (u ≡ t) →
+    arrive g clock t u ≡ clock u
+other_arrival g clock t u h = ap (λ b. pick b (suc g) (clock u)) (eqnat_false u t h)
+
+pub pick_range : (b : Bool) (a c lo hi : ℕ) →
+    lo ≤ a → a ≤ hi → lo ≤ c → c ≤ hi →
+    (lo ≤ pick b a c) × (pick b a c ≤ hi)
+pick_range true a c lo hi p q r s = (p,q)
+pick_range false a c lo hi p q r s = (r,s)
+
+pub arrival_preserve : (n : ℕ) (M : Mask) (g : ℕ) (clock : Clock) (t : ℕ) →
+    Valid n M g clock → Valid n M g (arrive g clock t)
+arrival_preserve n M g clock t h u hu =
+    let b = h u hu in pick_range (eqnat u t) (suc g) (clock u) g (suc g) grind_qf grind_qf b.0 b.1
+
+pub release_preserve : (n : ℕ) (M : Mask) (g : ℕ) (clock : Clock) →
+    All n M g clock → Valid n M (suc g) clock
+release_preserve n M g clock h t ht =
+    (grind_qf (h t ht),grind_qf (h t ht))
+
+pub no_early_release : (n : ℕ) (M : Mask) (g : ℕ) (clock : Clock) (t : ℕ) →
+    Member n M t → clock t ≡ g → ¬ (All n M g clock)
+no_early_release n M g clock t ht pending all = absurd (grind_qf (pending,all t ht))
+
+pub no_duplicate_arrival : (g : ℕ) (clock : Clock) (t : ℕ) →
+    ¬ (arrive g clock t t ≡ g)
+no_duplicate_arrival g clock t h = absurd (grind_qf (own_arrival g clock t,h))
+
+-- E = kind, actor, address, active-lane predicate. 0 arrival, 1 release,
+-- 2 read, 3 write. Reject all other kinds. The active actor may be a
+-- singleton: independent thread scheduling/divergence is not lockstep.
+abbrev pub Event : Type 0
+Event = ℕ × ℕ × ℕ × Mask
+
+abbrev pub Enabled : ℕ → Mask → Event → Type 0
+Enabled n M e = (Member n M e.1) × (e.3 e.1 ≡ true)
+
+abbrev pub Bad : Type 0
+Bad = ¬ (zero ≡ zero)
+
+abbrev pub StepOK : ℕ → Mask → (ℕ → ℕ) → ℕ → Clock → Event → Type 0
+StepOK n M owner g clock (zero,t,a,active) = (Enabled n M (zero,t,a,active)) × (clock t ≡ g)
+StepOK n M owner g clock (suc zero,t,a,active) = All n M g clock
+StepOK n M owner g clock (suc (suc zero),t,a,active) =
+    (Enabled n M (2,t,a,active)) × (clock t ≡ g) × (g % 2 ≡ 1)
+StepOK n M owner g clock (suc (suc (suc zero)),t,a,active) =
+    (Enabled n M (3,t,a,active)) × (clock t ≡ g) × (g % 2 ≡ 0) × (owner a ≡ t)
+StepOK n M owner g clock (suc (suc (suc (suc k))),t,a,active) = Bad
+
+abbrev pub nextg : ℕ → Event → ℕ
+nextg g (zero,t,a,m) = g
+nextg g (suc zero,t,a,m) = suc g
+nextg g (suc (suc k),t,a,m) = g
+
+abbrev pub nextc : ℕ → Clock → Event → Clock
+nextc g clock (zero,t,a,m) = arrive g clock t
+nextc g clock (suc k,t,a,m) = clock
+
+pub step_mono : (g : ℕ) (e : Event) → g ≤ nextg g e
+step_mono g (zero,t,a,m) = grind_qf
+step_mono g (suc zero,t,a,m) = grind_qf
+step_mono g (suc (suc k),t,a,m) = grind_qf
+
+pub step_preserve : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (e : Event) →
+    Valid n M g clock → StepOK n M owner g clock e →
+    Valid n M (nextg g e) (nextc g clock e)
+step_preserve n M owner g clock (zero,t,a,m) h ok = arrival_preserve n M g clock t h
+step_preserve n M owner g clock (suc zero,t,a,m) h ok = release_preserve n M g clock ok
+step_preserve n M owner g clock (suc (suc k),t,a,m) h ok = h
+
+abbrev pub Run : ℕ → Mask → (ℕ → ℕ) → ℕ → Clock → List Event → Type 0
+Run n M owner g clock [] = zero ≡ zero
+Run n M owner g clock (e ∷ es) =
+    (StepOK n M owner g clock e) × (Run n M owner (nextg g e) (nextc g clock e) es)
+
+abbrev pub endg : ℕ → List Event → ℕ
+endg g [] = g
+endg g (e ∷ es) = endg (nextg g e) es
+
+abbrev pub endc : ℕ → Clock → List Event → Clock
+endc g clock [] = clock
+endc g clock (e ∷ es) = endc (nextg g e) (nextc g clock e) es
+
+pub trace_preserve : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (trace : List Event) →
+    Valid n M g clock → Run n M owner g clock trace →
+    Valid n M (endg g trace) (endc g clock trace)
+trace_preserve n M owner g clock [] h ok = h
+trace_preserve n M owner g clock (e ∷ es) h ok =
+    trace_preserve n M owner (nextg g e) (nextc g clock e) es
+      (step_preserve n M owner g clock e h ok.0) ok.1
+
+pub trace_mono : (g : ℕ) (trace : List Event) → g ≤ endg g trace
+trace_mono g [] = grind_qf
+trace_mono g (e ∷ es) = grind_qf (step_mono g e,trace_mono (nextg g e) es)
+
+-- A trace skipping a particular thread's arrival never changes its clock.
+abbrev pub NotArrival : ℕ → Event → Type 0
+NotArrival t (zero,u,a,m) = ¬ (t ≡ u)
+NotArrival t (suc k,u,a,m) = zero ≡ zero
+
+abbrev pub NoArrival : ℕ → List Event → Type 0
+NoArrival t [] = zero ≡ zero
+NoArrival t (e ∷ es) = (NotArrival t e) × (NoArrival t es)
+
+pub no_arrival_step : (g : ℕ) (clock : Clock) (t : ℕ) (e : Event) →
+    NotArrival t e → nextc g clock e t ≡ clock t
+no_arrival_step g clock t (zero,u,a,m) h = other_arrival g clock u t h
+no_arrival_step g clock t (suc k,u,a,m) h = refl
+
+pub no_arrival_clock : (g : ℕ) (clock : Clock) (t : ℕ) (trace : List Event) →
+    NoArrival t trace → endc g clock trace t ≡ clock t
+no_arrival_clock g clock t [] h = refl
+no_arrival_clock g clock t (e ∷ es) h =
+    no_arrival_clock (nextg g e) (nextc g clock e) t es h.1 ∙ no_arrival_step g clock t e h.0
+
+pub no_generation_skip : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t : ℕ) (trace : List Event) →
+    Member n M t → clock t ≡ g → Valid n M g clock →
+    Run n M owner g clock trace → NoArrival t trace →
+    endg g trace ≡ g
+no_generation_skip n M owner g clock t trace ht pending v run noneH =
+    let h = trace_preserve n M owner g clock trace v run t ht in
+    grind_qf (trace_mono g trace,h.0,pending,no_arrival_clock g clock t trace noneH)
+
+-- Reads/writes may run only before the actor arrives at this generation.
+pub waiting_read_reject : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t a : ℕ) (active : Mask) →
+    clock t ≡ suc g → ¬ (StepOK n M owner g clock (2,t,a,active))
+waiting_read_reject n M owner g clock t a active h ok = absurd (grind_qf (h,ok.1))
+
+pub waiting_write_reject : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t a : ℕ) (active : Mask) →
+    clock t ≡ suc g → ¬ (StepOK n M owner g clock (3,t,a,active))
+waiting_write_reject n M owner g clock t a active h ok = absurd (grind_qf (h,ok.1))
+
+-- Within a generation, no conflicting cross-lane shared-memory pair:
+-- odd generation reads only; even generation writes only; unique owner.
+pub no_mixed_access : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t u a : ℕ) (ma mb : Mask) →
+    StepOK n M owner g clock (2,t,a,ma) →
+    ¬ (StepOK n M owner g clock (3,u,a,mb))
+no_mixed_access n M owner g clock t u a ma mb read write = absurd (grind_qf (read.2,write.2))
+
+pub same_address_owner : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t u a : ℕ) (ma mb : Mask) →
+    StepOK n M owner g clock (3,t,a,ma) →
+    StepOK n M owner g clock (3,u,a,mb) → t ≡ u
+same_address_owner n M owner g clock t u a ma mb w1 w2 = sym w1.3 ∙ w2.3
+
+-- Across a complete generation change, an initially pending lane cannot
+-- have skipped its arrival. This is the program-order/arrival side of the
+-- happens-before certificate, conditional on release visibility.
+pub later_generation_requires_arrival : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t : ℕ) (trace : List Event) →
+    Member n M t → clock t ≡ g → Valid n M g clock →
+    Run n M owner g clock trace → g < endg g trace → ¬ (NoArrival t trace)
+later_generation_requires_arrival n M owner g clock t trace ht pending v run later noneH =
+    absurd (grind_qf (later,no_generation_skip n M owner g clock t trace ht pending v run noneH))
+
+-- Warp-local shuffle precondition: both actual accessing/source lanes
+-- are active, named in the same membermask and have the same rendezvous
+-- generation/tag. Inactive source, divergent tag and mixed generation
+-- are excluded rather than assigned an invented register value.
+abbrev pub ShuffleOK : ℕ → Mask → Mask → ℕ → ℕ → Clock → Clock → Type 0
+ShuffleOK n member active dst src gen tag =
+    (Member n member dst) × (Member n member src) ×
+    (active dst ≡ true) × (active src ≡ true) ×
+    (gen dst ≡ gen src) × (tag dst ≡ tag src)
+
+pub shuffle_inactive_reject : (n : ℕ) (member active : Mask) (dst src : ℕ) (gen tag : Clock) →
+    active src ≡ false → ¬ (ShuffleOK n member active dst src gen tag)
+shuffle_inactive_reject n member active dst src gen tag bad ok = absurd (grind_qf (bad,ok.3))
+
+pub shuffle_generation_reject : (n : ℕ) (member active : Mask) (dst src : ℕ) (gen tag : Clock) →
+    ¬ (gen dst ≡ gen src) → ¬ (ShuffleOK n member active dst src gen tag)
+shuffle_generation_reject n member active dst src gen tag bad ok = bad ok.4
+
+-- Accesses in distinct states of the same generation may be interleaved,
+-- but the read/write phase and unique writer owner are state-independent.
+pub interleaved_no_mixed : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (c1 c2 : Clock) (t u a : ℕ) (ma mb : Mask) →
+    StepOK n M owner g c1 (2,t,a,ma) →
+    ¬ (StepOK n M owner g c2 (3,u,a,mb))
+interleaved_no_mixed n M owner g c1 c2 t u a ma mb rd wr =
+    absurd (grind_qf (rd.2,wr.2))
+
+pub interleaved_unique_writer : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (c1 c2 : Clock) (t u a : ℕ) (ma mb : Mask) →
+    StepOK n M owner g c1 (3,t,a,ma) →
+    StepOK n M owner g c2 (3,u,a,mb) → t ≡ u
+interleaved_unique_writer n M owner g c1 c2 t u a ma mb w1 w2 =
+    sym w1.3 ∙ w2.3
+
+-- For an actual admitted write/read pair, with any intervening admitted
+-- finite trace, the generation increases strictly and the first actor
+-- must have arrived somewhere in the intervening trace. Same for
+-- read/write (reuse). Under the stated barrier visibility semantics this
+-- provides the inter-thread ordering edge; memory visibility itself
+-- is NOT derived from integer counters.
+pub write_read_separated : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t u a : ℕ) (ma mb : Mask) (middle : List Event) →
+    Valid n M g clock → StepOK n M owner g clock (3,t,a,ma) →
+    Run n M owner g clock middle →
+    StepOK n M owner (endg g middle) (endc g clock middle) (2,u,a,mb) →
+    (g < endg g middle) × ¬ (NoArrival t middle)
+write_read_separated n M owner g clock t u a ma mb middle valid wr trace rd =
+    let later : g < endg g middle = grind_qf (trace_mono g middle,wr.2,rd.2) in
+    (later,later_generation_requires_arrival n M owner g clock t middle wr.0.0 wr.1 valid trace later)
+
+pub read_write_separated : (n : ℕ) (M : Mask) (owner : ℕ → ℕ)
+    (g : ℕ) (clock : Clock) (t u a : ℕ) (ma mb : Mask) (middle : List Event) →
+    Valid n M g clock → StepOK n M owner g clock (2,t,a,ma) →
+    Run n M owner g clock middle →
+    StepOK n M owner (endg g middle) (endc g clock middle) (3,u,a,mb) →
+    (g < endg g middle) × ¬ (NoArrival t middle)
+read_write_separated n M owner g clock t u a ma mb middle valid rd trace wr =
+    let later : g < endg g middle = grind_qf (trace_mono g middle,rd.2,wr.2) in
+    (later,later_generation_requires_arrival n M owner g clock t middle rd.0.0 rd.1 valid trace later)
+
