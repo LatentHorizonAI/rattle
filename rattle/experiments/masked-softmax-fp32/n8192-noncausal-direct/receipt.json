@@ -1,0 +1,21 @@
+{
+  "scope": "Noncausal, N8192, 256-thread CUDA sm75 generated SASS replay; no hardware run",
+  "source": "722dc31a5a4e1aa5d5f20df8eeb0a2494dfffce8222321157e036e59d488795c",
+  "reference": "2180f01f3d62c04ee4956f7fea93472d88aeff748e1c7d2f5658571bf0ee7694",
+  "text": "a2ae3c4456ed0505a564cbaaadb83d93c1a12ca3a9dd08f2d06ba75c86cad8ad",
+  "emitter": "9d707136dfe66a2b252dce727b4037eb01a9b9ed1f6b0bc009ae0fba94d1be2e",
+  "theorem": "e033989dc5813c882f31f23078e4dd8513cd218feebbe48e004ea74f60cd5aad",
+  "typing": "4d7df7ae1500551455e9695546f158027256a6be807c0a870f1cebab2ed64d37",
+  "elf": "269bbee4a24e9485a9fcf1fcde49c880339e1bd490c9ed3b493abf850badfef8",
+  "axioms_sha": "1bfadb50c529443ff5d2810b3c8d5560da83c686992819456fd3f10e8d24481f",
+  "native_bytes": 4736,
+  "reconstructed_cubin_bytes": 7584,
+  "native_exact": true,
+  "physical_execution": false,
+  "source_controls": 9,
+  "cfg_controls": 3,
+  "prior_constructor_proof_controls": 5,
+  "compiler": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f"
+}
