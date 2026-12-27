@@ -1,0 +1,29 @@
+error: expected type `arrive g clock t t ≡ suc g`, but this has type `pick (eqnat t t) (suc g) (clock t) ≡ pick true (suc g) (clock t)`
+  --> skip-arrival/Field.antt:53:25
+   |
+53 | own_arrival g clock t = ap (λ b. pick b (suc g) (clock t)) (eqnat_refl t)
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (pick (eqnat t t) g (clock t)) (suc g)` (expected) and `Path ℕ (pick (eqnat t t) (suc g) (clock t)) (suc g)` (found)
+      `eqnat t t` computes no further: `eqnat` matches on `t`
+
+error: expected type `arrive g clock t u ≡ clock u`, but this has type `pick (eqnat u t) (suc g) (clock u) ≡ pick false (suc g) (clock u)`
+  --> skip-arrival/Field.antt:57:31
+   |
+57 | other_arrival g clock t u h = ap (λ b. pick b (suc g) (clock u)) (eqnat_false u t h)
+   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℕ (pick (eqnat u t) g (clock u)) (clock u)` (expected) and `Path ℕ (pick (eqnat u t) (suc g) (clock u)) (clock u)` (found)
+      `eqnat u t` computes no further: `eqnat` matches on `u`
+
+error: as printed, the two types differ only where one has `arrive g clock t u × arrive g clock t u ≤ suc g` (expected), right after `g ≤`
+  --> skip-arrival/Field.antt:68:23
+   |
+68 |     let b = h u hu in pick_range (eqnat u t) (suc g) (clock u) g (suc g) grind_qf grind_qf b.0 b.1
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      and the other has `pick (eqnat u t) (suc g) (clock u) × pick (eqnat u t) (suc g) (clock u) ≤ suc g` (found)
+      computed as far as they go, the two types differ only where one has `pick (eqnat u t) g (clock u) × pick (eqnat u t) g (clock u) ≤ suc g`
+      (expected) and the other has `pick (eqnat u t) (suc g) (clock u) × pick (eqnat u t) (suc g) (clock u) ≤ suc g` (found)
+      `grind_qf` is an argument here, so it takes nothing after it: if `b.0` was meant for it, write `(grind_qf b.0)`
+      expected type `g ≤ arrive g clock t u × arrive g clock t u ≤ suc g`, but this has type `g ≤ pick (eqnat u t) (suc g) (clock u) × pick (eqnat u t) (suc g) (clock u) ≤ suc g`
+      `eqnat u t` computes no further: `eqnat` matches on `u`
+
+found 3 errors
