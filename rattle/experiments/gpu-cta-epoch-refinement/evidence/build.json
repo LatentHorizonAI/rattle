@@ -1,0 +1,44 @@
+{
+  "source": {
+    "exchange.rt": "87b22b81375514fbde853d8f68fe5f00b9910317514b1a7c30dc799b7c913c92",
+    "Exchange.antt": "541d04cefbf3da1edb9fc3bb448e88dd24700428f6344a48b7d2111a0f0c57db",
+    "Lib.antt": "2e099f3c7c236d29b9dd055ff550b9bfa600450b2761add9eb8375c7af13ce93",
+    "SpecLib.antt": "268e02327693986f2f1fa88f4fabb0fc1e33d18e6b4df4832c76efa324346551",
+    "build.py": "841b8fbbb29d67913929f0e47670f8523d6814f10c9e247a65fb740316e51987"
+  },
+  "compiler": "e3139e4e16e06c7e297405d232fd7d6b14137e4082320cf549ba79e213cd67ae",
+  "logic_hashes": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core": {
+    "rtc": "c65d0c7bb6370ed6484c95e1fd5fa5578b95bf48248f5f6702b93a5d2b157e7d",
+    "rti": "7a52985dcecebfb843bcdf0bebdd838c32cd8cdc13cb0c230536fde6849ba5d7",
+    "rto": "df28314feb9615c87d086a0181fdd4aea4c0e1a23b51af2c88d69b1fb1432ed1",
+    "theorem": "454ca3c4f13570cbae8590154fe048928b9912ba2c00ec867d7a93619173691e",
+    "contracts": "1c65486f9bba885c082e73b63842f096c4d2332e2e6d719a3375f37004c2a183"
+  },
+  "steps": [
+    [
+      "theorem",
+      "1f72e7dfb82e480b63ea1a2ef3f914f6f24cc060a84a16796aa462bc151c18ba"
+    ],
+    [
+      "typing",
+      "98d218df0b10869dbcac9664ab739eab954c94e7cdb82778992ec9e919a8e5a4"
+    ],
+    [
+      "bodies",
+      "abff6675214e4a96a10adcc4a412e46ab82372f7744c39a842b42d8efa48bc94"
+    ],
+    [
+      "object",
+      "8bf3e15baa38947896ddcb6b265abacd542587b5fa0b027c60f792aec902bc51"
+    ],
+    [
+      "imports",
+      "b0042bbf61c17371aa441972aa21f8a41844ae5985519a6f4b072198d0243afd"
+    ],
+    [
+      "verdict",
+      "7e8094e679cc5c4f05d605c2a5297516550ec6ed54aef5c0c6117c5fd1efc176"
+    ]
+  ]
+}

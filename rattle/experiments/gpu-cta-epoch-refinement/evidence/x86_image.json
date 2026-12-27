@@ -1,0 +1,49 @@
+{
+  "z3": "5.5.0",
+  "source_sha256": "87b22b81375514fbde853d8f68fe5f00b9910317514b1a7c30dc799b7c913c92",
+  "original_elf_sha256": "7e8094e679cc5c4f05d605c2a5297516550ec6ed54aef5c0c6117c5fd1efc176",
+  "elf_rechecked": true,
+  "leaf_sha256": "e1d8b1318314a710103a67d2dbed8f2eb8dbeccfcbb84f205a54fa19b5b6efda",
+  "exchange_word": {
+    "return_paths": 4,
+    "uncovered": "unsat",
+    "mismatch": "unsat"
+  },
+  "exchange_state": {
+    "return_paths": 10,
+    "uncovered": "unsat",
+    "mismatch": "unsat"
+  },
+  "mutant_witnesses": {
+    "block bound": [
+      63,
+      0,
+      192
+    ],
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "wrap threshold": [
+      0,
+      2,
+      222
+    ],
+    "phase bound": [
+      16,
+      8,
+      8
+    ],
+    "arrival code": [
+      15,
+      8,
+      8
+    ],
+    "completion code": [
+      16,
+      8,
+      8
+    ]
+  }
+}

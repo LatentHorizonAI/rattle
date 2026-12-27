@@ -1,0 +1,96 @@
+{
+  "text_sha256": "1de3502d29e5812c327dae492798eb302807c813cefc662d954de23361076162",
+  "source": "9a9051b7b66ec141b0423b0db7365b8e437b1f95d78fcfd16b8d067968fb1156",
+  "z3": "5.5.0",
+  "slots": 72,
+  "through_exit": 64,
+  "barriers": 16,
+  "unsat": [
+    "store-0",
+    "load-0",
+    "commit-0",
+    "store-1",
+    "load-1",
+    "commit-1",
+    "store-2",
+    "load-2",
+    "commit-2",
+    "store-3",
+    "load-3",
+    "commit-3",
+    "store-4",
+    "load-4",
+    "commit-4",
+    "store-5",
+    "load-5",
+    "commit-5",
+    "store-6",
+    "load-6",
+    "commit-6",
+    "store-7",
+    "load-7",
+    "commit-7"
+  ],
+  "mutants": {
+    "producer-bias": {
+      "effect": "load-0",
+      "pc": "0xf0",
+      "thread": 221,
+      "block": 0,
+      "base": 17592185520132
+    },
+    "shared-scale": {
+      "effect": "load-0",
+      "pc": "0xf0",
+      "thread": 143,
+      "block": 0,
+      "base": 34359214084
+    },
+    "row-stride": {
+      "effect": "store-0",
+      "pc": "0xb0",
+      "thread": 0,
+      "block": 1,
+      "base": 9223372036854251524
+    },
+    "lost-mask-bit": {
+      "effect": "load-0",
+      "pc": "0xf0",
+      "thread": 254,
+      "block": 0,
+      "base": 7864324
+    },
+    "global-scale": {
+      "effect": "commit-0",
+      "pc": "0x100",
+      "thread": 255,
+      "block": 63,
+      "base": 9223407221226735616
+    },
+    "wrong-epoch": {
+      "effect": "store-1",
+      "pc": "0x120",
+      "thread": 195,
+      "block": 11,
+      "base": 16263976
+    },
+    "shared-data": {
+      "effect": "store-0",
+      "pc": "0xb0",
+      "thread": 0,
+      "block": 0,
+      "base": 9223372036854251524
+    },
+    "stale-register": {
+      "effect": "commit-1",
+      "pc": "0x170",
+      "thread": 0,
+      "block": 0,
+      "base": 17179869192,
+      "load0": 1,
+      "load1": 0
+    },
+    "missing-barrier-0xe0": "unknown form at 0xe0",
+    "missing-barrier-0x110": "unknown form at 0x110"
+  }
+}

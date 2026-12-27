@@ -1,0 +1,107 @@
+{
+  "counterexamples": {
+    "accept_duplicates": {
+      "arrivals": "0x8000000100000000",
+      "fire": 1,
+      "generation": 0,
+      "pending": "0xffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffff",
+      "reset": 0,
+      "seen": 253,
+      "tag": 0
+    },
+    "accept_stale": {
+      "arrivals": "0x2000000000000000000000000000000000000000000000000",
+      "fire": 0,
+      "generation": 5,
+      "pending": "0xfffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffff",
+      "reset": 0,
+      "seen": 191,
+      "tag": 4
+    },
+    "fail_to_clear": {
+      "arrivals": "0xffffffffb5bffbfee8e0ffbfe6ddfacb6516cf77fff7f7fffbf9ff7b9e6e1fd7",
+      "fire": 1,
+      "generation": 3,
+      "pending": "0xfffffdffffff7fffb75f3944192205b4dbe938cf00180802960fff8effffefed",
+      "reset": 0,
+      "seen": 0,
+      "tag": 3
+    },
+    "ignore_last_lane": {
+      "arrivals": "0xe9bdb1bec9bdb008ffffffff52f3e5f34f900200ffffffff80000000ffffffff",
+      "fire": 0,
+      "generation": 6,
+      "pending": "0x7fffffffffffffbfc0bea0bc7fffefff37fffdff100000007fffffff08000000",
+      "reset": 0,
+      "seen": 0,
+      "tag": 6
+    },
+    "ignore_reset": {
+      "arrivals": "0x8154503296316b6838692d25fb94905f28a2fdc200000000e0538c930e881062",
+      "fire": 0,
+      "generation": 0,
+      "pending": "0xffffffff0800000000000000",
+      "reset": 1,
+      "seen": 4,
+      "tag": 16
+    },
+    "lose_partial": {
+      "arrivals": "0xbfdfff96fffff8bb6db6ff1fffffffffffffffdfcffefbffbffffffff9f1ffff",
+      "fire": 0,
+      "generation": 9,
+      "pending": "0x4000000000000000000000000000000000000000000000000000000000000000",
+      "reset": 0,
+      "seen": 0,
+      "tag": 12
+    }
+  },
+  "generation_fresh_count_fire": [
+    [
+      0,
+      255,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      256,
+      1
+    ]
+  ],
+  "generic_gates": {
+    "clauses": 145064,
+    "result": "UNSAT",
+    "variables": 56117
+  },
+  "rtl": {
+    "clauses": 107035,
+    "result": "UNSAT",
+    "variables": 39356
+  },
+  "sha256": {
+    "cta_barrier.sv": "04bc1d2f50ec16a22be0f63a7f3b248fcea120164ae9a555bc9b5d3c3686f88c",
+    "lane_barrier.sv": "48147d6c6dc69b4aa3bd93a341f9e5d900efa542ac76a272c55f9ec59046b5cd",
+    "lane_contract.sv": "0437c9248f9fcc5966a064ffeaba11430ea465558538afe2bc40c2b8565d30ba",
+    "verify_lanes.py": "6699f01492f35c3498125214916f4bacafce4a421e0e3e3af4028cba65809c03"
+  },
+  "yosys": "Yosys 0.72"
+}

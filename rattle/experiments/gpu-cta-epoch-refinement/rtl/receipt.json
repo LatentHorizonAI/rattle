@@ -1,0 +1,188 @@
+{
+  "generic_gates": {
+    "clauses": 9975,
+    "result": "no model found: SUCCESS!",
+    "variables": 3842
+  },
+  "negative_controls": {
+    "accept_duplicate": {
+      "after": {
+        "generation": 0,
+        "seen": 2
+      },
+      "before": {
+        "accepted": 2,
+        "arrivals": 2,
+        "fire": 0,
+        "generation": 0,
+        "reset": 0,
+        "seen": 2,
+        "tag": 0
+      },
+      "clauses": 13005,
+      "result": "model found: FAIL!",
+      "variables": 4774
+    },
+    "allow_stale_tag": {
+      "after": {
+        "generation": 9,
+        "seen": 62
+      },
+      "before": {
+        "accepted": 2,
+        "arrivals": 62,
+        "fire": 0,
+        "generation": 9,
+        "reset": 0,
+        "seen": 60,
+        "tag": 1
+      },
+      "clauses": 13639,
+      "result": "model found: FAIL!",
+      "variables": 5008
+    },
+    "bad_reset": {
+      "after": {
+        "generation": 1,
+        "seen": 0
+      },
+      "before": {
+        "accepted": 0,
+        "arrivals": 6,
+        "fire": 0,
+        "generation": 4,
+        "reset": 1,
+        "seen": 168,
+        "tag": 4
+      },
+      "clauses": 13373,
+      "result": "model found: FAIL!",
+      "variables": 4918
+    },
+    "carry_across_generations": {
+      "after": {
+        "generation": 1,
+        "seen": 255
+      },
+      "before": {
+        "accepted": 157,
+        "arrivals": 253,
+        "fire": 1,
+        "generation": 0,
+        "reset": 0,
+        "seen": 98,
+        "tag": 0
+      },
+      "clauses": 13111,
+      "result": "model found: FAIL!",
+      "variables": 4820
+    },
+    "drop_old_arrivals": {
+      "after": {
+        "generation": 0,
+        "seen": 254
+      },
+      "before": {
+        "accepted": 254,
+        "arrivals": 254,
+        "fire": 0,
+        "generation": 0,
+        "reset": 0,
+        "seen": 1,
+        "tag": 0
+      },
+      "clauses": 13165,
+      "result": "model found: FAIL!",
+      "variables": 4838
+    },
+    "ignore_warp_7": {
+      "after": {
+        "generation": 6,
+        "seen": 0
+      },
+      "before": {
+        "accepted": 118,
+        "arrivals": 118,
+        "fire": 1,
+        "generation": 5,
+        "reset": 0,
+        "seen": 9,
+        "tag": 5
+      },
+      "clauses": 13371,
+      "result": "model found: FAIL!",
+      "variables": 4918
+    },
+    "never_release": {
+      "after": {
+        "generation": 10,
+        "seen": 255
+      },
+      "before": {
+        "accepted": 47,
+        "arrivals": 127,
+        "fire": 0,
+        "generation": 10,
+        "reset": 0,
+        "seen": 208,
+        "tag": 10
+      },
+      "clauses": 12619,
+      "result": "model found: FAIL!",
+      "variables": 4644
+    },
+    "reopen_terminal": {
+      "after": {
+        "generation": 16,
+        "seen": 81
+      },
+      "before": {
+        "accepted": 81,
+        "arrivals": 81,
+        "fire": 0,
+        "generation": 16,
+        "reset": 0,
+        "seen": 0,
+        "tag": 16
+      },
+      "clauses": 13495,
+      "result": "model found: FAIL!",
+      "variables": 4960
+    },
+    "skip_a_generation": {
+      "after": {
+        "generation": 6,
+        "seen": 0
+      },
+      "before": {
+        "accepted": 251,
+        "arrivals": 255,
+        "fire": 1,
+        "generation": 4,
+        "reset": 0,
+        "seen": 4,
+        "tag": 4
+      },
+      "clauses": 13361,
+      "result": "model found: FAIL!",
+      "variables": 4914
+    }
+  },
+  "reachable": {
+    "clauses": 123168,
+    "releases": 16,
+    "result": "SAT solving finished - model found",
+    "variables": 45094
+  },
+  "rtl": {
+    "clauses": 13373,
+    "result": "no model found: SUCCESS!",
+    "variables": 4918
+  },
+  "sha256": {
+    "contract.sv": "526041e32e1448fff86f53df5286fa0dcac42713e0a86cd9b4ac32a35f6cac0d",
+    "cta_barrier.sv": "04bc1d2f50ec16a22be0f63a7f3b248fcea120164ae9a555bc9b5d3c3686f88c",
+    "verify.py": "f3cd23396f274f1d564068d73fe1341cc63a7ebb87ff542fe89af96d2a438d58"
+  },
+  "yosys": "Yosys 0.72"
+}

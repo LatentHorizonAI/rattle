@@ -1,0 +1,76 @@
+{
+  "counterexamples": {
+    "bad_reset": {
+      "b": 63,
+      "commit": 0,
+      "gen": 0,
+      "reset": 1,
+      "retired": 0,
+      "t": 128,
+      "tag": 21
+    },
+    "drop_block": {
+      "b": 32,
+      "commit": 0,
+      "gen": 14,
+      "reset": 0,
+      "retired": 7,
+      "t": 118,
+      "tag": 14
+    },
+    "repeat_commit": {
+      "b": 42,
+      "commit": 1,
+      "gen": 5,
+      "reset": 0,
+      "retired": 3,
+      "t": 197,
+      "tag": 12
+    },
+    "wrong_count": {
+      "b": 0,
+      "commit": 1,
+      "gen": 3,
+      "reset": 0,
+      "retired": 1,
+      "t": 0,
+      "tag": 3
+    },
+    "wrong_output_index": {
+      "b": 32,
+      "commit": 1,
+      "gen": 15,
+      "reset": 0,
+      "retired": 7,
+      "t": 117,
+      "tag": 15
+    },
+    "wrong_producer": {
+      "b": 34,
+      "commit": 0,
+      "gen": 0,
+      "reset": 0,
+      "retired": 0,
+      "t": 126,
+      "tag": 0
+    }
+  },
+  "generic_gates": {
+    "clauses": 113247,
+    "result": "UNSAT",
+    "variables": 43548
+  },
+  "rtl": {
+    "clauses": 266805,
+    "result": "UNSAT",
+    "variables": 93277
+  },
+  "sha256": {
+    "cta_barrier.sv": "04bc1d2f50ec16a22be0f63a7f3b248fcea120164ae9a555bc9b5d3c3686f88c",
+    "exchange.sv": "94a092a10cd97d6ec09d8f9ca28ab6d7cd862aef162e9bf5f80cac657b8d4400",
+    "exchange_contract.sv": "c29f28bebf6e8efbc288486d5705d2ed51cd0311d31ca89cf04c49f0190795a9",
+    "lane_barrier.sv": "48147d6c6dc69b4aa3bd93a341f9e5d900efa542ac76a272c55f9ec59046b5cd",
+    "verify_exchange.py": "572a559c35fd1233d5536b39eb31189feda3f02f385a2a25ed78584a21f9bbf6"
+  },
+  "yosys": "Yosys 0.72"
+}

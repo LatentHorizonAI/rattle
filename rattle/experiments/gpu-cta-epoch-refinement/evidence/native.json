@@ -1,0 +1,11 @@
+{
+  "native_sha256": "7e8094e679cc5c4f05d605c2a5297516550ec6ed54aef5c0c6117c5fd1efc176",
+  "payload_sha256": "9185e3f77bc87375c150c361c02069bdeade1e22cc029fe7b0cd4deadab843c9",
+  "matched_device_reports": 2,
+  "exact_words": 131072,
+  "invalid_descriptors": 2062,
+  "projection_tests": 3549,
+  "reachable_projections": 33,
+  "total_native_calls": 136683,
+  "mismatches": 0
+}

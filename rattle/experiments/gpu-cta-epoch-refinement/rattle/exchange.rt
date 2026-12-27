@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: Apache-2.0
+//! Host oracle and per-thread projection monitor for a 64x256 exchange.
+//! All inputs are untrusted signed integers. Invalid inputs return -1.
+#![dialect(Rattle)]
+#![targets("x86_64-linux")]
+ghost { from RattleIntegers.Integer use negative };
+
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn exchange_word(b: i64, e: i64, t: i64) -> i64
+    ensures exact_exchange {
+        (negative 1 ≤ℤ result × result ≤ℤ pos 131071)
+        × (pos 0 ≤ℤ result →
+           (pos 0 ≤ℤ b × b ≤ℤ pos 63 × pos 0 ≤ℤ e × e ≤ℤ pos 7
+            × pos 0 ≤ℤ t × t ≤ℤ pos 255))
+        × ((pos 0 ≤ℤ b × b ≤ℤ pos 63 × pos 0 ≤ℤ e × e ≤ℤ pos 7
+             × pos 0 ≤ℤ t × t ≤ℤ pos 222) →
+             result ≡ (e *ℤ pos 64 +ℤ b) *ℤ pos 256 +ℤ t +ℤ pos 33)
+        × ((pos 0 ≤ℤ b × b ≤ℤ pos 63 × pos 0 ≤ℤ e × e ≤ℤ pos 7
+             × pos 223 ≤ℤ t × t ≤ℤ pos 255) →
+             result ≡ (e *ℤ pos 64 +ℤ b) *ℤ pos 256 +ℤ t -ℤ pos 223)
+    }
+{
+    if b < 0 { return -1; }
+    if b > 63 { return -1; }
+    if e < 0 { return -1; }
+    if e > 7 { return -1; }
+    if t < 0 { return -1; }
+    if t > 255 { return -1; }
+    let base: i64 = (e * 64 + b) * 256;
+    if t >= 223 { base + t - 223 } else { base + t + 33 }
+}
+
+// Classify a single projection. 0=store, 1=load, 2=arrived, 3=done.
+// The full barrier checks *all* projections. One report cannot release it.
+#[unsafe(no_mangle)]
+#[inline(never)]
+#[total]
+pub extern "C" fn exchange_state(q: i64, w: i64, r: i64) -> i64
+    ensures exact_projection {
+        (negative 1 ≤ℤ result × result ≤ℤ pos 3)
+        × (pos 0 ≤ℤ result →
+          (pos 0 ≤ℤ q × q ≤ℤ pos 16 × pos 0 ≤ℤ r × r ≤ℤ w × w ≤ℤ pos 8
+           × w ≤ℤ r +ℤ pos 1 × q ≤ℤ w +ℤ r × w +ℤ r ≤ℤ q +ℤ pos 1))
+        × ((pos 0 ≤ℤ q × q ≤ℤ pos 16 × pos 0 ≤ℤ r × r ≤ℤ w × w ≤ℤ pos 8
+           × w ≤ℤ r +ℤ pos 1 × q ≤ℤ w +ℤ r × w +ℤ r ≤ℤ q +ℤ pos 1)
+          → pos 0 ≤ℤ result)
+        × (result ≡ pos 0 → (w ≡ r × w +ℤ r ≡ q × w ≤ℤ pos 7))
+        × (result ≡ pos 1 → (w ≡ r +ℤ pos 1 × w +ℤ r ≡ q))
+        × (result ≡ pos 2 → w +ℤ r ≡ q +ℤ pos 1)
+        × (result ≡ pos 3 → (q ≡ pos 16 × w ≡ pos 8 × r ≡ pos 8))
+    }
+{
+    if q < 0 { return -1; }
+    if q > 16 { return -1; }
+    if r < 0 { return -1; }
+    if r > 8 { return -1; }
+    if w < r { return -1; }
+    if w > 8 { return -1; }
+    if w > r + 1 { return -1; }
+    if w + r < q { return -1; }
+    if w + r > q + 1 { return -1; }
+    if q == 16 { return 3; }
+    if w + r > q { return 2; }
+    if w == r { 0 } else { 1 }
+}
+
+// The cdylib verdict includes a Program obligation. Export contracts and
+// independent machine-code checks are separate from this entry point.
+#[total]
+pub fn main() {
+    let _a = exchange_word(63, 7, 255);
+    let _b = exchange_state(16, 8, 8);
+}

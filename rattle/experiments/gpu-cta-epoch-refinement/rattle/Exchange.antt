@@ -1,0 +1,108 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Projection of a full-CTA barrier machine onto an arbitrary producer.
+-- q is the CTA's release count. w,r count this thread's stores and reads.
+-- A step by another thread, or another CTA, may stutter on this projection.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌≤◌, ◌<◌
+from std.Path use ap, sym, refl, ◌∙◌, ◌≡◌
+
+abbrev pub Safe : ℕ → ℕ → ℕ → Type 0
+Safe q w r = (q ≤ w + r) × ((w + r ≤ q + 1) × ((r ≤ w) × (w ≤ r + 1)))
+
+-- Disjunction by elimination. No barrier release unless this thread has
+-- arrived. The full machine requires the same guard at every projection.
+abbrev pub Step : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Type 1
+Step q w r a b c = (P : Type 0)
+  → (a ≡ q → b ≡ w → c ≡ r → P)
+  → (w ≡ r → w + r ≡ q → a ≡ q → b ≡ w + 1 → c ≡ r → P)
+  → (w ≡ r + 1 → w + r ≡ q → a ≡ q → b ≡ w → c ≡ r + 1 → P)
+  → (w + r ≡ q + 1 → a ≡ q + 1 → b ≡ w → c ≡ r → P)
+  → P
+
+pub preserve : (q w r a b c : ℕ) → Safe q w r → Step q w r a b c → Safe a b c
+preserve q w r a b c (lo, (hi, (rw, wr))) move =
+  move (Safe a b c)
+    (λ ha hb hc. (omega, (omega, (omega, omega))))
+    (λ same ready ha hb hc. (omega, (omega, (omega, omega))))
+    (λ ahead ready ha hb hc. (omega, (omega, (omega, omega))))
+    (λ arrived ha hb hc. (omega, (omega, (omega, omega))))
+
+abbrev pub Run : (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Type 1
+Run q w r = (q 0 ≡ 0) × ((w 0 ≡ 0) × ((r 0 ≡ 0) ×
+  ((i : ℕ) → Step (q i) (w i) (r i) (q (suc i)) (w (suc i)) (r (suc i)))))
+
+pub reachable : (q w r : ℕ → ℕ) → Run q w r → (n : ℕ) → Safe (q n) (w n) (r n)
+reachable q w r (hq, (hw, (hr, step))) zero = (omega, (omega, (omega, omega)))
+reachable q w r run (suc n) =
+  preserve (q n) (w n) (r n) (q (suc n)) (w (suc n)) (r (suc n))
+    (reachable q w r run n) (run.1.1.1 n)
+
+-- At every read phase, even a producer which has already read still has
+-- exactly e+1 writes. At the next write phase all old readers have finished.
+pub live : (q w r e : ℕ) → Safe q w r → q ≡ 2 * e + 1 → w ≡ e + 1
+live q w r e (lo, (hi, (rw, wr))) odd = omega
+
+pub reusable : (q w r e : ℕ) → Safe q w r → q ≡ 2 * e → r ≡ e
+reusable q w r e (lo, (hi, (rw, wr))) even = omega
+
+-- Single-writer architectural store buffer, one arbitrary location.
+-- history 0 is arbitrary. A stutter keeps its value and a store replaces
+-- it with the next payload. No visibility is assumed for racing loads.
+abbrev pub CellStep : (ℕ → ℕ) → ℕ → ℕ → ℕ → ℕ → Type 1
+CellStep history w x u y = (P : Type 0)
+  → (u ≡ w → y ≡ x → P)
+  → (u ≡ w + 1 → y ≡ history (w + 1) → P)
+  → P
+
+abbrev pub Cell : (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Type 1
+Cell history w x = (x 0 ≡ history 0) ×
+  ((i : ℕ) → CellStep history (w i) (x i) (w (suc i)) (x (suc i)))
+
+pub latest : (history w x : ℕ → ℕ) → Cell history w x → w 0 ≡ 0
+     → (n : ℕ) → x n ≡ history (w n)
+latest history w x cell hw zero =
+  let eq : 0 ≡ w 0 = omega in cell.0 ∙ ap history eq
+latest history w x cell hw (suc n) =
+  cell.1 n (x (suc n) ≡ history (w (suc n)))
+    (λ hu hy. hy ∙ latest history w x cell hw n ∙ ap history (sym hu))
+    (λ hu hy. hy ∙ ap history (sym hu))
+
+-- A consumer in round e is ready to load only after its store, at a
+-- released frontier. Project any other thread of that CTA as producer.
+pub read-current : (q w r x history : ℕ → ℕ) → Run q w r → Cell history w x
+    → (n cw cr e : ℕ) → cw ≡ cr + 1 → cw + cr ≡ q n → cr ≡ e
+    → x n ≡ history (e + 1)
+read-current q w r x history run cell n cw cr e after ready round =
+    let odd : q n ≡ 2 * e + 1 = omega in
+    let h : w n ≡ e + 1 = live (q n) (w n) (r n) e (reachable q w r run n) odd in
+    latest history w x cell run.1.0 n ∙ ap history h
+
+abbrev pub offset : ℕ → ℕ → ℕ → ℕ
+offset b e t = (e * 64 + b) * 256 + t
+
+pub disjoint : (b e t d f u : ℕ)
+   → b < 64 → d < 64 → t < 256 → u < 256
+   → offset b e t ≡ offset d f u → (b ≡ d) × ((e ≡ f) × (t ≡ u))
+disjoint b e t d f u hb hd ht hu eq = (omega, (omega, omega))
+
+pub bounded : (b e t : ℕ) → b < 64 → e < 8 → t < 256 → offset b e t < 131072
+bounded b e t hb he ht = omega
+
+abbrev pub payload : ℕ → ℕ → ℕ → ℕ → ℕ
+payload b p init zero = init
+payload b p init (suc e) = offset b e p
+
+-- The source selector t+33 = p+256*wrap with p < 256, wrap a natural.
+-- This form avoids any reliance on the host's modular arithmetic.
+pub unique-producer : (t p u k j : ℕ) → p < 256 → u < 256
+    → t + 33 ≡ p + 256 * k → t + 33 ≡ u + 256 * j → p ≡ u
+unique-producer t p u k j hp hu a b = omega
+
+pub exchange : (b t p k init : ℕ) → p < 256 → t + 33 ≡ p + 256 * k
+    → (q w r x : ℕ → ℕ) → Run q w r → Cell (payload b p init) w x
+    → (n e : ℕ) → (e + 1) + e ≡ q n
+    → x n + 256 * k ≡ offset b e t + 33
+exchange b t p k init hp sel q w r x run cell n e ready =
+    let next : e + 1 ≡ suc e = omega in
+    let h : x n ≡ offset b e p =
+      read-current q w r x (payload b p init) run cell n (e + 1) e e refl ready refl ∙ ap (payload b p init) next in
+    omega

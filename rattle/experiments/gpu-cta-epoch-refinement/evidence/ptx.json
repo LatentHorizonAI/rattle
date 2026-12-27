@@ -1,0 +1,21 @@
+{
+  "ptx_sha256": "f1cdc498d8eb88556cca762440a94aac1792f47648bc59107128e3317f8142e1",
+  "payload_sha256": "9185e3f77bc87375c150c361c02069bdeade1e22cc029fe7b0cd4deadab843c9",
+  "solver": "5.5.0",
+  "unsat_queries": 34,
+  "rejected": [
+    "partial CTA",
+    "missing first sync",
+    "missing reuse sync",
+    "different barrier ID",
+    "wrong producer",
+    "load own word",
+    "shared write offset",
+    "aliased CTAs",
+    "global stride",
+    "store wrong register",
+    "divergent backedge",
+    "ninth epoch"
+  ],
+  "receipt_bound": true
+}
