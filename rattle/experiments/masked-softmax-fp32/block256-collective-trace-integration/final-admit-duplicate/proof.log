@@ -1,0 +1,8 @@
+error: change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+   --> final-admit-duplicate/Integration.antt:225:5
+    |
+225 |     grind_qf (bound e.0,ap (λ b. C.pick b 1 0) (C.eqnat_refl e.0))
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      The hypotheses hold, and the goal fails, where it asks for `count e.0 ≡ 0`, at `count e.0` = `1`, `e.0` = `0`, `C.eqnat e.0 e.0` = `true`, `C.pick (C.eqnat e.0 e.0) 1 0` = `1`, `C.occurrences e.0 es` = `0`
+
+found 1 error
