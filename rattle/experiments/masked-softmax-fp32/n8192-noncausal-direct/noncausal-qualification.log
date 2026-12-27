@@ -1,0 +1,100 @@
+STAGE=<isolated-stage>
+722dc31a5a4e1aa5d5f20df8eeb0a2494dfffce8222321157e036e59d488795c  candidate.ptx
+06ffa0477a39d49e34c62ac9b94b7f82b1ffb9dc50462bac2428fea623cd179b  audit_ptx.py
+1cfd5c944f53affca6f0bb217a8e365f5b57ec71819edc6e0afb1ba96912e469  reference_pipeline.py
+{
+  "ptx_sha256": "722dc31a5a4e1aa5d5f20df8eeb0a2494dfffce8222321157e036e59d488795c",
+  "load_groups": 8,
+  "store_groups": 8,
+  "exact_elements": 8192,
+  "normal_source_barriers": 4,
+  "normal_source_shuffle_count": 16,
+  "source_ex2": 32,
+  "scope": "source structural only; assembler/physical checks pending",
+  "negative_controls": {
+    "missing_vector": true,
+    "wrong_vector_offset": true,
+    "wrong_causal_guard": true,
+    "removed_causal_guard": true,
+    "wrong_shuffle": true,
+    "missing_reuse_bar": true,
+    "wrong_output": true,
+    "wrong_exp_source": true,
+    "wrong_all_masked": true
+  }
+}
+{'pred_exit_zero': True, 'missing_early': True, 'reachable_ret': True, 'extra_rcp': True}
+RC=0
+total 120
+-rw------- 1 root root 18590 Dec 27 01:59 emit_candidate.rt
+-rw------- 1 root root   360 Dec 27 01:59 ptxas.log
+-rw------- 1 root root  7584 Dec 27 01:59 reference.cubin
+-rw------- 1 root root 74199 Dec 27 01:59 reference.disasm.txt
+-rw------- 1 root root  1976 Dec 27 01:59 reference.json
+-rw------- 1 root root  7584 Dec 27 01:59 zero_text_scaffold.cubin
+{
+  "status": "static reference qualified; native emission and physical tests still separate",
+  "ptx": {
+    "ptx_sha256": "722dc31a5a4e1aa5d5f20df8eeb0a2494dfffce8222321157e036e59d488795c",
+    "load_groups": 8,
+    "store_groups": 8,
+    "exact_elements": 8192,
+    "normal_source_barriers": 4,
+    "normal_source_shuffle_count": 16,
+    "source_ex2": 32,
+    "scope": "source structural only; assembler/physical checks pending"
+  },
+  "ptxas_version": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Fri_Feb_21_20:21:21_PST_2025\nCuda compilation tools, release 12.8, V12.8.93\nBuild cuda_12.8.r12.8/compiler.35583870_0",
+  "nvdisasm_version": "nvdisasm: NVIDIA (R) CUDA disassembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Thu_Feb_13_02:14:45_PST_2025\nCuda compilation tools, release 12.8, V12.8.90\nBuild cuda_12.8.r12.8/compiler.35538042_0",
+  "ptxas_sha256": "c960a4f238b17d5c5d3c01ad2bbc1ebd2c5aecc459cb4d223bff10b45f9b8fca",
+  "nvdisasm_sha256": "250ebe97dd86617574a30daf8d8ee433e6c5d9d10bafff922078779d1ba36073",
+  "entry": "fwd_r6_blk256_v8_8192",
+  "text_offset": 1792,
+  "text_bytes": 4736,
+  "text_sha256": "a2ae3c4456ed0505a564cbaaadb83d93c1a12ca3a9dd08f2d06ba75c86cad8ad",
+  "reference_cubin_sha256": "2180f01f3d62c04ee4956f7fea93472d88aeff748e1c7d2f5658571bf0ee7694",
+  "scaffold_sha256": "76a25459e1736973d9ffa94f7188c4b8bea0db47fbd8d59de712095a03cf0ecb",
+  "emitter_source_sha256": "9d707136dfe66a2b252dce727b4037eb01a9b9ed1f6b0bc009ae0fba94d1be2e",
+  "reachable_slots": 288,
+  "decoded_slots": 296,
+  "structural_path_counts_ld_st_bar_ex2_rcp_shfl": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      8,
+      8,
+      2,
+      0,
+      0,
+      8
+    ],
+    [
+      8,
+      8,
+      4,
+      32,
+      1,
+      16
+    ]
+  ],
+  "registers": 50,
+  "shared_bytes": 32,
+  "stack_bytes": 0,
+  "spill_stores": 0,
+  "spill_loads": 0,
+  "physical_execution": false
+}
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'fwd_r6_blk256_v8_8192' for 'sm_75'
+ptxas info    : Function properties for fwd_r6_blk256_v8_8192
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 1 barriers, 32 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compile time = 7.726 ms
+2180f01f3d62c04ee4956f7fea93472d88aeff748e1c7d2f5658571bf0ee7694  result/reference.cubin
+bc8064e5754b3a49c570df16c1b3035016a6361372470ed35aa8e8efc6da5902  result/reference.disasm.txt
