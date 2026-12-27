@@ -1,0 +1,85 @@
+{
+  "status": "mathematical and native geometry guard qualified; GPU emitter, compile resources and physical timing pending; no deployment",
+  "v2_public": "5e7ba9965e8eea106cb0a4ed68adba21c72d48f7",
+  "v2_source_blob": "e1c36ad179ea3838399ae2e84e503ef38a94e66b",
+  "v2_theory_blob": "a646233affc4167a5031ffb4292575e2a717cfeb",
+  "benchmark_review_public": "0aa8c44f9f129925d743e36867b902740dada756",
+  "index": "tile*4096+group*1024+tid*4+component",
+  "shape": {
+    "batch": 128,
+    "n": 8192,
+    "block": 256,
+    "rows_per_cta": 1,
+    "tiles": 2,
+    "groups_per_tile": 4,
+    "vector_width": 4
+  },
+  "dispatch": {
+    "candidate_only": "4096<n<=8192, n%4==0, stride>=n, stride%4==0, all relevant pointers actually16B-aligned and allocated/disjoint as required; no deployment",
+    "tail": "arbitrary n up to8192 mathematical coverage; vector-only native candidate excludes nonmultiples; padded stride + scalar-tail path requires separate emitter/validation; old r5 otherwise"
+  },
+  "A": {
+    "priority": "first forward test",
+    "logical_cached_values_per_lane": {
+      "forward": 32,
+      "backward": 64
+    },
+    "forward_steps": [
+      "load both tiles into registers",
+      "compute global max over valid lanes",
+      "single shifted exponent per valid input, retain exponent replacing input",
+      "global sum and reciprocal",
+      "write normalized outputs once"
+    ],
+    "backward_steps": [
+      "cache P and G for both tiles",
+      "reduce one global dot sum(P*G)",
+      "output P*(G-global dot)"
+    ],
+    "logical_global_bytes_per_row": {
+      "forward": 65536,
+      "backward": 98304
+    },
+    "actual_regs_spills_shared_and_latency": "unknown until actual compiler/device"
+  },
+  "B": {
+    "priority": "fallback if A register pressure/spill/occupancy hurts measured forward",
+    "logical_cached_values_per_lane": {
+      "forward": 16,
+      "backward": 32
+    },
+    "shared_capacity_bytes": {
+      "forward_weights": 16384,
+      "backward_p_and_g": 32768,
+      "summary_reserve": "separate aligned storage at or beyond data extent; exact bytes depend on implementation"
+    },
+    "forward_steps": [
+      "tile0 local max, shifted exp and mass; save local exp in shared scratch, retain summary and complete publication",
+      "tile1 local max, shifted exp and mass; retain tile1 exp in registers",
+      "M=max of nonempty tile maxima; alpha_i=exp(mi-M); D=alpha0*d0+alpha1*d1; finite positive mass only",
+      "read tile0 scratch, write outputs alpha_i*e_i/D using one shared global denominator; tile1 output from registers",
+      "empty/masked tile contributes zero; all-masked row explicit API policy, do not evaluate undefined max/exp/division"
+    ],
+    "backward_steps": [
+      "P,G first tile in separate shared arrays; reduce tile0 P*G",
+      "P,G tile1 in registers, reduce tile1 P*G",
+      "one global dot d0+d1; read first tile, output both tiles with same dot"
+    ],
+    "logical_global_bytes_per_row": {
+      "forward": 65536,
+      "backward": 98304
+    },
+    "logical_shared_move_bytes_per_row": {
+      "forward": 32768,
+      "backward": 65536
+    },
+    "actual_regs_spills_shared_and_latency": "unknown; extra reductions/barriers and shared-bank behavior may lose"
+  },
+  "validation": [
+    "strict output/canary and all alignment/tail/empty guards",
+    "exact shape B128,N8192; N4096/4100/8191/8192 bounds and odd batches; r5 fallback unaligned/nonmultiples",
+    "compare A then B against unchanged v2 r5 and ATen using matched CUDA graph/eager samples, include register/spill/SMEM metadata and device resource occupancy calculator",
+    "only promote after actual compatible FP32/SFU tolerance checks, no new budget without approval",
+    "backward r5 already beats PyTorch at 8192; keep baseline if no measured gain, e2e chained training separate peers"
+  ]
+}
