@@ -1,0 +1,72 @@
+{
+  "math_geometry_sha256": "f7e482a20745ca63c4098a217203b09806f8ca28c4f42aa429c3fc7f17a0e1a9",
+  "math_tile_sha256": "b2aad897d48547a003cc3b1571f51be8928a52be83e072f0195acb55ba312aee",
+  "math_attention_dependency_sha256": "29cdfbc90ff29712d6c04b56c8d9f0e2ea7b52360d1a115c5fb8d35df735eb71",
+  "math_theorem_sha256": "40c9a8a19bf8847868801acd1092ebeb95bae9a1ae90f262139dd42efb77ad73",
+  "math_typing_sha256": "eeb5ffa13bd362c36cc190fa210d9b11c87ed8e73b1eca172de5b32bf6b39941",
+  "math_elf_sha256": "21dfc65f203cf2e55a02360f58d1b2e2493b58025ac5d43cac5b20a77db21976",
+  "math_theorem_rc": 0,
+  "math_typing_rc": 0,
+  "math_verdict_rc": 0,
+  "math_witness_rc": 42,
+  "math_witness": "constant smoke",
+  "native_source_sha256": "d0e4deed6a1d246b6b2cfa142d246fce6b7c78d93c9d6b4f0d7582b185d8808a",
+  "native_theorem_sha256": "3dcfa6de41e27f41be68d84c22f54c2b31f9ea57ee4232f61d2647c6d8a6ce28",
+  "native_typing_sha256": "fa3f10455f0d25b65f1ee677e31e2dbda3000250935f1407ef2384d33b887d1b",
+  "native_elf_sha256": "61d6cd06caf4d5cfaec69f83345f067e4780ac609f9f86217f4f7c6c4d45d042",
+  "native_axioms_sha256": "912663266976e7201983d61bdd242ad702ed75349bcaf3c3506eb1b460c2efb2",
+  "native_theorem_rc": 0,
+  "native_typing_rc": 0,
+  "native_verdict_rc": 0,
+  "native_verdict_scope": "conditional MIR, two stdio axioms; backend/link/libc/image trusted",
+  "native_oracle": {
+    "counts": {
+      "encode": 8192,
+      "decode": 2048,
+      "full": 684,
+      "scalar": 2736,
+      "dispatch": 1018,
+      "malformed": 30
+    },
+    "frames": 14708,
+    "transcript_sha256": "dd7adbeb6fee410d4d68ebcd02082b0df3b6907f1c19a63a13ab371f46a7c969",
+    "elapsed_seconds": 27.81247099000001,
+    "scope": "actual native bounded geometry/dispatch only, not GPU softmax or benchmark"
+  },
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "mutants": {
+    "overlap-tiles": 1,
+    "partial-vector": 1,
+    "scratch-overlap": 1,
+    "unaligned-candidate": 1,
+    "omit-tile-scale": 1,
+    "wrong-second-scale": 1,
+    "local-dot-only": 1,
+    "unmasked-tail": 1,
+    "native-tile-overlap": 1,
+    "native-vector-tail": 1,
+    "native-unaligned": 1
+  },
+  "oracle": {
+    "inverse": 8192,
+    "tailChecks": 16785408,
+    "alignedChecks": 5000,
+    "scratchChecks": 5000,
+    "rows": 18,
+    "exactProb": 99590,
+    "exactVjp": 99590,
+    "maskedRows": 1,
+    "controls": 9,
+    "logical8192": {
+      "forwardGlobal": 65536,
+      "backwardGlobal": 98304,
+      "forwardScratchMove": 32768,
+      "backwardScratchMove": 65536,
+      "forwardScratchCapacity": 16384,
+      "backwardScratchCapacity": 32768
+    }
+  },
+  "source_scope": "bounded N8192 candidate geometry and conditional tile math; actual dynamic native guard only; no new GPU kernel, physical performance or training claim"
+}
