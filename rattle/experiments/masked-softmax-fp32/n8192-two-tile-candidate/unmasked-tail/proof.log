@@ -1,0 +1,21 @@
+error: expected type `A.sum (A.weights (mask_rows ((false, (w, d)) ∷ xs))) ≡ 𝟘`, but this has type `𝟘 + A.sum (A.weights (mask_rows xs)) ≡ 𝟘`
+   --> unmasked-tail/TileMath.antt:138:5
+    |
+138 |     ap (λ t. 𝟘 + t) (all_masked_zero xs h.1) ∙ add-zero 𝟘
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      computed as far as they go, the two types are `Path ℚ (w + A.sum (A.weights (mask_rows xs))) (0 // 1)` (expected) and `Path ℚ (0 // 1 + A.sum (A.weights (mask_rows xs))) (0 // 1)` (found)
+      `◌+◌` does not unfold here: if the body needs it, name it on an `unfolding` line under this declaration's signature (in a `mutual` block: first inside the block; a definition unfolds by itself only if it is marked `abbrev` and unfolds nothing itself; a line can name it in its own module and those below it, and everywhere if it is marked `unfoldable`)
+      `mask_rows xs` is stuck on `xs`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+error: computed as far as they go, the two types differ only where one has `w, d` (expected) and the other has `0 // 1, d` (found)
+   --> unmasked-tail/TileMath.antt:151:32
+    |
+151 | masked_forward_zero k w d xs = ap (λ t. (t,d) ∷ A.rescale_rows k (mask_rows xs)) (mul-zero k)
+    |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `A.rescale_rows k (mask_rows ((false, (w, d)) ∷ xs)) ≡ (𝟘, d) ∷ A.rescale_rows k (mask_rows xs)`
+      but this has type `(k * 𝟘, d) ∷ A.rescale_rows k (mask_rows xs) ≡ (𝟘, d) ∷ A.rescale_rows k (mask_rows xs)`
+      `mask_rows xs` is stuck on `xs`
+      (to paste this, add: from native.Rat use ◌//◌)
+
+found 2 errors
