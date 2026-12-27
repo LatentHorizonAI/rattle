@@ -1,0 +1,274 @@
+{
+  "B": 16,
+  "T": 64,
+  "array_sha256": {
+    "dev": "781258e0ec827994d1ad5b0db7f9140920e717e39dd16bf93c89624de1e1063a",
+    "test": "83875c161e4a97f3846ed0813f448adb18f24e57c91bb5cac1c63abe98739631",
+    "train_97021": "c227d85a0cb0f9d5d7421a3c850f163a0c377fe2fef125e064b4da1d38cef066",
+    "train_97022": "a3d744a26bd789b63e7cce7a537208f93317502aa11854441294704a19dbbd7a",
+    "train_97023": "e1c2ca6678bc2d682daa78f8e4917eab2ff38fb38d1ed545c7e9ffaf553ef99f"
+  },
+  "corpus": "CPython standard library pydoc_data.topics (Python Software Foundation license); UTF8 normalized whitespace, document split by SHA, near-duplicate coarse 32-byte shingle rejection",
+  "data_sha256": "48fec69d454170857a3e3af4f5fe2af84ad5b636f8e4da1f5888695e4684d432",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "seeds": [
+    97021,
+    97022,
+    97023
+  ],
+  "split": {
+    "dev": [
+      {
+        "bytes": 1714,
+        "sha256": "b29dc59a575547f6aa5adf42a51de22532b6f2aa5ba8d9ed83aaff8db5f74c7e",
+        "topic": "for"
+      },
+      {
+        "bytes": 3002,
+        "sha256": "b4d49af5f15200f1748599ec463aada337448b30c0262349e7d4ea9c8ed7336d",
+        "topic": "with"
+      },
+      {
+        "bytes": 2594,
+        "sha256": "b86153a2323b2d5f72eaed8d7bce602b86be548adc6e56279d91c4163a49b48c",
+        "topic": "async"
+      },
+      {
+        "bytes": 3259,
+        "sha256": "bb6b836e6e753e5c91700a4c4309df1e1467ce27bc0b46e6d33df983e28f1616",
+        "topic": "class"
+      },
+      {
+        "bytes": 3796,
+        "sha256": "c4d5e641857cabe077b177c6a9b37c5bd2b405161f4ad68e9dce2d1161367a2d",
+        "topic": "binary"
+      },
+      {
+        "bytes": 4393,
+        "sha256": "c5f4d26320306d1049a736542e648d843ef350ece68ad67a671d41b76c13ec88",
+        "topic": "typesseq-mutable"
+      },
+      {
+        "bytes": 11494,
+        "sha256": "d012c362f8f8cd6ece18eff9bcf301d02de87d64c098da62b4713ab06c702cca",
+        "topic": "typesmapping"
+      },
+      {
+        "bytes": 53741,
+        "sha256": "d15a623096c93737e1a062cb75c2d69ae2df2d25bcfa19580a340da214b978d7",
+        "topic": "types"
+      }
+    ],
+    "test": [
+      {
+        "bytes": 22976,
+        "sha256": "d4c274a57772fcd1837fc678841d388fbf468dcaac4542f79792d9b45ceafe85",
+        "topic": "string-methods"
+      },
+      {
+        "bytes": 2564,
+        "sha256": "d85fdadf6fa85e9279ab978da6d9114c949a6c85fdfe28f4a0ce937203ead6b1",
+        "topic": "subscriptions"
+      },
+      {
+        "bytes": 1355,
+        "sha256": "de8b761d1f38e95aebbccb0a2193d5cfecfcfe0310f979464894bfd0932cf20e",
+        "topic": "exprlists"
+      },
+      {
+        "bytes": 13738,
+        "sha256": "e3507bdb73a9b430af2ee62a4c3815c83e426afad34919de9fba1277bf62123f",
+        "topic": "customization"
+      },
+      {
+        "bytes": 4708,
+        "sha256": "e4572904e67ace7c8ddad494a226ff201c9082a7ea82d154fe8d6f49ced4a053",
+        "topic": "identifiers"
+      },
+      {
+        "bytes": 1452,
+        "sha256": "ed23357ce96e558784118f0b18128e41ac91e586b72f95799cb2ac7b30a83551",
+        "topic": "booleans"
+      },
+      {
+        "bytes": 3750,
+        "sha256": "f3a343dbb4e729de7b5e506c23b4b8c8cb57831d9fe72611d127dcf61e54d484",
+        "topic": "raise"
+      },
+      {
+        "bytes": 1107,
+        "sha256": "f60c86e5ba95a43273c60bf17ce2aa6215b486a5fd886c53700c7f70620d7659",
+        "topic": "assert"
+      },
+      {
+        "bytes": 7330,
+        "sha256": "fbb63f5377e269ae0b58af5d381c44463ce0425bf8158735df5037425f7fdac0",
+        "topic": "try"
+      },
+      {
+        "bytes": 20190,
+        "sha256": "fdb098d4e7e8fbe02e8ee596292bc48f06eb5ea0b68c3ae9643ea50a536fcd16",
+        "topic": "debugger"
+      }
+    ],
+    "train": [
+      {
+        "bytes": 13424,
+        "sha256": "04dedf44183c0aaa9e687a3197aaa747e60ddc4221762e9613595c34d2256aa6",
+        "topic": "execmodel"
+      },
+      {
+        "bytes": 5901,
+        "sha256": "04e6f699cb01c08dec6ba7b46ec6319ff54b2627600450f60b91113ab6e462d2",
+        "topic": "operator-summary"
+      },
+      {
+        "bytes": 1602,
+        "sha256": "14804535dadc84a1aab3c8fce5bcca6bf08a14e1f791f1bb523fd0acf61ae5b5",
+        "topic": "typesmethods"
+      },
+      {
+        "bytes": 10242,
+        "sha256": "1b35be81a047c2b0a2359f84f1939cd0871c2070d57739c6aa0e2630aa8882ba",
+        "topic": "naming"
+      },
+      {
+        "bytes": 1974,
+        "sha256": "1b3dcdc001443b90f2a8f7ab953b8f85e851b165d82a541518f13994a5e194d1",
+        "topic": "atom-identifiers"
+      },
+      {
+        "bytes": 6898,
+        "sha256": "23d93d41cd84e34e6f8933681cd6cf789652dda1088dc44671b4c50b9f3b81c8",
+        "topic": "calls"
+      },
+      {
+        "bytes": 23744,
+        "sha256": "250c2794ae171460be1aaa3dd53ce5a85c0a1a84519bf5604d8879e4c93a51b3",
+        "topic": "formatstrings"
+      },
+      {
+        "bytes": 1035,
+        "sha256": "2ac92b4de454aaabe701ad1e05b271fa146ca1c9e1e6851961c21d09925699fb",
+        "topic": "return"
+      },
+      {
+        "bytes": 6557,
+        "sha256": "2ee52fae010d763a27a764936262737c11cdab02ab4a1f2027db0f11de3ce083",
+        "topic": "sequence-types"
+      },
+      {
+        "bytes": 8457,
+        "sha256": "2fdbf0fe12c747a5fd065e35b826bdbbae5ce4f82e8ea2bf5d2dad693b1e45fb",
+        "topic": "strings"
+      },
+      {
+        "bytes": 2173,
+        "sha256": "32f47553aae5448f30c7cbbc2cd0380b60c304a9554d060208ad49d1a7aa4f7b",
+        "topic": "exceptions"
+      },
+      {
+        "bytes": 7479,
+        "sha256": "373699bd3c6e02242f92a5638ee56a10a09bce1d475d1f3b081a28d4bfbf5528",
+        "topic": "function"
+      },
+      {
+        "bytes": 13421,
+        "sha256": "3f5a3b70f6b47b119420e3b835c9b391f0edac449ff7afe2aae0cea5233dc1c0",
+        "topic": "attribute-access"
+      },
+      {
+        "bytes": 1097,
+        "sha256": "4f9bfc09f863b33c5e56df7a123b43d23187b94b81f057a2360c80107022f3ea",
+        "topic": "nonlocal"
+      },
+      {
+        "bytes": 1710,
+        "sha256": "5077f1f027d0743cecdac2c2840d4fc88b522c2f2880008640bed0d3c47e46a6",
+        "topic": "context-managers"
+      },
+      {
+        "bytes": 1652,
+        "sha256": "508b545fc770d6e79652951a8111b2ecc85c536450527a164d4a0b7a18112e3d",
+        "topic": "in"
+      },
+      {
+        "bytes": 5644,
+        "sha256": "5165c0d66480c01d9d2fb4c0bda63829f6acacfe8b6c141378007ac8ee8ddbcb",
+        "topic": "numeric-types"
+      },
+      {
+        "bytes": 1942,
+        "sha256": "5dfd13ddbf6b44c6ac4fff1f3e67c0e629a73a613761d1610b0ba01fd6f4774d",
+        "topic": "augassign"
+      },
+      {
+        "bytes": 4819,
+        "sha256": "601c226b034a3581bd9e233e68d3479ed5e683ba43c359eb53dab0ef7cd54109",
+        "topic": "objects"
+      },
+      {
+        "bytes": 10852,
+        "sha256": "617f108648d7cb2f54adce4bcc0cbb7a95f22c1baaaf9747985656859d19083a",
+        "topic": "assignment"
+      },
+      {
+        "bytes": 62604,
+        "sha256": "665c5a4b93a023230684e857821018158f2f4611023191515da00c42d44289b8",
+        "topic": "specialnames"
+      },
+      {
+        "bytes": 1627,
+        "sha256": "66c6bc729c7ac7cc74358f0efbcdd4f704c7d8a9ecc97da5291b6aad362f0146",
+        "topic": "slicings"
+      },
+      {
+        "bytes": 1239,
+        "sha256": "6d41184b63bbfe96ce4635a36bfc549c0b8df4318d32eeed5eb0abc65327dc16",
+        "topic": "power"
+      },
+      {
+        "bytes": 54516,
+        "sha256": "6fe6e194f4e9cbbd55a10dfb51f67fbb27bd038dc8f9e3c63456619c2305c741",
+        "topic": "compound"
+      },
+      {
+        "bytes": 1053,
+        "sha256": "72d7427aec3720d58745338a4669f7fda7d1a26b98b1ad9a4ab8eae1d3f6b166",
+        "topic": "typesmodules"
+      },
+      {
+        "bytes": 1615,
+        "sha256": "85cae999173ca66bb25cb9a0229d2470ae3f5b3f866e032b25e56fc1093324e0",
+        "topic": "id-classes"
+      },
+      {
+        "bytes": 8488,
+        "sha256": "85f50218ce53a42445eb996a2546e99ccb6caddaba5977d2f57bf9b21ac0341d",
+        "topic": "import"
+      },
+      {
+        "bytes": 1220,
+        "sha256": "879cf73949c7e1500f19db973e1b470dcb006740e62569839cc85e613c64e789",
+        "topic": "integers"
+      },
+      {
+        "bytes": 2031,
+        "sha256": "9a9bf1cb8dfb8fa7fd94cafee584f621abd656a7cd6074532e6f6d235f5890c9",
+        "topic": "dict"
+      },
+      {
+        "bytes": 20153,
+        "sha256": "aa0f64141810069a2f76a395fd058e569007d4594b0da3d8ad95a0cc2b2a9eb9",
+        "topic": "typesseq"
+      },
+      {
+        "bytes": 9950,
+        "sha256": "b19808ed69272cb595698d206a6f9e925f55170a482e2579528f94f5cb5f547e",
+        "topic": "comparisons"
+      }
+    ]
+  },
+  "steps": 160,
+  "warmup": 8
+}
