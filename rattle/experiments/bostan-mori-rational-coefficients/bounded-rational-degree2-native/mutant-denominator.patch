@@ -1,0 +1,11 @@
+--- bostan_rat.rt
++++ mutant-denominator.rt
+@@ -718,7 +718,7 @@
+  k=next_index(k);
+  }
+  // Revalidate result canonical shape/denominator before success.
+- normalize(p0s,p0n0,p0n1,p0n2,p0n3,p0n4,p0n5,p0n6,p0n7,p0d0,p0d1,p0d2,p0d3,p0d4,p0d5,p0d6,p0d7)
++ Rat{ok:1,sg:0,n0:0,n1:0,n2:0,n3:0,n4:0,n5:0,n6:0,n7:0,d0:0,d1:0,d2:0,d3:0,d4:0,d5:0,d6:0,d7:0}
+ }
+ fn main()->u8{
+  let k0=getchar() as u64;let k1=getchar() as u64;let k2=getchar() as u64;let k3=getchar() as u64;let k4=getchar() as u64;let k5=getchar() as u64;let k6=getchar() as u64;let k7=getchar() as u64;

@@ -1,0 +1,157 @@
+{
+  "compiler": {
+    "rattle": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+    "logic_manifest": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+    "core_source": "61204f5e9cfdf60128004d50e661177519c97c805388388b4ea030fd132063b3",
+    "core_contracts": "5e9ac94159a5df15ab6b6bc8b193436bfe4c806e6214f8245978fa18442dc315"
+  },
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "conditional_verdict_rc": 0,
+  "mutants": {
+    "halving": 1,
+    "parity": 1,
+    "stall": 1,
+    "denominator": 1
+  },
+  "artifacts": {
+    "bostan_rat.rt": {
+      "bytes": 85000,
+      "sha256": "b22162b373ee0304f617fe925406c953463e89105398f38945b6d296b7b7e1f7"
+    },
+    "Lib.antt": {
+      "bytes": 51,
+      "sha256": "31adee7fe11ce58798586b5508951403d192663e6e832139ec6025833bd39700"
+    },
+    "Invariants.antt": {
+      "bytes": 3806,
+      "sha256": "b52ab2efb665bd248442fedf351dde90401b67d137b913538659fa16ee66c8f2"
+    },
+    "bostan_rat.theorem": {
+      "bytes": 1661095,
+      "sha256": "3ba9cd12ca92325c844590c74c136a7c7d1119e34dae6a9e9beb9f1f88d090bf"
+    },
+    "bostan_rat.typing": {
+      "bytes": 1682069,
+      "sha256": "9c105fcf7aad07b22127e7efade243fc0a20caf51004af05536ad33caed575c8"
+    },
+    "bostan_rat.rtb": {
+      "bytes": 72166,
+      "sha256": "3a94925f8379acb905f43ef706e3e1f51e997a0d59139f0a10cb33f250e173df"
+    },
+    "bostan_rat.rto": {
+      "bytes": 99351,
+      "sha256": "c37a3b2caf91e0a9d76714e8512446f49126b8a1f8108342f57585eb98b4f605"
+    },
+    "bostan_rat.elf": {
+      "bytes": 192864,
+      "sha256": "73df796374ddaafc521d73198146ec215210d4e6fbc7d66e5cf68735d482c979"
+    },
+    "bostan_rat.elf.axioms": {
+      "bytes": 563,
+      "sha256": "4b52c0b268d4c6349a896423ecd8e7f02d0f6459b7a105086aba36c1d8a02cbd"
+    },
+    "frames.json": {
+      "bytes": 529245,
+      "sha256": "68737e4929263e7962c0f636e7e61783b370b709e9eb68b65a1c1db12b784566"
+    },
+    "oracle.py": {
+      "bytes": 4629,
+      "sha256": "ddec94969898677b6ed93f114e9852f0126a42f0b94684c9e82b018aa5e7465e"
+    },
+    "oracle.json": {
+      "bytes": 1794,
+      "sha256": "533270592dcf87bd3b9cb06c50db7b18ff8387d4d56c10a05568bbea463c3c8f"
+    },
+    "targeted.py": {
+      "bytes": 1658,
+      "sha256": "b2b9a1eba2bda251921c4b22475fbfb0f9cffd59ef96c6df8a398584e9a56471"
+    },
+    "targeted.json": {
+      "bytes": 21174,
+      "sha256": "495a3c8e68af3113d684dd95496fac720537559026082ffe1a1a91d73827ffa4"
+    },
+    "coefficient.disasm.txt": {
+      "bytes": 180636,
+      "sha256": "a364f7e10b5e0a981735a3ba5c4a1b1c69eddeab91ba21dbab0e93feffc68870"
+    },
+    "initial-import-failure.log": {
+      "bytes": 347,
+      "sha256": "286ab08ff895ef7613c11b850a155c001583a94dfbe6c87d632ef6098a2bfebc"
+    },
+    "mutant-denominator.rt": {
+      "bytes": 85000,
+      "sha256": "6378b047342e7d7dba3ba860eeb845b010148fe8c3bebdf43787d2fbadf71cf0"
+    },
+    "mutant-halving.rt": {
+      "bytes": 85000,
+      "sha256": "21241d7dbcce5795be86bc1aa1e4918acf9e33fe39bff94fde8ff99878f3be5f"
+    },
+    "mutant-parity.rt": {
+      "bytes": 84998,
+      "sha256": "5e1598e5fca0a9843944d323bb5c1666c68282fe45652278685e5d0460c4b177"
+    },
+    "mutant-semantic-odd-sign.rt": {
+      "bytes": 85000,
+      "sha256": "bffc004c2c0f388caa7fc040af3052287698d76e848aa41181c628b9fb62f214"
+    },
+    "mutant-stall.rt": {
+      "bytes": 84988,
+      "sha256": "76ea8157bc0ea8784700839b2189c44643191038d267e6ac6aed4b0e129e7565"
+    },
+    "mutant-denominator.log": {
+      "bytes": 110294,
+      "sha256": "23c9ea27e31e874b4c9a8a542235ec3f9cc703259c3b00ce245aa7dd4a09a934"
+    },
+    "mutant-halving.log": {
+      "bytes": 1463,
+      "sha256": "e06cc631d736d3fbe152edf73c6e83333b6cc5c3ae88220274ccb038dcc099f3"
+    },
+    "mutant-parity.log": {
+      "bytes": 1830,
+      "sha256": "391f688a47dffc22df380b0967f3cbe08e84aaf8edc2b36e52a31b13b737047a"
+    },
+    "mutant-stall.log": {
+      "bytes": 117513,
+      "sha256": "048fbd05134cdb90151c0044488799829a39c5bd870307527927bf175e65c9e8"
+    }
+  },
+  "semantic_mutant": {
+    "bostan_rat.rt": {
+      "bytes": 85000,
+      "sha256": "bffc004c2c0f388caa7fc040af3052287698d76e848aa41181c628b9fb62f214"
+    },
+    "bostan_rat.elf": {
+      "bytes": 192864,
+      "sha256": "34b02f4127f6d5e9446e1e4a16e7b98748a6457e250b5740c069344cf2a2fe63"
+    },
+    "bostan_rat.theorem": {
+      "bytes": 1661113,
+      "sha256": "355f3d05716eb46e1935f0e8603165d2488b46a5d531285e3962be35f929febe"
+    },
+    "bostan_rat.typing": {
+      "bytes": 1682087,
+      "sha256": "bbb06003acb08bb536e7f95111a77af56bd3fa0cbc92803f9ee2ab895275b969"
+    },
+    "semantic.json": {
+      "bytes": 1038,
+      "sha256": "58cc00e465cc59dac241d3133b367de27d6f9664607db31ac6898944c6714890"
+    }
+  },
+  "counts": {
+    "unique_external": 1006,
+    "accepted": 750,
+    "rejected": 256,
+    "invalid_rejected": 220,
+    "representable_final_rejected": 28,
+    "unrepresentable_final_rejected": 8,
+    "max_accepted_index": 18446744073709551615,
+    "primary_targeted_overlap": 0
+  },
+  "limits": [
+    "whole-loop coefficient-value postcondition not established, witnessed wrong odd-sign variant",
+    "arbitrary precision not supported; bounded intermediate rejection conservative",
+    "conditional stdio axioms and trusted backend/link/libc/host",
+    "no timing/GPU"
+  ]
+}

@@ -1,0 +1,11 @@
+--- bostan_rat.rt
++++ mutant-semantic-odd-sign.rt
+@@ -705,7 +705,7 @@
+  let Rat{ok:aok,sg:aas,n0:an0,n1:an1,n2:an2,n3:an3,n4:an4,n5:an5,n6:an6,n7:an7,d0:ad0,d1:ad1,d2:ad2,d3:ad3,d4:ad4,d5:ad5,d6:ad6,d7:ad7}=rational(4,p0s,q1s,p0n0,p0n1,p0n2,p0n3,p0n4,p0n5,p0n6,p0n7,p0d0,p0d1,p0d2,p0d3,p0d4,p0d5,p0d6,p0d7,q1n0,q1n1,q1n2,q1n3,q1n4,q1n5,q1n6,q1n7,q1d0,q1d1,q1d2,q1d3,q1d4,q1d5,q1d6,q1d7);if aok!=1{return reject_rat();}
+  let Rat{ok:dok,sg:ds,n0:dn0,n1:dn1,n2:dn2,n3:dn3,n4:dn4,n5:dn5,n6:dn6,n7:dn7,d0:dd0,d1:dd1,d2:dd2,d3:dd3,d4:dd4,d5:dd5,d6:dd6,d7:dd7}=rational(4,p2s,q1s,p2n0,p2n1,p2n2,p2n3,p2n4,p2n5,p2n6,p2n7,p2d0,p2d1,p2d2,p2d3,p2d4,p2d5,p2d6,p2d7,q1n0,q1n1,q1n2,q1n3,q1n4,q1n5,q1n6,q1n7,q1d0,q1d1,q1d2,q1d3,q1d4,q1d5,q1d6,q1d7);if dok!=1{return reject_rat();}
+  let Rat{ok:eok,sg:es,n0:en0,n1:en1,n2:en2,n3:en3,n4:en4,n5:en5,n6:en6,n7:en7,d0:ed0,d1:ed1,d2:ed2,d3:ed3,d4:ed4,d5:ed5,d6:ed6,d7:ed7}=rational(4,p1s,q2s,p1n0,p1n1,p1n2,p1n3,p1n4,p1n5,p1n6,p1n7,p1d0,p1d1,p1d2,p1d3,p1d4,p1d5,p1d6,p1d7,q2n0,q2n1,q2n2,q2n3,q2n4,q2n5,q2n6,q2n7,q2d0,q2d1,q2d2,q2d3,q2d4,q2d5,q2d6,q2d7);if eok!=1{return reject_rat();}
+-   let Rat{ok:vok,sg:vs,n0:vn0,n1:vn1,n2:vn2,n3:vn3,n4:vn4,n5:vn5,n6:vn6,n7:vn7,d0:vd0,d1:vd1,d2:vd2,d3:vd3,d4:vd4,d5:vd5,d6:vd6,d7:vd7}=rational(3,p1s,aas,p1n0,p1n1,p1n2,p1n3,p1n4,p1n5,p1n6,p1n7,p1d0,p1d1,p1d2,p1d3,p1d4,p1d5,p1d6,p1d7,an0,an1,an2,an3,an4,an5,an6,an7,ad0,ad1,ad2,ad3,ad4,ad5,ad6,ad7);if vok!=1{return reject_rat();}
++   let Rat{ok:vok,sg:vs,n0:vn0,n1:vn1,n2:vn2,n3:vn3,n4:vn4,n5:vn5,n6:vn6,n7:vn7,d0:vd0,d1:vd1,d2:vd2,d3:vd3,d4:vd4,d5:vd5,d6:vd6,d7:vd7}=rational(2,p1s,aas,p1n0,p1n1,p1n2,p1n3,p1n4,p1n5,p1n6,p1n7,p1d0,p1d1,p1d2,p1d3,p1d4,p1d5,p1d6,p1d7,an0,an1,an2,an3,an4,an5,an6,an7,ad0,ad1,ad2,ad3,ad4,ad5,ad6,ad7);if vok!=1{return reject_rat();}
+ 
+    let Rat{ok:wok,sg:ws,n0:wn0,n1:wn1,n2:wn2,n3:wn3,n4:wn4,n5:wn5,n6:wn6,n7:wn7,d0:wd0,d1:wd1,d2:wd2,d3:wd3,d4:wd4,d5:wd5,d6:wd6,d7:wd7}=rational(3,es,ds,en0,en1,en2,en3,en4,en5,en6,en7,ed0,ed1,ed2,ed3,ed4,ed5,ed6,ed7,dn0,dn1,dn2,dn3,dn4,dn5,dn6,dn7,dd0,dd1,dd2,dd3,dd4,dd5,dd6,dd7);if wok!=1{return reject_rat();}
+ 

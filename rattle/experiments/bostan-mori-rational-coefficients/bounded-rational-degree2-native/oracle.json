@@ -1,0 +1,89 @@
+{
+  "count": 973,
+  "classes": {
+    "linear": {
+      "total": 198,
+      "accepted": 198,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "periodic": {
+      "total": 132,
+      "accepted": 132,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "repeated": {
+      "total": 132,
+      "accepted": 132,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "random-recurrence": {
+      "total": 220,
+      "accepted": 220,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "boundary": {
+      "total": 35,
+      "accepted": 35,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "cancellation-fit": {
+      "total": 24,
+      "accepted": 0,
+      "rejected": 24,
+      "fit_rejected": 24
+    },
+    "scaled-q0": {
+      "total": 12,
+      "accepted": 12,
+      "rejected": 0,
+      "fit_rejected": 0
+    },
+    "truncated": {
+      "total": 212,
+      "accepted": 0,
+      "rejected": 212,
+      "fit_rejected": 0
+    },
+    "invalid-sign": {
+      "total": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "fit_rejected": 0
+    },
+    "trailing": {
+      "total": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "fit_rejected": 0
+    },
+    "zero-q0": {
+      "total": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "fit_rejected": 0
+    },
+    "zero-den": {
+      "total": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "fit_rejected": 0
+    },
+    "negative-zero": {
+      "total": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "fit_rejected": 0
+    }
+  },
+  "required_accept": 509,
+  "final_fit_rejected": 24,
+  "max_accepted_index": 18446744073709551615,
+  "errors": [],
+  "frames_sha256": "68737e4929263e7962c0f636e7e61783b370b709e9eb68b65a1c1db12b784566",
+  "elf_sha256": "73df796374ddaafc521d73198146ec215210d4e6fbc7d66e5cf68735d482c979"
+}

@@ -1,0 +1,4 @@
+halving 1
+parity 1
+stall 1
+denominator 1

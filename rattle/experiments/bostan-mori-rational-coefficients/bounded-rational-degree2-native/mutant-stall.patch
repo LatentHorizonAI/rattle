@@ -1,0 +1,11 @@
+--- bostan_rat.rt
++++ mutant-stall.rt
+@@ -715,7 +715,7 @@
+  }
+  q1s=nq1s;q1n0=nq1n0;q1n1=nq1n1;q1n2=nq1n2;q1n3=nq1n3;q1n4=nq1n4;q1n5=nq1n5;q1n6=nq1n6;q1n7=nq1n7;q1d0=nq1d0;q1d1=nq1d1;q1d2=nq1d2;q1d3=nq1d3;q1d4=nq1d4;q1d5=nq1d5;q1d6=nq1d6;q1d7=nq1d7;
+  q2s=rrs;q2n0=rrn0;q2n1=rrn1;q2n2=rrn2;q2n3=rrn3;q2n4=rrn4;q2n5=rrn5;q2n6=rrn6;q2n7=rrn7;q2d0=rrd0;q2d1=rrd1;q2d2=rrd2;q2d3=rrd3;q2d4=rrd4;q2d5=rrd5;q2d6=rrd6;q2d7=rrd7;
+- k=next_index(k);
++ k=k;
+  }
+  // Revalidate result canonical shape/denominator before success.
+  normalize(p0s,p0n0,p0n1,p0n2,p0n3,p0n4,p0n5,p0n6,p0n7,p0d0,p0d1,p0d2,p0d3,p0d4,p0d5,p0d6,p0d7)
