@@ -1,0 +1,35 @@
+{
+  "source_sha256": "544dead9c7d129afd32cb704466a1c4c38b66ec8ef408dcddc1e770b0d2683f9",
+  "theorem_sha256": "b07e0e151f6ce90535702acb801fc278ed832bb54ba830d8f4b3692ab02c7786",
+  "typing_sha256": "fd46d185b965a31830ac39c736c3c5753374d961c3498dc42e2a01c0a313f133",
+  "elf_sha256": "65b156a45d0302a82a972c7a91c08cf04062073c9df0fee7175dcea8b53a43ae",
+  "compiler_sha256": "31a995f7e315c61d8dee2a4fbb08c4a20ef73233ee831d7730bd2f46b606587a",
+  "logic_manifest_sha256": "7687711a4d6877d1e9086934145c6e92cda9b10fcd5c7fcdbdb13c5b9ca1f985",
+  "core_theorem_sha256": "1cd3969c88dac04a53a95936b70d7028f16cb62a4c0621f573cd9cced356941f",
+  "theorem_rc": 0,
+  "typing_rc": 0,
+  "verdict_rc": 0,
+  "witness_rc": 42,
+  "witness": "constant-folded mov eax,42; ret",
+  "native_adapter_sha256": "f904a27acc5b183520f0fd233008250602fa1bd45fc720cb875846d6e584a6bf",
+  "mutants": {
+    "wrong-binade": 1,
+    "underestimate-span": 1,
+    "omit-reference-rounding": 1,
+    "omit-ftz": 1,
+    "invalid-positive-range": 1,
+    "omit-unprobed-premise": 1
+  },
+  "oracle": {
+    "adjacent": 2291,
+    "spans": 18746,
+    "roundingEnvelope": 5000,
+    "ftz": 1000,
+    "rcp": 1000,
+    "expinteger": 288,
+    "zeros": 2,
+    "countermodels": 128,
+    "negativeControls": 7
+  },
+  "scope": "conditional exact mathematical lattice/analytic enclosure, no runtime SFU or physical device proof"
+}
