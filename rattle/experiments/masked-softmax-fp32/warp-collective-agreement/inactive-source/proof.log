@@ -1,0 +1,8 @@
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> inactive-source/Field.antt:228:64
+    |
+228 | cannot_read_inactive n M active count dst src bad ok = absurd (grind_qf (bad,ok.4))
+    |                                                                ^^^^^^^^^^^^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Complete n M count`. By the other facts alone, the goal fails, where it asks for `⊥`, at `n` = `2`, `dst` = `1`, `active src` = `false`, `active dst` = `true`, `M dst` = `true`, `M src` = `true`, `src` = `0`
+
+found 1 error
