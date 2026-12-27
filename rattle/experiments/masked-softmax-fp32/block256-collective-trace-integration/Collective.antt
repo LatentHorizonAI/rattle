@@ -1,0 +1,289 @@
+-- SPDX-License-Identifier: Apache-2.0
+-- Exact fixed-instance warp collective admission and captured register model.
+from Prim.Native.Nat use ℕ, zero, suc, ◌+◌, ◌*◌, ◌<◌, ◌≤◌, ◌%◌
+from native.Nat use le-suc_iff
+from std.Bool use Bool, true, false
+from std.Path use ◌≡◌, ◌∙◌, refl, sym, ap, subst
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌⊎◌, inl, inr
+
+abbrev pub Mask : Type 0
+Mask = ℕ → Bool
+
+abbrev pub Member : ℕ → Mask → ℕ → Type 0
+Member n M t = (t < n) × (M t ≡ true)
+
+abbrev pub Clock : Type 0
+Clock = ℕ → ℕ
+
+abbrev pub eqnat : ℕ → ℕ → Bool
+eqnat zero zero = true
+eqnat zero (suc t) = false
+eqnat (suc t) zero = false
+eqnat (suc t) (suc u) = eqnat t u
+
+pub eqnat_refl : (t : ℕ) → eqnat t t ≡ true
+eqnat_refl zero = refl
+eqnat_refl (suc t) = eqnat_refl t
+
+pub eqnat_false : (t u : ℕ) → ¬ (t ≡ u) → eqnat t u ≡ false
+eqnat_false zero zero h = absurd (h refl)
+eqnat_false zero (suc u) h = refl
+eqnat_false (suc t) zero h = refl
+eqnat_false (suc t) (suc u) h = eqnat_false t u (λ e. h (ap suc e))
+
+abbrev pub pick : Bool → ℕ → ℕ → ℕ
+pick true a b = a
+pick false a b = b
+
+
+abbrev pub MaskAgreement : ℕ → Mask → Mask → Type 0
+MaskAgreement n a b = (t : ℕ) → t < n → a t ≡ b t
+
+abbrev pub replace : Clock → ℕ → ℕ → Clock
+replace f t x u = pick (eqnat u t) x (f u)
+
+pub replace_own : (f : Clock) (t x : ℕ) → replace f t x t ≡ x
+replace_own f t x = ap (λ b. pick b x (f t)) (eqnat_refl t)
+
+pub replace_other : (f : Clock) (t x u : ℕ) → ¬ (u ≡ t) →
+    replace f t x u ≡ f u
+replace_other f t x u neq = ap (λ b. pick b x (f u)) (eqnat_false u t neq)
+
+pub eqdec : (t u : ℕ) → (t ≡ u) ⊎ ¬ (t ≡ u)
+eqdec zero zero = inl refl
+eqdec zero (suc u) = inr (λ e. absurd (grind_qf e))
+eqdec (suc t) zero = inr (λ e. absurd (grind_qf e))
+eqdec (suc t) (suc u) = elim (eqdec t u) [
+    inl e ↦ inl (ap suc e)
+  | inr neq ↦ inr (λ e. neq (grind_qf e))
+  ]
+
+-- Event: lane, dynamic generation, operation/qualifier tag, membermask,
+-- actual active predicate for this arrival, captured source register.
+abbrev pub Arrival : Type 0
+Arrival = ℕ × ℕ × ℕ × Mask × Mask × ℕ
+
+-- Exact register witness function is separate from silicon semantics:
+-- it denotes the incoming register value in this dynamic instance.
+abbrev pub Admit : ℕ → Mask → ℕ → ℕ → Clock → Clock → Arrival → Type 0
+Admit n M generation tag input count e =
+    (Member n M e.0) × (e.4 e.0 ≡ true) × (e.1 ≡ generation) ×
+    (e.2 ≡ tag) × (MaskAgreement n e.3 M) × (count e.0 ≡ zero) × (e.5 ≡ input e.0)
+
+abbrev pub Invariant : ℕ → Mask → Clock → Clock → Clock → Type 0
+Invariant n M input count captured = (t : ℕ) →
+    (count t ≤ 1) × (count t ≡ 1 → (Member n M t) × (captured t ≡ input t))
+
+pub initial_invariant : (n : ℕ) (M : Mask) (input : Clock) →
+    Invariant n M input (λ t. zero) (λ t. zero)
+initial_invariant n M input t =
+    (grind_qf,λ impossible. absurd (grind_qf impossible))
+
+abbrev pub nextcount : Clock → Arrival → Clock
+nextcount count e = replace count e.0 1
+
+abbrev pub nextvalue : Clock → Arrival → Clock
+nextvalue captured e = replace captured e.0 e.5
+
+pub arrival_preserves : (n : ℕ) (M : Mask) (generation tag : ℕ)
+    (input count captured : Clock) (e : Arrival) →
+    Invariant n M input count captured → Admit n M generation tag input count e →
+    Invariant n M input (nextcount count e) (nextvalue captured e)
+arrival_preserves n M generation tag input count captured e inv ok t =
+    elim (eqdec t e.0) [
+      inl same ↦ subst (λ u. (nextcount count e u ≤ 1) ×
+          (nextcount count e u ≡ 1 → (Member n M u) × (nextvalue captured e u ≡ input u)))
+        (sym same) (grind_qf (replace_own count e.0 1),
+          λ seen. (ok.0,replace_own captured e.0 e.5 ∙ ok.6))
+    | inr neq ↦ let old = inv t in
+        let c = replace_other count e.0 1 t neq in
+        let v = replace_other captured e.0 e.5 t neq in
+        (grind_qf (c,old.0),λ seen.
+          let h = old.1 (sym c ∙ seen) in (h.0,v ∙ h.1))
+    ]
+
+pub wrong_mask_reject : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (e : Arrival) (t : ℕ) → t < n → ¬ (e.3 t ≡ M t) →
+    ¬ (Admit n M g tag input count e)
+wrong_mask_reject n M g tag input count e t ht wrong ok = wrong (ok.4 t ht)
+
+pub wrong_instance_reject : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (e : Arrival) → ¬ (e.1 ≡ g) → ¬ (Admit n M g tag input count e)
+wrong_instance_reject n M g tag input count e bad ok = bad ok.2
+
+pub wrong_qualifier_reject : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (e : Arrival) → ¬ (e.2 ≡ tag) → ¬ (Admit n M g tag input count e)
+wrong_qualifier_reject n M g tag input count e bad ok = bad ok.3
+
+pub inactive_arrival_reject : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (e : Arrival) → e.4 e.0 ≡ false → ¬ (Admit n M g tag input count e)
+inactive_arrival_reject n M g tag input count e bad ok = absurd (grind_qf (bad,ok.1))
+
+pub duplicate_reject : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (e : Arrival) → count e.0 ≡ 1 → ¬ (Admit n M g tag input count e)
+duplicate_reject n M g tag input count e seen ok = absurd (grind_qf (seen,ok.5))
+
+-- Validate a list in its actual arrival order, preserving immutable
+-- capture for each participant and refusing mixed dynamic instances.
+abbrev pub Run : ℕ → Mask → ℕ → ℕ → Clock → Clock → List Arrival → Type 0
+Run n M g tag input count [] = zero ≡ zero
+Run n M g tag input count (e ∷ es) =
+    (Admit n M g tag input count e) × (Run n M g tag input (nextcount count e) es)
+
+abbrev pub endcount : Clock → List Arrival → Clock
+endcount count [] = count
+endcount count (e ∷ es) = endcount (nextcount count e) es
+
+abbrev pub endvalue : Clock → List Arrival → Clock
+endvalue captured [] = captured
+endvalue captured (e ∷ es) = endvalue (nextvalue captured e) es
+
+pub trace_preserves : (n : ℕ) (M : Mask) (g tag : ℕ)
+    (input count captured : Clock) (events : List Arrival) →
+    Invariant n M input count captured → Run n M g tag input count events →
+    Invariant n M input (endcount count events) (endvalue captured events)
+trace_preserves n M g tag input count captured [] inv run = inv
+trace_preserves n M g tag input count captured (e ∷ es) inv run =
+    trace_preserves n M g tag input (nextcount count e) (nextvalue captured e) es
+      (arrival_preserves n M g tag input count captured e inv run.0) run.1
+
+abbrev pub occurrences : ℕ → List Arrival → ℕ
+occurrences t [] = 0
+occurrences t (e ∷ es) = pick (eqnat t e.0) 1 0 + occurrences t es
+
+pub one_capture_count : (n : ℕ) (M : Mask) (g tag : ℕ)
+    (input count : Clock) (e : Arrival) (t : ℕ) →
+    Admit n M g tag input count e →
+    nextcount count e t ≡ count t + pick (eqnat t e.0) 1 0
+one_capture_count n M g tag input count e t ok =
+    elim (eqdec t e.0) [
+      inl same ↦ subst (λ u. nextcount count e u ≡ count u + pick (eqnat u e.0) 1 0)
+        (sym same) (grind_qf (replace_own count e.0 1,ok.5,
+          ap (λ b. pick b 1 0) (eqnat_refl e.0)))
+    | inr neq ↦ grind_qf (replace_other count e.0 1 t neq,ap (λ b. pick b 1 0) (eqnat_false t e.0 neq))
+    ]
+
+pub exact_occurrences : (n : ℕ) (M : Mask) (g tag : ℕ)
+    (input count : Clock) (events : List Arrival) (t : ℕ) →
+    Run n M g tag input count events →
+    endcount count events t ≡ count t + occurrences t events
+exact_occurrences n M g tag input count [] t run = grind_qf
+exact_occurrences n M g tag input count (e ∷ es) t run =
+    grind_qf (exact_occurrences n M g tag input (nextcount count e) es t run.1,
+      one_capture_count n M g tag input count e t run.0)
+
+abbrev pub Complete : ℕ → Mask → Clock → Type 0
+Complete n M count = (t : ℕ) → Member n M t → count t ≡ 1
+
+pub missing_member_reject : (n : ℕ) (M : Mask) (count : Clock) (t : ℕ) →
+    Member n M t → count t ≡ 0 → ¬ (Complete n M count)
+missing_member_reject n M count t ht absent complete = absurd (grind_qf (absent,complete t ht))
+
+pub exactly_once_member : (n : ℕ) (M : Mask) (g tag : ℕ)
+    (input : Clock) (events : List Arrival) (t : ℕ) →
+    Run n M g tag input (λ u. 0) events →
+    Complete n M (endcount (λ u. 0) events) → Member n M t →
+    occurrences t events ≡ 1
+exactly_once_member n M g tag input events t run complete ht =
+    grind_qf (complete t ht,exact_occurrences n M g tag input (λ u. 0) events t run)
+
+pub no_nonmember_capture : (n : ℕ) (M : Mask) (g tag : ℕ)
+    (input : Clock) (events : List Arrival) (t : ℕ) →
+    Run n M g tag input (λ u. 0) events → ¬ (Member n M t) →
+    occurrences t events ≡ 0
+no_nonmember_capture n M g tag input events t run absent =
+    let inv = trace_preserves n M g tag input (λ u. 0) (λ u. 0) events (initial_invariant n M input) run t in
+    let e = exact_occurrences n M g tag input (λ u. 0) events t run in
+    elim ((le-suc_iff {m = endcount (λ u. 0) events t} {n = 0}).0 inv.0) [
+      inl z ↦ grind_qf (e,z)
+    | inr one ↦ absurd (absent (inv.1 one).0)
+    ]
+
+-- Return semantics: after a COMPLETE rendezvous, require both caller
+-- and selected source active and participating. Selection itself must
+-- be supplied by a valid instruction/lane mapping, not guessed here.
+abbrev pub ReturnOK : ℕ → Mask → Mask → Clock → ℕ → ℕ → Type 0
+ReturnOK n M active count dst src =
+    (Complete n M count) × (Member n M dst) × (Member n M src) ×
+    (active dst ≡ true) × (active src ≡ true)
+
+abbrev pub return_value : Clock → ℕ → ℕ
+return_value captured src = captured src
+
+pub collective_return_exact : (n : ℕ) (M active : Mask) (g tag : ℕ)
+    (input : Clock) (events : List Arrival) (dst src : ℕ) →
+    Run n M g tag input (λ u. 0) events →
+    ReturnOK n M active (endcount (λ u. 0) events) dst src →
+    (occurrences dst events ≡ 1) × (occurrences src events ≡ 1) ×
+    (return_value (endvalue (λ u. 0) events) src ≡ input src)
+collective_return_exact n M active g tag input events dst src run ready =
+    let inv = trace_preserves n M g tag input (λ u. 0) (λ u. 0) events (initial_invariant n M input) run src in
+    (exactly_once_member n M g tag input events dst run ready.0 ready.1,
+     exactly_once_member n M g tag input events src run ready.0 ready.2,
+     (inv.1 (ready.0 src ready.2)).1)
+
+pub cannot_read_inactive : (n : ℕ) (M active : Mask) (count : Clock) (dst src : ℕ) →
+    active src ≡ false → ¬ (ReturnOK n M active count dst src)
+cannot_read_inactive n M active count dst src bad ok = absurd (grind_qf (bad,ok.4))
+
+pub cannot_read_nonmember : (n : ℕ) (M active : Mask) (count : Clock) (dst src : ℕ) →
+    ¬ (Member n M src) → ¬ (ReturnOK n M active count dst src)
+cannot_read_nonmember n M active count dst src bad ok = bad ok.2
+
+-- Entire trace agreement, independent of the mutable arrival counter.
+abbrev pub Agreement : ℕ → Mask → ℕ → ℕ → List Arrival → Type 0
+Agreement n M g tag [] = zero ≡ zero
+Agreement n M g tag (e ∷ es) =
+    (Member n M e.0) × (e.4 e.0 ≡ true) × (e.1 ≡ g) × (e.2 ≡ tag) ×
+    (MaskAgreement n e.3 M) × (Agreement n M g tag es)
+
+pub all_arrivals_agree : (n : ℕ) (M : Mask) (g tag : ℕ) (input count : Clock)
+    (events : List Arrival) →
+    Run n M g tag input count events → Agreement n M g tag events
+all_arrivals_agree n M g tag input count [] run = refl
+all_arrivals_agree n M g tag input count (e ∷ es) run =
+    (run.0.0,run.0.1,run.0.2,run.0.3,run.0.4,
+     all_arrivals_agree n M g tag input (nextcount count e) es run.1)
+
+-- Full-width BFLY lane-group decomposition matching the prior decoded
+-- clamp=31, delta=1/2/4/8/16 source. The caller supplies the aligned
+-- group and within-half offset. No claim about arbitrary SASS clamp.
+abbrev pub local_lane : ℕ → ℕ → ℕ → Bool → ℕ
+local_lane base off d side = base + off + pick side d 0
+
+abbrev pub bfly_source : ℕ → ℕ → ℕ → Bool → ℕ
+bfly_source base off d side = base + off + pick side 0 d
+
+pub bfly_bounds : (base off d : ℕ) (side : Bool) →
+    0 < d → off < d → base + 2 * d ≤ 32 →
+    (local_lane base off d side < 32) × (bfly_source base off d side < 32) ×
+    ¬ (local_lane base off d side ≡ bfly_source base off d side)
+bfly_bounds base off d true pos lo hi =
+    (grind_qf (pos,lo,hi),grind_qf (pos,lo,hi),λ eq. absurd (grind_qf (pos,eq)))
+bfly_bounds base off d false pos lo hi =
+    (grind_qf (pos,lo,hi),grind_qf (pos,lo,hi),λ eq. absurd (grind_qf (pos,eq)))
+
+abbrev pub flip : Bool → Bool
+flip true = false
+flip false = true
+
+pub bfly_opposite : (base off d : ℕ) (side : Bool) →
+    (bfly_source base off d side ≡ local_lane base off d (flip side)) ×
+    (bfly_source base off d (flip side) ≡ local_lane base off d side)
+bfly_opposite base off d true = (refl,refl)
+bfly_opposite base off d false = (refl,refl)
+
+pub bfly_collective_return : (M active : Mask) (g tag : ℕ)
+    (input : Clock) (events : List Arrival) (base off d : ℕ) (side : Bool) →
+    0 < d → off < d → base + 2 * d ≤ 32 →
+    Run 32 M g tag input (λ u. 0) events →
+    ReturnOK 32 M active (endcount (λ u. 0) events)
+      (local_lane base off d side) (bfly_source base off d side) →
+    return_value (endvalue (λ u. 0) events) (bfly_source base off d side) ≡
+      input (local_lane base off d (flip side))
+bfly_collective_return M active g tag input events base off d side pos lo hi run ready =
+    let ret = collective_return_exact 32 M active g tag input events
+      (local_lane base off d side) (bfly_source base off d side) run ready in
+    ret.2 ∙ ap input (bfly_opposite base off d side).0
+
