@@ -1,0 +1,364 @@
+{
+  "schema": "rattle.open-ml.component-catalog.v3",
+  "version": 3,
+  "as_of_utc": "2026-12-27T10:55:00Z",
+  "scope": "Pointer-only research component catalogue; no copied binary/weights/data, no runtime API unification, no production dispatch or trainer mutation. Independent benchmark protocols are not pooled.",
+  "parent_snapshot": {
+    "repo": "Marxist-Leninist/rattle",
+    "commit": "ea33bbeea86aac57d97ff9098f5eb74cfda5015a",
+    "monorepo_path": "experiments/open-ml-monorepo-20261225",
+    "upstream_manifest_blob": "1d8f2ad9b76057e395868f5d690b212aecafabf7",
+    "reference_manifest_blob": "e4d8701a435f6c9d620af371e6786da77797b030",
+    "gitlink_tree_sha": "3fde9ff8df1d8059dbd84acec11bee3b344026b2",
+    "gitmodules_blob": "eab6b275aa5c1226ef889526e77f1849f9a90e1c",
+    "gitlink_count": 15,
+    "original_14_pins_preserved": true,
+    "added_reference_gitlink": "openrattle-explorer",
+    "upstream_licenses": "Use unchanged MONOREPO.json and refs-MANIFEST.json; all separate licenses/NOTICE preserved. OpenCUDA remains excluded reference-only; no recursive initialization."
+  },
+  "components": [
+    {
+      "id": "n8192",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "f5f0bda932d51c77b3b5ccf2095a975035bfb60d",
+        "path": "experiments/rattle-n8192-candidate-20261227",
+        "readme_blob": "93c141fe6a51ef20cec58ff2433328ee3063daa2",
+        "evidence_file": "benchmark_evidence.json",
+        "evidence_blob": "5814e67bd4247bb83e7ab8633d633fe0654ff65b"
+      },
+      "name": "N8192 guarded FP32 softmax candidate",
+      "evidence_kind": "physical_operator_pair",
+      "hardware": "GTX1650 sm75, FP32",
+      "scope": "B128,N8192, noncausal, chained forward and unchanged v2 backward; three seeds; seven paired trials each; 50 pairs per CUDA graph replay",
+      "proof": "Strict seven-stage Rattle emitter/admission build; scalar geometry/flags and emitted bytes, not truth of arbitrary caller flags or universal FP32 correctness.",
+      "observations": {
+        "paired_index_pytorch100": 111.019094,
+        "unchanged_v2_index": 94.292457,
+        "correctness_cases_per_method": 45,
+        "all_method_timing_samples": 63
+      },
+      "admission": "Experimental operator admitted for tested domain only; original selector and backward unchanged.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "multi",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "1acb5bc448cb89e559049ad6126b8d9a30a40f80",
+        "path": "experiments/rattle-selfopt-gemm-20261227",
+        "readme_blob": "60449f538ad2bbe3163f0c230286e02ad02c4640",
+        "evidence_file": "qualification_report.json",
+        "evidence_blob": "7c5cd676cd2b7bd4751778e0efc18ae9a7bcf7d9"
+      },
+      "name": "Multi-regime SM75 self-optimizing batched GEMM",
+      "evidence_kind": "physical_operator_forward_and_both_gradients",
+      "hardware": "GTX1650 sm75 FP32, deterministic, TF32 disabled",
+      "scope": "12 emitted kernels, exact small shapes and separate 128..512 shapes; forward C=A@B and both input gradients. 1x,20x and large timing regimes are distinct.",
+      "proof": "Seven strict Rattle build stages, scoped tile/bank/disjointness, barrier schedule, selector and admission contracts. Independent cubin checker structural groups 1xx–6xx passed; group705 whitelist unresolved for some images.",
+      "observations": {
+        "physical_runs": 184,
+        "tensor_checks": 1104,
+        "replay_audits": 20,
+        "small_single_pair_index_pytorch100": 614.25,
+        "small_chained_index_pytorch100": 1316.75,
+        "large_index_pytorch100": 181,
+        "shape512_index_pytorch100": 55.78
+      },
+      "admission": "Published physical operator qualification; not all independent checker verdicts closed. Do not imply the operator ranking is a whole trainer ranking.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "fixed",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "f11b9410f50864c538537d081bf0af6b51843a1b",
+        "path": "experiments/rattle-optimization-20261227",
+        "readme_blob": "ce2ec0d5c61745b1fcc5cec2b49850b9bc8b6126",
+        "evidence_file": "benchmark_evidence.json",
+        "evidence_blob": "7ea375945ee9624508322eb628dab069602f3d7c"
+      },
+      "name": "Bounded native GEMM fixed matched six-cell candidate",
+      "evidence_kind": "physical_operator_forward_and_both_gradients",
+      "hardware": "GTX1650 sm75 FP32, Torch2.14.1+cu132",
+      "scope": "Fixed native_256 proposal; three BMKN shapes, each forward-only and forward+input gradients, 3 seeds x7 paired trials, ten operator calls per trial; identical preallocation and synchronization.",
+      "proof": "Seven strict Rattle stages and scoped scalar layout/admission/index/text emission; first checker705 failed then isolated six-signature extension passed exact emitted-image verdicts. Foreign ABI, compiler/backend/linker remain trusted; rejected malformed selector v0 preserved.",
+      "observations": {
+        "combined_six_cell_index_pytorch100": 84.54178,
+        "old_composition_six_cell_index_pytorch100": 1.438069,
+        "matched_forward_gradients_index_pytorch100": 88.457926,
+        "forward_only_index_pytorch100": 80.799006
+      },
+      "admission": "Exact bounded operator admitted via fixed gate and physical evidence; not an end-to-end training or Dory inference result.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "base",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "1456a172d59b07876d7bed487658956e1e838b76",
+        "path": "experiments/rattle-transformer-native-integration-20261227",
+        "readme_blob": "6122d661460c5ecbbec1ba45204069374719f48c",
+        "evidence_file": "integration-frozen-receipt.json",
+        "evidence_blob": "86ac9d6f9940792fb2b7ef0af5d56714ec731e39"
+      },
+      "name": "Complete tiny causal Transformer direct-SASS baseline integration",
+      "evidence_kind": "cpu_host_dispatch_simulation_and_local_proof",
+      "scope": "Two layers B2 T8 W16 H2 I32 V32; 6352 trainable parameters, 22 arrays, 341 reverse nodes; frozen public-data first steps and prior 32 CPU updates per seed. Causal prefix, RMSNorm, attention, SwiGLU, CE, SGD, checkpoint harness.",
+      "proof": "Seven checked local integer layout functions, theorem/typing/native verdict; CPU mock verifies actual host dispatch/peer plan, not GPU/SFU silicon or whole graph proof.",
+      "observations": {
+        "seeds": 3,
+        "parameters": 6352,
+        "gradient_relative_l2_max": 3.93e-7,
+        "cpu_mock_launches_per_step": 2102,
+        "cpu_mock_layout_payload_bytes_per_step": 1661964
+      },
+      "admission": "Physical Transformer training not run; immutable first-step/PyTorch gate and separate device admission required.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "selfopt",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "87db63d92036496ba44bee5dfc0eef9ef5c484ba",
+        "path": "experiments/rattle-transformer-selfopt-integration-20261227",
+        "readme_blob": "c244c34e612ad10044c132ecaedee4fac6884120",
+        "evidence_file": "selfopt-mock-receipt.json",
+        "evidence_blob": "06752babd95d0189f3169ff807f39ae0e709095f"
+      },
+      "name": "Complete tiny Transformer self-opt GEMM integration",
+      "evidence_kind": "cpu_peer_abi_and_numerical_simulation",
+      "scope": "Same frozen tiny Transformer and SGD; actual peer View/GemmPlan/GemmBackwardPlan with fixed tiny C3 policy, joint reverse when both parents need gradients, unchanged baseline source; same guarded context/stream.",
+      "proof": "Exact peer source/selected image pins and independent Python mock/domain oracle only for this composition; actual DSO and independent TCB clearance required. Physical gate TCB_RECEIPT_SHA256 is None.",
+      "observations": {
+        "seeds": 3,
+        "updates_per_seed": 16,
+        "standalone_gemm_shapes": 10,
+        "malformed_controls_rejected": 11,
+        "cpu_mock_launches_per_step": 477,
+        "baseline_cpu_mock_launches_per_step": 2102,
+        "cpu_mock_layout_payload_bytes_per_step": 36224,
+        "baseline_cpu_mock_layout_payload_bytes_per_step": 1661964,
+        "final_relative_l2_max": 6.03e-8,
+        "checkpoint_replay_all": true,
+        "heldout_bits_per_token_initial": [
+          5.04587,
+          5.18681,
+          5.14401
+        ],
+        "heldout_bits_per_token_final": [
+          4.47472,
+          4.60843,
+          4.55165
+        ]
+      },
+      "admission": "Physical TCB hard-blocked and no whole-Transformer GPU training run. Operation/copy counts are not measured speed.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "gpu-model",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "ef5e8aca808ef94e37921aac7e353a25190492cb",
+        "path": "experiments/rattle-gpu-machine-model-20261227",
+        "readme_blob": "0b7dd7076cf51ab3cbf996f965bccd3354488d07",
+        "evidence_file": "EVIDENCE.json",
+        "evidence_blob": "e40ff40323f1b95ca2522471101234e4263dc4ff"
+      },
+      "name": "Six formal Turing GPU programming-model modules",
+      "evidence_kind": "formal_abstract_machine_plus_native_and_sampled_silicon_evidence",
+      "scope": "Six zero-axiom AnTT modules: grid/CTA/lane, warp collectives, structured SIMT, barriers and race-free schedule independence, integer atomics, scoped PTX memory model. Source-level C-ABI contracts and prior native reference tests, sampled physical Turing tests.",
+      "observations": {
+        "admitted_declarations": 1276,
+        "native_exports": 48,
+        "native_reference_cases": 79251461,
+        "native_mismatches": 0,
+        "declared_mutation_controls_rejected": 108,
+        "release_files": 76
+      },
+      "proof": "Explicit abstract programming model, not proprietary circuitry, driver, arbitrary SASS or whole compiler; prior IEEE-754 and memory-ordering scope unchanged.",
+      "admission": "Source-only re-release, portable test scripts not rerun; no physical trainer promotion.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "training-preflight",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "d64cd2af5e1f49747a86c53580310cfc262d62c0",
+        "path": "experiments/rattle-transformer-selfopt-integration-20261227/gpu-model-preflight",
+        "readme_blob": "56b8c155e7a37d8d340d82edce24323fb9850d9c",
+        "evidence_file": "result.json",
+        "evidence_blob": "1f9d865e02e27bfb9d25b66bb872ec541e5710fd"
+      },
+      "name": "Actual native GPU-model training launch preflight",
+      "evidence_kind": "host_native_proved_model_and_independent_tile_checks",
+      "scope": "Existing tiny C3 forward and fused-backward 16×16 launch geometry; exact M1/M4 native library identity; conditional once-per-thread barrier arrival model.",
+      "observations": {
+        "admitted_shapes": 153344,
+        "plan_checks": 306688,
+        "tile_cells": 2383186,
+        "conditional_barrier_arrivals": 768,
+        "negative_controls": 12
+      },
+      "proof": "Host geometry and abstract barrier assumptions only; not proof SASS executes modeled schedule or is DRF.",
+      "admission": "Optional host-only preflight; exact native cubin gate still blocked, no physical CUDA run.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    },
+    {
+      "id": "binary-loop-gpu",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "62637fc63687adc2f040aaffe905819618323c05",
+        "path": "experiments/rattle-905b-loop-gpu-20261227",
+        "readme_blob": "f0443eb8c349786b396e7f2b5ac12a97c0c88907",
+        "evidence_file": "receipts/gpu_benchmark_receipt.json",
+        "evidence_blob": "d9cfe090e7eac2f0e8af11cdf243c8971819893d"
+      },
+      "name": "Binary loop GPU suite and small full-model training",
+      "evidence_kind": "physical_kernel_and_hybrid_transformer_training",
+      "hardware": "GTX1650 sm75",
+      "scope": "75,497,472 unique binary parameters, six base layers, 24 steps and 12,288 training tokens per arm, K1/2/4. Actual Rattle SASS hotpaths in a hybrid trainer, not the 905B live model.",
+      "proof": "Seven-stage Rattle emitter and bounded arithmetic/memory contracts, 3 negative mutants; no whole trainer/compiler/hardware proof.",
+      "observations": {
+        "train_tokens_per_s": {
+          "k1": [
+            891.8,
+            1019.2
+          ],
+          "k2": [
+            784.2,
+            885.1
+          ],
+          "k4": [
+            624.2,
+            694.5
+          ]
+        },
+        "validation_bits_per_byte": {
+          "k1": [
+            5.2465,
+            5.4127
+          ],
+          "k2": [
+            5.3974,
+            5.4525
+          ],
+          "k4": [
+            5.475,
+            5.3206
+          ]
+        },
+        "series_order": [
+          "PyTorch baseline",
+          "Rattle SASS candidate"
+        ],
+        "n1_packed_inference_speedups": [
+          0.94,
+          0.977,
+          0.904
+        ],
+        "n16_packed_inference_speedups": [
+          1.457,
+          1.448,
+          1.475
+        ],
+        "packed_inference_bit_exact": true
+      },
+      "admission": "Physical small-model result, mixed quality and no multi-seed equal-quality timing. N1 slower. No live 905B update or scaling inference.",
+      "whole_transformer_gpu_training_measured": true,
+      "pure_rattle_end_to_end": false,
+      "production_enabled": false
+    },
+    {
+      "id": "agillm700m-cpu-spec",
+      "public_ref": {
+        "repository": "Marxist-Leninist/rattle",
+        "commit": "bd2c54b949417a3de787c1d4dc14e92c940932bb",
+        "path": "experiments/rattle-700m-cpu-infer-20261227",
+        "readme_blob": "af9c4751bc2257bc4caba281bc433bf5f7583d55",
+        "evidence_file": "spec_bench_receipt.json",
+        "evidence_blob": "dfb3a059bb7d972790f13ad3642e2208dc274c2e"
+      },
+      "name": "AGILLM-3 CPU v2 speculative exact-prefix engine",
+      "evidence_kind": "physical_cpu_model_inference",
+      "hardware": "Intel Xeon E5-2673 v4, AVX2/FMA/F16C; 2 and 8 threads",
+      "scope": "Six fixed reasoning prompts, 345 generated tokens, and eight chat prompts, 81 generated tokens; separate CPU serial baseline and exact-prefix speculative decode. Includes native C/AVX2 engine and Torch refiner, not all Rattle.",
+      "proof": "Seven strict Rattle stages, 11 C-ABI gates, 4 negative mutants; gate checks 3091/3091, poisoned batch-head checks 12/12 and KV rollback 3/3. Algebraic contracts are scoped; no universal FP or whole-machine claim.",
+      "observations": {
+        "t8_reason_tokens_per_s": {
+          "pytorch_serial": 13.1,
+          "rattle_fp32_spec": 50.21,
+          "rattle_f16c_spec": 46.54,
+          "rattle_q8_spec": 65.48
+        },
+        "t8_reason_fp32_speedup": 3.83,
+        "reason_fp32_and_f16c_exact_prompts": "6/6",
+        "t8_chat_tokens_per_s": {
+          "pytorch_serial": 13.51,
+          "rattle_f16c_spec": 40.33,
+          "rattle_q8_spec": 55.46
+        },
+        "chat_f16c_and_q8_exact_prompts": "8/8",
+        "q8_reason_self_parity_not_fp32_parity": true,
+        "v1_synthetic_accuracy": {
+          "denominator": 180,
+          "f16c": 28,
+          "q8": 24
+        },
+        "proof_gate_checks": 3091
+      },
+      "admission": "FP32/F16C preserve tested exact token outputs; Q8 has measured reasoning-quality drift. V1 180-item synthetic set not clean generalization evidence. No live site integration and no GPU result.",
+      "whole_transformer_gpu_training_measured": false,
+      "production_enabled": false
+    }
+  ],
+  "current_selected_kernel_gate": {
+    "observed_utc": "2026-12-27T04:30:00Z",
+    "evidence_kind": "current read-only reviewer observation; not a released checker receipt, not a proof or executable admission",
+    "native_checker_and_independent_oracle_return": 705,
+    "unknown_slots_total": 45,
+    "observed_opcode_families_outstanding": 10,
+    "selected_images": [
+      {
+        "name": "k4_smem_16x16x16",
+        "sha256": "3b2fe27454e82fd72c6676231a2d5439f04d7b29ed9e58d2ce7c637f2780667b",
+        "slots": 128,
+        "unknown_slots": 4
+      },
+      {
+        "name": "k8_fused_bwd_smem16",
+        "sha256": "086fd8a85c682d9fae0aa45adc3d2a8cf4390e63913ea1ca838bd97e46bc107b",
+        "slots": 160,
+        "unknown_slots": 41
+      }
+    ],
+    "observed_family_labels": [
+      "919/7919/2600",
+      "80c/780c/705070",
+      "a27 (no layout)",
+      "919/7919/2200",
+      "ab9 (no layout)",
+      "2a4 (no layout)",
+      "c24 (no layout)",
+      "882 (no layout)",
+      "c82 (no layout)",
+      "c0c (no layout)"
+    ],
+    "status": "BLOCKED. Exact independent zero-verdict receipt, exact proved DSO and freshly authorized safe hardware still required. The family count is a bounded observed worklist only, not unverified claim of all ISA coverage.",
+    "latest_review_status": "At 10:50 UTC v1.3 source/form tests were in progress, still no exact selected zero-verdict receipt or proved native strict DSO. GETH storage critically constrained. Earlier v1.1 worklist is historical."
+  },
+  "previous_catalog": {
+    "repository": "Marxist-Leninist/rattle",
+    "commit": "0e27af71dc4dff8150d3090d94fcbafd84f828a9",
+    "path": "experiments/open-ml-monorepo-20261225/COMPONENT-CATALOG.v2.json",
+    "blob": "43134063bc48ec2ea4b15aa72b4cc32cca58de9d"
+  },
+  "parent_snapshot_note": "The upstream gitlinks and source reference snapshot remains as in v2; this layer adds only pointers to independently published component evidence."
+}
