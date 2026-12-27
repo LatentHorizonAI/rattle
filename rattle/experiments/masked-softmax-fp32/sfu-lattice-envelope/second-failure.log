@@ -1,0 +1,7 @@
+error: expected `)` to close the `(` at 172:44, found `:` (note: there is no type ascription: write `let x : A = e in t`)
+   --> Field.antt:172:70
+    |
+172 |     nat_assoc_helper c d = ap (λ t. c * t) (grind_qf (add-mul 1 1 d) : 2 * d ≡ d + d) ∙ mul-add c d d
+    |                                                                      ^
+
+found 1 error
