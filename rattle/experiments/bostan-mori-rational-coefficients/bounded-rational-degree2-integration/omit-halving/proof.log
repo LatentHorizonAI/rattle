@@ -1,0 +1,9 @@
+error: expected type `Trace f pp qq (O.half (suc n)) out`, but this has type `Trace f pp qq (suc n) out`
+   --> <workspace>/bostan-rat-integration-v2.iYxKKD/omit-halving/Integration.antt:427:65
+    |
+427 |     trace_correct f pp qq k out (step_unit p q pp qq side uq h) rest
+    |                                                                 ^^^^
+      computed as far as they go, the two types are `Trace f pp qq (O.half (suc n)) out` (expected) and `Trace f pp qq (suc n) out` (found)
+      `Trace f pp qq (O.half (suc n)) out` computes no further: `Trace` matches on `f`; `O.half (suc n)` is stuck on `n`
+
+found 1 error
