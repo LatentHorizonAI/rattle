@@ -1,0 +1,8 @@
+error: expected type `c * (1 * d + 1 * d) ≡ ?0 prev cur next numerator den step p q ep en low high c d`, but this has type `c * (d + d) ≡ c * d + c * d`
+   --> Field.antt:172:62
+    |
+172 |     nat_assoc_helper c d = ap (λ t. c * t) (add-mul 1 1 d) ∙ mul-add c d d
+    |                                                              ^^^^^^^^^^^^^
+      here `?0` is the implicit argument {c} of `◌∙◌` (introduced at 172:28)
+
+found 1 error
